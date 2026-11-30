@@ -641,7 +641,7 @@ first pull request, for 0.3.4 (microsoft/winget-pkgs#485518), was closed in
 favour of the 0.3.5 one, microsoft/winget-pkgs#485839, and that one on
 2026-11-30 in favour of 0.4.0, microsoft/winget-pkgs#489695, so the new
 package has one pull request in review. Until it is merged, close the older
-pull request when a release opens a new one. 0.4.0 is microsoft/winget-pkgs#489695.
+pull request when a release opens a new one.
 
 Rules for the fork, [theromis/winget-pkgs](https://github.com/theromis/winget-pkgs):
 
