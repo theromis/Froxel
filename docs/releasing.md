@@ -694,6 +694,8 @@ While the package's first version is still in moderation, a push of a newer
 one is refused with `403 (Forbidden)` (0.4.0 on 2026-11-26, with 0.3.4 not yet
 approved). It is not the API key. After the first version is approved,
 publish the release's package again with `-f channel=chocolatey` (above).
+0.3.4 was approved on 2026-11-30, and 0.4.0 was pushed that day by rerunning
+the failed Chocolatey job of its run; 0.3.5 was skipped.
 
 ## Registries
 
