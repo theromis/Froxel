@@ -34,6 +34,20 @@
 
 ### Added
 
+- Face UVs: MCP `set_face_uv` (Rhai `set_face_uv`, the Inspector's Face UVs
+  section) gives every exposed face its own `TEXCOORD_0`, x = k / steps for
+  one k in 0..=steps (default 10) and y = 1 - x, for a game shader to read;
+  one that lights a face while a running time is near x makes a model
+  twinkle face by face. k is a hash of the seed, the face's cell, and its
+  direction, so an edit elsewhere keeps every other face's value and a
+  re-export is byte for byte the same. The setting is saved in the `.vox`
+  (`MVFU` chunk) and undone as one step. Vertex-colour exports write it
+  (`export_mesh`, `export_models`, `export_variants`, `froxel run`), one
+  value per quad with `merge`, per mesh with `splitObjects`, and with a
+  skin; `faceUv`, `faceUvSeed`, and `faceUvSteps` override it per export.
+  The palette texture and colour atlas, which use `TEXCOORD_0` for colour,
+  leave it out and say so in the reply.
+
 - Skin: an object's surface covered with irregular bricks of uneven length
   in staggered rows along a flow axis, each with its own relief, slight
   tilt, and the colour of the cells under it, for creature bodies that read

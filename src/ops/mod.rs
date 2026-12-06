@@ -102,6 +102,7 @@ pub(crate) const OPS: &[Op] = &[
     op("fill_box", "voxel.fill", Write, BATCH | SPACE | MIRROR),
     op("get_voxels", "voxel.get_box", Read, SPACE),
     op("set_palette", "palette.set", Write, BATCH),
+    op("set_face_uv", "face_uv.set", Write, BATCH),
     op("set_active_object", "object.set_active", Settle, 0),
     op("add_object", "object.add", Add, 0),
     op("set_object", "object.set", Write, 0),

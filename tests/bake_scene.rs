@@ -106,6 +106,7 @@ fn one_placement_at_the_origin_is_the_per_asset_bake() {
         bake: Bake::parse(Some(&bake)).unwrap(),
         game_view: None,
         bevel: None,
+        face_uv: Default::default(),
     };
     export_with(&session, &asset, &options).unwrap();
     let scene_path = temp("scene.glb");
@@ -835,6 +836,7 @@ fn a_placed_source_bakes_its_strands_as_the_asset_does() {
         bake: Bake::parse(Some(&bake)).unwrap(),
         game_view: None,
         bevel: None,
+        face_uv: Default::default(),
     };
     export_with(&session, &asset, &options).unwrap();
     let scene_path = temp("strands-scene.glb");

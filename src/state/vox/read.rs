@@ -31,6 +31,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     let mut scripts = None;
     let mut strands = None;
     let mut skins = None;
+    let mut face_uv = None;
     let mut markers = None;
     let mut scene_shift = None;
     let mut warnings = Vec::new();
@@ -171,6 +172,11 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                 return Err("duplicate MVSK chunk".into());
             }
             skins = Some(super::skin::decode(body)?);
+        } else if &id == b"MVFU" {
+            if face_uv.is_some() {
+                return Err("duplicate MVFU chunk".into());
+            }
+            face_uv = Some(crate::export::face_uv::FaceUv::decode(body)?);
         }
         p += content + children;
     }
@@ -182,7 +188,11 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     // MVOR predates that chunk, and its node positions are the frame its
     // manifest and glb were written in, so it is not centred as an import.
     if scene_shift.is_none()
-        && (scripts.is_some() || markers.is_some() || strands.is_some() || skins.is_some())
+        && (scripts.is_some()
+            || markers.is_some()
+            || strands.is_some()
+            || skins.is_some()
+            || face_uv.is_some())
     {
         scene_shift = Some([0, 0, 0]);
     }
@@ -302,6 +312,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
         skeleton,
         clips: clips.unwrap_or_default(),
         markers,
+        face_uv,
         warnings,
     })
 }
@@ -309,13 +320,14 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
 /// The newest version of each Froxel chunk this build reads. `MVOR` is not
 /// here: without it the objects would be centred as an import and land in
 /// the wrong place, so a newer one still refuses the file.
-pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 6] = [
+pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 7] = [
     (b"MVRG", 2),
     (b"MVAN", 3),
     (b"MVSC", 2),
     (b"MVMK", 1),
     (b"MVST", super::strands::MVST_VERSION),
     (b"MVSK", super::skin::MVSK_VERSION),
+    (b"MVFU", crate::export::face_uv::MVFU_VERSION),
 ];
 
 /// A warning when `id` is a Froxel chunk whose version is newer than this

@@ -41,6 +41,8 @@ pub(super) struct Loaded {
     pub(super) clips: Vec<crate::rig::Clip>,
     /// The `MVMK` body, placed once the objects are installed.
     pub(super) markers: Option<Vec<u8>>,
+    /// The `MVFU` face UVs.
+    pub(super) face_uv: Option<crate::export::face_uv::FaceUv>,
     /// What was left out of the file, in words, such as a newer chunk.
     pub(super) warnings: Vec<String>,
 }

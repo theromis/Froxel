@@ -248,6 +248,11 @@ fn build() -> Vec<Value> {
             "motion_amount": num_prop("Older name of motionAmount; still accepted."),
             "entries": {"type": "array", "description": "Many slots: {index} plus any of the fields above, such as {\"index\": 3, \"color\": \"#5c6838\"}. Omit when passing index."}
         }), &[]),
+        define("set_face_uv", "Give every exposed face its own UV, a step chosen per face: TEXCOORD_0 x = k / steps for one k in 0..=steps, y = 1 - x, the same on all of the face's vertices. What it means is the game shader's: one that lights a face while a running time is near its x makes the model twinkle face by face. k is a hash of seed, the face's world cell, and its direction, so editing one part leaves the other faces' values alone and a re-export is byte for byte the same. A setting of the document, saved in the .vox and undone as one step. Vertex-colour exports (export_mesh vertexColors) write it as TEXCOORD_0; the palette texture and colour atlas, which use TEXCOORD_0 for colour, leave it out and say so in the reply. export_mesh faceUv, faceUvSeed, and faceUvSteps override it per export. Replies with changed and the setting (null when off).", json!({
+            "off": ui(bool_prop("Turn face UVs off; seed and steps are then ignored. Defaults to false."), "Off", "No face UVs"),
+            "seed": soft(ui(hard(with_default(int_prop("Hash seed, 0..=4294967295: another seed gives every face another step. Defaults to 0."), json!(0)), 0.0, 4294967295.0), "Seed", "Another seed gives every face another step"), 0.0, 9999.0, 0),
+            "steps": soft(ui(hard(with_default(int_prop("How many steps x is cut into, 1..=1000: x takes the values 0, 1/steps .. 1. Defaults to 10."), json!(crate::export::face_uv::DEFAULT_STEPS)), 1.0, 1000.0), "Steps", "x takes the values 0, 1/steps .. 1"), 1.0, 40.0, 0)
+        }), &[]),
         define("set_active_object", "Edit a different object from inspect_document. Later voxel tools use that object's local cells.", json!({"index": int_prop("Object index")}), &["index"]),
         define("add_object", "Add an empty object at a world voxel position; returns its index. One undo step.", json!({
             "name": str_prop("Object name. Omit for Object N."),
@@ -1344,6 +1349,9 @@ fn build() -> Vec<Value> {
             "aoTarget": {"type": "string", "enum": ["auto", "vertex", "texture", "both"], "description": "Where aoStrength goes. vertex: a per-corner COLOR_0; faces whose corners shade differently do not merge, costing triangles. texture (needs colorAtlas): each cell's atlas texel darkened by its corners' mean, faces merging as without occlusion. both: the two, for a shader that uses one (a material multiplying texture by COLOR_0 darkens twice). auto (default): texture with colorAtlas, else vertex."},
             "bake": bake_prop(),
             "gameView": game_view_prop(),
+            "faceUv": ui(bool_prop("Write per-face UVs (set_face_uv) as TEXCOORD_0: x = k / steps on every vertex of a face, y = 1 - x. Needs vertexColors: the palette texture and colour atlas use TEXCOORD_0. With merge, one value per quad written (a merged rectangle takes its first cell's); with splitObjects each mesh carries its own faces' values; a skin keeps them. Strand box faces and bevelled polygons get one value each. Defaults to the document's setting: on when set_face_uv turned it on, and then left out without vertexColors."), "FaceUv", "TEXCOORD_0 steps for a face-by-face twinkle shader"),
+            "faceUvSeed": hard(int_prop("The face UV seed, 0..=4294967295, over the document's (set_face_uv seed, 0 without one). Only changes face UVs that are on."), 0.0, 4294967295.0),
+            "faceUvSteps": hard(int_prop("The face UV steps, 1..=1000, over the document's (set_face_uv steps, 10 without one). Only changes face UVs that are on."), 1.0, 1000.0),
             "reply": reply_prop()
         }), &["path"]),
         define("export_variants", "Bake a scripted document once per parameter set, writing <name>.vox and <name>.glb into dir with the export_mesh mesh options, then a manifest JSON of each set's requested and resolved parameters, markers (local, world, glTF), bounds (voxel and glTF), quads, voxels, and mesh options. An existing manifest is merged by variant name (these sets replace their entries in place, others stay in order, new names are appended), so a subset can be redone. Top-level options are present while every entry shares them. An entry records sceneShift when the document opened with one (see open_file). Parameters are keyed by name, or object/name when two objects share one, with set_params values (a colour is whole 0..255, or 0..1 with a decimal point), so an entry's params pass back unchanged. Every script runs per set, as regenerate does. The open document and its undo history are left as they were. A failing set stops the call with its name before the manifest is written. Replies with the manifest path, the names added, replaced, and kept, the shared options, and per set exported now its name, glb and vox paths, bounds, voxels, quads, sceneShift, and markers counted by kind ({\"box\": 230}); parameters and marker detail are in the manifest file, or in the reply with reply \"full\".", json!({
@@ -1365,10 +1373,13 @@ fn build() -> Vec<Value> {
             "bake": {"type": ["object", "boolean"], "description": "As export_mesh. Defaults to off."},
             "gameView": {"type": ["object", "boolean"], "description": "As export_mesh: leave out the faces a fixed game camera never sees. Defaults to off."},
             "exportHidden": {"type": "boolean", "description": "As export_mesh. Defaults to false."},
-            "splitObjects": {"type": "boolean", "description": "As export_mesh. Defaults to false."}
+            "splitObjects": {"type": "boolean", "description": "As export_mesh. Defaults to false."},
+            "faceUv": bool_prop("As export_mesh. Defaults to the document's setting."),
+            "faceUvSeed": int_prop("As export_mesh."),
+            "faceUvSteps": int_prop("As export_mesh.")
         }), &["variants", "dir"]),
         define("export_models", "Write 1 to 16 .glb files and report each one's quads, triangles, and structure (nodes; meshes with vertices, indices, and bounds; skins; animations), warning on an empty mesh, a skin with no joints, a nameless or duplicated node, or an animation with no channels. source opens that .vox in its own session, leaving the open document alone; omit it to export the open document. A model's failure is reported on that model and skips no others. Markers are counted by kind; reply: \"full\" lists each one.", json!({
-            "models": {"type": "array", "minItems": 1, "maxItems": 16, "description": "Each item is {path, source?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, bevel?, bevelMode?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?}, with the export_mesh meanings. path ends in .glb. source, when set, is a .vox file.", "items": {"type": "object"}},
+            "models": {"type": "array", "minItems": 1, "maxItems": 16, "description": "Each item is {path, source?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, bevel?, bevelMode?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?, face_uv?, faceUvSeed?, faceUvSteps?}, with the export_mesh meanings. path ends in .glb. source, when set, is a .vox file.", "items": {"type": "object"}},
             "reply": reply_prop()
         }), &["models"]),
         bake_scene_tool(),

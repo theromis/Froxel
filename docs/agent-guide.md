@@ -34,6 +34,10 @@ screenshots) creates the missing folders of its path first.
 `set_palette` takes a slot's color as `#rrggbb` or `#rrggbbaa` (or r, g, b), so
 a concept's hex codes go in as they are.
 
+`set_face_uv` gives every face its own UV (a `TEXCOORD_0` step per face, saved
+with the document) for a game shader to read, such as a face-by-face twinkle;
+vertex-colour exports write it.
+
 If a tool the docs mention is missing, this server is older than the froxel
 binary on disk: `reload` re-executes the rebuilt binary in place, keeping the
 connection and the open document, and sends

@@ -110,7 +110,11 @@ uses one fixed ray pattern so there is no noise, and off leaves the file byte
 for byte. `export/scene.rs` is MCP `bake_scene` and `froxel run bake_scene`: placed
 `.vox` files, in the frame of the glb they export to, plus occluders, into one
 merged mesh and atlas; rays enter a placement through its inverse transform, over
-one grid per source and a BVH. Strands
+one grid per source and a BVH. Face UVs
+(`export/face_uv.rs`, MCP `set_face_uv`, the `MVFU` chunk, `Session::face_uv`)
+write a `TEXCOORD_0` step per face, a hash of seed, world cell, and face, with
+`vertexColors` only; the export's `faceUv` options override the document's.
+Strands
 (`export/polys.rs`) export as six faces per turned box, never merged with
 cell faces, one atlas texel per face. `bevel` (`bevel.rs`, shared with
 `preview` and the viewport's Bevel box) replaces the greedy quads with each

@@ -479,6 +479,14 @@ refused.
   `vertex` (the default without) writes `COLOR_0` and leaves faces that shade
   differently unmerged; `both` writes the two. The reply lists the nodes, meshes, skin, and
   animations: check it before you report success.
+- `set_face_uv` (`seed`, `steps`, default 10; `off: true`) gives every face
+  its own UV for a game shader: `TEXCOORD_0` x = k / steps, y = 1 - x, one
+  per face, from a hash of the seed, cell, and face direction (stable under
+  edits elsewhere, byte-identical re-exports). It is saved in the `.vox`; a
+  Rhai script can call it. Export with `vertexColors: true` (the palette
+  texture and `colorAtlas` use `TEXCOORD_0` themselves and leave it out) and
+  usually `merge` off, so each cell face has its own value. `faceUv`,
+  `faceUvSeed`, `faceUvSteps` override it per export.
 - `gameView` `{yaw, pitch, spread?, occlusion?, solid?}` leaves out the faces a
   game's one fixed camera never sees (back faces, undersides, faces the model
   or `solid` neighbour boxes hide), for fewer triangles and a smaller atlas;

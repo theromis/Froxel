@@ -69,6 +69,7 @@ pub(crate) fn save_document(
     skeleton: &Skeleton,
     clips: &[crate::rig::Clip],
     markers: Option<Vec<u8>>,
+    face_uv: Option<crate::export::face_uv::FaceUv>,
 ) -> Result<Vec<u8>, String> {
     let mut bytes = match graph {
         Some(graph) => save_graph(objects, palette, materials, graph, skeleton, clips),
@@ -76,6 +77,9 @@ pub(crate) fn save_document(
     }?;
     if let Some(body) = markers {
         append_chunk(&mut bytes, b"MVMK", &body);
+    }
+    if let Some(face_uv) = face_uv {
+        append_chunk(&mut bytes, b"MVFU", &face_uv.encode());
     }
     // Foreign VOX imports are centred for editing. Our own saves retain the
     // chosen editor frame, including negative cells below the ground plane.

@@ -390,6 +390,7 @@ tracer. A file with no scene graph still loads its first model.
 | `smooth` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1` | Majority filter in an inclusive box of at most 2000000 cells that keeps colours. Optional `iterations` (1..=8), `fillAt`, `removeAt`. Replies with `filled`, `removed`, `iterations`. One undo step |
 | `get_voxels` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1` | Non-empty **local** cells inside an inclusive box, at most 100000 |
 | `set_palette` | `index` and `color` or `r`, `g`, `b`; or `entries` | Replace one slot, or many via `entries`, as one undo step. `color` is `"#rrggbb"` or `"#rrggbbaa"` (or `[r, g, b, a?]`), as the other tools take colours. `a` defaults to 255. Optional `motion` (`none`, `sway`, `bob`) and `motionAmount` (0..4; the older `motion_amount` still works), and the slot's Render material: `material` (`diffuse`, `metal`, `emissive`, `glass`), `roughness` and `metallic` (0..1), `transparency` (0..1), `ior` (1..3), `emission` (0..100), `power` (1..5). Leave the colour out to change only the motion or material |
+| `set_face_uv` | none | Give every exposed face its own UV for a game shader to read: `TEXCOORD_0` x = k / `steps` for one k in 0..=`steps`, y = 1 − x, the same on all of the face's vertices. Froxel only sets the coordinate; a shader that lights a face while a running time is near its x makes the model twinkle face by face. `seed` (0..=4294967295, default 0) and `steps` (1..=1000, default 10); `off: true` turns it off. A document setting, saved in the `.vox` and one undo step. Vertex-colour exports write it (see *Face UVs* below). Replies with `changed` and `faceUv` (null when off); `inspect_document` lists it as `faceUv` |
 | `set_active_object` | `index` | Edit a different object. Later voxel tools use its local cells |
 | `add_object` | — | Empty object. Optional `name`, world `position` `[x, y, z]` (default `[0, 0, 0]`), `size` `[x, y, z]` (capacity hint, each axis 1..=256), `makeActive` (default true; the older `make_active` still works). Returns the index. One undo step |
 | `set_object` | `index` | Optional `name`, world `position`, `hidden`. Moving changes the scene-graph translation, so voxels move in the world. One undo step |
@@ -440,7 +441,7 @@ tracer. A file with no scene graph still loads its first model.
 | `collision_from_voxels` | — | Collision box markers from an object's solid cells, keeping hollows open: `prefix` (default `<object>_collider`), `holeSize` (default 3), `layer` or `zBands`, `minFeature`, `only`, `exclude` (slots), `maxBoxes`, `object`. A rerun replaces that prefix's boxes on the object. One undo step. Replies with `boxes`, `coveredPercent`, `emptyFilledCells`, `emptyFilledPercent`, `dropped`, and the cell counts |
 | `export_mesh` | `path` | Write a glTF 2.0 `.glb` of every object. `merge` defaults to false. `vertexColors` defaults to false. `exportHidden` and `splitObjects` default to false. A slot with motion adds `TEXCOORD_1`. Clips become glTF animations. Markers become nodes. The reply includes `quads`, `triangles` (every triangle in the glb), `structure`, and `markers` counted by kind (`{"box": 22, "connector": 2}`); `reply: "full"` lists each marker as `list_markers` does. `bake` (with `colorAtlas`) paints ray-traced occlusion and a sun with shadows into the atlas, to draw unshaded. `bevel` (0..0.4 cells, off at 0) exports every cell bevelled instead of flat faces: `bevelMode` `cubes` (the default) rounds each cube where it meets open space, with shallow grooves between neighbours on the surface, the toy-block look of a low-resolution concept; `edges` rounds only the shape's outward edges, so flat runs stay whole and the silhouette softens. Faces are then not merged, so expect three to four times the triangles; strand boxes are bevelled too. `preview` with `export: {bevel, bevelMode}` draws it as the glb holds it, and the window's Bevel box draws the Export section's bevel in the viewport |
 | `export_variants` | `variants`, `dir` | Bake the scripted document once per parameter set `{name?, params}` and write `<name>.vox` and `<name>.glb` into `dir` with the `export_mesh` options, then merge them by name into a manifest (default `dir/variants.json`) of each set's parameters, markers, and bounds; the reply names the entries `added`, `replaced`, and `kept` and sums up each set exported now (files, `bounds`, `voxels`, `quads`, markers counted by kind); `reply: "full"` returns the whole manifest. Optional `manifest`, `replace` (a fresh manifest), `vox`, `reply`, `timeoutSeconds`. The document and its undo history stay as they were |
-| `export_models` | `models` | Write 1 to 16 `.glb` files. Each item is `{path, source?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?}`. `source` is a `.vox` opened in its own session, so the open document stays. Each file's reply has `quads`, `triangles`, `structure` (nodes, meshes, skins, animations, and warnings), and `markers` counted by kind; `reply: "full"` lists each marker |
+| `export_models` | `models` | Write 1 to 16 `.glb` files. Each item is `{path, source?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?, faceUv?, faceUvSeed?, faceUvSteps?}`. `source` is a `.vox` opened in its own session, so the open document stays. Each file's reply has `quads`, `triangles`, `structure` (nodes, meshes, skins, animations, and warnings), and `markers` counted by kind; `reply: "full"` lists each marker |
 | `bake_scene` | `scene`, `path` | Bake a placement of many `.vox` files together into one `.glb` with one colour atlas, each shaded by its neighbours and by ground, to draw unshaded. Optional `bake`. Replies with `triangles`, `vertices`, `atlas`, `texels`, `bytes`, `memory`, `bake`, and `structure` |
 | `set_script` | `source`, optional `object` | Store a Rhai script and read its parameters. One undo step. Does not rebuild voxels |
 | `get_script` | optional `object` | Source, auto flag, and parameters |
@@ -1738,6 +1739,42 @@ a shader that uses one of them: a material that multiplies the texture by
 `COLOR_0`, as Godot's import does, darkens twice. `auto`, the default, is
 `texture` with `colorAtlas` and `vertex` without it.
 `froxel run export_mesh --ao-strength 0.8 --ao-radius 3` is the same from the command line.
+
+#### Face UVs
+
+`set_face_uv` gives every exposed face a UV of its own, for a game shader to
+read, and vertex-colour exports write it as `TEXCOORD_0`: x is `k / steps`
+for one `k` in `0..=steps` and y is `1 − x`, on every vertex of the face (both
+of its triangles). What the coordinate does is the shader's. One that
+multiplies a face's colour while `fract(TIME * speed)` is near `UV.x` makes
+the model twinkle face by face like a glass ornament, instead of flashing as a
+whole.
+
+`k` is a hash of `seed`, the face's world cell, and its direction (not a
+running random number), so editing one part of a model leaves every other
+face's value alone, and a re-export is byte for byte the same.
+
+- `merge`: one value per quad written. A merged rectangle takes the value of
+  its first cell (the lowest along both of its axes), and a rectangle cut at a
+  T-junction is several quads, each with its own value. Leave `merge` off for
+  one value per cell face.
+- `splitObjects`: each object's mesh carries its own faces' values, the same
+  ones a single mesh gets.
+- A skeleton: the skinned mesh keeps them; each vertex still has one bone.
+- Strand boxes and `bevel`: each polygon gets one value, from its centre and
+  normal.
+- The palette texture and `colorAtlas` use `TEXCOORD_0` for colour, so they
+  never write face UVs. With the document's setting alone the export leaves
+  them out and the reply's `faceUv` says why. An explicit `faceUv: true`
+  without `vertexColors` is an error.
+
+The export options override the document per call. `faceUv: false` writes
+none, `faceUv: true` writes them even when the document has none (seed 0,
+10 steps), and `faceUvSeed` and `faceUvSteps` replace the seed and steps of
+face UVs that are on. The reply's `faceUv` is `{seed, steps}` when written.
+`froxel run export_mesh --vertex-colors true --face-uv true` is the same from
+the command line. `export_models` items and `export_variants` take the same
+three options.
 
 #### Baked light
 
@@ -3128,7 +3165,8 @@ case). For each set the parameters are applied and every script runs, as
 `regenerate` does, inside a scratch run: afterwards the document, its
 parameters, and its undo history are as before. `<name>.glb` is written
 with the `export_mesh` options (`merge`, `colorAtlas`, `aoStrength`,
-`aoRadius`, `aoTarget`, `bake`, `gameView`, `vertexColors`, `exportHidden`, `splitObjects`) and
+`aoRadius`, `aoTarget`, `bake`, `gameView`, `vertexColors`, `exportHidden`, `splitObjects`,
+`faceUv`, `faceUvSeed`, `faceUvSteps`) and
 `<name>.vox` unless `vox` is false. The manifest JSON lists, per set,
 `requested` (the values given), `params` (every parameter after clamping,
 keyed `object/name`), `markers` (as `list_markers`), `bounds` (`voxel` mesh
@@ -3213,6 +3251,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `moss`, `algae`, `vines` | Growth section: Moss (Caps or Cushions), Algae, or Vines, Palettes, Amount, Noise, Faces, Facing, Band, Only, Paint, Curtains, Thickness, Size, Gap, Exposure, Drapes, Length, Blooms, Bloom chance, Seed, over the selection's box or the whole object |
 | `smooth` | Smooth section: Passes, Fill at, Remove at, over the selection or the whole object |
 | `set_palette` | Palette dock (colour and alpha, and a hex field: `#rrggbb` or `#rrggbbaa` and Return) and the Material section (type, motion, and each type's sliders, labelled and ranged from its schema) |
+| `set_face_uv` | Face UVs section: Face UVs on or off, Seed, Steps (labelled and ranged from its schema) |
 | `set_tool` | The tool strip, Add/Remove/Paint, the palette's active slot, and the tool options row's Size, Shape, Seed color, and Density |
 | `set_active_object`, `add_object`, `set_object`, `remove_object` | Objects tree and the Object inspector |
 | `mirror_object` | Object inspector: Mirror X, Y, Z and Mirror bones too |

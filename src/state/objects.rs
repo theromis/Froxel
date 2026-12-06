@@ -1111,6 +1111,7 @@ impl Session {
             pose: self.pose.clone(),
             clips: self.clips.clone(),
             markers: self.markers.clone(),
+            face_uv: self.face_uv,
         }
     }
 
@@ -1124,6 +1125,7 @@ impl Session {
             pose: std::mem::replace(&mut self.pose, snap.pose),
             clips: std::mem::replace(&mut self.clips, snap.clips),
             markers: std::mem::replace(&mut self.markers, snap.markers),
+            face_uv: std::mem::replace(&mut self.face_uv, snap.face_uv),
         }
     }
 
@@ -1173,6 +1175,7 @@ impl Session {
                 || prev.pose != self.pose
                 || prev.clips != self.clips
                 || prev.markers != self.markers
+                || prev.face_uv != self.face_uv
             {
                 self.undo.push(prev);
                 self.undo_pushed += 1;

@@ -80,6 +80,7 @@ pub(super) fn build(session: &Session) -> Built {
             bake: None,
             game_view: None,
             bevel: None,
+            face_uv: Default::default(),
         },
     )
 }
@@ -101,12 +102,14 @@ fn build_filtered(session: &Session, options: &MeshExport, only: Option<usize>) 
         indices: Vec::new(),
         joints: Vec::new(),
         motion: Vec::new(),
+        face_uv: Vec::new(),
         min: [f32::MAX; 3],
         max: [f32::MIN; 3],
         blend: false,
         atlas: (0, 0, Vec::new()),
     };
     let with_motion = session.has_motion();
+    let face_uv = options.face_uvs(session);
     let atlas = options.color_atlas;
     let occlusion = Occlusion::new(session, options);
     let culler = super::view::Culler::new(session, options);
@@ -314,9 +317,10 @@ fn build_filtered(session: &Session, options: &MeshExport, only: Option<usize>) 
         }
         return built;
     }
-    // Every attribute follows from the corner, the face, the slot, and the
-    // bone, so neighbouring quads that agree on all four share the vertex.
-    let mut shared: HashMap<([i32; 3], usize, u8, u16), u32> = HashMap::new();
+    // Every attribute follows from the corner, the face, the slot, the bone,
+    // and the face UV step, so neighbouring quads that agree on all five
+    // share the vertex.
+    let mut shared: HashMap<([i32; 3], usize, u8, u16, u32), u32> = HashMap::new();
     for quad in quads {
         let rgba = session.palette[quad.slot as usize];
         if rgba[3] != 255 {
@@ -330,6 +334,8 @@ fn build_filtered(session: &Session, options: &MeshExport, only: Option<usize>) 
         ];
         let uv = [(quad.slot as f32 + 0.5) / 256.0, 0.5];
         let normal = y_up(NORMALS[quad.face]);
+        // One step per quad written: a merged rectangle takes its first cell's.
+        let step = face_uv.map(|face_uv| face_uv.step(quad.cell, quad.face));
         let mut index = [0u32; 4];
         let corners = quad_corners(quad.face, quad.cell, quad.w, quad.h);
         let shades = corners.map(|corner| {
@@ -342,7 +348,7 @@ fn build_filtered(session: &Session, options: &MeshExport, only: Option<usize>) 
         });
         for (n, corner) in corners.into_iter().enumerate() {
             let next = (built.positions.len() / 3) as u32;
-            let key = (corner, quad.face, quad.slot, quad.bone);
+            let key = (corner, quad.face, quad.slot, quad.bone, step.unwrap_or(0));
             index[n] = *shared.entry(key).or_insert(next);
             if index[n] != next {
                 continue;
@@ -372,6 +378,9 @@ fn build_filtered(session: &Session, options: &MeshExport, only: Option<usize>) 
                 built
                     .motion
                     .extend_from_slice(&session.motion_uv(quad.slot));
+            }
+            if let (Some(face_uv), Some(step)) = (face_uv, step) {
+                built.face_uv.extend_from_slice(&face_uv.uv(step));
             }
             if !session.skeleton.bones.is_empty() {
                 built.joints.extend_from_slice(&[quad.bone, 0, 0, 0]);

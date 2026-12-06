@@ -216,7 +216,13 @@ pub(super) fn emit_plain(
             .iter()
             .map(|c| occlusion.map_or(1.0, |o| corner_shade(o, *c, face.normal)))
             .collect();
+        let face_uv = options
+            .face_uvs(session)
+            .map(|face_uv| face_uv.uv(face_uv.poly_step(&face.points, face.normal)));
         push_face(built, session, face, with_motion, |built, n| {
+            if let Some(uv) = face_uv {
+                built.face_uv.extend_from_slice(&uv);
+            }
             if options.vertex_colors {
                 let s = shades[n];
                 built.extra.extend_from_slice(&[

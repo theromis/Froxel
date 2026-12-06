@@ -45,6 +45,7 @@ impl Session {
         self.pose.clear();
         self.clips.clear();
         self.markers.clear();
+        self.face_uv = None;
         self.selected_bone = None;
         self.palette = default_palette();
         self.materials = [Material::default(); 256];
@@ -181,6 +182,7 @@ impl Session {
         self.graph = loaded.graph;
         self.skeleton = loaded.skeleton;
         self.clips = loaded.clips;
+        self.face_uv = loaded.face_uv;
         self.markers.clear();
         self.load_warnings = loaded.warnings;
         if let Some(body) = loaded.markers {
@@ -220,6 +222,7 @@ impl Session {
             &self.skeleton,
             &self.clips,
             self.encode_markers(),
+            self.face_uv,
         )
     }
 
@@ -605,6 +608,20 @@ impl Session {
         changed
     }
 
+    /// Set the document's face UVs (`None` is off) as one undo step.
+    /// False when they were already so.
+    pub(crate) fn set_face_uv(&mut self, face_uv: Option<crate::export::face_uv::FaceUv>) -> bool {
+        if self.face_uv == face_uv {
+            return false;
+        }
+        self.commit();
+        self.checkpoint();
+        self.face_uv = face_uv;
+        self.commit();
+        self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+        true
+    }
+
     /// Remember the current document as saved. The preview pose is not saved
     /// in the file, so it does not count as a change.
     /// Count the document as edited since its last save, as a reloaded MCP
@@ -632,6 +649,7 @@ impl Session {
             || clean.skeleton != self.skeleton
             || clean.clips != self.clips
             || clean.markers != self.markers
+            || clean.face_uv != self.face_uv
     }
 
     /// True when the window may close. Unsaved edits ask Save, Don't Save,
@@ -689,6 +707,7 @@ impl Session {
             &self.skeleton,
             &self.clips,
             self.encode_markers(),
+            self.face_uv,
         ) {
             Ok(bytes) => bytes,
             Err(e) => {

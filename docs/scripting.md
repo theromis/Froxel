@@ -114,6 +114,19 @@ set_palette(#{index: 10, color: "#78c8ff60"});            // hex, with alpha
 set_palette(#{index: 11, material: "metal", roughness: 0.3}); // keeps its colour
 ```
 
+`set_face_uv` is MCP `set_face_uv`: every exposed face gets its own UV, a
+`TEXCOORD_0` of x = k / `steps` and y = 1 − x chosen per face by a hash of
+`seed`, the cell, and the face direction, for a game shader to read (one that
+lights a face while a running time is near x makes it twinkle face by face).
+It is saved with the document, and vertex-colour exports write it (see
+docs/mcp.md, *Face UVs*). A document call, like `set_palette`.
+
+```rhai
+set_face_uv();                         // on: seed 0, 10 steps
+set_face_uv(#{seed: 7, steps: 20});    // another pattern, finer steps
+set_face_uv(#{off: true});             // off
+```
+
 ## Voxels
 
 Coordinates are integers from −512 to 512. The box is inclusive, and the two

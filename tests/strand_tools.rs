@@ -270,6 +270,7 @@ fn options() -> crate::export::MeshExport {
         bake: None,
         game_view: None,
         bevel: None,
+        face_uv: Default::default(),
     }
 }
 

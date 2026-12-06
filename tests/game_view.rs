@@ -17,6 +17,7 @@ fn options(view: Option<View>) -> MeshExport {
         bake: None,
         game_view: view,
         bevel: None,
+        face_uv: Default::default(),
     }
 }
 
