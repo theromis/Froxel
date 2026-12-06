@@ -42,7 +42,8 @@ pub(crate) fn point_arg(value: &Value, what: &str) -> Result<StrandPoint, String
         for (slot, name) in names.iter().enumerate() {
             values[slot] = number(arr.get(slot), name)?;
         }
-    } else if value.is_object() {
+    } else if let Some(map) = value.as_object() {
+        crate::ops::check_item_keys(what, map, &names)?;
         for (slot, name) in names.iter().enumerate() {
             values[slot] = number(value.get(*name), name)?;
         }

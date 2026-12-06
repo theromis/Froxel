@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- Fields of a list argument's items were not checked as a call's arguments
+  are: a `set_palette` entry, an `export_models` model, an `export_variants`
+  variant, or an `add_strand`/`edit_strand` point with a misspelt key (such
+  as `colour` or `vertexColor`) was accepted and the key ignored. They are
+  refused now, naming the field and the item. Unknown top-level arguments of
+  every tool, such as `add_object` `x`, `y`, `z` for `position`, have been
+  refused since 0.4.0.
 - The MCP server's `initialize` instructions were about 15,000 characters,
   and Claude Code keeps only the first 4096, so agents never saw most of
   them. They are now a short summary (under 1,900 characters); the rest is

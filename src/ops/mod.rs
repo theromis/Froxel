@@ -291,6 +291,44 @@ pub(crate) fn check_arguments(method: &str, args: &Value) -> Result<(), String> 
     ))
 }
 
+/// An item of a list argument (a `set_palette` entry, an `export_models`
+/// model, a strand point) whose keys are not all in `allowed` is refused,
+/// naming the keys and the item, as [`check_arguments`] refuses a call's.
+pub(crate) fn check_item_keys(
+    what: &str,
+    item: &serde_json::Map<String, Value>,
+    allowed: &[&str],
+) -> Result<(), String> {
+    let unknown: Vec<String> = item
+        .keys()
+        .filter(|key| !allowed.contains(&key.as_str()))
+        .map(|key| format!("`{key}`"))
+        .collect();
+    if unknown.is_empty() {
+        return Ok(());
+    }
+    let mut allowed = allowed.to_vec();
+    allowed.sort_unstable();
+    Err(format!(
+        "{what} has no field {}; it takes {}",
+        unknown.join(", "),
+        allowed.join(", ")
+    ))
+}
+
+/// The argument names of `tool` but `except`, for [`check_item_keys`].
+pub(crate) fn tool_keys(tool: &str, except: &[&str]) -> Vec<&'static str> {
+    schema::properties(tool)
+        .map(|properties| {
+            properties
+                .keys()
+                .map(String::as_str)
+                .filter(|key| !except.contains(key))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 /// A number argument outside its schema `minimum` and `maximum` (the
 /// `hard` range, Blender's `min` and `max`) is refused, naming the argument.
 fn check_ranges(method: &str, args: &serde_json::Map<String, Value>) -> Result<(), String> {

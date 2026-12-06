@@ -682,6 +682,26 @@ pub(crate) fn preview_lighting(
     crate::lighting::Presets::load(presets)?.resolve(given)
 }
 
+/// The `export_mesh` options [`mesh_options`] reads: what `preview`
+/// `export` and an `export_models` model take beside their own keys.
+pub(crate) const MESH_OPTION_KEYS: [&str; 15] = [
+    "bevel",
+    "bevelMode",
+    "merge",
+    "vertexColors",
+    "exportHidden",
+    "splitObjects",
+    "colorAtlas",
+    "aoStrength",
+    "aoRadius",
+    "aoTarget",
+    "bake",
+    "gameView",
+    "faceUv",
+    "faceUvSeed",
+    "faceUvSteps",
+];
+
 /// MCP `preview` `export`: the export options its counts use, as
 /// `export_mesh` takes them (all off when absent), or false for no counts.
 pub(crate) fn preview_export(params: &Value) -> Result<Option<crate::export::MeshExport>, String> {
@@ -689,23 +709,7 @@ pub(crate) fn preview_export(params: &Value) -> Result<Option<crate::export::Mes
         None | Some(Value::Null) | Some(Value::Bool(true)) => Ok(Some(mesh_options(&json!({}))?)),
         Some(Value::Bool(false)) => Ok(None),
         Some(options @ Value::Object(map)) => {
-            const KEYS: [&str; 15] = [
-                "bevel",
-                "bevelMode",
-                "merge",
-                "vertexColors",
-                "exportHidden",
-                "splitObjects",
-                "colorAtlas",
-                "aoStrength",
-                "aoRadius",
-                "aoTarget",
-                "bake",
-                "gameView",
-                "faceUv",
-                "faceUvSeed",
-                "faceUvSteps",
-            ];
+            const KEYS: [&str; 15] = MESH_OPTION_KEYS;
             if let Some(key) = map.keys().find(|key| !KEYS.contains(&key.as_str())) {
                 return Err(format!(
                     "export takes the export_mesh options {}, not `{key}`",
@@ -1697,9 +1701,12 @@ fn export_destination_key(path: &Path) -> Result<String, String> {
 }
 
 fn export_model(session: &Session, model: &Value, full: bool) -> Result<Value, String> {
-    if !model.is_object() {
+    let Some(map) = model.as_object() else {
         return Err("each model must be an object".into());
-    }
+    };
+    let mut keys = vec!["path", "source"];
+    keys.extend(MESH_OPTION_KEYS);
+    crate::ops::check_item_keys("the model", map, &keys)?;
     let path = req_str(model, "path")?;
     let options = mesh_options(model)?;
     let source = opt_str(model, "source")?;
@@ -3105,7 +3112,11 @@ fn palette_slots(params: &Value) -> Result<Vec<crate::state::PaletteChange>, Str
         return Err("too many palette entries (limit 256)".into());
     }
     let mut slots = Vec::with_capacity(entries.len());
-    for entry in entries {
+    let keys = crate::ops::tool_keys("set_palette", &["entries"]);
+    for (n, entry) in entries.iter().enumerate() {
+        if let Some(map) = entry.as_object() {
+            crate::ops::check_item_keys(&format!("set_palette entry {n}"), map, &keys)?;
+        }
         slots.push(one_slot(entry)?);
     }
     Ok(slots)
