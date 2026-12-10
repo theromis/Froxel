@@ -114,6 +114,19 @@ set_palette(#{index: 10, color: "#78c8ff60"});            // hex, with alpha
 set_palette(#{index: 11, material: "metal", roughness: 0.3}); // keeps its colour
 ```
 
+`set_face_uv` is MCP `set_face_uv`: every exposed face gets its own UV, a
+`TEXCOORD_0` of x = k / `steps` and y = 1 − x chosen per face by a hash of
+`seed`, the cell, and the face direction, for a game shader to read (one that
+lights a face while a running time is near x makes it twinkle face by face).
+It is saved with the document, and vertex-colour exports write it (see
+docs/mcp.md, *Face UVs*). A document call, like `set_palette`.
+
+```rhai
+set_face_uv();                         // on: seed 0, 10 steps
+set_face_uv(#{seed: 7, steps: 20});    // another pattern, finer steps
+set_face_uv(#{off: true});             // off
+```
+
 ## Voxels
 
 Coordinates are integers from −512 to 512. The box is inclusive, and the two
@@ -200,6 +213,7 @@ fill_tube(points, slot_or_slots);
 fill_tube(points, slot_or_slots, #{radius: 1.5, curve: "smooth"});
 generate(x0, y0, z0, x1, y1, z1, kind);
 generate(x0, y0, z0, x1, y1, z1, kind, #{palette: 5, axis: "z", seed: 3});
+fill_polygon(plane, points, from, to, slot);             // options: mode, mirror, space
 ```
 
 Each returns the number of cells that changed. `mode` is `"replace"` (the
@@ -221,15 +235,45 @@ shortest side; `0` is the plain box).
 
 `generate` is the Generator tool and MCP `generate`: the shape of `kind`
 (`"ellipsoid"`, `"rounded_box"`, `"cylinder"`, `"cone"`, `"pyramid"`,
-`"torus"`, `"perlin"`, `"tree"`, `"helix"`, or `"conifer"`) fitted to the
-box. Every other `generate` argument is an option (`palette`, `mode`,
-`axis`, `apex`, and each kind's own, such as `depth`, `leaf`, `tiers`, and
+`"wedge"`, `"prism"`, `"torus"`, `"perlin"`, `"tree"`, `"helix"`, or
+`"conifer"`) fitted to the box. Every other `generate` argument is an option
+(`palette`, `mode`, `axis`, `apex`, `wall` and `open` for a hollow shell, and
+each kind's own, such as `slope`, `sides`, `depth`, `leaf`, `tiers`, and
 `needle`; docs/mcp.md lists them with their defaults):
 
 ```rhai
 generate(0, 0, 0, 23, 23, 40, "conifer", #{axis: "z", palette: 5, needle: 9, seed: 7});
 generate(30, 0, 0, 45, 15, 30, "tree", #{axis: "z", palette: 4, leaf: 8, depth: 4});
+// A ramp climbing toward +x, a hexagonal tower, and a pot open at the top.
+generate(0, 30, 0, 11, 35, 5, "wedge", #{axis: "z", slope: "+x", palette: 6});
+generate(20, 30, 0, 31, 41, 23, "prism", #{axis: "z", sides: 6, wall: 2, palette: 2});
+generate(40, 30, 0, 51, 41, 11, "cylinder", #{axis: "z", wall: 1, open: "max", palette: 3});
 ```
+
+`wall` hollows a closed kind (`ellipsoid`, `rounded_box`, `cylinder`,
+`cone`, `pyramid`, `wedge`, `prism`, `torus`) into a shell that many cells
+thick, and `open` (`"min"`, `"max"`, `"both"`) leaves those ends of `axis`
+without a cap.
+
+`fill_polygon` is MCP `fill_polygon`: a closed outline of `[u, v]` points
+in `plane` (`"xy"`: `[x, y]`, extruded along z; `"xz"`: `[x, z]`, along y;
+`"yz"`: `[y, z]`, along x), filled and extruded from depth `from` to `to`
+(inclusive). Each point is a cell centre; cells on the outline and every
+cell an edge crosses are filled, so a thin outline stays connected. Slot `0`
+cuts. Options are `mode`, `mirror`, and `space`.
+
+```rhai
+// A gable roof two cells thick, along y over a 17-wide house with 8-high walls.
+fill_polygon("xz", [[-1, 7], [8, 16], [17, 7], [17, 8], [8, 18], [-1, 8]], -1, 14, 3);
+// A triangular sail one cell thick at x 4, and a windmill blade.
+fill_polygon("yz", [[0, 2], [0, 20], [9, 3]], 4, 4, 7);
+fill_polygon("xz", [[0, 0], [2, 0], [5, 18], [1, 18]], 0, 0, 4);
+```
+
+`tests/fixtures/examples/gabled_cottage.rhai` builds a cottage from these:
+a hollow body (`rounded_box` with `wall`), gable walls and the roof each one
+`fill_polygon`, a `wedge` porch roof, and a hollow `prism` chimney open at
+the top.
 
 `fill_tube` fills a tube through `points`, each `[x, y, z]` or
 `[x, y, z, radius]`; a whole number is the centre of that cell, and a
@@ -1409,6 +1453,21 @@ for i in 0..9 {
         [lean * cos(a), lean * sin(a), tall, 40, 0.4],
     ], #{width: 1.0, thickness: 0.35, step: 1.0, palettes: [2, 3, 4]});
 }
+```
+
+## Skin
+
+`skin()` and `skin(#{...})` cover the object being written with irregular
+bricks (MCP `skin`, [Skin](mcp.md#skin)); the options are the tool's:
+`axis`, `length`, `width`, `height`, `depth`, `stagger`, `relief`, `tilt`,
+`follow`, `gap`, `smooth`, `thin`, `bare`, `seed`. `clear_skin()` removes it.
+A run that calls either sets that object's skin when it is applied; a run
+that calls neither leaves the skin as it was. The bricks follow the cells
+the run writes, so a parameter change reshapes them.
+
+```rhai
+fill_ellipsoid(-24, -8, -10, 24, 8, 10, 2);
+skin(#{axis: "x", length: [2, 4], relief: 0.3, bare: [5]});
 ```
 
 ## Markers

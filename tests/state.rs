@@ -131,6 +131,7 @@ fn object_band_selects_the_hits_and_a_click_keeps_one() {
         bone: None,
         script: Default::default(),
         strands: Vec::new(),
+        skin: None,
     });
     session.finish_object_band(
         &ObjectBand {
@@ -171,6 +172,7 @@ fn object_drag_moves_every_chosen_object() {
         bone: None,
         script: Default::default(),
         strands: Vec::new(),
+        skin: None,
     });
     session.object_selection = vec![0, 1];
     let down = (Vec3::new(0.5, 0.5, 5.0), Vec3::new(0.0, 0.0, -1.0));
@@ -204,6 +206,7 @@ fn rotate_object_turns_the_whole_selection() {
         bone: None,
         script: Default::default(),
         strands: Vec::new(),
+        skin: None,
     });
     session.object_selection = vec![0, 1];
     session.rotate_object(Axis::Z, false);
@@ -391,6 +394,59 @@ fn a_held_brush_click_changes_one_layer() {
 }
 
 #[test]
+fn a_ray_past_an_empty_object_lands_on_the_ground_in_add_mode_only() {
+    let ray = (Vec3::new(2.5, 3.5, 5.0), Vec3::new(0.05, 0.0, -1.0));
+    let click = |session: &mut Session| {
+        point(session, true, true, false, ray);
+        point(session, true, false, false, ray);
+        point(session, false, false, true, ray);
+    };
+    let mut session = Session::new();
+    session.tool = Tool::Brush;
+    session.brush_size = 1;
+    session.active_slot = 5;
+    session.active_mut().translation = (0, 0, 0);
+    session.active_mut().cells.clear();
+
+    // Paint and Remove find nothing on the ground, and show no hover there.
+    for mode in [ToolMode::Paint, ToolMode::Remove] {
+        session.tool_mode = mode;
+        click(&mut session);
+        assert!(session.active().cells.is_empty());
+        point(&mut session, false, false, false, ray);
+        assert!(session.hover.is_none());
+    }
+    // Neither do tools that aim at existing cells.
+    session.tool_mode = ToolMode::Add;
+    session.tool = Tool::FloodSelect;
+    point(&mut session, false, false, false, ray);
+    assert!(session.hover.is_none());
+
+    session.tool = Tool::Brush;
+    point(&mut session, false, false, false, ray);
+    assert_eq!(session.hover.map(|hit| hit.cell), Some((2, 3, -1)));
+    // A paste does not snap to the ground under the pointer.
+    session.clipboard = Some(VoxelClipboard {
+        origin: (7, 7, 7),
+        cells: Vec::new(),
+    });
+    assert_eq!(
+        session.paste_origin(session.clipboard.as_ref().unwrap()),
+        (7, 7, 7)
+    );
+
+    click(&mut session);
+    assert_eq!(session.active().cells.len(), 1);
+    assert_eq!(session.active().cells.get(&(2, 3, 0)), Some(&5));
+
+    // The Box tool places on the ground too.
+    session.active_mut().cells.clear();
+    session.tool = Tool::Box;
+    click(&mut session);
+    assert!(session.active().cells.contains_key(&(2, 3, 0)));
+}
+
+#[test]
 fn object_drag_slides_the_translation_and_undoes() {
     let mut session = Session::new();
     session.editor_mode = EditorMode::Object;
@@ -498,6 +554,7 @@ fn resize_keeps_a_loaded_rotation() {
         bone: src.bone.clone(),
         script: src.script.clone(),
         strands: Vec::new(),
+        skin: None,
     };
     let stay = src
         .cells
@@ -1014,6 +1071,7 @@ fn scene_save_keeps_each_object_in_place() {
             bone: None,
             script: Default::default(),
             strands: Vec::new(),
+            skin: None,
         },
         Volume {
             name: "B".into(),
@@ -1029,6 +1087,7 @@ fn scene_save_keeps_each_object_in_place() {
             bone: None,
             script: Default::default(),
             strands: Vec::new(),
+            skin: None,
         },
     ];
     let bytes = save_scene(
@@ -1066,6 +1125,7 @@ fn volume_from(object: &LoadedObject) -> Volume {
         bone: object.bone.clone(),
         script: object.script.clone(),
         strands: Vec::new(),
+        skin: None,
     }
 }
 
@@ -1164,6 +1224,7 @@ fn scene_graph_keeps_hidden_layers_frames_and_groups() {
         &Skeleton::default(),
         &[],
         None,
+        None,
     )
     .unwrap();
     assert!(bytes.windows(4).any(|window| window == b"LAYR"));
@@ -1197,6 +1258,7 @@ fn scene_graph_keeps_hidden_layers_frames_and_groups() {
         loaded.graph.as_ref(),
         &Skeleton::default(),
         &[],
+        None,
         None,
     )
     .unwrap();
@@ -1265,6 +1327,7 @@ fn scene_rotation_is_baked_into_the_cells() {
             bone: object.bone.clone(),
             script: object.script.clone(),
             strands: Vec::new(),
+            skin: None,
         }],
         &default_palette(),
         &[Material::default(); 256],
@@ -1446,6 +1509,7 @@ fn bare_volume(name: &str, cells: HashMap<Cell, u8>, translation: Cell) -> Volum
         bone: None,
         script: Default::default(),
         strands: Vec::new(),
+        skin: None,
     }
 }
 
@@ -2854,6 +2918,8 @@ fn schema_drawn_sliders_take_their_range_from_the_registry() {
         ConiferCrown,
         ConiferNeedle,
         ConiferSeed,
+        PrismSides,
+        GenWall,
     ];
     let names = [
         "StrandWidth",
@@ -2924,6 +2990,8 @@ fn schema_drawn_sliders_take_their_range_from_the_registry() {
         "ConiferCrown",
         "ConiferNeedle",
         "ConiferSeed",
+        "PrismSides",
+        "GenWall",
     ];
     for target in targets {
         let prop = target.prop().unwrap_or_else(|| panic!("{}", target.id()));
@@ -3088,4 +3156,25 @@ fn ui_click_finds_a_control_by_its_id() {
         .ui_click_target(&json!({"x": 500, "y": 500}))
         .unwrap()
         .is_none());
+}
+
+#[test]
+fn the_fill_polygon_panel_fills_its_outline_and_reads_one_from_the_selection() {
+    let mut session = Session::new();
+    session.replace_empty();
+    session.active_mut().cells.clear();
+    session.active_slot = 6;
+    session.polygon_from_panel();
+    // The default gable: rows of 16 down to 2 cells, 12 deep.
+    assert_eq!(session.active().cells.len(), 72 * 12, "{}", session.status);
+    assert_eq!(session.active().cells.get(&(0, 5, 0)), Some(&6));
+    // Corner cells of a triangle in the xy plane, two deep along z.
+    session.organic.polygon.plane = 0;
+    session.picked = [(0, 0, 3), (6, 0, 4), (0, 6, 3), (2, 2, 4)]
+        .into_iter()
+        .collect();
+    session.polygon_outline_from_selection();
+    let panel = &session.organic.polygon;
+    assert_eq!(panel.points, "0 0\n6 0\n0 6");
+    assert_eq!((panel.from, panel.to), (3, 4));
 }

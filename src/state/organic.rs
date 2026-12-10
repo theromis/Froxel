@@ -441,11 +441,57 @@ fn blend_line(line: &str, active: u8) -> Result<Value, String> {
     Ok(shape)
 }
 
+/// The Fill polygon panel: MCP `fill_polygon`.
+#[derive(Clone, PartialEq)]
+pub struct PolygonPanel {
+    /// One outline point per line: `u v` in the plane's axes.
+    pub points: String,
+    /// 0 xy, 1 xz, 2 yz.
+    pub plane: usize,
+    pub from: i32,
+    pub to: i32,
+    /// 0 replace, 1 empty, 2 paint.
+    pub mode: usize,
+}
+
+pub const POLYGON_PLANES: [&str; 3] = ["xy", "xz", "yz"];
+
+impl Default for PolygonPanel {
+    fn default() -> Self {
+        Self {
+            // A gable roof's cross-section, 16 cells wide and 8 high.
+            points: "0 0\n15 0\n8 7\n7 7".into(),
+            plane: 1,
+            from: 0,
+            to: 11,
+            mode: 0,
+        }
+    }
+}
+
+impl PolygonPanel {
+    pub(crate) fn args(&self, active: u8) -> Result<Value, String> {
+        let points: Vec<Value> = rows(&self.points, "Points", 2..=2)?
+            .into_iter()
+            .map(|row| json!(row))
+            .collect();
+        Ok(json!({
+            "plane": POLYGON_PLANES[self.plane.min(2)],
+            "points": points,
+            "from": self.from,
+            "to": self.to,
+            "palette": active,
+            "mode": (["replace", "empty", "paint"][self.mode.min(2)]),
+        }))
+    }
+}
+
 #[derive(Clone, Default, PartialEq)]
 pub struct OrganicPanels {
     pub deform: DeformPanel,
     pub loft: LoftPanel,
     pub blend: BlendPanel,
+    pub polygon: PolygonPanel,
 }
 
 impl Session {
@@ -516,6 +562,53 @@ impl Session {
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+    }
+
+    /// The Fill polygon panel's button: MCP `fill_polygon` of its outline
+    /// in the active slot.
+    pub fn polygon_from_panel(&mut self) {
+        let args = match self.organic.polygon.args(self.active_slot) {
+            Ok(args) => args,
+            Err(err) => {
+                self.status = err;
+                return;
+            }
+        };
+        self.status = match crate::remote::apply(self, "voxel.polygon", &args) {
+            Ok(reply) => format!("Filled the outline: {} cells changed.", reply["changed"]),
+            Err(err) => err,
+        };
+        self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+    }
+
+    /// The Fill polygon panel's outline from the selection: the convex hull
+    /// of the selected cells in the panel's plane, and their depth range.
+    pub fn polygon_outline_from_selection(&mut self) {
+        if self.picked.is_empty() {
+            self.status = "Select the outline's corner cells first.".into();
+            return;
+        }
+        let panel = &mut self.organic.polygon;
+        let [u, v, d] = crate::tools::PolygonPlane::from_key(POLYGON_PLANES[panel.plane.min(2)])
+            .expect("a panel plane")
+            .axes();
+        let at = |cell: Cell, axis: usize| [cell.0, cell.1, cell.2][axis];
+        let flat: Vec<(i32, i32)> = self.picked.iter().map(|c| (at(*c, u), at(*c, v))).collect();
+        let hull = crate::tools::convex_hull(&flat);
+        if hull.len() < 3 {
+            self.status =
+                "The selection lies on a line in this plane; pick another plane or more cells."
+                    .into();
+            return;
+        }
+        panel.points = hull
+            .iter()
+            .map(|(a, b)| format!("{a} {b}"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        panel.from = self.picked.iter().map(|c| at(*c, d)).min().unwrap_or(0);
+        panel.to = self.picked.iter().map(|c| at(*c, d)).max().unwrap_or(0);
+        self.status = format!("Outline of {} points from the selection.", hull.len());
     }
 
     /// The Blend shapes panel's button: MCP `blend_shapes` of its shapes.

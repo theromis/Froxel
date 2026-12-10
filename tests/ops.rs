@@ -70,6 +70,58 @@ fn every_frontend_gets_the_same_argument_check() {
 }
 
 #[test]
+fn unknown_arguments_and_item_fields_are_refused() {
+    let mut session = crate::state::Session::new();
+    session.replace_empty();
+    // add_object takes position, not x, y, z: refused, not placed at 0.
+    let err = crate::remote::apply(
+        &mut session,
+        "object.add",
+        &json!({"name": "A", "x": 3, "y": 4, "z": 5}),
+    )
+    .unwrap_err();
+    assert!(
+        err.contains("add_object has no argument `x`, `y`, `z`"),
+        "{err}"
+    );
+    assert_eq!(session.objects.len(), 1);
+    // Every tool's arguments are checked the same way.
+    for op in crate::ops::OPS {
+        if op.method.starts_with("ui.") {
+            continue;
+        }
+        let err = check_arguments(op.method, &json!({"surelyNotAnArgument": 1})).unwrap_err();
+        assert!(err.contains("surelyNotAnArgument"), "{}: {err}", op.tool);
+    }
+    // Items of a list argument too.
+    let err = crate::remote::apply(
+        &mut session,
+        "palette.set",
+        &json!({"entries": [{"index": 3, "colour": "#ff0000"}]}),
+    )
+    .unwrap_err();
+    assert!(
+        err.contains("set_palette entry 0 has no field `colour`"),
+        "{err}"
+    );
+    let err = crate::remote::apply(
+        &mut session,
+        "strand.add",
+        &json!({"points": [{"x": 0, "y": 0, "z": 0, "q": 1}, [3, 0, 0]]}),
+    )
+    .unwrap_err();
+    assert!(err.contains("point 0 has no field `q`"), "{err}");
+    let reply = crate::remote::apply(
+        &mut session,
+        "mesh.export_batch",
+        &json!({"models": [{"path": "never.glb", "vertexColor": true}]}),
+    )
+    .unwrap();
+    let error = reply["models"][0]["error"].as_str().unwrap();
+    assert!(error.contains("no field `vertexColor`"), "{error}");
+}
+
+#[test]
 fn the_methods_help_names_every_method_once() {
     let help = methods_help();
     let listed: Vec<&str> = help

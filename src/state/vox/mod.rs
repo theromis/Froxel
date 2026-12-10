@@ -8,6 +8,7 @@ use super::geom::*;
 use super::*;
 
 mod read;
+mod skin;
 mod strands;
 mod write;
 
@@ -28,6 +29,7 @@ pub(super) struct LoadedObject {
     pub(super) bone: Option<String>,
     pub(super) script: crate::script::ObjectScript,
     pub(super) strands: Vec<crate::tools::Strand>,
+    pub(super) skin: Option<crate::tools::Skin>,
 }
 
 pub(super) struct Loaded {
@@ -39,6 +41,8 @@ pub(super) struct Loaded {
     pub(super) clips: Vec<crate::rig::Clip>,
     /// The `MVMK` body, placed once the objects are installed.
     pub(super) markers: Option<Vec<u8>>,
+    /// The `MVFU` face UVs.
+    pub(super) face_uv: Option<crate::export::face_uv::FaceUv>,
     /// What was left out of the file, in words, such as a newer chunk.
     pub(super) warnings: Vec<String>,
 }

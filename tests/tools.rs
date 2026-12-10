@@ -24,33 +24,8 @@ fn hollow_box_skips_the_center() {
 fn ellipsoid_fills_the_center_and_not_the_corner() {
     let gen = Gen {
         kind: GeneratorKind::Ellipsoid,
-        axis: Axis::Y,
-        apex_at_max: true,
         palette: 4,
-        torus_tube: 0.3,
-        round_radius: 2.0,
-        helix_turns: 2.0,
-        helix_radius: 0.75,
-        helix_tube: 0.16,
-        helix_cw: false,
-        noise_scale: 8.0,
-        noise_threshold: 0.5,
-        noise_octaves: 4,
-        noise_seed: 1,
-        perlin_lo: 1,
-        perlin_hi: 8,
-        tree_depth: 3,
-        tree_wildness: 0.35,
-        tree_trunk: 0.45,
-        tree_leaf: 1,
-        tree_seed: 1,
-        conifer_tiers: 3,
-        conifer_ragged: 0.25,
-        conifer_clump: 6.0,
-        conifer_trunk: 0.4,
-        conifer_crown: 0.5,
-        conifer_needle: 1,
-        conifer_seed: 1,
+        ..Gen::default()
     };
     let cells = generate((0, 0, 0), (2, 2, 2), &gen);
     assert!(cells.contains(&((1, 1, 1), 4)));
@@ -663,4 +638,236 @@ fn scatter_lands_on_the_floor_without_ground_and_refuses_bad_input() {
     assert!(scatter(&HashMap::new(), &bad)
         .unwrap_err()
         .contains("count"));
+}
+
+fn polygon(plane: PolygonPlane, points: &[[f64; 2]], from: i32, to: i32) -> Vec<Cell> {
+    polygon_cells(&PolygonSpec {
+        plane,
+        points: points.to_vec(),
+        from,
+        to,
+    })
+    .unwrap()
+}
+
+#[test]
+fn a_gable_outline_fills_its_rows_and_runs_the_depth() {
+    let cells = polygon(
+        PolygonPlane::Xz,
+        &[[0.0, 0.0], [15.0, 0.0], [8.0, 7.0], [7.0, 7.0]],
+        2,
+        4,
+    );
+    // Rows of 16, 14, ... 2 cells, three slices deep along y.
+    assert_eq!(cells.len(), 72 * 3);
+    let set: std::collections::HashSet<Cell> = cells.into_iter().collect();
+    for z in 0..8 {
+        for x in -1..17 {
+            let inside = (z..=15 - z).contains(&x);
+            assert_eq!(set.contains(&(x, 3, z)), inside, "({x}, 3, {z})");
+        }
+    }
+    assert!(!set.contains(&(5, 1, 0)) && !set.contains(&(5, 5, 0)));
+}
+
+#[test]
+fn the_polygon_planes_put_the_outline_and_depth_on_their_axes() {
+    let triangle = [[0.0, 0.0], [4.0, 0.0], [0.0, 4.0]];
+    let xy = polygon(PolygonPlane::Xy, &triangle, 7, 7);
+    let yz = polygon(PolygonPlane::Yz, &triangle, -2, -2);
+    assert_eq!(xy.len(), 15);
+    assert!(xy.iter().all(|c| c.2 == 7) && xy.contains(&(4, 0, 7)) && xy.contains(&(0, 4, 7)));
+    assert!(yz.iter().all(|c| c.0 == -2) && yz.contains(&(-2, 4, 0)) && yz.contains(&(-2, 0, 4)));
+    // from and to in either order.
+    assert_eq!(
+        polygon(PolygonPlane::Xy, &triangle, 3, 1).len(),
+        polygon(PolygonPlane::Xy, &triangle, 1, 3).len()
+    );
+}
+
+#[test]
+fn a_thin_steep_outline_stays_connected() {
+    // A blade one cell wide leaning across ten rows.
+    let cells = polygon(
+        PolygonPlane::Xy,
+        &[[0.0, 0.0], [3.0, 10.0], [3.4, 10.0], [0.4, 0.0]],
+        0,
+        0,
+    );
+    for y in 0..=10 {
+        assert!(cells.iter().any(|c| c.1 == y), "row {y} is empty");
+    }
+}
+
+#[test]
+fn a_polygon_refuses_too_few_points_and_too_many_cells() {
+    let few = PolygonSpec {
+        plane: PolygonPlane::Xy,
+        points: vec![[0.0, 0.0], [1.0, 1.0]],
+        from: 0,
+        to: 0,
+    };
+    assert!(polygon_cells(&few).unwrap_err().contains("3..=1024"));
+    let big = PolygonSpec {
+        plane: PolygonPlane::Xy,
+        points: vec![[0.0, 0.0], [999.0, 0.0], [0.0, 999.0]],
+        from: 0,
+        to: 3,
+    };
+    assert!(polygon_cells(&big).unwrap_err().contains("2000000"));
+}
+
+#[test]
+fn the_convex_hull_keeps_the_corners_in_order() {
+    let hull = convex_hull(&[(0, 0), (4, 0), (2, 0), (2, 2), (0, 4), (4, 4), (1, 1)]);
+    assert_eq!(hull, vec![(0, 0), (4, 0), (4, 4), (0, 4)]);
+}
+
+fn generated(min: Cell, max: Cell, gen: Gen) -> std::collections::HashSet<Cell> {
+    generate(min, max, &gen)
+        .into_iter()
+        .map(|(c, _)| c)
+        .collect()
+}
+
+#[test]
+fn a_wedge_rises_one_cell_per_column_toward_its_slope() {
+    let ramp = Gen {
+        kind: GeneratorKind::Wedge,
+        axis: Axis::Z,
+        ..Gen::default()
+    };
+    let cells = generated((0, 0, 0), (4, 1, 4), ramp);
+    // Column x has x + 1 cells: the low edge one high, the tall side full.
+    for x in 0..5 {
+        let height = cells.iter().filter(|c| c.0 == x && c.1 == 0).count();
+        assert_eq!(height, x as usize + 1, "column {x}");
+    }
+    let down = Gen {
+        kind: GeneratorKind::Wedge,
+        axis: Axis::Z,
+        slope: Some((1, false)),
+        apex_at_max: false,
+        ..Gen::default()
+    };
+    let cells = generated((0, 0, 0), (1, 4, 4), down);
+    // Tall at y 0, hanging from the top: the low edge is the top row.
+    assert_eq!(cells.iter().filter(|c| c.0 == 0 && c.1 == 0).count(), 5);
+    assert_eq!(cells.iter().filter(|c| c.0 == 0 && c.1 == 4).count(), 1);
+    assert!(cells.contains(&(0, 4, 4)) && !cells.contains(&(0, 4, 0)));
+}
+
+#[test]
+fn a_prism_has_a_flat_side_down_and_fills_its_box() {
+    let triangle = Gen {
+        kind: GeneratorKind::Prism,
+        axis: Axis::Y,
+        prism_sides: 3,
+        ..Gen::default()
+    };
+    let cells = generated((0, 0, 0), (10, 2, 10), triangle);
+    let row = |z: i32| cells.iter().filter(|c| c.1 == 0 && c.2 == z).count();
+    assert_eq!(row(0), 11, "the flat bottom spans the box");
+    assert!(
+        row(10) <= 2 && row(10) >= 1,
+        "the top is a point: {}",
+        row(10)
+    );
+    let square = Gen {
+        kind: GeneratorKind::Prism,
+        prism_sides: 4,
+        ..Gen::default()
+    };
+    assert_eq!(generated((0, 0, 0), (5, 6, 7), square).len(), 6 * 7 * 8);
+    let hexagon = Gen {
+        kind: GeneratorKind::Prism,
+        axis: Axis::Z,
+        ..Gen::default()
+    };
+    let cells = generated((0, 0, 0), (12, 12, 3), hexagon);
+    assert!(cells.contains(&(6, 6, 0)) && !cells.contains(&(0, 0, 0)));
+}
+
+#[test]
+fn a_wall_hollows_a_closed_kind_and_open_drops_its_caps() {
+    let solid = Gen {
+        kind: GeneratorKind::Cylinder,
+        axis: Axis::Z,
+        ..Gen::default()
+    };
+    let full = generated((0, 0, 0), (9, 9, 9), solid.clone());
+    let shell = generated(
+        (0, 0, 0),
+        (9, 9, 9),
+        Gen {
+            wall: 1.0,
+            ..solid.clone()
+        },
+    );
+    assert!(shell.is_subset(&full) && shell.len() < full.len());
+    assert!(!shell.contains(&(4, 4, 5)), "the middle is hollow");
+    assert!(
+        shell.contains(&(4, 4, 0)) && shell.contains(&(4, 4, 9)),
+        "capped"
+    );
+    assert!(shell.contains(&(0, 4, 5)), "the side wall");
+    // Watertight: no hollow cell touches the outside by a face.
+    for &(x, y, z) in &full {
+        if shell.contains(&(x, y, z)) {
+            continue;
+        }
+        for n in [
+            (1, 0, 0),
+            (-1, 0, 0),
+            (0, 1, 0),
+            (0, -1, 0),
+            (0, 0, 1),
+            (0, 0, -1),
+        ] {
+            let next = (x + n.0, y + n.1, z + n.2);
+            assert!(full.contains(&next), "{next:?} leaks");
+        }
+    }
+    let pot = generated(
+        (0, 0, 0),
+        (9, 9, 9),
+        Gen {
+            wall: 1.0,
+            open_max: true,
+            ..solid.clone()
+        },
+    );
+    assert!(!pot.contains(&(4, 4, 9)), "open at the top");
+    assert!(
+        pot.contains(&(4, 4, 0)) && pot.contains(&(0, 4, 9)),
+        "base and rim"
+    );
+    let thick = generated(
+        (0, 0, 0),
+        (15, 15, 15),
+        Gen {
+            kind: GeneratorKind::Ellipsoid,
+            wall: 3.0,
+            ..Gen::default()
+        },
+    );
+    // Three cells deep along an axis, from the surface inward.
+    assert!(thick.contains(&(2, 7, 7)) && !thick.contains(&(3, 7, 7)));
+    // A kind that is not closed ignores wall.
+    let tree = Gen {
+        kind: GeneratorKind::Tree,
+        axis: Axis::Z,
+        ..Gen::default()
+    };
+    assert_eq!(
+        generated(
+            (0, 0, 0),
+            (11, 11, 15),
+            Gen {
+                wall: 2.0,
+                ..tree.clone()
+            }
+        ),
+        generated((0, 0, 0), (11, 11, 15), tree)
+    );
 }

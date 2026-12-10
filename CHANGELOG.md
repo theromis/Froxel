@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- Fields of a list argument's items were not checked as a call's arguments
+  are: a `set_palette` entry, an `export_models` model, an `export_variants`
+  variant, or an `add_strand`/`edit_strand` point with a misspelt key (such
+  as `colour` or `vertexColor`) was accepted and the key ignored. They are
+  refused now, naming the field and the item. Unknown top-level arguments of
+  every tool, such as `add_object` `x`, `y`, `z` for `position`, have been
+  refused since 0.4.0.
 - The MCP server's `initialize` instructions were about 15,000 characters,
   and Claude Code keeps only the first 4096, so agents never saw most of
   them. They are now a short summary (under 1,900 characters); the rest is
@@ -34,6 +41,49 @@
 
 ### Added
 
+- `fill_polygon`: a closed 2D outline of `[u, v]` points in the `xy`, `xz`,
+  or `yz` plane, extruded along the remaining axis between two depths, so a
+  gable roof, a sail, a windmill blade, or a ramp is one call instead of a
+  long `set_voxels` list. Cells on the outline and every cell an edge
+  crosses are filled, so a thin outline stays connected; palette 0 cuts,
+  with `mode`, `mirror`, `space`, and `batch` as on the other fills. Rhai
+  `fill_polygon(plane, points, from, to, slot)` and the Inspector's Fill
+  polygon section (with **Outline from selection**, the convex hull of the
+  selected cells) run the same code.
+- `generate` kinds `wedge` (a right-triangle prism: `axis` is its height,
+  `apex` its standing end, `slope` the way it climbs) and `prism` (a regular
+  polygon of `sides`, one side flat, stretched to the box), and `wall` with
+  `open` on the closed kinds (`ellipsoid`, `rounded_box`, `cylinder`, `cone`,
+  `pyramid`, `wedge`, `prism`, `torus`): a shell that many cells thick, with
+  the ends of `axis` that `open` names left uncapped, so a hollow tower,
+  pot, or chimney is one call. The Generator tool has Slope, Sides, Wall,
+  and Open. `tests/fixtures/examples/gabled_cottage.rhai` builds a cottage
+  with them.
+
+- Face UVs: MCP `set_face_uv` (Rhai `set_face_uv`, the Inspector's Face UVs
+  section) gives every exposed face its own `TEXCOORD_0`, x = k / steps for
+  one k in 0..=steps (default 10) and y = 1 - x, for a game shader to read;
+  one that lights a face while a running time is near x makes a model
+  twinkle face by face. k is a hash of the seed, the face's cell, and its
+  direction, so an edit elsewhere keeps every other face's value and a
+  re-export is byte for byte the same. The setting is saved in the `.vox`
+  (`MVFU` chunk) and undone as one step. Vertex-colour exports write it
+  (`export_mesh`, `export_models`, `export_variants`, `froxel run`), one
+  value per quad with `merge`, per mesh with `splitObjects`, and with a
+  skin; `faceUv`, `faceUvSeed`, and `faceUvSteps` override it per export.
+  The palette texture and colour atlas, which use `TEXCOORD_0` for colour,
+  leave it out and say so in the reply.
+
+- Skin: an object's surface covered with irregular bricks of uneven length
+  in staggered rows along a flow axis, each with its own relief, slight
+  tilt, and the colour of the cells under it, for creature bodies that read
+  as built from blocks instead of grid steps. The skin is stored as its
+  settings (the `.vox` keeps them in an `MVSK` chunk) and its bricks are
+  derived from the cells, so edits reshape it; thin parts and `bare` slots
+  keep their cells. The viewport, `preview`, `model_view`, Render, and every
+  export draw the same bricks. MCP `skin`, Rhai `skin` and `clear_skin`, the
+  Skin section, `bake_strands` `skin`, and `inspect_document` lists each
+  object's skin.
 - Bevelled export: `export_mesh` `bevel` (0..0.4 cells) and `bevelMode`
   (`cubes`, every cube rounded with grooves between them; `edges`, only the
   shape's outer edges) write cut cube edges instead of flat faces, with every

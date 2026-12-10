@@ -229,6 +229,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
         render::document(ui, session)
     }),
     ("render::export", render::export),
+    ("render::face_uv", render::face_uv),
     ("render::render", render::render),
     ("render::light", render::light),
     ("render::selection", render::selection),
@@ -249,6 +250,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("stone::trim", stone::trim),
     ("organic::loft", organic::loft),
     ("organic::blend", organic::blend),
+    ("organic::polygon", organic::polygon),
     ("organic::deform", organic::deform),
     ("silhouette::measure", silhouette::measure),
     ("silhouette::pixelate", silhouette::pixelate),
@@ -264,6 +266,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("edit::recolor", edit::recolor),
     ("edit::clear", edit::clear),
     ("edit::strands", edit::strands),
+    ("edit::skin", edit::skin),
     ("edit::intersect", edit::intersect),
     ("edit::stroke", edit::stroke),
     ("edit::plates", edit::plates),
@@ -552,7 +555,9 @@ pub(super) fn slider_value(session: &Session, target: SliderTarget) -> f32 {
         | SliderTarget::ConiferTrunk
         | SliderTarget::ConiferCrown
         | SliderTarget::ConiferNeedle
-        | SliderTarget::ConiferSeed => session.op_slider_value(target),
+        | SliderTarget::ConiferSeed
+        | SliderTarget::PrismSides
+        | SliderTarget::GenWall => session.op_slider_value(target),
         SliderTarget::BrushSize => session.brush_size as f32,
         SliderTarget::FoliageSeed => session.foliage_seed as f32,
         SliderTarget::FoliageDensity => session.foliage_density,

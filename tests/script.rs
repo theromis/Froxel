@@ -731,6 +731,37 @@ fn the_hollow_log_is_hollow_snapped_and_rooted() {
 }
 
 #[test]
+fn the_gabled_cottage_is_hollow_roofed_and_chimneyed() {
+    let mut session = Session::new();
+    session.replace_empty();
+    session
+        .set_script(0, include_str!("fixtures/examples/gabled_cottage.rhai"))
+        .unwrap();
+    session.regenerate_script(0).unwrap();
+    let house = cells_of(&session);
+    // Defaults: 17 wide (x 0..16), 14 deep (y 0..13), walls 8 high.
+    assert!(!house.contains_key(&(8, 6, 4)), "the body is hollow");
+    assert_eq!(house.get(&(0, 6, 4)), Some(&2), "a side wall");
+    // The ridge, two cells thick, runs past both gable ends.
+    assert_eq!(house.get(&(8, -1, 18)), Some(&3));
+    assert_eq!(house.get(&(8, 14, 17)), Some(&3));
+    assert_eq!(house.get(&(8, 0, 12)), Some(&2), "a gable wall");
+    assert!(!house.contains_key(&(8, 0, 1)), "the door");
+    assert_eq!(
+        house.get(&(8, -1, 5)),
+        Some(&4),
+        "the porch roof's tall side"
+    );
+    // The chimney is a shell, open at the top.
+    let chimney_top = 8 + 8 + 3;
+    assert!(house.get(&(10, 9, chimney_top)) == Some(&5));
+    assert!(
+        !house.contains_key(&(12, 9, chimney_top)),
+        "open at the top"
+    );
+}
+
+#[test]
 fn the_fallen_tree_has_a_root_flare_a_forked_limb_and_lumps() {
     let mut session = Session::new();
     session.replace_empty();
@@ -1646,6 +1677,8 @@ fn every_binding_is_declared_against_its_tool_schema() {
         super::document::BINDINGS,
         super::markers::BINDINGS,
         super::import::BINDINGS,
+        super::strands::BINDINGS,
+        super::skin::BINDINGS,
     ]
     .concat();
     assert!(all.len() >= 45, "only {} bindings", all.len());
@@ -1741,6 +1774,49 @@ fn generate_builds_what_the_mcp_tool_builds() {
     // A misspelt option is refused, naming the function.
     let error = run_cells(r#"generate(0, 0, 0, 3, 3, 3, "tree", #{depht: 2});"#).unwrap_err();
     assert!(error.contains("depht"), "{error}");
+}
+
+#[test]
+fn fill_polygon_and_the_new_generators_build_what_mcp_builds() {
+    use serde_json::json;
+    let script = run_cells(
+        r#"
+        fill_polygon("xz", [[0, 0], [15, 0], [8, 7], [7, 7]], 0, 11, 3);
+        fill_polygon("yz", [[20, 0], [20, 12], [28, 1]], 30, 30, 4, #{mirror: #{axis: "x", at: 40}});
+        generate(0, 20, 0, 9, 29, 9, "wedge", #{axis: "z", slope: "-x", palette: 5});
+        generate(20, 20, 0, 31, 31, 13, "prism", #{axis: "z", sides: 5, wall: 1, open: "max"});
+        generate(40, 0, 0, 55, 15, 15, "ellipsoid", #{wall: 2, mode: "empty"});
+        "#,
+    )
+    .unwrap();
+    let mcp = mcp_cells(&[
+        (
+            "voxel.polygon",
+            json!({"plane": "xz", "points": [[0, 0], [15, 0], [8, 7], [7, 7]], "from": 0, "to": 11, "palette": 3}),
+        ),
+        (
+            "voxel.polygon",
+            json!({"plane": "yz", "points": [[20, 0], [20, 12], [28, 1]], "from": 30, "to": 30, "palette": 4, "mirror": {"axis": "x", "at": 40}}),
+        ),
+        (
+            "voxel.generate",
+            json!({"x0": 0, "y0": 20, "z0": 0, "x1": 9, "y1": 29, "z1": 9, "kind": "wedge", "axis": "z", "slope": "-x", "palette": 5}),
+        ),
+        (
+            "voxel.generate",
+            json!({"x0": 20, "y0": 20, "z0": 0, "x1": 31, "y1": 31, "z1": 13, "kind": "prism", "axis": "z", "sides": 5, "wall": 1, "open": "max"}),
+        ),
+        (
+            "voxel.generate",
+            json!({"x0": 40, "y0": 0, "z0": 0, "x1": 55, "y1": 15, "z1": 15, "kind": "ellipsoid", "wall": 2, "mode": "empty"}),
+        ),
+    ]);
+    assert!(script.len() > 1500, "only {} cells", script.len());
+    assert_eq!(script, mcp);
+    assert_eq!(script.get(&(49, 20, 1)), Some(&4), "the mirrored sail");
+    let error =
+        run_cells(r#"generate(0, 0, 0, 7, 7, 7, "wedge", #{axis: "z", slope: "z"});"#).unwrap_err();
+    assert!(error.contains("slope must run across axis"), "{error}");
 }
 
 #[test]

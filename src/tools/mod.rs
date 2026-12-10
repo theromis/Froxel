@@ -33,6 +33,7 @@ mod paint_views;
 mod pixelate;
 mod planks;
 mod plates;
+mod polygon;
 mod project;
 mod radial;
 mod reduce;
@@ -43,6 +44,7 @@ mod sculpt;
 mod shapes;
 mod sheet_measure;
 mod silhouette;
+mod skin;
 mod strand;
 mod stroke;
 mod surface;
@@ -97,6 +99,7 @@ pub use plates::{
     shell_plates, PlateLayout, PlateSlots, PlateSpec, MAX_PLATES_PER_RING, MAX_PLATE_DEPTH,
     MAX_SEAM_WIDTH,
 };
+pub use polygon::{convex_hull, polygon_cells, PolygonPlane, PolygonSpec};
 pub use project::{project_paint, PaintSpec, Toward, MAX_PAINT_DEPTH};
 pub use radial::{
     radial_relief, RadialKind, RadialSpec, RecessEnds, RecessProfile, Tone, MAX_RECESSES,
@@ -121,9 +124,10 @@ pub use silhouette::{
     carve_from_views, mask_from_rgba, mask_from_rows, Background, CarveSpec, Colour, Crop, Ink,
     Mask, Scale, Side, View, MAX_CARVE_PASSES,
 };
+pub use skin::{skin_boxes, Skin, SkinAxis};
 pub use strand::{
-    check_object as check_strands, object_boxes as strand_object_boxes, ray_box, strand_cells,
-    Strand, StrandBox, StrandPattern, StrandPoint, MAX_STRANDS, MAX_STRAND_POINTS,
+    box_cells, check_object as check_strands, object_boxes as strand_object_boxes, ray_box,
+    strand_cells, Strand, StrandBox, StrandPattern, StrandPoint, MAX_STRANDS, MAX_STRAND_POINTS,
 };
 pub use stroke::{
     surface_stroke, StrokeSpec, MAX_STROKE_DEPTH, MAX_STROKE_REACH, MAX_STROKE_WIDTH,

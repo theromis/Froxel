@@ -16,6 +16,7 @@ mod import;
 mod markers;
 mod organic;
 mod silhouette;
+mod skin;
 mod space;
 mod stone;
 mod strands;
@@ -35,6 +36,7 @@ pub(crate) use silhouette::{
     decal_writes, fit_writes, hull_writes, optimize_writes, orient_writes, paint_writes,
     pixelate_writes, session_palette, views_paint_writes,
 };
+pub(crate) use skin::{skin_arg, skin_json};
 pub(crate) use space::{is_world, space_prop, to_local, to_world_reply};
 pub(crate) use stone::{cavity_writes, radial_writes, stone_writes, ShadedWrites, Stone};
 pub(crate) use strands::{
@@ -680,6 +682,26 @@ pub(crate) fn preview_lighting(
     crate::lighting::Presets::load(presets)?.resolve(given)
 }
 
+/// The `export_mesh` options [`mesh_options`] reads: what `preview`
+/// `export` and an `export_models` model take beside their own keys.
+pub(crate) const MESH_OPTION_KEYS: [&str; 15] = [
+    "bevel",
+    "bevelMode",
+    "merge",
+    "vertexColors",
+    "exportHidden",
+    "splitObjects",
+    "colorAtlas",
+    "aoStrength",
+    "aoRadius",
+    "aoTarget",
+    "bake",
+    "gameView",
+    "faceUv",
+    "faceUvSeed",
+    "faceUvSteps",
+];
+
 /// MCP `preview` `export`: the export options its counts use, as
 /// `export_mesh` takes them (all off when absent), or false for no counts.
 pub(crate) fn preview_export(params: &Value) -> Result<Option<crate::export::MeshExport>, String> {
@@ -687,20 +709,7 @@ pub(crate) fn preview_export(params: &Value) -> Result<Option<crate::export::Mes
         None | Some(Value::Null) | Some(Value::Bool(true)) => Ok(Some(mesh_options(&json!({}))?)),
         Some(Value::Bool(false)) => Ok(None),
         Some(options @ Value::Object(map)) => {
-            const KEYS: [&str; 12] = [
-                "bevel",
-                "bevelMode",
-                "merge",
-                "vertexColors",
-                "exportHidden",
-                "splitObjects",
-                "colorAtlas",
-                "aoStrength",
-                "aoRadius",
-                "aoTarget",
-                "bake",
-                "gameView",
-            ];
+            const KEYS: [&str; 15] = MESH_OPTION_KEYS;
             if let Some(key) = map.keys().find(|key| !KEYS.contains(&key.as_str())) {
                 return Err(format!(
                     "export takes the export_mesh options {}, not `{key}`",
@@ -1089,6 +1098,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "voxel.rounded" => sculpt_fill(session, &params, Sculpt::RoundedBox),
         "voxel.tube" => sculpt_fill(session, &params, Sculpt::Tube),
         "voxel.generate" => sculpt_fill(session, &params, Sculpt::Generate),
+        "voxel.polygon" => sculpt_fill(session, &params, Sculpt::Polygon),
         "voxel.carve" => carve(session, &params),
         "voxel.recolor" => edit::recolor(session, &params),
         "voxel.surface_stroke" => edit::surface_stroke(session, &params),
@@ -1138,6 +1148,25 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                 .map(|(x, y, z, palette)| json!({"x": x, "y": y, "z": z, "palette": palette}))
                 .collect();
             Ok(json!({"cells": cells}))
+        }
+        "face_uv.set" => {
+            let face_uv = if opt_bool(&params, "off")?.unwrap_or(false) {
+                None
+            } else {
+                let whole = |key: &str| {
+                    params
+                        .get(key)
+                        .and_then(Value::as_u64)
+                        .and_then(|value| u32::try_from(value).ok())
+                        .ok_or_else(|| format!("{key} must be a whole number"))
+                };
+                Some(crate::export::face_uv::FaceUv {
+                    seed: whole("seed")?,
+                    steps: whole("steps")?,
+                })
+            };
+            let changed = session.set_face_uv(face_uv);
+            Ok(json!({"changed": changed, "faceUv": face_uv_json(session.face_uv)}))
         }
         "palette.set" => {
             let slots = palette_slots(&params)?;
@@ -1356,6 +1385,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "strand.remove" => strands::remove_strand(session, &params),
         "strand.list" => strands::list_strands(session, &params),
         "strand.bake" => strands::bake_strands(session, &params),
+        "skin.set" => skin::set_skin(session, &params),
         "object.mirror" => {
             let index = req_i32(&params, "index")?;
             if index < 0 {
@@ -1549,6 +1579,9 @@ fn export_mesh(session: &Session, params: &Value) -> Result<Value, String> {
         if let Some(bake) = &options.bake {
             reply["bake"] = bake.json();
         }
+        if let Some(face_uv) = crate::export::face_uv_reply(session, &options) {
+            reply["faceUv"] = face_uv;
+        }
         state_scene_shift(session, &mut reply);
         reply
     })
@@ -1669,9 +1702,12 @@ fn export_destination_key(path: &Path) -> Result<String, String> {
 }
 
 fn export_model(session: &Session, model: &Value, full: bool) -> Result<Value, String> {
-    if !model.is_object() {
+    let Some(map) = model.as_object() else {
         return Err("each model must be an object".into());
-    }
+    };
+    let mut keys = vec!["path", "source"];
+    keys.extend(MESH_OPTION_KEYS);
+    crate::ops::check_item_keys("the model", map, &keys)?;
     let path = req_str(model, "path")?;
     let options = mesh_options(model)?;
     let source = opt_str(model, "source")?;
@@ -1716,6 +1752,9 @@ fn finish_export(
     if let Some(source) = source {
         body["source"] = json!(source);
     }
+    if let Some(face_uv) = crate::export::face_uv_reply(session, options) {
+        body["faceUv"] = face_uv;
+    }
     state_scene_shift(session, &mut body);
     Ok(body)
 }
@@ -1759,7 +1798,37 @@ pub fn mesh_params(options: &crate::export::MeshExport) -> Value {
     if let Some(view) = &options.game_view {
         params["gameView"] = view.json();
     }
+    if let Some(on) = options.face_uv.on {
+        params["faceUv"] = json!(on);
+    }
+    if let Some(seed) = options.face_uv.seed {
+        params["faceUvSeed"] = json!(seed);
+    }
+    if let Some(steps) = options.face_uv.steps {
+        params["faceUvSteps"] = json!(steps);
+    }
     params
+}
+
+/// The export override of the document's face UVs: `face_uv`,
+/// `faceUvSeed`, and `faceUvSteps`, each left out to keep the document's.
+fn face_uv_option(params: &Value) -> Result<crate::export::FaceUvExport, String> {
+    use crate::export::face_uv::MAX_STEPS;
+    let whole = |key: &str, min: u64, max: u64| -> Result<Option<u32>, String> {
+        match params.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(value) => value
+                .as_u64()
+                .filter(|value| (min..=max).contains(value))
+                .map(|value| Some(value as u32))
+                .ok_or_else(|| format!("{key} must be a whole number from {min} to {max}")),
+        }
+    };
+    Ok(crate::export::FaceUvExport {
+        on: opt_bool(params, "faceUv")?,
+        seed: whole("faceUvSeed", 0, u32::MAX as u64)?,
+        steps: whole("faceUvSteps", 1, MAX_STEPS as u64)?,
+    })
 }
 
 pub(crate) fn mesh_options(params: &Value) -> Result<crate::export::MeshExport, String> {
@@ -1795,6 +1864,7 @@ pub(crate) fn mesh_options(params: &Value) -> Result<crate::export::MeshExport, 
         bake: crate::export::bake::Bake::parse(params.get("bake"))?,
         game_view: crate::export::view::View::parse(params.get("gameView"))?,
         bevel: bevel_option(params)?,
+        face_uv: face_uv_option(params)?,
     })
 }
 
@@ -1874,6 +1944,8 @@ fn inspect(session: &Session, params: &Value) -> Result<Value, String> {
                 "position": [object.translation.0, object.translation.1, object.translation.2],
                 "translation": [object.translation.0, object.translation.1, object.translation.2],
                 "bone": object.bone,
+                "skin": object.skin.as_ref().map(skin_json),
+                "bricks": if object.skin.is_some() { session.skin_boxes(index).len() } else { 0 },
             })
         })
         .collect();
@@ -1896,10 +1968,19 @@ fn inspect(session: &Session, params: &Value) -> Result<Value, String> {
         "bones": bone_rows(session),
         "palette": palette_rows(session, full_palette),
         "motion": motion_rows(session),
+        "faceUv": face_uv_json(session.face_uv),
         "markers": session.markers_json(),
     });
     state_scene_shift(session, &mut reply);
     Ok(reply)
+}
+
+/// The document's face UVs as `set_face_uv` takes them, or null when off.
+pub(crate) fn face_uv_json(face_uv: Option<crate::export::face_uv::FaceUv>) -> Value {
+    match face_uv {
+        Some(face_uv) => json!({"seed": face_uv.seed, "steps": face_uv.steps}),
+        None => Value::Null,
+    }
 }
 
 /// Palette colours keyed by index: the slots some cell uses, or every slot.
@@ -2139,6 +2220,8 @@ pub(crate) enum Sculpt {
     Tube,
     /// MCP `generate`: the editor's Generator tool.
     Generate,
+    /// MCP `fill_polygon`: an outline extruded along an axis.
+    Polygon,
 }
 
 fn sculpt_fill(session: &mut Session, params: &Value, sculpt: Sculpt) -> Result<Value, String> {
@@ -2231,7 +2314,36 @@ fn sculpt_cells(params: &Value, sculpt: Sculpt) -> Result<Vec<Cell>, String> {
             .into_iter()
             .map(|(cell, _)| cell)
             .collect()),
+        Sculpt::Polygon => crate::tools::polygon_cells(&polygon_spec(params)?),
     }
+}
+
+/// [`crate::tools::PolygonSpec`] from `fill_polygon`'s arguments.
+pub(crate) fn polygon_spec(params: &Value) -> Result<crate::tools::PolygonSpec, String> {
+    let plane = params.get("plane").and_then(Value::as_str).unwrap_or("xz");
+    let plane = crate::tools::PolygonPlane::from_key(plane)
+        .ok_or_else(|| format!("plane must be xy, xz, or yz, not `{plane}`"))?;
+    let items = params
+        .get("points")
+        .and_then(Value::as_array)
+        .ok_or("points is required: a list of [u, v] points in the plane")?;
+    let mut points = Vec::with_capacity(items.len());
+    for (index, item) in items.iter().enumerate() {
+        let pair = item
+            .as_array()
+            .filter(|pair| pair.len() == 2)
+            .and_then(|pair| Some([pair[0].as_f64()?, pair[1].as_f64()?]))
+            .ok_or_else(|| format!("points[{index}] must be [u, v], two numbers in the plane"))?;
+        points.push(pair);
+    }
+    let from = req_i32(params, "from")?;
+    let to = req_i32(params, "to")?;
+    Ok(crate::tools::PolygonSpec {
+        plane,
+        points,
+        from,
+        to,
+    })
 }
 
 /// The cells and slots MCP `generate` fills, from its arguments (filled in
@@ -2255,7 +2367,8 @@ fn generator(params: &Value) -> Result<crate::tools::Gen, String> {
     use crate::state::{Axis, GeneratorKind};
     let kind = params.get("kind").and_then(Value::as_str).unwrap_or("");
     let kind = GeneratorKind::from_key(kind).ok_or_else(|| {
-        format!("kind must be one of ellipsoid, rounded_box, cylinder, cone, pyramid, torus, perlin, tree, helix, conifer, not `{kind}`")
+        let kinds: Vec<&str> = GeneratorKind::ALL.iter().map(|kind| kind.key()).collect();
+        format!("kind must be one of {}, not `{kind}`", kinds.join(", "))
     })?;
     // A key left out takes its schema default, as remote::apply fills it.
     let number = |key: &str| -> Result<f32, String> {
@@ -2290,7 +2403,56 @@ fn generator(params: &Value) -> Result<crate::tools::Gen, String> {
         other => return Err(format!("apex must be min or max, not `{other}`")),
     };
     let seed = int("seed")? as u32;
+    let slope = match params.get("slope") {
+        None | Some(Value::Null) => None,
+        Some(value) => {
+            let text = value.as_str().unwrap_or("");
+            let (up, name) = match text.strip_prefix('-') {
+                Some(rest) => (false, rest),
+                None => (true, text.strip_prefix('+').unwrap_or(text)),
+            };
+            let side = match name {
+                "x" => 0,
+                "y" => 1,
+                "z" => 2,
+                _ => {
+                    return Err(format!(
+                        "slope must be +x, -x, +y, -y, +z, or -z, not `{text}`"
+                    ))
+                }
+            };
+            Some((side, up))
+        }
+    };
+    let axis_index = match axis {
+        Axis::X => 0,
+        Axis::Y => 1,
+        Axis::Z => 2,
+    };
+    if kind == GeneratorKind::Wedge && slope.is_some_and(|(side, _)| side == axis_index) {
+        return Err("wedge: slope must run across axis, not along it".into());
+    }
+    let (open_min, open_max) = match params.get("open").and_then(Value::as_str).unwrap_or("none") {
+        "none" => (false, false),
+        "min" => (true, false),
+        "max" => (false, true),
+        "both" => (true, true),
+        other => {
+            return Err(format!(
+                "open must be none, min, max, or both, not `{other}`"
+            ))
+        }
+    };
+    let wall = number("wall")?;
+    if !wall.is_finite() || wall < 0.0 {
+        return Err(format!("wall must be at least 0, not {wall}"));
+    }
     Ok(crate::tools::Gen {
+        slope,
+        prism_sides: int("sides")? as i32,
+        wall,
+        open_min,
+        open_max,
         kind,
         axis,
         apex_at_max,
@@ -3032,7 +3194,11 @@ fn palette_slots(params: &Value) -> Result<Vec<crate::state::PaletteChange>, Str
         return Err("too many palette entries (limit 256)".into());
     }
     let mut slots = Vec::with_capacity(entries.len());
-    for entry in entries {
+    let keys = crate::ops::tool_keys("set_palette", &["entries"]);
+    for (n, entry) in entries.iter().enumerate() {
+        if let Some(map) = entry.as_object() {
+            crate::ops::check_item_keys(&format!("set_palette entry {n}"), map, &keys)?;
+        }
         slots.push(one_slot(entry)?);
     }
     Ok(slots)

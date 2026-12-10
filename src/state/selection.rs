@@ -270,7 +270,12 @@ impl Session {
     }
 
     pub(super) fn paste_origin(&self, clip: &VoxelClipboard) -> Cell {
-        match self.hover {
+        // The ground under the pointer (`ground_pick`) is not a surface to
+        // paste onto.
+        let hover = self
+            .hover
+            .filter(|hit| !is_ground_hit(&self.active().cells, *hit));
+        match hover {
             Some(hit) => (
                 hit.cell.0 + hit.normal.0,
                 hit.cell.1 + hit.normal.1,

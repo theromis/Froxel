@@ -525,8 +525,16 @@ Windows reaches four channels besides the release zips. Each publish step is
 skipped, with a notice, until its secret is set. The Partner Center app exists
 (Store ID `9NZZHD2J1JJZ`, identity `RomanVasilyev.Froxel`, set in the
 `MSSTORE_*` variables) and its first submission, 0.3.4-rc.2, went to
-certification by hand on 2026-11-20; the Partner Center API secrets, winget,
-and Chocolatey are not set up yet.
+certification by hand on 2026-11-20. The Partner Center API works through
+the Entra app "Lonje Store Submission" (Manager role, shared by all of
+Lonje's apps; its secret expires 2028-12-09): `tools/msstore_submit.py
+--status` shows the app's submissions from this machine, with the key in
+`secrets/microsoft/partner-center.json`; `tools/msstore_submit.py
+<package> [--notes ...]` puts a package into a draft submission and
+`--commit` sends it to certification, only on the user's yes. The same
+key is in the `PARTNER_CENTER_*` secrets of this repository (2026-12-09),
+so the `Microsoft Store` job runs. Winget and
+Chocolatey are not set up yet.
 
 | Channel | Made by | Published by | Prereleases |
 |---|---|---|---|
@@ -638,8 +646,10 @@ later ones are merged by their bots once validation passes.
 Set up on 2026-11-20: a classic token of `theromis` with `public_repo`,
 expiring 2027-11-20 (renew it then; a copy is in `secrets/microsoft`). The
 first pull request, for 0.3.4 (microsoft/winget-pkgs#485518), was closed in
-favour of the 0.3.5 one, microsoft/winget-pkgs#485839, so the new package has
-one pull request in review. 0.4.0 is microsoft/winget-pkgs#489695.
+favour of the 0.3.5 one, microsoft/winget-pkgs#485839, and that one on
+2026-11-30 in favour of 0.4.0, microsoft/winget-pkgs#489695, so the new
+package has one pull request in review. Until it is merged, close the older
+pull request when a release opens a new one.
 
 Rules for the fork, [theromis/winget-pkgs](https://github.com/theromis/winget-pkgs):
 
@@ -694,6 +704,8 @@ While the package's first version is still in moderation, a push of a newer
 one is refused with `403 (Forbidden)` (0.4.0 on 2026-11-26, with 0.3.4 not yet
 approved). It is not the API key. After the first version is approved,
 publish the release's package again with `-f channel=chocolatey` (above).
+0.3.4 was approved on 2026-11-30, and 0.4.0 was pushed that day by rerunning
+the failed Chocolatey job of its run; 0.3.5 was skipped.
 
 ## Registries
 

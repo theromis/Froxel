@@ -232,6 +232,32 @@ pub(super) fn flood_same(cells: &HashMap<Cell, u8>, seed: Cell, slot: u8) -> Has
     out
 }
 
+/// The ground under an object: a ray that misses every voxel lands on the
+/// object's local z = 0 plane (the ray is already local), as a hit on the
+/// empty cell just below it with an up-pointing normal, so Add places the
+/// voxel at z = 0. Only rays coming from above are caught.
+pub(super) fn ground_hit(origin: Vec3, dir: Vec3) -> Option<Hit> {
+    if dir.z >= -1e-6 {
+        return None;
+    }
+    let point = intersect_plane(
+        origin,
+        dir,
+        Vec3::new(0.0, 0.0, 0.0),
+        Vec3::new(0.0, 0.0, 1.0),
+    )?;
+    Some(Hit {
+        cell: (point.x.floor() as i32, point.y.floor() as i32, -1),
+        normal: (0, 0, 1),
+    })
+}
+
+/// Whether `hit` is a [`ground_hit`]: the empty cell below z = 0 with an
+/// up-pointing normal. `raycast` only returns occupied cells.
+pub(super) fn is_ground_hit(cells: &HashMap<Cell, u8>, hit: Hit) -> bool {
+    hit.cell.2 == -1 && hit.normal == (0, 0, 1) && !cells.contains_key(&hit.cell)
+}
+
 pub(super) fn intersect_plane(origin: Vec3, dir: Vec3, point: Vec3, normal: Vec3) -> Option<Vec3> {
     let dir = dir.normalize_or_zero();
     let denom = normal.dot(dir);

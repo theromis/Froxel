@@ -233,6 +233,8 @@ pub enum GeneratorKind {
     Cylinder,
     Cone,
     Pyramid,
+    Wedge,
+    Prism,
     Torus,
     Perlin,
     Tree,
@@ -242,12 +244,14 @@ pub enum GeneratorKind {
 
 impl GeneratorKind {
     /// Every generator, in the panel's order.
-    pub const ALL: [GeneratorKind; 10] = [
+    pub const ALL: [GeneratorKind; 12] = [
         GeneratorKind::Ellipsoid,
         GeneratorKind::RoundedBox,
         GeneratorKind::Cylinder,
         GeneratorKind::Cone,
         GeneratorKind::Pyramid,
+        GeneratorKind::Wedge,
+        GeneratorKind::Prism,
         GeneratorKind::Torus,
         GeneratorKind::Perlin,
         GeneratorKind::Tree,
@@ -263,6 +267,8 @@ impl GeneratorKind {
             GeneratorKind::Cylinder => "cylinder",
             GeneratorKind::Cone => "cone",
             GeneratorKind::Pyramid => "pyramid",
+            GeneratorKind::Wedge => "wedge",
+            GeneratorKind::Prism => "prism",
             GeneratorKind::Torus => "torus",
             GeneratorKind::Perlin => "perlin",
             GeneratorKind::Tree => "tree",
@@ -276,6 +282,17 @@ impl GeneratorKind {
         Self::ALL.into_iter().find(|kind| kind.key() == key)
     }
 
+    /// A closed solid, which `wall` can hollow into a shell.
+    pub fn is_closed(self) -> bool {
+        !matches!(
+            self,
+            GeneratorKind::Perlin
+                | GeneratorKind::Tree
+                | GeneratorKind::Helix
+                | GeneratorKind::Conifer
+        )
+    }
+
     pub fn name(self) -> &'static str {
         match self {
             GeneratorKind::Ellipsoid => "Ellipsoid",
@@ -283,6 +300,8 @@ impl GeneratorKind {
             GeneratorKind::Cylinder => "Cylinder",
             GeneratorKind::Cone => "Cone",
             GeneratorKind::Pyramid => "Pyramid",
+            GeneratorKind::Wedge => "Wedge",
+            GeneratorKind::Prism => "Prism",
             GeneratorKind::Torus => "Torus",
             GeneratorKind::Perlin => "Perlin",
             GeneratorKind::Tree => "Tree",
@@ -572,6 +591,9 @@ pub struct Volume {
     /// Chains of turned cubes along curves (`tools/strand.rs`), in local
     /// cell coordinates. Drawn, traced, and exported as boxes, never as cells.
     pub strands: Vec<crate::tools::Strand>,
+    /// Irregular bricks over the surface (`tools/skin.rs`), derived from the
+    /// cells; drawn, traced, and exported with the strand boxes.
+    pub skin: Option<crate::tools::Skin>,
 }
 
 /// Where a loaded object sits in the `.vox` graph.
@@ -724,6 +746,8 @@ pub enum SliderTarget {
     ConiferCrown,
     ConiferNeedle,
     ConiferSeed,
+    PrismSides,
+    GenWall,
     MaxSamples,
     Aperture,
     FocusDistance,
@@ -794,6 +818,8 @@ impl SliderTarget {
             SliderTarget::ConiferCrown => "slider.conifer-crown",
             SliderTarget::ConiferNeedle => "slider.conifer-needle",
             SliderTarget::ConiferSeed => "slider.conifer-seed",
+            SliderTarget::PrismSides => "slider.prism-sides",
+            SliderTarget::GenWall => "slider.generator-wall",
             SliderTarget::MaxSamples => "slider.samples",
             SliderTarget::Aperture => "slider.aperture",
             SliderTarget::FocusDistance => "slider.focus",
@@ -908,6 +934,7 @@ pub(super) struct Snapshot {
     pose: crate::rig::Pose,
     clips: Vec<Clip>,
     markers: Vec<Marker>,
+    face_uv: Option<crate::export::face_uv::FaceUv>,
 }
 
 #[derive(Clone)]
@@ -962,6 +989,9 @@ pub struct Session {
     pub tube_chain: bool,
     /// The Strand tool's points being placed and its selection.
     pub strand_tool: strand_tool::StrandTool,
+    /// Each skinned object's bricks, kept until its cells, translation, or
+    /// skin change (`Session::skin_boxes`).
+    pub skin_cache: strands::SkinCache,
     /// Tube tool: the second slot of a `pattern`, with the active slot.
     pub tube_second: i32,
     /// The chain so far, the cells before it, and the cells after its last
@@ -1047,6 +1077,9 @@ pub struct Session {
     /// Named points, collision boxes, and connectors for a game. Saved in the
     /// `MVMK` chunk and exported as glTF nodes.
     pub markers: Vec<Marker>,
+    /// Face UVs: a `TEXCOORD_0` step on every exposed face of a
+    /// vertex-colour export (MCP `set_face_uv`, the `MVFU` chunk).
+    pub face_uv: Option<crate::export::face_uv::FaceUv>,
     /// Bone highlighted in the viewport. Not part of undo.
     pub selected_bone: Option<usize>,
     /// Parallel rays. A still sets it for one frame; MCP `set_view` sets it
@@ -1188,7 +1221,7 @@ pub(crate) use markers::replace_collision_markers;
 pub use markers::{
     cell_box, check_direction, check_marker_name, check_point, Marker, MarkerKind, MAX_MARKERS,
 };
-pub use organic::{OrganicPanels, SculptBrush, DEFORM_OPS, SCULPT_OPS};
+pub use organic::{OrganicPanels, SculptBrush, DEFORM_OPS, POLYGON_PLANES, SCULPT_OPS};
 pub use silhouette::{BackgroundField, SilhouettePanels, CAMERAS, SIDES};
 pub use stone::{
     Plant, StonePanels, BARK_ALONG, DIRECTIONS, FACINGS, RADIAL_AXES, RADIAL_ENDS, RADIAL_KINDS,

@@ -225,6 +225,8 @@ impl SliderTarget {
             SliderTarget::ConiferCrown => ("generate", "crown"),
             SliderTarget::ConiferNeedle => ("generate", "needle"),
             SliderTarget::ConiferSeed => ("generate", "seed"),
+            SliderTarget::PrismSides => ("generate", "sides"),
+            SliderTarget::GenWall => ("generate", "wall"),
             _ => return None,
         })
     }

@@ -1,4 +1,5 @@
-//! Volume generators: noise, trees, and conifers.
+//! Volume generators: solids fitted to a box (with an optional hollow
+//! `wall`), noise, trees, and conifers.
 
 use std::collections::HashMap;
 
@@ -6,6 +7,7 @@ use crate::state::{Axis, Cell, GeneratorKind};
 
 use super::*;
 
+#[derive(Clone)]
 pub struct Gen {
     pub kind: GeneratorKind,
     pub axis: Axis,
@@ -35,6 +37,18 @@ pub struct Gen {
     pub conifer_crown: f32,
     pub conifer_needle: i32,
     pub conifer_seed: u32,
+    /// wedge: the axis across `axis` the slope climbs along, and whether it
+    /// climbs toward that axis's max. `None` is the first axis across
+    /// `axis`, toward its max.
+    pub slope: Option<(usize, bool)>,
+    /// prism: sides of the regular polygon, 3..=64.
+    pub prism_sides: i32,
+    /// Closed kinds: shell thickness in cells; 0 is solid.
+    pub wall: f32,
+    /// With `wall`: leave the box faces at the min and max ends of `axis`
+    /// open (no cap).
+    pub open_min: bool,
+    pub open_max: bool,
 }
 
 impl Default for Gen {
@@ -68,6 +82,11 @@ impl Default for Gen {
             conifer_crown: 0.5,
             conifer_needle: 1,
             conifer_seed: 1,
+            slope: None,
+            prism_sides: 6,
+            wall: 0.0,
+            open_min: false,
+            open_max: false,
         }
     }
 }
@@ -87,17 +106,184 @@ pub fn generate(min: Cell, max: Cell, gen: &Gen) -> Vec<(Cell, u8)> {
     if nx as i64 * ny as i64 * nz as i64 > MAX_GENERATOR_CELLS {
         return Vec::new();
     }
+    let prism = (gen.kind == GeneratorKind::Prism).then(|| Prism::new(gen.prism_sides));
     let mut out = Vec::new();
     for z in min.2..=max.2 {
         for y in min.1..=max.1 {
             for x in min.0..=max.0 {
-                if let Some(slot) = gen_cell((x, y, z), min, max, gen) {
+                if let Some(slot) = gen_cell((x, y, z), min, max, gen, prism.as_ref()) {
                     out.push(((x, y, z), slot));
                 }
             }
         }
     }
+    if gen.wall > 0.0 && gen.kind.is_closed() {
+        let axis = match gen.axis {
+            Axis::X => 0,
+            Axis::Y => 1,
+            Axis::Z => 2,
+        };
+        out = shell(out, min, max, gen.wall, axis, [gen.open_min, gen.open_max]);
+    }
     out
+}
+
+/// The cells of a solid within `wall` cells of its outside: the solid's
+/// cells whose centre is at most `wall` from the centre of a cell outside
+/// it, the box's surroundings counting as outside except past the faces at
+/// the `open` ends (min, max) of `axis`, so those ends get no cap. A
+/// Euclidean distance transform over the box, so a thick wall is as thick
+/// on a diagonal as along an axis.
+fn shell(
+    cells: Vec<(Cell, u8)>,
+    min: Cell,
+    max: Cell,
+    wall: f32,
+    axis: usize,
+    open: [bool; 2],
+) -> Vec<(Cell, u8)> {
+    // One padding cell on every side.
+    let n = [
+        (max.0 - min.0 + 3) as usize,
+        (max.1 - min.1 + 3) as usize,
+        (max.2 - min.2 + 3) as usize,
+    ];
+    let index = |i: [usize; 3]| (i[2] * n[1] + i[1]) * n[0] + i[0];
+    let at = |cell: Cell| {
+        [
+            (cell.0 - min.0 + 1) as usize,
+            (cell.1 - min.1 + 1) as usize,
+            (cell.2 - min.2 + 1) as usize,
+        ]
+    };
+    // Far beyond any squared distance in a box, and exact in f64 with q^2 added.
+    const FAR: f64 = 1.0e7;
+    // Squared distance to the nearest outside cell: 0 outside, far inside.
+    let mut dist = vec![0.0_f64; n[0] * n[1] * n[2]];
+    for (cell, _) in &cells {
+        dist[index(at(*cell))] = FAR;
+    }
+    // Past an open end, within the box's other extent, is not outside.
+    let (u, v) = plane_axes(axis as i32);
+    for (end, layer) in [(open[0], 0), (open[1], n[axis] - 1)] {
+        if !end {
+            continue;
+        }
+        for a in 1..n[u] - 1 {
+            for b in 1..n[v] - 1 {
+                let mut i = [0usize; 3];
+                i[axis] = layer;
+                i[u] = a;
+                i[v] = b;
+                dist[index(i)] = FAR;
+            }
+        }
+    }
+    let mut line = Vec::new();
+    let mut out_line = Vec::new();
+    for along in 0..3 {
+        let (a, b) = plane_axes(along as i32);
+        line.resize(n[along], 0.0);
+        out_line.resize(n[along], 0.0);
+        for i in 0..n[a] {
+            for j in 0..n[b] {
+                let mut p = [0usize; 3];
+                p[a] = i;
+                p[b] = j;
+                for k in 0..n[along] {
+                    p[along] = k;
+                    line[k] = dist[index(p)];
+                }
+                edt_1d(&line, &mut out_line);
+                for k in 0..n[along] {
+                    p[along] = k;
+                    dist[index(p)] = out_line[k];
+                }
+            }
+        }
+    }
+    let limit = f64::from(wall * wall) + 1.0e-4;
+    cells
+        .into_iter()
+        .filter(|(cell, _)| dist[index(at(*cell))] <= limit)
+        .collect()
+}
+
+/// The 1D squared distance transform of `f` (Felzenszwalb and
+/// Huttenlocher): `out[q] = min_p (q - p)^2 + f[p]`.
+fn edt_1d(f: &[f64], out: &mut [f64]) {
+    let n = f.len();
+    let mut v = vec![0usize; n];
+    let mut z = vec![0.0_f64; n + 1];
+    let mut k = 0usize;
+    z[0] = f64::NEG_INFINITY;
+    z[1] = f64::INFINITY;
+    let meet = |q: usize, p: usize| {
+        ((f[q] + (q * q) as f64) - (f[p] + (p * p) as f64)) / (2.0 * (q - p) as f64)
+    };
+    for q in 1..n {
+        let mut s = meet(q, v[k]);
+        while s <= z[k] {
+            k -= 1;
+            s = meet(q, v[k]);
+        }
+        k += 1;
+        v[k] = q;
+        z[k] = s;
+        z[k + 1] = f64::INFINITY;
+    }
+    k = 0;
+    for (q, slot) in out.iter_mut().enumerate() {
+        while z[k + 1] < q as f64 {
+            k += 1;
+        }
+        let d = q as f64 - v[k] as f64;
+        *slot = d * d + f[v[k]];
+    }
+}
+
+/// A regular polygon of `sides` with one side flat at the low end of the
+/// second axis across the prism, stretched to fill [-1, 1] on both.
+struct Prism {
+    sides: f32,
+    /// The polygon's extent before stretching: u min, u max, v min, v max.
+    bounds: [f32; 4],
+}
+
+impl Prism {
+    fn new(sides: i32) -> Self {
+        let sides = sides.clamp(3, 64) as f32;
+        let mut bounds = [f32::MAX, f32::MIN, f32::MAX, f32::MIN];
+        for k in 0..sides as i32 {
+            let theta = Self::vertex(sides, k);
+            let (s, c) = theta.sin_cos();
+            bounds[0] = bounds[0].min(c);
+            bounds[1] = bounds[1].max(c);
+            bounds[2] = bounds[2].min(s);
+            bounds[3] = bounds[3].max(s);
+        }
+        Self { sides, bounds }
+    }
+
+    fn vertex(sides: f32, k: i32) -> f32 {
+        use std::f32::consts::{FRAC_PI_2, PI, TAU};
+        -FRAC_PI_2 + PI / sides + TAU * k as f32 / sides
+    }
+
+    /// Whether the point (nu, nv) in [-1, 1] is inside.
+    fn inside(&self, nu: f32, nv: f32) -> bool {
+        use std::f32::consts::{FRAC_PI_2, PI, TAU};
+        let [u0, u1, v0, v1] = self.bounds;
+        let pu = u0 + (nu + 1.0) * 0.5 * (u1 - u0);
+        let pv = v0 + (nv + 1.0) * 0.5 * (v1 - v0);
+        // The side facing the point: its normal is nearest the point's angle.
+        let step = TAU / self.sides;
+        let angle = pv.atan2(pu) + FRAC_PI_2;
+        let side = (angle / step).round();
+        let normal = -FRAC_PI_2 + side * step;
+        let (s, c) = normal.sin_cos();
+        pu * c + pv * s <= (PI / self.sides).cos() + 1.0e-4
+    }
 }
 
 pub fn foliage(
@@ -127,7 +313,7 @@ pub fn foliage(
     out
 }
 
-fn gen_cell(cell: Cell, min: Cell, max: Cell, gen: &Gen) -> Option<u8> {
+fn gen_cell(cell: Cell, min: Cell, max: Cell, gen: &Gen, prism: Option<&Prism>) -> Option<u8> {
     let dims = [
         (max.0 - min.0 + 1) as f32,
         (max.1 - min.1 + 1) as f32,
@@ -186,6 +372,31 @@ fn gen_cell(cell: Cell, min: Cell, max: Cell, gen: &Gen) -> Option<u8> {
                 nu.abs().max(nv.abs()) <= r
             };
             inside.then_some(gen.palette)
+        }
+        GeneratorKind::Wedge => {
+            let (side, up) = gen.slope.unwrap_or((plane_axes(axis as i32).0, true));
+            if side == axis {
+                return None;
+            }
+            // The slope runs from the first cell's centre to the last's, so
+            // the low edge is one cell high and the tall side fills the box.
+            let along = |i: usize| {
+                if dims[i] <= 1.0 {
+                    1.0
+                } else {
+                    (pos[i] - lo[i] - 0.5) / (dims[i] - 1.0)
+                }
+            };
+            let s = if up { along(side) } else { 1.0 - along(side) };
+            let t = along(axis);
+            let t = if gen.apex_at_max { t } else { 1.0 - t };
+            (t <= s + 1.0e-5).then_some(gen.palette)
+        }
+        GeneratorKind::Prism => {
+            let (u, v) = plane_axes(axis as i32);
+            let nu = norm_axis(pos, lo, dims, u);
+            let nv = norm_axis(pos, lo, dims, v);
+            prism?.inside(nu, nv).then_some(gen.palette)
         }
         GeneratorKind::Torus => {
             let tube = gen.torus_tube.clamp(0.0, 1.0);

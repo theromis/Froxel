@@ -46,7 +46,7 @@ server is still running. A server started with `--watch` reloads by itself.
   set as `[[x, y], …]` through `set_params`, not one float per coordinate.
   Scripts have the MCP tools too, by the same names, with optional
   arguments in a trailing map such as `#{mode: "empty"}`: the sculpt tools
-  (`fill_tube`, `add_strand`, `generate`, `carve_*`, `recolor`, `surface_stroke`, `shell_plates`, `components`, `deterrace`, `reduce_palette`, `smooth`, `break_end`, `scatter`, `column_relief`, `joints`, `weather`, `bark`, `planks`, `cavity_tint`, `radial_relief`, `foliage`, `moss`, `algae`, `vines`, `sweep`, `trim_outline`, `loft`, `blend_shapes`, `deform`, `brush`, `carve_from_views` and `optimize_to_views` with views as rows and a legend, `project_paint` and `decal` with the image as rows and a legend, `paint_from_views` with views as rows and a legend, `pixelate_views` (views as rows; returns pixel art rows), `fit_to_views` and `orient_to_views` with views as rows and a legend, and `marker`,
+  (`fill_tube`, `add_strand`, `generate`, `fill_polygon`, `carve_*`, `recolor`, `surface_stroke`, `shell_plates`, `components`, `deterrace`, `reduce_palette`, `smooth`, `break_end`, `scatter`, `column_relief`, `joints`, `weather`, `bark`, `planks`, `cavity_tint`, `radial_relief`, `foliage`, `moss`, `algae`, `vines`, `sweep`, `trim_outline`, `loft`, `blend_shapes`, `deform`, `brush`, `carve_from_views` and `optimize_to_views` with views as rows and a legend, `project_paint` and `decal` with the image as rows and a legend, `paint_from_views` with views as rows and a legend, `pixelate_views` (views as rows; returns pixel art rows), `fit_to_views` and `orient_to_views` with views as rows and a legend, and `marker`,
   `collision_box`, `connector`, `collision_from_voxels`),
   `get_voxels`/`set_voxels`, and the object, bone, pose, clip, and palette
   tools (`mirror_object`, `split_object`, `split_parts`, `clear_object`, `add_bone`, `bind_object`, `set_clip_keys`,
@@ -72,6 +72,14 @@ server is still running. A server started with `--watch` reloads by itself.
   modelled. MagicaVoxel shows only cells: `bake_strands` writes a grid copy
   when one is needed. A script's `add_strand` replaces its strands on rerun
   (`tests/fixtures/examples/sedge_tuft.rhai`).
+- **Skin** for creature bodies that should read as irregular bricks, not
+  grid steps (the Frog World look): after sculpting, `skin` with `axis` (the
+  body's length, the same on every rig part), `length` `[2, 4]`, `relief`,
+  and `bare` for the eye and teeth slots. Fins and whiskers thinner than
+  `thin` stay cells. The skin is settings; its bricks follow the cells and
+  are drawn, traced, and exported as turned boxes. `bake_strands` with
+  `skin` writes cells for MagicaVoxel
+  (`tests/fixtures/examples/brick_fish.rhai`).
 - **Markers** for game data: `set_marker` names a ledge point, a collision
   `box`, or a `connector` (a joining end) on an object; scripts call
   `marker`, `collision_box`, and `connector`. They are saved in the `.vox`,
@@ -121,14 +129,23 @@ server is still running. A server started with `--watch` reloads by itself.
   `min: [x, y, z]` and `max: [x, y, z]`, on every tool that takes one
   (fills, `carve`, `generate`, `recolor`, `smooth`, `deform`, stone and wood
   tools, `set_marker`), in `batch` items and Rhai options too. Give one form.
-- `fill_box`, `fill_rounded_box`, `fill_ellipsoid`, `fill_tube`, and
-  `generate` write **every** cell in the shape, empty ones too. `mode: "empty"` adds without
+- `fill_box`, `fill_rounded_box`, `fill_ellipsoid`, `fill_tube`,
+  `generate`, and `fill_polygon` write **every** cell in the shape, empty ones too. `mode: "empty"` adds without
   overwriting; `mode: "paint"` recolours only existing cells.
 - `generate` is the window's Generator in one call: `kind` `cylinder`,
-  `cone`, `pyramid`, `torus`, `helix`, `perlin` (noise rock or terrain),
-  `tree`, or `conifer` (a quick stand-in tree) fitted to the box, with
-  `axis`, `seed`, and each kind's options. For a unique tree or crown use
-  `fill_tube`, `bark`, and `foliage` instead.
+  `cone`, `pyramid`, `wedge` (a ramp or lean-to roof; `slope` sets which
+  way it climbs), `prism` (`sides`), `torus`, `helix`, `perlin` (noise rock
+  or terrain), `tree`, or `conifer` (a quick stand-in tree) fitted to the
+  box, with `axis`, `seed`, and each kind's options. `wall: 1` makes a
+  closed kind a hollow shell and `open: "max"` drops its top cap (a tower,
+  pot, or chimney in one call, no fill plus carve). For a unique tree or
+  crown use `fill_tube`, `bark`, and `foliage` instead.
+- Flat-sided slanted shapes (a gable roof, a sail, a windmill blade, a
+  ramp, a gable wall) are ONE `fill_polygon`: a closed outline of `[u, v]`
+  points in `plane` `xz` (front view, z up), `yz`, or `xy`, extruded from
+  `from` to `to` along the remaining axis, e.g. `{"plane": "xz",
+  "points": [[0, 8], [8, 16], [16, 8]], "from": 0, "to": 13}`. Never list
+  such shapes cell by cell with `set_voxels`.
 - `set_voxels` takes `[x, y, z, palette]` rows, up to 200000 per call. Batch
   detail into few calls.
 - Seams between shell plates, markings on a curved body, and grooves:
@@ -161,8 +178,10 @@ server is still running. A server started with `--watch` reloads by itself.
   in order as one undo step. Use it instead of many single calls: it is
   faster and far shorter in context. The first failure stops it, names the
   item, and leaves the document as it was. Tools that write files are
-  refused; `preview` and save after it. Scripts need no `batch`: a run is
-  already one undo step.
+  refused; `preview` and save after it. `snapshots: "<folder>"` writes the
+  document after each item as `0001.vox`, `0002.vox`, ... (frames of a
+  model building itself); each result names its file and voxel total.
+  Scripts need no `batch`: a run is already one undo step.
 - Call `inspect_document` when you do not know the objects, bounds, or
   palette. Do not guess indices. Its `palette` lists only the slots in use;
   pass `fullPalette: true` to see all 256.
@@ -471,6 +490,14 @@ refused.
   `vertex` (the default without) writes `COLOR_0` and leaves faces that shade
   differently unmerged; `both` writes the two. The reply lists the nodes, meshes, skin, and
   animations: check it before you report success.
+- `set_face_uv` (`seed`, `steps`, default 10; `off: true`) gives every face
+  its own UV for a game shader: `TEXCOORD_0` x = k / steps, y = 1 - x, one
+  per face, from a hash of the seed, cell, and face direction (stable under
+  edits elsewhere, byte-identical re-exports). It is saved in the `.vox`; a
+  Rhai script can call it. Export with `vertexColors: true` (the palette
+  texture and `colorAtlas` use `TEXCOORD_0` themselves and leave it out) and
+  usually `merge` off, so each cell face has its own value. `faceUv`,
+  `faceUvSeed`, `faceUvSteps` override it per export.
 - `gameView` `{yaw, pitch, spread?, occlusion?, solid?}` leaves out the faces a
   game's one fixed camera never sees (back faces, undersides, faces the model
   or `solid` neighbour boxes hide), for fewer triangles and a smaller atlas;

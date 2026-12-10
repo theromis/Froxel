@@ -1,12 +1,12 @@
-//! Inspector sections of the organic shaping tools: Deform, Loft, and Blend
-//! shapes. Each button runs the MCP tool, Deform over the selection's box or the whole
+//! Inspector sections of the organic shaping tools: Deform, Loft, Blend
+//! shapes, and Fill polygon. Each button runs the MCP tool, Deform over the selection's box or the whole
 //! active object. The Sculpt tool (MCP `brush`) is in the tool strip.
 
 use egui::{RichText, Ui};
 
 use super::{prop_drag, prop_label};
 use super::{section, DIM};
-use crate::state::{EditorMode, Session, DEFORM_OPS, DIRECTIONS};
+use crate::state::{EditorMode, Session, DEFORM_OPS, DIRECTIONS, POLYGON_PLANES};
 
 fn number(ui: &mut Ui, value: &mut f32, range: std::ops::RangeInclusive<f32>, speed: f64) {
     ui.add(
@@ -237,6 +237,64 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
                 .clicked()
             {
                 session.loft_from_panel();
+            }
+        });
+    });
+}
+
+/// MCP `fill_polygon`: a closed outline extruded through a depth range.
+pub(super) fn polygon(ui: &mut Ui, session: &mut Session) {
+    let enabled = session.editor_mode == EditorMode::Model;
+    ui.add_enabled_ui(enabled, |ui| {
+        section(ui, "Fill polygon");
+        let panel = &mut session.organic.polygon;
+        egui::Grid::new("polygon-panel")
+            .num_columns(2)
+            .spacing([8.0, 4.0])
+            .show(ui, |ui| {
+                prop_label(ui, "fill_polygon", "plane");
+                ui.horizontal_wrapped(|ui| {
+                    for (index, name) in POLYGON_PLANES.into_iter().enumerate() {
+                        ui.selectable_value(&mut panel.plane, index, name.to_uppercase());
+                    }
+                });
+                ui.end_row();
+                prop_label(ui, "fill_polygon", "points");
+                ui.add(
+                    egui::TextEdit::multiline(&mut panel.points)
+                        .desired_rows(3)
+                        .desired_width(150.0),
+                );
+                ui.end_row();
+                prop_label(ui, "fill_polygon", "from");
+                ui.horizontal_wrapped(|ui| {
+                    ui.add(egui::DragValue::new(&mut panel.from).range(-1024..=1023));
+                    ui.label(RichText::new("to").small().color(DIM));
+                    ui.add(egui::DragValue::new(&mut panel.to).range(-1024..=1023));
+                });
+                ui.end_row();
+                prop_label(ui, "fill_polygon", "mode");
+                ui.horizontal_wrapped(|ui| {
+                    for (index, name) in ["Replace", "Empty", "Paint"].into_iter().enumerate() {
+                        ui.selectable_value(&mut panel.mode, index, name);
+                    }
+                });
+                ui.end_row();
+            });
+        ui.horizontal_wrapped(|ui| {
+            if ui
+                .button("Outline from selection")
+                .on_hover_text("The convex outline of the selected cells in the plane, and their depth range.")
+                .clicked()
+            {
+                session.polygon_outline_from_selection();
+            }
+            if ui
+                .button("Fill polygon")
+                .on_hover_text("MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.")
+                .clicked()
+            {
+                session.polygon_from_panel();
             }
         });
     });

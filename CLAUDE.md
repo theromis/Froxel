@@ -10,15 +10,18 @@ camera), `files` (open and save), `objects` (bones, the preview pose, clips,
 and undo), `joints` (MCP `place_joints`, pivots at the joints between rig
 parts), `pointer`,
 `selection`, `drag`, `pick`, `geom`, `strands` (the world boxes of an
-object's strands), `strand_tool` (the Strand tool), and `vox/` (`.vox` read,
-write, the `MVRG` rig chunk, the `MVAN` clip chunk, and the `MVST` strand
-chunk). `viewport.rs` is orbit and pointer input. `panels/` is the side
+object's strands, and `SkinCache`, an object's skin bricks kept until its
+cells change), `strand_tool` (the Strand tool), and `vox/` (`.vox` read,
+write, the `MVRG` rig chunk, the `MVAN` clip chunk, the `MVST` strand
+chunk, and the `MVSK` skin chunk). `viewport.rs` is orbit and pointer input. `panels/` is the side
 UI. `tools/` is brush shapes, generators (`generate.rs`: MCP `generate`,
 the Generator tool), and the MCP sculpt shapes
 (`sculpt.rs`: `fill_tube`, `carve`, `smooth`; `loft.rs`, `deform.rs`, and
 `brush.rs`: `loft`, `deform` (with `scale`, a part grown about a point), and the sculpt `brush`;
 `blend.rs`: MCP `blend_shapes`, signed distance fields of simple shapes joined by a smooth minimum;
-`thin.rs`: the `minFeature` thin-part report; `collision.rs`: the box cover of MCP
+`thin.rs`: the `minFeature` thin-part report; `polygon.rs`: MCP
+`fill_polygon`, an outline extruded along an axis; `generate.rs` also holds
+the `wall` shell of the closed kinds; `collision.rs`: the box cover of MCP
 `collision_from_voxels`; `fit.rs`: MCP `fit_to_views`, the views-fitting
 search; `sheet_measure.rs`: MCP `measure_sheet`, a views sheet's crops,
 cube pitch, checks, and parts; `mask_edit.rs`: the mask edits of `compare_silhouette` and the views,
@@ -28,7 +31,9 @@ the `downscale` of `carve_from_views` and `paint_from_views`;
 k-means, and the accent guard they share; `rig_split.rs`: MCP `split_parts`, the geodesic
 split into rig parts; `upright.rs`: `import_mesh` `orient: "upright"`, the PCA stand-up;
 `strand.rs`: strands, chains of turned cubes along a curve, MCP
-`add_strand` and the rest, `remote/strands.rs`). `mesh.rs` and `gpu.rs` draw the
+`add_strand` and the rest, `remote/strands.rs`; `skin.rs`: MCP `skin`,
+irregular staggered bricks over an object's surface, derived from its
+cells and drawn with the strand boxes, `remote/skin.rs`). `mesh.rs` and `gpu.rs` draw the
 edit-mode mesh. `trace/` is the CPU path tracer (`trace/boxes.rs` is the BVH of strand
 boxes it and `trace.wgsl` walk beside the grid). `trace_gpu.rs` plus
 `trace.wgsl` and `blit.wgsl` are the wgpu tracer used by Render mode.
@@ -107,7 +112,11 @@ uses one fixed ray pattern so there is no noise, and off leaves the file byte
 for byte. `export/scene.rs` is MCP `bake_scene` and `froxel run bake_scene`: placed
 `.vox` files, in the frame of the glb they export to, plus occluders, into one
 merged mesh and atlas; rays enter a placement through its inverse transform, over
-one grid per source and a BVH. Strands
+one grid per source and a BVH. Face UVs
+(`export/face_uv.rs`, MCP `set_face_uv`, the `MVFU` chunk, `Session::face_uv`)
+write a `TEXCOORD_0` step per face, a hash of seed, world cell, and face, with
+`vertexColors` only; the export's `faceUv` options override the document's.
+Strands
 (`export/polys.rs`) export as six faces per turned box, never merged with
 cell faces, one atlas texel per face. `bevel` (`bevel.rs`, shared with
 `preview` and the viewport's Bevel box) replaces the greedy quads with each

@@ -72,7 +72,9 @@ scoop install froxel
 winget install Lonje.Froxel
 ```
 
-**Chocolatey:** in moderation. Once it is approved:
+**Chocolatey** (updates with `choco upgrade froxel`; each new version is
+public once Chocolatey's moderators approve it, so it can lag a release by a
+few days):
 
 ```powershell
 choco install froxel
@@ -248,6 +250,6 @@ The binary is `target/release/froxel`.
 ## Coming
 
 - Mac App Store and iOS App Store: in review.
-- winget, Chocolatey, the Godot Asset Library: in review.
+- winget and the Godot Asset Library: in review.
 - AUR, Flathub, FreeBSD ports, Void, nixpkgs: submissions under way.
 - F-Droid, the Amazon Appstore, the Galaxy Store, itch.io, and Steam: planned.

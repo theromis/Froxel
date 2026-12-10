@@ -2816,6 +2816,54 @@ fn batch_applies_its_items_in_order_as_one_undo_step() {
 }
 
 #[test]
+fn batch_snapshots_write_the_document_after_each_item() {
+    let folder =
+        std::env::temp_dir().join(format!("froxel-batch-snapshots-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    let mut head = Headless::new();
+    let reply = head.call(
+        "batch",
+        json!({"snapshots": folder.display().to_string(), "operations": [
+            {"tool": "fill_box", "arguments": {"x0": 0, "y0": 0, "z0": 0, "x1": 3, "y1": 3, "z1": 3, "palette": 7}},
+            {"tool": "carve", "arguments": {"shape": "box", "x0": 0, "y0": 0, "z0": 3, "x1": 3, "y1": 3, "z1": 3}}
+        ]}),
+    );
+    assert_eq!(reply["result"]["isError"], false, "{reply}");
+    let text = reply["result"]["content"][0]["text"].as_str().unwrap();
+    let body: Value = serde_json::from_str(text).unwrap();
+    let first = folder.join("0001.vox");
+    let second = folder.join("0002.vox");
+    assert_eq!(
+        body["snapshots"],
+        json!([first.display().to_string(), second.display().to_string()])
+    );
+    assert_eq!(body["results"][0]["tool"], "fill_box");
+    assert_eq!(body["results"][0]["voxels"], 64);
+    assert_eq!(body["results"][0]["snapshot"], first.display().to_string());
+    assert_eq!(body["results"][1]["voxels"], 48);
+    for (path, voxels) in [(&first, 64), (&second, 48)] {
+        let mut reader = Headless::new();
+        let reply = reader.call("open_file", json!({"path": path.display().to_string()}));
+        assert_eq!(reply["result"]["isError"], false, "{reply}");
+        assert_eq!(reader.session.voxel_count(), voxels, "{}", path.display());
+    }
+    // The snapshots are copies: the document keeps no path.
+    assert!(head.session.path.is_none());
+
+    // A failing batch removes the snapshots it wrote and keeps older ones.
+    let reply = head.call(
+        "batch",
+        json!({"snapshots": folder.join("failed").display().to_string(), "operations": [
+            {"tool": "fill_box", "arguments": {"x0": 5, "y0": 5, "z0": 5, "x1": 6, "y1": 6, "z1": 6, "palette": 7}},
+            {"tool": "carve", "arguments": {"shape": "star"}}
+        ]}),
+    );
+    assert_eq!(reply["result"]["isError"], true, "{reply}");
+    assert!(!folder.join("failed").join("0001.vox").exists());
+    let _ = std::fs::remove_dir_all(&folder);
+}
+
+#[test]
 fn a_failing_batch_item_is_named_and_leaves_the_document_as_it_was() {
     let mut head = Headless::new();
     head.call(
