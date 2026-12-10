@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 use crate::state::{Cell, Session};
 
 pub mod bake;
+pub mod face_uv;
 pub mod occlusion;
 mod polys;
 mod quads;
@@ -60,6 +61,45 @@ pub struct MeshExport {
     /// Bevelled cells (`bevel.rs`) instead of merged faces: every cell's
     /// polygons, with no greedy merge. Strand boxes are bevelled too.
     pub bevel: Option<crate::bevel::Bevel>,
+    /// Face UVs over the document's (`Session::face_uv`). Only with
+    /// `vertex_colors`, where `TEXCOORD_0` is free.
+    pub face_uv: FaceUvExport,
+}
+
+/// An export's override of the document's face UVs. Every field left
+/// `None` takes the document's.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct FaceUvExport {
+    /// `Some(false)` writes none; `Some(true)` writes them, with the default
+    /// seed and steps when the document has no face UVs.
+    pub on: Option<bool>,
+    pub seed: Option<u32>,
+    pub steps: Option<u32>,
+}
+
+impl FaceUvExport {
+    /// The face UVs this override leaves on, over the document's `doc`.
+    pub fn resolve(&self, doc: Option<face_uv::FaceUv>) -> Option<face_uv::FaceUv> {
+        if !self.on.unwrap_or(doc.is_some()) {
+            return None;
+        }
+        let base = doc.unwrap_or_default();
+        Some(face_uv::FaceUv {
+            seed: self.seed.unwrap_or(base.seed),
+            steps: self.steps.unwrap_or(base.steps),
+        })
+    }
+}
+
+/// What an export reply says of face UVs: the seed and steps written, or
+/// why the document's were not, or nothing when there are none.
+pub fn face_uv_reply(session: &Session, options: &MeshExport) -> Option<Value> {
+    if let Some(face_uv) = options.face_uvs(session) {
+        return Some(json!({"seed": face_uv.seed, "steps": face_uv.steps}));
+    }
+    (options.face_uv.resolve(session.face_uv).is_some()).then(|| {
+        json!("not written: TEXCOORD_0 holds the palette texture or colour atlas coordinates; export with vertexColors to write face UVs")
+    })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -100,6 +140,16 @@ impl AoTarget {
 }
 
 impl MeshExport {
+    /// The face UVs this export writes: the override over the document's,
+    /// and only with vertex colours. [`check`] refuses an explicit one
+    /// without them; the document's alone is left out.
+    pub fn face_uvs(&self, session: &Session) -> Option<face_uv::FaceUv> {
+        if !self.vertex_colors {
+            return None;
+        }
+        self.face_uv.resolve(session.face_uv)
+    }
+
     /// Occlusion in `COLOR_0`, and in the atlas texels.
     fn ao_targets(&self) -> (bool, bool) {
         if self.ao_strength <= 0.0 {
@@ -129,6 +179,8 @@ struct Built {
     /// `TEXCOORD_1` pairs (sway, bob). Empty when no slot has motion, so the
     /// glTF bytes stay the same as a still document.
     motion: Vec<f32>,
+    /// Face UV `TEXCOORD_0` pairs. Empty without face UVs.
+    face_uv: Vec<f32>,
     /// The colour atlas: width, height and sRGB RGBA bytes. Empty unless
     /// `color_atlas` is set.
     atlas: (u32, u32, Vec<u8>),
@@ -152,6 +204,9 @@ fn check(session: &Session, options: &MeshExport) -> Result<(), String> {
     }
     if options.bake.is_some() && !options.color_atlas {
         return Err("bake paints the colour atlas: set colorAtlas.".into());
+    }
+    if options.face_uv.on == Some(true) && !options.vertex_colors {
+        return Err("faceUv writes TEXCOORD_0, which the palette texture and the colour atlas use for their colours: set vertexColors.".into());
     }
     Ok(())
 }
@@ -288,6 +343,7 @@ fn encode(session: &Session, options: &MeshExport) -> Result<Vec<u8>, String> {
         material_name,
         |root, bin| {
             append_shade(root, bin, 0, &built.shade);
+            append_face_uv(root, bin, 0, &built.face_uv);
             if let Some(bake) = &options.bake {
                 mark_baked(root, bake.json());
             }
@@ -692,6 +748,7 @@ fn encode_skinned(session: &Session, options: &MeshExport) -> Result<Vec<u8>, St
     }
     append_animations(&mut root, &mut bin, session, 1)?;
     append_shade(&mut root, &mut bin, 0, &built.shade);
+    append_face_uv(&mut root, &mut bin, 0, &built.face_uv);
     crate::state::append_gltf_markers(session, &mut root);
     let mut json_bytes = serde_json::to_vec(&root).map_err(|err| err.to_string())?;
     pad(&mut json_bytes, b' ');
@@ -941,6 +998,7 @@ fn encode_split(session: &Session, options: &MeshExport) -> Result<Vec<u8>, Stri
     }
     for (mesh, (_, built)) in parts.iter().enumerate() {
         append_shade(&mut root, &mut bin, mesh, &built.shade);
+        append_face_uv(&mut root, &mut bin, mesh, &built.face_uv);
     }
     crate::state::append_gltf_markers(session, &mut root);
     let mut json_bytes = serde_json::to_vec(&root).map_err(|err| err.to_string())?;
@@ -1126,6 +1184,45 @@ fn append_shade(root: &mut serde_json::Value, bin: &mut Vec<u8>, mesh: usize, sh
         json!({"bufferView": views, "componentType": 5126, "count": shade.len(), "type": "VEC4"}),
     );
     root["meshes"][mesh]["primitives"][0]["attributes"]["COLOR_0"] = json!(accessors);
+    root["buffers"][0]["byteLength"] = json!(bin.len());
+}
+
+/// Face UVs as `TEXCOORD_0` of mesh `mesh`. Only vertex-colour meshes
+/// carry them, so no texture coordinate is replaced.
+fn append_face_uv(root: &mut serde_json::Value, bin: &mut Vec<u8>, mesh: usize, uvs: &[f32]) {
+    if uvs.is_empty() {
+        return;
+    }
+    pad(bin, 0);
+    let offset = bin.len();
+    push_f32s(bin, uvs);
+    let views = root["bufferViews"].as_array().expect("buffer views").len();
+    let accessors = root["accessors"].as_array().expect("accessors").len();
+    root["bufferViews"]
+        .as_array_mut()
+        .expect("buffer views")
+        .push(json!({"buffer": 0, "byteOffset": offset, "byteLength": uvs.len() * 4, "target": 34962}));
+    let (mut min, mut max) = ([f32::MAX; 2], [f32::MIN; 2]);
+    for pair in uvs.chunks(2) {
+        for axis in 0..2 {
+            min[axis] = min[axis].min(pair[axis]);
+            max[axis] = max[axis].max(pair[axis]);
+        }
+    }
+    root["accessors"]
+        .as_array_mut()
+        .expect("accessors")
+        .push(json!({
+            "bufferView": views,
+            "componentType": 5126,
+            "count": uvs.len() / 2,
+            "type": "VEC2",
+            "min": min,
+            "max": max,
+        }));
+    let attributes = &mut root["meshes"][mesh]["primitives"][0]["attributes"];
+    debug_assert!(attributes.get("TEXCOORD_0").is_none());
+    attributes["TEXCOORD_0"] = json!(accessors);
     root["buffers"][0]["byteLength"] = json!(bin.len());
 }
 

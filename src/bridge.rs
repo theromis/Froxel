@@ -508,6 +508,7 @@ fn evaluate_within(
             bake: session.export.bake.clone(),
             game_view: session.export.game_view.clone(),
             bevel: session.export.bevel,
+            face_uv: session.export.face_uv,
         };
         crate::export::export_with(session, &path, &options)
     })?;

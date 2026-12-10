@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- Fields of a list argument's items were not checked as a call's arguments
+  are: a `set_palette` entry, an `export_models` model, an `export_variants`
+  variant, or an `add_strand`/`edit_strand` point with a misspelt key (such
+  as `colour` or `vertexColor`) was accepted and the key ignored. They are
+  refused now, naming the field and the item. Unknown top-level arguments of
+  every tool, such as `add_object` `x`, `y`, `z` for `position`, have been
+  refused since 0.4.0.
 - The MCP server's `initialize` instructions were about 15,000 characters,
   and Claude Code keeps only the first 4096, so agents never saw most of
   them. They are now a short summary (under 1,900 characters); the rest is
@@ -34,6 +41,30 @@
 
 ### Added
 
+- Face UVs: MCP `set_face_uv` (Rhai `set_face_uv`, the Inspector's Face UVs
+  section) gives every exposed face its own `TEXCOORD_0`, x = k / steps for
+  one k in 0..=steps (default 10) and y = 1 - x, for a game shader to read;
+  one that lights a face while a running time is near x makes a model
+  twinkle face by face. k is a hash of the seed, the face's cell, and its
+  direction, so an edit elsewhere keeps every other face's value and a
+  re-export is byte for byte the same. The setting is saved in the `.vox`
+  (`MVFU` chunk) and undone as one step. Vertex-colour exports write it
+  (`export_mesh`, `export_models`, `export_variants`, `froxel run`), one
+  value per quad with `merge`, per mesh with `splitObjects`, and with a
+  skin; `faceUv`, `faceUvSeed`, and `faceUvSteps` override it per export.
+  The palette texture and colour atlas, which use `TEXCOORD_0` for colour,
+  leave it out and say so in the reply.
+
+- Skin: an object's surface covered with irregular bricks of uneven length
+  in staggered rows along a flow axis, each with its own relief, slight
+  tilt, and the colour of the cells under it, for creature bodies that read
+  as built from blocks instead of grid steps. The skin is stored as its
+  settings (the `.vox` keeps them in an `MVSK` chunk) and its bricks are
+  derived from the cells, so edits reshape it; thin parts and `bare` slots
+  keep their cells. The viewport, `preview`, `model_view`, Render, and every
+  export draw the same bricks. MCP `skin`, Rhai `skin` and `clear_skin`, the
+  Skin section, `bake_strands` `skin`, and `inspect_document` lists each
+  object's skin.
 - Bevelled export: `export_mesh` `bevel` (0..0.4 cells) and `bevelMode`
   (`cubes`, every cube rounded with grooves between them; `edges`, only the
   shape's outer edges) write cut cube edges instead of flat faces, with every

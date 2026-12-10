@@ -45,6 +45,7 @@ impl Session {
             bone: None,
             script: Default::default(),
             strands: Vec::new(),
+            skin: None,
         });
         let index = self.objects.len() - 1;
         if make_active {
@@ -194,6 +195,7 @@ impl Session {
             bone: None,
             script: Default::default(),
             strands: Vec::new(),
+            skin: None,
         });
         self.selected = self.objects.len() - 1;
         self.focus_object();
@@ -229,6 +231,7 @@ impl Session {
             bone: source.bone.clone(),
             script: source.script.clone(),
             strands: source.strands.clone(),
+            skin: source.skin.clone(),
         };
         self.objects.insert(self.selected + 1, copy);
         self.selected += 1;
@@ -535,6 +538,7 @@ impl Session {
             }
         }
         let hidden = source.hidden;
+        let skin = source.skin.clone();
         // Strand points follow the cells: a cell centre x mirrors to -x - 1.
         let shift = [
             (source.translation.0 - origin[0]) as f32,
@@ -567,6 +571,7 @@ impl Session {
             bone,
             script: Default::default(),
             strands,
+            skin,
         });
         let created = self.objects.len() - 1;
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1106,6 +1111,7 @@ impl Session {
             pose: self.pose.clone(),
             clips: self.clips.clone(),
             markers: self.markers.clone(),
+            face_uv: self.face_uv,
         }
     }
 
@@ -1119,6 +1125,7 @@ impl Session {
             pose: std::mem::replace(&mut self.pose, snap.pose),
             clips: std::mem::replace(&mut self.clips, snap.clips),
             markers: std::mem::replace(&mut self.markers, snap.markers),
+            face_uv: std::mem::replace(&mut self.face_uv, snap.face_uv),
         }
     }
 
@@ -1168,6 +1175,7 @@ impl Session {
                 || prev.pose != self.pose
                 || prev.clips != self.clips
                 || prev.markers != self.markers
+                || prev.face_uv != self.face_uv
             {
                 self.undo.push(prev);
                 self.undo_pushed += 1;
@@ -1223,6 +1231,7 @@ impl Session {
                 bone: None,
                 script: Default::default(),
                 strands: Vec::new(),
+                skin: None,
             });
         }
         self.selected = self.selected.min(self.objects.len() - 1);

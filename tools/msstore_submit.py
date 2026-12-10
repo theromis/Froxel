@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Send an MSIX to the Microsoft Store through the Partner Center submission API from this machine (the release workflow's Microsoft Store job does the same in CI).
+
+    python3 tools/msstore_submit.py --status          the app and its pending submission; changes nothing
+    python3 tools/msstore_submit.py Froxel.msixupload [--notes "..."] [--commit]
+
+The Microsoft Entra application Partner Center knows (Account settings, User management, Microsoft Entra
+applications, Manager role) signs in with PARTNER_CENTER_TENANT_ID, PARTNER_CENTER_CLIENT_ID and
+PARTNER_CENTER_CLIENT_SECRET, else with secrets/microsoft/partner-center.json (secrets/ links to ~/work/secrets/froxel, git-crypt):
+{"tenantId": "...", "clientId": "...", "clientSecret": "..."}. The secret expires; renew it before then.
+Only the standard library is used.
+
+Without --commit the package goes into a draft submission: the pending one if there is one, else a new one
+copied from the last published submission (the API cannot start one while another is in certification). Its old
+packages are replaced by the new one, the listing, pricing and the rest are kept, and --notes sets the en-us
+"What's new". --commit then sends the submission to certification and waits for Partner Center to accept it: only
+on the user's yes. The publishing hold set in the submission is kept (manual: "Publish now" in Partner Center).
+"""
+
+import argparse
+import io
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SECRETS = ROOT / "secrets/microsoft/partner-center.json"
+API = "https://manage.devcenter.microsoft.com/v1.0/my"
+APP_ID = "9NZZHD2J1JJZ"
+
+
+def credentials():
+    env = {k: os.environ.get(f"PARTNER_CENTER_{k.upper()}", "").strip() for k in ("tenant_id", "client_id", "client_secret")}
+    if all(env.values()):
+        return env["tenant_id"], env["client_id"], env["client_secret"]
+    if not SECRETS.is_file():
+        sys.exit(f"msstore_submit: set PARTNER_CENTER_TENANT_ID, _CLIENT_ID and _CLIENT_SECRET, or write {SECRETS}")
+    data = json.loads(SECRETS.read_text())
+    return data["tenantId"], data["clientId"], data["clientSecret"]
+
+
+def token():
+    tenant, client, secret = credentials()
+    form = urllib.parse.urlencode(
+        {
+            "grant_type": "client_credentials",
+            "client_id": client,
+            "client_secret": secret,
+            "resource": "https://manage.devcenter.microsoft.com",
+        }
+    ).encode()
+    req = urllib.request.Request(f"https://login.microsoftonline.com/{tenant}/oauth2/token", data=form, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response:
+            return json.loads(response.read())["access_token"]
+    except urllib.error.HTTPError as err:
+        sys.exit(f"msstore_submit: sign-in failed: {err.code} {err.read().decode()[:500]}")
+
+
+class Client:
+    def __init__(self):
+        self.token = token()
+
+    def call(self, method, path, body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(
+            f"{API}/{path}",
+            data=data,
+            method=method,
+            headers={"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=120) as response:
+                text = response.read()
+        except urllib.error.HTTPError as err:
+            sys.exit(f"msstore_submit: {method} {path}: {err.code} {err.read().decode()[:1000]}")
+        return json.loads(text) if text else {}
+
+
+def upload_blob(url, path):
+    """The packages go up as one zip to the submission's Azure blob URL."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
+        archive.write(path, path.name)
+    req = urllib.request.Request(
+        url.replace("+", "%2B"), data=buffer.getvalue(), method="PUT", headers={"x-ms-blob-type": "BlockBlob"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=1800):
+            pass
+    except urllib.error.HTTPError as err:
+        sys.exit(f"msstore_submit: package upload failed: {err.code} {err.read().decode()[:500]}")
+
+
+def show(client):
+    app = client.call("GET", f"applications/{APP_ID}")
+    print(app.get("primaryName"), APP_ID)
+    for key in ("lastPublishedApplicationSubmission", "pendingApplicationSubmission"):
+        sub = app.get(key)
+        if sub:
+            status = client.call("GET", f"applications/{APP_ID}/submissions/{sub['id']}/status")
+            print(f"{key}: {sub['id']} {status.get('status')}")
+    return app
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("package", type=pathlib.Path, nargs="?")
+    parser.add_argument("--status", action="store_true", help="print the app's submissions and change nothing")
+    parser.add_argument("--notes", help="en-us What's new")
+    parser.add_argument("--commit", action="store_true", help="send the submission to certification")
+    args = parser.parse_args()
+    if not args.status and not args.package:
+        parser.error("a package (.msix) is needed, or --status")
+
+    client = Client()
+    app = show(client)
+    if args.status:
+        return
+
+    pending = app.get("pendingApplicationSubmission")
+    if pending:
+        state = client.call("GET", f"applications/{APP_ID}/submissions/{pending['id']}/status").get("status")
+        if state not in ("PendingCommit", "CommitFailed"):
+            sys.exit(f"msstore_submit: submission {pending['id']} is {state}; wait for it or cancel it in Partner Center")
+        sub = client.call("GET", f"applications/{APP_ID}/submissions/{pending['id']}")
+        print(f"reusing the draft submission {sub['id']}")
+    else:
+        sub = client.call("POST", f"applications/{APP_ID}/submissions")
+        print(f"new submission {sub['id']}")
+
+    for package in sub.get("applicationPackages", []):
+        package["fileStatus"] = "PendingDelete"
+    sub.setdefault("applicationPackages", []).append(
+        {"fileName": args.package.name, "fileStatus": "PendingUpload", "minimumDirectXVersion": "None", "minimumSystemRam": "None"}
+    )
+    if args.notes:
+        for lang, listing in sub.get("listings", {}).items():
+            if lang.lower().startswith("en"):
+                listing.setdefault("baseListing", {})["releaseNotes"] = args.notes[:1500]
+    upload_url = sub["fileUploadUrl"]
+    sub = client.call("PUT", f"applications/{APP_ID}/submissions/{sub['id']}", sub)
+    upload_blob(upload_url, args.package)
+    print(f"{args.package.name} uploaded to submission {sub['id']} (a draft)")
+    if not args.commit:
+        return
+
+    client.call("POST", f"applications/{APP_ID}/submissions/{sub['id']}/commit")
+    for _ in range(60):
+        status = client.call("GET", f"applications/{APP_ID}/submissions/{sub['id']}/status")
+        if status.get("status") != "CommitStarted":
+            break
+        time.sleep(30)
+    print(f"submission {sub['id']}: {status.get('status')}")
+    if status.get("status") == "CommitFailed":
+        sys.exit(json.dumps(status.get("statusDetails"), indent=1))
+
+
+if __name__ == "__main__":
+    main()

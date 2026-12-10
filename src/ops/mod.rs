@@ -102,6 +102,7 @@ pub(crate) const OPS: &[Op] = &[
     op("fill_box", "voxel.fill", Write, BATCH | SPACE | MIRROR),
     op("get_voxels", "voxel.get_box", Read, SPACE),
     op("set_palette", "palette.set", Write, BATCH),
+    op("set_face_uv", "face_uv.set", Write, BATCH),
     op("set_active_object", "object.set_active", Settle, 0),
     op("add_object", "object.add", Add, 0),
     op("set_object", "object.set", Write, 0),
@@ -185,6 +186,7 @@ pub(crate) const OPS: &[Op] = &[
     op("remove_strand", "strand.remove", Replace, BATCH),
     op("list_strands", "strand.list", Read, 0),
     op("bake_strands", "strand.bake", Replace, BATCH),
+    op("skin", "skin.set", Write, BATCH),
     op("split_object", "object.split", Replace, SPACE),
     op("add_bone", "rig.add", Add, 0),
     op("set_bone", "rig.set", Write, 0),
@@ -287,6 +289,44 @@ pub(crate) fn check_arguments(method: &str, args: &Value) -> Result<(), String> 
             known.join(", ")
         }
     ))
+}
+
+/// An item of a list argument (a `set_palette` entry, an `export_models`
+/// model, a strand point) whose keys are not all in `allowed` is refused,
+/// naming the keys and the item, as [`check_arguments`] refuses a call's.
+pub(crate) fn check_item_keys(
+    what: &str,
+    item: &serde_json::Map<String, Value>,
+    allowed: &[&str],
+) -> Result<(), String> {
+    let unknown: Vec<String> = item
+        .keys()
+        .filter(|key| !allowed.contains(&key.as_str()))
+        .map(|key| format!("`{key}`"))
+        .collect();
+    if unknown.is_empty() {
+        return Ok(());
+    }
+    let mut allowed = allowed.to_vec();
+    allowed.sort_unstable();
+    Err(format!(
+        "{what} has no field {}; it takes {}",
+        unknown.join(", "),
+        allowed.join(", ")
+    ))
+}
+
+/// The argument names of `tool` but `except`, for [`check_item_keys`].
+pub(crate) fn tool_keys(tool: &str, except: &[&str]) -> Vec<&'static str> {
+    schema::properties(tool)
+        .map(|properties| {
+            properties
+                .keys()
+                .map(String::as_str)
+                .filter(|key| !except.contains(key))
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 /// A number argument outside its schema `minimum` and `maximum` (the

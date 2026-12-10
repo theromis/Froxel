@@ -72,6 +72,14 @@ server is still running. A server started with `--watch` reloads by itself.
   modelled. MagicaVoxel shows only cells: `bake_strands` writes a grid copy
   when one is needed. A script's `add_strand` replaces its strands on rerun
   (`tests/fixtures/examples/sedge_tuft.rhai`).
+- **Skin** for creature bodies that should read as irregular bricks, not
+  grid steps (the Frog World look): after sculpting, `skin` with `axis` (the
+  body's length, the same on every rig part), `length` `[2, 4]`, `relief`,
+  and `bare` for the eye and teeth slots. Fins and whiskers thinner than
+  `thin` stay cells. The skin is settings; its bricks follow the cells and
+  are drawn, traced, and exported as turned boxes. `bake_strands` with
+  `skin` writes cells for MagicaVoxel
+  (`tests/fixtures/examples/brick_fish.rhai`).
 - **Markers** for game data: `set_marker` names a ledge point, a collision
   `box`, or a `connector` (a joining end) on an object; scripts call
   `marker`, `collision_box`, and `connector`. They are saved in the `.vox`,
@@ -161,8 +169,10 @@ server is still running. A server started with `--watch` reloads by itself.
   in order as one undo step. Use it instead of many single calls: it is
   faster and far shorter in context. The first failure stops it, names the
   item, and leaves the document as it was. Tools that write files are
-  refused; `preview` and save after it. Scripts need no `batch`: a run is
-  already one undo step.
+  refused; `preview` and save after it. `snapshots: "<folder>"` writes the
+  document after each item as `0001.vox`, `0002.vox`, ... (frames of a
+  model building itself); each result names its file and voxel total.
+  Scripts need no `batch`: a run is already one undo step.
 - Call `inspect_document` when you do not know the objects, bounds, or
   palette. Do not guess indices. Its `palette` lists only the slots in use;
   pass `fullPalette: true` to see all 256.
@@ -471,6 +481,14 @@ refused.
   `vertex` (the default without) writes `COLOR_0` and leaves faces that shade
   differently unmerged; `both` writes the two. The reply lists the nodes, meshes, skin, and
   animations: check it before you report success.
+- `set_face_uv` (`seed`, `steps`, default 10; `off: true`) gives every face
+  its own UV for a game shader: `TEXCOORD_0` x = k / steps, y = 1 - x, one
+  per face, from a hash of the seed, cell, and face direction (stable under
+  edits elsewhere, byte-identical re-exports). It is saved in the `.vox`; a
+  Rhai script can call it. Export with `vertexColors: true` (the palette
+  texture and `colorAtlas` use `TEXCOORD_0` themselves and leave it out) and
+  usually `merge` off, so each cell face has its own value. `faceUv`,
+  `faceUvSeed`, `faceUvSteps` override it per export.
 - `gameView` `{yaw, pitch, spread?, occlusion?, solid?}` leaves out the faces a
   game's one fixed camera never sees (back faces, undersides, faces the model
   or `solid` neighbour boxes hide), for fewer triangles and a smaller atlas;

@@ -31,6 +31,7 @@ impl Session {
             tube_end: 1.0,
             tube_chain: false,
             strand_tool: Default::default(),
+            skin_cache: Default::default(),
             tube_second: 1,
             tube_points: Vec::new(),
             op_args: Self::panel_op_args(),
@@ -72,6 +73,7 @@ impl Session {
             pose: HashMap::new(),
             clips: Vec::new(),
             markers: Vec::new(),
+            face_uv: None,
             selected_bone: None,
             orthographic: false,
             show_bones: false,
@@ -92,6 +94,7 @@ impl Session {
                 bake: None,
                 game_view: None,
                 bevel: None,
+                face_uv: Default::default(),
             },
             editor_mode: EditorMode::Model,
             render_mode: RenderMode::Edit,
@@ -178,6 +181,7 @@ impl Session {
             bone: None,
             script: Default::default(),
             strands: Vec::new(),
+            skin: None,
         });
         session.frame_camera();
         session.mark_clean();

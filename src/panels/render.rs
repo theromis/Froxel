@@ -172,6 +172,51 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
         .on_hover_text("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)");
 }
 
+/// MCP `set_face_uv`: the document's per-face UVs, on or off, with their
+/// seed and steps, applied live (a drag is one undo step).
+pub(super) fn face_uv(ui: &mut Ui, session: &mut Session) {
+    section(ui, "Face UVs");
+    let current = session.face_uv;
+    let mut on = current.is_some();
+    let mut next = current.unwrap_or_default();
+    let mut started = false;
+    ui.checkbox(&mut on, "Face UVs")
+        .on_hover_text("MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.");
+    if on {
+        egui::Grid::new("face-uv-panel")
+            .num_columns(2)
+            .spacing([8.0, 4.0])
+            .show(ui, |ui| {
+                prop_label(ui, "set_face_uv", "seed");
+                started |= prop_drag(ui, "set_face_uv", "seed", &mut next.seed).drag_started();
+                ui.end_row();
+                prop_label(ui, "set_face_uv", "steps");
+                started |= prop_slider(ui, "set_face_uv", "steps", &mut next.steps).drag_started();
+                ui.end_row();
+            });
+        if !session.export.vertex_colors {
+            ui.label(
+                RichText::new("Written with Vertex colors only")
+                    .small()
+                    .color(DIM),
+            );
+        }
+    }
+    let wanted = on.then_some(next);
+    if wanted != current {
+        if started {
+            session.begin_gesture();
+        }
+        let args = match wanted {
+            Some(face_uv) => serde_json::json!({"seed": face_uv.seed, "steps": face_uv.steps}),
+            None => serde_json::json!({"off": true}),
+        };
+        if let Err(err) = crate::remote::apply(session, "face_uv.set", &args) {
+            session.status = err;
+        }
+    }
+}
+
 /// The export option `bake`: the same fields as MCP, less the ray counts of
 /// a sharper shadow, which follow the softness here.
 fn bake_light(ui: &mut Ui, session: &mut Session) {

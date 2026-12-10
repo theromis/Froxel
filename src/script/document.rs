@@ -1,4 +1,5 @@
-//! The MCP object, bone, pose, clip, palette, and voxel-list tools in Rhai.
+//! The MCP object, bone, pose, clip, palette, face UV, and voxel-list tools
+//! in Rhai.
 //!
 //! `get_voxels` and `set_voxels` act on the object being written, at once,
 //! through `remote::box_cells` and `remote::cell_writes`. The other calls
@@ -144,6 +145,10 @@ pub(super) const BINDINGS: &[Binding] = &[
     // set_palette([...]) its entries.
     Binding::new("set_palette", "set_palette", &[]).with_options_only(),
     Binding::new("set_palette", "set_palette", &[List("entries")]).without_options(),
+    // set_face_uv() turns them on with the defaults, set_face_uv(#{seed,
+    // steps}) with those, set_face_uv(#{off: true}) off.
+    Binding::new("set_face_uv", "set_face_uv", &[]).with_options_only(),
+    Binding::new("set_face_uv", "set_face_uv", &[]).without_options(),
 ];
 
 /// Why a script cannot remove or clear the object it writes.

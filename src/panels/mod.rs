@@ -229,6 +229,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
         render::document(ui, session)
     }),
     ("render::export", render::export),
+    ("render::face_uv", render::face_uv),
     ("render::render", render::render),
     ("render::light", render::light),
     ("render::selection", render::selection),
@@ -264,6 +265,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("edit::recolor", edit::recolor),
     ("edit::clear", edit::clear),
     ("edit::strands", edit::strands),
+    ("edit::skin", edit::skin),
     ("edit::intersect", edit::intersect),
     ("edit::stroke", edit::stroke),
     ("edit::plates", edit::plates),

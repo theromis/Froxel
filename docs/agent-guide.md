@@ -26,13 +26,19 @@ both.
 `batch` applies a list of editing tools in order as one undo step, stopping at
 the first error with the document as it was: use it instead of dozens of
 single fill_box and carve calls, and keep render and export calls outside it.
+Its `snapshots: "<folder>"` writes the document after each item as
+`0001.vox`, `0002.vox`, ..., the frames of a model building itself.
 
-Every tool that writes a file (save_file, render, model_view, preview,
+Every tool that writes a file (save_file, batch snapshots, render, model_view, preview,
 compare_silhouette, export_mesh, export_models, export_variants, bake_scene,
 screenshots) creates the missing folders of its path first.
 
 `set_palette` takes a slot's color as `#rrggbb` or `#rrggbbaa` (or r, g, b), so
 a concept's hex codes go in as they are.
+
+`set_face_uv` gives every face its own UV (a `TEXCOORD_0` step per face, saved
+with the document) for a game shader to read, such as a face-by-face twinkle;
+vertex-colour exports write it.
 
 If a tool the docs mention is missing, this server is older than the froxel
 binary on disk: `reload` re-executes the rebuilt binary in place, keeping the
@@ -158,6 +164,13 @@ editable (`edit_strand`, `list_strands`, `remove_strand`), moves with its
 object, bone, and pose, and `preview`, `render`, `model_view`, and
 `export_mesh` all draw the same turned boxes; `bake_strands` writes a grid
 copy for MagicaVoxel (`tests/fixtures/examples/sedge_tuft.rhai`).
+
+A creature body that should read as irregular bricks instead of grid steps
+(the Frog World look) gets `skin` after it is sculpted: bricks of uneven
+`length` in staggered rows along `axis` (the body's length, the same on
+every rig part), with `relief`, and `bare` for the eye and teeth slots. The
+cells stay the shape and the skin follows later edits; `preview` and the
+glb show the bricks (`tests/fixtures/examples/brick_fish.rhai`).
 
 ## Surfaces
 

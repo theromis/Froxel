@@ -68,6 +68,9 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
     let mut names = HashSet::new();
     let mut sets: Vec<(String, Map<String, Value>)> = Vec::with_capacity(list.len());
     for (index, item) in list.iter().enumerate() {
+        if let Some(map) = item.as_object() {
+            crate::ops::check_item_keys(&format!("variant {index}"), map, &["name", "params"])?;
+        }
         let name = match item.get("name") {
             None | Some(Value::Null) => format!("variant_{}", index + 1),
             Some(Value::String(name)) => check_name(name)?,

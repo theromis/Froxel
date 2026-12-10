@@ -73,7 +73,7 @@ Files are on the [latest release](https://github.com/theromis/Froxel/releases/la
 with a `SHA256SUMS.txt`. Froxel is not in any distribution's own repositories
 yet: `apt` and `dnf` find it only after Froxel's repository is added.
 [docs/installation.md](docs/installation.md) has every channel and system,
-what is still in review (Mac App Store, iOS App Store, winget, Chocolatey), and
+what is still in review (Mac App Store, iOS App Store, winget), and
 how the builds are signed ([CODE_SIGNING.md](CODE_SIGNING.md)). Linux needs a
 Vulkan driver (Mesa or the GPU vendor's).
 
