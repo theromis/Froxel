@@ -250,6 +250,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("stone::trim", stone::trim),
     ("organic::loft", organic::loft),
     ("organic::blend", organic::blend),
+    ("organic::polygon", organic::polygon),
     ("organic::deform", organic::deform),
     ("silhouette::measure", silhouette::measure),
     ("silhouette::pixelate", silhouette::pixelate),
@@ -554,7 +555,9 @@ pub(super) fn slider_value(session: &Session, target: SliderTarget) -> f32 {
         | SliderTarget::ConiferTrunk
         | SliderTarget::ConiferCrown
         | SliderTarget::ConiferNeedle
-        | SliderTarget::ConiferSeed => session.op_slider_value(target),
+        | SliderTarget::ConiferSeed
+        | SliderTarget::PrismSides
+        | SliderTarget::GenWall => session.op_slider_value(target),
         SliderTarget::BrushSize => session.brush_size as f32,
         SliderTarget::FoliageSeed => session.foliage_seed as f32,
         SliderTarget::FoliageDensity => session.foliage_density,

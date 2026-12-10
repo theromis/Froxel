@@ -1500,7 +1500,9 @@ impl Session {
             | SliderTarget::ConiferTrunk
             | SliderTarget::ConiferCrown
             | SliderTarget::ConiferNeedle
-            | SliderTarget::ConiferSeed => self.write_op_slider(target, value),
+            | SliderTarget::ConiferSeed
+            | SliderTarget::PrismSides
+            | SliderTarget::GenWall => self.write_op_slider(target, value),
             SliderTarget::BrushSize => self.brush_size = whole,
             SliderTarget::FoliageSeed => self.foliage_seed = whole,
             SliderTarget::FoliageDensity => self.foliage_density = value,

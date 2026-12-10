@@ -87,8 +87,12 @@ Hand sculpting ([hand-sculpting.md](hand-sculpting.md)) models a creature or a
 unique asset without a script: block out with fill_box, fill_rounded_box, and
 fill_ellipsoid, grow limbs and roots with fill_tube (`caps: "flat"` cuts its
 ends square, for pipes, discs, rims, and wheels), fill a cylinder, cone,
-pyramid, torus, helix, Perlin noise block, or stand-in tree or conifer fitted
-to a box with `generate` (the editor's Generator tool), cut hollows with carve,
+pyramid, wedge, prism, torus, helix, Perlin noise block, or stand-in tree or
+conifer fitted to a box with `generate` (the editor's Generator tool; `wall`
+hollows a closed kind into a shell, `open` uncaps its ends, so a tower or pot
+is one call), fill a flat-sided slanted shape (a gable roof, a sail, a
+windmill blade, a ramp) from its 2D outline with `fill_polygon` instead of
+listing cells, cut hollows with carve,
 soften with smooth, round a boxy blockout with a fill in mode `intersect` (only
 the cells inside the shape stay, so a hull becomes a dome), refine with
 set_voxels, draw seams, markings, and grooves that follow a curved surface

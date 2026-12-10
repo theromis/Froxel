@@ -2865,6 +2865,8 @@ fn schema_drawn_sliders_take_their_range_from_the_registry() {
         ConiferCrown,
         ConiferNeedle,
         ConiferSeed,
+        PrismSides,
+        GenWall,
     ];
     let names = [
         "StrandWidth",
@@ -2935,6 +2937,8 @@ fn schema_drawn_sliders_take_their_range_from_the_registry() {
         "ConiferCrown",
         "ConiferNeedle",
         "ConiferSeed",
+        "PrismSides",
+        "GenWall",
     ];
     for target in targets {
         let prop = target.prop().unwrap_or_else(|| panic!("{}", target.id()));
@@ -3099,4 +3103,25 @@ fn ui_click_finds_a_control_by_its_id() {
         .ui_click_target(&json!({"x": 500, "y": 500}))
         .unwrap()
         .is_none());
+}
+
+#[test]
+fn the_fill_polygon_panel_fills_its_outline_and_reads_one_from_the_selection() {
+    let mut session = Session::new();
+    session.replace_empty();
+    session.active_mut().cells.clear();
+    session.active_slot = 6;
+    session.polygon_from_panel();
+    // The default gable: rows of 16 down to 2 cells, 12 deep.
+    assert_eq!(session.active().cells.len(), 72 * 12, "{}", session.status);
+    assert_eq!(session.active().cells.get(&(0, 5, 0)), Some(&6));
+    // Corner cells of a triangle in the xy plane, two deep along z.
+    session.organic.polygon.plane = 0;
+    session.picked = [(0, 0, 3), (6, 0, 4), (0, 6, 3), (2, 2, 4)]
+        .into_iter()
+        .collect();
+    session.polygon_outline_from_selection();
+    let panel = &session.organic.polygon;
+    assert_eq!(panel.points, "0 0\n6 0\n0 6");
+    assert_eq!((panel.from, panel.to), (3, 4));
 }

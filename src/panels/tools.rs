@@ -462,6 +462,17 @@ pub(super) fn generator(ui: &mut Ui, session: &mut Session) {
             prop_label(ui, "generate", "apex");
             op_choice(ui, session, "generate", "apex", None);
         }
+        GeneratorKind::Wedge => {
+            axis(ui, session);
+            prop_label(ui, "generate", "apex");
+            op_choice(ui, session, "generate", "apex", None);
+            prop_label(ui, "generate", "slope");
+            op_choice(ui, session, "generate", "slope", Some("Auto"));
+        }
+        GeneratorKind::Prism => {
+            axis(ui, session);
+            op_slider(ui, session, SliderTarget::PrismSides);
+        }
         GeneratorKind::Torus => {
             axis(ui, session);
             op_slider(ui, session, SliderTarget::TorusTube);
@@ -514,6 +525,17 @@ pub(super) fn generator(ui: &mut Ui, session: &mut Session) {
             ] {
                 op_slider(ui, session, target);
             }
+        }
+    }
+    // A closed kind can be a shell, open at the ends of its axis.
+    if kind.is_closed() {
+        op_slider(ui, session, SliderTarget::GenWall);
+        if session.op_arg("generate", "wall").as_f64().unwrap_or(0.0) > 0.0 {
+            if matches!(kind, GeneratorKind::Ellipsoid | GeneratorKind::RoundedBox) {
+                axis(ui, session);
+            }
+            prop_label(ui, "generate", "open");
+            op_choice(ui, session, "generate", "open", None);
         }
     }
 }

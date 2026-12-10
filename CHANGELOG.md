@@ -41,6 +41,25 @@
 
 ### Added
 
+- `fill_polygon`: a closed 2D outline of `[u, v]` points in the `xy`, `xz`,
+  or `yz` plane, extruded along the remaining axis between two depths, so a
+  gable roof, a sail, a windmill blade, or a ramp is one call instead of a
+  long `set_voxels` list. Cells on the outline and every cell an edge
+  crosses are filled, so a thin outline stays connected; palette 0 cuts,
+  with `mode`, `mirror`, `space`, and `batch` as on the other fills. Rhai
+  `fill_polygon(plane, points, from, to, slot)` and the Inspector's Fill
+  polygon section (with **Outline from selection**, the convex hull of the
+  selected cells) run the same code.
+- `generate` kinds `wedge` (a right-triangle prism: `axis` is its height,
+  `apex` its standing end, `slope` the way it climbs) and `prism` (a regular
+  polygon of `sides`, one side flat, stretched to the box), and `wall` with
+  `open` on the closed kinds (`ellipsoid`, `rounded_box`, `cylinder`, `cone`,
+  `pyramid`, `wedge`, `prism`, `torus`): a shell that many cells thick, with
+  the ends of `axis` that `open` names left uncapped, so a hollow tower,
+  pot, or chimney is one call. The Generator tool has Slope, Sides, Wall,
+  and Open. `tests/fixtures/examples/gabled_cottage.rhai` builds a cottage
+  with them.
+
 - Face UVs: MCP `set_face_uv` (Rhai `set_face_uv`, the Inspector's Face UVs
   section) gives every exposed face its own `TEXCOORD_0`, x = k / steps for
   one k in 0..=steps (default 10) and y = 1 - x, for a game shader to read;

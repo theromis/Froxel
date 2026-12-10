@@ -863,3 +863,32 @@ fn set_palette_takes_hex_colours() {
         session.status
     );
 }
+
+#[test]
+fn fill_polygon_in_world_space_moves_its_outline_and_depths_by_the_plane() {
+    let mut session = bar([10, -4, 2]);
+    // xz outline [x, z] at world y -4: local x 0..2, z 2, y 0.
+    let reply = apply(
+        &mut session,
+        "voxel.polygon",
+        &json!({"plane": "xz", "points": [[10, 4], [12, 4], [11, 5]], "from": -4, "to": -4, "palette": 8, "space": "world"}),
+    )
+    .unwrap();
+    assert_eq!(reply["space"], "world");
+    let cells = &session.objects[0].cells;
+    assert_eq!(cells.get(&(0, 0, 2)), Some(&8));
+    assert_eq!(cells.get(&(2, 0, 2)), Some(&8));
+    assert_eq!(cells.get(&(1, 0, 3)), Some(&8));
+    assert_eq!(cells.get(&(1, 1, 3)), None);
+    // yz outline [y, z] at world x 13: local x 3.
+    apply(
+        &mut session,
+        "voxel.polygon",
+        &json!({"plane": "yz", "points": [[-4, 6], [-3, 6], [-4, 7]], "from": 13, "to": 13, "palette": 9, "space": "world"}),
+    )
+    .unwrap();
+    let cells = &session.objects[0].cells;
+    assert_eq!(cells.get(&(3, 0, 4)), Some(&9));
+    assert_eq!(cells.get(&(3, 1, 4)), Some(&9));
+    assert_eq!(cells.get(&(3, 0, 5)), Some(&9));
+}

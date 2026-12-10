@@ -286,17 +286,18 @@ back in world cells, with `space` and `position` stated. So the same box
 lands on the same place whichever part it is sent to, and stays right after
 a save and reopen has moved the objects. `get_voxel`, `set_voxel`,
 `set_voxels`, `get_voxels`, `fill_box`, `fill_ellipsoid`,
-`fill_rounded_box`, `fill_tube`, `generate`, `carve`, `smooth`, `loft`, `blend_shapes`, `brush`,
+`fill_rounded_box`, `fill_tube`, `generate`, `fill_polygon`, `carve`, `smooth`, `loft`, `blend_shapes`, `brush`,
 `carve_from_views`, `project_paint`, `paint_from_views`, `decal`, `radial_relief`, and `split_object` take it;
 it moves corners `x0`..`z1`, cells `x`, `y`, `z`, `points`, `cells`,
 `origin`, `boxes`, `exclude`, a decal's `point` and `ray` origin,
 `radial_relief`'s `center` (across its axis) and `from` and `to` (along it),
-`blend_shapes`' shapes' `center`, `from`, `to`, and `points`, and a
-`mirror`'s `at`. `space: "local"` is the default. Other tools refuse
+`blend_shapes`' shapes' `center`, `from`, `to`, and `points`,
+`fill_polygon`'s `points` (on its plane's axes) and `from` and `to` (along
+the third), and a `mirror`'s `at`. `space: "local"` is the default. Other tools refuse
 `world`. In a `batch` each item takes its own `space`.
 
 `mirror` paints or edits both sides of a plane in one call. `set_voxels`,
-`fill_box`, `fill_ellipsoid`, `fill_rounded_box`, `fill_tube`, `generate`, `blend_shapes` (any `mode`
+`fill_box`, `fill_ellipsoid`, `fill_rounded_box`, `fill_tube`, `generate`, `fill_polygon`, `blend_shapes` (any `mode`
 but `intersect`), `recolor`, `surface_stroke`, `project_paint`, and `decal`
 take it:
 `true` (across x), an axis `"x"`, `"y"`, or `"z"`, or `{"axis": "x", "at":
@@ -357,7 +358,8 @@ tracer. A file with no scene graph still loads its first model.
 | `fill_ellipsoid` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1`, `palette` | Fill the ellipsoid inscribed in that box. The box volume is checked first, even when the solid is smaller. One undo step |
 | `fill_rounded_box` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1`, `palette`, `radius` | Same box, with an edge bevel of `radius` voxels. `radius` 0 is the full box. The radius is clamped to half the shortest side |
 | `fill_tube` | `points`, `palette` or `palettes` | Fill a tube through 2..=1024 **local** points, each with its own radius. Optional `radius`, `curve` (`polyline`, `smooth`), `caps` (`round`, `flat`), `aspect`, `roll`, `profile` (`round`, `blade`), `pattern` (`rings`, `stripes`, `random`), `period`, `sectors`, `seed`, `mode`. At most 2000000 cells, one undo step |
-| `generate` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1`, `kind` | Fill the editor's Generator shape fitted to the box: `ellipsoid`, `rounded_box`, `cylinder`, `cone`, `pyramid`, `torus`, `perlin`, `tree`, `helix`, or `conifer`, with that kind's options (below). Optional `palette` (default 1), `mode`, `axis`, `apex`. At most 2000000 cells, one undo step |
+| `generate` | `x0`, `y0`, `z0`, `x1`, `y1`, `z1`, `kind` | Fill the editor's Generator shape fitted to the box: `ellipsoid`, `rounded_box`, `cylinder`, `cone`, `pyramid`, `wedge`, `prism`, `torus`, `perlin`, `tree`, `helix`, or `conifer`, with that kind's options (below). Optional `palette` (default 1), `mode`, `axis`, `apex`, and `wall` and `open` to hollow a closed kind into a shell. At most 2000000 cells, one undo step |
+| `fill_polygon` | `points`, `from`, `to` | Fill a closed 2D outline of 3..=1024 `[u, v]` points in `plane` (`xy`, `xz` (the default), or `yz`), extruded along the remaining axis from depth `from` to `to`: a gable roof, a sail, a windmill blade, a ramp. Optional `palette` (default 1; `0` erases), `mode`, `mirror`, `space`. At most 2000000 cells, one undo step. See [Outlines](#outlines) |
 | `sweep` | `points`, `profile` or `width` and `height`, `palette` or `palettes` | Fill a 2D cross-section along 2..=1024 **local** points, kept perpendicular to the path, for curved walls, banks, and ledges. Each point may carry `twist` and `scale`. Optional `radius`, `curve` (`polyline`, `smooth`), `pattern` (`bands`, `rings`, `random`), `period`, `seed`, `mode`. `palette` `0` erases the solid cells it covers instead, for a slanted cut along a closed or curved outline (`mode` `empty` is refused with it). Replies with `cells` and `length`, and `removed` when erasing. At most 2000000 cells, one undo step |
 | `trim_outline` | `outline` | Remove every solid cell outside a surface: a closed plan outline of `[x, y]` points moved inward by `inset`, one number or `[z, inset]` pairs per height. Optional `curve` (`polyline`, `smooth`), a box `x0`..`z1`, `only`, `skin` (a slot), `thickness`. Replies with `removed`, `painted`, `added`, and a `warning` when nothing was outside. One undo step |
 | `blend_shapes` | `shapes` | Fill simple shapes blended as signed distance fields with a smooth minimum, so they flow into each other like clay: statues, creatures, topiary, roots. Each shape is `{shape: sphere | ellipsoid | box | capsule | torus, ...}` with `op` (`union`, `subtract`, `intersect`), `k`, `palette`, and `rotate`. Optional `k` (fillet in cells, default 3), `palette`, `grow`, `colors` (`nearest`, `last`), `seam`, `seed`, box `x0`..`z1`, `mode` (`replace`, `empty`, `paint`, `intersect`), `mirror`, `space`. Replies with `cells`, `changed`, `shapes`, `evaluated`, `bounds`. One undo step. See [Blended shapes](#blended-shapes) |
@@ -461,7 +463,7 @@ runs, naming the argument and the range, from MCP, the control port,
 `fill_box` corners may arrive in either order. The box is inclusive.
 By default every fill writes every cell inside its shape, empty ones
 included. `mode` changes that on `fill_box`, `fill_ellipsoid`,
-`fill_rounded_box`, `fill_tube`, and `generate`: `replace` (the default) writes every
+`fill_rounded_box`, `fill_tube`, `generate`, and `fill_polygon`: `replace` (the default) writes every
 cell, `empty` writes only empty cells so existing detail stays, `paint`
 recolours only cells that are already solid, and `intersect` keeps only the
 object's solid cells inside the shape, as they are, and erases every other
@@ -481,15 +483,18 @@ a box larger than 2000000 cells before writing, and both are one undo step.
 `generate` is the window's Generator tool: one call fills the shape of
 `kind` fitted to the inclusive box, so its size is the box's. `axis` (`x`, `y`
 (the default), or `z`) is the long axis of every kind but
-`ellipsoid`, `rounded_box`, and `perlin`, and `apex` `min` puts a cone's or
-pyramid's point, or a tree's crown, at the low end. Each kind reads only its
-own options; the others are ignored.
+`ellipsoid`, `rounded_box`, and `perlin` (a wedge rises along it), and
+`apex` `min` puts a cone's or pyramid's point, a wedge's tall edge, or a
+tree's crown, at the low end. Each kind reads only its own options; the
+others are ignored.
 
 | `kind` | Options (defaults) |
 |---|---|
 | `ellipsoid` | none: the inscribed ellipsoid, as `fill_ellipsoid` |
 | `rounded_box` | `radius` (2), as `fill_rounded_box` |
 | `cylinder`, `cone`, `pyramid` | `axis` (`y`), and `apex` (`max`) for the point |
+| `wedge` | `axis` (the height), `apex` (`max`: standing on the box's low face), `slope` (`+x`, `-x`, `+y`, `-y`, `+z`, `-z`: the axis across `axis` it climbs along and which way; by default the first axis across, toward its max). A right-triangle prism: a ramp, a lean-to roof, a buttress. The slope runs from the first cell's centre to the last's, so its low edge is one cell high and its tall side fills the box |
+| `prism` | `axis`, `sides` (6, 3..=64): a regular polygon with one side flat at the low end of the second axis across `axis` (z, or y when `axis` is z), stretched to fill the box across `axis`; 3 is a tent or a gable, 4 the whole box, 6 a hexagonal tower |
 | `torus` | `axis`, `torusTube` (0.3, the tube's share of the radius) |
 | `perlin` | `scale` (8 cells), `threshold` (0.5), `octaves` (4), `seed` (1), `paletteLow` (1) to `paletteHigh` (8) by noise height; `palette` is not used |
 | `tree` | `axis`, `apex`, `depth` (3), `wildness` (0.35), `treeTrunk` (0.45), `leaf` (1, the leaves' slot), `seed`; the wood is `palette` |
@@ -498,6 +503,19 @@ own options; the others are ignored.
 
 ```json
 {"x0": 0, "y0": 0, "z0": 0, "x1": 23, "y1": 23, "z1": 40, "kind": "conifer", "axis": "z", "palette": 5, "needle": 9, "seed": 7}
+```
+
+`wall` (cells, 0..=128, default 0: solid) hollows `ellipsoid`, `rounded_box`,
+`cylinder`, `cone`, `pyramid`, `wedge`, `prism`, and `torus` into a shell: a
+cell stays when its centre is within `wall` of the centre of a cell outside
+the shape (a Euclidean distance, so a wall is as thick on a diagonal), so a
+hollow tower, pot, or dome is one call instead of a fill and a carve. The
+box's surroundings count as outside, so every end is capped, except the
+ends of `axis` that `open` names (`none`, the default; `min`, `max`, or
+`both`): a pot open at the top is `open` `max`. Other kinds ignore both.
+
+```json
+{"x0": 0, "y0": 0, "z0": 0, "x1": 11, "y1": 11, "z1": 13, "kind": "cylinder", "axis": "z", "wall": 1, "open": "max", "palette": 5}
 ```
 
 Noise and branching follow the cells and the seed, so the same arguments
@@ -1227,6 +1245,42 @@ in a slot that already holds exactly that shade or the highest free slot
 (one no cell of any object uses); the reply's `shades` lists the slots it
 made, and the palette changes are part of the same undo step. Run it after
 `bark`, `joints`, or `weather`, and before `moss`.
+
+### Outlines
+
+`fill_polygon` fills a flat-sided shape from its outline instead of a
+`set_voxels` list: a closed polygon of `points` in one axis plane, extruded
+straight through a range of depths along the axis the plane leaves out.
+
+| `plane` | A point is | Extruded along |
+|---|---|---|
+| `xy` | `[x, y]` | z, from `from` to `to` |
+| `xz` (default) | `[x, z]`: a front view, z up | y |
+| `yz` | `[y, z]`: a side view | x |
+
+Each point is the centre of a local cell (fractions are allowed), in order;
+the last joins the first. A cell is filled when its centre lies inside the
+outline or on it, and every cell an edge passes through is filled too, so a
+steep, thin, or one-cell-wide outline (a blade, a mast stay) stays
+connected. `from` and `to` are inclusive and may come in either order; equal
+gives a one-cell-thick plate, such as a sail. `palette` `0` erases, a
+slanted cut through what is there; `mode`, `mirror`, and `space` work as on
+the other fills (with `space` `world`, the points move by the object's
+position on the plane's axes, `from` and `to` on the third). At most 1024
+points, and the outline's box times its depth at most 2000000 cells.
+
+A gable roof two cells thick, run along y from -1 to 14 over a house 17
+cells wide whose walls are 8 high:
+
+```json
+{"plane": "xz", "points": [[-1, 7], [8, 16], [17, 7], [17, 8], [8, 18], [-1, 8]], "from": -1, "to": 14, "palette": 3}
+```
+
+A triangular sail in the yz plane, one cell thick at x 4:
+
+```json
+{"plane": "yz", "points": [[0, 2], [0, 20], [9, 3]], "from": 4, "to": 4, "palette": 7}
+```
 
 ### Blended shapes
 
@@ -2267,7 +2321,7 @@ the error says which (`batch item 2 (carve) failed, so nothing was changed:
 no undo step is added.
 
 It runs `set_voxel`, `set_voxels`, `set_palette`, `fill_box`, `fill_ellipsoid`,
-`fill_rounded_box`, `fill_tube`, `sweep`, `loft`, `blend_shapes`, `carve`, `shell_plates`, `trim_outline`, `smooth`, `deform`,
+`fill_rounded_box`, `fill_tube`, `generate`, `fill_polygon`, `sweep`, `loft`, `blend_shapes`, `carve`, `shell_plates`, `trim_outline`, `smooth`, `deform`,
 `brush`, `break_end`, `scatter`, `column_relief`, `joints`, `weather`, `bark`,
 `planks`, `cavity_tint`, `radial_relief`, `foliage`, `moss`, `algae`, and `vines`, all on the active
 object. Tools that write files (`save_file`, `render`, `preview`, `model_view`,

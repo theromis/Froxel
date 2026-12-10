@@ -169,10 +169,18 @@ pointer press and release, so every widget can be driven by MCP.
 
 - `generate`, the Generator tool (on the desktop and on the phone's options
   sheet, `panels::generator_options`): the kind (a drop-down, `op_combo`), axis,
-  apex, Clockwise, and every kind's sliders are `op_args["generate"]`, drawn
+  apex, Slope (with Auto for none), Clockwise, Wall and Open (for the closed
+  kinds), and every kind's sliders are `op_args["generate"]`, drawn
   from the schema; a drag adds the box and the active slot as `palette` and
   runs `remote::generate_cells`, which MCP `generate` and Rhai `generate`
   run too. The seeds of Perlin, Tree, and Conifer are one `seed`.
+
+- `fill_polygon`, the Inspector's Fill polygon section: its plane, outline
+  points (one `u v` pair per line), depths, and mode are panel fields with
+  the schema's labels and hints; **Outline from selection** sets the points
+  to the convex hull of the selected cells in the plane and the depths to
+  their range, and **Fill polygon** runs MCP `fill_polygon` in the active
+  slot.
 
 ## Hard ranges
 

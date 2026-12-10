@@ -1098,6 +1098,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "voxel.rounded" => sculpt_fill(session, &params, Sculpt::RoundedBox),
         "voxel.tube" => sculpt_fill(session, &params, Sculpt::Tube),
         "voxel.generate" => sculpt_fill(session, &params, Sculpt::Generate),
+        "voxel.polygon" => sculpt_fill(session, &params, Sculpt::Polygon),
         "voxel.carve" => carve(session, &params),
         "voxel.recolor" => edit::recolor(session, &params),
         "voxel.surface_stroke" => edit::surface_stroke(session, &params),
@@ -2219,6 +2220,8 @@ pub(crate) enum Sculpt {
     Tube,
     /// MCP `generate`: the editor's Generator tool.
     Generate,
+    /// MCP `fill_polygon`: an outline extruded along an axis.
+    Polygon,
 }
 
 fn sculpt_fill(session: &mut Session, params: &Value, sculpt: Sculpt) -> Result<Value, String> {
@@ -2311,7 +2314,36 @@ fn sculpt_cells(params: &Value, sculpt: Sculpt) -> Result<Vec<Cell>, String> {
             .into_iter()
             .map(|(cell, _)| cell)
             .collect()),
+        Sculpt::Polygon => crate::tools::polygon_cells(&polygon_spec(params)?),
     }
+}
+
+/// [`crate::tools::PolygonSpec`] from `fill_polygon`'s arguments.
+pub(crate) fn polygon_spec(params: &Value) -> Result<crate::tools::PolygonSpec, String> {
+    let plane = params.get("plane").and_then(Value::as_str).unwrap_or("xz");
+    let plane = crate::tools::PolygonPlane::from_key(plane)
+        .ok_or_else(|| format!("plane must be xy, xz, or yz, not `{plane}`"))?;
+    let items = params
+        .get("points")
+        .and_then(Value::as_array)
+        .ok_or("points is required: a list of [u, v] points in the plane")?;
+    let mut points = Vec::with_capacity(items.len());
+    for (index, item) in items.iter().enumerate() {
+        let pair = item
+            .as_array()
+            .filter(|pair| pair.len() == 2)
+            .and_then(|pair| Some([pair[0].as_f64()?, pair[1].as_f64()?]))
+            .ok_or_else(|| format!("points[{index}] must be [u, v], two numbers in the plane"))?;
+        points.push(pair);
+    }
+    let from = req_i32(params, "from")?;
+    let to = req_i32(params, "to")?;
+    Ok(crate::tools::PolygonSpec {
+        plane,
+        points,
+        from,
+        to,
+    })
 }
 
 /// The cells and slots MCP `generate` fills, from its arguments (filled in
@@ -2335,7 +2367,8 @@ fn generator(params: &Value) -> Result<crate::tools::Gen, String> {
     use crate::state::{Axis, GeneratorKind};
     let kind = params.get("kind").and_then(Value::as_str).unwrap_or("");
     let kind = GeneratorKind::from_key(kind).ok_or_else(|| {
-        format!("kind must be one of ellipsoid, rounded_box, cylinder, cone, pyramid, torus, perlin, tree, helix, conifer, not `{kind}`")
+        let kinds: Vec<&str> = GeneratorKind::ALL.iter().map(|kind| kind.key()).collect();
+        format!("kind must be one of {}, not `{kind}`", kinds.join(", "))
     })?;
     // A key left out takes its schema default, as remote::apply fills it.
     let number = |key: &str| -> Result<f32, String> {
@@ -2370,7 +2403,56 @@ fn generator(params: &Value) -> Result<crate::tools::Gen, String> {
         other => return Err(format!("apex must be min or max, not `{other}`")),
     };
     let seed = int("seed")? as u32;
+    let slope = match params.get("slope") {
+        None | Some(Value::Null) => None,
+        Some(value) => {
+            let text = value.as_str().unwrap_or("");
+            let (up, name) = match text.strip_prefix('-') {
+                Some(rest) => (false, rest),
+                None => (true, text.strip_prefix('+').unwrap_or(text)),
+            };
+            let side = match name {
+                "x" => 0,
+                "y" => 1,
+                "z" => 2,
+                _ => {
+                    return Err(format!(
+                        "slope must be +x, -x, +y, -y, +z, or -z, not `{text}`"
+                    ))
+                }
+            };
+            Some((side, up))
+        }
+    };
+    let axis_index = match axis {
+        Axis::X => 0,
+        Axis::Y => 1,
+        Axis::Z => 2,
+    };
+    if kind == GeneratorKind::Wedge && slope.is_some_and(|(side, _)| side == axis_index) {
+        return Err("wedge: slope must run across axis, not along it".into());
+    }
+    let (open_min, open_max) = match params.get("open").and_then(Value::as_str).unwrap_or("none") {
+        "none" => (false, false),
+        "min" => (true, false),
+        "max" => (false, true),
+        "both" => (true, true),
+        other => {
+            return Err(format!(
+                "open must be none, min, max, or both, not `{other}`"
+            ))
+        }
+    };
+    let wall = number("wall")?;
+    if !wall.is_finite() || wall < 0.0 {
+        return Err(format!("wall must be at least 0, not {wall}"));
+    }
     Ok(crate::tools::Gen {
+        slope,
+        prism_sides: int("sides")? as i32,
+        wall,
+        open_min,
+        open_max,
         kind,
         axis,
         apex_at_max,

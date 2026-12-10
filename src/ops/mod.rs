@@ -121,6 +121,12 @@ pub(crate) const OPS: &[Op] = &[
     ),
     op("fill_tube", "voxel.tube", Write, BATCH | SPACE | MIRROR),
     op("generate", "voxel.generate", Write, BATCH | SPACE | MIRROR),
+    op(
+        "fill_polygon",
+        "voxel.polygon",
+        Write,
+        BATCH | SPACE | MIRROR,
+    ),
     op("recolor", "voxel.recolor", Write, BATCH | SPACE | MIRROR),
     op("deterrace", "voxel.deterrace", Write, BATCH),
     op("split_parts", "object.split_parts", Replace, 0),

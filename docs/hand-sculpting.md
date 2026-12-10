@@ -35,8 +35,12 @@ It is how agents should model living things through MCP.
    forms with `fill_box`,
    `fill_rounded_box`, and `fill_ellipsoid`. Grow limbs, roots, branches,
    tails, and twigs with `fill_tube` (`caps: "flat"` for pipes and discs).
-   `generate` fills a cylinder, cone, pyramid, torus, or helix fitted to a
-   box in one call (the window's Generator). Cut hollows, tunnels, and pits with
+   `generate` fills a cylinder, cone, pyramid, wedge, prism, torus, or helix
+   fitted to a box in one call (the window's Generator); `wall` makes a
+   closed kind a hollow shell and `open` uncaps its ends. A flat-sided
+   slanted part (a gable roof, a sail, a fin, a blade, a ramp) is one
+   `fill_polygon` of its 2D outline extruded through a depth range, not a
+   `set_voxels` list. Cut hollows, tunnels, and pits with
    `carve`. Get the proportions and the silhouette right before any detail.
 2. **Render and compare.** `render` the document and put the PNG beside the
    reference (concept art, a photo of the real animal). Look at the
@@ -665,8 +669,8 @@ document stays as it was. Render and export outside it: tools that write
 files are refused.
 
 **A fill with a palette fills empty cells too.** `fill_box`,
-`fill_rounded_box`, `fill_ellipsoid`, `fill_tube`, and `generate` write every cell
-inside the shape, whether or not it was solid. Pass `mode` `empty` to add
+`fill_rounded_box`, `fill_ellipsoid`, `fill_tube`, `generate`, and
+`fill_polygon` write every cell inside the shape, whether or not it was solid. Pass `mode` `empty` to add
 around existing detail without overwriting it, and `mode` `paint` to
 recolour only cells that already exist. Palette `0` erases, in `sweep` too;
 `carve` erases a shape.

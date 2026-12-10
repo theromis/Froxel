@@ -33,8 +33,9 @@ pub(crate) fn is_world(params: &Value) -> Result<bool, String> {
 /// numbers), `origin`, `boxes`, `exclude`, a decal's `point` and `ray`
 /// origin, `shell_plates`' `center` and `zRange`, `radial_relief`'s
 /// `center` across its axis and `from` and `to` along it, `blend_shapes`'
-/// shapes' `center`, `from`, `to`, and `points`, and a `mirror`'s `at`
-/// move;
+/// shapes' `center`, `from`, `to`, and `points`, `fill_polygon`'s `points`
+/// in its plane and `from` and `to` along its depth axis, and a `mirror`'s
+/// `at` move;
 /// everything else stays.
 pub(crate) fn to_local(method: &str, params: &Value, offset: Cell) -> Result<Value, String> {
     if !crate::ops::takes_space(method) {
@@ -53,7 +54,31 @@ pub(crate) fn to_local(method: &str, params: &Value, offset: Cell) -> Result<Val
             }
         }
     }
+    if method == "voxel.polygon" {
+        // Outline points in the plane's two axes, depths along the third.
+        let plane = map.get("plane").and_then(Value::as_str).unwrap_or("xz");
+        let [u, v, d] = crate::tools::PolygonPlane::from_key(plane)
+            .ok_or_else(|| format!("plane must be xy, xz, or yz, not `{plane}`"))?
+            .axes();
+        if let Some(Value::Array(items)) = map.get_mut("points") {
+            for item in items {
+                if let Value::Array(pair) = item {
+                    for (value, axis) in pair.iter_mut().zip([u, v]) {
+                        shift_number(value, -by[axis], "points")?;
+                    }
+                }
+            }
+        }
+        for key in ["from", "to"] {
+            if let Some(value) = map.get_mut(key) {
+                shift_number(value, -by[d], key)?;
+            }
+        }
+    }
     for key in ["points", "cells"] {
+        if method == "voxel.polygon" {
+            break;
+        }
         if let Some(Value::Array(items)) = map.get_mut(key) {
             for item in items {
                 shift_point(item, by, -1, key)?;

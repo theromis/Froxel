@@ -33,6 +33,7 @@ mod paint_views;
 mod pixelate;
 mod planks;
 mod plates;
+mod polygon;
 mod project;
 mod radial;
 mod reduce;
@@ -98,6 +99,7 @@ pub use plates::{
     shell_plates, PlateLayout, PlateSlots, PlateSpec, MAX_PLATES_PER_RING, MAX_PLATE_DEPTH,
     MAX_SEAM_WIDTH,
 };
+pub use polygon::{convex_hull, polygon_cells, PolygonPlane, PolygonSpec};
 pub use project::{project_paint, PaintSpec, Toward, MAX_PAINT_DEPTH};
 pub use radial::{
     radial_relief, RadialKind, RadialSpec, RecessEnds, RecessProfile, Tone, MAX_RECESSES,
