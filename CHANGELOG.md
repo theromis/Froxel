@@ -18,8 +18,19 @@
   (`docs/hand-sculpting.md` is `froxel://hand-sculpting`).
 - `carve_from_views`' tool description was over the same 4096-character
   limit; its depth-map options are now described under `views`.
-- Moving an object with `set_object` (or the Position fields) left its cells
-  drawn at the old place in the viewport until another edit touched them.
+- Moving or turning an object (with `set_object`, the Position fields, or a
+  drag or turn in Object mode) left its cells drawn at the old place in the
+  viewport until another edit touched them.
+- A new, empty object could not get its first voxel from the viewport, since
+  every tool aims at existing cells. In Add mode, Brush, Line, Circle,
+  Square, Box, and Face now land on the object's z = 0 plane when the ray
+  misses every voxel, and the hover outline shows where.
+- The viewport rolled by 90 degrees when the camera came within about 18
+  degrees of looking straight down or up (`set_view` `top` and `bottom`,
+  presets). The up vector is now continuous through both poles and shared
+  by the viewport, `preview`, and Render, so they agree there; `bottom`
+  keeps the roll an orbit from the front arrives with, turned 180 degrees
+  from before.
 - A control-port request the window does not take within 5 seconds, because
   it draws no frames (hidden, minimised, or covered), is withdrawn with
   `state` `not-run` instead of waiting a minute and running whenever the
