@@ -1210,6 +1210,7 @@ pub(super) const IDLE: &str = "Right-drag orbits, scroll zooms, left-drag edits 
 
 pub use edit::{EditPanels, MirrorField, SplitInto, SplitSpec, INTERSECT_SHAPES};
 pub use foliage::{FoliagePanel, FOLIAGE_SOURCES};
+pub use geom::camera_up;
 pub use geom::palette_slot_at;
 #[allow(unused_imports)] // keeps `crate::state::raycast` after the move into geom
 pub use geom::raycast;

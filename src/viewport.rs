@@ -559,7 +559,8 @@ fn projection(session: &Session, aspect: f32) -> Mat4 {
 
 fn view_matrix(session: &Session) -> Mat4 {
     let eye = session.eye();
-    Mat4::look_at_rh(eye, session.target, session.camera_up())
+    let up = crate::state::camera_up(session.target - eye);
+    Mat4::look_at_rh(eye, session.target, up)
 }
 
 /// Same view as [`projection`], with z mapped into wgpu's 0..1 clip range.

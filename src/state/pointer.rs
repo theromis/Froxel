@@ -248,11 +248,7 @@ impl Session {
     pub(super) fn pan(&mut self, dx: f32, dy: f32) {
         let eye = self.eye();
         let forward = (self.target - eye).normalize_or_zero();
-        let mut right = forward.cross(Vec3::Z);
-        if right.length_squared() < 1e-4 {
-            right = forward.cross(Vec3::Y);
-        }
-        let right = right.normalize_or_zero();
+        let right = forward.cross(camera_up(forward)).normalize_or_zero();
         let up = right.cross(forward).normalize_or_zero();
         // The scene follows the pointer, so the target moves against it.
         let scale = self.distance * 0.0022;
