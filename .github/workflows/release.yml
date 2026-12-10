@@ -409,34 +409,39 @@ jobs:
             || [ -z "$MSSTORE_PRODUCT_ID" ]; then
             echo "::notice::Microsoft Store: the PARTNER_CENTER_* secrets or MSSTORE_PRODUCT_ID are not set; skipped"
             run=false
-          elif [ "$PRERELEASE" = true ] && [ -z "$MSSTORE_FLIGHT_ID" ]; then
-            echo "::notice::Microsoft Store: $VERSION is a prerelease and MSSTORE_FLIGHT_ID is not set; skipped"
+          elif [ "$PRERELEASE" = true ]; then
+            # tools/msstore_submit.py sends to the public submission only.
+            echo "::notice::Microsoft Store: $VERSION is a prerelease; package flights are not sent; skipped"
             run=false
           fi
           echo "run=$run" >>"$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check.outputs.run == 'true'
+        with:
+          sparse-checkout: |
+            tools
+            CHANGELOG.md
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.check.outputs.run == 'true'
         with:
           name: store-${{ env.VERSION }}-windows
           path: dist/store
-      - uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 # v1.4
-        if: steps.check.outputs.run == 'true'
       - name: Submit to Partner Center
         if: steps.check.outputs.run == 'true'
-        shell: pwsh
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          msstore reconfigure --tenantId $env:PARTNER_CENTER_TENANT_ID --sellerId $env:PARTNER_CENTER_SELLER_ID `
-            --clientId $env:PARTNER_CENTER_CLIENT_ID --clientSecret $env:PARTNER_CENTER_CLIENT_SECRET
-          if ($LASTEXITCODE) { throw "msstore reconfigure failed ($LASTEXITCODE)" }
-          $flags = @('--appId', $env:MSSTORE_PRODUCT_ID)
-          # A prerelease goes to the flight; a release to the public submission.
-          if ($env:PRERELEASE -eq 'true') { $flags += @('--flightId', $env:MSSTORE_FLIGHT_ID) }
-          if ($env:SUBMIT_REVIEW -ne 'true') { $flags += '--noCommit' }
-          msstore publish dist/store --inputFile "dist/store/froxel-$env:VERSION-windows.msixupload" @flags
-          if ($LASTEXITCODE) { throw "msstore publish failed ($LASTEXITCODE)" }
-          $state = if ($env:SUBMIT_REVIEW -eq 'true') { 'submitted for certification' } else { 'uploaded to a draft submission' }
-          "Microsoft Store: $env:VERSION $state" >> $env:GITHUB_STEP_SUMMARY
+          set -euo pipefail
+          # The same tool as from a workstation: the package replaces the draft's
+          # (or a new draft copied from the last published submission), with the
+          # version's notes as What's new; --commit sends it to certification.
+          export PYTHONUTF8=1   # the notes are UTF-8; Windows Python writes cp1252 otherwise
+          python -u tools/release_notes.py "$VERSION" >"$RUNNER_TEMP/notes.txt"
+          flags=()
+          if [ "$SUBMIT_REVIEW" = true ]; then flags+=(--commit); fi
+          python -u tools/msstore_submit.py "dist/store/froxel-$VERSION-windows.msixupload" \
+            --notes "$(cat "$RUNNER_TEMP/notes.txt")" "${flags[@]}"
+          if [ "$SUBMIT_REVIEW" = true ]; then state='submitted for certification'; else state='uploaded to a draft submission'; fi
+          echo "Microsoft Store: $VERSION $state" >>"$GITHUB_STEP_SUMMARY"
 
   linux:
     name: Linux ${{ matrix.arch }}

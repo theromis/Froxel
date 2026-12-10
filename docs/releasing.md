@@ -538,7 +538,7 @@ Chocolatey are not set up yet.
 
 | Channel | Made by | Published by | Prereleases |
 |---|---|---|---|
-| Microsoft Store | `release.yml`, jobs `windows` and `Microsoft Store bundle` | `release.yml` job `Microsoft Store`, with `upload-stores` | Only to the package flight `MSSTORE_FLIGHT_ID`; skipped without one |
+| Microsoft Store | `release.yml`, jobs `windows` and `Microsoft Store bundle` | `release.yml` job `Microsoft Store`, with `upload-stores` | Skipped: `tools/msstore_submit.py` has no package flights |
 | winget | `windows-repos.yml` from the release zips | a pull request to `microsoft/winget-pkgs` | Skipped: winget has no prerelease track |
 | Scoop | `windows-repos.yml` | a commit of `bucket/froxel.json` to `main` | Skipped: the bucket follows releases |
 | Chocolatey | `windows-repos.yml` | `choco push` to the community repository | Pushed as a prerelease (`0.4.0-rc.1` is `0.4.0-rc01`) |
@@ -625,11 +625,16 @@ One-time setup:
 
 Without the variables the MSIX carries a placeholder identity: it installs
 test-signed, and Partner Center refuses it. With `upload-stores`, the
-`Microsoft Store` job sends the `.msixupload` with the Microsoft Store
-Developer CLI (`msstore publish --noCommit`), which leaves a draft
-submission; with `submit-review` it commits the submission, which sends it
-to certification. `msstore publish` replaces a pending draft, so edit the
-listing after the upload, not before.
+`Microsoft Store` job sends the `.msixupload` with `tools/msstore_submit.py`,
+the same tool as from a workstation: the package replaces the pending
+draft's, or goes into a new draft copied from the last published submission,
+with the version's notes as What's new; with `submit-review` it commits the
+submission, which sends it to certification. The Microsoft Store Developer
+CLI's `msstore publish --inputFile`, used before, lost that option (0.4.1
+failed on it). The API cannot change a draft started by hand in Partner
+Center (409 "in the state 'None'"): delete such a draft, or finish it there,
+before a release uploads. Prereleases are not sent; the tool has no package
+flights.
 
 ### winget
 

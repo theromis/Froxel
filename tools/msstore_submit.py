@@ -144,8 +144,21 @@ def main():
         for lang, listing in sub.get("listings", {}).items():
             if lang.lower().startswith("en"):
                 listing.setdefault("baseListing", {})["releaseNotes"] = args.notes[:1500]
-    upload_url = sub["fileUploadUrl"]
-    sub = client.call("PUT", f"applications/{APP_ID}/submissions/{sub['id']}", sub)
+    # A new submission carries its upload URL; a draft read back with GET does not,
+    # but the PUT's reply does.
+    upload_url = sub.pop("fileUploadUrl", None)
+    try:
+        sub = client.call("PUT", f"applications/{APP_ID}/submissions/{sub['id']}", sub)
+    except SystemExit as err:
+        if "InvalidState" in str(err):
+            sys.exit(
+                f"{err}\nmsstore_submit: the API cannot change submission {sub['id']}, a draft started in Partner "
+                "Center; delete it there (or finish it) and run again"
+            )
+        raise
+    upload_url = sub.get("fileUploadUrl") or upload_url
+    if not upload_url:
+        sys.exit(f"msstore_submit: submission {sub['id']} gave no fileUploadUrl")
     upload_blob(upload_url, args.package)
     print(f"{args.package.name} uploaded to submission {sub['id']} (a draft)")
     if not args.commit:
