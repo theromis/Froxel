@@ -394,6 +394,59 @@ fn a_held_brush_click_changes_one_layer() {
 }
 
 #[test]
+fn a_ray_past_an_empty_object_lands_on_the_ground_in_add_mode_only() {
+    let ray = (Vec3::new(2.5, 3.5, 5.0), Vec3::new(0.05, 0.0, -1.0));
+    let click = |session: &mut Session| {
+        point(session, true, true, false, ray);
+        point(session, true, false, false, ray);
+        point(session, false, false, true, ray);
+    };
+    let mut session = Session::new();
+    session.tool = Tool::Brush;
+    session.brush_size = 1;
+    session.active_slot = 5;
+    session.active_mut().translation = (0, 0, 0);
+    session.active_mut().cells.clear();
+
+    // Paint and Remove find nothing on the ground, and show no hover there.
+    for mode in [ToolMode::Paint, ToolMode::Remove] {
+        session.tool_mode = mode;
+        click(&mut session);
+        assert!(session.active().cells.is_empty());
+        point(&mut session, false, false, false, ray);
+        assert!(session.hover.is_none());
+    }
+    // Neither do tools that aim at existing cells.
+    session.tool_mode = ToolMode::Add;
+    session.tool = Tool::FloodSelect;
+    point(&mut session, false, false, false, ray);
+    assert!(session.hover.is_none());
+
+    session.tool = Tool::Brush;
+    point(&mut session, false, false, false, ray);
+    assert_eq!(session.hover.map(|hit| hit.cell), Some((2, 3, -1)));
+    // A paste does not snap to the ground under the pointer.
+    session.clipboard = Some(VoxelClipboard {
+        origin: (7, 7, 7),
+        cells: Vec::new(),
+    });
+    assert_eq!(
+        session.paste_origin(session.clipboard.as_ref().unwrap()),
+        (7, 7, 7)
+    );
+
+    click(&mut session);
+    assert_eq!(session.active().cells.len(), 1);
+    assert_eq!(session.active().cells.get(&(2, 3, 0)), Some(&5));
+
+    // The Box tool places on the ground too.
+    session.active_mut().cells.clear();
+    session.tool = Tool::Box;
+    click(&mut session);
+    assert!(session.active().cells.contains_key(&(2, 3, 0)));
+}
+
+#[test]
 fn object_drag_slides_the_translation_and_undoes() {
     let mut session = Session::new();
     session.editor_mode = EditorMode::Object;
