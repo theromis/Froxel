@@ -1,0 +1,6 @@
+• New: polygon fill, wedge and prism shapes, strands, brick skin, face UVs, and bevelled mesh export.
+• New: render writes frame sequences and turntables in one call.
+• Every tool has a key, and tool panels show what each option does.
+• An empty object can now get its first voxel by clicking the ground.
+• The view no longer jumps when looking straight down or up.
+• Moved or turned objects redraw at once.

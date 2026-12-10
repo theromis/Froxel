@@ -1563,7 +1563,7 @@ dependencies = [
 
 [[package]]
 name = "froxel"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "android-activity",
  "bytemuck",

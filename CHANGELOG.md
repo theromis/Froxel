@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.1 – 2026-12-09
+
 ### Fixed
 
 - Fields of a list argument's items were not checked as a call's arguments
