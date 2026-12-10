@@ -525,8 +525,14 @@ Windows reaches four channels besides the release zips. Each publish step is
 skipped, with a notice, until its secret is set. The Partner Center app exists
 (Store ID `9NZZHD2J1JJZ`, identity `RomanVasilyev.Froxel`, set in the
 `MSSTORE_*` variables) and its first submission, 0.3.4-rc.2, went to
-certification by hand on 2026-11-20; the Partner Center API secrets, winget,
-and Chocolatey are not set up yet.
+certification by hand on 2026-11-20. The Partner Center API works through
+the Entra app "Lonje Store Submission" (Manager role, shared by all of
+Lonje's apps; its secret expires 2028-12-09): `tools/msstore_submit.py
+--status` shows the app's submissions from this machine, with the key in
+`secrets/microsoft/partner-center.json`; `tools/msstore_submit.py
+<package> [--notes ...]` puts a package into a draft submission and
+`--commit` sends it to certification, only on the user's yes. Winget and
+Chocolatey are not set up yet.
 
 | Channel | Made by | Published by | Prereleases |
 |---|---|---|---|
