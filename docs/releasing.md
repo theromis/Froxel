@@ -531,7 +531,9 @@ Lonje's apps; its secret expires 2028-12-09): `tools/msstore_submit.py
 --status` shows the app's submissions from this machine, with the key in
 `secrets/microsoft/partner-center.json`; `tools/msstore_submit.py
 <package> [--notes ...]` puts a package into a draft submission and
-`--commit` sends it to certification, only on the user's yes. Winget and
+`--commit` sends it to certification, only on the user's yes. The same
+key is in the `PARTNER_CENTER_*` secrets of this repository (2026-12-09),
+so the `Microsoft Store` job runs. Winget and
 Chocolatey are not set up yet.
 
 | Channel | Made by | Published by | Prereleases |
