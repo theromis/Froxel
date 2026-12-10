@@ -3,7 +3,12 @@
 
     python3 tools/msstore_submit.py --status          the app and its pending submission; changes nothing
     python3 tools/msstore_submit.py Froxel.msixupload [--notes "..."] [--commit]
-    python3 tools/msstore_submit.py --submit-draft        send the pending draft (say, one edited in Partner Center) to certification
+    python3 tools/msstore_submit.py --new-draft           start a draft copied from the published submission
+    python3 tools/msstore_submit.py --submit-draft        send that draft, as edited in Partner Center, to certification
+
+Partner Center fields the API does not carry (the Properties URLs) are edited by hand: start the draft with
+--new-draft, edit it in Partner Center, send it with --submit-draft. The API commits only a submission the API
+created; one started in Partner Center is sent there.
 
 The Microsoft Entra application Partner Center knows (Account settings, User management, Microsoft Entra
 applications, Manager role) signs in with PARTNER_CENTER_TENANT_ID, PARTNER_CENTER_CLIENT_ID and
@@ -117,17 +122,29 @@ def main():
     parser.add_argument("--notes", help="en-us What's new")
     parser.add_argument("--commit", action="store_true", help="send the submission to certification")
     parser.add_argument(
+        "--new-draft",
+        action="store_true",
+        help="start a draft copied from the published submission, changing nothing (to edit in Partner Center)",
+    )
+    parser.add_argument(
         "--submit-draft",
         action="store_true",
         help="send the pending draft submission to certification as it stands (no package, nothing changed)",
     )
     args = parser.parse_args()
-    if not args.status and not args.package and not args.submit_draft:
-        parser.error("a package (.msix) is needed, or --status, or --submit-draft")
+    if not args.status and not args.package and not args.submit_draft and not args.new_draft:
+        parser.error("a package (.msix) is needed, or --status, --new-draft or --submit-draft")
 
     client = Client()
     app = show(client)
     if args.status:
+        return
+
+    if args.new_draft:
+        if app.get("pendingApplicationSubmission"):
+            sys.exit("msstore_submit: a submission is already pending; use it or delete it in Partner Center")
+        sub = client.call("POST", f"applications/{APP_ID}/submissions")
+        print(f"new draft submission {sub['id']}: edit it in Partner Center, then --submit-draft")
         return
 
     if args.submit_draft:
