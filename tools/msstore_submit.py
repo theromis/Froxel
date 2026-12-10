@@ -3,6 +3,7 @@
 
     python3 tools/msstore_submit.py --status          the app and its pending submission; changes nothing
     python3 tools/msstore_submit.py Froxel.msixupload [--notes "..."] [--commit]
+    python3 tools/msstore_submit.py --submit-draft        send the pending draft (say, one edited in Partner Center) to certification
 
 The Microsoft Entra application Partner Center knows (Account settings, User management, Microsoft Entra
 applications, Manager role) signs in with PARTNER_CENTER_TENANT_ID, PARTNER_CENTER_CLIENT_ID and
@@ -115,13 +116,28 @@ def main():
     parser.add_argument("--status", action="store_true", help="print the app's submissions and change nothing")
     parser.add_argument("--notes", help="en-us What's new")
     parser.add_argument("--commit", action="store_true", help="send the submission to certification")
+    parser.add_argument(
+        "--submit-draft",
+        action="store_true",
+        help="send the pending draft submission to certification as it stands (no package, nothing changed)",
+    )
     args = parser.parse_args()
-    if not args.status and not args.package:
-        parser.error("a package (.msix) is needed, or --status")
+    if not args.status and not args.package and not args.submit_draft:
+        parser.error("a package (.msix) is needed, or --status, or --submit-draft")
 
     client = Client()
     app = show(client)
     if args.status:
+        return
+
+    if args.submit_draft:
+        pending = app.get("pendingApplicationSubmission")
+        if not pending:
+            sys.exit("msstore_submit: no pending draft submission to send")
+        state = client.call("GET", f"applications/{APP_ID}/submissions/{pending['id']}/status").get("status")
+        if state not in ("PendingCommit", "CommitFailed"):
+            sys.exit(f"msstore_submit: submission {pending['id']} is {state}, not a draft")
+        commit(client, pending["id"])
         return
 
     pending = app.get("pendingApplicationSubmission")
@@ -164,13 +180,18 @@ def main():
     if not args.commit:
         return
 
-    client.call("POST", f"applications/{APP_ID}/submissions/{sub['id']}/commit")
+    commit(client, sub["id"])
+
+
+def commit(client, sub_id):
+    """Send a submission to certification and wait until Partner Center has accepted it."""
+    client.call("POST", f"applications/{APP_ID}/submissions/{sub_id}/commit")
     for _ in range(60):
-        status = client.call("GET", f"applications/{APP_ID}/submissions/{sub['id']}/status")
+        status = client.call("GET", f"applications/{APP_ID}/submissions/{sub_id}/status")
         if status.get("status") != "CommitStarted":
             break
         time.sleep(30)
-    print(f"submission {sub['id']}: {status.get('status')}")
+    print(f"submission {sub_id}: {status.get('status')}")
     if status.get("status") == "CommitFailed":
         sys.exit(json.dumps(status.get("statusDetails"), indent=1))
 
