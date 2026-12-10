@@ -15,6 +15,7 @@ mod foliage;
 mod import;
 mod markers;
 mod organic;
+mod sequence;
 mod silhouette;
 mod skin;
 mod space;
@@ -189,6 +190,23 @@ fn still_size(
 }
 
 fn render_scene(session: &mut Session, params: &Value) -> Result<Value, String> {
+    if sequence::is_sequence(params) {
+        return sequence::render_sequence(session, params);
+    }
+    if params.get("cells").is_some_and(|cells| !cells.is_null()) {
+        return sequence::render_cells(session, params);
+    }
+    render_still(session, params, &mut RenderCache::default(), None)
+}
+
+/// One `render` still (and its `views`) with `cache`. `frame` replaces the
+/// framed box the call's target would give.
+fn render_still(
+    session: &mut Session,
+    params: &Value,
+    cache: &mut RenderCache,
+    frame: Option<crate::trace::Frame>,
+) -> Result<Value, String> {
     let path = req_str(params, "path")?;
     if path.is_empty() {
         return Err("path is empty".into());
@@ -256,7 +274,11 @@ fn render_scene(session: &mut Session, params: &Value) -> Result<Value, String> 
     if let Some(pose) = pose {
         session.pose = pose;
     }
-    let sized = target_frame(session, &framing.target).and_then(|frame| {
+    let framed_box = match frame {
+        Some(frame) => Ok(frame),
+        None => target_frame(session, &framing.target),
+    };
+    let sized = framed_box.and_then(|frame| {
         let (width, height) = still_size(params, 256, &frame, framing.margin, &angles, None)?;
         if width as i64 * height as i64 > MAX_RENDER_PIXELS {
             return Err(format!(
@@ -315,7 +337,7 @@ fn render_scene(session: &mut Session, params: &Value) -> Result<Value, String> 
         albedo: albedo_path.as_deref(),
         normal: normal_path.as_deref(),
     };
-    let written = render_views_to(session, &job, &path, &views);
+    let written = render_views_to(session, &job, &path, &views, cache);
     session.pose = saved_pose;
     session.show_bones = saved_bones;
     crate::still::finish(session, saved);
@@ -942,24 +964,147 @@ struct RenderTo<'a> {
     normal: Option<&'a str>,
 }
 
-/// One frame to `path`, on the CPU or the GPU, with the guides when asked.
-fn render_frame(session: &Session, job: &RenderTo, path: &str, guides: bool) -> Result<(), String> {
-    let guide = |file: Option<&str>, rgba: Vec<u8>| -> Result<(), String> {
-        match file.filter(|_| guides) {
-            Some(file) => {
-                crate::trace::write_rgba_png(Path::new(file), job.width, job.height, &rgba)
-            }
+/// What the frames of one `render` call share: the GPU device and its
+/// uploaded scene, and the CPU tracer's world. A single still starts from an
+/// empty cache, so it traces exactly as before. `model` names the traced
+/// model; a sequence bumps it when a frame swaps in another file or another
+/// cell count, so nothing built for the last model is reused.
+#[derive(Default)]
+struct RenderCache {
+    gpu: Option<crate::trace_gpu::Headless>,
+    gpu_model: u64,
+    world: Option<((u64, u64), crate::trace::StillWorld)>,
+    model: u64,
+    writer: Option<PngWriter>,
+}
+
+impl RenderCache {
+    /// The next frame traces another model.
+    fn model_changed(&mut self) {
+        self.model = self.model.wrapping_add(1);
+    }
+
+    /// Encode and write the GPU frames' PNGs on another thread, so the next
+    /// frame traces while the last one is compressed. [`Self::finish`]
+    /// waits for them.
+    fn write_in_background(&mut self) {
+        self.writer.get_or_insert_with(PngWriter::new);
+    }
+
+    /// Wait for the PNGs written in the background; the first error.
+    fn finish(&mut self) -> Result<(), String> {
+        match self.writer.take() {
+            Some(writer) => writer.finish(),
             None => Ok(()),
         }
-    };
+    }
+
+    fn write_rgba(
+        &mut self,
+        path: &str,
+        width: u32,
+        height: u32,
+        rgba: Vec<u8>,
+    ) -> Result<(), String> {
+        match &self.writer {
+            Some(writer) => writer.send(path, width, height, rgba),
+            None => crate::trace::write_rgba_png(Path::new(path), width, height, &rgba),
+        }
+    }
+}
+
+/// RGBA PNGs written in file order by one thread. At most two frames wait,
+/// so a long sequence does not hold every frame in memory.
+struct PngWriter {
+    queue: std::sync::mpsc::SyncSender<(String, u32, u32, Vec<u8>)>,
+    thread: std::thread::JoinHandle<Result<(), String>>,
+}
+
+impl PngWriter {
+    fn new() -> Self {
+        let (queue, frames) = std::sync::mpsc::sync_channel::<(String, u32, u32, Vec<u8>)>(2);
+        let thread = std::thread::spawn(move || {
+            let mut first_error = Ok(());
+            for (path, width, height, rgba) in frames {
+                let written = crate::trace::write_rgba_png(Path::new(&path), width, height, &rgba);
+                if first_error.is_ok() {
+                    first_error = written;
+                }
+            }
+            first_error
+        });
+        Self { queue, thread }
+    }
+
+    fn send(&self, path: &str, width: u32, height: u32, rgba: Vec<u8>) -> Result<(), String> {
+        self.queue
+            .send((path.to_string(), width, height, rgba))
+            .map_err(|_| "the PNG writer stopped".to_string())
+    }
+
+    fn finish(self) -> Result<(), String> {
+        drop(self.queue);
+        self.thread
+            .join()
+            .map_err(|_| "the PNG writer panicked".to_string())?
+    }
+}
+
+/// One frame to `path`, on the CPU or the GPU, with the guides when asked.
+fn render_frame(
+    session: &Session,
+    job: &RenderTo,
+    path: &str,
+    guides: bool,
+    cache: &mut RenderCache,
+) -> Result<(), String> {
     if job.gpu {
-        let frame = crate::trace_gpu::render_headless(session, [job.width, job.height], job.seed)?;
-        crate::trace::write_rgba_png(Path::new(path), frame.width, frame.height, &frame.rgba)?;
-        guide(job.albedo, crate::trace::albedo_rgba(&frame.albedo))?;
-        guide(job.normal, crate::trace::normal_rgba(&frame.normal))?;
+        let size = [job.width, job.height];
+        let gpu = match &mut cache.gpu {
+            Some(gpu) => {
+                if cache.gpu_model != cache.model {
+                    gpu.forget_scene();
+                }
+                gpu
+            }
+            None => cache.gpu.insert(crate::trace_gpu::Headless::new(size)?),
+        };
+        cache.gpu_model = cache.model;
+        let albedo = job.albedo.filter(|_| guides);
+        let normal = job.normal.filter(|_| guides);
+        let read_guides = albedo.is_some() || normal.is_some();
+        let frame = gpu.render(session, size, job.seed, read_guides)?;
+        cache.write_rgba(path, frame.width, frame.height, frame.rgba)?;
+        if let Some(file) = albedo {
+            let rgba = crate::trace::albedo_rgba(&frame.albedo);
+            cache.write_rgba(file, job.width, job.height, rgba)?;
+        }
+        if let Some(file) = normal {
+            let rgba = crate::trace::normal_rgba(&frame.normal);
+            cache.write_rgba(file, job.width, job.height, rgba)?;
+        }
     } else {
-        let image =
-            crate::trace::render_still(session, job.width, job.height, job.samples, job.seed);
+        let guide = |file: Option<&str>, rgba: Vec<u8>| -> Result<(), String> {
+            match file.filter(|_| guides) {
+                Some(file) => {
+                    crate::trace::write_rgba_png(Path::new(file), job.width, job.height, &rgba)
+                }
+                None => Ok(()),
+            }
+        };
+        let key = (cache.model, crate::trace::scene_key(session));
+        if cache.world.as_ref().is_none_or(|(built, _)| *built != key) {
+            cache.world = Some((key, crate::trace::StillWorld::new(session)));
+        }
+        let world = &cache.world.as_ref().expect("built above").1;
+        let image = crate::trace::render_still_in(
+            world,
+            session,
+            job.width,
+            job.height,
+            job.samples,
+            job.seed,
+        );
         crate::trace::write_png(Path::new(path), &image, session)?;
         guide(job.albedo, crate::trace::albedo_rgba(image.albedo()))?;
         guide(job.normal, crate::trace::normal_rgba(image.normal()))?;
@@ -972,15 +1117,16 @@ fn render_views_to(
     job: &RenderTo,
     path: &str,
     views: &[(f32, f32, String)],
+    cache: &mut RenderCache,
 ) -> Result<Vec<Value>, String> {
-    render_frame(session, job, path, true)?;
+    render_frame(session, job, path, true, cache)?;
     let mut files = Vec::new();
     let yaw = session.yaw;
     let pitch = session.pitch;
     for (view_yaw, view_pitch, view_path) in views {
         session.yaw = view_yaw.to_radians();
         session.pitch = view_pitch.to_radians();
-        render_frame(session, job, view_path, false)?;
+        render_frame(session, job, view_path, false, cache)?;
         files.push(json!({"path": view_path, "yaw": view_yaw, "pitch": view_pitch}));
     }
     session.yaw = yaw;

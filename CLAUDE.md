@@ -148,7 +148,10 @@ with `--features oidn`, which links Open Image Denoise and applies it to the
 finished frame from the albedo and normal guides. That feature needs the
 Open Image Denoise library on the build machine (`pkg-config`); the default
 build does not. The Render panel names the denoiser that is linked. Yaw 0 places the camera on +X looking toward −X; a model facing −Y is face-on at yaw −90. `froxel run render` is the same still with no window:
-CPU by default, `gpu` (`--gpu true`) for the wgpu tracer. `froxel voxrt` checks a `.vox`
+CPU by default, `gpu` (`--gpu true`) for the wgpu tracer. Its `frames`,
+`turntable`, and `cells` (`remote/sequence.rs`) write a numbered sequence in
+one call, each frame byte for byte the single still, reusing the GPU device
+and scene (`trace_gpu::Headless`) or the CPU world (`trace::StillWorld`). `froxel voxrt` checks a `.vox`
 round trip, the save fixpoint, and the rotation codec. MCP `model_view` is the flat model
 view: each pixel is the palette colour of the first cell hit, with no light
 or tonemap. MCP `set_view` moves the window camera; its `orthographic` also

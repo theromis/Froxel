@@ -415,6 +415,7 @@ const PATH_KEYS: &[&str] = &[
     "sheet",
     "mesh",
     "inputs",
+    "input",
 ];
 
 /// Resolve the relative file names of an `--args` file against its folder:

@@ -463,7 +463,14 @@ Clips are saved in the `.vox` and exported as glTF animations.
 `render` path-traces a PNG and blocks until it is written. Defaults: 256×256,
 16 samples, denoised, yaw 30°, pitch 25°. Yaw 0 puts the camera on +X; a model
 facing −Y is face-on at yaw −90. Raise `samples` and the size for a final
-image. `views` writes extra angles in one call. The camera fits the visible
+image. `views` writes extra angles in one call. For a video, write every
+frame in one call instead of one call per frame: `turntable: {from, to,
+count}` (end exclusive, so -90 to 270 loops) or `frames: [{yaw, pitch, zoom,
+target, input, cells}, ...]`, with `path` numbered like `out/%04d.png`; the
+GPU device and scene are opened once, and each frame equals the single
+still. `cells: N` traces only the first N cells bottom up with the camera
+fitted to the whole model (a build-up); `input` traces another `.vox` for
+that frame. The camera fits the visible
 cells in the frame at any angle; `zoom` magnifies, `target` (an object index,
 `active`, or a `{min, max}` cell box) frames one part, and giving only `width`
 makes the height follow the model (up to 4096 per side). `model_view` takes

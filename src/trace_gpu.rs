@@ -81,6 +81,10 @@ pub struct Tracer {
     /// Mixed into the sampler. The viewport leaves this at zero.
     seed: u32,
     oidn_done: bool,
+    /// Headless: only the batch that reaches the cap runs the display and
+    /// blit passes, since nobody looks at the frames in between. The sums
+    /// are the same either way, so the finished frame is too.
+    final_only: bool,
 }
 
 pub struct Frame {
@@ -238,6 +242,7 @@ impl Tracer {
             epoch: 1,
             seed: 0,
             oidn_done: false,
+            final_only: false,
         }
     }
 
@@ -283,7 +288,8 @@ impl Tracer {
         let cap = session.max_samples.clamp(1, 8192) as u32;
         let batch = cap.saturating_sub(self.samples).min(SAMPLES_PER_FRAME);
         if batch > 0 {
-            self.dispatch(device, queue, session, batch);
+            let display = !self.final_only || self.samples + batch >= cap;
+            self.dispatch(device, queue, session, batch, display);
             self.samples += batch;
         }
         let mut frame = self.frame(true);
@@ -360,6 +366,10 @@ impl Tracer {
     }
 
     pub fn set_seed(&mut self, seed: u32) {
+        if self.seed != seed {
+            // Another seed is another frame, even at the same camera.
+            self.frame_key = 0;
+        }
         self.seed = seed;
     }
 
@@ -599,6 +609,7 @@ impl Tracer {
         queue: &wgpu::Queue,
         session: &Session,
         batch: u32,
+        display: bool,
     ) {
         let uniforms = uniforms_for(session, self, batch);
         queue.write_buffer(&self.uniforms, 0, bytemuck::bytes_of(&uniforms));
@@ -614,7 +625,7 @@ impl Tracer {
             pass.set_bind_group(0, &self.bind, &[]);
             pass.dispatch_workgroups(self.size[0].div_ceil(8), self.size[1].div_ceil(8), 1);
         }
-        {
+        if display {
             let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
                 label: Some("path-trace-display"),
                 timestamp_writes: None,
@@ -623,7 +634,7 @@ impl Tracer {
             pass.set_bind_group(0, &self.bind, &[]);
             pass.dispatch_workgroups(self.size[0].div_ceil(8), self.size[1].div_ceil(8), 1);
         }
-        {
+        if display {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("path-trace-blit"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
@@ -788,41 +799,85 @@ pub struct GpuFrame {
     pub normal: Vec<[f32; 3]>,
 }
 
-/// Path-trace `session` on a headless wgpu device. `session.max_samples` is the cap.
-pub fn render_headless(session: &Session, size: [u32; 2], seed: u32) -> Result<GpuFrame, String> {
-    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
-    let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default()))
-        .map_err(|err| format!("no GPU adapter: {err}"))?;
-    let limits = adapter.limits();
-    frame_fits(size, &limits).map_err(|err| format!("{err}; omit --gpu to use the CPU tracer"))?;
-    let (device, queue) = block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-        label: Some("froxel run render"),
-        required_limits: limits,
-        ..Default::default()
-    }))
-    .map_err(|err| format!("could not open a GPU device: {err}"))?;
-    let mut tracer = Tracer::new(&device);
-    tracer.set_seed(seed);
-    let cap = session.render_sample_cap();
-    loop {
-        let frame = tracer.advance(&device, &queue, session, size);
-        if !frame.gpu {
-            return Err("this scene does not fit one grid; omit --gpu".into());
-        }
-        if frame.samples >= cap {
-            break;
-        }
+/// A headless wgpu device, its queue, and a tracer, opened once and reused
+/// by every frame of a render sequence. The tracer keeps the uploaded scene
+/// while `trace::scene_key` holds and restarts the accumulation when the
+/// camera or a setting changes, so a frame is the same as on a fresh device.
+pub struct Headless {
+    device: wgpu::Device,
+    queue: wgpu::Queue,
+    tracer: Tracer,
+}
+
+impl Headless {
+    /// Open the device, checking that a `size` frame fits its limits.
+    pub fn new(size: [u32; 2]) -> Result<Self, String> {
+        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+        let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default()))
+            .map_err(|err| format!("no GPU adapter: {err}"))?;
+        let limits = adapter.limits();
+        frame_fits(size, &limits)
+            .map_err(|err| format!("{err}; omit --gpu to use the CPU tracer"))?;
+        let (device, queue) = block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+            label: Some("froxel run render"),
+            required_limits: limits,
+            ..Default::default()
+        }))
+        .map_err(|err| format!("could not open a GPU device: {err}"))?;
+        let mut tracer = Tracer::new(&device);
+        tracer.final_only = true;
+        Ok(Self {
+            device,
+            queue,
+            tracer,
+        })
     }
-    tracer.finish_oidn(&device, &queue, session)?;
-    let rgba = tracer.read_color(&device, &queue)?;
-    let (albedo, normal) = tracer.read_guides(&device, &queue)?;
-    Ok(GpuFrame {
-        width: size[0],
-        height: size[1],
-        rgba,
-        albedo,
-        normal,
-    })
+
+    /// Upload the scene again on the next frame, for a model that changed
+    /// without its `trace::scene_key` changing (another session).
+    pub fn forget_scene(&mut self) {
+        self.tracer.scene_key = None;
+    }
+
+    /// One finished frame of `session` at `size`; `session.max_samples` is the cap.
+    /// The albedo and normal guides are read back only with `guides` (they
+    /// are 64 bytes a pixel); without it they are empty.
+    pub fn render(
+        &mut self,
+        session: &Session,
+        size: [u32; 2],
+        seed: u32,
+        guides: bool,
+    ) -> Result<GpuFrame, String> {
+        let (device, queue, tracer) = (&self.device, &self.queue, &mut self.tracer);
+        frame_fits(size, &device.limits())
+            .map_err(|err| format!("{err}; omit --gpu to use the CPU tracer"))?;
+        tracer.set_seed(seed);
+        let cap = session.render_sample_cap();
+        loop {
+            let frame = tracer.advance(device, queue, session, size);
+            if !frame.gpu {
+                return Err("this scene does not fit one grid; omit --gpu".into());
+            }
+            if frame.samples >= cap {
+                break;
+            }
+        }
+        tracer.finish_oidn(device, queue, session)?;
+        let rgba = tracer.read_color(device, queue)?;
+        let (albedo, normal) = if guides {
+            tracer.read_guides(device, queue)?
+        } else {
+            (Vec::new(), Vec::new())
+        };
+        Ok(GpuFrame {
+            width: size[0],
+            height: size[1],
+            rgba,
+            albedo,
+            normal,
+        })
+    }
 }
 
 fn block_on<F: std::future::Future>(future: F) -> F::Output {

@@ -52,6 +52,20 @@
 
 ### Added
 
+- `render` (MCP and `froxel run render`) writes a sequence of frames in one
+  call: `frames`, a list of per-frame overrides (`yaw`, `pitch`, `view`,
+  `zoom`, `distance`, `margin`, `target`, and another model by `input`, a
+  `.vox` file, or `cells`), or the `turntable` shorthand `{from, to, count}`,
+  numbered into a `path` pattern such as `out/%04d.png`. Each frame is
+  byte for byte the PNG a single call writes; the GPU device, shaders, and
+  uploaded scene (or the CPU world) are made once, and PNGs are compressed
+  while the next frame traces. `cells` traces only the first N cells, bottom
+  up, framed on the whole model, for build-up videos.
+- A GPU `render` no longer reads back the 64-byte-a-pixel albedo and normal
+  buffer unless `albedoPath` or `normalPath` asks for it, and runs the
+  display passes only for the finished frame; a 1080 x 1920 still is about
+  10% faster with the same pixels.
+
 - `fill_polygon`: a closed 2D outline of `[u, v]` points in the `xy`, `xz`,
   or `yz` plane, extruded along the remaining axis between two depths, so a
   gable roof, a sail, a windmill blade, or a ramp is one call instead of a

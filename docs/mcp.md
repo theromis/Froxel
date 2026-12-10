@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi` |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi` |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1657,6 +1657,40 @@ is an error. The call does not move the editor camera. The reply is
 `path`, `width`, `height`, `samples`, `framed` (the subject's world box,
 `min` and `max` corners), and `distance` (the camera distance used), plus
 `views` when that list was sent.
+
+`render` also writes a sequence of frames in one call, for turntables and
+build-up videos. `frames` is a list of overrides, one PNG each: an item may
+set `yaw`, `pitch`, `view`, `zoom`, `distance`, `margin`, and `target`, and
+may trace another model: `input` (a `.vox` file, opened once while
+consecutive frames name it and drawn as `froxel run render --input` draws
+it) or `cells` (only the first N cells, see below). Every other argument of
+the call holds for all frames. `turntable` is the shorthand for frames that
+only turn: `{"from": -90, "to": 270, "count": 120}` writes `count` frames
+from yaw `from` toward `to`, end exclusive, so a full turn loops with no
+repeated frame. `path` takes the frame number, from 0: `%d`, `%4d`, or
+`%04d` (`%%` is a percent sign), and an item's own `path` replaces it.
+`albedoPath` and `normalPath` take the number too. Frame k is, pixel for
+pixel, the still a single call with the call's arguments and frame k's
+overrides writes, fitted anew at its own angle; only the size is shared:
+the first frame's `width` and `height` hold for every frame. The GPU device,
+its compiled shaders, and the uploaded scene and BVH (or, on the CPU, the
+traced world) are made once and reused while the model stays the same, and
+the PNGs are compressed on another thread while the next frame traces.
+`frames` and `turntable` do not go together, nor with `views`. The reply
+is `path` (the pattern), `frames`, `width`, `height`, `samples`, `framed`
+(the first frame's), `files` (each frame's `path`, `yaw`, `pitch`, and
+`distance`), and `seconds`. An error names the frame; the frames before it
+are written.
+
+`cells` (also top level, for one still) traces only the document's first N
+cells, bottom up: by world z, then y, then x, then object. The camera fits
+the whole model (or `target` on the whole model), so it holds still while
+the model grows; `cells: 0` is the empty scene. The document is unchanged.
+
+```json
+{"path": "out/%04d.png", "width": 1080, "height": 1920, "samples": 128,
+ "gpu": true, "pitch": 16, "turntable": {"from": -90, "to": 270, "count": 360}}
+```
 
 Every tool refuses an argument its schema does not list, naming the
 arguments it takes, so a misspelt option is an error instead of being

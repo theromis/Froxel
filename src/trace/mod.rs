@@ -352,12 +352,47 @@ fn parallel_rows<T: Send>(height: u32, work: impl Fn(u32) -> T + Sync) -> Vec<T>
 
 /// Path-trace a finished frame. `seed` is mixed into the sampler; `0` matches
 /// one sample of [`trace_rows`].
+#[cfg(test)]
 pub fn render_still(session: &Session, width: u32, height: u32, samples: u32, seed: u32) -> Image {
+    if width == 0 || height == 0 || samples == 0 {
+        return Image::new(width, height);
+    }
+    render_still_in(
+        &StillWorld::new(session),
+        session,
+        width,
+        height,
+        samples,
+        seed,
+    )
+}
+
+/// The traced world of a session (its grid, strand boxes, and emissive
+/// faces), built once and reused by the stills of a sequence while the
+/// model and pose stay the same. The camera and the render settings are not
+/// part of it.
+pub struct StillWorld(World);
+
+impl StillWorld {
+    pub fn new(session: &Session) -> Self {
+        Self(build_world(session))
+    }
+}
+
+/// [`render_still`] on a world built before, for frames that share it.
+pub fn render_still_in(
+    world: &StillWorld,
+    session: &Session,
+    width: u32,
+    height: u32,
+    samples: u32,
+    seed: u32,
+) -> Image {
     let mut image = Image::new(width, height);
     if width == 0 || height == 0 || samples == 0 {
         return image;
     }
-    let world = build_world(session);
+    let world = &world.0;
     let shade = Shade::from_session(session);
     for sample in 0..samples {
         // Rows are traced on every core; each pixel's sampler depends only
@@ -365,7 +400,7 @@ pub fn render_still(session: &Session, width: u32, height: u32, samples: u32, se
         // in order, so the frame is the same as a single-threaded one.
         let rows = parallel_rows(height, |y| {
             (0..width)
-                .map(|x| shade_pixel(&world, &shade, width, height, x, y, sample, seed))
+                .map(|x| shade_pixel(world, &shade, width, height, x, y, sample, seed))
                 .collect::<Vec<_>>()
         });
         for (y, row) in rows.into_iter().enumerate() {
