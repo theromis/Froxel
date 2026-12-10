@@ -1,24 +1,24 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Voxel editor with a path tracer, rigging, glTF export, and an MCP server for agents.",
     "homepage": "https://github.com/theromis/Froxel",
     "license": "MIT",
     "notes": "Windows builds are not code-signed yet; SmartScreen may ask on the first launch.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.0/froxel-0.4.0-windows-x64.zip",
-            "hash": "0fa68f9d7d3a7421c0ddad70ee38ef9a6501ba0ea347cc6f897e353be0277bab",
-            "extract_dir": "froxel-0.4.0-windows-x64"
+            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.1/froxel-0.4.1-windows-x64.zip",
+            "hash": "31f070bd40465e082de7d984cff9d10fea4faf31ba886363147a41111e4fce94",
+            "extract_dir": "froxel-0.4.1-windows-x64"
         },
         "32bit": {
-            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.0/froxel-0.4.0-windows-x86.zip",
-            "hash": "abe0140e7020304db488370aed53705a7ba0057ecf535555b500b00e3b773182",
-            "extract_dir": "froxel-0.4.0-windows-x86"
+            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.1/froxel-0.4.1-windows-x86.zip",
+            "hash": "a5a69a5ff33683f9356fcc3e18026b299fc57ed1f3c35b71f8510da68fd1a455",
+            "extract_dir": "froxel-0.4.1-windows-x86"
         },
         "arm64": {
-            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.0/froxel-0.4.0-windows-arm64.zip",
-            "hash": "727c9147ddc18825e3a74c7af169c5b747983e1c2104055041658e17ce4e4633",
-            "extract_dir": "froxel-0.4.0-windows-arm64"
+            "url": "https://github.com/theromis/Froxel/releases/download/v0.4.1/froxel-0.4.1-windows-arm64.zip",
+            "hash": "6c35a2f527757eba2d417781871ae67729b996c781c2b0e8dd543a3e38f5c929",
+            "extract_dir": "froxel-0.4.1-windows-arm64"
         }
     },
     "bin": "froxel.exe",
