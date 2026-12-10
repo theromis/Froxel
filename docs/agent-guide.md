@@ -26,8 +26,10 @@ both.
 `batch` applies a list of editing tools in order as one undo step, stopping at
 the first error with the document as it was: use it instead of dozens of
 single fill_box and carve calls, and keep render and export calls outside it.
+Its `snapshots: "<folder>"` writes the document after each item as
+`0001.vox`, `0002.vox`, ..., the frames of a model building itself.
 
-Every tool that writes a file (save_file, render, model_view, preview,
+Every tool that writes a file (save_file, batch snapshots, render, model_view, preview,
 compare_silhouette, export_mesh, export_models, export_variants, bake_scene,
 screenshots) creates the missing folders of its path first.
 

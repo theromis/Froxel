@@ -2241,6 +2241,25 @@ total.
   {"tool": "carve", "removed": 3}]}
 ```
 
+`snapshots` names a folder that gets the whole document after each item, as
+`0001.vox` (after item 0), `0002.vox`, and so on: the frames of a video where a
+model builds itself step by step. The folder is created and files of those
+names are replaced (others are left alone). Each result then also carries its
+`snapshot` path and `voxels`, the total after that item, and the reply lists
+the paths as `snapshots`. The document's own path and saved state do not
+change. A batch that fails removes the snapshots it wrote.
+
+```json
+{"name": "batch", "arguments": {"snapshots": "frames/house", "operations": [...]}}
+```
+
+```json
+{"items": 2, "changed": 75, "voxels": 69, "snapshots": ["frames/house/0001.vox", "frames/house/0002.vox"],
+ "results": [
+  {"tool": "fill_box", "changed": 72, "snapshot": "frames/house/0001.vox", "voxels": 72},
+  {"tool": "carve", "removed": 3, "snapshot": "frames/house/0002.vox", "voxels": 69}]}
+```
+
 The whole list is checked first: an unknown tool or misspelt option refuses
 the batch before anything changes. An item that fails while running stops it,
 the error says which (`batch item 2 (carve) failed, so nothing was changed:
@@ -2252,7 +2271,8 @@ It runs `set_voxel`, `set_voxels`, `set_palette`, `fill_box`, `fill_ellipsoid`,
 `brush`, `break_end`, `scatter`, `column_relief`, `joints`, `weather`, `bark`,
 `planks`, `cavity_tint`, `radial_relief`, `foliage`, `moss`, `algae`, and `vines`, all on the active
 object. Tools that write files (`save_file`, `render`, `preview`, `model_view`,
-`export_mesh`, and the like) are refused, and so are the readers, `undo`,
+`export_mesh`, and the like) are refused as items (`snapshots` is the batch's
+own way to write the steps), and so are the readers, `undo`,
 `batch` itself, and the tools that change the active object or the document:
 call `set_active_object` first, and save or preview afterwards.
 

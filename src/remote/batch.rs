@@ -8,6 +8,8 @@
 //! restores the document with no undo step added. A Rhai run has the same
 //! guarantee already, so scripts have no `batch` of their own.
 
+use std::path::{Path, PathBuf};
+
 use serde_json::{json, Map, Value};
 
 use crate::state::Session;
@@ -91,25 +93,51 @@ pub(crate) fn batch_tool_names() -> Vec<&'static str> {
     crate::ops::batch_tools().map(|op| op.tool).collect()
 }
 
-/// MCP handler: run the items in order as one undo step.
+/// MCP handler: run the items in order as one undo step. With `snapshots`,
+/// the document after each item is written to `<folder>/0001.vox`,
+/// `0002.vox`, ...; a failed batch removes the snapshots it wrote.
 pub(super) fn apply_batch(session: &mut Session, params: &Value) -> Result<Value, String> {
     let items = batch_items(params)?;
-    let results = session.transaction(|session| {
+    let folder = match params.get("snapshots") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(folder)) if !folder.trim().is_empty() => Some(PathBuf::from(folder)),
+        Some(_) => return Err("snapshots must be a folder path".into()),
+    };
+    let mut written: Vec<PathBuf> = Vec::new();
+    let outcome = session.transaction(|session| {
         items
             .iter()
             .enumerate()
             .map(|(index, item)| {
-                super::apply(session, item.method, item.arguments)
+                let failed = |err: String| {
+                    format!(
+                        "batch item {index} ({}) failed, so nothing was changed: {err}",
+                        item.tool
+                    )
+                };
+                let mut reply = super::apply(session, item.method, item.arguments)
                     .map(|reply| short_reply(item.tool, reply))
-                    .map_err(|err| {
-                        format!(
-                            "batch item {index} ({}) failed, so nothing was changed: {err}",
-                            item.tool
-                        )
-                    })
+                    .map_err(failed)?;
+                if let Some(folder) = &folder {
+                    let path = snapshot_path(folder, index);
+                    session.write_vox_copy(&path).map_err(failed)?;
+                    reply["snapshot"] = json!(path.display().to_string());
+                    reply["voxels"] = json!(session.voxel_count());
+                    written.push(path);
+                }
+                Ok(reply)
             })
             .collect::<Result<Vec<Value>, String>>()
-    })?;
+    });
+    let results = match outcome {
+        Ok(results) => results,
+        Err(err) => {
+            for path in &written {
+                let _ = std::fs::remove_file(path);
+            }
+            return Err(err);
+        }
+    };
     session.mesh_epoch = session.mesh_epoch.wrapping_add(1);
     let changed: i64 = results
         .iter()
@@ -120,12 +148,22 @@ pub(super) fn apply_batch(session: &mut Session, params: &Value) -> Result<Value
                 .unwrap_or(0)
         })
         .sum();
-    Ok(json!({
+    let mut reply = json!({
         "items": results.len(),
         "changed": changed,
         "voxels": session.voxel_count(),
         "results": results,
-    }))
+    });
+    if folder.is_some() {
+        let snapshots: Vec<String> = written.iter().map(|p| p.display().to_string()).collect();
+        reply["snapshots"] = json!(snapshots);
+    }
+    Ok(reply)
+}
+
+/// The snapshot written after item `index` (from 0): `0001.vox` for the first.
+pub(crate) fn snapshot_path(folder: &Path, index: usize) -> PathBuf {
+    folder.join(format!("{:04}.vox", index + 1))
 }
 
 /// An item's reply in short form: its tool and counts, a list as its length,

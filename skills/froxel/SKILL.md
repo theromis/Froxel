@@ -169,8 +169,10 @@ server is still running. A server started with `--watch` reloads by itself.
   in order as one undo step. Use it instead of many single calls: it is
   faster and far shorter in context. The first failure stops it, names the
   item, and leaves the document as it was. Tools that write files are
-  refused; `preview` and save after it. Scripts need no `batch`: a run is
-  already one undo step.
+  refused; `preview` and save after it. `snapshots: "<folder>"` writes the
+  document after each item as `0001.vox`, `0002.vox`, ... (frames of a
+  model building itself); each result names its file and voxel total.
+  Scripts need no `batch`: a run is already one undo step.
 - Call `inspect_document` when you do not know the objects, bounds, or
   palette. Do not guess indices. Its `palette` lists only the slots in use;
   pass `fullPalette: true` to see all 256.

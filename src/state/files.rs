@@ -692,14 +692,9 @@ impl Session {
         let _ = self.write_vox(&ensure_vox_extension(path));
     }
 
-    pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
-        let count: usize = self.objects.iter().map(|object| object.cells.len()).sum();
-        let saved = self
-            .objects
-            .iter()
-            .filter(|object| !object.cells.is_empty())
-            .count();
-        let bytes = match save_document(
+    /// The document as `.vox` file bytes, as a save writes them.
+    pub(crate) fn vox_bytes(&self) -> Result<Vec<u8>, String> {
+        save_document(
             &self.objects,
             &self.palette,
             &self.materials,
@@ -708,7 +703,25 @@ impl Session {
             &self.clips,
             self.encode_markers(),
             self.face_uv,
-        ) {
+        )
+    }
+
+    /// Write a copy of the document to `path` without making it the
+    /// document's file: the path, the clean mark, and the status stay.
+    pub(crate) fn write_vox_copy(&self, path: &Path) -> Result<(), String> {
+        let bytes = self.vox_bytes()?;
+        super::create_parent(path)?;
+        std::fs::write(path, bytes).map_err(|e| format!("Could not write {}: {e}", path.display()))
+    }
+
+    pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
+        let count: usize = self.objects.iter().map(|object| object.cells.len()).sum();
+        let saved = self
+            .objects
+            .iter()
+            .filter(|object| !object.cells.is_empty())
+            .count();
+        let bytes = match self.vox_bytes() {
             Ok(bytes) => bytes,
             Err(e) => {
                 self.status = e.clone();
