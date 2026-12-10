@@ -152,7 +152,8 @@ impl Session {
         self.hover = None;
         if inside && self.grab != Grab::Orbit && self.grab != Grab::Pan {
             if let Some((origin, dir)) = ray {
-                self.hover = raycast(&self.active().cells, origin, dir).or_else(|| ground_hit(origin, dir));
+                self.hover = raycast(&self.active().cells, origin, dir)
+                    .or_else(|| self.ground_pick(origin, dir));
             }
         }
     }
@@ -275,7 +276,8 @@ impl Session {
                 Some(stroke) => &stroke.base,
                 None => &self.active().cells,
             };
-            if let Some(hit) = raycast(cells, origin, dir).or_else(|| ground_hit(origin, dir)) {
+            let hit = raycast(cells, origin, dir).or_else(|| self.ground_pick(origin, dir));
+            if let Some(hit) = hit {
                 if self.stroke.is_none() {
                     self.begin_stroke(hit);
                 }
@@ -593,10 +595,23 @@ impl Session {
                 return Some(hit);
             }
         }
-        if matches!(self.tool_mode, ToolMode::Add) {
-            return ground_hit(origin, dir);
+        self.ground_pick(origin, dir)
+    }
+
+    /// The ground a placing tool falls back to when its ray misses every
+    /// voxel, so an empty object can get its first one. Only Add mode with a
+    /// tool that places voxels: there is nothing on the ground to remove or
+    /// paint, and the other tools aim at cells that exist.
+    pub(super) fn ground_pick(&self, origin: Vec3, dir: Vec3) -> Option<Hit> {
+        let places = matches!(
+            self.tool,
+            Tool::Brush | Tool::Line | Tool::Circle | Tool::Square | Tool::Box | Tool::Face
+        );
+        if self.tool_mode == ToolMode::Add && places {
+            ground_hit(origin, dir)
+        } else {
+            None
         }
-        None
     }
 
     pub(super) fn project_line(
