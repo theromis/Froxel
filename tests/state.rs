@@ -447,6 +447,46 @@ fn a_ray_past_an_empty_object_lands_on_the_ground_in_add_mode_only() {
 }
 
 #[test]
+fn the_camera_up_vector_is_continuous_through_both_poles() {
+    let basis = |yaw: f32, pitch: f32| {
+        let toward_eye = Vec3::new(
+            yaw.cos() * pitch.cos(),
+            yaw.sin() * pitch.cos(),
+            pitch.sin(),
+        );
+        let forward = -toward_eye;
+        let right = forward.cross(camera_up(forward)).normalize();
+        (right, right.cross(forward))
+    };
+    let close = |a: Vec3, b: Vec3| (a - b).length() < 1e-3;
+    // Top and bottom views (yaw -90°) as `set_view` sets them: looking down,
+    // +X is right and +Y up, as before; looking up, +X stays right and the
+    // view keeps the roll an orbit from the front arrives with.
+    let top = basis((-90f32).to_radians(), 90f32.to_radians());
+    assert!(close(top.0, Vec3::X) && close(top.1, Vec3::Y), "{top:?}");
+    let bottom = basis((-90f32).to_radians(), (-90f32).to_radians());
+    assert!(
+        close(bottom.0, Vec3::X) && close(bottom.1, -Vec3::Y),
+        "{bottom:?}"
+    );
+    // An orbit from pole to pole never rolls the screen by a jump.
+    for yaw in [-2.0f32, -1.0, 0.0, 0.7, 2.5] {
+        let mut last = basis(yaw, -1.5707);
+        for step in 1..=2000 {
+            let pitch = -1.5707 + 3.1414 * step as f32 / 2000.0;
+            let (right, up) = basis(yaw, pitch);
+            assert!(right.is_finite() && up.is_finite());
+            assert!((up.length() - 1.0).abs() < 1e-4);
+            assert!(
+                right.dot(last.0) > 0.99 && up.dot(last.1) > 0.99,
+                "yaw {yaw} pitch {pitch}"
+            );
+            last = (right, up);
+        }
+    }
+}
+
+#[test]
 fn object_drag_slides_the_translation_and_undoes() {
     let mut session = Session::new();
     session.editor_mode = EditorMode::Object;

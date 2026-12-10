@@ -226,11 +226,7 @@ pub(super) fn pick_light<'a>(world: &'a World, power_weighted: bool, rng: &mut R
 
 pub(super) fn camera_basis(eye: Vec3, target: Vec3) -> (Vec3, Vec3, Vec3) {
     let forward = (target - eye).normalize_or_zero();
-    let world_up = if forward.dot(Vec3::Z).abs() > 0.95 {
-        Vec3::Y
-    } else {
-        Vec3::Z
-    };
+    let world_up = crate::state::camera_up(forward);
     let right = forward.cross(world_up).normalize_or_zero();
     let up = right.cross(forward).normalize_or_zero();
     (forward, right, up)
@@ -316,11 +312,7 @@ pub(super) fn lens_ray(
         return (eye, dir);
     }
     let forward = (target - eye).normalize_or_zero();
-    let world_up = if forward.dot(Vec3::Z).abs() > 0.95 {
-        Vec3::Y
-    } else {
-        Vec3::Z
-    };
+    let world_up = crate::state::camera_up(forward);
     let right = forward.cross(world_up).normalize_or_zero();
     let up = right.cross(forward);
     let radius = session.aperture.sqrt() * 0.05 * rng.next_f32().sqrt();

@@ -460,10 +460,21 @@ fn clamp_indirect(color: vec3<f32>) -> vec3<f32> {
     return color * (limit / peak);
 }
 
+// `state::camera_up`: +Z with a lean that fades in near the poles, so the
+// view does not roll there. Keep the two in step.
+fn camera_up(forward: vec3<f32>) -> vec3<f32> {
+    let toward_eye = -forward;
+    let pitch = asin(clamp(toward_eye.z, -1.0, 1.0));
+    let lean = -0.05 * tanh(pitch * 8.0);
+    var flat = vec2<f32>(0.0, -1.0);
+    let heading = toward_eye.xy;
+    if (dot(heading, heading) > 1e-12) { flat = normalize(heading); }
+    return vec3<f32>(flat * lean, 1.0);
+}
+
 fn primary_dir(px: vec2<u32>, rng: ptr<function, u32>) -> vec3<f32> {
     let forward = safe_norm(u.aim.xyz - u.eye.xyz);
-    var world_up = vec3<f32>(0.0, 0.0, 1.0);
-    if (abs(dot(forward, world_up)) > 0.95) { world_up = vec3<f32>(0.0, 1.0, 0.0); }
+    let world_up = camera_up(forward);
     let right = safe_norm(cross(forward, world_up));
     let up = safe_norm(cross(right, forward));
     let aspect = f32(u.misc0.x) / max(f32(u.misc0.y), 1.0);
@@ -479,8 +490,7 @@ fn lens_origin(dir: vec3<f32>, rng: ptr<function, u32>) -> vec3<f32> {
     let eye = u.eye.xyz;
     if (u.cam.x <= 0.0) { return eye; }
     let forward = safe_norm(u.aim.xyz - eye);
-    var world_up = vec3<f32>(0.0, 0.0, 1.0);
-    if (abs(dot(forward, world_up)) > 0.95) { world_up = vec3<f32>(0.0, 1.0, 0.0); }
+    let world_up = camera_up(forward);
     let right = safe_norm(cross(forward, world_up));
     let up = safe_norm(cross(right, forward));
     let radius = sqrt(u.cam.x) * 0.05 * sqrt(rnd(rng));

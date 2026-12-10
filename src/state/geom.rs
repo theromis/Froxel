@@ -258,6 +258,28 @@ pub(super) fn is_ground_hit(cells: &HashMap<Cell, u8>, hit: Hit) -> bool {
     hit.cell.2 == -1 && hit.normal == (0, 0, 1) && !cells.contains_key(&hit.cell)
 }
 
+/// The up vector of a camera looking along `forward`: +Z with a small lean
+/// that fades in near the poles (`tanh` of the pitch), away from the camera
+/// when it looks down and toward it when it looks up, which is the way an
+/// orbit settles at each pole. It is continuous from the horizon through both
+/// poles and never parallel to `forward`, so the view does not roll where a
+/// hard switch to +Y used to. Within 1e-6 of a pole, where the direction to
+/// the camera has no heading left, the lean is the one a camera at yaw -90°
+/// (on -Y, the front view) settles on. The edit viewport, `preview`, the CPU
+/// tracer, and `trace.wgsl` (`camera_up`) all use it.
+pub fn camera_up(forward: Vec3) -> Vec3 {
+    let toward_eye = -forward.normalize_or_zero();
+    let pitch = toward_eye.z.clamp(-1.0, 1.0).asin();
+    let lean = -0.05 * (pitch * 8.0).tanh();
+    let flat = glam::Vec2::new(toward_eye.x, toward_eye.y);
+    let flat = if flat.length_squared() > 1e-12 {
+        flat.normalize()
+    } else {
+        glam::Vec2::new(0.0, -1.0)
+    };
+    Vec3::new(flat.x * lean, flat.y * lean, 1.0)
+}
+
 pub(super) fn intersect_plane(origin: Vec3, dir: Vec3, point: Vec3, normal: Vec3) -> Option<Vec3> {
     let dir = dir.normalize_or_zero();
     let denom = normal.dot(dir);

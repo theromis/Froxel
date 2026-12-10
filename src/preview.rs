@@ -266,12 +266,7 @@ fn basis(yaw: f32, pitch: f32) -> (Vec3, Vec3, Vec3) {
         pitch.sin(),
     );
     let forward = -toward_eye;
-    let up = if forward.dot(Vec3::Z).abs() > 0.95 {
-        Vec3::Y
-    } else {
-        Vec3::Z
-    };
-    let right = forward.cross(up).normalize();
+    let right = forward.cross(crate::state::camera_up(forward)).normalize();
     (right, right.cross(forward), forward)
 }
 

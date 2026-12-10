@@ -386,7 +386,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
         },
     );
     let png = encode_png(&image, &session).expect("png");
-    assert_eq!(md5(&png), "433adf1ae3bdb50362dfcf28e81f038e");
+    assert_eq!(md5(&png), "4ca26b7d1be95eeb3503f7d5fe74a419");
 }
 
 #[test]
