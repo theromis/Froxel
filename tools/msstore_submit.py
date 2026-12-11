@@ -6,7 +6,8 @@
     python3 tools/msstore_submit.py --new-draft           start a draft copied from the published submission
     python3 tools/msstore_submit.py --submit-draft        send that draft, as edited in Partner Center, to certification
 
-Partner Center fields the API does not carry (the Properties URLs) are edited by hand: start the draft with
+Partner Center fields the API does not carry (the Properties URLs; the package itself while a paid app uses advanced
+pricing, which a PUT cannot keep) are edited by hand: start the draft with
 --new-draft, edit it in Partner Center, send it with --submit-draft. The API commits only a submission the API
 created; one started in Partner Center is sent there.
 
@@ -177,6 +178,15 @@ def main():
         for lang, listing in sub.get("listings", {}).items():
             if lang.lower().startswith("en"):
                 listing.setdefault("baseListing", {})["releaseNotes"] = args.notes[:1500]
+    pricing = sub.get("pricing") or {}
+    if pricing.get("isAdvancedPricingModel") and pricing.get("priceId") == "Base":
+        # Partner Center's advanced pricing (a base price with prices per market) cannot pass through a PUT: the API
+        # reads it back as priceId "Base" and refuses that value ("'Base' is not a valid PriceId"), wants pricing
+        # present, and a pricing without priceId turns the draft Free (found in Bubble Stop on 2026-12-10).
+        sys.exit(
+            f"msstore_submit: submission {sub['id']} uses advanced pricing, which the API cannot keep in a PUT: "
+            "upload the package to this draft in Partner Center (Packages), then --submit-draft"
+        )
     # A new submission carries its upload URL; a draft read back with GET does not,
     # but the PUT's reply does.
     upload_url = sub.pop("fileUploadUrl", None)
