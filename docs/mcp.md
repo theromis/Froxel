@@ -1773,74 +1773,41 @@ when left out. A new document has `clampDirect` 0 and `clampIndirect` 10,
 Cycles' defaults: a direct cap shows as dimmer lamps and sunlit faces,
 while an indirect cap of 10 only catches a sample brighter than ten times
 white. The CPU tracer and `gpu` clamp the same way, in every frame of
-`frames` and `turntable`, with or without `background`. Filter Glossy is
-not offered: in Froxel a ray that leaves a diffuse bounce never finds the
-sun disc or an emissive cell (both reach a bounce only through light
-sampling), so the glossy caustic paths it softens in Cycles do not exist.
+`frames` and `turntable`, with or without `background`.
 
-Measured with the release build at 270 x 480 on the GPU with a
+Measured with the release build at 270 x 480 with a
 `{top: "#7ec8ff", bottom: "#ffe08a"}` background, against a 1024-sample
 frame with both clamps off; a firefly is a pixel whose luma is 0.15 over
-both the median of its 8 neighbours and the reference (raw, not denoised):
+both the median of its 8 neighbours and the reference. The showcase scene
+has an emissive cone beside a red ball and a glass lantern with a lamp in
+it, lit by the sky, the sun off:
 
-| scene | clamp | firefly pixels at 16 / 24 / 32 | raw RMS at 16 / 24 / 32 | bright areas at 1024 |
-|---|---|---|---|---|
-| lighthouse, emissive lamp, glass water, sun 4 | before (`indirectClamp` 8) | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
-| same | off | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
-| same | indirect 10 (default) | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
-| same | indirect 1 | 364 / 7 / 2 | 0.0296 / 0.0210 / 0.0134 | −0.02% |
-| showcase (emissive and glass), sun off | any, 0 to 10 | 68 / 14 / 9 | 0.0116 / 0.0092 / 0.0070 | ±0.00% |
-| tree, sun off (as the shorts) | any, 0 to 10 | 6 / 0 / 0 | 0.0137 / 0.0108 / 0.0086 | ±0.00% |
+| showcase, GPU | firefly pixels at 16 / 24 / 32, raw | with OIDN | 1024 samples: mean luma, pixels darker by over 4/255 |
+|---|---|---|---|
+| off | 321 / 155 / 120 | 10 / 9 / 8 | ±0.00%, 191 (the noise of two 1024-sample frames) |
+| `clampIndirect` 10 (default) | 328 / 155 / 101 | 8 / 9 / 6 | ±0.00%, 230 |
+| 4 | 317 / 146 / 109 | 9 / 10 / 5 | −0.01%, 294 |
+| 3 | 283 / 135 / 82 | 9 / 9 / 4 | −0.02%, 379 |
+| 2 | 131 / 87 / 34 | 3 / 3 / 0 | −0.16%, 2933 |
+| 1 | 102 / 55 / 33 | 0 / 1 / 0 | −0.38% |
 
-The CPU tracer at 135 x 240 gives the same picture (lighthouse, sun 4:
-109 / 7 / 1 firefly pixels before, off, and at 10; 109 / 3 / 0 at 1). With Open Image Denoise (`denoiser: "oidn"`) every row has 0 firefly
-pixels. The specks that remain at 16 samples are ordinary noise of the
-glass and the sky (no sample is brighter than about the sun's intensity),
-not rare outliers, so a clamp low enough to touch them would darken the
-picture before it cleaned it; 10 changes nothing on these scenes and caps
-the rare very bright sample (a lamp sampled from a cell right beside it)
-where one occurs. Lower `clampIndirect` (2 to 4) for scenes lit by small,
-very bright emissive cells.
+The CPU tracer agrees (showcase at 135 x 240: off 101 / 39 / 27, with
+OIDN 15 / 4 / 5; at 2: 46 / 17 / 14 and 0 / 1 / 1). A lighthouse with a
+very bright lamp in its lantern and a sky-lit tree (as the shorts render
+them) do not change at any setting, and `clampDirect` 4 or 16 changes
+nothing measurable on any of them (it only dims the lamps themselves).
 
-### Emissive light
-
-An `emissive` slot is a lamp. Its cells shine with the slot colour times
-`emission` / 100 × `power` × 20 (`emission` 20, `power` 1: 4 times the
-colour, bright under the tonemap; MagicaVoxel's `_emit` 0.2, `_flux` 0), and every face of them that
-is open to the air (or to glass) is a square area light of one cell. With
-`stochasticGi` (the default) each diffuse hit samples those faces (next-event
-estimation): a face is picked, uniformly or by power (`nee`), a point on it
-is drawn, and its light, `albedo / π · L · cos · cos / d²`, is divided by the
-chance of that pick, so a lamp of many faces lights the scene by its whole
-area and falls off with the square of the distance; `ris` keeps one of
-several such candidates by its unshadowed light and stays unbiased. A
-diffuse bounce that then meets an emissive cell adds nothing (its light was
-already sampled); one seen directly, in a mirror or metal, or through glass
-counts. A green cone of `emission` 20 on a dark slab lights the slab round
-it, brightest at its foot; on a night sky it is the main light. The CPU
-tracer and `gpu` sample the same way. Up to 0.4.1 the sampled light was
-not divided by the chance of its pick, so a lamp of N faces lit about N/π
-times too little, and the scale was 8 rather than 20: lamps lit almost
-nothing and looked dull. Scenes with emissive cells are brighter now, by
-design; lower `emission` to get the old look of the lamp itself.
-
-### Bloom
-
-`bloom: true` makes light brighter than `bloomThreshold` glow around
-itself, as Blender's compositor Glare node (Bloom) and EEVEE's Bloom do:
-lamps and emissive cells get a halo, as does the sun disc. It is drawn on
-the finished frame, after the denoiser and before the tonemap: the part of
-each pixel's linear colour whose luminance is above `bloomThreshold`
-(default 1, a white face in full light) is spread by four Gaussians, the
-widest of sigma `bloomRadius` times the frame's height (default 0.04),
-each next one half the last, and added back times `bloomIntensity`
-(default 0.6). The radius is a share of the frame, so a still and its
-1080 × 1920 version glow alike. With a `background` only the model's light
-glows: the background adds nothing to it, and the glow spreads over the
-background around the model. Off (the default) leaves every frame as
-before, byte for byte; a frame with nothing above the threshold is also
-unchanged. Each argument keeps the document's value when left out, as the
-Render panel's Bloom section sets it for Render mode and Save Render.
+So the specks are mostly samples two to four times white, not rare
+outliers: the light an emissive cell throws on a cell beside it, seen
+through a bounce. A clamp of 2 removes most of them but visibly dims that
+light (the cone's glow on the ball); 3 is the lowest that leaves the
+picture as it was within a few pixels and still takes a third of the specks
+off at 32 samples. 10, Cycles' default, changes nothing measurable on these
+scenes and stays the default; set `clampIndirect` to 3 for scenes lit by
+emissive cells, and leave the rest to the denoiser. Filter Glossy is not
+offered: in Froxel a ray that leaves a diffuse bounce never finds the sun
+disc or an emissive cell (both reach a bounce only through light sampling),
+so the glossy caustic paths it softens in Cycles do not exist.
 
 ### Adaptive sampling
 

@@ -493,8 +493,8 @@ each pixel once its noise is under the threshold, so `samples` becomes a
 cap and flat areas cost little; the reply's `meanSamples` and `seconds`
 show what it saved.
 Bright specks (fireflies) at few samples, round emissive or glass cells, are
-what `clampIndirect` (default 10; lower, say 4, for fewer specks at the cost
-of a little bounced light) and `clampDirect` (default off; it dims visible
+what `clampIndirect` (default 10; 3 in scenes lit by emissive cells takes
+about a third of the specks off at no visible cost, 2 dims their glow) and `clampDirect` (default off; it dims visible
 lamps) cap, as Cycles' Clamping does; prefer them to more samples.
 Emissive cells are lamps: `emission` 20 shines at 4 times the slot colour
 and lights the cells round it (brightest close by); on a night look
