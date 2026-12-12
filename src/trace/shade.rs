@@ -18,6 +18,20 @@ pub(super) fn radiance(
     let Some(hit) = march(world, origin, dir) else {
         return sky(session, dir, bounce == 0);
     };
+    shade_hit(world, session, hit, dir, bounce, rng)
+}
+
+/// The radiance a ray carries back from `hit`, its first cell. A camera
+/// ray with a backdrop shades its hit here and shows the backdrop on a miss.
+pub(super) fn shade_hit(
+    world: &World,
+    session: &Shade,
+    hit: Hit,
+    dir: Vec3,
+    bounce: i32,
+    rng: &mut Rng,
+) -> [f32; 3] {
+    let bounces = session.max_bounces.clamp(1, 8);
     let material = session.materials[hit.slot as usize];
     let albedo = linear_rgb(session.palette[hit.slot as usize]);
     let color = match material.ty {
@@ -541,9 +555,23 @@ pub(super) fn first_guides(
 }
 
 pub(super) fn denoise(image: &Image) -> Vec<[f32; 3]> {
-    let w = image.width as i32;
-    let h = image.height as i32;
-    let mut out = vec![[0.0; 3]; image.shown.len()];
+    edge_filter(&image.shown, &image.albedo, None, image.width, image.height)
+}
+
+/// The edge-aware 3 x 3 filter: neighbours weigh less the more their
+/// first-hit albedo differs. `coverage` (a background render) also weighs
+/// each neighbour by its share of samples that hit a cell, so pixels of the
+/// background add nothing to the model.
+pub(super) fn edge_filter(
+    colors: &[[f32; 3]],
+    albedo: &[[f32; 3]],
+    coverage: Option<&[f32]>,
+    width: u32,
+    height: u32,
+) -> Vec<[f32; 3]> {
+    let w = width as i32;
+    let h = height as i32;
+    let mut out = vec![[0.0; 3]; colors.len()];
     for y in 0..h {
         for x in 0..w {
             let i = (y * w + x) as usize;
@@ -557,10 +585,13 @@ pub(super) fn denoise(image: &Image) -> Vec<[f32; 3]> {
                         continue;
                     }
                     let j = (ny * w + nx) as usize;
-                    let diff = sub(image.albedo[i], image.albedo[j]);
+                    let diff = sub(albedo[i], albedo[j]);
                     let dist = (diff[0] * diff[0] + diff[1] * diff[1] + diff[2] * diff[2]).sqrt();
-                    let wgt = (-dist * 12.0).exp();
-                    acc = add(acc, scale(image.shown[j], wgt));
+                    let mut wgt = (-dist * 12.0).exp();
+                    if let Some(coverage) = coverage {
+                        wgt *= coverage[j];
+                    }
+                    acc = add(acc, scale(colors[j], wgt));
                     weight += wgt;
                 }
             }

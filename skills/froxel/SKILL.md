@@ -477,7 +477,11 @@ makes the height follow the model (up to 4096 per side). `model_view` takes
 `pixelsPerVoxel` to size the picture to the model. The Render panel's light
 is arguments too (`sunElevation`, `sunAzimuth`, `sunDisc`, `sunColor`,
 `sunIntensity`, `skyIntensity`, `horizon`, ...) and holds for that still
-only. Unknown arguments, and numbers outside an argument's stated range, are
+only. `background` puts a backdrop behind the model without changing its
+light: `"#ffd84a"`, `[r, g, b]`, or `{top, bottom}` (a vertical gradient),
+written exactly as given (not tonemapped); use a bright colour that
+contrasts with the model (a white snowman on sky blue or yellow), since
+the default light grey sky hides white models. A frame may set its own. Unknown arguments, and numbers outside an argument's stated range, are
 refused.
 
 ## Export

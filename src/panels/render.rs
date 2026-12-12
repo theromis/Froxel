@@ -570,6 +570,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     ui.add_enabled_ui(!session.atmospheric_sky, |ui| {
         op_slider(ui, session, SliderTarget::HorizonSoftness);
     });
+    background(ui, session);
 
     section(ui, "Sun");
     op_slider(ui, session, SliderTarget::SunElevation);
@@ -595,6 +596,39 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
                 rgb[2] as f32 / 255.0,
             ];
         }
+    });
+}
+
+/// The render's background: on, camera rays that hit no cell show a flat
+/// colour or a top-to-bottom gradient instead of the sky (MCP `render`
+/// `background`). The two colours stay picked while it is off.
+fn background(ui: &mut Ui, session: &mut Session) {
+    let mut on = session.render_background.is_some();
+    if prop_check(ui, "render", "background", &mut on).changed() {
+        session.render_background = on.then_some(session.render_background_pick);
+    }
+    ui.add_enabled_ui(on, |ui| {
+        ui.horizontal_wrapped(|ui| {
+            let mut pick = session.render_background_pick;
+            let top = ui
+                .color_edit_button_srgb(&mut pick.top)
+                .on_hover_text("Background at the top of the frame");
+            let bottom = ui
+                .color_edit_button_srgb(&mut pick.bottom)
+                .on_hover_text("Background at the bottom; the same as the top for a flat colour");
+            let flat = ui
+                .small_button("Flat")
+                .on_hover_text("Use the top colour for the whole background");
+            if flat.clicked() {
+                pick.bottom = pick.top;
+            }
+            if top.changed() || bottom.changed() || flat.clicked() {
+                session.render_background_pick = pick;
+                if on {
+                    session.render_background = Some(pick);
+                }
+            }
+        });
     });
 }
 

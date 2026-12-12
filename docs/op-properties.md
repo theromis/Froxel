@@ -197,7 +197,8 @@ bindings check it with `ops::check_tool_ranges`.
 The Render panel's Path tracer, Sky, and Sun rows are `render` arguments
 (`nee`, `ris`, `indirectClamp`, `horizon`, `sunElevation`, `sunAzimuth`,
 `sunDisc`, `sunColor`, with `skyIntensity`, `sunIntensity`, `atmospheric`,
-`bounces`), and One frame and Temporal smooth are `set_view` arguments
+`bounces`, and the Sky section's Background toggle and its top and bottom
+colours, `background`), and One frame and Temporal smooth are `set_view` arguments
 (`oneFrame`, `temporalSmooth`): the panel draws them from those properties
 (`op_slider`, `prop_check`), `render` overrides the window's values for one
 still, and `set_view` sets the window's.

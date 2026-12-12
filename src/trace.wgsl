@@ -10,6 +10,8 @@ struct Uniforms {
     misc1: vec4<u32>,
     cam: vec4<f32>,
     tone: vec4<f32>,
+    back_top: vec4<f32>,
+    back_bottom: vec4<f32>,
 }
 struct Material {
     ty: u32,
@@ -42,6 +44,7 @@ struct Sample {
     color: vec3<f32>,
     albedo: vec3<f32>,
     normal: vec3<f32>,
+    hit: f32,
 }
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
@@ -560,11 +563,18 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
     var color = vec3<f32>(0.0);
     var albedo = vec3<f32>(0.0);
     var normal = vec3<f32>(0.0);
+    var primary_hit = 1.0;
     let bounces = u.misc0.w;
     let gi = (u.misc1.x & 1u) != 0u;
     for (var bounce = 0u; bounce <= bounces; bounce++) {
         let hit = march(origin, dir);
         if (!hit.found) {
+            // With a background a camera ray that misses carries nothing;
+            // display_main lays the background under the model by coverage.
+            if (bounce == 0u && (u.misc1.x & 64u) != 0u) {
+                primary_hit = 0.0;
+                break;
+            }
             var sky_c = sky(dir, bounce == 0u);
             if (bounce > 0u) { sky_c = clamp_indirect(sky_c); }
             color = color + throughput * sky_c;
@@ -659,6 +669,7 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
     out.color = color;
     out.albedo = albedo;
     out.normal = normal;
+    out.hit = primary_hit;
     return out;
 }
 
@@ -679,6 +690,7 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
     var shown = pixels[i].shown.xyz;
     var albedo = pixels[i].albedo.xyz;
     var normal = pixels[i].normal.xyz;
+    var hits = pixels[i].sum.w;
     let batch = u.misc1.w;
     for (var s = 0u; s < batch; s++) {
         let sample_i = u.misc0.z + s;
@@ -688,13 +700,18 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
             shown = sample.color;
             albedo = sample.albedo;
             normal = sample.normal;
+            hits = sample.hit;
         } else {
             sum = sum + sample.color;
             shown = display_of(sum, shown, sample.color, sample_i);
+            hits = hits + sample.hit;
         }
     }
-    pixels[i].sum = vec4<f32>(sum, 0.0);
-    pixels[i].shown = vec4<f32>(shown, 0.0);
+    // sum.w counts the camera samples that hit a cell, shown.w is their
+    // share of the samples so far (the coverage).
+    let traced = f32(u.misc0.z + batch);
+    pixels[i].sum = vec4<f32>(sum, hits);
+    pixels[i].shown = vec4<f32>(shown, hits / max(traced, 1.0));
     pixels[i].albedo = vec4<f32>(albedo, 0.0);
     pixels[i].normal = vec4<f32>(normal, 0.0);
 }
@@ -711,6 +728,62 @@ fn tonemap(color: vec3<f32>) -> vec3<f32> {
     return clamp(color, vec3<f32>(0.0), vec3<f32>(1.0));
 }
 
+fn srgb_to_linear(c: f32) -> f32 {
+    if (c <= 0.04045) { return c / 12.92; }
+    return pow((c + 0.055) / 1.055, 2.4);
+}
+
+// The background of row y, mixed in sRGB from the top row to the bottom and
+// rounded to a byte as the CPU's Background::row, then made linear for the
+// sRGB target.
+fn background_row(y: u32) -> vec3<f32> {
+    var t = 0.0;
+    if (u.misc0.y > 1u) { t = f32(y) / f32(u.misc0.y - 1u); }
+    let s = round(mix(u.back_top.xyz, u.back_bottom.xyz, t) * 255.0) / 255.0;
+    return vec3<f32>(srgb_to_linear(s.x), srgb_to_linear(s.y), srgb_to_linear(s.z));
+}
+
+// A pixel's model colour with a background: what the frame shows without
+// one where every sample hit, and the mean of the hits on the rim.
+fn covered(j: u32) -> vec3<f32> {
+    if (pixels[j].shown.w >= 1.0) { return pixels[j].shown.xyz; }
+    return pixels[j].sum.xyz / max(pixels[j].sum.w, 1.0);
+}
+
+fn display_backdrop(x: i32, y: i32, i: u32) {
+    let width = i32(u.misc0.x);
+    let height = i32(u.misc0.y);
+    let cover = pixels[i].shown.w;
+    let back = background_row(u32(y));
+    if (cover <= 0.0) {
+        textureStore(display_tex, vec2<i32>(x, y), vec4<f32>(back, 1.0));
+        return;
+    }
+    var color = covered(i);
+    if ((u.misc1.x & 4u) != 0u) {
+        let base = pixels[i].albedo.xyz;
+        var acc = vec3<f32>(0.0);
+        var weight = 0.0;
+        for (var dy = -1; dy <= 1; dy++) {
+            for (var dx = -1; dx <= 1; dx++) {
+                let nx = x + dx;
+                let ny = y + dy;
+                if (nx < 0 || ny < 0 || nx >= width || ny >= height) { continue; }
+                let j = u32(nx) + u.misc0.x * u32(ny);
+                let diff = base - pixels[j].albedo.xyz;
+                let dist = sqrt(dot(diff, diff));
+                // A neighbour counts by its coverage: the background adds nothing.
+                let wgt = exp(-dist * 12.0) * pixels[j].shown.w;
+                acc = acc + covered(j) * wgt;
+                weight = weight + wgt;
+            }
+        }
+        color = acc / max(weight, 1e-6);
+    }
+    let model = tonemap(color);
+    textureStore(display_tex, vec2<i32>(x, y), vec4<f32>(mix(back, model, min(cover, 1.0)), 1.0));
+}
+
 @compute @workgroup_size(8, 8)
 fn display_main(@builtin(global_invocation_id) id: vec3<u32>) {
     let width = i32(u.misc0.x);
@@ -719,6 +792,10 @@ fn display_main(@builtin(global_invocation_id) id: vec3<u32>) {
     let x = i32(id.x);
     let y = i32(id.y);
     let i = id.x + u.misc0.x * id.y;
+    if ((u.misc1.x & 64u) != 0u) {
+        display_backdrop(x, y, i);
+        return;
+    }
     var color = pixels[i].shown.xyz;
     if ((u.misc1.x & 4u) != 0u) {
         let base = pixels[i].albedo.xyz;

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Added
+
+- `render` (MCP, `froxel run render`, and its `frames` and `turntable`
+  sequences) takes `background`: a flat colour (`"#rrggbb"` or `[r, g, b]`)
+  or a vertical gradient (`{"top": colour, "bottom": colour}`) that camera
+  rays hitting no cell show instead of the sky. The sky still lights the
+  model and shows in reflections, so only the backdrop changes. The colour
+  is written exactly as given (not tonemapped), the model's rim is
+  antialiased against it, and the denoiser keeps it out of the model. A
+  frame may set its own. The Render panel's Sky section has the same
+  Background toggle with top and bottom colours. Left out, renders are
+  unchanged.
+
 ## 0.4.1 – 2026-12-09
 
 ### Fixed

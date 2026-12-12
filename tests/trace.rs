@@ -383,6 +383,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
             margin: crate::still::MARGIN,
             pixels_per_voxel: None,
             light: Default::default(),
+            background: None,
         },
     );
     let png = encode_png(&image, &session).expect("png");
@@ -509,6 +510,7 @@ fn a_still_takes_the_render_panels_light_and_leaves_the_session_as_it_was() {
         margin: 0.05,
         pixels_per_voxel: None,
         light,
+        background: None,
     };
     let before = (session.sun_elevation, session.sun_color, session.nee_ris);
     let plain = crate::still::render_cpu(&mut session, &still(Default::default()));
@@ -597,4 +599,166 @@ fn the_tracer_hits_strands_where_the_mesh_has_them() {
     }
     assert_eq!(bad, 0);
     assert!(hits > 100, "{hits}");
+}
+
+/// A white 3 x 3 x 4 block, framed and traced at 24 x 32 with `background`
+/// and `denoise`: the RGBA8 the PNG would get, and the albedo guide.
+fn backdrop_frame(background: Option<Background>, denoise: bool) -> (Vec<u8>, Vec<[f32; 3]>) {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    session.palette[1] = [250, 250, 250, 255];
+    for x in 0..3 {
+        for y in 0..3 {
+            for z in 0..4 {
+                voxel(&mut session, (x, y, z), 1);
+            }
+        }
+    }
+    let still = crate::still::Still {
+        width: 24,
+        height: 32,
+        samples: 8,
+        bounces: 3,
+        seed: 1,
+        aces: true,
+        denoise,
+        atmospheric: None,
+        sky_intensity: None,
+        sun_intensity: None,
+        aperture: None,
+        focus: None,
+        glass: None,
+        stochastic_gi: None,
+        yaw: 30.0,
+        pitch: 25.0,
+        distance: 1.0,
+        orthographic: None,
+        frame: None,
+        margin: 0.2,
+        pixels_per_voxel: None,
+        light: Default::default(),
+        background,
+    };
+    let saved = crate::still::prepare(&mut session, &still);
+    let image = render_still(
+        &session,
+        still.width,
+        still.height,
+        still.samples,
+        still.seed,
+    );
+    let rgba = pixels(&image, &session);
+    let albedo = image.albedo().to_vec();
+    crate::still::finish(&mut session, saved);
+    assert_eq!(
+        session.render_background, None,
+        "the still restores the session's"
+    );
+    (rgba, albedo)
+}
+
+fn rgb_at(rgba: &[u8], width: usize, x: usize, y: usize) -> [u8; 3] {
+    let i = (y * width + x) * 4;
+    [rgba[i], rgba[i + 1], rgba[i + 2]]
+}
+
+#[test]
+fn a_flat_background_comes_out_exact_in_the_corners() {
+    let yellow = [0xff, 0xd8, 0x4a];
+    for denoise in [false, true] {
+        let (rgba, albedo) = backdrop_frame(Some(Background::flat(yellow)), denoise);
+        for (x, y) in [(0, 0), (23, 0), (0, 31), (23, 31)] {
+            assert_eq!(rgb_at(&rgba, 24, x, y), yellow, "corner {x},{y}");
+            assert_eq!(albedo[y * 24 + x], [0.0; 3], "albedo stays black");
+        }
+        // Not tonemapped: every pixel that sees no cell is the colour itself.
+        let missed = (0..24 * 32).filter(|i| albedo[*i] == [0.0; 3]).count();
+        assert!(missed > 100);
+    }
+}
+
+#[test]
+fn a_gradient_background_runs_from_the_top_row_to_the_bottom_row() {
+    let background = Background {
+        top: [0xff, 0x6f, 0xb5],
+        bottom: [0x50, 0xc8, 0xff],
+    };
+    let (rgba, _) = backdrop_frame(Some(background), true);
+    assert_eq!(rgb_at(&rgba, 24, 0, 0), background.top);
+    assert_eq!(rgb_at(&rgba, 24, 23, 0), background.top);
+    assert_eq!(rgb_at(&rgba, 24, 0, 31), background.bottom);
+    assert_eq!(rgb_at(&rgba, 24, 23, 31), background.bottom);
+    for y in 0..32 {
+        assert_eq!(rgb_at(&rgba, 24, 0, y), background.row(y as u32, 32));
+    }
+    assert_eq!(background.row(0, 1), background.top);
+}
+
+#[test]
+fn a_background_leaves_the_model_pixels_alone_except_at_the_rim() {
+    let pink = Background::flat([0xff, 0x6f, 0xb5]);
+    let cyan = Background::flat([0x50, 0xc8, 0xff]);
+    for denoise in [false, true] {
+        let (sky, _) = backdrop_frame(None, denoise);
+        let (on_pink, _) = backdrop_frame(Some(pink), denoise);
+        let (on_cyan, _) = backdrop_frame(Some(cyan), denoise);
+        // A pixel whose colour does not depend on the background is fully
+        // covered by the model; the rest show the background or the rim.
+        let covered: Vec<bool> = (0..24 * 32)
+            .map(|i| on_pink[i * 4..i * 4 + 3] == on_cyan[i * 4..i * 4 + 3])
+            .collect();
+        // The edge-aware filter reads a 3 x 3 neighbourhood: a covered pixel
+        // whose neighbours are all covered must not change.
+        let reach = if denoise { 1 } else { 0 };
+        let mut checked = 0;
+        for y in 0..32i32 {
+            for x in 0..24i32 {
+                let inner = (-reach..=reach).all(|dy| {
+                    (-reach..=reach).all(|dx| {
+                        let (nx, ny) = (x + dx, y + dy);
+                        (0..24).contains(&nx)
+                            && (0..32).contains(&ny)
+                            && covered[(ny * 24 + nx) as usize]
+                    })
+                });
+                if inner {
+                    let i = (y * 24 + x) as usize * 4;
+                    assert_eq!(sky[i..i + 3], on_pink[i..i + 3], "pixel {x},{y}");
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked > 40, "only {checked} inner pixels");
+        // Some pixels are rim: neither covered nor the background itself.
+        let rim =
+            (0..24 * 32).filter(|i| !covered[*i] && on_pink[i * 4..i * 4 + 3] != pink.top[..]);
+        assert!(rim.count() > 0);
+    }
+}
+
+#[test]
+fn render_background_reads_a_colour_or_a_gradient() {
+    let read = |value: serde_json::Value| {
+        crate::remote::render_background(&serde_json::json!({ "background": value }))
+    };
+    assert_eq!(
+        read(serde_json::json!("#ffd84a")).unwrap(),
+        Some(Background::flat([0xff, 0xd8, 0x4a]))
+    );
+    assert_eq!(
+        read(serde_json::json!([1, 2, 3])).unwrap(),
+        Some(Background::flat([1, 2, 3]))
+    );
+    assert_eq!(
+        read(serde_json::json!({"top": "#000000", "bottom": [255, 255, 255]})).unwrap(),
+        Some(Background {
+            top: [0; 3],
+            bottom: [255; 3]
+        })
+    );
+    assert_eq!(read(serde_json::Value::Null).unwrap(), None);
+    assert!(read(serde_json::json!("#ffd84a80")).is_err());
+    assert!(read(serde_json::json!({"top": "#000000"})).is_err());
+    assert!(read(serde_json::json!({"top": "#000000", "bottom": "#fff", "left": 1})).is_err());
+    assert!(read(serde_json::json!(true)).is_err());
 }

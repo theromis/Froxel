@@ -1189,7 +1189,7 @@ fn build() -> Vec<Value> {
         }), &["name"]),
         define("undo", "Undo the last edit.", json!({}), &[]),
         define("redo", "Redo the last undone edit.", json!({}), &[]),
-        define("render", "Path-trace the whole scene to a PNG; blocks until it is written. The camera orbits at yaw and pitch and fits the framed box (every visible posed cell, or target) inside the frame with margin, at every angle of the call; zoom and distance scale that fit. Given only width or only height, the other side follows the model's shape. atmospheric, skyIntensity, glassMode, stochasticGi, nee, ris, indirectClamp, horizon, aperture, focus, and the sun options left out keep the document setting. Replies framed (the world box) and distance. frames or turntable write a sequence in one call: path takes a frame number (out/%04d.png), each frame is the still a single call with its overrides would write, the GPU device, scene, and BVH are opened once, and only what a frame changes is rebuilt; the reply lists files and seconds.", {
+        define("render", "Path-trace the whole scene to a PNG; blocks until it is written. background sets what camera rays that hit no cell show (a flat colour or a top-to-bottom gradient, written exactly as given), while the sky still lights the model. The camera orbits at yaw and pitch and fits the framed box (every visible posed cell, or target) inside the frame with margin, at every angle of the call; zoom and distance scale that fit. Given only width or only height, the other side follows the model's shape. atmospheric, skyIntensity, glassMode, stochasticGi, nee, ris, indirectClamp, horizon, aperture, focus, and the sun options left out keep the document setting. Replies framed (the world box) and distance. frames or turntable write a sequence in one call: path takes a frame number (out/%04d.png), each frame is the still a single call with its overrides would write, the GPU device, scene, and BVH are opened once, and only what a frame changes is rebuilt; the reply lists files and seconds.", {
             let denoise = if crate::denoise::available() {
                 "Open Image Denoise on the finished frame, using the first-hit albedo and normal. Default true."
             } else {
@@ -1225,6 +1225,7 @@ fn build() -> Vec<Value> {
             "sunAzimuth": soft(ui(hard(num_prop("Sun direction round up in degrees, 0..360."), 0.0, 360.0), "Azimuth", "Sun direction round up in degrees"), 0.0, 360.0, 0),
             "sunDisc": soft(ui(hard(num_prop("Sun disc size in degrees, 0.1..30; larger gives softer shadows."), 0.1, 30.0), "Disc size", "Sun disc size in degrees"), 0.1, 30.0, 1),
             "sunColor": ui(json!({"type": ["string", "array"], "items": {"type": "integer"}, "description": "Sun colour, \"#rrggbb\" or [r, g, b] in 0..255."}), "Color", "Sun colour"),
+            "background": ui(background_prop(), "Background", "What the camera sees where it hits no cell; the sky still lights the model"),
             }), json!({
             "yaw": num_prop("Orbit yaw in degrees: 0 puts the camera on +X looking toward -X; a model facing -Y is face-on at -90. Default 30."),
             "pitch": num_prop("Orbit pitch in degrees, -90..90; 90 looks straight down. Omit for the framing angle (25)."),
@@ -1237,7 +1238,7 @@ fn build() -> Vec<Value> {
             "showBones": {"type": "boolean", "description": "Draw joint points and parent links on the PNG. Default false."},
             "view": view_prop(),
             "views": {"type": "array", "description": "Extra PNGs, each {yaw, pitch, path} or {view, path}; path is still written at the top-level yaw and pitch.", "items": {"type": "object"}},
-            "frames": {"type": "array", "description": "A sequence in one call: one PNG per item, numbered into path (%d, %4d, or %04d, from 0) unless the item names its own path. An item overrides yaw, pitch, view, zoom, distance, margin, or target, and may trace another model: input (a .vox file, opened once while consecutive frames name it, drawn as froxel run render --input would) or cells (the first N cells). Frame k is the still a single call with those arguments writes, pixel for pixel; the size is the first frame's for all. Not with views or turntable.", "items": {"type": "object", "properties": {"path": {"type": "string"}, "yaw": {"type": "number"}, "pitch": {"type": "number"}, "view": {"type": "string"}, "zoom": {"type": "number"}, "distance": {"type": "number"}, "margin": {"type": "number"}, "target": target_prop(), "input": {"type": "string", "description": "A .vox file this frame traces instead of the document."}, "cells": {"type": "integer", "minimum": 0, "description": "Trace only the first N cells, as the top-level cells."}}, "additionalProperties": false}},
+            "frames": {"type": "array", "description": "A sequence in one call: one PNG per item, numbered into path (%d, %4d, or %04d, from 0) unless the item names its own path. An item overrides yaw, pitch, view, zoom, distance, margin, target, or background, and may trace another model: input (a .vox file, opened once while consecutive frames name it, drawn as froxel run render --input would) or cells (the first N cells). Frame k is the still a single call with those arguments writes, pixel for pixel; the size is the first frame's for all. Not with views or turntable.", "items": {"type": "object", "properties": {"path": {"type": "string"}, "yaw": {"type": "number"}, "pitch": {"type": "number"}, "view": {"type": "string"}, "zoom": {"type": "number"}, "distance": {"type": "number"}, "margin": {"type": "number"}, "target": target_prop(), "background": background_prop(), "input": {"type": "string", "description": "A .vox file this frame traces instead of the document."}, "cells": {"type": "integer", "minimum": 0, "description": "Trace only the first N cells, as the top-level cells."}}, "additionalProperties": false}},
             "turntable": {"type": "object", "description": "Shorthand for frames that only turn: count frames from yaw from toward yaw to, end exclusive (from -90, to 270 is one full turn that loops with no repeated frame). Numbered into path like frames.", "properties": {"from": {"type": "number"}, "to": {"type": "number"}, "count": {"type": "integer", "minimum": 1, "maximum": 100000}}, "required": ["from", "to", "count"], "additionalProperties": false},
             "cells": {"type": "integer", "minimum": 0, "description": "Trace only the document's first N cells, bottom up (world z, then y, then x), for build-up videos; the camera still fits the whole model (or target on it), so it holds steady while the model grows. A frame's cells overrides this."}
             }))
@@ -1551,6 +1552,21 @@ fn view_prop() -> Value {
         "type": "string",
         "enum": ["front", "back", "left", "right", "top", "bottom"],
         "description": "Named view instead of yaw and pitch, model facing -Y, +Z up: front yaw -90, back 90, left 0, right 180 (the model's own sides), top pitch 90, bottom pitch -90."
+    })
+}
+
+/// `render`'s `background`, top level and per frame.
+fn background_prop() -> Value {
+    let color = json!({"anyOf": [
+        {"type": "string", "pattern": "^#?[0-9a-fA-F]{6}$"},
+        {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 3}
+    ]});
+    json!({
+        "anyOf": [
+            color.clone(),
+            {"type": "object", "properties": {"top": color.clone(), "bottom": color}, "required": ["top", "bottom"], "additionalProperties": false}
+        ],
+        "description": "What camera rays that hit no cell show instead of the sky: a flat colour, \"#rrggbb\" or [r, g, b] in 0..255, or a vertical gradient {top, bottom} from the frame's top row to its bottom row (mixed in sRGB). Written into the PNG as given, not lit or tonemapped (ACES does not shift it), so #ffd84a comes out #ffd84a; the model's antialiased rim mixes with it, and the denoiser keeps it out of the model. The sky still lights the scene and shows in reflections and through glass. albedoPath stays black there. Left out, the sky shows as before."
     })
 }
 

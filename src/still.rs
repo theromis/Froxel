@@ -37,6 +37,8 @@ pub struct Still {
     pub pixels_per_voxel: Option<f32>,
     /// The window's light settings this still overrides.
     pub light: Light,
+    /// What a camera ray that misses shows. `None` keeps the session's.
+    pub background: Option<crate::trace::Background>,
 }
 
 /// The Render panel's light settings a still may set; `None` keeps the
@@ -78,6 +80,7 @@ pub(crate) struct Saved {
     sun_azimuth: f32,
     sun_disc: f32,
     sun_color: [f32; 3],
+    render_background: Option<crate::trace::Background>,
 }
 
 fn apply(session: &mut Session, still: &Still) -> Saved {
@@ -106,7 +109,11 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         sun_azimuth: session.sun_azimuth,
         sun_disc: session.sun_disc,
         sun_color: session.sun_color,
+        render_background: session.render_background,
     };
+    if still.background.is_some() {
+        session.render_background = still.background;
+    }
     let light = still.light;
     session.power_weighted_nee = light.nee.unwrap_or(session.power_weighted_nee);
     session.nee_ris = light.ris.unwrap_or(session.nee_ris);
@@ -221,6 +228,7 @@ fn restore(session: &mut Session, saved: Saved) {
     session.sun_azimuth = saved.sun_azimuth;
     session.sun_disc = saved.sun_disc;
     session.sun_color = saved.sun_color;
+    session.render_background = saved.render_background;
 }
 
 #[cfg(test)]

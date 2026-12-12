@@ -129,6 +129,11 @@ impl Session {
             sun_disc: 30.0,
             sun_intensity: 0.0,
             sun_color: [1.0, 0.95, 0.85],
+            render_background: None,
+            render_background_pick: crate::trace::Background {
+                top: [0x8e, 0xcb, 0xff],
+                bottom: [0xff, 0xf1, 0xb8],
+            },
             render_preview: None,
             render_key: 0,
             trace_on_gpu: false,

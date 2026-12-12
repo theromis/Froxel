@@ -344,3 +344,32 @@ fn a_gpu_sequence_matches_fresh_devices() {
         assert_eq!(bytes(&frame), bytes(&single), "frame {k}");
     }
 }
+
+#[test]
+fn a_frame_may_set_its_own_background() {
+    let mut session = model();
+    let pattern = temp("back/%02d.png");
+    render(
+        &mut session,
+        with(
+            small(&pattern),
+            json!({"background": "#00ff00", "frames": [{"background": [255, 0, 0]}, {"yaw": 0}]}),
+        ),
+    )
+    .unwrap();
+    let corner = |k: usize| {
+        let path = temp(&format!("back/{k:02}.png"));
+        let decoder =
+            png::Decoder::new(std::io::BufReader::new(std::fs::File::open(path).unwrap()));
+        let mut reader = decoder.read_info().unwrap();
+        let mut buf = vec![0; reader.output_buffer_size().unwrap()];
+        reader.next_frame(&mut buf).unwrap();
+        [buf[0], buf[1], buf[2]]
+    };
+    assert_eq!(corner(0), [255, 0, 0]);
+    assert_eq!(corner(1), [0, 255, 0]);
+    assert!(
+        session.render_background.is_none(),
+        "the document keeps its sky"
+    );
+}

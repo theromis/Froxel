@@ -10,7 +10,17 @@ use super::*;
 
 /// The keys a `frames` item may override.
 const FRAME_KEYS: &[&str] = &[
-    "path", "yaw", "pitch", "view", "zoom", "distance", "margin", "target", "input", "cells",
+    "path",
+    "yaw",
+    "pitch",
+    "view",
+    "zoom",
+    "distance",
+    "margin",
+    "target",
+    "background",
+    "input",
+    "cells",
 ];
 
 /// The most frames one call writes.
@@ -304,7 +314,14 @@ fn render_frames(
             frame.remove("pitch");
         }
         for key in [
-            "view", "yaw", "pitch", "zoom", "distance", "margin", "target",
+            "view",
+            "yaw",
+            "pitch",
+            "zoom",
+            "distance",
+            "margin",
+            "target",
+            "background",
         ] {
             if let Some(value) = item.get(key) {
                 frame.insert(key.into(), value.clone());

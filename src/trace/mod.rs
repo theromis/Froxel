@@ -29,6 +29,9 @@ pub struct Image {
     albedo: Vec<[f32; 3]>,
     /// First-hit geometric normal. Zero when the primary ray misses.
     normal: Vec<[f32; 3]>,
+    /// Camera samples that hit a cell, per pixel. Counted only with a
+    /// background; without one every sample counts as a hit.
+    hits: Vec<u32>,
 }
 
 impl Image {
@@ -43,6 +46,7 @@ impl Image {
             shown: vec![[0.0; 3]; n],
             albedo: vec![[0.0; 3]; n],
             normal: vec![[0.0; 3]; n],
+            hits: vec![0; n],
         }
     }
 
@@ -100,6 +104,12 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.nee_ris as u64);
     mix(&mut hash, session.power_weighted_nee as u64);
     mix(&mut hash, session.atmospheric_sky as u64);
+    mix(
+        &mut hash,
+        session
+            .render_background
+            .map_or(0, |background| background.key()),
+    );
     mix(
         &mut hash,
         match session.glass_mode {
@@ -206,6 +216,8 @@ struct Shade {
     sun_disc: f32,
     sun_intensity: f32,
     sun_color: [f32; 3],
+    /// A camera ray that misses shows the background, not the sky.
+    backdrop: bool,
     eye: Vec3,
     target: Vec3,
     orthographic: bool,
@@ -233,6 +245,7 @@ impl Shade {
             sun_disc: session.sun_disc,
             sun_intensity: session.sun_intensity,
             sun_color: session.sun_color,
+            backdrop: session.render_background.is_some(),
             eye: session.eye(),
             target: session.target,
             orthographic: session.orthographic,
@@ -288,9 +301,8 @@ pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
         let y = image.row;
         let sample = image.samples;
         for x in 0..image.width {
-            let (color, albedo, normal) =
-                shade_pixel(&world, &shade, image.width, image.height, x, y, sample, 0);
-            store_pixel(image, &shade, x, y, sample, color, albedo, normal);
+            let sampled = shade_pixel(&world, &shade, image.width, image.height, x, y, sample, 0);
+            store_pixel(image, &shade, x, y, sample, sampled);
         }
         image.row += 1;
         if image.row >= image.height {
@@ -404,10 +416,8 @@ pub fn render_still_in(
                 .collect::<Vec<_>>()
         });
         for (y, row) in rows.into_iter().enumerate() {
-            for (x, (color, albedo, normal)) in row.into_iter().enumerate() {
-                store_pixel(
-                    &mut image, &shade, x as u32, y as u32, sample, color, albedo, normal,
-                );
+            for (x, sampled) in row.into_iter().enumerate() {
+                store_pixel(&mut image, &shade, x as u32, y as u32, sample, sampled);
             }
         }
         image.row = 0;
@@ -672,7 +682,7 @@ fn shade_pixel(
     y: u32,
     sample: u32,
     seed: u32,
-) -> ([f32; 3], [f32; 3], [f32; 3]) {
+) -> Sampled {
     let mut rng = Rng(hash(x, y, sample).wrapping_add(seed));
     let (origin, dir) = if shade.orthographic {
         let (origin, dir) = ortho_primary(width, height, x, y, shade.eye, shade.target, &mut rng);
@@ -685,30 +695,53 @@ fn shade_pixel(
         let center = primary_dir(width, height, x, y, shade.eye, shade.target, &mut rng);
         lens_ray(shade, shade.eye, shade.target, center, &mut rng)
     };
-    let color = radiance(world, shade, origin, dir, 0, &mut rng);
+    // With a background a miss carries nothing: the background is laid
+    // under the tonemapped frame by coverage, so the model's rim mixes with
+    // it and not with the sky.
+    let (color, hit) = if shade.backdrop {
+        match march(world, origin, dir) {
+            Some(hit) => (shade_hit(world, shade, hit, dir, 0, &mut rng), true),
+            None => ([0.0; 3], false),
+        }
+    } else {
+        (radiance(world, shade, origin, dir, 0, &mut rng), true)
+    };
     let (albedo, normal) = if sample == 0 {
         first_guides(world, shade, origin, dir)
     } else {
         ([0.0; 3], [0.0; 3])
     };
-    (color, albedo, normal)
+    Sampled {
+        color,
+        albedo,
+        normal,
+        hit,
+    }
 }
 
-fn store_pixel(
-    image: &mut Image,
-    shade: &Shade,
-    x: u32,
-    y: u32,
-    sample: u32,
+/// One camera sample of a pixel: its radiance, the first-hit guides (on
+/// sample 0), and whether it hit a cell.
+struct Sampled {
     color: [f32; 3],
     albedo: [f32; 3],
     normal: [f32; 3],
-) {
+    hit: bool,
+}
+
+fn store_pixel(image: &mut Image, shade: &Shade, x: u32, y: u32, sample: u32, sampled: Sampled) {
+    let Sampled {
+        color,
+        albedo,
+        normal,
+        hit,
+    } = sampled;
     let i = (y as usize) * (image.width as usize) + x as usize;
     if sample == 0 {
         image.albedo[i] = albedo;
         image.normal[i] = normal;
+        image.hits[i] = 0;
     }
+    image.hits[i] += u32::from(hit);
     image.sum[i] = add(image.sum[i], color);
     image.shown[i] = display_color(shade, image.sum[i], image.shown[i], color, sample);
 }
@@ -773,16 +806,35 @@ pub fn filtered(image: &Image, session: &Session) -> Result<Vec<[f32; 3]>, Strin
 /// Tonemapped RGBA8, top row first. A denoiser error leaves the raw frame;
 /// [`encode_png`] reports that error.
 pub fn pixels(image: &Image, session: &Session) -> Vec<u8> {
-    let linear = filtered(image, session).unwrap_or_else(|_| image.shown.clone());
-    tonemap_rgba(&linear, session.aces)
+    display_rgba(image, session).unwrap_or_else(|_| {
+        let mut rgba = tonemap_rgba(&image.shown, session.aces);
+        if let Some(background) = session.render_background {
+            rgba = tonemap_rgba(&image.covered(false), session.aces);
+            backdrop::composite(&mut rgba, &image.coverage(), &background, image.width);
+        }
+        rgba
+    })
+}
+
+/// The frame as tonemapped RGBA8 after the session's denoiser, with the
+/// session's background laid under it when it has one.
+fn display_rgba(image: &Image, session: &Session) -> Result<Vec<u8>, String> {
+    match session.render_background {
+        None => Ok(tonemap_rgba(&filtered(image, session)?, session.aces)),
+        Some(background) => {
+            let linear = backdrop::filtered_covered(image, session)?;
+            let mut rgba = tonemap_rgba(&linear, session.aces);
+            backdrop::composite(&mut rgba, &image.coverage(), &background, image.width);
+            Ok(rgba)
+        }
+    }
 }
 
 pub fn encode_png(image: &Image, session: &Session) -> Result<Vec<u8>, String> {
     if image.samples == 0 && image.row == 0 {
         return Err("Render has no samples yet.".into());
     }
-    let linear = filtered(image, session)?;
-    let mut rgba = tonemap_rgba(&linear, session.aces);
+    let mut rgba = display_rgba(image, session)?;
     if session.show_bones {
         draw_bone_overlay(&mut rgba, image.width, image.height, session);
     }
@@ -1006,12 +1058,15 @@ pub(crate) fn linear_rgb(rgba: [u8; 4]) -> [f32; 3] {
     ]
 }
 
+mod backdrop;
 mod shade;
 mod world;
 
+pub use backdrop::{composite as composite_background, Background};
+
 use shade::{
     aces, camera_basis, center_ray, denoise, first_guides, lens_ray, ortho_primary, primary_dir,
-    radiance, to_srgb,
+    radiance, shade_hit, to_srgb,
 };
 pub(crate) mod boxes;
 use world::{build_world, march, posed_voxels};

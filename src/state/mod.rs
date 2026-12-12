@@ -1147,6 +1147,12 @@ pub struct Session {
     pub sun_disc: f32,
     pub sun_intensity: f32,
     pub sun_color: [f32; 3],
+    /// What a camera ray that hits no cell shows instead of the sky: a
+    /// flat colour or a vertical gradient, written as given. `None` shows
+    /// the sky. Lighting always uses the sky. Not saved.
+    pub render_background: Option<crate::trace::Background>,
+    /// The Render panel's background colours, kept while it is off.
+    pub render_background_pick: crate::trace::Background,
     /// Latest CPU frame. The GPU path leaves this empty and saves from the texture.
     pub(crate) render_preview: Option<crate::trace::Image>,
     pub(crate) render_key: u64,

@@ -34,6 +34,9 @@ struct Uniforms {
     cam: [f32; 4],
     /// sun disc cosine, indirect clamp, ema floor, unused
     tone: [f32; 4],
+    /// The background's top and bottom rows, 0..1 sRGB (flag 64).
+    back_top: [f32; 4],
+    back_bottom: [f32; 4],
 }
 
 #[repr(C)]
@@ -394,13 +397,27 @@ impl Tracer {
         let mut color = Vec::with_capacity(count);
         let mut albedo = Vec::with_capacity(count);
         let mut normal = Vec::with_capacity(count);
+        let mut coverage = Vec::with_capacity(count);
+        let backdrop = session.render_background;
         for pixel in guides.iter().take(count) {
-            color.push([pixel.sum[0] / n, pixel.sum[1] / n, pixel.sum[2] / n]);
+            // With a background, sum.w counts the samples that hit a cell
+            // and the rim's colour is the mean of those.
+            let hits = if backdrop.is_some() { pixel.sum[3] } else { n };
+            let mean = if hits > 0.0 { hits } else { 1.0 };
+            color.push([
+                pixel.sum[0] / mean,
+                pixel.sum[1] / mean,
+                pixel.sum[2] / mean,
+            ]);
             albedo.push([pixel.albedo[0], pixel.albedo[1], pixel.albedo[2]]);
             normal.push([pixel.normal[0], pixel.normal[1], pixel.normal[2]]);
+            coverage.push(hits / n);
         }
         crate::denoise::denoise_buffers(&mut color, &albedo, &normal, self.size[0], self.size[1])?;
-        let rgba = crate::trace::tonemap_rgba(&color, session.aces);
+        let mut rgba = crate::trace::tonemap_rgba(&color, session.aces);
+        if let Some(background) = backdrop {
+            crate::trace::composite_background(&mut rgba, &coverage, &background, self.size[0]);
+        }
         let width = self.size[0];
         let height = self.size[1];
         let row = padded_row(width);
@@ -680,6 +697,12 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
     if session.glass_mode == GlassMode::Absorption {
         flags |= 32;
     }
+    if session.render_background.is_some() {
+        flags |= 64;
+    }
+    let [back_top, back_bottom] = session
+        .render_background
+        .map_or([[0.0; 4]; 2], |background| background.uniforms());
     let sun = sun_direction(session);
     Uniforms {
         eye: [eye.x, eye.y, eye.z, 0.0],
@@ -717,6 +740,8 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
             session.ema_floor.clamp(0.0, 1.0),
             f32::from_bits(tracer.seed),
         ],
+        back_top,
+        back_bottom,
     }
 }
 

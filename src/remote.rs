@@ -244,6 +244,7 @@ fn render_still(
             }
         },
     };
+    let background = render_background(params)?;
     let glass_key = alias(params, "glassMode", "glass-mode")?;
     let glass = match opt_str(params, glass_key)? {
         None => None,
@@ -317,6 +318,7 @@ fn render_still(
         margin: framing.margin,
         pixels_per_voxel: None,
         light,
+        background,
     };
     let (min, max) = still
         .frame
@@ -349,6 +351,9 @@ fn render_still(
         "framed": framed,
         "distance": distance
     });
+    if let Some(background) = background {
+        reply["background"] = background.describe();
+    }
     let files = written?;
     if !views.is_empty() {
         reply["views"] = json!(files);
@@ -437,6 +442,7 @@ fn model_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         margin: framing.margin,
         pixels_per_voxel,
         light: crate::still::Light::default(),
+        background: None,
     };
     let (min, max) = still
         .frame
@@ -2293,6 +2299,43 @@ pub(crate) fn background(params: &Value) -> Result<[u8; 4], String> {
 /// A colour as the tools take one: `#rrggbb` or `#rrggbbaa` (the `#` may be
 /// left out), or `[r, g, b]` or `[r, g, b, a]` in whole 0..255. Alpha is 255
 /// when not given; the flag says whether it was.
+/// `render`'s `background`: `#rrggbb`, `[r, g, b]`, or `{top, bottom}` with
+/// one of those each. `None` when left out or null.
+pub(crate) fn render_background(
+    params: &Value,
+) -> Result<Option<crate::trace::Background>, String> {
+    let bad = || {
+        "background must be #rrggbb, [r, g, b] in 0..255, or {top, bottom} with one of those each"
+            .to_string()
+    };
+    let color = |value: &Value, what: &str| -> Result<[u8; 3], String> {
+        let ([r, g, b, _], alpha) = rgba_value(value, what).map_err(|_| bad())?;
+        if alpha {
+            return Err(format!("{what} has no alpha: give #rrggbb or [r, g, b]"));
+        }
+        Ok([r, g, b])
+    };
+    match params.get("background") {
+        None | Some(Value::Null) => Ok(None),
+        Some(Value::Object(map)) => {
+            if let Some(key) = map.keys().find(|key| *key != "top" && *key != "bottom") {
+                return Err(format!("background takes top and bottom, not {key}"));
+            }
+            let (Some(top), Some(bottom)) = (map.get("top"), map.get("bottom")) else {
+                return Err("a background gradient needs both top and bottom".into());
+            };
+            Ok(Some(crate::trace::Background {
+                top: color(top, "background.top")?,
+                bottom: color(bottom, "background.bottom")?,
+            }))
+        }
+        Some(value) => Ok(Some(crate::trace::Background::flat(color(
+            value,
+            "background",
+        )?))),
+    }
+}
+
 pub(crate) fn rgba_value(value: &Value, what: &str) -> Result<([u8; 4], bool), String> {
     let bad = || format!("{what} must be #rrggbb, #rrggbbaa, or [r, g, b, a?] in 0..255");
     match value {
