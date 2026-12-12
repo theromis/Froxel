@@ -103,8 +103,14 @@ pub fn composite(rgba: &mut [u8], coverage: &[f32], background: &Background, wid
 
 impl Image {
     /// How many samples have been traced for pixel `i`: the rows above the
-    /// one being drawn have one more than the rest.
-    fn samples_at(&self, i: usize) -> u32 {
+    /// one being drawn have one more than the rest, and a pixel adaptive
+    /// sampling stopped has the count it stopped at.
+    pub(super) fn samples_at(&self, i: usize) -> u32 {
+        if let Some(adapt) = &self.adapt {
+            if adapt.stopped[i] != 0 {
+                return adapt.stopped[i];
+            }
+        }
         let row = (i / self.width.max(1) as usize) as u32;
         self.samples + u32::from(row < self.row)
     }

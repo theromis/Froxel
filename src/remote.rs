@@ -223,6 +223,16 @@ fn render_still(
         None => crate::denoise::Denoiser::Auto,
     };
     crate::denoise::check(denoise, denoiser)?;
+    let adaptive = opt_bool(params, "adaptive")?
+        .unwrap_or_else(|| crate::ops::default_bool("render", "adaptive"));
+    let noise_threshold = opt_f64(params, "noiseThreshold")?.map_or_else(
+        || crate::ops::default_f32("render", "noiseThreshold"),
+        |value| value as f32,
+    );
+    let min_samples = opt_f64(params, "minSamples")?.map_or_else(
+        || crate::ops::default_i32("render", "minSamples"),
+        |value| value as i32,
+    );
     let aces = opt_bool(params, "aces")?.unwrap_or(true);
     let stochastic_gi = opt_bool(params, "stochasticGi")?;
     let gpu = opt_bool(params, "gpu")?.unwrap_or(false);
@@ -328,6 +338,11 @@ fn render_still(
         pixels_per_voxel: None,
         light,
         background,
+        adaptive: Some(crate::still::Sampling {
+            adaptive,
+            noise_threshold,
+            min_samples,
+        }),
     };
     let (min, max) = still
         .frame
@@ -348,7 +363,9 @@ fn render_still(
         albedo: albedo_path.as_deref(),
         normal: normal_path.as_deref(),
     };
+    let started = std::time::Instant::now();
     let written = render_views_to(session, &job, &path, &views, cache);
+    let seconds = started.elapsed().as_secs_f64();
     session.pose = saved_pose;
     session.show_bones = saved_bones;
     crate::still::finish(session, saved);
@@ -364,7 +381,12 @@ fn render_still(
     if let Some(background) = background {
         reply["background"] = background.describe();
     }
-    let files = written?;
+    let (files, mean_samples) = written?;
+    reply["meanSamples"] = json!((mean_samples * 100.0).round() / 100.0);
+    reply["seconds"] = json!((seconds * 1000.0).round() / 1000.0);
+    if adaptive {
+        reply["adaptive"] = json!({"noiseThreshold": noise_threshold, "minSamples": min_samples});
+    }
     if !views.is_empty() {
         reply["views"] = json!(files);
     }
@@ -454,6 +476,7 @@ fn model_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         pixels_per_voxel,
         light: crate::still::Light::default(),
         background: None,
+        adaptive: None,
     };
     let (min, max) = still
         .frame
@@ -1068,13 +1091,14 @@ impl PngWriter {
 }
 
 /// One frame to `path`, on the CPU or the GPU, with the guides when asked.
+/// Returns the samples traced per pixel, on average.
 fn render_frame(
     session: &Session,
     job: &RenderTo,
     path: &str,
     guides: bool,
     cache: &mut RenderCache,
-) -> Result<(), String> {
+) -> Result<f64, String> {
     if job.gpu {
         let size = [job.width, job.height];
         let gpu = match &mut cache.gpu {
@@ -1091,6 +1115,7 @@ fn render_frame(
         let normal = job.normal.filter(|_| guides);
         let read_guides = albedo.is_some() || normal.is_some();
         let frame = gpu.render(session, size, job.seed, read_guides)?;
+        let mean_samples = frame.mean_samples;
         cache.write_rgba(path, frame.width, frame.height, frame.rgba)?;
         if let Some(file) = albedo {
             let rgba = crate::trace::albedo_rgba(&frame.albedo);
@@ -1100,6 +1125,7 @@ fn render_frame(
             let rgba = crate::trace::normal_rgba(&frame.normal);
             cache.write_rgba(file, job.width, job.height, rgba)?;
         }
+        Ok(mean_samples)
     } else {
         let guide = |file: Option<&str>, rgba: Vec<u8>| -> Result<(), String> {
             match file.filter(|_| guides) {
@@ -1125,8 +1151,8 @@ fn render_frame(
         crate::trace::write_png(Path::new(path), &image, session)?;
         guide(job.albedo, crate::trace::albedo_rgba(image.albedo()))?;
         guide(job.normal, crate::trace::normal_rgba(image.normal()))?;
+        Ok(image.mean_samples())
     }
-    Ok(())
 }
 
 fn render_views_to(
@@ -1135,8 +1161,8 @@ fn render_views_to(
     path: &str,
     views: &[(f32, f32, String)],
     cache: &mut RenderCache,
-) -> Result<Vec<Value>, String> {
-    render_frame(session, job, path, true, cache)?;
+) -> Result<(Vec<Value>, f64), String> {
+    let mean_samples = render_frame(session, job, path, true, cache)?;
     let mut files = Vec::new();
     let yaw = session.yaw;
     let pitch = session.pitch;
@@ -1148,7 +1174,7 @@ fn render_views_to(
     }
     session.yaw = yaw;
     session.pitch = pitch;
-    Ok(files)
+    Ok((files, mean_samples))
 }
 
 /// Run one method on the session. A panic inside it is caught and becomes

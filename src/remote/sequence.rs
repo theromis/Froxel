@@ -280,6 +280,11 @@ pub(super) fn render_sequence(session: &mut Session, params: &Value) -> Result<V
     let (files, first) = rendered?;
     written?;
     let seconds = started.elapsed().as_secs_f64();
+    let mean_samples = files
+        .iter()
+        .filter_map(|file| file["meanSamples"].as_f64())
+        .sum::<f64>()
+        / files.len().max(1) as f64;
     Ok(json!({
         "path": pattern,
         "frames": files.len(),
@@ -288,6 +293,7 @@ pub(super) fn render_sequence(session: &mut Session, params: &Value) -> Result<V
         "samples": first["samples"],
         "framed": first["framed"],
         "denoiser": first["denoiser"],
+        "meanSamples": (mean_samples * 100.0).round() / 100.0,
         "files": files,
         "seconds": (seconds * 1000.0).round() / 1000.0
     }))
@@ -409,7 +415,8 @@ fn render_frames(
             "path": path,
             "yaw": yaw,
             "pitch": pitch,
-            "distance": reply["distance"]
+            "distance": reply["distance"],
+            "meanSamples": reply["meanSamples"]
         }));
         first.get_or_insert(reply);
     }

@@ -749,6 +749,8 @@ pub enum SliderTarget {
     PrismSides,
     GenWall,
     MaxSamples,
+    AdaptiveThreshold,
+    AdaptiveMinSamples,
     Aperture,
     FocusDistance,
     MaterialRoughness,
@@ -821,6 +823,8 @@ impl SliderTarget {
             SliderTarget::PrismSides => "slider.prism-sides",
             SliderTarget::GenWall => "slider.generator-wall",
             SliderTarget::MaxSamples => "slider.samples",
+            SliderTarget::AdaptiveThreshold => "slider.noise-threshold-render",
+            SliderTarget::AdaptiveMinSamples => "slider.min-samples",
             SliderTarget::Aperture => "slider.aperture",
             SliderTarget::FocusDistance => "slider.focus",
             SliderTarget::MaterialRoughness => "slider.roughness",
@@ -1106,6 +1110,12 @@ pub struct Session {
     pub stochastic_gi: bool,
     pub glass_mode: GlassMode,
     pub max_samples: i32,
+    /// Adaptive sampling: a pixel stops tracing once its noise estimate is
+    /// under `noise_threshold`, after at least `adaptive_min_samples`
+    /// (`trace::Adaptive`). `max_samples` is then the most a pixel takes.
+    pub adaptive_sampling: bool,
+    pub noise_threshold: f32,
+    pub adaptive_min_samples: i32,
     /// Render mode traces one frame and does not start over on every step of
     /// an orbit or edit: a changed view shows the edit view until it holds
     /// still, then a new frame starts (or at once on Render frame). Off is

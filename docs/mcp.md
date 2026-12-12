@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply. `adaptive` (off by default) samples adaptively as Blender Cycles does: every 4 samples from `minSamples` (default 16) on, a pixel whose noise estimate (the gap between the mean of all its samples and of every other one, over the square root of its brightness) is under `noiseThreshold` (default 0.01) for it and its 8 neighbours stops, so `samples` is the most a pixel takes. Replies `meanSamples` (samples per pixel, on average) and `seconds`; see [Adaptive sampling](#adaptive-sampling) |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1729,14 +1729,66 @@ traced world) are made once and reused while the model stays the same, and
 the PNGs are compressed on another thread while the next frame traces.
 `frames` and `turntable` do not go together, nor with `views`. The reply
 is `path` (the pattern), `frames`, `width`, `height`, `samples`, `framed`
-(the first frame's), `files` (each frame's `path`, `yaw`, `pitch`, and
-`distance`), and `seconds`. An error names the frame; the frames before it
+(the first frame's), `meanSamples` (over all frames), `files` (each
+frame's `path`, `yaw`, `pitch`, `distance`, and `meanSamples`), and
+`seconds`. An error names the frame; the frames before it
 are written.
 
 `cells` (also top level, for one still) traces only the document's first N
 cells, bottom up: by world z, then y, then x, then object. The camera fits
 the whole model (or `target` on the whole model), so it holds still while
 the model grows; `cells: 0` is the empty scene. The document is unchanged.
+
+### Adaptive sampling
+
+`adaptive: true` stops each pixel once it is clean enough, the way
+Blender Cycles does. Every pixel keeps a second sum of its odd samples.
+Every 4 samples from `minSamples` (4..8192, default 16) on, its noise
+estimate is the gap between the mean of all its samples and the mean of the
+odd ones, summed over red, green, and blue and divided by the square root of
+its brightness; with a `background` the gap in coverage (the share of
+samples that hit a cell) is added, so a rim keeps sampling even where the
+model is dark. A pixel stops when it and its 8 neighbours are under
+`noiseThreshold` (0.001..1, default 0.01, Cycles' default), so a single
+lucky pixel in a noisy patch keeps going. `samples` is then the most a
+pixel takes; a stopped pixel's colour is the mean of the samples it took,
+and its albedo and normal guides (sample 0) are unchanged, so the denoiser
+sees the same guides. The CPU tracer and `gpu` run the same check
+(`trace/adaptive.rs` and `adapt_main` in `trace.wgsl`). Each frame of
+`frames` and `turntable` starts over. Off (the default), every pixel takes
+every sample and the frame is the same byte for byte as before. Every
+`render` reply gives `meanSamples` and `seconds`. The Render panel's
+Adaptive, Noise threshold, and Min samples are the same settings for Render
+mode and Save render.
+
+The odd samples are half of the pixel's Sobol-Burley sequence (each sample
+is uniform on its own, so their mean is unbiased), but half a stratified
+set is less even than the whole of it, so the gap overstates the noise a
+little: a pixel stops late rather than early.
+
+Measured on `examples/frog.vox` at 1080 x 1920, yaw -60, pitch 20, a
+`{top: "#7ec8ff", bottom: "#ffe08a"}` background (45% of the frame is the
+model), against a 1024-sample frame (CPU: 512), RMS difference in 8-bit
+sRGB over the model's pixels, `noiseThreshold` 0.01, `minSamples` 16:
+
+| | 32 | 64 | 128 |
+|---|---|---|---|
+| GPU fixed: s/frame, model RMS | 0.31, 2.98 | 0.70, 1.99 | 1.30, 1.34 |
+| GPU adaptive: s/frame, meanSamples, model RMS | 0.39, 23.2, 2.98 | 0.65, 37.5, 1.99 | 1.24, 66.0, 1.34 |
+| GPU + Open Image Denoise, fixed / adaptive: model RMS | 1.01 / 1.01 | 0.87 / 0.87 | 0.76 / 0.76 |
+| CPU fixed: s, model RMS | 4.4, 3.00 | 8.7, 1.99 | 17.3, 1.29 |
+| CPU adaptive: s, meanSamples, model RMS | 4.1, 23.2, 3.00 | 7.1, 37.5, 1.99 | 13.7, 66.0, 1.29 |
+
+At 0.01 only the backdrop and its border stop (at 16 samples); every
+pixel of the model takes every sample, so the picture is as clean as the
+fixed one. The CPU saves 5 to 20%; on the GPU a backdrop pixel costs
+almost nothing anyway, so the time is about the same (a little more at 32
+samples, for the checks). `noiseThreshold` 0.03 stops parts of the model
+too (128 samples: 58.7 mean, model RMS 1.39 against 1.34); 0.1 stops most of
+it (27.1 mean, 2.64). That is why `adaptive` is off by default: on the GPU
+path, where it is no faster, it buys nothing at the same `samples`. Turn
+it on for CPU renders, for large backdrops, or with a high `samples` cap
+and a threshold to spend the time where the noise is.
 
 ```json
 {"path": "out/%04d.png", "width": 1080, "height": 1920, "samples": 128,
@@ -3426,7 +3478,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `set_pose`, `clear_pose` | Pose section |
 | `add_clip`, `set_clip_keys`, `list_clips`, `remove_clip` | Clips section: Add, Key pose at a time, Delete |
 | `undo`, `redo` | Edit menu |
-| `render` | Render mode and Save render; the Render panel's Path tracer, Sky, and Sun sliders are its arguments, labelled and ranged from its schema |
+| `render` | Render mode and Save render; the Render panel's Path tracer (Samples, Adaptive, Noise threshold, Min samples), Sky, and Sun sliders are its arguments, labelled and ranged from its schema |
 | `preview`, `model_view` | Render section: Save preview, Save model view, from the window's camera; Camera section: Game view, Camera presets… for `presets`, Placement turn for `placementYaw`; Sheet of files…, Sheet of variants…, and Reference… for a contact sheet; Markers on preview for the overlay; Counts on preview for `countsLabel`, counted with the Export panel's options; Preview light and Light presets… for `lighting` and `lightingPresets` |
 | `set_view` | Orbit, pan, and zoom in the viewport; Camera section: Orthographic, Game view (with Camera presets… and Placement turn); Render panel: One frame and Temporal smooth |
 | `set_script`, `get_script`, `set_params`, `list_params`, `regenerate` | Script section |

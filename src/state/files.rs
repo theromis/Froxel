@@ -1507,6 +1507,8 @@ impl Session {
             SliderTarget::FoliageSeed => self.foliage_seed = whole,
             SliderTarget::FoliageDensity => self.foliage_density = value,
             SliderTarget::MaxSamples => self.max_samples = whole,
+            SliderTarget::AdaptiveThreshold => self.noise_threshold = value,
+            SliderTarget::AdaptiveMinSamples => self.adaptive_min_samples = whole,
             SliderTarget::Aperture => self.aperture = value,
             SliderTarget::FocusDistance => self.focus_distance = value,
             SliderTarget::MaterialRoughness => self.material_mut().roughness = value,

@@ -524,7 +524,11 @@ fn advance_trace(ctx: &egui::Context, session: &mut Session, rect: egui::Rect) {
         .is_none_or(|image| !image.matches(size[0], size[1]));
     let fresh = size_mismatch || session.render_key != key;
     if fresh {
-        session.render_preview = Some(crate::trace::Image::new(size[0], size[1]));
+        session.render_preview = Some(crate::trace::Image::adaptive(
+            size[0],
+            size[1],
+            crate::trace::Adaptive::from_session(session),
+        ));
         session.render_key = key;
     }
     let cap = session.render_sample_cap();

@@ -484,7 +484,11 @@ only. `background` puts a backdrop behind the model without changing its
 light: `"#ffd84a"`, `[r, g, b]`, or `{top, bottom}` (a vertical gradient),
 written exactly as given (not tonemapped); use a bright colour that
 contrasts with the model (a white snowman on sky blue or yellow), since
-the default light grey sky hides white models. A frame may set its own. Unknown arguments, and numbers outside an argument's stated range, are
+the default light grey sky hides white models. A frame may set its own. `adaptive: true`
+(with `noiseThreshold`, default 0.01, and `minSamples`, default 16) stops
+each pixel once its noise is under the threshold, so `samples` becomes a
+cap and flat areas cost little; the reply's `meanSamples` and `seconds`
+show what it saved. Unknown arguments, and numbers outside an argument's stated range, are
 refused.
 
 ## Export

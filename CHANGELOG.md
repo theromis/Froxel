@@ -4,6 +4,23 @@
 
 ### Added
 
+- Adaptive sampling for path-traced stills, as Blender Cycles does it:
+  `render` (MCP, `froxel run render`, every frame of `frames` and
+  `turntable`, CPU and `gpu`) takes `adaptive`, `noiseThreshold` (default
+  0.01, Cycles' default), and `minSamples` (default 16). Every 4 samples
+  from `minSamples` on, each pixel compares the mean of all its samples
+  with the mean of every other one; once that gap, over the square root of
+  its brightness, is under the threshold for it and its 8 neighbours, the
+  pixel stops tracing, so a flat backdrop or plain face settles early and
+  the time goes to edges, shadows, and glass. `samples` is then the most a
+  pixel takes. The reply gives `meanSamples` and `seconds` for every
+  render. The Render panel has the same Adaptive toggle, Noise threshold,
+  and Min samples, used by Render mode and Save render. Off by default:
+  on the frog at 1080 x 1920 it is as clean at the same `samples` (the
+  model keeps every sample at 0.01, the backdrop stops at 16) and saves
+  5 to 20% on the CPU, but on the GPU the time is about the same
+  (docs/mcp.md, Adaptive sampling). Off, frames are unchanged byte for
+  byte.
 - `render` (MCP, `froxel run render`, and its `frames` and `turntable`
   sequences) takes `background`: a flat colour (`"#rrggbb"` or `[r, g, b]`)
   or a vertical gradient (`{"top": colour, "bottom": colour}`) that camera

@@ -321,6 +321,11 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
             });
     });
     op_slider(ui, session, SliderTarget::MaxSamples);
+    prop_check(ui, "render", "adaptive", &mut session.adaptive_sampling);
+    ui.add_enabled_ui(session.adaptive_sampling, |ui| {
+        op_slider(ui, session, SliderTarget::AdaptiveThreshold);
+        op_slider(ui, session, SliderTarget::AdaptiveMinSamples);
+    });
     ui.horizontal_wrapped(|ui| {
         prop_label(ui, "render", "seed");
         prop_drag(ui, "render", "seed", &mut session.render_seed);

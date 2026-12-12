@@ -41,6 +41,17 @@ pub struct Still {
     pub light: Light,
     /// What a camera ray that misses shows. `None` keeps the session's.
     pub background: Option<crate::trace::Background>,
+    /// Adaptive sampling. `None` keeps the session's.
+    pub adaptive: Option<Sampling>,
+}
+
+/// A still's adaptive sampling (`render` `adaptive`, `noiseThreshold`,
+/// and `minSamples`).
+#[derive(Clone, Copy)]
+pub struct Sampling {
+    pub adaptive: bool,
+    pub noise_threshold: f32,
+    pub min_samples: i32,
 }
 
 /// The Render panel's light settings a still may set; `None` keeps the
@@ -85,6 +96,9 @@ pub(crate) struct Saved {
     sun_color: [f32; 3],
     render_background: Option<crate::trace::Background>,
     ema_floor: f32,
+    adaptive_sampling: bool,
+    noise_threshold: f32,
+    adaptive_min_samples: i32,
 }
 
 fn apply(session: &mut Session, still: &Still) -> Saved {
@@ -116,7 +130,15 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         sun_color: session.sun_color,
         render_background: session.render_background,
         ema_floor: session.ema_floor,
+        adaptive_sampling: session.adaptive_sampling,
+        noise_threshold: session.noise_threshold,
+        adaptive_min_samples: session.adaptive_min_samples,
     };
+    if let Some(sampling) = still.adaptive {
+        session.adaptive_sampling = sampling.adaptive;
+        session.noise_threshold = sampling.noise_threshold;
+        session.adaptive_min_samples = sampling.min_samples;
+    }
     // Temporal smooth is for the live Render mode, where an orbit should not
     // wait for the old frames to fade. A still is the plain mean of all its
     // samples, so more samples always means less noise.
@@ -244,6 +266,9 @@ fn restore(session: &mut Session, saved: Saved) {
     session.sun_color = saved.sun_color;
     session.render_background = saved.render_background;
     session.ema_floor = saved.ema_floor;
+    session.adaptive_sampling = saved.adaptive_sampling;
+    session.noise_threshold = saved.noise_threshold;
+    session.adaptive_min_samples = saved.adaptive_min_samples;
 }
 
 #[cfg(test)]

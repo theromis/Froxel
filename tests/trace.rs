@@ -394,6 +394,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
             pixels_per_voxel: None,
             light: Default::default(),
             background: None,
+            adaptive: None,
         },
     );
     let png = encode_png(&image, &session).expect("png");
@@ -522,6 +523,7 @@ fn a_still_takes_the_render_panels_light_and_leaves_the_session_as_it_was() {
         pixels_per_voxel: None,
         light,
         background: None,
+        adaptive: None,
     };
     let before = (session.sun_elevation, session.sun_color, session.nee_ris);
     let plain = crate::still::render_cpu(&mut session, &still(Default::default()));
@@ -660,6 +662,7 @@ fn backdrop_frame_by(
         pixels_per_voxel: None,
         light: Default::default(),
         background,
+        adaptive: None,
     };
     let saved = crate::still::prepare(&mut session, &still);
     let image = render_still(
@@ -753,6 +756,7 @@ fn the_denoiser_guides_average_every_sample_on_the_cpu() {
         pixels_per_voxel: None,
         light: Default::default(),
         background: None,
+        adaptive: None,
     };
     let image = crate::still::render_cpu(&mut session, &still);
     let (albedo, normal) = image.aux();
@@ -913,6 +917,7 @@ fn a_still_is_the_mean_of_all_its_samples_whatever_the_temporal_smooth() {
         pixels_per_voxel: None,
         light: Default::default(),
         background: None,
+        adaptive: None,
     };
     let image = crate::still::render_cpu(&mut session, &still);
     assert_eq!(
@@ -972,4 +977,159 @@ fn a_power_weighted_light_pick_follows_the_running_power() {
         running += light.radiance[3];
         assert!((light.normal[3] - running).abs() <= 1.0e-4 * running);
     }
+}
+
+/// The white block of [`backdrop_frame`] on a flat background, lit by the
+/// sky alone (noisy on the block), traced at 24 x 32 with `sampling`.
+fn adaptive_frame(sampling: Option<crate::still::Sampling>, samples: u32) -> (Image, Vec<u8>) {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    session.palette[1] = [250, 250, 250, 255];
+    for x in 0..3 {
+        for y in 0..3 {
+            for z in 0..4 {
+                voxel(&mut session, (x, y, z), 1);
+            }
+        }
+    }
+    let still = crate::still::Still {
+        width: 24,
+        height: 32,
+        samples,
+        bounces: 3,
+        seed: 1,
+        aces: true,
+        denoise: false,
+        denoiser: None,
+        atmospheric: None,
+        sky_intensity: None,
+        sun_intensity: None,
+        aperture: None,
+        focus: None,
+        glass: None,
+        stochastic_gi: None,
+        yaw: 30.0,
+        pitch: 25.0,
+        distance: 1.0,
+        orthographic: None,
+        frame: None,
+        margin: 0.2,
+        pixels_per_voxel: None,
+        light: Default::default(),
+        background: Some(Background {
+            top: [40, 60, 90],
+            bottom: [40, 60, 90],
+        }),
+        adaptive: sampling,
+    };
+    let saved = crate::still::prepare(&mut session, &still);
+    let image = render_still(&session, still.width, still.height, samples, still.seed);
+    let png = encode_png(&image, &session).expect("png");
+    crate::still::finish(&mut session, saved);
+    (image, png)
+}
+
+fn adaptive_on(noise_threshold: f32, min_samples: i32) -> Option<crate::still::Sampling> {
+    Some(crate::still::Sampling {
+        adaptive: true,
+        noise_threshold,
+        min_samples,
+    })
+}
+
+#[test]
+fn adaptive_sampling_stops_the_flat_backdrop_at_min_samples() {
+    let (image, _) = adaptive_frame(adaptive_on(0.01, 8), 64);
+    let coverage = image.coverage();
+    let (width, height) = (image.width as usize, image.height as usize);
+    let mut open = 0;
+    for y in 1..height - 1 {
+        for x in 1..width - 1 {
+            let window_empty = (y - 1..=y + 1)
+                .all(|ny| (x - 1..=x + 1).all(|nx| coverage[ny * width + nx] == 0.0));
+            if window_empty {
+                open += 1;
+                assert_eq!(image.samples_at(y * width + x), 8, "pixel {x}, {y}");
+            }
+        }
+    }
+    assert!(open > 100, "{open}");
+    let mean = image.mean_samples();
+    assert!(mean < 40.0, "mean samples {mean}");
+    assert_eq!(image.samples, 64);
+}
+
+#[test]
+fn adaptive_sampling_keeps_tracing_the_noisy_model() {
+    let (image, _) = adaptive_frame(adaptive_on(0.01, 8), 64);
+    let coverage = image.coverage();
+    let covered: Vec<usize> = (0..coverage.len())
+        .filter(|i| coverage[*i] == 1.0)
+        .collect();
+    assert!(covered.len() > 50, "{}", covered.len());
+    let full = covered
+        .iter()
+        .filter(|i| image.samples_at(**i) == 64)
+        .count();
+    assert!(
+        full * 10 >= covered.len() * 9,
+        "{full} of {} model pixels took every sample",
+        covered.len()
+    );
+    // A pixel's mean is over the samples it took, so a stopped pixel keeps
+    // its brightness.
+    let mean = image.mean();
+    let stopped = (0..mean.len())
+        .find(|i| image.samples_at(*i) == 8)
+        .expect("a stopped pixel");
+    assert_eq!(mean[stopped], [0.0; 3], "the backdrop carries no colour");
+}
+
+#[test]
+fn a_frame_with_adaptive_sampling_off_is_unchanged_byte_for_byte() {
+    let (fixed, png) = adaptive_frame(None, 16);
+    let (off, off_png) = adaptive_frame(
+        Some(crate::still::Sampling {
+            adaptive: false,
+            noise_threshold: 0.5,
+            min_samples: 4,
+        }),
+        16,
+    );
+    assert_eq!(png, off_png);
+    assert_eq!(fixed.mean_samples(), 16.0);
+    assert_eq!(off.mean_samples(), 16.0);
+    // On, with no check before the cap, every pixel takes every sample of
+    // the same sampler: the same frame.
+    let (late, late_png) = adaptive_frame(adaptive_on(0.01, 16), 16);
+    assert_eq!(png, late_png);
+    assert_eq!(late.mean_samples(), 16.0);
+}
+
+#[test]
+fn a_pixel_stops_only_with_its_eight_neighbours() {
+    let (width, height) = (5, 5);
+    let mut stopped = vec![0u32; width * height];
+    let count = adaptive::stop_converged(width, height, &mut stopped, 12, |i| i != 12);
+    assert_eq!(count, 16);
+    for y in 0..height {
+        for x in 0..width {
+            let near = x.abs_diff(2) <= 1 && y.abs_diff(2) <= 1;
+            assert_eq!(
+                stopped[y * width + x],
+                if near { 0 } else { 12 },
+                "{x}, {y}"
+            );
+        }
+    }
+    // The error is the gap between the two half means over the square root
+    // of the brightness; a background adds the gap in coverage.
+    assert_eq!(adaptive::error([4.0; 3], [2.0; 3], 0.0, 0.0, 4, false), 0.0);
+    let gap = adaptive::error([4.0, 4.0, 4.0], [1.0, 2.0, 2.0], 0.0, 0.0, 4, false);
+    assert!(
+        (gap - 0.5 / (1.0e-4 + 3.0f32.sqrt())).abs() < 1.0e-6,
+        "{gap}"
+    );
+    let rim = adaptive::error([0.0; 3], [0.0; 3], 4.0, 1.0, 4, true);
+    assert!((rim - 0.5).abs() < 1.0e-6, "{rim}");
 }

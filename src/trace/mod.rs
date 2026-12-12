@@ -36,6 +36,9 @@ pub struct Image {
     /// Camera samples that hit a cell, per pixel. Counted only with a
     /// background; without one every sample counts as a hit.
     hits: Vec<u32>,
+    /// Adaptive sampling's half buffer and stopped pixels; `None` when
+    /// every pixel takes every sample.
+    adapt: Option<adaptive::State>,
 }
 
 impl Image {
@@ -53,16 +56,71 @@ impl Image {
             aux_albedo: vec![[0.0; 3]; n],
             aux_normal: vec![[0.0; 3]; n],
             hits: vec![0; n],
+            adapt: None,
         }
     }
 
-    /// Mean of the accumulated samples. A finished frame has `samples` greater than zero.
+    /// A frame that samples adaptively with `settings`.
+    pub fn adaptive(width: u32, height: u32, settings: Option<Adaptive>) -> Self {
+        let mut image = Self::new(width, height);
+        image.adapt = settings
+            .map(|settings| adaptive::State::new(settings, (width as usize) * (height as usize)));
+        image
+    }
+
+    /// Mean of the accumulated samples, each pixel over the samples it took.
+    /// A finished frame has `samples` greater than zero.
     pub fn mean(&self) -> Vec<[f32; 3]> {
-        let n = (self.samples.max(1)) as f32;
-        self.sum
-            .iter()
-            .map(|color| scale(*color, 1.0 / n))
+        (0..self.sum.len())
+            .map(|i| scale(self.sum[i], 1.0 / self.samples_at(i).max(1) as f32))
             .collect()
+    }
+
+    /// Samples traced per pixel, on average: `samples` unless adaptive
+    /// sampling stopped some pixels early.
+    pub fn mean_samples(&self) -> f64 {
+        let count = self.sum.len().max(1);
+        let total: u64 = (0..self.sum.len())
+            .map(|i| u64::from(self.samples_at(i)))
+            .sum();
+        total as f64 / count as f64
+    }
+
+    fn stopped(&self, i: usize) -> bool {
+        self.adapt
+            .as_ref()
+            .is_some_and(|adapt| adapt.stopped[i] != 0)
+    }
+
+    /// Stop the pixels whose noise is under the threshold once `samples`
+    /// is a check point below `cap`.
+    fn converge(&mut self, cap: u32, backdrop: bool) {
+        let traced = self.samples;
+        let Some(adapt) = self.adapt.as_mut() else {
+            return;
+        };
+        if self.row != 0 || !adapt.settings.checks_at(traced, cap) {
+            return;
+        }
+        let threshold = adapt.settings.threshold;
+        let (sum, hits, half) = (&self.sum, &self.hits, &adapt.half);
+        adaptive::stop_converged(
+            self.width as usize,
+            self.height as usize,
+            &mut adapt.stopped,
+            traced,
+            |i| {
+                let half = half[i];
+                adaptive::error(
+                    sum[i],
+                    [half[0], half[1], half[2]],
+                    hits[i] as f32,
+                    half[3],
+                    traced,
+                    backdrop,
+                ) < threshold
+            },
+        );
     }
 
     pub fn albedo(&self) -> &[[f32; 3]] {
@@ -130,6 +188,9 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.nee_ris as u64);
     mix(&mut hash, session.power_weighted_nee as u64);
     mix(&mut hash, session.atmospheric_sky as u64);
+    mix(&mut hash, session.adaptive_sampling as u64);
+    mix(&mut hash, session.noise_threshold.to_bits() as u64);
+    mix(&mut hash, session.adaptive_min_samples as u64);
     mix(
         &mut hash,
         session
@@ -318,6 +379,9 @@ pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
         let y = image.row;
         let sample = image.samples;
         for x in 0..image.width {
+            if image.stopped((y * image.width + x) as usize) {
+                continue;
+            }
             let sampled = shade_pixel(
                 &world,
                 &shade,
@@ -334,6 +398,7 @@ pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
         if image.row >= image.height {
             image.row = 0;
             image.samples += 1;
+            image.converge(session.render_sample_cap(), shade.backdrop);
         }
         left -= 1;
     }
@@ -426,7 +491,7 @@ pub fn render_still_in(
     samples: u32,
     seed: u32,
 ) -> Image {
-    let mut image = Image::new(width, height);
+    let mut image = Image::adaptive(width, height, Adaptive::from_session(session));
     if width == 0 || height == 0 || samples == 0 {
         return image;
     }
@@ -435,19 +500,28 @@ pub fn render_still_in(
     for sample in 0..samples {
         // Rows are traced on every core; each pixel's sampler depends only
         // on its position, the sample, and the seed, and the rows are stored
-        // in order, so the frame is the same as a single-threaded one.
+        // in order, so the frame is the same as a single-threaded one. A
+        // pixel adaptive sampling has stopped is not traced again.
+        let image_ref = &image;
         let rows = parallel_rows(height, |y| {
             (0..width)
-                .map(|x| shade_pixel(world, &shade, width, height, x, y, sample, seed))
+                .map(|x| {
+                    let i = (y * width + x) as usize;
+                    (!image_ref.stopped(i))
+                        .then(|| shade_pixel(world, &shade, width, height, x, y, sample, seed))
+                })
                 .collect::<Vec<_>>()
         });
         for (y, row) in rows.into_iter().enumerate() {
             for (x, sampled) in row.into_iter().enumerate() {
-                store_pixel(&mut image, &shade, x as u32, y as u32, sample, sampled);
+                if let Some(sampled) = sampled {
+                    store_pixel(&mut image, &shade, x as u32, y as u32, sample, sampled);
+                }
             }
         }
         image.row = 0;
         image.samples = sample + 1;
+        image.converge(samples, shade.backdrop);
     }
     image
 }
@@ -767,6 +841,17 @@ fn store_pixel(image: &mut Image, shade: &Shade, x: u32, y: u32, sample: u32, sa
     image.aux_albedo[i] = add(image.aux_albedo[i], albedo);
     image.aux_normal[i] = add(image.aux_normal[i], normal);
     image.hits[i] += u32::from(hit);
+    if let Some(adapt) = image.adapt.as_mut() {
+        if sample == 0 {
+            adapt.half[i] = [0.0; 4];
+        } else if sample % 2 == 1 {
+            let half = &mut adapt.half[i];
+            half[0] += color[0];
+            half[1] += color[1];
+            half[2] += color[2];
+            half[3] += f32::from(u8::from(hit));
+        }
+    }
     image.sum[i] = add(image.sum[i], color);
     image.shown[i] = display_color(shade, image.sum[i], image.shown[i], color, sample);
 }
@@ -1074,11 +1159,13 @@ pub(crate) fn linear_rgb(rgba: [u8; 4]) -> [f32; 3] {
     ]
 }
 
+mod adaptive;
 mod backdrop;
 mod sampler;
 mod shade;
 mod world;
 
+pub use adaptive::Adaptive;
 pub use backdrop::{composite as composite_background, Background};
 pub use sampler::frame_seed;
 use sampler::Sampler;

@@ -16,6 +16,10 @@ use crate::trace::{self, GpuLight};
 
 const SAMPLES_PER_FRAME: u32 = 4;
 const PIXEL_STRIDE: u64 = 96;
+/// Adaptive sampling per pixel: the half buffer and the count it stopped at.
+const ADAPT_STRIDE: u64 = 32;
+/// The adaptive buffer's counters ahead of its pixels.
+const ADAPT_STATS: u64 = 16;
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -37,6 +41,8 @@ struct Uniforms {
     /// The background's top and bottom rows, 0..1 sRGB (flag 64).
     back_top: [f32; 4],
     back_bottom: [f32; 4],
+    /// Adaptive sampling (flag 128): noise threshold, unused x3.
+    adapt: [f32; 4],
 }
 
 #[repr(C)]
@@ -55,6 +61,7 @@ struct GpuMat {
 pub struct Tracer {
     trace_pipeline: wgpu::ComputePipeline,
     display_pipeline: wgpu::ComputePipeline,
+    adapt_pipeline: wgpu::ComputePipeline,
     blit_pipeline: wgpu::RenderPipeline,
     layout: wgpu::BindGroupLayout,
     blit_layout: wgpu::BindGroupLayout,
@@ -66,6 +73,14 @@ pub struct Tracer {
     /// Strand BVH nodes and boxes (`trace::GpuScene::strands`).
     strands: wgpu::Buffer,
     pixels: wgpu::Buffer,
+    /// Adaptive sampling's counters and per-pixel state (`Adapt` in
+    /// `trace.wgsl`). Sized for the frame only while adaptive sampling is
+    /// on; otherwise one pixel.
+    adapt: wgpu::Buffer,
+    /// Pixels `adapt` has room for.
+    adapt_pixels: u64,
+    /// The adaptive settings of the frame being traced.
+    adaptive: Option<trace::Adaptive>,
     linear: wgpu::Texture,
     linear_view: wgpu::TextureView,
     color: wgpu::Texture,
@@ -137,6 +152,20 @@ impl Tracer {
             compilation_options: Default::default(),
             cache: None,
         });
+        let adapt_pipeline = device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
+            label: Some("path-trace-adapt"),
+            layout: Some(
+                &device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+                    label: Some("path-trace-adapt"),
+                    bind_group_layouts: &[Some(&layout)],
+                    immediate_size: 0,
+                }),
+            ),
+            module: &shader,
+            entry_point: Some("adapt_main"),
+            compilation_options: Default::default(),
+            cache: None,
+        });
         let blit_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("path-trace-blit"),
             entries: &[wgpu::BindGroupLayoutEntry {
@@ -200,6 +229,7 @@ impl Tracer {
         let lights = zeros(device, "path-trace-lights", std::mem::size_of::<GpuLight>());
         let strands = zeros(device, "path-trace-strands", 16);
         let pixels = pixel_buffer(device, PIXEL_STRIDE as usize);
+        let adapt = adapt_buffer(device, 1);
         let (linear, linear_view) = linear_target(device, 1, 1);
         let (color, color_view) = color_target(device, 1, 1);
         let bind = bind_group(
@@ -212,12 +242,14 @@ impl Tracer {
             &lights,
             &strands,
             &pixels,
+            &adapt,
             &linear_view,
         );
         let blit_bind = blit_group(device, &blit_layout, &linear_view);
         Self {
             trace_pipeline,
             display_pipeline,
+            adapt_pipeline,
             blit_pipeline,
             layout,
             blit_layout,
@@ -228,6 +260,9 @@ impl Tracer {
             lights,
             strands,
             pixels,
+            adapt,
+            adapt_pixels: 1,
+            adaptive: None,
             linear,
             linear_view,
             color,
@@ -287,6 +322,17 @@ impl Tracer {
             self.samples = 0;
             self.oidn_done = false;
             self.frame_key = key;
+            self.adaptive = trace::Adaptive::from_session(session);
+            let wanted = if self.adaptive.is_some() {
+                (size[0] as u64) * (size[1] as u64)
+            } else {
+                1
+            };
+            if self.adapt_pixels != wanted {
+                self.adapt = adapt_buffer(device, wanted);
+                self.adapt_pixels = wanted;
+                self.rebind(device);
+            }
         }
         let cap = session.max_samples.clamp(1, 8192) as u32;
         let batch = cap.saturating_sub(self.samples).min(SAMPLES_PER_FRAME);
@@ -394,13 +440,15 @@ impl Tracer {
         }
         let guides = self.read_pixels(device, queue)?;
         let count = (self.size[0] * self.size[1]) as usize;
-        let n = self.samples as f32;
         let mut color = Vec::with_capacity(count);
         let mut albedo = Vec::with_capacity(count);
         let mut normal = Vec::with_capacity(count);
         let mut coverage = Vec::with_capacity(count);
         let backdrop = session.render_background;
         for pixel in guides.iter().take(count) {
+            // albedo.w is the samples this pixel took: fewer than the cap
+            // where adaptive sampling stopped it.
+            let n = pixel.albedo[3].max(1.0);
             // With a background, sum.w counts the samples that hit a cell
             // and the rim's colour is the mean of those.
             let hits = if backdrop.is_some() { pixel.sum[3] } else { n };
@@ -506,6 +554,47 @@ impl Tracer {
         drop(mapped);
         buffer.unmap();
         Ok(pixels)
+    }
+
+    /// Samples traced per pixel, on average: the cap unless adaptive
+    /// sampling stopped pixels early, read from the adaptive counters.
+    pub fn mean_samples(&self, device: &wgpu::Device, queue: &wgpu::Queue) -> Result<f64, String> {
+        if self.adaptive.is_none() || self.samples == 0 {
+            return Ok(f64::from(self.samples));
+        }
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("path-trace-adapt-readback"),
+            size: ADAPT_STATS,
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+            mapped_at_creation: false,
+        });
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("path-trace-adapt-readback"),
+        });
+        encoder.copy_buffer_to_buffer(&self.adapt, 0, &buffer, 0, ADAPT_STATS);
+        queue.submit(Some(encoder.finish()));
+        let slice = buffer.slice(..);
+        let (tx, rx) = mpsc::channel();
+        slice.map_async(wgpu::MapMode::Read, move |result| {
+            let _ = tx.send(result);
+        });
+        device
+            .poll(wgpu::PollType::wait_indefinitely())
+            .map_err(|err| format!("Could not read the render: {err}"))?;
+        rx.recv()
+            .map_err(|_| "Render readback was dropped.".to_string())?
+            .map_err(|err| format!("Could not read the render: {err}"))?;
+        let mapped = slice
+            .get_mapped_range()
+            .map_err(|err| format!("Could not read the render: {err}"))?;
+        let words: [u32; 4] = bytemuck::pod_read_unaligned(&mapped[..ADAPT_STATS as usize]);
+        drop(mapped);
+        buffer.unmap();
+        let pixels = (self.size[0] as u64) * (self.size[1] as u64);
+        let stopped = u64::from(words[0]).min(pixels);
+        let stopped_sum = u64::from(words[1]) + (u64::from(words[2]) << 32);
+        let total = stopped_sum + (pixels - stopped) * u64::from(self.samples);
+        Ok(total as f64 / pixels.max(1) as f64)
     }
 
     fn frame(&self, gpu: bool) -> Frame {
@@ -623,6 +712,7 @@ impl Tracer {
             &self.lights,
             &self.strands,
             &self.pixels,
+            &self.adapt,
             &self.linear_view,
         );
         self.blit_bind = blit_group(device, &self.blit_layout, &self.linear_view);
@@ -641,12 +731,28 @@ impl Tracer {
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("path-trace"),
         });
+        if self.adaptive.is_some() && self.samples == 0 {
+            encoder.clear_buffer(&self.adapt, 0, Some(ADAPT_STATS));
+        }
         {
             let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
                 label: Some("path-trace"),
                 timestamp_writes: None,
             });
             pass.set_pipeline(&self.trace_pipeline);
+            pass.set_bind_group(0, &self.bind, &[]);
+            pass.dispatch_workgroups(self.size[0].div_ceil(8), self.size[1].div_ceil(8), 1);
+        }
+        let cap = session.render_sample_cap();
+        if self
+            .adaptive
+            .is_some_and(|adaptive| adaptive.checks_at(self.samples + batch, cap))
+        {
+            let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
+                label: Some("path-trace-adapt"),
+                timestamp_writes: None,
+            });
+            pass.set_pipeline(&self.adapt_pipeline);
             pass.set_bind_group(0, &self.bind, &[]);
             pass.dispatch_workgroups(self.size[0].div_ceil(8), self.size[1].div_ceil(8), 1);
         }
@@ -708,6 +814,9 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
     if session.render_background.is_some() {
         flags |= 64;
     }
+    if tracer.adaptive.is_some() {
+        flags |= 128;
+    }
     let [back_top, back_bottom] = session
         .render_background
         .map_or([[0.0; 4]; 2], |background| background.uniforms());
@@ -750,6 +859,12 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
         ],
         back_top,
         back_bottom,
+        adapt: [
+            tracer.adaptive.map_or(0.0, |adaptive| adaptive.threshold),
+            0.0,
+            0.0,
+            0.0,
+        ],
     }
 }
 
@@ -778,6 +893,18 @@ fn pixel_buffer(device: &wgpu::Device, size: usize) -> wgpu::Buffer {
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("path-trace-pixels"),
         size: size.max(4) as u64,
+        usage: wgpu::BufferUsages::STORAGE
+            | wgpu::BufferUsages::COPY_DST
+            | wgpu::BufferUsages::COPY_SRC,
+        mapped_at_creation: false,
+    })
+}
+
+/// The adaptive sampling buffer: its counters, then `pixels` pixels.
+fn adapt_buffer(device: &wgpu::Device, pixels: u64) -> wgpu::Buffer {
+    device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("path-trace-adapt"),
+        size: ADAPT_STATS + pixels.max(1) * ADAPT_STRIDE,
         usage: wgpu::BufferUsages::STORAGE
             | wgpu::BufferUsages::COPY_DST
             | wgpu::BufferUsages::COPY_SRC,
@@ -830,6 +957,8 @@ struct GpuPixel {
 pub struct GpuFrame {
     pub width: u32,
     pub height: u32,
+    /// Samples traced per pixel, on average.
+    pub mean_samples: f64,
     pub rgba: Vec<u8>,
     pub albedo: Vec<[f32; 3]>,
     pub normal: Vec<[f32; 3]>,
@@ -901,6 +1030,7 @@ impl Headless {
         }
         tracer.finish_oidn(device, queue, session)?;
         let rgba = tracer.read_color(device, queue)?;
+        let mean_samples = tracer.mean_samples(device, queue)?;
         let (albedo, normal) = if guides {
             tracer.read_guides(device, queue)?
         } else {
@@ -909,6 +1039,7 @@ impl Headless {
         Ok(GpuFrame {
             width: size[0],
             height: size[1],
+            mean_samples,
             rgba,
             albedo,
             normal,
@@ -1017,6 +1148,7 @@ fn bind_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
             storage(4, true),
             storage(5, false),
             storage(7, true),
+            storage(8, false),
             wgpu::BindGroupLayoutEntry {
                 binding: 6,
                 visibility: wgpu::ShaderStages::COMPUTE,
@@ -1041,6 +1173,7 @@ fn bind_group(
     lights: &wgpu::Buffer,
     strands: &wgpu::Buffer,
     pixels: &wgpu::Buffer,
+    adapt: &wgpu::Buffer,
     linear: &wgpu::TextureView,
 ) -> wgpu::BindGroup {
     device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -1074,6 +1207,10 @@ fn bind_group(
             wgpu::BindGroupEntry {
                 binding: 7,
                 resource: strands.as_entire_binding(),
+            },
+            wgpu::BindGroupEntry {
+                binding: 8,
+                resource: adapt.as_entire_binding(),
             },
             wgpu::BindGroupEntry {
                 binding: 6,

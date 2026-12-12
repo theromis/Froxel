@@ -132,6 +132,8 @@ impl SliderTarget {
             SliderTarget::BakeAmbientEnergy => ("export_mesh", "bake.ambientEnergy"),
             SliderTarget::BakeSunSoftness => ("export_mesh", "bake.sunSoftness"),
             SliderTarget::MaxSamples => ("render", "samples"),
+            SliderTarget::AdaptiveThreshold => ("render", "noiseThreshold"),
+            SliderTarget::AdaptiveMinSamples => ("render", "minSamples"),
             SliderTarget::Aperture => ("render", "aperture"),
             SliderTarget::FocusDistance => ("render", "focus"),
             SliderTarget::MaxBounces => ("render", "bounces"),

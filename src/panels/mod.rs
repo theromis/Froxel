@@ -562,6 +562,8 @@ pub(super) fn slider_value(session: &Session, target: SliderTarget) -> f32 {
         SliderTarget::FoliageSeed => session.foliage_seed as f32,
         SliderTarget::FoliageDensity => session.foliage_density,
         SliderTarget::MaxSamples => session.max_samples as f32,
+        SliderTarget::AdaptiveThreshold => session.noise_threshold,
+        SliderTarget::AdaptiveMinSamples => session.adaptive_min_samples as f32,
         SliderTarget::Aperture => session.aperture,
         SliderTarget::FocusDistance => session.focus_distance,
         SliderTarget::MaterialRoughness

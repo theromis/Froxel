@@ -12,6 +12,8 @@ struct Uniforms {
     tone: vec4<f32>,
     back_top: vec4<f32>,
     back_bottom: vec4<f32>,
+    // Adaptive sampling (flag 128): noise threshold, unused x3.
+    adapt: vec4<f32>,
 }
 struct Material {
     ty: u32,
@@ -38,6 +40,12 @@ struct Pixel {
     aux_albedo: vec4<f32>,
     aux_normal: vec4<f32>,
 }
+// Adaptive sampling per pixel: the odd samples' colour and hits (the half
+// buffer), and the sample count it stopped at in stop.x (0 while tracing).
+struct Adapt {
+    half: vec4<f32>,
+    stop: vec4<u32>,
+}
 struct Hit {
     found: bool,
     slot: u32,
@@ -63,6 +71,13 @@ struct Sample {
 // boxes, four vec4 each (three rows mapping the world into the unit cube,
 // then the slot as bits).
 @group(0) @binding(7) var<storage, read> strands: array<vec4<f32>>;
+// stats: the pixels adaptive sampling stopped, and the sum of the counts
+// they stopped at as a 64-bit number (low word, then carries).
+struct AdaptBuffer {
+    stats: array<atomic<u32>, 4>,
+    px: array<Adapt>,
+}
+@group(0) @binding(8) var<storage, read_write> adapt: AdaptBuffer;
 
 const MAX_STEPS: i32 = 384;
 
@@ -751,6 +766,13 @@ fn display_of(sum: vec3<f32>, shown: vec3<f32>, color: vec3<f32>, sample_i: u32)
 fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
     if (id.x >= u.misc0.x || id.y >= u.misc0.y) { return; }
     let i = id.x + u.misc0.x * id.y;
+    let adaptive = (u.misc1.x & 128u) != 0u;
+    var half = vec4<f32>(0.0);
+    if (adaptive && u.misc0.z > 0u) {
+        // A pixel adaptive sampling stopped keeps what it has.
+        if (adapt.px[i].stop.x != 0u) { return; }
+        half = adapt.px[i].half;
+    }
     var sum = pixels[i].sum.xyz;
     var shown = pixels[i].shown.xyz;
     var albedo = pixels[i].albedo.xyz;
@@ -776,17 +798,71 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
             aux_albedo = aux_albedo + sample.albedo;
             aux_normal = aux_normal + sample.normal;
             hits = hits + sample.hit;
+            if ((sample_i & 1u) == 1u) {
+                half = half + vec4<f32>(sample.color, sample.hit);
+            }
         }
     }
     // sum.w counts the camera samples that hit a cell, shown.w is their
-    // share of the samples so far (the coverage).
+    // share of the samples so far (the coverage), albedo.w the samples.
     let traced = f32(u.misc0.z + batch);
     pixels[i].sum = vec4<f32>(sum, hits);
     pixels[i].shown = vec4<f32>(shown, hits / max(traced, 1.0));
-    pixels[i].albedo = vec4<f32>(albedo, 0.0);
+    pixels[i].albedo = vec4<f32>(albedo, traced);
     pixels[i].normal = vec4<f32>(normal, 0.0);
     pixels[i].aux_albedo = vec4<f32>(aux_albedo, 0.0);
     pixels[i].aux_normal = vec4<f32>(aux_normal, 0.0);
+    if (adaptive) {
+        adapt.px[i].half = half;
+        if (u.misc0.z == 0u) { adapt.px[i].stop = vec4<u32>(0u); }
+    }
+}
+
+// Pixel j's samples after n were traced: the count it stopped at, or n.
+fn adapt_count(j: u32, n: u32) -> u32 {
+    let stop = adapt.px[j].stop.x;
+    if (stop != 0u) { return stop; }
+    return n;
+}
+
+// Pixel j's own convergence test, as src/trace/adaptive.rs `error`.
+fn adapt_converged(j: u32, n: u32) -> bool {
+    let count = adapt_count(j, n);
+    let scale = 1.0 / f32(max(count, 1u));
+    let all = pixels[j].sum.xyz * scale;
+    let odd = 2.0 * adapt.px[j].half.xyz * scale;
+    let gap = abs(all.x - odd.x) + abs(all.y - odd.y) + abs(all.z - odd.z);
+    let intensity = max(all.x + all.y + all.z, 0.0);
+    var error = gap / (1e-4 + sqrt(intensity));
+    if ((u.misc1.x & 64u) != 0u) {
+        error = error + abs(pixels[j].sum.w - 2.0 * adapt.px[j].half.w) * scale;
+    }
+    return error < u.adapt.x;
+}
+
+// After a batch at a check point: stop each pixel that converged with its
+// eight neighbours (Cycles' x and y filter passes). A pixel's count is the
+// same before and after a neighbour stops, so the order does not matter.
+@compute @workgroup_size(8, 8)
+fn adapt_main(@builtin(global_invocation_id) id: vec3<u32>) {
+    if (id.x >= u.misc0.x || id.y >= u.misc0.y) { return; }
+    let i = id.x + u.misc0.x * id.y;
+    if (adapt.px[i].stop.x != 0u) { return; }
+    let n = u.misc0.z + u.misc1.w;
+    let x = i32(id.x);
+    let y = i32(id.y);
+    for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+            let nx = x + dx;
+            let ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= i32(u.misc0.x) || ny >= i32(u.misc0.y)) { continue; }
+            if (!adapt_converged(u32(nx) + u.misc0.x * u32(ny), n)) { return; }
+        }
+    }
+    adapt.px[i].stop = vec4<u32>(n, 0u, 0u, 0u);
+    atomicAdd(&adapt.stats[0], 1u);
+    let old = atomicAdd(&adapt.stats[1], n);
+    if (old > 0xffffffffu - n) { atomicAdd(&adapt.stats[2], 1u); }
 }
 
 fn aces(x: f32) -> f32 {
