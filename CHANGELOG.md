@@ -41,6 +41,11 @@
   independent random stream, so stills at 16 to 32 samples are less noisy.
   Renders with the same arguments are not pixel for pixel the ones of
   earlier versions.
+- Picking an emissive face for a light sample by its power (the `nee`
+  option, on by default) is a binary search over the running power instead
+  of a walk over every face, on the CPU and in `gpu`. The faces are picked
+  as before, so the picture is unchanged; a model with many emissive cells
+  renders up to twice as fast.
 
 ### Fixed
 

@@ -295,6 +295,8 @@ struct Light {
     normal: Vec3,
     radiance: [f32; 3],
     power: f32,
+    /// The power of this light and of every one before it.
+    below: f32,
 }
 
 struct Hit {

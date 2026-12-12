@@ -17,6 +17,7 @@ pub(super) fn build_world(session: &Session) -> World {
         max[2] = max[2].max(cell.2);
     }
     let mut lights = Vec::new();
+    let mut below = 0.0;
     let offsets = [
         (Vec3::X, Vec3::new(1.0, 0.5, 0.5)),
         (-Vec3::X, Vec3::new(0.0, 0.5, 0.5)),
@@ -48,11 +49,13 @@ pub(super) fn build_world(session: &Session) -> World {
             if power <= 0.0 {
                 continue;
             }
+            below += power;
             lights.push(Light {
                 point: origin + at,
                 normal,
                 radiance,
                 power,
+                below,
             });
         }
     }
@@ -194,6 +197,8 @@ pub struct GpuScene {
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 pub struct GpuLight {
     pub point: [f32; 4],
+    /// xyz normal, w the power of this light and every one before it, so a
+    /// power-weighted pick is a binary search.
     pub normal: [f32; 4],
     /// xyz radiance, w power.
     pub radiance: [f32; 4],
@@ -215,7 +220,7 @@ pub fn gpu_scene(session: &Session) -> Option<GpuScene> {
         .take(4096)
         .map(|light| GpuLight {
             point: [light.point.x, light.point.y, light.point.z, 1.0],
-            normal: [light.normal.x, light.normal.y, light.normal.z, 0.0],
+            normal: [light.normal.x, light.normal.y, light.normal.z, light.below],
             radiance: [
                 light.radiance[0],
                 light.radiance[1],

@@ -231,15 +231,12 @@ pub(super) fn pick_light<'a>(
         return &world.lights
             [(rng.next_f32() * world.lights.len() as f32) as usize % world.lights.len()];
     }
-    let sum: f32 = world.lights.iter().map(|light| light.power).sum();
-    let mut pick = rng.next_f32() * sum.max(1.0e-6);
-    for light in &world.lights {
-        pick -= light.power;
-        if pick <= 0.0 {
-            return light;
-        }
-    }
-    world.lights.last().expect("lights")
+    // `below` is the running power: the first light whose running power
+    // reaches the pick is found by halving, not by walking every light.
+    let sum = world.lights.last().expect("lights").below;
+    let pick = rng.next_f32() * sum.max(1.0e-6);
+    let index = world.lights.partition_point(|light| light.below < pick);
+    &world.lights[index.min(world.lights.len() - 1)]
 }
 
 pub(super) fn camera_basis(eye: Vec3, target: Vec3) -> (Vec3, Vec3, Vec3) {

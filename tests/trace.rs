@@ -925,3 +925,51 @@ fn a_still_is_the_mean_of_all_its_samples_whatever_the_temporal_smooth() {
         }
     }
 }
+
+#[test]
+fn a_power_weighted_light_pick_follows_the_running_power() {
+    let mut session = neighbor_scene();
+    voxel(&mut session, (6, 0, 0), 5);
+    session.materials[5] = Material {
+        ty: MaterialType::Emissive,
+        emission: 4.0,
+        emission_power: 1,
+        ..Material::default()
+    };
+    session.palette[5] = [0, 255, 255, 255];
+    let world = build_world(&session);
+    let mut running = 0.0;
+    for light in &world.lights {
+        running += light.power;
+        assert!(
+            (light.below - running).abs() <= 1.0e-4 * running,
+            "{}",
+            light.below
+        );
+    }
+    // Each light is picked in proportion to its power, as the walk over
+    // every light picked it.
+    let total = running;
+    let mut counts = vec![0u32; world.lights.len()];
+    for sample in 0..20_000 {
+        let mut rng = super::sampler::Sampler::new(3, 5, sample, 1);
+        let light = super::shade::pick_light(&world, true, &mut rng);
+        let index = world
+            .lights
+            .iter()
+            .position(|other| std::ptr::eq(other, light))
+            .expect("a light of the world");
+        counts[index] += 1;
+    }
+    for (light, count) in world.lights.iter().zip(&counts) {
+        let share = *count as f32 / 20_000.0;
+        let expected = light.power / total;
+        assert!((share - expected).abs() < 0.02, "{share} vs {expected}");
+    }
+    let scene = super::world::gpu_scene(&session).expect("one grid");
+    let mut running = 0.0;
+    for light in &scene.lights {
+        running += light.radiance[3];
+        assert!((light.normal[3] - running).abs() <= 1.0e-4 * running);
+    }
+}
