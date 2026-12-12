@@ -488,7 +488,12 @@ the default light grey sky hides white models. A frame may set its own. `adaptiv
 (with `noiseThreshold`, default 0.01, and `minSamples`, default 16) stops
 each pixel once its noise is under the threshold, so `samples` becomes a
 cap and flat areas cost little; the reply's `meanSamples` and `seconds`
-show what it saved. Unknown arguments, and numbers outside an argument's stated range, are
+show what it saved.
+Bright specks (fireflies) at few samples, round emissive or glass cells, are
+what `clampIndirect` (default 10; lower, say 4, for fewer specks at the cost
+of a little bounced light) and `clampDirect` (default off; it dims visible
+lamps) cap, as Cycles' Clamping does; prefer them to more samples.
+Unknown arguments, and numbers outside an argument's stated range, are
 refused.
 
 ## Export

@@ -575,6 +575,7 @@ pub(super) fn slider_value(session: &Session, target: SliderTarget) -> f32 {
         | SliderTarget::MotionAmount => material_shown(session, target),
         SliderTarget::MaxBounces => session.max_bounces as f32,
         SliderTarget::NeeRis => session.nee_ris as f32,
+        SliderTarget::DirectClamp => session.direct_clamp,
         SliderTarget::IndirectClamp => session.indirect_clamp,
         SliderTarget::EmaFloor => session.ema_floor,
         SliderTarget::SkyIntensity => session.sky_intensity,

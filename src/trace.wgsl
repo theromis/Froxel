@@ -14,6 +14,8 @@ struct Uniforms {
     back_bottom: vec4<f32>,
     // Adaptive sampling (flag 128): noise threshold, unused x3.
     adapt: vec4<f32>,
+    // Firefly clamp: direct, indirect (luminance per sample, 0 off).
+    clamp: vec4<f32>,
 }
 struct Material {
     ty: u32,
@@ -531,12 +533,16 @@ fn reflect_dir(incoming: vec3<f32>, normal: vec3<f32>) -> vec3<f32> {
     return safe_norm(incoming - normal * (2.0 * dot(incoming, normal)));
 }
 
-fn clamp_indirect(color: vec3<f32>) -> vec3<f32> {
-    let limit = u.tone.y;
-    if (limit <= 0.0) { return color; }
-    let peak = max(color.x, max(color.y, color.z));
-    if (peak <= limit) { return color; }
-    return color * (limit / peak);
+// `trace::shade::clamp_light`: the light a vertex adds, as the pixel sees
+// it (`contrib`, throughput already applied), scaled so its luminance is at
+// most the direct limit on the camera ray's hit and the indirect one after.
+fn clamp_light(contrib: vec3<f32>, bounce: u32) -> vec3<f32> {
+    var limit = u.clamp.y;
+    if (bounce == 0u) { limit = u.clamp.x; }
+    if (limit <= 0.0) { return contrib; }
+    let lum = dot(contrib, vec3<f32>(0.2126, 0.7152, 0.0722));
+    if (lum <= limit) { return contrib; }
+    return contrib * (limit / lum);
 }
 
 // `state::camera_up`: +Z with a lean that fades in near the poles, so the
@@ -655,9 +661,7 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
                 primary_hit = 0.0;
                 break;
             }
-            var sky_c = sky(dir, bounce == 0u);
-            if (bounce > 0u) { sky_c = clamp_indirect(sky_c); }
-            color = color + throughput * sky_c;
+            color = color + clamp_light(throughput * sky(dir, bounce == 0u), bounce);
             break;
         }
         let slot = min(hit.slot, 255u);
@@ -670,8 +674,7 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         if (mat.ty == 2u) {
             var emitted = alb * mat.emission * f32(mat.emission_power) * 8.0;
             if (bounce > 0u && gi) { emitted = vec3<f32>(0.0); }
-            if (bounce > 0u) { emitted = clamp_indirect(emitted); }
-            color = color + throughput * emitted;
+            color = color + clamp_light(throughput * emitted, bounce);
             break;
         }
         if (mat.ty == 1u && mat.metallic > 0.0 && rnd(&rng) < clamp(mat.metallic, 0.0, 1.0)) {
@@ -732,16 +735,14 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         }
         if (gi && bounce < bounces) {
             direct = direct + nee(hit, alb, &rng);
-            if (bounce > 0u) { direct = clamp_indirect(direct); }
-            color = color + throughput * direct;
+            color = color + clamp_light(throughput * direct, bounce);
             let wi = cosine(hit.normal, &rng);
             throughput = throughput * alb;
             origin = hit.point + wi * 0.001;
             dir = wi;
         } else {
             direct = direct + alb * sky(hit.normal, false) * 0.35;
-            if (bounce > 0u) { direct = clamp_indirect(direct); }
-            color = color + throughput * direct;
+            color = color + clamp_light(throughput * direct, bounce);
             break;
         }
     }

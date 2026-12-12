@@ -1133,3 +1133,130 @@ fn a_pixel_stops_only_with_its_eight_neighbours() {
     let rim = adaptive::error([0.0; 3], [0.0; 3], 4.0, 1.0, 4, true);
     assert!((rim - 0.5).abs() < 1.0e-6, "{rim}");
 }
+
+#[test]
+fn clamping_caps_luminance_keeps_the_hue_and_zero_is_off() {
+    let mut session = Session::new();
+    session.direct_clamp = 2.0;
+    session.indirect_clamp = 5.0;
+    let shade = Shade::from_session(&session);
+    let bright = [40.0, 20.0, 4.0];
+    let direct = shade::clamp_light(&shade, bright, [1.0; 3], 0);
+    assert!(
+        (shade::luminance(direct) - 2.0).abs() < 1.0e-4,
+        "{direct:?}"
+    );
+    assert!(
+        (direct[0] / direct[1] - 2.0).abs() < 1.0e-4
+            && (direct[1] / direct[2] - 5.0).abs() < 1.0e-4
+    );
+    // Indirect light is clamped as the pixel sees it: a half throughput
+    // lets twice the radiance through.
+    let indirect = shade::clamp_light(&shade, bright, [0.5; 3], 2);
+    assert!(
+        (shade::luminance(indirect) - 10.0).abs() < 1.0e-3,
+        "{indirect:?}"
+    );
+    let dim = [0.5, 0.5, 0.5];
+    assert_eq!(shade::clamp_light(&shade, dim, [1.0; 3], 0), dim);
+    session.direct_clamp = 0.0;
+    session.indirect_clamp = 0.0;
+    let off = Shade::from_session(&session);
+    assert_eq!(shade::clamp_light(&off, bright, [1.0; 3], 0), bright);
+    assert_eq!(shade::clamp_light(&off, bright, [1.0; 3], 3), bright);
+}
+
+/// A lamp the camera sees: `clampDirect` caps its pixel at the limit and
+/// keeps its colour, `clampIndirect` leaves it alone.
+#[test]
+fn clamp_direct_caps_a_visible_lamp_and_clamp_indirect_does_not() {
+    let lamp = |direct: f32, indirect: f32| {
+        let mut session = Session::new();
+        session.objects[0].cells.clear();
+        session.stochastic_gi = false;
+        session.sun_intensity = 0.0;
+        session.sky_intensity = 0.0;
+        session.ema_floor = 0.0;
+        session.direct_clamp = direct;
+        session.indirect_clamp = indirect;
+        voxel(&mut session, (0, 0, 0), 4);
+        session.materials[4] = Material {
+            ty: MaterialType::Emissive,
+            emission: 4.0,
+            emission_power: 2,
+            ..Material::default()
+        };
+        session.palette[4] = [255, 128, 0, 255];
+        session.target = Vec3::new(0.5, 0.5, 0.5);
+        session.yaw = -std::f32::consts::FRAC_PI_2;
+        session.pitch = 0.0;
+        session.distance = 1.2;
+        let image = render_still(&session, 1, 1, 4, 1);
+        image.mean()[0]
+    };
+    let open = lamp(0.0, 0.0);
+    assert!(shade::luminance(open) > 10.0, "{open:?}");
+    assert_eq!(lamp(0.0, 1.0), open, "indirect clamp touched a direct hit");
+    let capped = lamp(3.0, 0.0);
+    assert!(
+        (shade::luminance(capped) - 3.0).abs() < 1.0e-3,
+        "{capped:?}"
+    );
+    assert!((capped[1] / capped[0] - open[1] / open[0]).abs() < 1.0e-4);
+}
+
+/// A floor beside a wall in a very bright sun: much of the light reaches
+/// the camera through a bounce off the wall. The clamp only scales samples
+/// down (the paths are the same), so no pixel gets brighter, and the
+/// brightest one comes down.
+#[test]
+fn clamp_indirect_lowers_the_brightest_bounced_sample() {
+    let room = |indirect: f32| {
+        let mut session = Session::new();
+        session.objects[0].cells.clear();
+        session.stochastic_gi = true;
+        session.sun_intensity = 40.0;
+        session.sun_elevation = 35.0;
+        session.sun_azimuth = 0.0;
+        session.sky_intensity = 0.0;
+        session.ema_floor = 0.0;
+        session.max_bounces = 3;
+        session.direct_clamp = 0.0;
+        session.indirect_clamp = indirect;
+        for x in -3..=4 {
+            for y in -3..=3 {
+                voxel(&mut session, (x, y, 0), 1);
+            }
+        }
+        for y in -3..=3 {
+            for z in 1..=4 {
+                voxel(&mut session, (-3, y, z), 1);
+            }
+        }
+        session.palette[1] = [220, 220, 220, 255];
+        session.target = Vec3::new(-1.0, 0.5, 1.5);
+        session.yaw = 0.0;
+        session.pitch = 0.5;
+        session.distance = 6.0;
+        let image = render_still(&session, 12, 12, 8, 1);
+        image
+            .mean()
+            .iter()
+            .map(|c| shade::luminance(*c))
+            .collect::<Vec<f32>>()
+    };
+    let open = room(0.0);
+    let clamped = room(1.0);
+    let peak = |pixels: &[f32]| pixels.iter().copied().fold(0.0f32, f32::max);
+    assert!(peak(&open) > 1.0, "no bright sample: {}", peak(&open));
+    for (c, o) in clamped.iter().zip(&open) {
+        assert!(*c <= *o + 1.0e-5, "the clamp brightened a pixel: {c} > {o}");
+    }
+    let sum = |pixels: &[f32]| pixels.iter().sum::<f32>();
+    assert!(
+        sum(&clamped) < sum(&open),
+        "clamped {} open {}",
+        sum(&clamped),
+        sum(&open)
+    );
+}

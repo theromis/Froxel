@@ -182,6 +182,7 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.sun_intensity.to_bits() as u64);
     mix(&mut hash, session.sky_intensity.to_bits() as u64);
     mix(&mut hash, session.horizon_softness.to_bits() as u64);
+    mix(&mut hash, session.direct_clamp.to_bits() as u64);
     mix(&mut hash, session.indirect_clamp.to_bits() as u64);
     mix(&mut hash, session.ema_floor.to_bits() as u64);
     mix(&mut hash, session.render_seed as u64);
@@ -293,6 +294,7 @@ struct Shade {
     focus_distance: f32,
     power_weighted_nee: bool,
     nee_ris: i32,
+    direct_clamp: f32,
     indirect_clamp: f32,
     ema_floor: f32,
     atmospheric_sky: bool,
@@ -322,6 +324,7 @@ impl Shade {
             focus_distance: session.focus_distance,
             power_weighted_nee: session.power_weighted_nee,
             nee_ris: session.nee_ris,
+            direct_clamp: session.direct_clamp,
             indirect_clamp: session.indirect_clamp,
             ema_floor: session.ema_floor,
             atmospheric_sky: session.atmospheric_sky,
@@ -802,9 +805,15 @@ fn shade_pixel(
     let first = march(world, origin, dir);
     let (albedo, normal) = guides_of(shade, first.as_ref());
     let (color, hit) = match first {
-        Some(hit) => (shade_hit(world, shade, hit, dir, 0, &mut rng), true),
+        Some(hit) => (
+            shade_hit(world, shade, hit, dir, 0, [1.0; 3], &mut rng),
+            true,
+        ),
         None if shade.backdrop => ([0.0; 3], false),
-        None => (sky(shade, dir, true), true),
+        None => (
+            shade::clamp_light(shade, sky(shade, dir, true), [1.0; 3], 0),
+            true,
+        ),
     };
     Sampled {
         color,
@@ -1162,6 +1171,14 @@ pub(crate) fn linear_rgb(rgba: [u8; 4]) -> [f32; 3] {
 mod adaptive;
 mod backdrop;
 mod sampler;
+
+/// Default firefly clamp of the light a camera ray's own hit adds (MCP
+/// `clampDirect`): off, as in Cycles, because the visible lamps and the
+/// sunlit faces are where a cap would show as a darker image.
+pub const CLAMP_DIRECT: f32 = 0.0;
+/// Default firefly clamp of the light every later bounce adds (MCP
+/// `clampIndirect`), a luminance per sample.
+pub const CLAMP_INDIRECT: f32 = 10.0;
 mod shade;
 mod world;
 

@@ -588,6 +588,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
         prop_check(ui, "render", "nee", &mut session.power_weighted_nee);
         op_slider(ui, session, SliderTarget::NeeRis);
     });
+    op_slider(ui, session, SliderTarget::DirectClamp);
     op_slider(ui, session, SliderTarget::IndirectClamp);
     op_slider(ui, session, SliderTarget::EmaFloor);
 

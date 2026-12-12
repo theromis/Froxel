@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply. `adaptive` (off by default) samples adaptively as Blender Cycles does: every 4 samples from `minSamples` (default 16) on, a pixel whose noise estimate (the gap between the mean of all its samples and of every other one, over the square root of its brightness) is under `noiseThreshold` (default 0.01) for it and its 8 neighbours stops, so `samples` is the most a pixel takes. Replies `meanSamples` (samples per pixel, on average) and `seconds`; see [Adaptive sampling](#adaptive-sampling) |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `clampDirect`, `clampIndirect` (firefly clamping, see [Firefly clamping](#firefly-clamping)), `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply. `adaptive` (off by default) samples adaptively as Blender Cycles does: every 4 samples from `minSamples` (default 16) on, a pixel whose noise estimate (the gap between the mean of all its samples and of every other one, over the square root of its brightness) is under `noiseThreshold` (default 0.01) for it and its 8 neighbours stops, so `samples` is the most a pixel takes. Replies `meanSamples` (samples per pixel, on average) and `seconds`; see [Adaptive sampling](#adaptive-sampling) |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1738,6 +1738,49 @@ are written.
 cells, bottom up: by world z, then y, then x, then object. The camera fits
 the whole model (or `target` on the whole model), so it holds still while
 the model grows; `cells: 0` is the empty scene. The document is unchanged.
+
+### Firefly clamping
+
+`clampDirect` and `clampIndirect` are Blender Cycles' Light Paths >
+Clamping. Every time a path adds light (a lamp or the sun sampled at a
+hit, an emissive cell it meets, the sky it escapes to), that light times
+the path's colour so far is what the pixel will get from it; if its
+luminance (Rec. 709) is over the limit it is scaled down to the limit, so
+the hue stays. The camera ray's own hit and the sky it sees take
+`clampDirect`; everything after the first bounce takes `clampIndirect`.
+0 is off for either; both accept 0..1000 and keep the document's value
+when left out. A new document has `clampDirect` 0 and `clampIndirect` 10,
+Cycles' defaults: a direct cap shows as dimmer lamps and sunlit faces,
+while an indirect cap of 10 only catches a sample brighter than ten times
+white. The CPU tracer and `gpu` clamp the same way, in every frame of
+`frames` and `turntable`, with or without `background`. Filter Glossy is
+not offered: in Froxel a ray that leaves a diffuse bounce never finds the
+sun disc or an emissive cell (both reach a bounce only through light
+sampling), so the glossy caustic paths it softens in Cycles do not exist.
+
+Measured with the release build at 270 x 480 on the GPU with a
+`{top: "#7ec8ff", bottom: "#ffe08a"}` background, against a 1024-sample
+frame with both clamps off; a firefly is a pixel whose luma is 0.15 over
+both the median of its 8 neighbours and the reference (raw, not denoised):
+
+| scene | clamp | firefly pixels at 16 / 24 / 32 | raw RMS at 16 / 24 / 32 | bright areas at 1024 |
+|---|---|---|---|---|
+| lighthouse, emissive lamp, glass water, sun 4 | before (`indirectClamp` 8) | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
+| same | off | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
+| same | indirect 10 (default) | 369 / 11 / 3 | 0.0296 / 0.0211 / 0.0134 | ±0.00% |
+| same | indirect 1 | 364 / 7 / 2 | 0.0296 / 0.0210 / 0.0134 | −0.02% |
+| showcase (emissive and glass), sun off | any, 0 to 10 | 68 / 14 / 9 | 0.0116 / 0.0092 / 0.0070 | ±0.00% |
+| tree, sun off (as the shorts) | any, 0 to 10 | 6 / 0 / 0 | 0.0137 / 0.0108 / 0.0086 | ±0.00% |
+
+The CPU tracer at 135 x 240 gives the same picture (lighthouse, sun 4:
+109 / 7 / 1 firefly pixels before, off, and at 10; 109 / 3 / 0 at 1). With Open Image Denoise (`denoiser: "oidn"`) every row has 0 firefly
+pixels. The specks that remain at 16 samples are ordinary noise of the
+glass and the sky (no sample is brighter than about the sun's intensity),
+not rare outliers, so a clamp low enough to touch them would darken the
+picture before it cleaned it; 10 changes nothing on these scenes and caps
+the rare very bright sample (a lamp sampled from a cell right beside it)
+where one occurs. Lower `clampIndirect` (2 to 4) for scenes lit by small,
+very bright emissive cells.
 
 ### Adaptive sampling
 

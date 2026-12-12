@@ -1526,6 +1526,7 @@ impl Session {
             }
             SliderTarget::MaxBounces => self.max_bounces = whole,
             SliderTarget::NeeRis => self.nee_ris = whole,
+            SliderTarget::DirectClamp => self.direct_clamp = value,
             SliderTarget::IndirectClamp => self.indirect_clamp = value,
             SliderTarget::EmaFloor => self.ema_floor = value,
             SliderTarget::SkyIntensity => self.sky_intensity = value,

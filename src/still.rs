@@ -60,6 +60,7 @@ pub struct Sampling {
 pub struct Light {
     pub nee: Option<bool>,
     pub ris: Option<i32>,
+    pub direct_clamp: Option<f32>,
     pub indirect_clamp: Option<f32>,
     pub horizon: Option<f32>,
     pub sun_elevation: Option<f32>,
@@ -88,6 +89,7 @@ pub(crate) struct Saved {
     orthographic: bool,
     power_weighted_nee: bool,
     nee_ris: i32,
+    direct_clamp: f32,
     indirect_clamp: f32,
     horizon_softness: f32,
     sun_elevation: f32,
@@ -122,6 +124,7 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         orthographic: session.orthographic,
         power_weighted_nee: session.power_weighted_nee,
         nee_ris: session.nee_ris,
+        direct_clamp: session.direct_clamp,
         indirect_clamp: session.indirect_clamp,
         horizon_softness: session.horizon_softness,
         sun_elevation: session.sun_elevation,
@@ -149,6 +152,7 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
     let light = still.light;
     session.power_weighted_nee = light.nee.unwrap_or(session.power_weighted_nee);
     session.nee_ris = light.ris.unwrap_or(session.nee_ris);
+    session.direct_clamp = light.direct_clamp.unwrap_or(session.direct_clamp);
     session.indirect_clamp = light.indirect_clamp.unwrap_or(session.indirect_clamp);
     session.horizon_softness = light.horizon.unwrap_or(session.horizon_softness);
     session.sun_elevation = light.sun_elevation.unwrap_or(session.sun_elevation);
@@ -258,6 +262,7 @@ fn restore(session: &mut Session, saved: Saved) {
     session.orthographic = saved.orthographic;
     session.power_weighted_nee = saved.power_weighted_nee;
     session.nee_ris = saved.nee_ris;
+    session.direct_clamp = saved.direct_clamp;
     session.indirect_clamp = saved.indirect_clamp;
     session.horizon_softness = saved.horizon_softness;
     session.sun_elevation = saved.sun_elevation;

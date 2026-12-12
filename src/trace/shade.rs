@@ -9,6 +9,7 @@ pub(super) fn radiance(
     origin: Vec3,
     dir: Vec3,
     bounce: i32,
+    throughput: [f32; 3],
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
@@ -16,39 +17,47 @@ pub(super) fn radiance(
         return [0.0; 3];
     }
     let Some(hit) = march(world, origin, dir) else {
-        return sky(session, dir, bounce == 0);
+        return clamp_light(session, sky(session, dir, bounce == 0), throughput, bounce);
     };
-    shade_hit(world, session, hit, dir, bounce, rng)
+    shade_hit(world, session, hit, dir, bounce, throughput, rng)
 }
 
 /// The radiance a ray carries back from `hit`, its first cell. A camera
 /// ray with a backdrop shades its hit here and shows the backdrop on a miss.
+/// `throughput` is what the path has multiplied the light by on its way
+/// here, so the light this hit adds is clamped as the pixel will see it.
 pub(super) fn shade_hit(
     world: &World,
     session: &Shade,
     hit: Hit,
     dir: Vec3,
     bounce: i32,
+    throughput: [f32; 3],
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
     let material = session.materials[hit.slot as usize];
     let albedo = linear_rgb(session.palette[hit.slot as usize]);
-    let color = match material.ty {
+    match material.ty {
         MaterialType::Emissive => {
             // Next-event estimation already samples these faces. Counting them
             // again on a bounce would light the scene twice.
             if bounce > 0 && session.stochastic_gi {
                 [0.0; 3]
             } else {
-                scale(albedo, emission_gain(&material))
+                clamp_light(
+                    session,
+                    scale(albedo, emission_gain(&material)),
+                    throughput,
+                    bounce,
+                )
             }
         }
         MaterialType::Metal => {
             let rough = material.roughness.clamp(0.0, 1.0);
             let metal = material.metallic.clamp(0.0, 1.0);
             if metal <= 0.0 || rng.next_f32() >= metal {
-                diffuse(world, session, &hit, albedo, dir, bounce, rng)
+                diffuse(world, session, &hit, albedo, bounce, throughput, rng)
             } else if bounce == bounces {
                 [0.0; 3]
             } else {
@@ -58,19 +67,23 @@ pub(super) fn shade_hit(
                 if wi.dot(hit.normal) <= 0.0 {
                     [0.0; 3]
                 } else {
-                    let next =
-                        radiance(world, session, hit.point + wi * 0.001, wi, bounce + 1, rng);
+                    let next = radiance(
+                        world,
+                        session,
+                        hit.point + wi * 0.001,
+                        wi,
+                        bounce + 1,
+                        mul(throughput, albedo),
+                        rng,
+                    );
                     mul(albedo, next)
                 }
             }
         }
-        MaterialType::Glass => glass(world, session, &hit, albedo, &material, dir, bounce, rng),
-        MaterialType::Diffuse => diffuse(world, session, &hit, albedo, dir, bounce, rng),
-    };
-    if bounce > 0 {
-        clamp_indirect(color, session.indirect_clamp)
-    } else {
-        color
+        MaterialType::Glass => glass(
+            world, session, &hit, albedo, &material, dir, bounce, throughput, rng,
+        ),
+        MaterialType::Diffuse => diffuse(world, session, &hit, albedo, bounce, throughput, rng),
     }
 }
 
@@ -79,29 +92,42 @@ pub(super) fn diffuse(
     session: &Shade,
     hit: &Hit,
     albedo: [f32; 3],
-    _dir: Vec3,
     bounce: i32,
+    throughput: [f32; 3],
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let sun = sun_radiance(session);
     let ndotl = hit.normal.dot(session.sun_dir()).max(0.0);
-    let mut color = if ndotl > 0.0 && !occluded(world, hit.point, session.sun_dir(), f32::MAX) {
+    let mut direct = if ndotl > 0.0 && !occluded(world, hit.point, session.sun_dir(), f32::MAX) {
         scale(mul(albedo, sun), ndotl)
     } else {
         [0.0; 3]
     };
     if session.stochastic_gi && bounce < session.max_bounces.clamp(1, 8) {
         if !world.lights.is_empty() {
-            color = add(color, nee(world, session, hit, albedo, bounce, rng));
+            direct = add(direct, nee(world, session, hit, albedo, rng));
         }
+        let direct = clamp_light(session, direct, throughput, bounce);
         let wi = cosine_hemisphere(hit.normal, rng);
-        let next = radiance(world, session, hit.point + wi * 0.001, wi, bounce + 1, rng);
-        color = add(color, mul(albedo, next));
+        let next = radiance(
+            world,
+            session,
+            hit.point + wi * 0.001,
+            wi,
+            bounce + 1,
+            mul(throughput, albedo),
+            rng,
+        );
+        add(direct, mul(albedo, next))
     } else {
         let ambient = scale(sky(session, hit.normal, false), 0.35);
-        color = add(color, mul(albedo, ambient));
+        clamp_light(
+            session,
+            add(direct, mul(albedo, ambient)),
+            throughput,
+            bounce,
+        )
     }
-    color
 }
 
 pub(super) fn glass(
@@ -112,6 +138,7 @@ pub(super) fn glass(
     material: &Material,
     dir: Vec3,
     bounce: i32,
+    throughput: [f32; 3],
     rng: &mut Sampler,
 ) -> [f32; 3] {
     if session.glass_mode == GlassMode::Absorption {
@@ -126,6 +153,7 @@ pub(super) fn glass(
             hit.point + dir * 0.002,
             dir,
             bounce + 1,
+            mul(throughput, tint),
             rng,
         );
         return mul(tint, next);
@@ -151,6 +179,7 @@ pub(super) fn glass(
             hit.point + reflect_dir * 0.001,
             reflect_dir,
             bounce + 1,
+            throughput,
             rng,
         );
     }
@@ -161,6 +190,7 @@ pub(super) fn glass(
             hit.point + reflect_dir * 0.001,
             reflect_dir,
             bounce + 1,
+            throughput,
             rng,
         );
     };
@@ -170,6 +200,7 @@ pub(super) fn glass(
         hit.point + refract_dir * 0.001,
         refract_dir,
         bounce + 1,
+        throughput,
         rng,
     )
 }
@@ -179,7 +210,6 @@ pub(super) fn nee(
     session: &Shade,
     hit: &Hit,
     albedo: [f32; 3],
-    bounce: i32,
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let candidates = session.nee_ris.clamp(1, 32) as u32;
@@ -215,11 +245,7 @@ pub(super) fn nee(
     if candidates > 1 && chosen_w > 0.0 {
         contrib = scale(contrib, total / (candidates as f32 * chosen_w.max(1.0e-6)));
     }
-    if bounce > 0 {
-        clamp_indirect(contrib, session.indirect_clamp)
-    } else {
-        contrib
-    }
+    contrib
 }
 
 pub(super) fn pick_light<'a>(
@@ -635,16 +661,43 @@ pub(super) fn schlick(cos: f32, ior: f32) -> f32 {
     r0 + (1.0 - r0) * (1.0 - cos).powi(5)
 }
 
-pub(super) fn clamp_indirect(color: [f32; 3], limit: f32) -> [f32; 3] {
-    if limit <= 0.0 {
-        return color;
-    }
-    let peak = color[0].max(color[1]).max(color[2]);
-    if peak <= limit {
-        color
+/// Firefly clamping, as Cycles' Light Paths > Clamping: the light one
+/// vertex adds, `color` times the path's `throughput` (what the pixel will
+/// see), is scaled down so its luminance is at most the limit, keeping its
+/// hue. Light the camera ray's own hit adds (bounce 0: its emission, sun,
+/// next-event light, and the sky a camera ray sees) takes `direct_clamp`;
+/// every later vertex takes `indirect_clamp`. A limit of 0 is off. Returns
+/// `color` scaled, in the vertex's own units.
+pub(super) fn clamp_light(
+    session: &Shade,
+    color: [f32; 3],
+    throughput: [f32; 3],
+    bounce: i32,
+) -> [f32; 3] {
+    let limit = if bounce == 0 {
+        session.direct_clamp
     } else {
-        scale(color, limit / peak)
+        session.indirect_clamp
+    };
+    scale(
+        color,
+        clamp_factor(luminance(mul(throughput, color)), limit),
+    )
+}
+
+/// The factor that brings `luminance` down to `limit`; 1 when it is under
+/// it or the limit is 0 (off).
+pub(super) fn clamp_factor(luminance: f32, limit: f32) -> f32 {
+    if limit <= 0.0 || luminance <= limit {
+        1.0
+    } else {
+        limit / luminance
     }
+}
+
+/// Rec. 709 luminance of linear RGB.
+pub(super) fn luminance(color: [f32; 3]) -> f32 {
+    0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]
 }
 
 pub(super) fn aces(x: f32) -> f32 {

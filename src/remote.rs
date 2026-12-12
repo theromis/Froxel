@@ -249,7 +249,8 @@ fn render_still(
     let light = crate::still::Light {
         nee: opt_bool(params, "nee")?,
         ris: opt_f64(params, "ris")?.map(|value| value as i32),
-        indirect_clamp: number("indirectClamp")?,
+        direct_clamp: number("clampDirect")?,
+        indirect_clamp: number(alias(params, "clampIndirect", "indirectClamp")?)?,
         horizon: number("horizon")?,
         sun_elevation: number("sunElevation")?,
         sun_azimuth: number("sunAzimuth")?,

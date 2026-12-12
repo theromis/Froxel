@@ -36,13 +36,15 @@ struct Uniforms {
     misc1: [u32; 4],
     /// aperture, focus, sky intensity, horizon softness
     cam: [f32; 4],
-    /// sun disc cosine, indirect clamp, ema floor, unused
+    /// sun disc cosine, unused, ema floor, seed bits
     tone: [f32; 4],
     /// The background's top and bottom rows, 0..1 sRGB (flag 64).
     back_top: [f32; 4],
     back_bottom: [f32; 4],
     /// Adaptive sampling (flag 128): noise threshold, unused x3.
     adapt: [f32; 4],
+    /// Firefly clamp: direct, indirect, unused, unused.
+    clamp: [f32; 4],
 }
 
 #[repr(C)]
@@ -853,7 +855,7 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
         ],
         tone: [
             (session.sun_disc.max(0.1).to_radians() * 0.5).cos(),
-            session.indirect_clamp,
+            0.0,
             session.ema_floor.clamp(0.0, 1.0),
             f32::from_bits(tracer.seed),
         ],
@@ -862,6 +864,12 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
         adapt: [
             tracer.adaptive.map_or(0.0, |adaptive| adaptive.threshold),
             0.0,
+            0.0,
+            0.0,
+        ],
+        clamp: [
+            session.direct_clamp.max(0.0),
+            session.indirect_clamp.max(0.0),
             0.0,
             0.0,
         ],

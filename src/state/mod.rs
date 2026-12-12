@@ -762,6 +762,7 @@ pub enum SliderTarget {
     MotionAmount,
     MaxBounces,
     NeeRis,
+    DirectClamp,
     IndirectClamp,
     EmaFloor,
     SkyIntensity,
@@ -836,6 +837,7 @@ impl SliderTarget {
             SliderTarget::MotionAmount => "slider.motion-amount",
             SliderTarget::MaxBounces => "slider.bounces",
             SliderTarget::NeeRis => "slider.ris",
+            SliderTarget::DirectClamp => "slider.direct-clamp",
             SliderTarget::IndirectClamp => "slider.indirect-clamp",
             SliderTarget::EmaFloor => "slider.temporal-smooth",
             SliderTarget::SkyIntensity => "slider.sky-intensity",
@@ -1149,6 +1151,11 @@ pub struct Session {
     pub max_bounces: i32,
     pub power_weighted_nee: bool,
     pub nee_ris: i32,
+    /// Firefly clamp of the light a camera ray's own hit adds (luminance
+    /// per sample, 0 off): Cycles' Clamping > Direct Light.
+    pub direct_clamp: f32,
+    /// Firefly clamp of the light every later bounce adds: Cycles'
+    /// Clamping > Indirect Light.
     pub indirect_clamp: f32,
     pub ema_floor: f32,
     /// The window's Render mode sampling seed (the Render panel's Seed).

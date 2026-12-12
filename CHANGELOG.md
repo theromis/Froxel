@@ -51,8 +51,22 @@
   `frameNumber`. The Render panel has a Seed for the window's Render mode
   and Save Render.
 
+- Firefly clamping, as Cycles' Light Paths > Clamping: `render` (MCP,
+  `froxel run render`, every frame of `frames` and `turntable`, CPU and
+  `gpu`) takes `clampDirect` and `clampIndirect`, and the Render panel's
+  Path tracer section has Clamp direct and Clamp indirect sliders. The
+  light each path vertex adds is scaled down, hue kept, so its luminance
+  as the pixel sees it is at most the limit for one sample: `clampDirect`
+  for the camera ray's own hit (its emission, sun, and sampled lamps),
+  `clampIndirect` for every later bounce. 0 is off. A new document has
+  direct off and indirect 10.
+
 ### Changed
 
+- `indirectClamp` is now `clampIndirect` (the old name is still accepted)
+  and clamps the luminance of a bounce's light as the pixel sees it, after
+  the path's colour, instead of the brightest channel of the light arriving
+  at the bounce; its default is 10 instead of 8.
 - The path tracer (CPU and `gpu`) draws its random numbers from a scrambled
   Sobol sequence per pixel (Sobol-Burley, as in Cycles) instead of an
   independent random stream, so stills at 16 to 32 samples are less noisy.
