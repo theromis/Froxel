@@ -141,7 +141,12 @@ disc size. Below the horizon it fades into the flat sky's ground colour. The
 sun disc is added in both skies. Off, the sky is the flat horizon gradient. Metal samples a GGX visible normal with probability
 `metallic` and otherwise uses the diffuse estimator. Glass roughness samples
 that normal, then Fresnel and Snell; roughness 0 is a single delta ray.
-Absorption glass stays a tinted straight ray. Save Render writes the PNG once
+Absorption glass stays a tinted straight ray. Random numbers come from
+`trace/sampler.rs` (Owen-scrambled Sobol, Sobol-Burley; `trace.wgsl` has
+the same functions): each draw is a new dimension pair, `next_2d` for a
+pair that shapes one direction, keyed by pixel, seed, and sample only, so a
+seed gives the same frame every time. `render` `animatedSeed` mixes
+`frameNumber` into the seed (`trace::frame_seed`). Save Render writes the PNG once
 the frame reaches Samples; leaving Render mode or an edit that restarts the
 frame cancels it. Denoise is the edge-aware filter unless the crate is built
 with `--features oidn`, which links Open Image Denoise and applies it to the

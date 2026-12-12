@@ -420,11 +420,9 @@ fn paint_gpu(
     if cache.trace.is_none() {
         cache.trace = Some(crate::trace_gpu::Tracer::new(&rs.device));
     }
-    let frame = cache
-        .trace
-        .as_mut()
-        .expect("tracer")
-        .advance(&rs.device, &rs.queue, session, size);
+    let tracer = cache.trace.as_mut().expect("tracer");
+    tracer.set_seed(session.render_seed);
+    let frame = tracer.advance(&rs.device, &rs.queue, session, size);
     if !frame.gpu {
         return false;
     }

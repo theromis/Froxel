@@ -122,6 +122,7 @@ impl Session {
             nee_ris: 8,
             indirect_clamp: 8.0,
             ema_floor: 0.05,
+            render_seed: 1,
             atmospheric_sky: false,
             sky_intensity: 1.0,
             horizon_softness: 3.0,

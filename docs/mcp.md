@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below). A still is the plain mean of all its samples: the window's Temporal smooth does not apply |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1668,6 +1668,24 @@ is an error. The call does not move the editor camera. The reply is
 `denoiser` (`oidn`, `filter`, or `off`: what ran), plus
 `views` when that list was sent, and `background` when one was set.
 
+`seed` (0..2147483647, default 1) chooses the noise. Every pixel draws its
+random numbers from a scrambled Sobol sequence (Owen-scrambled by a hash,
+the sampler Blender Cycles calls Sobol-Burley): its points cover each pair
+of dimensions evenly at every power of two of samples, so 16 to 32 samples
+are less noisy than with independent random numbers. A pixel's numbers
+depend only on its position, the seed, and the sample, so a call writes the
+same PNG every time (on the CPU and with `gpu`), and with the default
+`animatedSeed` false every frame of a sequence, and every separate call,
+uses the same noise: a camera and model that hold still give identical
+frames, and nothing boils. The noise stays fixed on the screen, as in
+Cycles, so a turning model slides under it. `animatedSeed` true mixes
+`frameNumber` into the seed so every frame has its own noise (for a denoiser
+or encoder that prefers it); in `frames` and `turntable`, frame k's number
+is `frameNumber` + k unless the item sets its own, so a sequence split over
+several calls keeps each frame's noise. A `frames` item may also set its own
+`seed`. The Render panel's Seed is the window's Render mode and Save Render
+seed.
+
 `background` chooses what the camera sees where its ray hits no cell,
 without changing the light: `"#rrggbb"` or `[r, g, b]` (0..255) for a flat
 colour, or `{"top": colour, "bottom": colour}` for a vertical gradient from
@@ -1693,8 +1711,8 @@ cell is hit. A frame of `frames` may set its own `background`.
 
 `render` also writes a sequence of frames in one call, for turntables and
 build-up videos. `frames` is a list of overrides, one PNG each: an item may
-set `yaw`, `pitch`, `view`, `zoom`, `distance`, `margin`, `target`, and
-`background`, and may trace another model: `input` (a `.vox` file, opened once while
+set `yaw`, `pitch`, `view`, `zoom`, `distance`, `margin`, `target`,
+`background`, `seed`, and `frameNumber`, and may trace another model: `input` (a `.vox` file, opened once while
 consecutive frames name it and drawn as `froxel run render --input` draws
 it) or `cells` (only the first N cells, see below). Every other argument of
 the call holds for all frames. `turntable` is the shorthand for frames that

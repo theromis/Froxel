@@ -9,7 +9,7 @@ pub(super) fn radiance(
     origin: Vec3,
     dir: Vec3,
     bounce: i32,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
     if bounce > bounces {
@@ -29,7 +29,7 @@ pub(super) fn shade_hit(
     hit: Hit,
     dir: Vec3,
     bounce: i32,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
     let material = session.materials[hit.slot as usize];
@@ -81,7 +81,7 @@ pub(super) fn diffuse(
     albedo: [f32; 3],
     _dir: Vec3,
     bounce: i32,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> [f32; 3] {
     let sun = sun_radiance(session);
     let ndotl = hit.normal.dot(session.sun_dir()).max(0.0);
@@ -112,7 +112,7 @@ pub(super) fn glass(
     material: &Material,
     dir: Vec3,
     bounce: i32,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> [f32; 3] {
     if session.glass_mode == GlassMode::Absorption {
         let tint = lerp(
@@ -180,7 +180,7 @@ pub(super) fn nee(
     hit: &Hit,
     albedo: [f32; 3],
     bounce: i32,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> [f32; 3] {
     let candidates = session.nee_ris.clamp(1, 32) as u32;
     let mut chosen: Option<&Light> = None;
@@ -222,7 +222,11 @@ pub(super) fn nee(
     }
 }
 
-pub(super) fn pick_light<'a>(world: &'a World, power_weighted: bool, rng: &mut Rng) -> &'a Light {
+pub(super) fn pick_light<'a>(
+    world: &'a World,
+    power_weighted: bool,
+    rng: &mut Sampler,
+) -> &'a Light {
     if !power_weighted || world.lights.len() == 1 {
         return &world.lights
             [(rng.next_f32() * world.lights.len() as f32) as usize % world.lights.len()];
@@ -253,13 +257,13 @@ pub(super) fn primary_dir(
     y: u32,
     eye: Vec3,
     target: Vec3,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> Vec3 {
     let (forward, right, up) = camera_basis(eye, target);
     let aspect = width as f32 / height.max(1) as f32;
     let tan = (FOV_Y * 0.5).tan();
-    let jitter_x = rng.next_f32() - 0.5;
-    let jitter_y = rng.next_f32() - 0.5;
+    let (jitter_x, jitter_y) = rng.next_2d();
+    let (jitter_x, jitter_y) = (jitter_x - 0.5, jitter_y - 0.5);
     let u = ((x as f32 + 0.5 + jitter_x) / width as f32) * 2.0 - 1.0;
     let v = 1.0 - ((y as f32 + 0.5 + jitter_y) / height as f32) * 2.0;
     (forward + right * (u * aspect * tan) + up * (v * tan)).normalize_or_zero()
@@ -274,7 +278,7 @@ pub(super) fn ortho_primary(
     y: u32,
     eye: Vec3,
     target: Vec3,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> (Vec3, Vec3) {
     let (forward, right, up) = camera_basis(eye, target);
     let aspect = width as f32 / height.max(1) as f32;
@@ -282,8 +286,8 @@ pub(super) fn ortho_primary(
     let distance = eye.distance(target);
     let half_h = distance * tan;
     let half_w = half_h * aspect;
-    let jitter_x = rng.next_f32() - 0.5;
-    let jitter_y = rng.next_f32() - 0.5;
+    let (jitter_x, jitter_y) = rng.next_2d();
+    let (jitter_x, jitter_y) = (jitter_x - 0.5, jitter_y - 0.5);
     let u = ((x as f32 + 0.5 + jitter_x) / width as f32) * 2.0 - 1.0;
     let v = 1.0 - ((y as f32 + 0.5 + jitter_y) / height as f32) * 2.0;
     let origin = eye + right * (u * half_w) + up * (v * half_h);
@@ -320,7 +324,7 @@ pub(super) fn lens_ray(
     eye: Vec3,
     target: Vec3,
     dir: Vec3,
-    rng: &mut Rng,
+    rng: &mut Sampler,
 ) -> (Vec3, Vec3) {
     if session.aperture <= 0.0 {
         return (eye, dir);
@@ -329,8 +333,9 @@ pub(super) fn lens_ray(
     let world_up = crate::state::camera_up(forward);
     let right = forward.cross(world_up).normalize_or_zero();
     let up = right.cross(forward);
-    let radius = session.aperture.sqrt() * 0.05 * rng.next_f32().sqrt();
-    let angle = rng.next_f32() * std::f32::consts::TAU;
+    let (u1, u2) = rng.next_2d();
+    let radius = session.aperture.sqrt() * 0.05 * u1.sqrt();
+    let angle = u2 * std::f32::consts::TAU;
     let lens = eye + right * (angle.cos() * radius) + up * (angle.sin() * radius);
     let focus = eye + dir * session.focus_distance.max(0.05);
     (lens, (focus - lens).normalize_or_zero())
@@ -476,7 +481,7 @@ pub(super) fn atmospheric_sky(session: &Shade, dir: Vec3) -> [f32; 3] {
 
 /// Visible GGX normal (Heitz 2018). `view` points back along the ray (`-dir`).
 /// Roughness 0 returns `normal`.
-pub(super) fn ggx_sample_vndf(normal: Vec3, view: Vec3, roughness: f32, rng: &mut Rng) -> Vec3 {
+pub(super) fn ggx_sample_vndf(normal: Vec3, view: Vec3, roughness: f32, rng: &mut Sampler) -> Vec3 {
     let alpha = roughness * roughness;
     let helper = if normal.x.abs() > 0.5 {
         Vec3::Y
@@ -494,8 +499,9 @@ pub(super) fn ggx_sample_vndf(normal: Vec3, view: Vec3, roughness: f32, rng: &mu
         Vec3::X
     };
     let t2 = stretched.cross(t1);
-    let radius = rng.next_f32().sqrt();
-    let phi = std::f32::consts::TAU * rng.next_f32();
+    let (u1, u2) = rng.next_2d();
+    let radius = u1.sqrt();
+    let phi = std::f32::consts::TAU * u2;
     let p1 = radius * phi.cos();
     let mut p2 = radius * phi.sin();
     let cap = 0.5 * (1.0 + stretched.z);
@@ -598,9 +604,9 @@ pub(super) fn edge_filter(
     out
 }
 
-pub(super) fn cosine_hemisphere(normal: Vec3, rng: &mut Rng) -> Vec3 {
-    let u1 = rng.next_f32().clamp(1.0e-6, 1.0);
-    let u2 = rng.next_f32();
+pub(super) fn cosine_hemisphere(normal: Vec3, rng: &mut Sampler) -> Vec3 {
+    let (u1, u2) = rng.next_2d();
+    let u1 = u1.clamp(1.0e-6, 1.0);
     let r = u1.sqrt();
     let phi = std::f32::consts::TAU * u2;
     let local = Vec3::new(r * phi.cos(), r * phi.sin(), (1.0 - u1).sqrt());

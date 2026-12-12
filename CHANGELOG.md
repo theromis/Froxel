@@ -25,6 +25,22 @@
   the frame's samples, CPU and `gpu` alike (they were the first sample's,
   not antialiased), and prefilters them before the colour, so silhouettes
   and voxel edges stay sharp at 8 to 24 samples.
+- `render` takes `animatedSeed` and `frameNumber`. With the default
+  `animatedSeed` false every frame of a sequence and every separate call
+  uses `seed`, so a still camera gives identical frames and an animation
+  does not boil (as Blender Cycles with its animated seed off); true mixes
+  the frame number into the seed, frame k of `frames` or `turntable` being
+  `frameNumber` + k. A `frames` item may set its own `seed` or
+  `frameNumber`. The Render panel has a Seed for the window's Render mode
+  and Save Render.
+
+### Changed
+
+- The path tracer (CPU and `gpu`) draws its random numbers from a scrambled
+  Sobol sequence per pixel (Sobol-Burley, as in Cycles) instead of an
+  independent random stream, so stills at 16 to 32 samples are less noisy.
+  Renders with the same arguments are not pixel for pixel the ones of
+  earlier versions.
 
 ### Fixed
 

@@ -66,17 +66,72 @@ struct Sample {
 
 const MAX_STEPS: i32 = 384;
 
-fn hash(x: u32, y: u32, sample: u32) -> u32 {
-    var n = x * 374761393u + y * 668265263u + sample * 1440678137u + bitcast<u32>(u.tone.w);
-    n = (n ^ (n >> 13u)) * 1274126177u;
-    return n ^ (n >> 16u);
+// The sampler of src/trace/sampler.rs, bit for bit: a scrambled Sobol
+// sequence per pixel (Sobol-Burley). Each draw takes a new dimension pair.
+struct Rng {
+    seed: u32,
+    index: u32,
+    dim: u32,
 }
 
-fn rnd(state: ptr<function, u32>) -> f32 {
-    *state = (*state) * 747796405u + 2891336453u;
-    let word = (((*state) >> (((*state) >> 28u) + 4u)) ^ (*state)) * 277803737u;
-    let bits = (word >> 22u) ^ word;
+fn hash(x_in: u32) -> u32 {
+    var x = x_in;
+    x = x ^ (x >> 16u);
+    x = x * 0x7feb352du;
+    x = x ^ (x >> 15u);
+    x = x * 0x846ca68bu;
+    return x ^ (x >> 16u);
+}
+
+fn sampler(x: u32, y: u32, sample: u32) -> Rng {
+    var rng: Rng;
+    rng.seed = hash(x + hash(y + hash(bitcast<u32>(u.tone.w))));
+    rng.index = sample;
+    rng.dim = 0u;
+    return rng;
+}
+
+fn sobol_1(index_in: u32) -> u32 {
+    var index = index_in;
+    var v = 1u << 31u;
+    var out = 0u;
+    while (index != 0u) {
+        if ((index & 1u) != 0u) { out = out ^ v; }
+        index = index >> 1u;
+        v = v ^ (v >> 1u);
+    }
+    return out;
+}
+
+fn laine_karras(x_in: u32, seed: u32) -> u32 {
+    var x = x_in;
+    x = x ^ (x * 0x3d20adeau);
+    x = x + seed;
+    x = x * ((seed >> 16u) | 1u);
+    x = x ^ (x * 0x05526c56u);
+    x = x ^ (x * 0x53a22864u);
+    return x;
+}
+
+fn scramble(x: u32, seed: u32) -> u32 {
+    return reverseBits(laine_karras(reverseBits(x), seed));
+}
+
+fn unit(bits: u32) -> f32 {
     return f32(bits >> 8u) / 16777216.0;
+}
+
+fn rnd2(rng: ptr<function, Rng>) -> vec2<f32> {
+    let seed = hash((*rng).seed ^ ((*rng).dim * 0x9e3779b9u));
+    (*rng).dim = (*rng).dim + 1u;
+    let index = scramble((*rng).index, seed);
+    let x = scramble(reverseBits(index), hash(seed ^ 0xa511e9b3u));
+    let y = scramble(sobol_1(index), hash(seed ^ 0x63d83595u));
+    return vec2<f32>(unit(x), unit(y));
+}
+
+fn rnd(rng: ptr<function, Rng>) -> f32 {
+    return rnd2(rng).x;
 }
 
 fn safe_norm(v: vec3<f32>) -> vec3<f32> {
@@ -399,7 +454,7 @@ fn atmospheric_sky(dir: vec3<f32>) -> vec3<f32> {
     return mix(GROUND * level, horizon, exp(dir.z * 8.0));
 }
 
-fn ggx_sample_vndf(n: vec3<f32>, view: vec3<f32>, roughness: f32, rng: ptr<function, u32>) -> vec3<f32> {
+fn ggx_sample_vndf(n: vec3<f32>, view: vec3<f32>, roughness: f32, rng: ptr<function, Rng>) -> vec3<f32> {
     let a = roughness * roughness;
     var helper = vec3<f32>(1.0, 0.0, 0.0);
     if (abs(n.x) > 0.5) { helper = vec3<f32>(0.0, 1.0, 0.0); }
@@ -411,8 +466,9 @@ fn ggx_sample_vndf(n: vec3<f32>, view: vec3<f32>, roughness: f32, rng: ptr<funct
     var basis = vec3<f32>(1.0, 0.0, 0.0);
     if (lensq > 0.0) { basis = vec3<f32>(-vh.y, vh.x, 0.0) / sqrt(lensq); }
     let side = cross(vh, basis);
-    let radius = sqrt(rnd(rng));
-    let phi = 6.2831853 * rnd(rng);
+    let r2 = rnd2(rng);
+    let radius = sqrt(r2.x);
+    let phi = 6.2831853 * r2.y;
     let p1 = radius * cos(phi);
     var p2 = radius * sin(phi);
     let cap = 0.5 * (1.0 + vh.z);
@@ -441,9 +497,10 @@ fn sky(dir_in: vec3<f32>, include_sun: bool) -> vec3<f32> {
     return color;
 }
 
-fn cosine(normal: vec3<f32>, rng: ptr<function, u32>) -> vec3<f32> {
-    let u1 = max(rnd(rng), 1e-6);
-    let u2 = rnd(rng);
+fn cosine(normal: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
+    let r2 = rnd2(rng);
+    let u1 = max(r2.x, 1e-6);
+    let u2 = r2.y;
     let r = sqrt(u1);
     let phi = 6.2831853 * u2;
     let local = vec3<f32>(r * cos(phi), r * sin(phi), sqrt(1.0 - u1));
@@ -479,33 +536,35 @@ fn camera_up(forward: vec3<f32>) -> vec3<f32> {
     return vec3<f32>(flat * lean, 1.0);
 }
 
-fn primary_dir(px: vec2<u32>, rng: ptr<function, u32>) -> vec3<f32> {
+fn primary_dir(px: vec2<u32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let forward = safe_norm(u.aim.xyz - u.eye.xyz);
     let world_up = camera_up(forward);
     let right = safe_norm(cross(forward, world_up));
     let up = safe_norm(cross(right, forward));
     let aspect = f32(u.misc0.x) / max(f32(u.misc0.y), 1.0);
     let tan_y = tan(radians(50.0) * 0.5);
-    let jx = rnd(rng) - 0.5;
-    let jy = rnd(rng) - 0.5;
+    let jitter = rnd2(rng) - vec2<f32>(0.5);
+    let jx = jitter.x;
+    let jy = jitter.y;
     let uu = ((f32(px.x) + 0.5 + jx) / f32(u.misc0.x)) * 2.0 - 1.0;
     let vv = 1.0 - ((f32(px.y) + 0.5 + jy) / f32(u.misc0.y)) * 2.0;
     return safe_norm(forward + right * (uu * aspect * tan_y) + up * (vv * tan_y));
 }
 
-fn lens_origin(dir: vec3<f32>, rng: ptr<function, u32>) -> vec3<f32> {
+fn lens_origin(dir: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let eye = u.eye.xyz;
     if (u.cam.x <= 0.0) { return eye; }
     let forward = safe_norm(u.aim.xyz - eye);
     let world_up = camera_up(forward);
     let right = safe_norm(cross(forward, world_up));
     let up = safe_norm(cross(right, forward));
-    let radius = sqrt(u.cam.x) * 0.05 * sqrt(rnd(rng));
-    let angle = rnd(rng) * 6.2831853;
+    let r2 = rnd2(rng);
+    let radius = sqrt(u.cam.x) * 0.05 * sqrt(r2.x);
+    let angle = r2.y * 6.2831853;
     return eye + right * (cos(angle) * radius) + up * (sin(angle) * radius);
 }
 
-fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, u32>) -> vec3<f32> {
+fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let count = u.misc1.z;
     if (count == 0u) { return vec3<f32>(0.0); }
     let candidates = max(u.misc1.y, 1u);
@@ -554,7 +613,7 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, u32>) -> vec3<f32> {
 }
 
 fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
-    var rng = hash(px.x, px.y, sample_i);
+    var rng = sampler(px.x, px.y, sample_i);
     var dir = primary_dir(px, &rng);
     var origin = u.eye.xyz;
     if (u.cam.x > 0.0) {

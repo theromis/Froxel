@@ -471,7 +471,9 @@ target, input, cells}, ...]`, with `path` numbered like `out/%04d.png`; the
 GPU device and scene are opened once, and each frame equals the single
 still. `cells: N` traces only the first N cells bottom up with the camera
 fitted to the whole model (a build-up); `input` traces another `.vox` for
-that frame. The camera fits the visible
+that frame. Noise is fixed by `seed` (default 1, a scrambled Sobol sampler),
+so frames of a still camera are identical and a sequence does not boil;
+`animatedSeed: true` gives each frame its own noise. The camera fits the visible
 cells in the frame at any angle; `zoom` magnifies, `target` (an object index,
 `active`, or a `{min, max}` cell box) frames one part, and giving only `width`
 makes the height follow the model (up to 4096 per side). `model_view` takes

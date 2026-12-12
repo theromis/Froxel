@@ -19,6 +19,8 @@ const FRAME_KEYS: &[&str] = &[
     "margin",
     "target",
     "background",
+    "seed",
+    "frameNumber",
     "input",
     "cells",
 ];
@@ -307,6 +309,13 @@ fn render_frames(
     let mut size: Option<(Value, Value)> = None;
     let mut first: Option<Value> = None;
     let mut files = Vec::with_capacity(items.len());
+    let first_number = match base.get("frameNumber") {
+        None => 0,
+        Some(value) => value
+            .as_i64()
+            .filter(|number| (0..=i32::MAX as i64).contains(number))
+            .ok_or("frameNumber is out of range")?,
+    };
     for (index, item) in items.iter().enumerate() {
         let fail = |err: String| format!("frame {index}: {err}");
         let mut frame = base.clone();
@@ -323,10 +332,17 @@ fn render_frames(
             "margin",
             "target",
             "background",
+            "seed",
+            "frameNumber",
         ] {
             if let Some(value) = item.get(key) {
                 frame.insert(key.into(), value.clone());
             }
+        }
+        // animatedSeed mixes in the frame's number: the call's frameNumber
+        // plus its index, unless the item gives its own.
+        if !item.contains_key("frameNumber") {
+            frame.insert("frameNumber".into(), json!(first_number + index as i64));
         }
         let path = match item.get("path") {
             Some(Value::String(path)) if !path.is_empty() => path.clone(),

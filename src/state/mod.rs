@@ -1141,6 +1141,8 @@ pub struct Session {
     pub nee_ris: i32,
     pub indirect_clamp: f32,
     pub ema_floor: f32,
+    /// The window's Render mode sampling seed (the Render panel's Seed).
+    pub render_seed: u32,
     pub atmospheric_sky: bool,
     pub sky_intensity: f32,
     pub horizon_softness: f32,

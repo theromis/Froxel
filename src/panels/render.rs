@@ -322,6 +322,10 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
     });
     op_slider(ui, session, SliderTarget::MaxSamples);
     ui.horizontal_wrapped(|ui| {
+        prop_label(ui, "render", "seed");
+        prop_drag(ui, "render", "seed", &mut session.render_seed);
+    });
+    ui.horizontal_wrapped(|ui| {
         prop_check(ui, "set_view", "oneFrame", &mut session.render_one_frame);
         if ui
             .add_enabled(session.render_one_frame, egui::Button::new("Render frame"))

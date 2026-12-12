@@ -249,9 +249,10 @@ reply prints as JSON. `froxel run --list` names the tools and
 `froxel run <tool> --help` lists a tool's arguments, from the same schemas
 as MCP `tools/list`.
 
-`froxel run render` path-traces a `.vox` file to a PNG. The CPU tracer is
-the default, so a given seed always writes the same image. `--gpu true` uses
-the wgpu tracer.
+`froxel run render` path-traces a `.vox` file to a PNG. A given seed always
+writes the same image, on the CPU (the default) and with `--gpu true` (the
+wgpu tracer), and every frame of a sequence keeps that noise unless
+`--animatedSeed true`.
 
 ```sh
 froxel run render --input examples/frog.vox --path frog.png \

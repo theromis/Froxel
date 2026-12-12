@@ -214,6 +214,9 @@ fn render_still(
     let samples = opt_i32_or(params, "samples", 16)?;
     let bounces = opt_i32_or(params, "bounces", 4)?;
     let seed = opt_i32_range(params, "seed", 1, 0, i32::MAX)?;
+    let animated_seed = opt_bool(params, "animatedSeed")?.unwrap_or(false);
+    let frame_number = opt_i32_range(params, "frameNumber", 0, 0, i32::MAX)?;
+    let seed = crate::trace::frame_seed(seed as u32, frame_number as u32, animated_seed);
     let denoise = opt_bool(params, "denoise")?.unwrap_or(true);
     let denoiser = match opt_str(params, "denoiser")? {
         Some(text) => crate::denoise::Denoiser::parse(&text)?,
@@ -305,7 +308,7 @@ fn render_still(
         height,
         samples: samples as u32,
         bounces,
-        seed: seed as u32,
+        seed,
         aces,
         denoise,
         denoiser: Some(denoiser),

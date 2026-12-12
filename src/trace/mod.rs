@@ -126,6 +126,7 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.horizon_softness.to_bits() as u64);
     mix(&mut hash, session.indirect_clamp.to_bits() as u64);
     mix(&mut hash, session.ema_floor.to_bits() as u64);
+    mix(&mut hash, session.render_seed as u64);
     mix(&mut hash, session.nee_ris as u64);
     mix(&mut hash, session.power_weighted_nee as u64);
     mix(&mut hash, session.atmospheric_sky as u64);
@@ -302,17 +303,6 @@ struct Hit {
     slot: u8,
 }
 
-struct Rng(u32);
-
-impl Rng {
-    fn next_f32(&mut self) -> f32 {
-        self.0 = self.0.wrapping_mul(747796405).wrapping_add(2891336453);
-        let word = ((self.0 >> ((self.0 >> 28) + 4)) ^ self.0).wrapping_mul(277803737);
-        let bits = (word >> 22) ^ word;
-        (bits >> 8) as f32 / 16_777_216.0
-    }
-}
-
 /// Trace `rows` scanlines into `image`. Returns true when another sample was just finished.
 pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
     if image.width == 0 || image.height == 0 || rows == 0 {
@@ -326,7 +316,16 @@ pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
         let y = image.row;
         let sample = image.samples;
         for x in 0..image.width {
-            let sampled = shade_pixel(&world, &shade, image.width, image.height, x, y, sample, 0);
+            let sampled = shade_pixel(
+                &world,
+                &shade,
+                image.width,
+                image.height,
+                x,
+                y,
+                sample,
+                session.render_seed,
+            );
             store_pixel(image, &shade, x, y, sample, sampled);
         }
         image.row += 1;
@@ -708,7 +707,7 @@ fn shade_pixel(
     sample: u32,
     seed: u32,
 ) -> Sampled {
-    let mut rng = Rng(hash(x, y, sample).wrapping_add(seed));
+    let mut rng = Sampler::new(x, y, sample, seed);
     let (origin, dir) = if shade.orthographic {
         let (origin, dir) = ortho_primary(width, height, x, y, shade.eye, shade.target, &mut rng);
         if shade.aperture <= 0.0 {
@@ -949,15 +948,6 @@ pub(super) fn emission_gain(material: &Material) -> f32 {
     material.emission * (material.emission_power.max(1) as f32) * 8.0
 }
 
-pub(super) fn hash(x: u32, y: u32, sample: u32) -> u32 {
-    let mut n = x
-        .wrapping_mul(374761393)
-        .wrapping_add(y.wrapping_mul(668265263));
-    n = n.wrapping_add(sample.wrapping_mul(1440678137));
-    n = (n ^ (n >> 13)).wrapping_mul(1274126177);
-    n ^ (n >> 16)
-}
-
 pub(super) fn add(a: [f32; 3], b: [f32; 3]) -> [f32; 3] {
     [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
 }
@@ -1083,10 +1073,13 @@ pub(crate) fn linear_rgb(rgba: [u8; 4]) -> [f32; 3] {
 }
 
 mod backdrop;
+mod sampler;
 mod shade;
 mod world;
 
 pub use backdrop::{composite as composite_background, Background};
+pub use sampler::frame_seed;
+use sampler::Sampler;
 
 use shade::{
     aces, camera_basis, center_ray, denoise, guides_of, lens_ray, ortho_primary, primary_dir,

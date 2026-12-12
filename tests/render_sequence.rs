@@ -373,3 +373,82 @@ fn a_frame_may_set_its_own_background() {
         "the document keeps its sky"
     );
 }
+
+/// Three frames of one camera, with `extra`, on the CPU or the GPU.
+fn still_frames(session: &mut Session, name: &str, extra: Value) -> Vec<Vec<u8>> {
+    let pattern = temp(&format!("{name}/%d.png"));
+    let args = with(
+        with(
+            small(&pattern),
+            json!({"samples": 4, "bounces": 2, "yaw": 40}),
+        ),
+        with(extra, json!({"frames": [{}, {}, {}]})),
+    );
+    render(session, args).unwrap();
+    (0..3)
+        .map(|k| bytes(&temp(&format!("{name}/{k}.png"))))
+        .collect()
+}
+
+fn fixed_and_animated_seeds(gpu: bool) {
+    let mut session = model();
+    let tag = if gpu { "gpu" } else { "cpu" };
+    let fixed = still_frames(
+        &mut session,
+        &format!("seed-fixed-{tag}"),
+        json!({"gpu": gpu}),
+    );
+    assert!(
+        fixed.iter().all(|frame| frame == &fixed[0]),
+        "{tag}: a fixed seed boils"
+    );
+    // A separate call writes the same frame byte for byte.
+    let single = temp(&format!("seed-single-{tag}.png"));
+    let args = with(
+        small(&single),
+        json!({"samples": 4, "bounces": 2, "yaw": 40, "gpu": gpu}),
+    );
+    render(&mut session, args).unwrap();
+    assert_eq!(bytes(&single), fixed[0], "{tag}: another call differs");
+
+    let animated = still_frames(
+        &mut session,
+        &format!("seed-animated-{tag}"),
+        json!({"gpu": gpu, "animatedSeed": true, "frameNumber": 10}),
+    );
+    assert_ne!(animated[0], animated[1], "{tag}: an animated seed repeats");
+    assert_ne!(animated[1], animated[2], "{tag}: an animated seed repeats");
+    // Frame k of the sequence is frameNumber 10 + k of a single call.
+    let args = with(
+        small(&single),
+        json!({"samples": 4, "bounces": 2, "yaw": 40, "gpu": gpu, "animatedSeed": true, "frameNumber": 12}),
+    );
+    render(&mut session, args).unwrap();
+    assert_eq!(
+        bytes(&single),
+        animated[2],
+        "{tag}: frameNumber does not match the sequence"
+    );
+}
+
+#[test]
+fn a_fixed_seed_repeats_its_noise_and_an_animated_one_does_not() {
+    fixed_and_animated_seeds(false);
+}
+
+#[test]
+fn a_fixed_seed_repeats_its_noise_on_the_gpu() {
+    if crate::trace_gpu::Headless::new([16, 16]).is_err() {
+        eprintln!("skipped: no GPU adapter");
+        return;
+    }
+    fixed_and_animated_seeds(true);
+}
+
+#[test]
+fn frame_numbers_are_checked() {
+    let mut session = model();
+    let path = temp("frame-number.png");
+    let err = render(&mut session, with(small(&path), json!({"frameNumber": -1}))).unwrap_err();
+    assert!(err.contains("frameNumber"), "{err}");
+}
