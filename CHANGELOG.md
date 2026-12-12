@@ -15,6 +15,16 @@
   Background toggle with top and bottom colours. Left out, renders are
   unchanged.
 
+### Fixed
+
+- `render` and `froxel run render` stills (and every frame of `frames` and
+  `turntable`), on the CPU and with `gpu`, accumulated with the window's
+  Temporal smooth (0.05 by default): past about 20 samples each new sample
+  kept 5% of the weight, so raising `samples` stopped lowering the noise.
+  A still is now the plain mean of all its samples; the window's live
+  Render mode keeps Temporal smooth. Renders of 20 samples or fewer are
+  unchanged.
+
 ## 0.4.1 – 2026-12-09
 
 ### Fixed

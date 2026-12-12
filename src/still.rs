@@ -81,6 +81,7 @@ pub(crate) struct Saved {
     sun_disc: f32,
     sun_color: [f32; 3],
     render_background: Option<crate::trace::Background>,
+    ema_floor: f32,
 }
 
 fn apply(session: &mut Session, still: &Still) -> Saved {
@@ -110,7 +111,12 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         sun_disc: session.sun_disc,
         sun_color: session.sun_color,
         render_background: session.render_background,
+        ema_floor: session.ema_floor,
     };
+    // Temporal smooth is for the live Render mode, where an orbit should not
+    // wait for the old frames to fade. A still is the plain mean of all its
+    // samples, so more samples always means less noise.
+    session.ema_floor = 0.0;
     if still.background.is_some() {
         session.render_background = still.background;
     }
@@ -229,6 +235,7 @@ fn restore(session: &mut Session, saved: Saved) {
     session.sun_disc = saved.sun_disc;
     session.sun_color = saved.sun_color;
     session.render_background = saved.render_background;
+    session.ema_floor = saved.ema_floor;
 }
 
 #[cfg(test)]

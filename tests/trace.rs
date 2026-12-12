@@ -762,3 +762,48 @@ fn render_background_reads_a_colour_or_a_gradient() {
     assert!(read(serde_json::json!({"top": "#000000", "bottom": "#fff", "left": 1})).is_err());
     assert!(read(serde_json::json!(true)).is_err());
 }
+
+#[test]
+fn a_still_is_the_mean_of_all_its_samples_whatever_the_temporal_smooth() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (0, 0, 0), 36);
+    voxel(&mut session, (1, 0, 0), 40);
+    voxel(&mut session, (0, 0, 1), 50);
+    session.ema_floor = 0.25;
+    let still = crate::still::Still {
+        width: 8,
+        height: 8,
+        samples: 24,
+        bounces: 3,
+        seed: 1,
+        aces: true,
+        denoise: false,
+        atmospheric: None,
+        sky_intensity: None,
+        sun_intensity: None,
+        aperture: None,
+        focus: None,
+        glass: None,
+        stochastic_gi: None,
+        yaw: 30.0,
+        pitch: 25.0,
+        distance: 1.0,
+        orthographic: None,
+        frame: None,
+        margin: crate::still::MARGIN,
+        pixels_per_voxel: None,
+        light: Default::default(),
+        background: None,
+    };
+    let image = crate::still::render_cpu(&mut session, &still);
+    assert_eq!(
+        session.ema_floor, 0.25,
+        "the window keeps its temporal smooth"
+    );
+    for (shown, mean) in image.shown.iter().zip(image.mean()) {
+        for c in 0..3 {
+            assert!((shown[c] - mean[c]).abs() <= 1.0e-5 * mean[c].abs().max(1.0));
+        }
+    }
+}
