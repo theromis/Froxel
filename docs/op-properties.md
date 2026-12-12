@@ -194,8 +194,9 @@ bindings check it with `ops::check_tool_ranges`.
 
 ## Window settings
 
-The Render panel's Path tracer, Sky, and Sun rows are `render` arguments
-(`nee`, `ris`, `clampDirect`, `clampIndirect`, `horizon`, `sunElevation`, `sunAzimuth`,
+The Render panel's Path tracer, Bloom, Sky, and Sun rows are `render` arguments
+(`nee`, `ris`, `clampDirect`, `clampIndirect`, `bloom`, `bloomThreshold`,
+`bloomIntensity`, `bloomRadius`, `horizon`, `sunElevation`, `sunAzimuth`,
 `sunDisc`, `sunColor`, with `skyIntensity`, `sunIntensity`, `atmospheric`,
 `bounces`, and the Sky section's Background toggle and its top and bottom
 colours, `background`), and One frame and Temporal smooth are `set_view` arguments

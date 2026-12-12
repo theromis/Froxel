@@ -79,7 +79,16 @@ impl Background {
 /// Lay `background` under tonemapped RGBA8 pixels: a pixel no sample hit
 /// takes its row's colour exactly, a fully covered pixel stays as it is,
 /// and a rim pixel mixes the two in linear light by its coverage (0..1).
-pub fn composite(rgba: &mut [u8], coverage: &[f32], background: &Background, width: u32) {
+/// `glow` (bloom, linear) is added to the background where it shows, so a
+/// lamp's glow spreads past the model's edge; the model's pixels already
+/// have it.
+pub fn composite(
+    rgba: &mut [u8],
+    coverage: &[f32],
+    background: &Background,
+    width: u32,
+    glow: Option<&[[f32; 3]]>,
+) {
     let width = width.max(1) as usize;
     let height = (coverage.len() / width) as u32;
     for (i, cover) in coverage.iter().enumerate() {
@@ -88,14 +97,16 @@ pub fn composite(rgba: &mut [u8], coverage: &[f32], background: &Background, wid
             continue;
         }
         let back = background.row((i / width) as u32, height);
+        let extra = glow.map_or([0.0; 3], |glow| glow[i]);
         let pixel = &mut rgba[i * 4..i * 4 + 3];
-        if cover <= 0.0 {
+        if cover <= 0.0 && extra == [0.0; 3] {
             pixel.copy_from_slice(&back);
             continue;
         }
+        let cover = cover.max(0.0);
         for c in 0..3 {
             let model = linear_channel(pixel[c]);
-            let under = linear_channel(back[c]);
+            let under = linear_channel(back[c]) + extra[c];
             pixel[c] = to_srgb(under + (model - under) * cover);
         }
     }

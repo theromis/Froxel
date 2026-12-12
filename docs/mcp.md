@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `clampDirect`, `clampIndirect` (firefly clamping, see [Firefly clamping](#firefly-clamping)), `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply. `adaptive` (off by default) samples adaptively as Blender Cycles does: every 4 samples from `minSamples` (default 16) on, a pixel whose noise estimate (the gap between the mean of all its samples and of every other one, over the square root of its brightness) is under `noiseThreshold` (default 0.01) for it and its 8 neighbours stops, so `samples` is the most a pixel takes. Replies `meanSamples` (samples per pixel, on average) and `seconds`; see [Adaptive sampling](#adaptive-sampling) |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `clampDirect`, `clampIndirect` (firefly clamping, see [Firefly clamping](#firefly-clamping)), `bloom`, `bloomThreshold`, `bloomIntensity`, `bloomRadius` (glow round bright light, see [Bloom](#bloom)), `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below); `seed` (1), `animatedSeed` (false), and `frameNumber` (0) choose the noise, see below. A still is the plain mean of all its samples: the window's Temporal smooth does not apply. `adaptive` (off by default) samples adaptively as Blender Cycles does: every 4 samples from `minSamples` (default 16) on, a pixel whose noise estimate (the gap between the mean of all its samples and of every other one, over the square root of its brightness) is under `noiseThreshold` (default 0.01) for it and its 8 neighbours stops, so `samples` is the most a pixel takes. Replies `meanSamples` (samples per pixel, on average) and `seconds`; see [Adaptive sampling](#adaptive-sampling) |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1801,6 +1801,46 @@ picture before it cleaned it; 10 changes nothing on these scenes and caps
 the rare very bright sample (a lamp sampled from a cell right beside it)
 where one occurs. Lower `clampIndirect` (2 to 4) for scenes lit by small,
 very bright emissive cells.
+
+### Emissive light
+
+An `emissive` slot is a lamp. Its cells shine with the slot colour times
+`emission` / 100 × `power` × 20 (`emission` 20, `power` 1: 4 times the
+colour, bright under the tonemap; MagicaVoxel's `_emit` 0.2, `_flux` 0), and every face of them that
+is open to the air (or to glass) is a square area light of one cell. With
+`stochasticGi` (the default) each diffuse hit samples those faces (next-event
+estimation): a face is picked, uniformly or by power (`nee`), a point on it
+is drawn, and its light, `albedo / π · L · cos · cos / d²`, is divided by the
+chance of that pick, so a lamp of many faces lights the scene by its whole
+area and falls off with the square of the distance; `ris` keeps one of
+several such candidates by its unshadowed light and stays unbiased. A
+diffuse bounce that then meets an emissive cell adds nothing (its light was
+already sampled); one seen directly, in a mirror or metal, or through glass
+counts. A green cone of `emission` 20 on a dark slab lights the slab round
+it, brightest at its foot; on a night sky it is the main light. The CPU
+tracer and `gpu` sample the same way. Up to 0.4.1 the sampled light was
+not divided by the chance of its pick, so a lamp of N faces lit about N/π
+times too little, and the scale was 8 rather than 20: lamps lit almost
+nothing and looked dull. Scenes with emissive cells are brighter now, by
+design; lower `emission` to get the old look of the lamp itself.
+
+### Bloom
+
+`bloom: true` makes light brighter than `bloomThreshold` glow around
+itself, as Blender's compositor Glare node (Bloom) and EEVEE's Bloom do:
+lamps and emissive cells get a halo, as does the sun disc. It is drawn on
+the finished frame, after the denoiser and before the tonemap: the part of
+each pixel's linear colour whose luminance is above `bloomThreshold`
+(default 1, a white face in full light) is spread by four Gaussians, the
+widest of sigma `bloomRadius` times the frame's height (default 0.04),
+each next one half the last, and added back times `bloomIntensity`
+(default 0.6). The radius is a share of the frame, so a still and its
+1080 × 1920 version glow alike. With a `background` only the model's light
+glows: the background adds nothing to it, and the glow spreads over the
+background around the model. Off (the default) leaves every frame as
+before, byte for byte; a frame with nothing above the threshold is also
+unchanged. Each argument keeps the document's value when left out, as the
+Render panel's Bloom section sets it for Render mode and Save Render.
 
 ### Adaptive sampling
 

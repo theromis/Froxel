@@ -238,6 +238,15 @@ pub(super) fn glass_bounce(
     (refracted, if entering { filter } else { [1.0; 3] })
 }
 
+/// Next-event estimation of the emissive faces from a diffuse hit: the
+/// light they send it straight, as a Lambertian surface sees it
+/// (`albedo / π`). A light sample is a face, picked uniformly or by power,
+/// and a point on that unit square; its estimate divides by the chance of
+/// that pick, so a scene with many lit faces is as bright as one big lamp of
+/// their area. With `ris` above 1, resampled importance sampling keeps one
+/// of that many candidates by its unshadowed contribution and weighs it
+/// `mean(candidate / pick chance) / its own`, which keeps the estimate
+/// unbiased.
 pub(super) fn nee(
     world: &World,
     session: &Shade,
@@ -246,27 +255,25 @@ pub(super) fn nee(
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let candidates = session.nee_ris.clamp(1, 32) as u32;
-    let mut chosen: Option<&Light> = None;
-    let mut chosen_w = 0.0;
+    let mut chosen: Option<(&Light, Vec3)> = None;
+    let mut chosen_target = 0.0;
     let mut total = 0.0;
     for _ in 0..candidates {
-        let light = pick_light(world, session.power_weighted_nee, rng);
-        let to = light.point - hit.point;
-        let dist2 = to.length_squared().max(1.0e-4);
-        let wi = to.normalize_or_zero();
-        let cos_l = light.normal.dot(-wi).max(0.0);
-        let cos_h = hit.normal.dot(wi).max(0.0);
-        let weight = light.power * cos_l * cos_h / dist2;
+        let (light, chance) = pick_light(world, session.power_weighted_nee, rng);
+        let point = light_point(light, rng);
+        let target = light_target(light, point, hit);
+        let weight = target / chance.max(1.0e-12);
         total += weight;
-        if rng.next_f32() * (chosen_w + weight) <= weight || chosen.is_none() {
-            chosen = Some(light);
-            chosen_w = weight;
+        let keep = rng.next_f32();
+        if weight > 0.0 && keep * total <= weight {
+            chosen = Some((light, point));
+            chosen_target = target;
         }
     }
-    let Some(light) = chosen else {
+    let Some((light, point)) = chosen else {
         return [0.0; 3];
     };
-    let to = light.point - hit.point;
+    let to = point - hit.point;
     let dist = to.length().max(1.0e-3);
     let wi = to / dist;
     let through = transmittance(world, session, hit.point, wi, dist - 0.02);
@@ -275,31 +282,66 @@ pub(super) fn nee(
     }
     let cos_l = light.normal.dot(-wi).max(0.0);
     let cos_h = hit.normal.dot(wi).max(0.0);
-    let mut contrib = scale(
-        mul(mul(albedo, light.radiance), through),
-        cos_l * cos_h / (dist * dist),
-    );
-    if candidates > 1 && chosen_w > 0.0 {
-        contrib = scale(contrib, total / (candidates as f32 * chosen_w.max(1.0e-6)));
-    }
-    contrib
+    let geometry = cos_l * cos_h / (dist * dist);
+    let unshadowed = scale(mul(albedo, light.radiance), geometry * INV_PI);
+    // f / p̂ times the mean resampling weight: f / p for one candidate.
+    scale(
+        mul(unshadowed, through),
+        total / (candidates as f32 * chosen_target.max(1.0e-12)),
+    )
 }
 
+const INV_PI: f32 = std::f32::consts::FRAC_1_PI;
+
+/// A point on a light's unit face, kept a hair inside its edges so the
+/// shadow ray does not graze the neighbouring cells.
+pub(super) fn light_point(light: &Light, rng: &mut Sampler) -> Vec3 {
+    let (u, v) = rng.next_2d();
+    let (a, b) = face_axes(light.normal);
+    light.point + a * ((u - 0.5) * 0.98) + b * ((v - 0.5) * 0.98)
+}
+
+/// The two unit axes a face with this axis-aligned normal spans.
+pub(super) fn face_axes(normal: Vec3) -> (Vec3, Vec3) {
+    if normal.x != 0.0 {
+        (Vec3::Y, Vec3::Z)
+    } else if normal.y != 0.0 {
+        (Vec3::Z, Vec3::X)
+    } else {
+        (Vec3::X, Vec3::Y)
+    }
+}
+
+/// The resampling target of a light sample: its unshadowed contribution's
+/// power (summed RGB) at `hit`, without the albedo.
+fn light_target(light: &Light, point: Vec3, hit: &Hit) -> f32 {
+    let to = point - hit.point;
+    let dist2 = to.length_squared().max(1.0e-4);
+    let wi = to / dist2.sqrt();
+    let cos_l = light.normal.dot(-wi).max(0.0);
+    let cos_h = hit.normal.dot(wi).max(0.0);
+    light.power * cos_l * cos_h / dist2
+}
+
+/// A light and the chance it had of being picked: uniform over the lit
+/// faces, or by power.
 pub(super) fn pick_light<'a>(
     world: &'a World,
     power_weighted: bool,
     rng: &mut Sampler,
-) -> &'a Light {
-    if !power_weighted || world.lights.len() == 1 {
-        return &world.lights
-            [(rng.next_f32() * world.lights.len() as f32) as usize % world.lights.len()];
+) -> (&'a Light, f32) {
+    let count = world.lights.len();
+    if !power_weighted || count == 1 {
+        let light = &world.lights[(rng.next_f32() * count as f32) as usize % count];
+        return (light, 1.0 / count as f32);
     }
     // `below` is the running power: the first light whose running power
     // reaches the pick is found by halving, not by walking every light.
-    let sum = world.lights.last().expect("lights").below;
-    let pick = rng.next_f32() * sum.max(1.0e-6);
+    let sum = world.lights.last().expect("lights").below.max(1.0e-6);
+    let pick = rng.next_f32() * sum;
     let index = world.lights.partition_point(|light| light.below < pick);
-    &world.lights[index.min(world.lights.len() - 1)]
+    let light = &world.lights[index.min(count - 1)];
+    (light, light.power / sum)
 }
 
 pub(super) fn camera_basis(eye: Vec3, target: Vec3) -> (Vec3, Vec3, Vec3) {

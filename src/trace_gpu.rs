@@ -424,16 +424,19 @@ impl Tracer {
         self.seed = seed;
     }
 
-    /// Denoise the finished accumulation into the display texture.
-    /// Without Open Image Denoise (not loaded, or the session picks the
-    /// filter) this leaves the shader's edge filter in place.
-    pub fn finish_oidn(
+    /// Finish the accumulation into the display texture on the CPU, when
+    /// the frame needs more than the display shader does: Open Image
+    /// Denoise, or bloom. Otherwise this leaves the shader's frame (and its
+    /// edge filter) in place.
+    pub fn finish_post(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         session: &Session,
     ) -> Result<(), String> {
-        if !crate::denoise::uses_oidn(session) || self.oidn_done || self.samples == 0 {
+        let oidn = crate::denoise::uses_oidn(session);
+        let bloom = trace::Bloom::of(session);
+        if !(oidn || bloom.is_some()) || self.oidn_done || self.samples == 0 {
             return Ok(());
         }
         let cap = session.render_sample_cap();
@@ -443,6 +446,7 @@ impl Tracer {
         let guides = self.read_pixels(device, queue)?;
         let count = (self.size[0] * self.size[1]) as usize;
         let mut color = Vec::with_capacity(count);
+        let mut first_albedo = Vec::with_capacity(count);
         let mut albedo = Vec::with_capacity(count);
         let mut normal = Vec::with_capacity(count);
         let mut coverage = Vec::with_capacity(count);
@@ -454,12 +458,24 @@ impl Tracer {
             // With a background, sum.w counts the samples that hit a cell
             // and the rim's colour is the mean of those.
             let hits = if backdrop.is_some() { pixel.sum[3] } else { n };
-            let mean = if hits > 0.0 { hits } else { 1.0 };
-            color.push([
-                pixel.sum[0] / mean,
-                pixel.sum[1] / mean,
-                pixel.sum[2] / mean,
-            ]);
+            if oidn {
+                let mean = if hits > 0.0 { hits } else { 1.0 };
+                color.push([
+                    pixel.sum[0] / mean,
+                    pixel.sum[1] / mean,
+                    pixel.sum[2] / mean,
+                ]);
+            } else if backdrop.is_some() && pixel.shown[3] < 1.0 {
+                // `covered` in trace.wgsl: the hit mean on the rim.
+                let mean = hits.max(1.0);
+                color.push([
+                    pixel.sum[0] / mean,
+                    pixel.sum[1] / mean,
+                    pixel.sum[2] / mean,
+                ]);
+            } else {
+                color.push([pixel.shown[0], pixel.shown[1], pixel.shown[2]]);
+            }
             // The guides average the samples that hit, like the colour.
             let guide = if pixel.sum[3] > 0.0 {
                 1.0 / pixel.sum[3]
@@ -469,13 +485,35 @@ impl Tracer {
             let mean_of = |sum: [f32; 4]| [sum[0] * guide, sum[1] * guide, sum[2] * guide];
             albedo.push(mean_of(pixel.aux_albedo));
             normal.push(mean_of(pixel.aux_normal));
+            first_albedo.push([pixel.albedo[0], pixel.albedo[1], pixel.albedo[2]]);
             coverage.push(hits / n);
         }
-        crate::denoise::denoise_buffers(&mut color, &albedo, &normal, self.size[0], self.size[1])?;
-        let mut rgba = crate::trace::tonemap_rgba(&color, session.aces);
-        if let Some(background) = backdrop {
-            crate::trace::composite_background(&mut rgba, &coverage, &background, self.size[0]);
+        if oidn {
+            crate::denoise::denoise_buffers(
+                &mut color,
+                &albedo,
+                &normal,
+                self.size[0],
+                self.size[1],
+            )?;
+        } else if session.denoise {
+            // The display shader's edge filter, as the CPU tracer runs it.
+            color = trace::edge_filtered(
+                &color,
+                &first_albedo,
+                backdrop.map(|_| coverage.as_slice()),
+                self.size[0],
+                self.size[1],
+            );
         }
+        let rgba = trace::finish_rgba(
+            color,
+            backdrop.map(|_| coverage.as_slice()),
+            session,
+            bloom,
+            self.size[0],
+            self.size[1],
+        );
         let width = self.size[0];
         let height = self.size[1];
         let row = padded_row(width);
@@ -1036,7 +1074,7 @@ impl Headless {
                 break;
             }
         }
-        tracer.finish_oidn(device, queue, session)?;
+        tracer.finish_post(device, queue, session)?;
         let rgba = tracer.read_color(device, queue)?;
         let mean_samples = tracer.mean_samples(device, queue)?;
         let (albedo, normal) = if guides {
@@ -1117,7 +1155,7 @@ fn color_target(
         format: wgpu::TextureFormat::Rgba8UnormSrgb,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT
             | wgpu::TextureUsages::COPY_SRC
-            // finish_oidn writes the denoised frame in.
+            // finish_post writes the denoised frame in.
             | wgpu::TextureUsages::COPY_DST
             | wgpu::TextureUsages::TEXTURE_BINDING,
         view_formats: &[wgpu::TextureFormat::Rgba8Unorm],

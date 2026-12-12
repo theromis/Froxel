@@ -474,12 +474,12 @@ fn paint_gpu(
     if frame.repaint {
         ctx.request_repaint();
     }
-    if crate::denoise::uses_oidn(session) {
+    if crate::denoise::uses_oidn(session) || session.bloom {
         if let Err(err) = cache
             .trace
             .as_mut()
             .expect("tracer")
-            .finish_oidn(&rs.device, &rs.queue, session)
+            .finish_post(&rs.device, &rs.queue, session)
         {
             session.status = err;
         }

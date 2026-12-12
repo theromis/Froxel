@@ -62,6 +62,10 @@ pub struct Light {
     pub ris: Option<i32>,
     pub direct_clamp: Option<f32>,
     pub indirect_clamp: Option<f32>,
+    pub bloom: Option<bool>,
+    pub bloom_threshold: Option<f32>,
+    pub bloom_intensity: Option<f32>,
+    pub bloom_radius: Option<f32>,
     pub horizon: Option<f32>,
     pub sun_elevation: Option<f32>,
     pub sun_azimuth: Option<f32>,
@@ -91,6 +95,10 @@ pub(crate) struct Saved {
     nee_ris: i32,
     direct_clamp: f32,
     indirect_clamp: f32,
+    bloom: bool,
+    bloom_threshold: f32,
+    bloom_intensity: f32,
+    bloom_radius: f32,
     horizon_softness: f32,
     sun_elevation: f32,
     sun_azimuth: f32,
@@ -126,6 +134,10 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         nee_ris: session.nee_ris,
         direct_clamp: session.direct_clamp,
         indirect_clamp: session.indirect_clamp,
+        bloom: session.bloom,
+        bloom_threshold: session.bloom_threshold,
+        bloom_intensity: session.bloom_intensity,
+        bloom_radius: session.bloom_radius,
         horizon_softness: session.horizon_softness,
         sun_elevation: session.sun_elevation,
         sun_azimuth: session.sun_azimuth,
@@ -154,6 +166,10 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
     session.nee_ris = light.ris.unwrap_or(session.nee_ris);
     session.direct_clamp = light.direct_clamp.unwrap_or(session.direct_clamp);
     session.indirect_clamp = light.indirect_clamp.unwrap_or(session.indirect_clamp);
+    session.bloom = light.bloom.unwrap_or(session.bloom);
+    session.bloom_threshold = light.bloom_threshold.unwrap_or(session.bloom_threshold);
+    session.bloom_intensity = light.bloom_intensity.unwrap_or(session.bloom_intensity);
+    session.bloom_radius = light.bloom_radius.unwrap_or(session.bloom_radius);
     session.horizon_softness = light.horizon.unwrap_or(session.horizon_softness);
     session.sun_elevation = light.sun_elevation.unwrap_or(session.sun_elevation);
     session.sun_azimuth = light.sun_azimuth.unwrap_or(session.sun_azimuth);
@@ -264,6 +280,10 @@ fn restore(session: &mut Session, saved: Saved) {
     session.nee_ris = saved.nee_ris;
     session.direct_clamp = saved.direct_clamp;
     session.indirect_clamp = saved.indirect_clamp;
+    session.bloom = saved.bloom;
+    session.bloom_threshold = saved.bloom_threshold;
+    session.bloom_intensity = saved.bloom_intensity;
+    session.bloom_radius = saved.bloom_radius;
     session.horizon_softness = saved.horizon_softness;
     session.sun_elevation = saved.sun_elevation;
     session.sun_azimuth = saved.sun_azimuth;

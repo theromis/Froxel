@@ -730,20 +730,43 @@ fn lens_origin(dir: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     return eye + right * (cos(angle) * radius) + up * (sin(angle) * radius);
 }
 
+// A point on a light's unit face, a hair inside its edges
+// (shade.rs light_point).
+fn light_point(light: Light, rng: ptr<function, Rng>) -> vec3<f32> {
+    let r = rnd2(rng);
+    let n = light.normal.xyz;
+    var a = vec3<f32>(1.0, 0.0, 0.0);
+    var b = vec3<f32>(0.0, 1.0, 0.0);
+    if (n.x != 0.0) {
+        a = vec3<f32>(0.0, 1.0, 0.0);
+        b = vec3<f32>(0.0, 0.0, 1.0);
+    } else if (n.y != 0.0) {
+        a = vec3<f32>(0.0, 0.0, 1.0);
+        b = vec3<f32>(1.0, 0.0, 0.0);
+    }
+    return light.point.xyz + a * ((r.x - 0.5) * 0.98) + b * ((r.y - 0.5) * 0.98);
+}
+
+// shade.rs nee: a face picked uniformly or by power and a point on it,
+// divided by the chance of that pick; with ris > 1 one of that many
+// candidates kept by its unshadowed contribution. Lambertian: albedo / pi.
 fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let count = u.misc1.z;
     if (count == 0u) { return vec3<f32>(0.0); }
     let candidates = max(u.misc1.y, 1u);
     var chosen = 0u;
-    var chosen_w = 0.0;
+    var chosen_point = vec3<f32>(0.0);
+    var chosen_target = 0.0;
     var total = 0.0;
     var have = false;
+    let sum = max(lights[count - 1u].normal.w, 1e-6);
     for (var n = 0u; n < candidates; n++) {
         var index = u32(rnd(rng) * f32(count)) % count;
+        var chance = 1.0 / f32(count);
         if ((u.misc1.x & 16u) != 0u && count > 1u) {
             // normal.w is the running power: the first light whose running
             // power reaches the pick is found by halving.
-            let pick = rnd(rng) * max(lights[count - 1u].normal.w, 1e-6);
+            let pick = rnd(rng) * sum;
             var lo = 0u;
             var hi = count - 1u;
             while (lo < hi) {
@@ -751,34 +774,37 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
                 if (lights[mid].normal.w >= pick) { hi = mid; } else { lo = mid + 1u; }
             }
             index = lo;
+            chance = lights[index].radiance.w / sum;
         }
         let light = lights[index];
-        let to = light.point.xyz - hit.point;
+        let point = light_point(light, rng);
+        let to = point - hit.point;
         let dist2 = max(dot(to, to), 1e-4);
         let wi = to / sqrt(dist2);
         let cos_l = max(dot(light.normal.xyz, -wi), 0.0);
         let cos_h = max(dot(hit.normal, wi), 0.0);
-        let weight = light.radiance.w * cos_l * cos_h / dist2;
+        let goal = light.radiance.w * cos_l * cos_h / dist2;
+        let weight = goal / max(chance, 1e-12);
         total = total + weight;
-        if (!have || rnd(rng) * (chosen_w + weight) <= weight) {
+        let keep = rnd(rng);
+        if (weight > 0.0 && keep * total <= weight) {
             chosen = index;
-            chosen_w = weight;
+            chosen_point = point;
+            chosen_target = goal;
             have = true;
         }
     }
+    if (!have) { return vec3<f32>(0.0); }
     let light = lights[chosen];
-    let to = light.point.xyz - hit.point;
+    let to = chosen_point - hit.point;
     let dist = max(length(to), 1e-3);
     let wi = to / dist;
     let through = transmittance(hit.point, wi, dist - 0.02);
     if (all(through == vec3<f32>(0.0))) { return vec3<f32>(0.0); }
     let cos_l = max(dot(light.normal.xyz, -wi), 0.0);
     let cos_h = max(dot(hit.normal, wi), 0.0);
-    var contrib = albedo * light.radiance.xyz * through * (cos_l * cos_h / (dist * dist));
-    if (candidates > 1u && chosen_w > 0.0) {
-        contrib = contrib * (total / (f32(candidates) * max(chosen_w, 1e-6)));
-    }
-    return contrib;
+    let unshadowed = albedo * light.radiance.xyz * (cos_l * cos_h / (dist * dist) * 0.31830988618);
+    return unshadowed * through * (total / (f32(candidates) * max(chosen_target, 1e-12)));
 }
 
 fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
@@ -821,7 +847,8 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         let mat = materials[slot];
         let alb = palette[slot].xyz;
         if (mat.ty == 2u) {
-            var emitted = alb * mat.emission * f32(mat.emission_power) * 8.0;
+            // trace::EMISSION_SCALE.
+            var emitted = alb * mat.emission * f32(mat.emission_power) * 20.0;
             if (bounce > 0u && gi && after_diffuse) { emitted = vec3<f32>(0.0); }
             color = color + clamp_light(throughput * emitted, bounce);
             break;

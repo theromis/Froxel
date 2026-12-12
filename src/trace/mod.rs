@@ -191,6 +191,11 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.atmospheric_sky as u64);
     mix(&mut hash, session.adaptive_sampling as u64);
     mix(&mut hash, session.noise_threshold.to_bits() as u64);
+    // Bloom is drawn on the finished frame, so a change finishes it again.
+    mix(&mut hash, session.bloom as u64);
+    mix(&mut hash, session.bloom_threshold.to_bits() as u64);
+    mix(&mut hash, session.bloom_intensity.to_bits() as u64);
+    mix(&mut hash, session.bloom_radius.to_bits() as u64);
     mix(&mut hash, session.adaptive_min_samples as u64);
     mix(
         &mut hash,
@@ -950,24 +955,87 @@ pub fn pixels(image: &Image, session: &Session) -> Vec<u8> {
         let mut rgba = tonemap_rgba(&image.shown, session.aces);
         if let Some(background) = session.render_background {
             rgba = tonemap_rgba(&image.covered(false), session.aces);
-            backdrop::composite(&mut rgba, &image.coverage(), &background, image.width);
+            backdrop::composite(&mut rgba, &image.coverage(), &background, image.width, None);
         }
         rgba
     })
 }
 
 /// The frame as tonemapped RGBA8 after the session's denoiser, with the
-/// session's background laid under it when it has one.
+/// session's background laid under it when it has one. Bloom glows once
+/// the frame is finished, as the denoiser runs then.
 fn display_rgba(image: &Image, session: &Session) -> Result<Vec<u8>, String> {
+    let finished = image.samples >= session.render_sample_cap() && image.row == 0;
+    let bloom = Bloom::of(session).filter(|_| finished);
     match session.render_background {
-        None => Ok(tonemap_rgba(&filtered(image, session)?, session.aces)),
-        Some(background) => {
+        None => {
+            let linear = filtered(image, session)?;
+            Ok(finish_rgba(
+                linear,
+                None,
+                session,
+                bloom,
+                image.width,
+                image.height,
+            ))
+        }
+        Some(_) => {
             let linear = backdrop::filtered_covered(image, session)?;
-            let mut rgba = tonemap_rgba(&linear, session.aces);
-            backdrop::composite(&mut rgba, &image.coverage(), &background, image.width);
-            Ok(rgba)
+            let coverage = image.coverage();
+            Ok(finish_rgba(
+                linear,
+                Some(&coverage),
+                session,
+                bloom,
+                image.width,
+                image.height,
+            ))
         }
     }
+}
+
+/// The edge-aware 3 x 3 filter of the display shader, on the CPU: for the
+/// GPU's finished frame when bloom draws it.
+pub fn edge_filtered(
+    colors: &[[f32; 3]],
+    albedo: &[[f32; 3]],
+    coverage: Option<&[f32]>,
+    width: u32,
+    height: u32,
+) -> Vec<[f32; 3]> {
+    shade::edge_filter(colors, albedo, coverage, width, height)
+}
+
+/// A denoised linear frame to RGBA8: `bloom` glow added, tonemapped, and
+/// laid over the session's background by `coverage` (given with a
+/// background), the glow added to the background too. The CPU tracer and
+/// the GPU's finished frame both end here.
+pub fn finish_rgba(
+    mut linear: Vec<[f32; 3]>,
+    coverage: Option<&[f32]>,
+    session: &Session,
+    bloom: Option<Bloom>,
+    width: u32,
+    height: u32,
+) -> Vec<u8> {
+    let backdrop = session.render_background.filter(|_| coverage.is_some());
+    let glow = bloom.and_then(|bloom| {
+        bloom::glow(
+            &linear,
+            coverage.filter(|_| backdrop.is_some()),
+            width,
+            height,
+            &bloom,
+        )
+    });
+    if let Some(glow) = &glow {
+        bloom::add_glow(&mut linear, glow);
+    }
+    let mut rgba = tonemap_rgba(&linear, session.aces);
+    if let (Some(background), Some(coverage)) = (backdrop, coverage) {
+        backdrop::composite(&mut rgba, coverage, &background, width, glow.as_deref());
+    }
+    rgba
 }
 
 pub fn encode_png(image: &Image, session: &Session) -> Result<Vec<u8>, String> {
@@ -1061,8 +1129,14 @@ fn encode_rgba(width: u32, height: u32, rgba: &[u8]) -> Result<Vec<u8>, String> 
     Ok(bytes)
 }
 
+/// The radiance of an emissive cell per unit of its colour at `emission`
+/// 1 (100 in MCP's `set_palette`, MagicaVoxel's `_emit` 1) and `power` 1.
+/// `emission` 20 shines at 4 times its colour: a lamp, bright under the
+/// tonemap and lighting the cells round it. `trace.wgsl` uses the same.
+pub const EMISSION_SCALE: f32 = 20.0;
+
 pub(super) fn emission_gain(material: &Material) -> f32 {
-    material.emission * (material.emission_power.max(1) as f32) * 8.0
+    material.emission * (material.emission_power.max(1) as f32) * EMISSION_SCALE
 }
 
 pub(super) fn add(a: [f32; 3], b: [f32; 3]) -> [f32; 3] {
@@ -1191,6 +1265,7 @@ pub(crate) fn linear_rgb(rgba: [u8; 4]) -> [f32; 3] {
 
 mod adaptive;
 mod backdrop;
+pub mod bloom;
 mod sampler;
 
 /// Default firefly clamp of the light a camera ray's own hit adds (MCP
@@ -1204,7 +1279,8 @@ mod shade;
 mod world;
 
 pub use adaptive::Adaptive;
-pub use backdrop::{composite as composite_background, Background};
+pub use backdrop::Background;
+pub use bloom::{Bloom, BLOOM_INTENSITY, BLOOM_RADIUS, BLOOM_THRESHOLD};
 pub use sampler::frame_seed;
 use sampler::Sampler;
 

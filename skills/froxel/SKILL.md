@@ -496,6 +496,13 @@ Bright specks (fireflies) at few samples, round emissive or glass cells, are
 what `clampIndirect` (default 10; lower, say 4, for fewer specks at the cost
 of a little bounced light) and `clampDirect` (default off; it dims visible
 lamps) cap, as Cycles' Clamping does; prefer them to more samples.
+Emissive cells are lamps: `emission` 20 shines at 4 times the slot colour
+and lights the cells round it (brightest close by); on a night look
+(`skyIntensity` 0.05 or so) they are the main light. `bloom: true` adds a
+glow round anything brighter than `bloomThreshold` (default 1), spread by
+`bloomRadius` (default 0.04 of the frame height) times `bloomIntensity`
+(default 0.6), as Blender's Glare node and EEVEE's Bloom do; it suits
+lamps at night, and a `background` stays clean behind the model.
 Unknown arguments, and numbers outside an argument's stated range, are
 refused.
 

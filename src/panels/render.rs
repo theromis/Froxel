@@ -592,6 +592,14 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     op_slider(ui, session, SliderTarget::IndirectClamp);
     op_slider(ui, session, SliderTarget::EmaFloor);
 
+    section(ui, "Bloom");
+    prop_check(ui, "render", "bloom", &mut session.bloom);
+    ui.add_enabled_ui(session.bloom, |ui| {
+        op_slider(ui, session, SliderTarget::BloomThreshold);
+        op_slider(ui, session, SliderTarget::BloomIntensity);
+        op_slider(ui, session, SliderTarget::BloomRadius);
+    });
+
     section(ui, "Sky");
     prop_check(ui, "render", "atmospheric", &mut session.atmospheric_sky);
     op_slider(ui, session, SliderTarget::SkyIntensity);

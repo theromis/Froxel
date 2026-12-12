@@ -4,6 +4,17 @@
 
 ### Added
 
+- Bloom, as Blender's Glare node (Bloom) and EEVEE's Bloom: `render` (MCP,
+  `froxel run render`, every frame of `frames` and `turntable`, CPU and
+  `gpu`) takes `bloom`, `bloomThreshold` (default 1), `bloomIntensity`
+  (default 0.6), and `bloomRadius` (default 0.04 of the frame height), and
+  the Render panel has a Bloom section for Render mode and Save Render.
+  Light above the threshold glows round itself (lamps, emissive cells, the
+  sun disc), drawn on the finished frame after the denoiser and before the
+  tonemap; with a `background` only the model's light glows and its glow
+  spreads over the background. Off by default, and off leaves frames byte
+  for byte.
+
 - Adaptive sampling for path-traced stills, as Blender Cycles does it:
   `render` (MCP, `froxel run render`, every frame of `frames` and
   `turntable`, CPU and `gpu`) takes `adaptive`, `noiseThreshold` (default
@@ -79,6 +90,17 @@
   renders up to twice as fast.
 
 ### Fixed
+
+- Emissive cells light their surroundings, CPU and `gpu`: the light a
+  diffuse hit sampled from them was not divided by the chance of picking
+  that face (nor by π, as a matte surface reflects it), so a lamp of N
+  faces lit about N/π times too little and a lamp on a dark slab left it
+  unlit. Each sample is now a point on the face, divided by its pick
+  chance, with resampling (`ris`) unbiased; the light falls off with the
+  square of the distance. The emission scale is 20 rather than 8 (`emission`
+  20 shines at 4 times its colour), so lamps look bright under the tonemap.
+  Scenes with emissive cells are brighter than before; others are unchanged
+  byte for byte.
 
 - Glass renders as glass in Render mode, `render` (CPU and `gpu`), and Save
   render; it was black. A ray that refracted into glass stopped on the cell

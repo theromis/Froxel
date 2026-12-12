@@ -958,7 +958,8 @@ fn a_power_weighted_light_pick_follows_the_running_power() {
     let mut counts = vec![0u32; world.lights.len()];
     for sample in 0..20_000 {
         let mut rng = super::sampler::Sampler::new(3, 5, sample, 1);
-        let light = super::shade::pick_light(&world, true, &mut rng);
+        let (light, chance) = super::shade::pick_light(&world, true, &mut rng);
+        assert!((chance - light.power / running).abs() <= 1.0e-5);
         let index = world
             .lights
             .iter()
@@ -1453,4 +1454,119 @@ fn gpu_glass_shows_the_wall_behind_it_as_the_cpu_does() {
             "gpu glass is black: {through:?}"
         );
     }
+}
+
+/// Next-event estimation from a diffuse face converges to the light the
+/// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
+/// here on a fine grid over every lit face: uniform picks, power-weighted
+/// picks, and resampled picks alike. A scene of many lit faces is no darker
+/// than its lamps.
+#[test]
+fn next_event_estimation_matches_the_light_the_faces_send() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (1, 0, 0), 1);
+    voxel(&mut session, (0, 0, 3), 4);
+    voxel(&mut session, (4, 1, 2), 5);
+    voxel(&mut session, (5, 1, 2), 5);
+    for (slot, emission) in [(4, 1.0), (5, 0.25)] {
+        session.materials[slot] = Material {
+            ty: MaterialType::Emissive,
+            emission,
+            emission_power: 1,
+            ..Material::default()
+        };
+    }
+    session.palette[4] = [255, 200, 120, 255];
+    session.palette[5] = [120, 255, 160, 255];
+    let world = build_world(&session);
+    assert!(world.lights.len() > 6);
+    let hit = Hit {
+        point: Vec3::new(1.5, 0.5, 1.0),
+        at: Vec3::new(1.5, 0.5, 1.0),
+        normal: Vec3::Z,
+        slot: 1,
+    };
+    let albedo = [0.8, 0.6, 0.4];
+    let steps = 96;
+    let mut expected = [0.0f64; 3];
+    for light in &world.lights {
+        let (a, b) = super::shade::face_axes(light.normal);
+        for i in 0..steps {
+            for j in 0..steps {
+                let u = (i as f32 + 0.5) / steps as f32 - 0.5;
+                let v = (j as f32 + 0.5) / steps as f32 - 0.5;
+                let point = light.point + a * u + b * v;
+                let to = point - hit.point;
+                let dist2 = to.length_squared();
+                let wi = to / dist2.sqrt();
+                let geometry = light.normal.dot(-wi).max(0.0) * hit.normal.dot(wi).max(0.0)
+                    / dist2
+                    / (steps * steps) as f32;
+                for c in 0..3 {
+                    expected[c] +=
+                        (albedo[c] * light.radiance[c] * geometry) as f64 / std::f64::consts::PI;
+                }
+            }
+        }
+    }
+    for (power_weighted, ris) in [(false, 1), (true, 1), (true, 4)] {
+        let mut shade = Shade::from_session(&session);
+        shade.power_weighted_nee = power_weighted;
+        shade.nee_ris = ris;
+        let samples = 40_000;
+        let mut sum = [0.0f64; 3];
+        for sample in 0..samples {
+            let mut rng = super::sampler::Sampler::new(7, 11, sample, 3);
+            let got = super::shade::nee(&world, &shade, &hit, albedo, &mut rng);
+            for c in 0..3 {
+                sum[c] += got[c] as f64;
+            }
+        }
+        for c in 0..3 {
+            let mean = sum[c] / samples as f64;
+            assert!(
+                (mean - expected[c]).abs() <= 0.03 * expected[c],
+                "power {power_weighted} ris {ris} channel {c}: {mean} vs {}",
+                expected[c]
+            );
+        }
+    }
+}
+
+/// Bloom on a frame with a background: the lamp's glow spreads over the
+/// background near it, the background far from it keeps its colour
+/// exactly, and the dim model adds no glow. Off, the frame is unchanged.
+#[test]
+fn bloom_glows_over_the_background_and_leaves_it_elsewhere() {
+    let (w, h) = (64u32, 64u32);
+    let mut session = Session::new();
+    session.render_background = Some(Background::flat([40, 60, 200]));
+    let mut linear = vec![[0.0f32; 3]; (w * h) as usize];
+    let mut coverage = vec![0.0f32; (w * h) as usize];
+    for y in 28..36 {
+        for x in 8..16 {
+            let i = (y * w + x) as usize;
+            linear[i] = [0.4, 0.4, 0.4];
+            coverage[i] = 1.0;
+        }
+    }
+    let lamp = (32 * w + 32) as usize;
+    linear[lamp] = [40.0, 30.0, 10.0];
+    coverage[lamp] = 1.0;
+    let plain = finish_rgba(linear.clone(), Some(&coverage), &session, None, w, h);
+    let bloom = Bloom::default();
+    let glowing = finish_rgba(linear, Some(&coverage), &session, Some(bloom), w, h);
+    let px = |rgba: &[u8], x: u32, y: u32| {
+        let i = ((y * w + x) * 4) as usize;
+        [rgba[i], rgba[i + 1], rgba[i + 2]]
+    };
+    assert_eq!(px(&plain, 36, 32), [40, 60, 200]);
+    let near = px(&glowing, 36, 32);
+    assert!(near[0] > 40 && near[1] > 60, "{near:?}");
+    // Far from the lamp: the background as given.
+    assert_eq!(px(&glowing, 63, 0), [40, 60, 200]);
+    assert_eq!(px(&glowing, 0, 63), [40, 60, 200]);
+    // The grey block is under the threshold and adds nothing round itself.
+    assert_eq!(px(&glowing, 4, 32), px(&plain, 4, 32));
 }

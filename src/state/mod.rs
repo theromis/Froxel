@@ -778,6 +778,9 @@ pub enum SliderTarget {
     NeeRis,
     DirectClamp,
     IndirectClamp,
+    BloomThreshold,
+    BloomIntensity,
+    BloomRadius,
     EmaFloor,
     SkyIntensity,
     HorizonSoftness,
@@ -853,6 +856,9 @@ impl SliderTarget {
             SliderTarget::NeeRis => "slider.ris",
             SliderTarget::DirectClamp => "slider.direct-clamp",
             SliderTarget::IndirectClamp => "slider.indirect-clamp",
+            SliderTarget::BloomThreshold => "slider.bloom-threshold",
+            SliderTarget::BloomIntensity => "slider.bloom-intensity",
+            SliderTarget::BloomRadius => "slider.bloom-radius",
             SliderTarget::EmaFloor => "slider.temporal-smooth",
             SliderTarget::SkyIntensity => "slider.sky-intensity",
             SliderTarget::HorizonSoftness => "slider.horizon",
@@ -1171,6 +1177,13 @@ pub struct Session {
     /// Firefly clamp of the light every later bounce adds: Cycles'
     /// Clamping > Indirect Light.
     pub indirect_clamp: f32,
+    /// Bloom on the finished frame (`trace::bloom`): the glow of light
+    /// above `bloom_threshold`, spread by `bloom_radius` (a share of the
+    /// frame's height) times `bloom_intensity`.
+    pub bloom: bool,
+    pub bloom_threshold: f32,
+    pub bloom_intensity: f32,
+    pub bloom_radius: f32,
     pub ema_floor: f32,
     /// The window's Render mode sampling seed (the Render panel's Seed).
     pub render_seed: u32,
