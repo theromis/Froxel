@@ -1190,11 +1190,7 @@ fn build() -> Vec<Value> {
         define("undo", "Undo the last edit.", json!({}), &[]),
         define("redo", "Redo the last undone edit.", json!({}), &[]),
         define("render", "Path-trace the whole scene to a PNG; blocks until it is written. background sets what camera rays that hit no cell show (a flat colour or a top-to-bottom gradient, written exactly as given), while the sky still lights the model. The camera orbits at yaw and pitch and fits the framed box (every visible posed cell, or target) inside the frame with margin, at every angle of the call; zoom and distance scale that fit. Given only width or only height, the other side follows the model's shape. atmospheric, skyIntensity, glassMode, stochasticGi, nee, ris, indirectClamp, horizon, aperture, focus, and the sun options left out keep the document setting. Replies framed (the world box) and distance. frames or turntable write a sequence in one call: path takes a frame number (out/%04d.png), each frame is the still a single call with its overrides would write, the GPU device, scene, and BVH are opened once, and only what a frame changes is rebuilt; the reply lists files and seconds.", {
-            let denoise = if crate::denoise::available() {
-                "Open Image Denoise on the finished frame, using the first-hit albedo and normal. Default true."
-            } else {
-                "Edge-aware filter before writing. Default true. Build with --features oidn for Open Image Denoise."
-            };
+            let denoise = "Denoise the finished frame. Default true. denoiser picks which; the reply's denoiser says which ran (oidn, filter, or off).";
             merged(json!({
             "path": str_prop("PNG file to write. Its folder is created. With frames or turntable, a pattern with the frame number from 0: %d, %4d, or %04d (out/%04d.png)."),
             "width": int_prop("Pixels, 1..4096, at most 4096 x 2048 in all. Default 256, or from height and the model's shape."),
@@ -1203,6 +1199,7 @@ fn build() -> Vec<Value> {
             "bounces": int_prop("Max bounces, 0..8. Default 4."),
             "seed": int_prop("Sampling seed. Default 1."),
             "denoise": {"type": "boolean", "description": denoise},
+            "denoiser": {"type": "string", "enum": ["auto", "oidn", "filter"], "description": "auto (default): Open Image Denoise when its library loads (the release builds ship it), else the edge filter. oidn: Open Image Denoise, the neural denoiser of Blender Cycles, guided by the albedo and normal averaged over the frame's samples and prefiltered; an error when it is not available. filter: the edge-aware 3 x 3 filter."},
             "atmospheric": {"type": "boolean", "description": "Nishita sky."},
             "skyIntensity": num_prop("Sky intensity."),
             "sunIntensity": num_prop("Sun intensity."),

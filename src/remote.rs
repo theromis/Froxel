@@ -215,6 +215,11 @@ fn render_still(
     let bounces = opt_i32_or(params, "bounces", 4)?;
     let seed = opt_i32_range(params, "seed", 1, 0, i32::MAX)?;
     let denoise = opt_bool(params, "denoise")?.unwrap_or(true);
+    let denoiser = match opt_str(params, "denoiser")? {
+        Some(text) => crate::denoise::Denoiser::parse(&text)?,
+        None => crate::denoise::Denoiser::Auto,
+    };
+    crate::denoise::check(denoise, denoiser)?;
     let aces = opt_bool(params, "aces")?.unwrap_or(true);
     let stochastic_gi = opt_bool(params, "stochasticGi")?;
     let gpu = opt_bool(params, "gpu")?.unwrap_or(false);
@@ -303,6 +308,7 @@ fn render_still(
         seed: seed as u32,
         aces,
         denoise,
+        denoiser: Some(denoiser),
         atmospheric,
         sky_intensity: sky_intensity.map(|value| value as f32),
         sun_intensity: sun_intensity.map(|value| value as f32),
@@ -349,7 +355,8 @@ fn render_still(
         "height": height,
         "samples": samples,
         "framed": framed,
-        "distance": distance
+        "distance": distance,
+        "denoiser": crate::denoise::ran(denoise, denoiser)
     });
     if let Some(background) = background {
         reply["background"] = background.describe();
@@ -427,6 +434,7 @@ fn model_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         seed: 0,
         aces: false,
         denoise: false,
+        denoiser: None,
         atmospheric: None,
         sky_intensity: None,
         sun_intensity: None,

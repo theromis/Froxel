@@ -155,13 +155,14 @@ pub(super) fn filtered_covered(
     image: &Image,
     session: &crate::state::Session,
 ) -> Result<Vec<[f32; 3]>, String> {
-    if session.denoise && crate::denoise::available() {
+    if crate::denoise::uses_oidn(session) {
         if image.samples >= session.render_sample_cap() && image.row == 0 {
             let mut color = image.covered(true);
+            let (albedo, normal) = image.aux();
             crate::denoise::denoise_buffers(
                 &mut color,
-                image.albedo(),
-                image.normal(),
+                &albedo,
+                &normal,
                 image.width,
                 image.height,
             )?;

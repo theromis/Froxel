@@ -14,6 +14,17 @@
   frame may set its own. The Render panel's Sky section has the same
   Background toggle with top and bottom colours. Left out, renders are
   unchanged.
+- Release builds denoise with Open Image Denoise, the neural denoiser of
+  Blender Cycles: the macOS app, the Windows x64 zip, and the Linux x86_64
+  tarball ship its libraries, and Froxel loads them at run time (no
+  `--features oidn` build needed; a build from source gets them with
+  `python3 tools/fetch_oidn.py target/release`). Where it is missing,
+  `denoise` keeps the edge-aware filter. `render` takes `denoiser` (`auto`,
+  `oidn`, `filter`) and replies with the one that ran; the Render panel has
+  the same choice. OIDN is guided by the albedo and normal averaged over all
+  the frame's samples, CPU and `gpu` alike (they were the first sample's,
+  not antialiased), and prefilters them before the colour, so silhouettes
+  and voxel edges stay sharp at 8 to 24 samples.
 
 ### Fixed
 

@@ -191,6 +191,11 @@ jobs:
           EOF
           plutil -lint "$app/Contents/Info.plist"
           lipo -info "$app/Contents/MacOS/froxel"
+          # Open Image Denoise, loaded at run time from Contents/Frameworks
+          # (src/denoise.rs); its licences go with the resources.
+          python3 tools/fetch_oidn.py "$app/Contents/Frameworks" --platform macos-universal
+          mv "$app"/Contents/Frameworks/OIDN-*.txt "$app/Contents/Resources/"
+          FROXEL_OIDN="$app/Contents/Frameworks" python3 tools/check_oidn.py "$app/Contents/MacOS/froxel"
 
           # Notarizes one file and fails the job with Apple's log unless it is accepted.
           notarize() {
@@ -234,6 +239,10 @@ jobs:
             fi
             signed=true
             printf '%s' "$APPLE_API_KEY" >"$RUNNER_TEMP/notary.p8"
+            for lib in "$app"/Contents/Frameworks/*.dylib; do
+              codesign --force --options runtime --timestamp --keychain "$SIGN_KEYCHAIN" \
+                --sign "$SIGN_IDENTITY" "$lib"
+            done
             codesign --force --options runtime --timestamp --keychain "$SIGN_KEYCHAIN" \
               --sign "$SIGN_IDENTITY" "$app"
             codesign --verify --strict --verbose=2 "$app"
@@ -305,6 +314,13 @@ jobs:
           $stage = "dist/stage/$name"
           New-Item -ItemType Directory -Force -Path $stage, dist/release | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/froxel.exe", README.md, LICENSE $stage
+          # Open Image Denoise beside froxel.exe (x64 only: OIDN has no x86 or arm64 build).
+          if ("${{ matrix.arch }}" -eq "x64") {
+            python tools/fetch_oidn.py $stage --platform windows-x64
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            python tools/check_oidn.py "$stage/froxel.exe"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
           Compress-Archive -Path $stage -DestinationPath "dist/release/$name.zip"
       # The Microsoft Store package, unsigned: the Store signs it. The identity is Partner
       # Center's (repository variables, docs/releasing.md); without them it installs only
@@ -490,6 +506,15 @@ jobs:
       # no -dev packages.
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
+      # Open Image Denoise for the x86_64 tarball (OIDN has no other Linux build).
+      - name: Open Image Denoise
+        if: matrix.arch == 'x86_64'
+        run: |
+          dnf install -y python39
+          python3.9 tools/fetch_oidn.py "$RUNNER_TEMP/oidn" --platform linux-x86_64
+          echo "OIDN_DIR=$RUNNER_TEMP/oidn" >>"$GITHUB_ENV"
+          cp -a "$RUNNER_TEMP/oidn/lib" "target/${{ matrix.target }}/release/lib"
+          python3.9 tools/check_oidn.py "target/${{ matrix.target }}/release/froxel"
       - name: Package tar.gz, deb and rpm
         run: packaging/linux/package.sh ${{ matrix.arch }} "target/${{ matrix.target }}/release/froxel" dist/release
         env:

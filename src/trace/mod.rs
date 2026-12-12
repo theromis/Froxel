@@ -2,8 +2,8 @@
 //!
 //! The window prefers the wgpu compute tracer. This CPU path is the fallback
 //! when a scene does not fit in one grid, and it is what the tests run.
-//! Atmospheric sky, metal, and glass match `trace.wgsl`. With the `oidn`
-//! feature, a finished frame is denoised by Open Image Denoise.
+//! Atmospheric sky, metal, and glass match `trace.wgsl`. When Open Image
+//! Denoise loads (`crate::denoise`), a finished frame is denoised by it.
 
 use std::collections::HashMap;
 
@@ -29,6 +29,10 @@ pub struct Image {
     albedo: Vec<[f32; 3]>,
     /// First-hit geometric normal. Zero when the primary ray misses.
     normal: Vec<[f32; 3]>,
+    /// First-hit albedo and normal summed over every sample, the
+    /// antialiased guides Open Image Denoise wants (see [`Image::aux`]).
+    aux_albedo: Vec<[f32; 3]>,
+    aux_normal: Vec<[f32; 3]>,
     /// Camera samples that hit a cell, per pixel. Counted only with a
     /// background; without one every sample counts as a hit.
     hits: Vec<u32>,
@@ -46,6 +50,8 @@ impl Image {
             shown: vec![[0.0; 3]; n],
             albedo: vec![[0.0; 3]; n],
             normal: vec![[0.0; 3]; n],
+            aux_albedo: vec![[0.0; 3]; n],
+            aux_normal: vec![[0.0; 3]; n],
             hits: vec![0; n],
         }
     }
@@ -65,6 +71,25 @@ impl Image {
 
     pub fn normal(&self) -> &[[f32; 3]] {
         &self.normal
+    }
+
+    /// The albedo and normal averaged over the samples that hit a cell, the
+    /// same samples the colour (or, with a background, the hit mean) is
+    /// averaged over: Open Image Denoise's guides. Zero where none hit.
+    pub fn aux(&self) -> (Vec<[f32; 3]>, Vec<[f32; 3]>) {
+        let mean = |sums: &[[f32; 3]]| {
+            sums.iter()
+                .zip(&self.hits)
+                .map(|(sum, &hits)| {
+                    if hits == 0 {
+                        [0.0; 3]
+                    } else {
+                        scale(*sum, 1.0 / hits as f32)
+                    }
+                })
+                .collect()
+        };
+        (mean(&self.aux_albedo), mean(&self.aux_normal))
     }
 
     pub fn matches(&self, width: u32, height: u32) -> bool {
@@ -698,18 +723,13 @@ fn shade_pixel(
     // With a background a miss carries nothing: the background is laid
     // under the tonemapped frame by coverage, so the model's rim mixes with
     // it and not with the sky.
-    let (color, hit) = if shade.backdrop {
-        match march(world, origin, dir) {
-            Some(hit) => (shade_hit(world, shade, hit, dir, 0, &mut rng), true),
-            None => ([0.0; 3], false),
-        }
-    } else {
-        (radiance(world, shade, origin, dir, 0, &mut rng), true)
-    };
-    let (albedo, normal) = if sample == 0 {
-        first_guides(world, shade, origin, dir)
-    } else {
-        ([0.0; 3], [0.0; 3])
+    // One primary march gives the colour and the guides of every sample.
+    let first = march(world, origin, dir);
+    let (albedo, normal) = guides_of(shade, first.as_ref());
+    let (color, hit) = match first {
+        Some(hit) => (shade_hit(world, shade, hit, dir, 0, &mut rng), true),
+        None if shade.backdrop => ([0.0; 3], false),
+        None => (sky(shade, dir, true), true),
     };
     Sampled {
         color,
@@ -739,8 +759,12 @@ fn store_pixel(image: &mut Image, shade: &Shade, x: u32, y: u32, sample: u32, sa
     if sample == 0 {
         image.albedo[i] = albedo;
         image.normal[i] = normal;
+        image.aux_albedo[i] = [0.0; 3];
+        image.aux_normal[i] = [0.0; 3];
         image.hits[i] = 0;
     }
+    image.aux_albedo[i] = add(image.aux_albedo[i], albedo);
+    image.aux_normal[i] = add(image.aux_normal[i], normal);
     image.hits[i] += u32::from(hit);
     image.sum[i] = add(image.sum[i], color);
     image.shown[i] = display_color(shade, image.sum[i], image.shown[i], color, sample);
@@ -790,7 +814,7 @@ pub fn view_size(viewport: [u32; 2], cap: u32) -> [u32; 2] {
 /// Open Image Denoise runs once the sample cap is reached. Before that the
 /// raw accumulation is shown, so a live preview is not denoised every frame.
 pub fn filtered(image: &Image, session: &Session) -> Result<Vec<[f32; 3]>, String> {
-    if session.denoise && crate::denoise::available() {
+    if crate::denoise::uses_oidn(session) {
         if image.samples >= session.render_sample_cap() && image.row == 0 {
             crate::denoise::denoise_image(image)
         } else {
@@ -1065,8 +1089,8 @@ mod world;
 pub use backdrop::{composite as composite_background, Background};
 
 use shade::{
-    aces, camera_basis, center_ray, denoise, first_guides, lens_ray, ortho_primary, primary_dir,
-    radiance, shade_hit, to_srgb,
+    aces, camera_basis, center_ray, denoise, guides_of, lens_ray, ortho_primary, primary_dir,
+    shade_hit, sky, to_srgb,
 };
 pub(crate) mod boxes;
 use world::{build_world, march, posed_voxels};

@@ -15,7 +15,7 @@ use crate::state::{GlassMode, MaterialType, Session};
 use crate::trace::{self, GpuLight};
 
 const SAMPLES_PER_FRAME: u32 = 4;
-const PIXEL_STRIDE: u64 = 64;
+const PIXEL_STRIDE: u64 = 96;
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -377,14 +377,15 @@ impl Tracer {
     }
 
     /// Denoise the finished accumulation into the display texture.
-    /// Without the `oidn` feature this leaves the shader's edge filter in place.
+    /// Without Open Image Denoise (not loaded, or the session picks the
+    /// filter) this leaves the shader's edge filter in place.
     pub fn finish_oidn(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         session: &Session,
     ) -> Result<(), String> {
-        if !crate::denoise::available() || !session.denoise || self.oidn_done || self.samples == 0 {
+        if !crate::denoise::uses_oidn(session) || self.oidn_done || self.samples == 0 {
             return Ok(());
         }
         let cap = session.render_sample_cap();
@@ -409,8 +410,15 @@ impl Tracer {
                 pixel.sum[1] / mean,
                 pixel.sum[2] / mean,
             ]);
-            albedo.push([pixel.albedo[0], pixel.albedo[1], pixel.albedo[2]]);
-            normal.push([pixel.normal[0], pixel.normal[1], pixel.normal[2]]);
+            // The guides average the samples that hit, like the colour.
+            let guide = if pixel.sum[3] > 0.0 {
+                1.0 / pixel.sum[3]
+            } else {
+                0.0
+            };
+            let mean_of = |sum: [f32; 4]| [sum[0] * guide, sum[1] * guide, sum[2] * guide];
+            albedo.push(mean_of(pixel.aux_albedo));
+            normal.push(mean_of(pixel.aux_normal));
             coverage.push(hits / n);
         }
         crate::denoise::denoise_buffers(&mut color, &albedo, &normal, self.size[0], self.size[1])?;
@@ -685,7 +693,7 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
     if session.aces {
         flags |= 2;
     }
-    if session.denoise && !crate::denoise::available() {
+    if session.denoise && !crate::denoise::uses_oidn(session) {
         flags |= 4;
     }
     if session.atmospheric_sky {
@@ -814,6 +822,9 @@ struct GpuPixel {
     shown: [f32; 4],
     albedo: [f32; 4],
     normal: [f32; 4],
+    /// Sums over every sample; see `Pixel` in trace.wgsl.
+    aux_albedo: [f32; 4],
+    aux_normal: [f32; 4],
 }
 
 pub struct GpuFrame {
@@ -967,6 +978,8 @@ fn color_target(
         format: wgpu::TextureFormat::Rgba8UnormSrgb,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT
             | wgpu::TextureUsages::COPY_SRC
+            // finish_oidn writes the denoised frame in.
+            | wgpu::TextureUsages::COPY_DST
             | wgpu::TextureUsages::TEXTURE_BINDING,
         view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
     });

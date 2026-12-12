@@ -3,7 +3,8 @@
 #
 #   VERSION=0.3.3 packaging/linux/package.sh <arch> <path/to/froxel> [out-dir]
 #
-# <arch> is x86_64, aarch64 or riscv64. Run from the repository root. Needs
+# <arch> is x86_64, aarch64 or riscv64. Run from the repository root. OIDN_DIR,
+# when set, is a folder tools/fetch_oidn.py filled (the tarball gets its lib/). Needs
 # dpkg-deb, rpmbuild and an objdump that reads the binary (OBJDUMP, default
 # objdump). The minimum glibc in the package dependencies is read from the
 # binary's versioned symbols, so it follows the system the binary was built on.
@@ -46,6 +47,12 @@ mkdir -p "$work/$name/icons"
 cp "$bin" README.md LICENSE packaging/linux/froxel.desktop packaging/linux/com.lonje.Froxel.metainfo.xml \
   packaging/icons/froxel.png "$work/$name/"
 cp packaging/icons/hicolor/*.png "$work/$name/icons/"
+# Open Image Denoise, when tools/fetch_oidn.py put it in $OIDN_DIR/lib: froxel
+# loads it from lib/ beside itself (src/denoise.rs). The deb and rpm keep the
+# edge filter.
+if [ -n "${OIDN_DIR:-}" ]; then
+  cp -a "$OIDN_DIR/lib" "$work/$name/lib"
+fi
 tar -C "$work" -czf "$out/$name.tar.gz" "$name"
 
 # The file tree that both packages install.

@@ -421,7 +421,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip` | `name` | Remove a clip. One undo step |
 | `undo` | — | Undo the last edit |
 | `redo` | — | Redo the last undone edit |
-| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below). A still is the plain mean of all its samples: the window's Temporal smooth does not apply |
+| `render` | `path` | Path-trace the scene to a PNG. The camera fits the visible cells (or `target`) in the frame. `width` and `height` default to 256 (up to 4096, 4096 × 2048 pixels in all); one alone and the other follows the model. `samples` defaults to 16. `bounces` defaults to 4. `denoise` defaults to true; `denoiser` is `auto` (Open Image Denoise when it loads, else the edge filter), `oidn`, or `filter`, and the reply's `denoiser` says which ran. `yaw` defaults to 30°, `pitch` to 25°. Optional `zoom`, `margin`, `target`, `distance`, `orthographic`, `views`, `pose`, `showBones`, `frames` or `turntable` (a numbered sequence, `out/%04d.png`, in one call), `cells` (the first N cells, bottom up), and the Render panel's light, which otherwise keeps the document's: `atmospheric`, `skyIntensity`, `horizon`, `sunElevation`, `sunAzimuth`, `sunDisc`, `sunIntensity`, `sunColor`, `nee`, `ris`, `indirectClamp`, `stochasticGi`; `background` (a flat colour or a `{top, bottom}` gradient behind the model, written exactly as given, see below). A still is the plain mean of all its samples: the window's Temporal smooth does not apply |
 | `model_view` | `path` | Flat model view PNG: each pixel is the palette colour of the first cell hit, no light, no tonemap. Fitted like `render`. `width` and `height` default to 512 (up to 4096). Orthographic by default. Optional `view`, `yaw`, `pitch`, `zoom`, `margin`, `target`, `pixelsPerVoxel`, `distance`, `orthographic`, `background`, `views`, `pose`, `showBones` |
 | `preview` | `path` | Fast lit PNG: the viewport's mesh and light rasterised on the CPU in well under a second, fitted to the model or one object with a margin. `width` and `height` default to 1024 (up to 4096). Optional `view`, `yaw`, `pitch`, `preset` (`game`: orthographic, yaw −135, pitch 32), `presets` (an object or a JSON file; the user's `camera_presets.json` is read too), `placementYaw` (the asset's turn about up where it is placed in a level), `orthographic`, `fov`, `margin`, `object`, `isolate`, `background`, `antialias`, `pose`. `inputs`, `variants`, or `reference` (with `columns`, `labels`) make a labelled contact sheet of several models and a concept image. `overlay` (`true`, or `boxes`, `points`, `connectors`) draws the markers over the model with their names (`overlayLabels`). `lighting` (`old_pond`, or a name from `lightingPresets` or the user's `lighting_presets.json`, or fields: sun direction, colour, and energy, ambient colour and energy, exposure, background, a LUT) lights it as a game does. Replies `previewTriangles` (the unmerged mesh it draws) and `export` (`triangles` and `quads` that `export_mesh` writes with the options in `export`, such as `colorAtlas`); `countsLabel` writes both on the image. See [preview.md](preview.md). `glb` draws a written `.glb` instead of the document, unlit, as a game draws a baked file |
 | `project_paint` | `view` or `yaw` + `pitch`, `path` or `rows` | Recolour the active object's existing surface from one image projected along a view: never adds or removes cells. The image is a PNG `path` with `crop`, `background`, `tolerance`, `alphaThreshold`, `flip`, or `rows` with a `legend`; background pixels leave the surface alone. Optional `origin` and `size` (the box that may be painted; defaults to the object's bounds), `cellsPerPixel` or `imageSize`, `palette` or `slots`, `coverage`, `depth` (cells below the visible surface, default 1), `normalLimit` (degrees; steeper surfaces are skipped), `only` (slots that may be repainted), `mirror` (both sides of a plane). Replies with `cells`, `changed`, `bounds`, `origin`, `size`, `grid`, `covered`, `rays`, and `steep`. One undo step. See [Silhouettes](#silhouettes) |
@@ -1647,15 +1647,25 @@ written with the top-level yaw and pitch, and each view is an extra PNG.
 With views, every picture of the call shares one centre (the middle of the
 subject's bounds) and the farthest fitted distance, so the subject keeps
 its scale from view to view. An empty `views` list is an error. The file is ACES tonemapped.
-`denoise` defaults to true. The default build runs the edge-aware filter;
-a build with `--features oidn` runs Open Image Denoise on the finished
-frame, using the first-hit albedo and normal. `atmospheric`,
+`denoise` defaults to true. `denoiser` picks which: `auto` (the default)
+is Open Image Denoise (OIDN, the neural denoiser of Blender Cycles) when its
+library loads, else the edge-aware 3 × 3 filter; `oidn` asks for OIDN and is
+an error without it; `filter` is the edge filter. OIDN runs on the finished
+frame, guided by the first-hit albedo and normal averaged over the same
+samples as the colour (antialiased, the hit mean on a background's rim),
+each prefiltered by OIDN before the colour pass (`cleanAux`). The library is
+loaded at run time from `FROXEL_OIDN` (a folder or the file), beside the
+binary, its `lib/`, the app's `Contents/Frameworks`, `../lib/froxel`, or the
+system's library path; the macOS app, the Windows x64 zip, and the Linux
+x86_64 tarball ship it, and `python3 tools/fetch_oidn.py <folder>` fetches
+it for a build from source. `FROXEL_NO_OIDN` keeps the filter. `atmospheric`,
 `sky-intensity`, `sun-intensity`, `glass-mode` (`probabilistic` or
 `absorption`), `aperture`, and `focus` use the same names as
 `froxel run render` and change the still only when present. An empty scene
 is an error. The call does not move the editor camera. The reply is
 `path`, `width`, `height`, `samples`, `framed` (the subject's world box,
-`min` and `max` corners), and `distance` (the camera distance used), plus
+`min` and `max` corners), `distance` (the camera distance used), and
+`denoiser` (`oidn`, `filter`, or `off`: what ran), plus
 `views` when that list was sent, and `background` when one was set.
 
 `background` chooses what the camera sees where its ray hits no cell,

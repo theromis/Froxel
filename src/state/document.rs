@@ -108,6 +108,7 @@ impl Session {
             render_settle_since: 0.0,
             aces: true,
             denoise: false,
+            denoiser: crate::denoise::Denoiser::Auto,
             motion_preview: false,
             bevel_preview: false,
             bevel_mode: crate::bevel::BevelMode::Cubes,

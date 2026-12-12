@@ -368,6 +368,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
             seed: 1,
             aces: true,
             denoise: false,
+            denoiser: None,
             atmospheric: None,
             sky_intensity: None,
             sun_intensity: None,
@@ -495,6 +496,7 @@ fn a_still_takes_the_render_panels_light_and_leaves_the_session_as_it_was() {
         seed: 1,
         aces: true,
         denoise: false,
+        denoiser: None,
         atmospheric: Some(false),
         sky_intensity: None,
         sun_intensity: Some(3.0),
@@ -604,6 +606,16 @@ fn the_tracer_hits_strands_where_the_mesh_has_them() {
 /// A white 3 x 3 x 4 block, framed and traced at 24 x 32 with `background`
 /// and `denoise`: the RGBA8 the PNG would get, and the albedo guide.
 fn backdrop_frame(background: Option<Background>, denoise: bool) -> (Vec<u8>, Vec<[f32; 3]>) {
+    backdrop_frame_by(background, denoise, crate::denoise::Denoiser::Filter, 8)
+}
+
+/// [`backdrop_frame`] with `denoiser` and `samples`.
+fn backdrop_frame_by(
+    background: Option<Background>,
+    denoise: bool,
+    denoiser: crate::denoise::Denoiser,
+    samples: u32,
+) -> (Vec<u8>, Vec<[f32; 3]>) {
     let mut session = Session::new();
     session.objects[0].cells.clear();
     session.palette[1] = [250, 250, 250, 255];
@@ -617,11 +629,12 @@ fn backdrop_frame(background: Option<Background>, denoise: bool) -> (Vec<u8>, Ve
     let still = crate::still::Still {
         width: 24,
         height: 32,
-        samples: 8,
+        samples,
         bounces: 3,
         seed: 1,
         aces: true,
         denoise,
+        denoiser: Some(denoiser),
         atmospheric: None,
         sky_intensity: None,
         sun_intensity: None,
@@ -692,6 +705,101 @@ fn a_gradient_background_runs_from_the_top_row_to_the_bottom_row() {
         assert_eq!(rgb_at(&rgba, 24, 0, y), background.row(y as u32, 32));
     }
     assert_eq!(background.row(0, 1), background.top);
+}
+
+#[test]
+fn the_denoiser_guides_average_every_sample_on_the_cpu() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    session.palette[1] = [250, 250, 250, 255];
+    for x in 0..3 {
+        for y in 0..3 {
+            for z in 0..4 {
+                voxel(&mut session, (x, y, z), 1);
+            }
+        }
+    }
+    let still = crate::still::Still {
+        width: 24,
+        height: 32,
+        samples: 16,
+        bounces: 1,
+        seed: 1,
+        aces: true,
+        denoise: false,
+        denoiser: None,
+        atmospheric: None,
+        sky_intensity: None,
+        sun_intensity: None,
+        aperture: None,
+        focus: None,
+        glass: None,
+        stochastic_gi: None,
+        yaw: 30.0,
+        pitch: 25.0,
+        distance: 1.0,
+        orthographic: None,
+        frame: None,
+        margin: 0.2,
+        pixels_per_voxel: None,
+        light: Default::default(),
+        background: None,
+    };
+    let image = crate::still::render_cpu(&mut session, &still);
+    let (albedo, normal) = image.aux();
+    let full = linear_rgb(session.palette[1])[0];
+    // Antialiased: some pixels on the silhouette are part model, part sky.
+    let partial = albedo
+        .iter()
+        .filter(|a| a[0] > 0.05 * full && a[0] < 0.95 * full)
+        .count();
+    assert!(partial > 0, "no antialiased guide pixels");
+    // Inside the model the mean is the palette colour and a unit normal.
+    let inside = albedo
+        .iter()
+        .zip(&normal)
+        .filter(|(a, n)| {
+            (a[0] - full).abs() < 1e-5 && {
+                let len = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+                (len - 1.0).abs() < 1e-4
+            }
+        })
+        .count();
+    assert!(inside > 4, "{inside}");
+    // The sample-0 guide of the edge filter stays a single sample.
+    assert!(image
+        .albedo()
+        .iter()
+        .all(|a| a[0] == 0.0 || (a[0] - full).abs() < 1e-5));
+}
+
+#[test]
+fn open_image_denoise_keeps_the_background_colour_out_of_the_model() {
+    if !crate::denoise::available() {
+        eprintln!("Open Image Denoise not found; skipped");
+        return;
+    }
+    use crate::denoise::Denoiser;
+    let pink = Background::flat([0xff, 0x6f, 0xb5]);
+    let cyan = Background::flat([0x50, 0xc8, 0xff]);
+    let (on_pink, albedo) = backdrop_frame_by(Some(pink), true, Denoiser::Oidn, 8);
+    let (on_cyan, _) = backdrop_frame_by(Some(cyan), true, Denoiser::Oidn, 8);
+    let (raw, _) = backdrop_frame_by(Some(pink), false, Denoiser::Oidn, 8);
+    // The colour behind never reaches the denoiser: model pixels come out
+    // the same on either background.
+    let model = (0..24 * 32)
+        .filter(|&i| {
+            albedo[i] != [0.0; 3] && on_pink[i * 4..i * 4 + 3] == on_cyan[i * 4..i * 4 + 3]
+        })
+        .count();
+    assert!(
+        model > 100,
+        "{model} model pixels independent of the background"
+    );
+    for (x, y) in [(0, 0), (23, 0), (0, 31), (23, 31)] {
+        assert_eq!(rgb_at(&on_pink, 24, x, y), pink.top);
+    }
+    assert_ne!(on_pink, raw, "denoised");
 }
 
 #[test]
@@ -779,6 +887,7 @@ fn a_still_is_the_mean_of_all_its_samples_whatever_the_temporal_smooth() {
         seed: 1,
         aces: true,
         denoise: false,
+        denoiser: None,
         atmospheric: None,
         sky_intensity: None,
         sun_intensity: None,

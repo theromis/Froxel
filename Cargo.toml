@@ -18,7 +18,8 @@ zune-jpeg = "0.5"
 image-webp = "0.2"
 serde_json = "1"
 rhai = "1.27.0"
-oidn = { version = "2", optional = true }
+# Open Image Denoise is loaded at run time (src/denoise.rs), not linked.
+libloading = "0.8"
 # The optional CLIP semantic term of optimize_to_views (features clip and
 # clip-metal); the weights are a separate download, never bundled.
 candle-core = { version = "=0.11.0", optional = true }
@@ -44,7 +45,9 @@ android-activity = { version = "0.6.1", features = ["native-activity"] }
 jni = "0.22.4"
 
 [features]
-oidn = ["dep:oidn"]
+# Kept so older build commands still work: Open Image Denoise is loaded at
+# run time in every build (src/denoise.rs, tools/fetch_oidn.py).
+oidn = []
 # CLIP ViT-B/32 patch similarity for optimize_to_views `semantic`, on the CPU.
 clip = ["dep:candle-core", "dep:candle-nn", "dep:candle-transformers"]
 # The same on Apple Metal (macOS).

@@ -371,13 +371,31 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         );
     });
     prop_check(ui, "render", "aces", &mut session.aces);
-    ui.checkbox(&mut session.denoise, "Denoise")
+    ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut session.denoise, "Denoise")
+            .on_hover_text(crate::denoise::hover());
+        ui.add_enabled_ui(session.denoise, |ui| {
+            egui::ComboBox::from_id_salt("render-denoiser")
+                .selected_text(session.denoiser.label())
+                .show_ui(ui, |ui| {
+                    for choice in crate::denoise::Denoiser::ALL {
+                        ui.selectable_value(&mut session.denoiser, choice, choice.label());
+                    }
+                })
+                .response
+                .on_hover_text("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)");
+        });
+    });
+    let running = match crate::denoise::runs_oidn(session.denoise, session.denoiser) {
+        None => "off".to_string(),
+        Some(true) => crate::denoise::name(),
+        Some(false) if session.denoiser == crate::denoise::Denoiser::Oidn => {
+            "edge filter: Open Image Denoise was not found".to_string()
+        }
+        Some(false) => "edge filter".to_string(),
+    };
+    ui.label(egui::RichText::new(running).small().color(DIM))
         .on_hover_text(crate::denoise::hover());
-    ui.label(
-        egui::RichText::new(crate::denoise::name())
-            .small()
-            .color(DIM),
-    );
     op_slider(ui, session, SliderTarget::Aperture);
     ui.add_enabled_ui(session.aperture > 0.0, |ui| {
         op_slider(ui, session, SliderTarget::FocusDistance);

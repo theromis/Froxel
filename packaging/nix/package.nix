@@ -15,13 +15,16 @@
   libXi,
   libXrandr,
   fontconfig,
+  oidn,
 }:
 
 let
   root = ../..;
   cargo = lib.importTOML (root + "/Cargo.toml");
-  # Wayland, X11, Vulkan, and fontconfig are opened at run time.
+  # Wayland, X11, Vulkan, fontconfig, and Open Image Denoise (the render
+  # denoiser, src/denoise.rs) are opened at run time.
   runtimeLibs = [
+    oidn
     vulkan-loader
     wayland
     libxkbcommon

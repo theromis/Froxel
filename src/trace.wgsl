@@ -33,6 +33,10 @@ struct Pixel {
     shown: vec4<f32>,
     albedo: vec4<f32>,
     normal: vec4<f32>,
+    // First-hit albedo and normal summed over every sample: the
+    // antialiased guides of Open Image Denoise (divided by sum.w).
+    aux_albedo: vec4<f32>,
+    aux_normal: vec4<f32>,
 }
 struct Hit {
     found: bool,
@@ -690,6 +694,8 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
     var shown = pixels[i].shown.xyz;
     var albedo = pixels[i].albedo.xyz;
     var normal = pixels[i].normal.xyz;
+    var aux_albedo = pixels[i].aux_albedo.xyz;
+    var aux_normal = pixels[i].aux_normal.xyz;
     var hits = pixels[i].sum.w;
     let batch = u.misc1.w;
     for (var s = 0u; s < batch; s++) {
@@ -700,10 +706,14 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
             shown = sample.color;
             albedo = sample.albedo;
             normal = sample.normal;
+            aux_albedo = sample.albedo;
+            aux_normal = sample.normal;
             hits = sample.hit;
         } else {
             sum = sum + sample.color;
             shown = display_of(sum, shown, sample.color, sample_i);
+            aux_albedo = aux_albedo + sample.albedo;
+            aux_normal = aux_normal + sample.normal;
             hits = hits + sample.hit;
         }
     }
@@ -714,6 +724,8 @@ fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
     pixels[i].shown = vec4<f32>(shown, hits / max(traced, 1.0));
     pixels[i].albedo = vec4<f32>(albedo, 0.0);
     pixels[i].normal = vec4<f32>(normal, 0.0);
+    pixels[i].aux_albedo = vec4<f32>(aux_albedo, 0.0);
+    pixels[i].aux_normal = vec4<f32>(aux_normal, 0.0);
 }
 
 fn aces(x: f32) -> f32 {

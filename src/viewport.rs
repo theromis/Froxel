@@ -476,7 +476,7 @@ fn paint_gpu(
     if frame.repaint {
         ctx.request_repaint();
     }
-    if crate::denoise::available() {
+    if crate::denoise::uses_oidn(session) {
         if let Err(err) = cache
             .trace
             .as_mut()

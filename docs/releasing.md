@@ -53,6 +53,20 @@ For a release (not a prerelease), also add
 KDE Discover read it, and the `Version` job fails without it
 ([Linux channels](#linux-channels)).
 
+## Open Image Denoise
+
+`release.yml` runs `tools/fetch_oidn.py`, which downloads the official Open
+Image Denoise release (pinned version and SHA-256 in the script) and copies
+the CPU device's libraries in: the macOS app's `Contents/Frameworks`
+(universal, lipo'd, each signed before the app; the licences go to
+`Contents/Resources`), beside `froxel.exe` in the Windows x64 zip, and
+`lib/` in the Linux x86_64 tarball. `tools/check_oidn.py` then renders the
+frog with `denoiser: "oidn"` and fails the job if the library does not load.
+Froxel loads the library at run time (`src/denoise.rs`), so every other
+package (MSIX, Mac App Store, deb, rpm, arm64 and x86 builds, phones) still
+starts and uses the edge filter. To move to a new OIDN, change `VERSION`
+and the digests in `tools/fetch_oidn.py` (the release page lists them).
+
 ## macOS signing
 
 The macOS app (`com.lonje.froxel`) and its dmg are signed with Developer ID,

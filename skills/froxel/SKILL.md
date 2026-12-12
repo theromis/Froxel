@@ -461,7 +461,8 @@ Clips are saved in the `.vox` and exported as glTF animations.
 ## Render
 
 `render` path-traces a PNG and blocks until it is written. Defaults: 256×256,
-16 samples, denoised, yaw 30°, pitch 25°. Yaw 0 puts the camera on +X; a model
+16 samples, denoised (Open Image Denoise when the binary ships it, else an
+edge filter; the reply's `denoiser` says which), yaw 30°, pitch 25°. Yaw 0 puts the camera on +X; a model
 facing −Y is face-on at yaw −90. Raise `samples` and the size for a final
 image. `views` writes extra angles in one call. For a video, write every
 frame in one call instead of one call per frame: `turntable: {from, to,

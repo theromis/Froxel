@@ -285,6 +285,7 @@ pub(super) fn render_sequence(session: &mut Session, params: &Value) -> Result<V
         "height": first["height"],
         "samples": first["samples"],
         "framed": first["framed"],
+        "denoiser": first["denoiser"],
         "files": files,
         "seconds": (seconds * 1000.0).round() / 1000.0
     }))

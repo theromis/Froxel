@@ -1577,11 +1577,11 @@ dependencies = [
  "image-webp",
  "jni",
  "libc",
+ "libloading",
  "log",
  "muda",
  "objc2 0.6.5",
  "objc2-foundation 0.3.2",
- "oidn",
  "png",
  "rfd",
  "rhai",
@@ -3187,17 +3187,6 @@ dependencies = [
  "objc2 0.5.3",
  "objc2-core-location",
  "objc2-foundation 0.2.2",
-]
-
-[[package]]
-name = "oidn"
-version = "2.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c750490adf2813dad251dace8cff2f57b6d67cd2d29e3127ba9e9bd13b46e32"
-dependencies = [
- "bitflags 2.13.2",
- "num_enum",
- "pkg-config",
 ]
 
 [[package]]

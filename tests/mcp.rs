@@ -1257,6 +1257,44 @@ fn render_takes_large_and_wide_sizes_and_refuses_unknown_arguments() {
 }
 
 #[test]
+fn render_replies_with_the_denoiser_that_ran() {
+    let mut head = Headless::new();
+    long_bar(&mut head);
+    let path = std::env::temp_dir().join(format!("froxel-denoiser-{}.png", std::process::id()));
+    let base = json!({"path": path, "width": 16, "height": 8, "samples": 1, "bounces": 0});
+    let with = |extra: Value| {
+        let mut args = base.clone();
+        for (key, value) in extra.as_object().unwrap() {
+            args[key] = value.clone();
+        }
+        args
+    };
+    let off = head.ok("render", with(json!({"denoise": false})));
+    assert_eq!(off["denoiser"], "off");
+    let filter = head.ok("render", with(json!({"denoiser": "filter"})));
+    assert_eq!(filter["denoiser"], "filter");
+    let auto = head.ok("render", base.clone());
+    let expected = if crate::denoise::available() {
+        "oidn"
+    } else {
+        "filter"
+    };
+    assert_eq!(auto["denoiser"], expected);
+    let oidn = head.call("render", with(json!({"denoiser": "oidn"})));
+    if crate::denoise::available() {
+        assert_eq!(oidn["result"]["isError"], false, "{oidn}");
+    } else {
+        assert!(error_text(&oidn).contains("denoiser 'oidn'"), "{oidn}");
+    }
+    let bad = head.call("render", with(json!({"denoiser": "nlm"})));
+    assert!(
+        error_text(&bad).contains("'auto', 'oidn', or 'filter'"),
+        "{bad}"
+    );
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
 fn preview_writes_a_lit_framed_png_and_keeps_the_camera() {
     let mut head = Headless::new();
     marked_block(&mut head);

@@ -350,9 +350,13 @@ The binary is `target/release/froxel`. On macOS the File and Edit commands live 
 the application menu bar. Elsewhere, or with `FROXEL_NO_NATIVE_MENU` set, they are
 in a menu strip at the top of the window.
 
-`--features oidn` links [Open Image Denoise](https://www.openimagedenoise.org) for
-`--denoise`. It needs the library on the build machine. Without it, Froxel uses
-its built-in edge-aware filter.
+`--denoise` runs [Open Image Denoise](https://www.openimagedenoise.org), the
+neural denoiser of Blender Cycles, when its library is found at run time; the
+macOS app, the Windows x64 zip, and the Linux x86_64 tarball ship it. A build
+from source fetches it with `python3 tools/fetch_oidn.py target/release`
+(the official release for this platform, checked by SHA-256). Without it,
+Froxel uses its built-in edge-aware filter; `--denoiser filter` picks that
+filter on purpose, and the reply's `denoiser` says which one ran.
 
 `--features clip-metal` (or `clip` on the CPU) adds the CLIP semantic term of
 `optimize_to_views` through [candle](https://github.com/huggingface/candle). It

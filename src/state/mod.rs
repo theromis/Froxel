@@ -1120,6 +1120,8 @@ pub struct Session {
     pub(crate) render_settle_since: f64,
     pub aces: bool,
     pub denoise: bool,
+    /// Which denoiser `denoise` runs; Auto is Open Image Denoise when it loads.
+    pub denoiser: crate::denoise::Denoiser,
     /// Viewport-only sway and bob. Off leaves the mesh still. Not saved.
     pub motion_preview: bool,
     /// The viewport draws the Export section's bevel.
