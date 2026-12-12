@@ -51,8 +51,13 @@
   `oidn`, `filter`) and replies with the one that ran; the Render panel has
   the same choice. OIDN is guided by the albedo and normal averaged over all
   the frame's samples, CPU and `gpu` alike (they were the first sample's,
-  not antialiased), and prefilters them before the colour, so silhouettes
-  and voxel edges stay sharp at 8 to 24 samples.
+  not antialiased), so silhouettes and voxel edges stay sharp at 8 to 24
+  samples. The guides are noise-free in a voxel scene and are prefiltered
+  only with a lens (`aperture` above 0); OIDN runs on its GPU device (Metal
+  on Apple silicon) and a `frames` or `turntable` sequence keeps its filters
+  from frame to frame. A 1080 x 1920 frame denoises in about 0.5 s on an
+  Apple M4 instead of 2.4 s (prefiltering both guides and building the
+  filters again for every frame), with the same picture.
 - `render` takes `animatedSeed` and `frameNumber`. With the default
   `animatedSeed` false every frame of a sequence and every separate call
   uses `seed`, so a still camera gives identical frames and an animation

@@ -9,12 +9,21 @@
 //! (`tools/fetch_oidn.py` puts the release libraries there).
 //!
 //! OIDN gets the frame's mean colour and the albedo and normal averaged over
-//! the same samples. Those guides are prefiltered by OIDN itself first (one
-//! pass each), then the colour is filtered with `cleanAux`, which is the
-//! highest-quality mode the OIDN documentation describes.
+//! the same samples, and filters the colour with `cleanAux`, the
+//! highest-quality mode the OIDN documentation describes. The guides of a
+//! voxel scene are noise-free already: the first hit of a camera ray does not
+//! depend on the sample, and smooth glass is looked through along its one
+//! refracted ray. Only a lens (`aperture` above 0) makes them noisy; then
+//! OIDN prefilters them first, one pass each ([`noisy_guides`]). Each of
+//! those passes costs as much as the colour pass, so leaving them out makes
+//! a denoise about three times faster with the same picture.
+//!
+//! The device, its buffers, and the committed filters are kept for the next
+//! frame of the same size: a `frames` or `turntable` sequence builds them
+//! once and then only uploads, executes, and reads back.
 
 use crate::trace::Image;
-use std::ffi::{c_char, c_void, CStr, CString};
+use std::ffi::{c_char, c_void, CStr};
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 
@@ -106,7 +115,7 @@ pub fn name() -> String {
 pub fn hover() -> String {
     match load() {
         Ok(oidn) => format!(
-            "Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered). The viewport switches to it when Samples is reached. Loaded from {}.",
+            "Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {}.",
             oidn.path.display()
         ),
         Err(err) => format!(
@@ -115,28 +124,49 @@ pub fn hover() -> String {
     }
 }
 
-pub fn denoise_image(image: &Image) -> Result<Vec<[f32; 3]>, String> {
+/// Whether the session's denoiser guides carry noise and are prefiltered:
+/// with a lens, whose rays start at a random point of the aperture.
+pub fn noisy_guides(session: &crate::state::Session) -> bool {
+    session.aperture > 0.0
+}
+
+pub fn denoise_image(image: &Image, prefilter: bool) -> Result<Vec<[f32; 3]>, String> {
     let mut color = image.mean();
     let (albedo, normal) = image.aux();
-    denoise_buffers(&mut color, &albedo, &normal, image.width, image.height)?;
+    denoise_buffers(
+        &mut color,
+        &albedo,
+        &normal,
+        image.width,
+        image.height,
+        prefilter,
+    )?;
     Ok(color)
 }
 
 /// Denoise `color` in place with Open Image Denoise. `albedo` and `normal`
-/// are the guides averaged over the same samples; they are prefiltered
-/// before the colour pass.
+/// are the guides averaged over the same samples; with `prefilter` they are
+/// denoised before the colour pass ([`noisy_guides`]).
 pub fn denoise_buffers(
     color: &mut [[f32; 3]],
     albedo: &[[f32; 3]],
     normal: &[[f32; 3]],
     width: u32,
     height: u32,
+    prefilter: bool,
 ) -> Result<(), String> {
     let count = (width as usize).saturating_mul(height as usize);
     if count == 0 || color.len() != count || albedo.len() != count || normal.len() != count {
         return Err("denoiser guides do not match the frame".into());
     }
-    load()?.run(color, albedo, normal, width as usize, height as usize)
+    load()?.run(
+        color,
+        albedo,
+        normal,
+        width as usize,
+        height as usize,
+        prefilter,
+    )
 }
 
 // The OIDN 2 C API (OpenImageDenoise/oidn.h), the part Froxel calls.
@@ -166,11 +196,11 @@ struct Api {
     release_filter: unsafe extern "C" fn(Handle),
 }
 
-/// A loaded library and its committed device. Calls go through the mutex:
-/// one denoise at a time.
+/// A loaded library, its committed device, and the filters of the last
+/// frame size. Calls go through the mutex: one denoise at a time.
 pub struct Oidn {
     api: Api,
-    handle: Mutex<usize>,
+    state: Mutex<State>,
     pub path: PathBuf,
     pub version: String,
     /// `cpu`, `metal`, `cuda`, `hip`, or `sycl`.
@@ -178,7 +208,7 @@ pub struct Oidn {
     _library: libloading::Library,
 }
 
-// SAFETY: the device handle is only touched under the mutex, and OIDN
+// SAFETY: the device and filter handles are only touched under the mutex, and OIDN
 // devices may be used from any thread.
 unsafe impl Send for Oidn {}
 unsafe impl Sync for Oidn {}
@@ -313,7 +343,10 @@ fn open_at(path: &Path) -> Result<Oidn, String> {
             };
             return Ok(Oidn {
                 api,
-                handle: Mutex::new(device as usize),
+                state: Mutex::new(State {
+                    device,
+                    filters: None,
+                }),
                 path: path.to_path_buf(),
                 version,
                 device: kind_name,
@@ -342,7 +375,161 @@ unsafe fn last_error(api: &Api, device: Handle) -> Option<String> {
     Some(format!("Open Image Denoise error {code}: {text}"))
 }
 
+/// The buffers and committed filters of one frame size: the albedo and
+/// normal prefilters and the colour filter that reads them. Committing a
+/// filter builds its network for the size (most of a denoise on a GPU
+/// device), so a sequence of frames of one size commits once and then only
+/// writes the buffers and executes.
+#[derive(Clone, Copy)]
+struct Filters {
+    width: usize,
+    height: usize,
+    color: Handle,
+    albedo: Handle,
+    normal: Handle,
+    albedo_filter: Handle,
+    normal_filter: Handle,
+    color_filter: Handle,
+}
+
+/// The device and the [`Filters`] of the last frame size, under one lock.
+struct State {
+    device: Handle,
+    filters: Option<Filters>,
+}
+
+impl State {
+    /// Release the cached filters and buffers.
+    ///
+    /// # Safety
+    /// The handles in `filters` belong to `api`'s device.
+    unsafe fn forget(&mut self, api: &Api) {
+        if let Some(filters) = self.filters.take() {
+            for filter in [
+                filters.albedo_filter,
+                filters.normal_filter,
+                filters.color_filter,
+            ] {
+                if !filter.is_null() {
+                    (api.release_filter)(filter);
+                }
+            }
+            for buffer in [filters.color, filters.albedo, filters.normal] {
+                if !buffer.is_null() {
+                    (api.release_buffer)(buffer);
+                }
+            }
+        }
+    }
+}
+
 impl Oidn {
+    /// The cached filters for `width` x `height`, built and committed when
+    /// the size changed.
+    ///
+    /// # Safety
+    /// `state.device` is this library's live device.
+    unsafe fn filters_for<'a>(
+        &self,
+        state: &'a mut State,
+        width: usize,
+        height: usize,
+    ) -> Result<&'a Filters, String> {
+        let api = &self.api;
+        if state
+            .filters
+            .as_ref()
+            .is_some_and(|f| f.width == width && f.height == height)
+        {
+            return Ok(state.filters.as_ref().expect("checked above"));
+        }
+        state.forget(api);
+        let device = state.device;
+        let bytes = width * height * 12;
+        let error = |what: &str| {
+            last_error(api, device).unwrap_or_else(|| format!("Open Image Denoise: no {what}"))
+        };
+        let mut filters = Filters {
+            width,
+            height,
+            color: std::ptr::null_mut(),
+            albedo: std::ptr::null_mut(),
+            normal: std::ptr::null_mut(),
+            albedo_filter: std::ptr::null_mut(),
+            normal_filter: std::ptr::null_mut(),
+            color_filter: std::ptr::null_mut(),
+        };
+        // Stored before anything can fail, so `forget` releases what was made.
+        let built = (|| -> Result<Filters, String> {
+            for slot in [&mut filters.color, &mut filters.albedo, &mut filters.normal] {
+                *slot = (api.new_buffer)(device, bytes);
+                if slot.is_null() {
+                    return Err(error("buffer"));
+                }
+            }
+            let image = |filter: Handle, slot: &CStr, buffer: Handle| {
+                (api.set_image)(
+                    filter,
+                    slot.as_ptr(),
+                    buffer,
+                    FORMAT_FLOAT3,
+                    width,
+                    height,
+                    0,
+                    0,
+                    0,
+                );
+            };
+            let new_filter = || {
+                let filter = (api.new_filter)(device, c"RT".as_ptr());
+                if filter.is_null() {
+                    Err(error("RT filter"))
+                } else {
+                    Ok(filter)
+                }
+            };
+            // Prefilter the guides in place, then the colour with them.
+            filters.albedo_filter = new_filter()?;
+            image(filters.albedo_filter, c"albedo", filters.albedo);
+            image(filters.albedo_filter, c"output", filters.albedo);
+            filters.normal_filter = new_filter()?;
+            image(filters.normal_filter, c"normal", filters.normal);
+            image(filters.normal_filter, c"output", filters.normal);
+            filters.color_filter = new_filter()?;
+            image(filters.color_filter, c"color", filters.color);
+            image(filters.color_filter, c"albedo", filters.albedo);
+            image(filters.color_filter, c"normal", filters.normal);
+            image(filters.color_filter, c"output", filters.color);
+            (api.set_bool)(filters.color_filter, c"hdr".as_ptr(), true);
+            // A fixed scale, not OIDN's autoexposure of the whole frame: the
+            // sky or a background behind the model then cannot change the
+            // model, nor a turning model the next frame's exposure. Froxel's
+            // linear colour is already on the scale its ACES tonemap expects.
+            (api.set_float)(filters.color_filter, c"inputScale".as_ptr(), INPUT_SCALE);
+            // The guides are noise-free (prefiltered when they are not).
+            (api.set_bool)(filters.color_filter, c"cleanAux".as_ptr(), true);
+            for filter in [
+                filters.albedo_filter,
+                filters.normal_filter,
+                filters.color_filter,
+            ] {
+                (api.commit_filter)(filter);
+            }
+            if let Some(err) = last_error(api, device) {
+                return Err(err);
+            }
+            Ok(filters)
+        })();
+        match built {
+            Ok(filters) => Ok(state.filters.insert(filters)),
+            Err(err) => {
+                state.filters = Some(filters);
+                state.forget(api);
+                Err(err)
+            }
+        }
+    }
+
     fn run(
         &self,
         color: &mut [[f32; 3]],
@@ -350,118 +537,35 @@ impl Oidn {
         normal: &[[f32; 3]],
         width: usize,
         height: usize,
+        prefilter: bool,
     ) -> Result<(), String> {
-        let guard = self.handle.lock().unwrap_or_else(|err| err.into_inner());
-        let device = *guard as Handle;
+        let mut state = self.state.lock().unwrap_or_else(|err| err.into_inner());
         let api = &self.api;
         let bytes = width * height * 12;
-        let name = |text: &str| CString::new(text).expect("filter name");
-        let (color_name, albedo_name, normal_name, output_name) = (
-            name("color"),
-            name("albedo"),
-            name("normal"),
-            name("output"),
-        );
-        // SAFETY: every handle below is created here, used under the lock,
-        // and released before returning; buffers are `bytes` long and the
-        // slices are exactly width * height pixels of three f32.
+        // SAFETY: the device and the cached handles are used under the lock
+        // only; the buffers are `bytes` long and the slices exactly width *
+        // height pixels of three f32.
         unsafe {
-            let mut buffers = Vec::new();
-            let mut filters = Vec::new();
+            let device = state.device;
             let result = (|| -> Result<(), String> {
-                let mut upload = |pixels: &[[f32; 3]]| -> Result<Handle, String> {
-                    let buffer = (api.new_buffer)(device, bytes);
-                    if buffer.is_null() {
-                        return Err(last_error(api, device)
-                            .unwrap_or_else(|| "Open Image Denoise: no buffer".into()));
-                    }
-                    buffers.push(buffer);
-                    (api.write_buffer)(buffer, 0, bytes, pixels.as_ptr().cast());
-                    Ok(buffer)
-                };
-                let color_buf = upload(color)?;
-                let albedo_buf = upload(albedo)?;
-                let normal_buf = upload(normal)?;
-                let mut filter = |inputs: &[(&CString, Handle)],
-                                  output: Handle,
-                                  hdr: bool,
-                                  clean_aux: bool|
-                 -> Result<(), String> {
-                    let rt = name("RT");
-                    let filter = (api.new_filter)(device, rt.as_ptr());
-                    if filter.is_null() {
-                        return Err(last_error(api, device)
-                            .unwrap_or_else(|| "Open Image Denoise: no RT filter".into()));
-                    }
-                    filters.push(filter);
-                    for (slot, buffer) in inputs {
-                        let fmt = FORMAT_FLOAT3;
-                        (api.set_image)(
-                            filter,
-                            slot.as_ptr(),
-                            *buffer,
-                            fmt,
-                            width,
-                            height,
-                            0,
-                            0,
-                            0,
-                        );
-                    }
-                    (api.set_image)(
-                        filter,
-                        output_name.as_ptr(),
-                        output,
-                        FORMAT_FLOAT3,
-                        width,
-                        height,
-                        0,
-                        0,
-                        0,
-                    );
-                    if hdr {
-                        (api.set_bool)(filter, name("hdr").as_ptr(), true);
-                        // A fixed scale, not OIDN's autoexposure of the whole
-                        // frame: the sky or a background behind the model
-                        // then cannot change the model, nor a turning model
-                        // the next frame's exposure. Froxel's linear colour
-                        // is already on the scale its ACES tonemap expects.
-                        (api.set_float)(filter, name("inputScale").as_ptr(), INPUT_SCALE);
-                    }
-                    if clean_aux {
-                        (api.set_bool)(filter, name("cleanAux").as_ptr(), true);
-                    }
-                    (api.commit_filter)(filter);
-                    (api.execute_filter)(filter);
-                    match last_error(api, device) {
-                        Some(err) => Err(err),
-                        None => Ok(()),
-                    }
-                };
-                // Prefilter the guides in place, then the colour with them.
-                filter(&[(&albedo_name, albedo_buf)], albedo_buf, false, false)?;
-                filter(&[(&normal_name, normal_buf)], normal_buf, false, false)?;
-                filter(
-                    &[
-                        (&color_name, color_buf),
-                        (&albedo_name, albedo_buf),
-                        (&normal_name, normal_buf),
-                    ],
-                    color_buf,
-                    true,
-                    true,
-                )?;
-                (api.read_buffer)(color_buf, 0, bytes, color.as_mut_ptr().cast());
+                let filters = self.filters_for(&mut state, width, height)?;
+                (api.write_buffer)(filters.color, 0, bytes, color.as_ptr().cast());
+                (api.write_buffer)(filters.albedo, 0, bytes, albedo.as_ptr().cast());
+                (api.write_buffer)(filters.normal, 0, bytes, normal.as_ptr().cast());
+                if prefilter {
+                    (api.execute_filter)(filters.albedo_filter);
+                    (api.execute_filter)(filters.normal_filter);
+                }
+                (api.execute_filter)(filters.color_filter);
+                (api.read_buffer)(filters.color, 0, bytes, color.as_mut_ptr().cast());
                 match last_error(api, device) {
                     Some(err) => Err(err),
                     None => Ok(()),
                 }
             })();
-            for filter in filters {
-                (api.release_filter)(filter);
-            }
-            for buffer in buffers {
-                (api.release_buffer)(buffer);
+            if result.is_err() {
+                // Built again on the next frame rather than trusted.
+                state.forget(api);
             }
             result
         }
@@ -470,9 +574,13 @@ impl Oidn {
 
 impl Drop for Oidn {
     fn drop(&mut self) {
-        let device = *self.handle.lock().unwrap_or_else(|err| err.into_inner()) as Handle;
-        // SAFETY: the device was created by this library and is released once.
-        unsafe { (self.api.release_device)(device) };
+        let state = self.state.get_mut().unwrap_or_else(|err| err.into_inner());
+        // SAFETY: the device and its filters were created by this library
+        // and are released once.
+        unsafe {
+            state.forget(&self.api);
+            (self.api.release_device)(state.device);
+        }
     }
 }
 

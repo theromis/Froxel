@@ -1653,7 +1653,11 @@ library loads, else the edge-aware 3 × 3 filter; `oidn` asks for OIDN and is
 an error without it; `filter` is the edge filter. OIDN runs on the finished
 frame, guided by the first-hit albedo and normal averaged over the same
 samples as the colour (antialiased, the hit mean on a background's rim),
-each prefiltered by OIDN before the colour pass (`cleanAux`). The library is
+with `cleanAux`. Those guides are noise-free in a voxel scene (smooth glass
+is looked through), so they are prefiltered by OIDN only when `aperture` is
+above 0. OIDN runs on its GPU device where it has one (Metal on Apple
+silicon, CUDA, HIP, SYCL), else the CPU, and a `frames` or `turntable`
+sequence keeps its filters from frame to frame. The library is
 loaded at run time from `FROXEL_OIDN` (a folder or the file), beside the
 binary, its `lib/`, the app's `Contents/Frameworks`, `../lib/froxel`, or the
 system's library path; the macOS app, the Windows x64 zip, and the Linux

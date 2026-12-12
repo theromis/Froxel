@@ -182,6 +182,7 @@ pub(super) fn filtered_covered(
                 &normal,
                 image.width,
                 image.height,
+                crate::denoise::noisy_guides(session),
             )?;
             Ok(color)
         } else {

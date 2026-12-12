@@ -937,7 +937,7 @@ pub fn view_size(viewport: [u32; 2], cap: u32) -> [u32; 2] {
 pub fn filtered(image: &Image, session: &Session) -> Result<Vec<[f32; 3]>, String> {
     if crate::denoise::uses_oidn(session) {
         if image.samples >= session.render_sample_cap() && image.row == 0 {
-            crate::denoise::denoise_image(image)
+            crate::denoise::denoise_image(image, crate::denoise::noisy_guides(session))
         } else {
             Ok(image.shown.clone())
         }

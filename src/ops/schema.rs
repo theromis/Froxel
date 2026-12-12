@@ -1204,7 +1204,7 @@ fn build() -> Vec<Value> {
             "animatedSeed": bool_prop("Mix frameNumber into the seed, so every frame of a sequence has its own noise (Cycles' animated seed). Default false: every frame uses seed, and a camera or model that does not change gives the same frame."),
             "frameNumber": hard(int_prop("The frame number animatedSeed mixes in, 0..2147483647. Default 0; in frames or turntable frame k is frameNumber + k unless the item gives its own, so a sequence split over several calls keeps each frame's noise."), 0.0, 2147483647.0),
             "denoise": {"type": "boolean", "description": denoise},
-            "denoiser": {"type": "string", "enum": ["auto", "oidn", "filter"], "description": "auto (default): Open Image Denoise when its library loads (the release builds ship it), else the edge filter. oidn: Open Image Denoise, the neural denoiser of Blender Cycles, guided by the albedo and normal averaged over the frame's samples and prefiltered; an error when it is not available. filter: the edge-aware 3 x 3 filter."},
+            "denoiser": {"type": "string", "enum": ["auto", "oidn", "filter"], "description": "auto (default): Open Image Denoise when its library loads (the release builds ship it), else the edge filter. oidn: Open Image Denoise, the neural denoiser of Blender Cycles, guided by the albedo and normal averaged over the frame's samples (prefiltered when aperture is above 0); an error when it is not available. filter: the edge-aware 3 x 3 filter."},
             "atmospheric": {"type": "boolean", "description": "Nishita sky."},
             "skyIntensity": num_prop("Sky intensity."),
             "sunIntensity": num_prop("Sun intensity."),

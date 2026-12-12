@@ -34,19 +34,14 @@ fn the_library_is_looked_for_beside_the_binary_and_then_by_name() {
 #[test]
 fn mismatched_guides_are_refused() {
     let mut color = vec![[0.5; 3]; 4];
-    let err = denoise_buffers(&mut color, &[[0.0; 3]; 3], &[[0.0; 3]; 4], 2, 2).unwrap_err();
+    let err = denoise_buffers(&mut color, &[[0.0; 3]; 3], &[[0.0; 3]; 4], 2, 2, false).unwrap_err();
     assert!(err.contains("guides"), "{err}");
 }
 
-/// Open Image Denoise flattens noise on a flat field and keeps a step edge.
-/// Skipped where the library is not found (run tools/fetch_oidn.py).
-#[test]
-fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
-    if !available() {
-        eprintln!("Open Image Denoise not found; skipped");
-        return;
-    }
-    let (w, h) = (64u32, 48u32);
+/// A noisy step edge of `w` x `h`: colour, albedo, and normal.
+type Field = (Vec<[f32; 3]>, Vec<[f32; 3]>, Vec<[f32; 3]>);
+
+fn noisy_edge(w: u32, h: u32) -> Field {
     let mut state = 12345u32;
     let mut noise = || {
         state ^= state << 13;
@@ -65,8 +60,28 @@ fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
             albedo.push([base; 3]);
         }
     }
+    (color, albedo, normal)
+}
+
+/// Open Image Denoise flattens noise on a flat field and keeps a step edge,
+/// with and without the prefilter passes.
+/// Skipped where the library is not found (run tools/fetch_oidn.py).
+#[test]
+fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
+    if !available() {
+        eprintln!("Open Image Denoise not found; skipped");
+        return;
+    }
+    for prefilter in [false, true] {
+        flattens_and_keeps(prefilter);
+    }
+}
+
+fn flattens_and_keeps(prefilter: bool) {
+    let (w, h) = (64u32, 48u32);
+    let (mut color, albedo, normal) = noisy_edge(w, h);
     let before = color.clone();
-    denoise_buffers(&mut color, &albedo, &normal, w, h).unwrap();
+    denoise_buffers(&mut color, &albedo, &normal, w, h, prefilter).unwrap();
     let error = |img: &[[f32; 3]]| -> f32 {
         img.iter()
             .zip(&albedo)
@@ -85,4 +100,33 @@ fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
     let left = color[row + (w / 2) as usize - 1][0];
     let right = color[row + (w / 2) as usize][0];
     assert!(right - left > 0.4, "{left} {right}");
+}
+
+/// The filters kept between frames give the frame a fresh device would: a
+/// second call of the same size, and one after a call of another size (the
+/// filters are built again), match the first byte for byte.
+#[test]
+fn kept_filters_give_the_same_frame() {
+    if !available() {
+        eprintln!("Open Image Denoise not found; skipped");
+        return;
+    }
+    let run = |w: u32, h: u32| {
+        let (mut color, albedo, normal) = noisy_edge(w, h);
+        denoise_buffers(&mut color, &albedo, &normal, w, h, false).unwrap();
+        color
+    };
+    let first = run(40, 30);
+    assert_eq!(run(40, 30), first);
+    let other = run(24, 18);
+    assert_eq!(other.len(), 24 * 18);
+    assert_eq!(run(40, 30), first);
+}
+
+#[test]
+fn only_a_lens_makes_the_guides_noisy() {
+    let mut session = crate::state::Session::new();
+    assert!(!noisy_guides(&session));
+    session.aperture = 0.5;
+    assert!(noisy_guides(&session));
 }
