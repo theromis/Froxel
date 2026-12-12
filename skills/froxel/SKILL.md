@@ -119,7 +119,10 @@ server is still running. A server started with `--watch` reloads by itself.
   save and reopen, or a `mirror_object` copy, need no subtraction then.
 - `set_palette` also sets a slot's Render material (`material` `metal`,
   `glass`, `emissive`, with `roughness`, `metallic`, `transparency`, `ior`,
-  `emission`, `power`); leave the colour out to change only that.
+  `emission`, `power`); leave the colour out to change only that. Glass
+  cells of one slot render as one refracting body tinted by the slot
+  colour; `transparency` is the glass share (0 is opaque, a new glass slot
+  gets 1), so a solid glass block shows what is behind and inside it.
 - Palette `0` erases. Slots `1..255` are colours; set them with `set_palette`
   (`entries` sets many at once) before you fill. A colour is `color:
   "#rrggbb"` (or `"#rrggbbaa"`) or `r`, `g`, `b`, so a concept's hex codes

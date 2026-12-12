@@ -16,6 +16,10 @@ pub(super) fn build_world(session: &Session) -> World {
         max[1] = max[1].max(cell.1);
         max[2] = max[2].max(cell.2);
     }
+    let mut glass = [false; 256];
+    for (slot, material) in session.materials.iter().enumerate().take(256) {
+        glass[slot] = slot != 0 && material.ty == MaterialType::Glass;
+    }
     let mut lights = Vec::new();
     let mut below = 0.0;
     let offsets = [
@@ -42,7 +46,11 @@ pub(super) fn build_world(session: &Session) -> World {
                 cell.1 + normal.y as i32,
                 cell.2 + normal.z as i32,
             );
-            if voxels.contains_key(&neighbor) {
+            // A face against glass still shines through it.
+            if voxels
+                .get(&neighbor)
+                .is_some_and(|slot| !glass[*slot as usize])
+            {
                 continue;
             }
             let power = radiance[0] + radiance[1] + radiance[2];
@@ -68,6 +76,7 @@ pub(super) fn build_world(session: &Session) -> World {
         grid: pack_grid(&voxels, min, max),
         boxes: super::boxes::Boxes::new(&session.visible_strand_boxes(None)),
         lights,
+        glass,
         min,
         max,
         count,
@@ -265,8 +274,10 @@ pub(super) fn march(world: &World, origin: Vec3, dir: Vec3) -> Option<Hit> {
     let grid = march_grid(world, origin, dir);
     let limit = grid.as_ref().map_or(f32::MAX, |(_, t)| *t);
     if let Some((t, normal, slot)) = world.boxes.hit(origin, dir, limit) {
+        let point = origin + dir * t;
         return Some(Hit {
-            point: origin + dir * t,
+            point,
+            at: point,
             normal,
             slot,
         });
@@ -281,6 +292,13 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
     }
     let Some(entry) = ray_box_entry(origin, dir, world.min, world.max) else {
         return None;
+    };
+    // A ray from outside meets the box on the face of its entry axis; one
+    // that starts inside has no face behind it.
+    let face = if entry > 0.0 {
+        box_entry_normal(origin, dir, world.min, world.max)
+    } else {
+        -dir.normalize_or_zero()
     };
     let origin = origin + dir * entry;
     let mut cell = [
@@ -325,10 +343,15 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
             (start - coord) / component
         };
     }
-    let mut normal = -dir.normalize_or_zero();
-    if let Some(slot) = world.slot(cell[0], cell[1], cell[2]) {
-        return Some((hit_at(cell, normal, slot), entry));
-    }
+    let mut normal;
+    // A ray that starts in glass is inside that glass body: it goes on
+    // through cells of the same slot and stops where it leaves them. One
+    // that enters the box onto glass is entering it.
+    let inside = match world.slot(cell[0], cell[1], cell[2]) {
+        Some(slot) if entry <= 0.0 && world.glass[slot as usize] => Some(slot),
+        Some(slot) => return Some((hit_at(cell, face, slot, origin), entry)),
+        None => None,
+    };
     for _ in 0..MAX_STEPS {
         let axis = if tmax[0] <= tmax[1] && tmax[0] <= tmax[2] {
             0
@@ -349,28 +372,120 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
         if cell[axis] < world.min[axis] - 1 || cell[axis] > world.max[axis] + 1 {
             return None;
         }
-        if let Some(slot) = world.slot(cell[0], cell[1], cell[2]) {
-            return Some((hit_at(cell, normal, slot), entered));
+        let at = origin + dir * (entered - entry);
+        match (world.slot(cell[0], cell[1], cell[2]), inside) {
+            (Some(slot), Some(body)) if slot == body => {}
+            (Some(slot), _) => return Some((hit_at(cell, normal, slot, at), entered)),
+            (None, Some(body)) => {
+                // Leaving the glass into air: the face of the last glass
+                // cell, its normal out of the glass.
+                let mut last = cell;
+                last[axis] -= step[axis];
+                return Some((hit_at(last, -normal, body, at), entered));
+            }
+            (None, None) => {}
         }
     }
     None
 }
 
-pub(super) fn hit_at(cell: [i32; 3], normal: Vec3, slot: u8) -> Hit {
+pub(super) fn hit_at(cell: [i32; 3], normal: Vec3, slot: u8, at: Vec3) -> Hit {
     let point =
         Vec3::new(cell[0] as f32, cell[1] as f32, cell[2] as f32) + Vec3::splat(0.5) + normal * 0.5;
     Hit {
         point,
+        at,
         normal,
         slot,
     }
 }
 
-pub(super) fn occluded(world: &World, origin: Vec3, dir: Vec3, max_dist: f32) -> bool {
-    let Some(hit) = march(world, origin + dir * 0.002, dir) else {
-        return false;
-    };
-    (hit.point - origin).dot(dir) < max_dist
+/// A point just off a face at `at`, on the side `dir` goes to: across the
+/// face when `dir` crosses it, back when it turns away. Taken along the face
+/// normal, so a grazing ray still starts in the right cell.
+pub(super) fn leave(at: Vec3, normal: Vec3, dir: Vec3) -> Vec3 {
+    let side = if dir.dot(normal) >= 0.0 { 1.0 } else { -1.0 };
+    at + normal * (2.0e-3 * side) + dir * 1.0e-3
+}
+
+/// Most glass faces a shadow ray crosses before it counts as blocked.
+const SHADOW_CROSSINGS: usize = 16;
+
+/// The light a shadow ray from `origin` carries over `max_dist`: none behind
+/// an opaque cell, all of it in the clear, and tinted by every glass body it
+/// passes, straight through. A shadow ray does not refract, so glass casts a
+/// coloured shadow rather than caustics; [`glass_filter`] is the tint.
+pub(super) fn transmittance(
+    world: &World,
+    session: &Shade,
+    origin: Vec3,
+    dir: Vec3,
+    max_dist: f32,
+) -> [f32; 3] {
+    let mut through = [1.0; 3];
+    let mut from = origin + dir * 0.002;
+    for _ in 0..SHADOW_CROSSINGS {
+        let Some(hit) = march(world, from, dir) else {
+            return through;
+        };
+        if (hit.at - origin).dot(dir) >= max_dist {
+            return through;
+        }
+        let material = &session.materials[hit.slot as usize];
+        if material.ty != MaterialType::Glass {
+            return [0.0; 3];
+        }
+        if dir.dot(hit.normal) < 0.0 {
+            let albedo = linear_rgb(session.palette[hit.slot as usize]);
+            through = mul(through, glass_filter(session, material, albedo, true));
+        }
+        from = leave(hit.at, hit.normal, dir);
+    }
+    [0.0; 3]
+}
+
+/// The colour a glass body passes on, once per body a ray enters. Absorption
+/// glass mixes its colour toward white by transparency. Probabilistic glass
+/// is a filter of its colour; for a shadow ray (`shadow`) only the
+/// transparency share of the light gets through, as the rest is the diffuse
+/// surface a camera ray sees there.
+pub(super) fn glass_filter(
+    session: &Shade,
+    material: &Material,
+    albedo: [f32; 3],
+    shadow: bool,
+) -> [f32; 3] {
+    let transparency = material.transparency.clamp(0.0, 1.0);
+    match session.glass_mode {
+        GlassMode::Absorption => lerp(albedo, [1.0; 3], transparency),
+        GlassMode::Probabilistic if shadow => scale(albedo, transparency),
+        GlassMode::Probabilistic => albedo,
+    }
+}
+
+/// The outward normal of the box face a ray from outside enters through:
+/// the axis whose near plane it crosses last.
+fn box_entry_normal(origin: Vec3, dir: Vec3, min: [i32; 3], max: [i32; 3]) -> Vec3 {
+    let o = origin.to_array();
+    let d = dir.to_array();
+    let mut best = (f32::MIN, Vec3::ZERO);
+    for axis in 0..3 {
+        if d[axis].abs() < 1.0e-8 {
+            continue;
+        }
+        let near = if d[axis] > 0.0 {
+            min[axis] as f32
+        } else {
+            max[axis] as f32 + 1.0
+        };
+        let t = (near - o[axis]) / d[axis];
+        if t > best.0 {
+            let mut normal = Vec3::ZERO;
+            normal[axis] = -d[axis].signum();
+            best = (t, normal);
+        }
+    }
+    best.1
 }
 
 pub(super) fn ray_box_entry(origin: Vec3, dir: Vec3, min: [i32; 3], max: [i32; 3]) -> Option<f32> {

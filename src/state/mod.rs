@@ -447,7 +447,9 @@ pub struct MaterialChange {
 impl MaterialChange {
     /// `material` with these fields set.
     pub fn apply(&self, mut material: Material) -> Material {
-        material.ty = self.ty.unwrap_or(material.ty);
+        if let Some(ty) = self.ty {
+            material.set_type(ty);
+        }
         material.roughness = self.roughness.unwrap_or(material.roughness);
         material.metallic = self.metallic.unwrap_or(material.metallic);
         material.transparency = self.transparency.unwrap_or(material.transparency);
@@ -455,6 +457,18 @@ impl MaterialChange {
         material.emission = self.emission.unwrap_or(material.emission);
         material.emission_power = self.power.unwrap_or(material.emission_power);
         material
+    }
+}
+
+impl Material {
+    /// Turn the slot into `ty`. A slot made glass with no transparency
+    /// becomes clear (1): transparency is the share of light the glass lets
+    /// through, and at 0 it would render as its diffuse surface.
+    pub fn set_type(&mut self, ty: MaterialType) {
+        if ty == MaterialType::Glass && self.ty != MaterialType::Glass && self.transparency <= 0.0 {
+            self.transparency = 1.0;
+        }
+        self.ty = ty;
     }
 }
 

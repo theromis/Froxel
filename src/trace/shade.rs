@@ -10,6 +10,7 @@ pub(super) fn radiance(
     dir: Vec3,
     bounce: i32,
     throughput: [f32; 3],
+    after: Event,
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
@@ -19,7 +20,16 @@ pub(super) fn radiance(
     let Some(hit) = march(world, origin, dir) else {
         return clamp_light(session, sky(session, dir, bounce == 0), throughput, bounce);
     };
-    shade_hit(world, session, hit, dir, bounce, throughput, rng)
+    shade_hit(world, session, hit, dir, bounce, throughput, after, rng)
+}
+
+/// What sent a ray: a diffuse bounce, whose hit already sampled the lights
+/// (next-event estimation), or a mirror, metal, or glass one, which did not,
+/// so an emissive cell it meets is counted.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Event {
+    Diffuse,
+    Specular,
 }
 
 /// The radiance a ray carries back from `hit`, its first cell. A camera
@@ -33,6 +43,7 @@ pub(super) fn shade_hit(
     dir: Vec3,
     bounce: i32,
     throughput: [f32; 3],
+    after: Event,
     rng: &mut Sampler,
 ) -> [f32; 3] {
     let bounces = session.max_bounces.clamp(1, 8);
@@ -40,9 +51,10 @@ pub(super) fn shade_hit(
     let albedo = linear_rgb(session.palette[hit.slot as usize]);
     match material.ty {
         MaterialType::Emissive => {
-            // Next-event estimation already samples these faces. Counting them
-            // again on a bounce would light the scene twice.
-            if bounce > 0 && session.stochastic_gi {
+            // Next-event estimation already samples these faces from a
+            // diffuse hit. Counting them again on its bounce would light the
+            // scene twice; seen in a mirror or through glass they count.
+            if bounce > 0 && session.stochastic_gi && after == Event::Diffuse {
                 [0.0; 3]
             } else {
                 clamp_light(
@@ -74,6 +86,7 @@ pub(super) fn shade_hit(
                         wi,
                         bounce + 1,
                         mul(throughput, albedo),
+                        Event::Specular,
                         rng,
                     );
                     mul(albedo, next)
@@ -98,8 +111,9 @@ pub(super) fn diffuse(
 ) -> [f32; 3] {
     let sun = sun_radiance(session);
     let ndotl = hit.normal.dot(session.sun_dir()).max(0.0);
-    let mut direct = if ndotl > 0.0 && !occluded(world, hit.point, session.sun_dir(), f32::MAX) {
-        scale(mul(albedo, sun), ndotl)
+    let mut direct = if ndotl > 0.0 {
+        let through = transmittance(world, session, hit.point, session.sun_dir(), f32::MAX);
+        scale(mul(mul(albedo, sun), through), ndotl)
     } else {
         [0.0; 3]
     };
@@ -116,6 +130,7 @@ pub(super) fn diffuse(
             wi,
             bounce + 1,
             mul(throughput, albedo),
+            Event::Diffuse,
             rng,
         );
         add(direct, mul(albedo, next))
@@ -130,6 +145,12 @@ pub(super) fn diffuse(
     }
 }
 
+/// A glass surface. `hit.normal` faces the ray where it enters the glass
+/// and points out of it where a ray inside leaves it, so a solid glass
+/// volume has faces only where it meets air or another material. Light
+/// that enters is filtered by the glass colour ([`glass_filter`]); with
+/// probabilistic glass a camera ray sees the diffuse surface of that colour
+/// instead with chance `1 - transparency`.
 pub(super) fn glass(
     world: &World,
     session: &Shade,
@@ -141,23 +162,50 @@ pub(super) fn glass(
     throughput: [f32; 3],
     rng: &mut Sampler,
 ) -> [f32; 3] {
+    let entering = dir.dot(hit.normal) < 0.0;
+    let filter = glass_filter(session, material, albedo, false);
     if session.glass_mode == GlassMode::Absorption {
-        let tint = lerp(
-            albedo,
-            [1.0, 1.0, 1.0],
-            material.transparency.clamp(0.0, 1.0),
-        );
+        let tint = if entering { filter } else { [1.0; 3] };
         let next = radiance(
             world,
             session,
-            hit.point + dir * 0.002,
+            leave(hit.at, hit.normal, dir),
             dir,
             bounce + 1,
             mul(throughput, tint),
+            Event::Specular,
             rng,
         );
         return mul(tint, next);
     }
+    if entering && rng.next_f32() >= material.transparency.clamp(0.0, 1.0) {
+        return diffuse(world, session, hit, albedo, bounce, throughput, rng);
+    }
+    let (wi, tint) = glass_bounce(hit, material, dir, filter, rng);
+    let next = radiance(
+        world,
+        session,
+        leave(hit.at, hit.normal, wi),
+        wi,
+        bounce + 1,
+        mul(throughput, tint),
+        Event::Specular,
+        rng,
+    );
+    mul(tint, next)
+}
+
+/// The dielectric step at a glass face: the reflected direction with the
+/// Fresnel chance (always, past the critical angle inside), else the
+/// refracted one. Returns the new direction and its colour: `filter` when
+/// the ray goes into the glass, white otherwise.
+pub(super) fn glass_bounce(
+    hit: &Hit,
+    material: &Material,
+    dir: Vec3,
+    filter: [f32; 3],
+    rng: &mut Sampler,
+) -> (Vec3, [f32; 3]) {
     let ior = material.ior.clamp(1.0, 3.0);
     let rough = material.roughness.clamp(0.0, 1.0);
     let entering = dir.dot(hit.normal) < 0.0;
@@ -169,40 +217,25 @@ pub(super) fn glass(
     if rough > 0.02 {
         n = ggx_sample_vndf(n, -dir, rough, rng);
     }
-    let cos_i = (-dir).dot(n).clamp(0.0, 1.0);
-    let fresnel = schlick(cos_i, ior);
-    let reflect_dir = reflect(dir, n);
-    if rng.next_f32() < fresnel {
-        return radiance(
-            world,
-            session,
-            hit.point + reflect_dir * 0.001,
-            reflect_dir,
-            bounce + 1,
-            throughput,
-            rng,
-        );
-    }
-    let Some(refract_dir) = refract(dir, n, eta) else {
-        return radiance(
-            world,
-            session,
-            hit.point + reflect_dir * 0.001,
-            reflect_dir,
-            bounce + 1,
-            throughput,
-            rng,
-        );
+    let reflected = reflect(dir, n);
+    let choice = rng.next_f32();
+    let Some(refracted) = refract(dir, n, eta) else {
+        return (reflected, [1.0; 3]);
     };
-    radiance(
-        world,
-        session,
-        hit.point + refract_dir * 0.001,
-        refract_dir,
-        bounce + 1,
-        throughput,
-        rng,
-    )
+    // Schlick's cosine is the one on the air side of the face.
+    let cos = if entering {
+        (-dir).dot(n)
+    } else {
+        refracted.dot(n).abs()
+    };
+    if choice < schlick(cos.clamp(0.0, 1.0), ior) {
+        return (reflected, [1.0; 3]);
+    }
+    // A rough facet can send the ray back out on the side it came from.
+    if refracted.dot(hit.normal) * dir.dot(hit.normal) <= 0.0 {
+        return (reflected, [1.0; 3]);
+    }
+    (refracted, if entering { filter } else { [1.0; 3] })
 }
 
 pub(super) fn nee(
@@ -236,12 +269,16 @@ pub(super) fn nee(
     let to = light.point - hit.point;
     let dist = to.length().max(1.0e-3);
     let wi = to / dist;
-    if occluded(world, hit.point, wi, dist - 0.02) {
+    let through = transmittance(world, session, hit.point, wi, dist - 0.02);
+    if through == [0.0; 3] {
         return [0.0; 3];
     }
     let cos_l = light.normal.dot(-wi).max(0.0);
     let cos_h = hit.normal.dot(wi).max(0.0);
-    let mut contrib = scale(mul(albedo, light.radiance), cos_l * cos_h / (dist * dist));
+    let mut contrib = scale(
+        mul(mul(albedo, light.radiance), through),
+        cos_l * cos_h / (dist * dist),
+    );
     if candidates > 1 && chosen_w > 0.0 {
         contrib = scale(contrib, total / (candidates as f32 * chosen_w.max(1.0e-6)));
     }
@@ -568,16 +605,62 @@ pub(super) fn sky(session: &Shade, dir: Vec3, include_sun: bool) -> [f32; 3] {
     color
 }
 
-/// The guides of a camera ray's first hit: its linear albedo and geometric
-/// normal, zero on a miss.
-pub(super) fn guides_of(session: &Shade, hit: Option<&Hit>) -> ([f32; 3], [f32; 3]) {
-    match hit {
-        Some(hit) => (
-            linear_rgb(session.palette[hit.slot as usize]),
-            [hit.normal.x, hit.normal.y, hit.normal.z],
-        ),
-        None => ([0.0; 3], [0.0; 3]),
+/// Most smooth glass faces the denoiser guides follow.
+const GUIDE_CROSSINGS: usize = 8;
+
+/// The denoiser guides of a camera ray: the linear albedo and geometric
+/// normal of its first hit, zero on a miss. Smooth glass is looked through,
+/// as Cycles' denoising passes do: the guides are those of what its
+/// refracted ray meets, times the glass filter, so the denoiser keeps what
+/// shows through the glass instead of smoothing it as noise.
+pub(super) fn guides_of(
+    world: &World,
+    session: &Shade,
+    dir: Vec3,
+    first: Option<&Hit>,
+) -> ([f32; 3], [f32; 3]) {
+    let Some(first) = first else {
+        return ([0.0; 3], [0.0; 3]);
+    };
+    let mut hit = *first;
+    let mut dir = dir;
+    let mut tint = [1.0; 3];
+    for _ in 0..GUIDE_CROSSINGS {
+        let material = &session.materials[hit.slot as usize];
+        let albedo = linear_rgb(session.palette[hit.slot as usize]);
+        let smooth = material.ty == MaterialType::Glass && material.roughness <= 0.02;
+        if !smooth {
+            return (mul(tint, albedo), hit.normal.to_array());
+        }
+        let entering = dir.dot(hit.normal) < 0.0;
+        let ior = material.ior.clamp(1.0, 3.0);
+        let (n, eta) = if entering {
+            (hit.normal, 1.0 / ior)
+        } else {
+            (-hit.normal, ior)
+        };
+        let refracted = if session.glass_mode == GlassMode::Absorption {
+            Some(dir)
+        } else {
+            refract(dir, n, eta)
+        };
+        let Some(next) = refracted else {
+            // Total internal reflection: the glass face itself.
+            return (mul(tint, albedo), hit.normal.to_array());
+        };
+        if entering {
+            tint = mul(tint, glass_filter(session, material, albedo, false));
+        }
+        let Some(after) = march(world, leave(hit.at, hit.normal, next), next) else {
+            return ([0.0; 3], [0.0; 3]);
+        };
+        hit = after;
+        dir = next;
     }
+    (
+        mul(tint, linear_rgb(session.palette[hit.slot as usize])),
+        hit.normal.to_array(),
+    )
 }
 
 pub(super) fn denoise(image: &Image) -> Vec<[f32; 3]> {

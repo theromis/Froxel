@@ -3567,6 +3567,18 @@ fn set_palette_sets_a_slots_material() {
     assert!((material.ior - 1.33).abs() < 1e-6 && (material.transparency - 0.8).abs() < 1e-6);
     // Leaving the colour out keeps it.
     assert_eq!(head.session.palette[9], before);
+    // A slot made glass with no transparency given becomes clear glass;
+    // a transparency given, or one it had, is kept.
+    head.ok("set_palette", json!({"index": 10, "material": "glass"}));
+    assert_eq!(head.session.materials[10].transparency, 1.0);
+    head.ok(
+        "set_palette",
+        json!({"index": 11, "material": "glass", "transparency": 0}),
+    );
+    assert_eq!(head.session.materials[11].transparency, 0.0);
+    head.ok("set_palette", json!({"index": 9, "material": "diffuse"}));
+    head.ok("set_palette", json!({"index": 9, "material": "glass"}));
+    assert!((head.session.materials[9].transparency - 0.8).abs() < 1e-6);
     // Emission is given 0..100 as the panel shows it.
     head.ok(
         "set_palette",

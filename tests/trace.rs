@@ -398,7 +398,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
         },
     );
     let png = encode_png(&image, &session).expect("png");
-    assert_eq!(md5(&png), "a2d980164df85f048c56944c5eb24839");
+    assert_eq!(md5(&png), "a1b904f1e27b3b67956f1e30997657d9");
 }
 
 #[test]
@@ -1259,4 +1259,198 @@ fn clamp_indirect_lowers_the_brightest_bounced_sample() {
         sum(&clamped),
         sum(&open)
     );
+}
+
+/// An emissive wall at x = 0 (white, or `wall`) seen from +X through a
+/// smooth glass slab three cells thick, with no sun and no sky, so all the
+/// light is the wall's. The glass is slot 2, the wall slot 1.
+fn glass_slab_scene(wall: [u8; 4], glass: [u8; 4], transparency: f32) -> Session {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    for y in -8..=8 {
+        for z in -8..=8 {
+            voxel(&mut session, (0, y, z), 1);
+        }
+    }
+    for x in 3..6 {
+        for y in -2..=2 {
+            for z in -2..=2 {
+                voxel(&mut session, (x, y, z), 2);
+            }
+        }
+    }
+    session.mesh_epoch = session.mesh_epoch.wrapping_add(1);
+    session.materials[1] = Material {
+        ty: MaterialType::Emissive,
+        emission: 0.05,
+        emission_power: 1,
+        ..Material::default()
+    };
+    session.palette[1] = wall;
+    session.materials[2] = Material {
+        ty: MaterialType::Glass,
+        transparency,
+        ior: 1.5,
+        roughness: 0.0,
+        ..Material::default()
+    };
+    session.palette[2] = glass;
+    session.stochastic_gi = true;
+    session.sun_intensity = 0.0;
+    session.sky_intensity = 0.0;
+    session.atmospheric_sky = false;
+    session.aces = false;
+    session.denoise = false;
+    session.ema_floor = 0.0;
+    session.max_bounces = 6;
+    session.max_samples = 16;
+    session.target = Vec3::new(3.0, 0.5, 0.5);
+    session.yaw = 0.0;
+    session.pitch = 0.0;
+    session.distance = 20.0;
+    session
+}
+
+/// The side of [`glass_slab_scene`]'s square frames; (16, 16) looks through
+/// the glass and (16, 4) at the wall beside it.
+const SLAB_FRAME: u32 = 33;
+
+fn slab_rgba(session: &Session) -> Vec<u8> {
+    let image = render_still(session, SLAB_FRAME, SLAB_FRAME, 16, 1);
+    display_rgba(&image, session).expect("rgba")
+}
+
+fn slab_pixel(rgba: &[u8], x: u32, y: u32) -> [u8; 3] {
+    let i = ((y * SLAB_FRAME + x) * 4) as usize;
+    [rgba[i], rgba[i + 1], rgba[i + 2]]
+}
+
+#[test]
+fn a_ray_inside_glass_leaves_at_the_far_face_of_the_body() {
+    let session = glass_slab_scene([255; 4], [255; 4], 1.0);
+    let world = build_world(&session);
+    // From outside: the near face of the slab, facing the ray.
+    let hit = march(&world, Vec3::new(10.0, 0.5, 0.5), -Vec3::X).expect("hit");
+    assert_eq!(hit.slot, 2);
+    assert_eq!(hit.normal, Vec3::X);
+    assert!((hit.at.x - 6.0).abs() < 1e-4, "{:?}", hit.at);
+    // From inside: no faces between the glass cells, out at x = 3 with the
+    // normal out of the glass, along the ray.
+    let hit = march(&world, Vec3::new(5.99, 0.3, 0.7), -Vec3::X).expect("hit");
+    assert_eq!(hit.slot, 2);
+    assert_eq!(hit.normal, -Vec3::X);
+    assert!(
+        (hit.at - Vec3::new(3.0, 0.3, 0.7)).length() < 1e-4,
+        "{:?}",
+        hit.at
+    );
+    // From inside towards an opaque cell: that cell, facing back.
+    let mut walled = glass_slab_scene([255; 4], [255; 4], 1.0);
+    walled.objects[0].cells.insert((2, 0, 0), 1);
+    let world = build_world(&walled);
+    let hit = march(&world, Vec3::new(5.5, 0.5, 0.5), -Vec3::X).expect("hit");
+    assert_eq!(hit.slot, 1);
+    assert_eq!(hit.normal, Vec3::X);
+}
+
+#[test]
+fn a_clear_glass_slab_shows_the_wall_behind_it() {
+    let session = glass_slab_scene([255, 40, 40, 255], [255; 4], 1.0);
+    let rgba = slab_rgba(&session);
+    let wall = slab_pixel(&rgba, 16, 4);
+    let through = slab_pixel(&rgba, 16, 16);
+    assert!(wall[0] > 100, "wall {wall:?}");
+    // Glass is not black: the wall shows through, red, losing only the
+    // Fresnel reflections of its two faces.
+    assert!(
+        through[0] as f32 >= wall[0] as f32 * 0.85,
+        "wall {wall:?}, through the glass {through:?}"
+    );
+    assert!(through[0] > through[1] + 40 && through[0] > through[2] + 40);
+}
+
+#[test]
+fn coloured_glass_tints_what_shows_through_it() {
+    let session = glass_slab_scene([255; 4], [70, 90, 255, 255], 1.0);
+    let rgba = slab_rgba(&session);
+    let wall = slab_pixel(&rgba, 16, 4);
+    let through = slab_pixel(&rgba, 16, 16);
+    assert!(
+        wall[0] > 100 && wall[0].abs_diff(wall[2]) < 8,
+        "wall {wall:?}"
+    );
+    assert!(
+        through[2] > through[0] + 40 && through[2] as f32 >= wall[2] as f32 * 0.8,
+        "wall {wall:?}, through the glass {through:?}"
+    );
+}
+
+#[test]
+fn glass_with_no_transparency_is_its_diffuse_surface() {
+    // Lit by the wall only from behind, the front of an opaque slab is dark.
+    let session = glass_slab_scene([255; 4], [255; 4], 0.0);
+    let rgba = slab_rgba(&session);
+    let through = slab_pixel(&rgba, 16, 16);
+    let wall = slab_pixel(&rgba, 16, 4);
+    assert!(
+        (through[0] as f32) < wall[0] as f32 * 0.3,
+        "wall {wall:?}, slab {through:?}"
+    );
+}
+
+#[test]
+fn a_shadow_ray_passes_glass_tinted_and_stops_at_an_opaque_cell() {
+    let session = glass_slab_scene([255; 4], [255, 128, 0, 255], 0.5);
+    let world = build_world(&session);
+    let shade = Shade::from_session(&session);
+    let through =
+        super::world::transmittance(&world, &shade, Vec3::new(10.0, 0.5, 0.5), -Vec3::X, 8.0);
+    let glass = linear_rgb([255, 128, 0, 255]);
+    for channel in 0..3 {
+        assert!(
+            (through[channel] - glass[channel] * 0.5).abs() < 1e-4,
+            "{through:?}"
+        );
+    }
+    let blocked = super::world::transmittance(
+        &world,
+        &shade,
+        Vec3::new(10.0, 0.5, 0.5),
+        -Vec3::X,
+        f32::MAX,
+    );
+    assert_eq!(blocked, [0.0; 3]);
+}
+
+#[test]
+fn gpu_glass_shows_the_wall_behind_it_as_the_cpu_does() {
+    for (wall, glass) in [
+        ([255, 40, 40, 255], [255; 4]),
+        ([255; 4], [70, 90, 255, 255]),
+    ] {
+        // A device per scene: these share a mesh epoch.
+        let Ok(mut gpu) = crate::trace_gpu::Headless::new([SLAB_FRAME, SLAB_FRAME]) else {
+            return;
+        };
+        let session = glass_slab_scene(wall, glass, 1.0);
+        let cpu = slab_rgba(&session);
+        let frame = gpu
+            .render(&session, [SLAB_FRAME, SLAB_FRAME], 1, false)
+            .expect("gpu frame");
+        for (x, y) in [(16, 4), (16, 16), (14, 18)] {
+            let a = slab_pixel(&cpu, x, y);
+            let b = slab_pixel(&frame.rgba, x, y);
+            for channel in 0..3 {
+                assert!(
+                    a[channel].abs_diff(b[channel]) <= 24,
+                    "pixel ({x}, {y}): cpu {a:?}, gpu {b:?}"
+                );
+            }
+        }
+        let through = slab_pixel(&frame.rgba, 16, 16);
+        assert!(
+            through.iter().any(|c| *c > 100),
+            "gpu glass is black: {through:?}"
+        );
+    }
 }

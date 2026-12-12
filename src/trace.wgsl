@@ -51,8 +51,13 @@ struct Adapt {
 struct Hit {
     found: bool,
     slot: u32,
+    // The centre of the hit face: diffuse shading starts here.
     point: vec3<f32>,
+    // Faces the ray, except where a ray inside glass leaves it: then it
+    // points out of the glass, along the ray.
     normal: vec3<f32>,
+    // Where the ray meets the face: glass refracts and reflects from here.
+    at: vec3<f32>,
 }
 struct Sample {
     color: vec3<f32>,
@@ -192,15 +197,39 @@ fn box_t(origin: vec3<f32>, dir: vec3<f32>) -> f32 {
     return max(t0, 0.0);
 }
 
+fn is_glass(slot: u32) -> bool {
+    return slot != 0u && materials[min(slot, 255u)].ty == 3u;
+}
+
 fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -> Hit {
     var miss: Hit;
     miss.found = false;
     miss.slot = 0u;
     miss.point = origin_in;
     miss.normal = vec3<f32>(0.0, 0.0, 1.0);
+    miss.at = origin_in;
     if (dot(dir, dir) < 1e-8) { return miss; }
     let entry = box_t(origin_in, dir);
     if (entry < 0.0) { return miss; }
+    // A ray from outside meets the box on the face of its entry axis (the
+    // near plane it crosses last); one that starts inside has none behind it.
+    var face = -safe_norm(dir);
+    if (entry > 0.0) {
+        let lo = vec3<f32>(u.origin.xyz);
+        let hi = lo + vec3<f32>(u.dims.xyz);
+        var best = -1e30;
+        for (var axis = 0; axis < 3; axis++) {
+            if (abs(dir[axis]) < 1e-8) { continue; }
+            var near = hi[axis];
+            if (dir[axis] > 0.0) { near = lo[axis]; }
+            let t = (near - origin_in[axis]) / dir[axis];
+            if (t > best) {
+                best = t;
+                face = vec3<f32>(0.0);
+                face[axis] = -sign(dir[axis]);
+            }
+        }
+    }
     let origin = origin_in + dir * entry;
     var cell = vec3<i32>(floor(origin));
     let step = vec3<i32>(select(vec3<i32>(-1), vec3<i32>(1), dir >= vec3<f32>(0.0)));
@@ -219,15 +248,22 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
             tmax[axis] = (start - origin[axis]) / dir[axis];
         }
     }
-    var normal = -safe_norm(dir);
+    var normal = face;
     let first = slot_at(cell);
-    if (first != 0u) {
+    // A ray that starts in glass is inside that glass body: it goes on
+    // through cells of the same slot and stops where it leaves them. One
+    // that enters the box onto glass is entering it.
+    var inside = 0u;
+    if (entry <= 0.0 && is_glass(first)) {
+        inside = first;
+    } else if (first != 0u) {
         *t_out = entry;
         var hit: Hit;
         hit.found = true;
         hit.slot = first;
-        hit.normal = normal;
-        hit.point = vec3<f32>(cell) + vec3<f32>(0.5) + normal * 0.5;
+        hit.normal = face;
+        hit.point = vec3<f32>(cell) + vec3<f32>(0.5) + face * 0.5;
+        hit.at = origin;
         return hit;
     }
     for (var n = 0; n < MAX_STEPS; n++) {
@@ -243,6 +279,7 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
             return miss;
         }
         let slot = slot_at(cell);
+        if (inside != 0u && slot == inside) { continue; }
         if (slot != 0u) {
             *t_out = entered;
             var hit: Hit;
@@ -250,6 +287,21 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
             hit.slot = slot;
             hit.normal = normal;
             hit.point = vec3<f32>(cell) + vec3<f32>(0.5) + normal * 0.5;
+            hit.at = origin + dir * (entered - entry);
+            return hit;
+        }
+        if (inside != 0u) {
+            // Leaving the glass into air: the face of the last glass cell,
+            // its normal out of the glass.
+            var last = cell;
+            last[axis] = last[axis] - step[axis];
+            *t_out = entered;
+            var hit: Hit;
+            hit.found = true;
+            hit.slot = inside;
+            hit.normal = -normal;
+            hit.point = vec3<f32>(last) + vec3<f32>(0.5) - normal * 0.5;
+            hit.at = origin + dir * (entered - entry);
             return hit;
         }
     }
@@ -281,6 +333,7 @@ fn strand_hit(origin: vec3<f32>, dir: vec3<f32>, limit: f32) -> Hit {
     best.slot = 0u;
     best.point = vec3<f32>(limit, 0.0, 0.0);
     best.normal = vec3<f32>(0.0, 0.0, 1.0);
+    best.at = origin;
     if (u.dims.w == 0u) { return best; }
     let inv = vec3<f32>(safe_inv(dir.x), safe_inv(dir.y), safe_inv(dir.z));
     var nearest = limit;
@@ -374,14 +427,106 @@ fn march(origin: vec3<f32>, dir: vec3<f32>) -> Hit {
         hit.slot = boxed.slot;
         hit.normal = boxed.normal;
         hit.point = origin + dir * boxed.point.x;
+        hit.at = hit.point;
     }
     return hit;
 }
 
-fn occluded(origin: vec3<f32>, dir: vec3<f32>, max_dist: f32) -> bool {
-    let hit = march(origin + dir * 0.002, dir);
-    if (!hit.found) { return false; }
-    return dot(hit.point - origin, dir) < max_dist;
+// A point just off a face at `at`, on the side `dir` goes to, taken along
+// the face normal so a grazing ray still starts in the right cell.
+fn leave(at: vec3<f32>, normal: vec3<f32>, dir: vec3<f32>) -> vec3<f32> {
+    var side = 1.0;
+    if (dot(dir, normal) < 0.0) { side = -1.0; }
+    return at + normal * (2e-3 * side) + dir * 1e-3;
+}
+
+// The colour a glass body passes on, once per body a ray enters (shade.rs
+// glass_filter): absorption mixes the colour toward white by transparency;
+// probabilistic glass is a filter of its colour, and a shadow ray gets only
+// the transparency share through.
+fn glass_filter(mat: Material, alb: vec3<f32>, shadow: bool) -> vec3<f32> {
+    let transparency = clamp(mat.transparency, 0.0, 1.0);
+    if ((u.misc1.x & 32u) != 0u) { return mix(alb, vec3<f32>(1.0), transparency); }
+    if (shadow) { return alb * transparency; }
+    return alb;
+}
+
+const SHADOW_CROSSINGS: i32 = 16;
+
+// The light a shadow ray carries over max_dist: none behind an opaque cell,
+// tinted straight through every glass body it passes (world.rs
+// transmittance).
+fn transmittance(origin: vec3<f32>, dir: vec3<f32>, max_dist: f32) -> vec3<f32> {
+    var through = vec3<f32>(1.0);
+    var start = origin + dir * 0.002;
+    for (var n = 0; n < SHADOW_CROSSINGS; n++) {
+        let hit = march(start, dir);
+        if (!hit.found || dot(hit.at - origin, dir) >= max_dist) { return through; }
+        let slot = min(hit.slot, 255u);
+        let mat = materials[slot];
+        if (mat.ty != 3u) { return vec3<f32>(0.0); }
+        if (dot(dir, hit.normal) < 0.0) {
+            through = through * glass_filter(mat, palette[slot].xyz, true);
+        }
+        start = leave(hit.at, hit.normal, dir);
+    }
+    return vec3<f32>(0.0);
+}
+
+fn schlick(cos_t: f32, ior: f32) -> f32 {
+    let r0 = pow((1.0 - ior) / (1.0 + ior), 2.0);
+    return r0 + (1.0 - r0) * pow(1.0 - clamp(cos_t, 0.0, 1.0), 5.0);
+}
+
+fn refract_dir(dir: vec3<f32>, n: vec3<f32>, eta: f32) -> vec4<f32> {
+    let cos_i = clamp(dot(-dir, n), -1.0, 1.0);
+    let sin2_t = eta * eta * (1.0 - cos_i * cos_i);
+    if (sin2_t > 1.0) { return vec4<f32>(0.0); }
+    return vec4<f32>(safe_norm(dir * eta + n * (eta * cos_i - sqrt(1.0 - sin2_t))), 1.0);
+}
+
+const GUIDE_CROSSINGS: i32 = 8;
+
+// The denoiser guides of a camera ray (shade.rs guides_of): smooth glass is
+// looked through, so the guides are those of what its refracted ray meets,
+// times the glass filter. Returns albedo in xyz; the normal goes to *normal.
+fn guides_of(first: Hit, dir_in: vec3<f32>, normal_out: ptr<function, vec3<f32>>) -> vec3<f32> {
+    var hit = first;
+    var dir = dir_in;
+    var tint = vec3<f32>(1.0);
+    for (var n = 0; n < GUIDE_CROSSINGS; n++) {
+        let slot = min(hit.slot, 255u);
+        let mat = materials[slot];
+        let alb = palette[slot].xyz;
+        if (mat.ty != 3u || mat.roughness > 0.02) {
+            *normal_out = hit.normal;
+            return tint * alb;
+        }
+        let entering = dot(dir, hit.normal) < 0.0;
+        let ior = clamp(mat.ior, 1.0, 3.0);
+        var nn = hit.normal;
+        var eta = 1.0 / ior;
+        if (!entering) {
+            nn = -hit.normal;
+            eta = ior;
+        }
+        var onward = vec4<f32>(dir, 1.0);
+        if ((u.misc1.x & 32u) == 0u) { onward = refract_dir(dir, nn, eta); }
+        if (onward.w == 0.0) {
+            *normal_out = hit.normal;
+            return tint * alb;
+        }
+        if (entering) { tint = tint * glass_filter(mat, alb, false); }
+        let after = march(leave(hit.at, hit.normal, onward.xyz), onward.xyz);
+        if (!after.found) {
+            *normal_out = vec3<f32>(0.0);
+            return vec3<f32>(0.0);
+        }
+        hit = after;
+        dir = onward.xyz;
+    }
+    *normal_out = hit.normal;
+    return tint * palette[min(hit.slot, 255u)].xyz;
 }
 
 const EARTH_RADIUS: f32 = 6371000.0;
@@ -625,10 +770,11 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let to = light.point.xyz - hit.point;
     let dist = max(length(to), 1e-3);
     let wi = to / dist;
-    if (occluded(hit.point, wi, dist - 0.02)) { return vec3<f32>(0.0); }
+    let through = transmittance(hit.point, wi, dist - 0.02);
+    if (all(through == vec3<f32>(0.0))) { return vec3<f32>(0.0); }
     let cos_l = max(dot(light.normal.xyz, -wi), 0.0);
     let cos_h = max(dot(hit.normal, wi), 0.0);
-    var contrib = albedo * light.radiance.xyz * (cos_l * cos_h / (dist * dist));
+    var contrib = albedo * light.radiance.xyz * through * (cos_l * cos_h / (dist * dist));
     if (candidates > 1u && chosen_w > 0.0) {
         contrib = contrib * (total / (f32(candidates) * max(chosen_w, 1e-6)));
     }
@@ -652,6 +798,10 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
     var primary_hit = 1.0;
     let bounces = u.misc0.w;
     let gi = (u.misc1.x & 1u) != 0u;
+    // Whether the ray was sent by a diffuse bounce, whose hit already
+    // sampled the lights: an emissive cell it meets is not counted again.
+    // Seen in a mirror or through glass it is.
+    var after_diffuse = false;
     for (var bounce = 0u; bounce <= bounces; bounce++) {
         let hit = march(origin, dir);
         if (!hit.found) {
@@ -666,14 +816,13 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         }
         let slot = min(hit.slot, 255u);
         if (bounce == 0u) {
-            albedo = palette[slot].xyz;
-            normal = hit.normal;
+            albedo = guides_of(hit, dir, &normal);
         }
         let mat = materials[slot];
         let alb = palette[slot].xyz;
         if (mat.ty == 2u) {
             var emitted = alb * mat.emission * f32(mat.emission_power) * 8.0;
-            if (bounce > 0u && gi) { emitted = vec3<f32>(0.0); }
+            if (bounce > 0u && gi && after_diffuse) { emitted = vec3<f32>(0.0); }
             color = color + clamp_light(throughput * emitted, bounce);
             break;
         }
@@ -685,53 +834,60 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
             throughput = throughput * alb;
             origin = hit.point + wi * 0.001;
             dir = wi;
+            after_diffuse = false;
             continue;
         }
-        if (mat.ty == 3u) {
+        let entering = dot(dir, hit.normal) < 0.0;
+        // Probabilistic glass is its diffuse surface with chance
+        // 1 - transparency where a ray meets it from outside.
+        var glass_surface = mat.ty == 3u;
+        if (glass_surface && (u.misc1.x & 32u) == 0u && entering
+            && rnd(&rng) >= clamp(mat.transparency, 0.0, 1.0)) {
+            glass_surface = false;
+        }
+        if (glass_surface) {
             if (bounce == bounces) { break; }
+            after_diffuse = false;
+            let tint = glass_filter(mat, alb, false);
             if ((u.misc1.x & 32u) != 0u) {
-                let tint = mix(alb, vec3<f32>(1.0), clamp(mat.transparency, 0.0, 1.0));
-                throughput = throughput * tint;
-                origin = hit.point + dir * 0.002;
+                if (entering) { throughput = throughput * tint; }
+                origin = leave(hit.at, hit.normal, dir);
                 continue;
             }
+            // shade.rs glass_bounce: Fresnel reflection, or refraction
+            // tinted by the filter where the ray goes into the glass.
             let ior = clamp(mat.ior, 1.0, 3.0);
-            let entering = dot(dir, hit.normal) < 0.0;
             var n = hit.normal;
-            var eta = ior;
-            if (entering) {
-                eta = 1.0 / ior;
-            } else {
+            var eta = 1.0 / ior;
+            if (!entering) {
                 n = -hit.normal;
+                eta = ior;
             }
             if (mat.roughness > 0.02) {
                 n = ggx_sample_vndf(n, -dir, clamp(mat.roughness, 0.0, 1.0), &rng);
             }
-            let cos_i = clamp(dot(-dir, n), 0.0, 1.0);
-            let r0 = pow((1.0 - ior) / (1.0 + ior), 2.0);
-            let fresnel = r0 + (1.0 - r0) * pow(1.0 - cos_i, 5.0);
             let reflected = reflect_dir(dir, n);
-            if (rnd(&rng) < fresnel) {
-                origin = hit.point + reflected * 0.001;
-                dir = reflected;
-                continue;
+            let choice = rnd(&rng);
+            let refracted = refract_dir(dir, n, eta);
+            var wi = reflected;
+            if (refracted.w != 0.0) {
+                var cos_air = dot(-dir, n);
+                if (!entering) { cos_air = abs(dot(refracted.xyz, n)); }
+                let crosses = dot(refracted.xyz, hit.normal) * dot(dir, hit.normal) > 0.0;
+                if (choice >= schlick(cos_air, ior) && crosses) {
+                    wi = refracted.xyz;
+                    if (entering) { throughput = throughput * tint; }
+                }
             }
-            let sin2_t = eta * eta * (1.0 - cos_i * cos_i);
-            if (sin2_t > 1.0) {
-                origin = hit.point + reflected * 0.001;
-                dir = reflected;
-                continue;
-            }
-            let refracted = safe_norm(dir * eta + n * (eta * cos_i - sqrt(1.0 - sin2_t)));
-            origin = hit.point + refracted * 0.001;
-            dir = refracted;
+            origin = leave(hit.at, hit.normal, wi);
+            dir = wi;
             continue;
         }
         let sun = u.sun_dir.xyz;
         let ndotl = max(dot(hit.normal, sun), 0.0);
         var direct = vec3<f32>(0.0);
-        if (ndotl > 0.0 && !occluded(hit.point, sun, 1e20)) {
-            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl;
+        if (ndotl > 0.0) {
+            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl * transmittance(hit.point, sun, 1e20);
         }
         if (gi && bounce < bounces) {
             direct = direct + nee(hit, alb, &rng);
@@ -740,6 +896,7 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
             throughput = throughput * alb;
             origin = hit.point + wi * 0.001;
             dir = wi;
+            after_diffuse = true;
         } else {
             direct = direct + alb * sky(hit.normal, false) * 0.35;
             color = color + clamp_light(throughput * direct, bounce);

@@ -544,7 +544,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         .on_hover_text(prop.tooltip());
     if ty != before {
         session.begin_edit();
-        session.material_mut().ty = ty;
+        session.material_mut().set_type(ty);
         session.end_edit();
     }
     let mut motion = session.materials[session.active_slot as usize].motion;

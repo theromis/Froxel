@@ -267,6 +267,10 @@ struct World {
     /// Strand boxes, traced as the turned boxes they are.
     boxes: boxes::Boxes,
     lights: Vec<Light>,
+    /// Palette slots whose material is glass. A ray inside glass marches on
+    /// through cells of the same slot: a glass volume is one body, with no
+    /// faces between its cells.
+    glass: [bool; 256],
     min: [i32; 3],
     max: [i32; 3],
     count: usize,
@@ -363,8 +367,16 @@ struct Light {
     below: f32,
 }
 
+#[derive(Clone, Copy)]
 struct Hit {
+    /// The centre of the hit face: diffuse shading and its shadow rays start
+    /// here, so a face is lit as one voxel.
     point: Vec3,
+    /// Where the ray meets the face: glass refracts and reflects from here,
+    /// so what shows through it is not one colour per face.
+    at: Vec3,
+    /// Faces the incoming ray, except where a ray inside glass leaves it:
+    /// then it points out of the glass, along the ray.
     normal: Vec3,
     slot: u8,
 }
@@ -803,10 +815,19 @@ fn shade_pixel(
     // it and not with the sky.
     // One primary march gives the colour and the guides of every sample.
     let first = march(world, origin, dir);
-    let (albedo, normal) = guides_of(shade, first.as_ref());
+    let (albedo, normal) = guides_of(world, shade, dir, first.as_ref());
     let (color, hit) = match first {
         Some(hit) => (
-            shade_hit(world, shade, hit, dir, 0, [1.0; 3], &mut rng),
+            shade_hit(
+                world,
+                shade,
+                hit,
+                dir,
+                0,
+                [1.0; 3],
+                shade::Event::Specular,
+                &mut rng,
+            ),
             true,
         ),
         None if shade.backdrop => ([0.0; 3], false),

@@ -1668,6 +1668,26 @@ is an error. The call does not move the editor camera. The reply is
 `denoiser` (`oidn`, `filter`, or `off`: what ran), plus
 `views` when that list was sent, and `background` when one was set.
 
+Glass (`set_palette` `material: "glass"`) is one body per slot: cells of
+the same glass slot have no faces between them, so a ray refracts where it
+enters the body and where it leaves it into air (or meets another slot),
+with Fresnel reflections, and total internal reflection past the critical
+angle. With the default `glassMode` `probabilistic`, the light a ray brings
+out of a body it entered is filtered by the slot's colour (#d8efff is a
+faint blue, #ff4d4d red glass), `ior` bends it, `roughness` frosts it, and
+`transparency` is the share of the surface that is glass: the rest is the
+slot's diffuse surface, so 0 is opaque. A slot made glass with no
+transparency becomes 1. `absorption` sends rays straight through, the colour
+mixed toward white by `transparency` once per body. Shadow rays (the sun,
+emissive cells) pass glass in a straight line, tinted the same way (by the
+colour times `transparency` with `probabilistic`), so glass casts a coloured
+shadow and an emissive cell inside glass lights the scene; they do not
+refract, so there are no caustics. An emissive cell seen through glass or in
+metal shows at full brightness. The denoiser guides look through smooth
+glass (`roughness` 0) to what it shows, as Cycles' denoising passes do, so
+OIDN keeps that detail; `albedoPath` and `normalPath` show it there too.
+Through glass the sky shows, not `background`.
+
 `seed` (0..2147483647, default 1) chooses the noise. Every pixel draws its
 random numbers from a scrambled Sobol sequence (Owen-scrambled by a hash,
 the sampler Blender Cycles calls Sobol-Burley): its points cover each pair

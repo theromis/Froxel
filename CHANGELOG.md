@@ -80,6 +80,23 @@
 
 ### Fixed
 
+- Glass renders as glass in Render mode, `render` (CPU and `gpu`), and Save
+  render; it was black. A ray that refracted into glass stopped on the cell
+  it started in until its bounces ran out. Now cells of one glass slot are
+  one body: a ray refracts where it enters and where it leaves into air,
+  with Fresnel reflections and total internal reflection, from the point it
+  meets the face (not the face centre), so what is behind and inside the
+  glass shows, refracted. Probabilistic glass filters the light by its
+  colour (red glass is red) and is its diffuse surface with chance
+  `1 - transparency`; a slot made glass with no transparency (MCP
+  `set_palette`, the Render panel) becomes 1, clear. Shadow rays pass glass
+  tinted, so it casts a coloured shadow and an emissive cell inside glass
+  lights the scene; an emissive cell seen through glass or in metal is no
+  longer dark. The denoiser guides look through smooth glass, so OIDN keeps
+  what shows through it. Absorption glass goes on from the hit point too.
+- A face on the edge of the scene's box had the camera ray's direction as
+  its normal in the tracers; it has its own now, so such faces shade as the
+  rest (the fixed CPU still's hash changed).
 - `render` and `froxel run render` stills (and every frame of `frames` and
   `turntable`), on the CPU and with `gpu`, accumulated with the window's
   Temporal smooth (0.05 by default): past about 20 samples each new sample

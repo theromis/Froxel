@@ -141,7 +141,16 @@ disc size. Below the horizon it fades into the flat sky's ground colour. The
 sun disc is added in both skies. Off, the sky is the flat horizon gradient. Metal samples a GGX visible normal with probability
 `metallic` and otherwise uses the diffuse estimator. Glass roughness samples
 that normal, then Fresnel and Snell; roughness 0 is a single delta ray.
-Absorption glass stays a tinted straight ray. Random numbers come from
+Absorption glass stays a tinted straight ray. A glass slot is one body:
+`march` from inside glass (`World::glass`) crosses cells of that slot and
+stops where it leaves them, the normal pointing out; a ray entering the
+world box takes the face normal of its entry axis. `Hit::at` is the exact
+point, used by glass; `Hit::point` stays the face centre for diffuse
+shading. Probabilistic glass filters by its colour on entering and is its
+diffuse surface with chance `1 - transparency`; shadow rays pass glass
+straight and tinted (`transmittance`); emission counts after a specular
+(glass, metal) event, not after a diffuse one, whose NEE sampled it; the
+denoiser guides look through smooth glass (`guides_of`). Random numbers come from
 `trace/sampler.rs` (Owen-scrambled Sobol, Sobol-Burley; `trace.wgsl` has
 the same functions): each draw is a new dimension pair, `next_2d` for a
 pair that shapes one direction, keyed by pixel, seed, and sample only, so a
