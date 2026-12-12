@@ -385,7 +385,10 @@ fn render_still(
     reply["meanSamples"] = json!((mean_samples * 100.0).round() / 100.0);
     reply["seconds"] = json!((seconds * 1000.0).round() / 1000.0);
     if adaptive {
-        reply["adaptive"] = json!({"noiseThreshold": noise_threshold, "minSamples": min_samples});
+        reply["adaptive"] = json!({
+            "noiseThreshold": (f64::from(noise_threshold) * 1.0e6).round() / 1.0e6,
+            "minSamples": min_samples
+        });
     }
     if !views.is_empty() {
         reply["views"] = json!(files);
