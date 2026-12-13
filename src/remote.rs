@@ -223,6 +223,10 @@ fn render_still(
         None => crate::denoise::Denoiser::Auto,
     };
     crate::denoise::check(denoise, denoiser)?;
+    let denoise_quality = match opt_str(params, "denoiseQuality")? {
+        Some(text) => crate::denoise::Quality::parse(&text)?,
+        None => crate::denoise::Quality::High,
+    };
     let adaptive = opt_bool(params, "adaptive")?
         .unwrap_or_else(|| crate::ops::default_bool("render", "adaptive"));
     let noise_threshold = opt_f64(params, "noiseThreshold")?.map_or_else(
@@ -327,6 +331,7 @@ fn render_still(
         aces,
         denoise,
         denoiser: Some(denoiser),
+        denoise_quality: Some(denoise_quality),
         atmospheric,
         sky_intensity: sky_intensity.map(|value| value as f32),
         sun_intensity: sun_intensity.map(|value| value as f32),
@@ -468,6 +473,7 @@ fn model_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         aces: false,
         denoise: false,
         denoiser: None,
+        denoise_quality: None,
         atmospheric: None,
         sky_intensity: None,
         sun_intensity: None,

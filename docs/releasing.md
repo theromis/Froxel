@@ -58,8 +58,8 @@ KDE Discover read it, and the `Version` job fails without it
 `release.yml` runs `tools/fetch_oidn.py`, which downloads the official Open
 Image Denoise release (pinned version and SHA-256 in the script) and copies
 the CPU device's libraries into every build OIDN has an official release
-for, and builds it from source for the two that have none, Linux aarch64 and
-Windows arm64:
+for, and builds it from source for those that have none, Linux aarch64,
+Windows arm64, and Android:
 
 - the macOS app's `Contents/Frameworks`, Developer ID and Mac App Store
   alike (universal, lipo'd, each signed before the app; the licences go to
@@ -70,7 +70,11 @@ Windows arm64:
 - `lib/` in the Linux x86_64 and aarch64 tarballs, and `/usr/lib/froxel/lib`
   in their deb and rpm (the folder keeps the name `lib`, which the
   libraries' RPATH `$ORIGIN/../lib` needs; the rpm neither provides nor
-  requires their sonames).
+  requires their sonames);
+- `lib/<abi>/` beside `libfroxel.so` in the Android APK and the Play bundle,
+  for arm64-v8a and armeabi-v7a (`packaging/android/oidn.sh`, called by
+  `apk.sh` and `bundle.sh` when `OIDN_ANDROID` names the builds), with the
+  licences in `assets/licenses/oidn/`.
 
 `tools/build_oidn.py` is the source build: OIDN's CPU device with the ISPC
 and oneTBB versions OIDN's own `scripts/build.py` names (each download
@@ -99,13 +103,34 @@ archive as an `oidn` module (its URL and digest must follow
 URLs and digests (`tests/denoise.rs` checks both; about 45 s on Flathub's
 SDK). Nix depends on its own `oidn` package, loaded by name.
 
+For Android, `tools/build_oidn.py --platform android-arm64` and
+`android-armv7` cross-compile the same sources with the NDK (the release
+job's NDK, `ANDROID_NDK_ROOT`), `ANDROID_STL=c++_shared` (the NDK's
+`libc++_shared.so` goes beside the libraries), and the ISPC of the machine
+that builds (Linux x86_64 on CI, or macOS arm64). OIDN 2.5.1 does not build
+or run there as released, so it first applies `tools/oidn/android.patch`
+(Bionic has no `pthread_setaffinity_np`; the NDK names libraries without a
+version, so the device module must be looked up by its plain name; ISPC
+needs `--target-os=android`) and for armv7 `tools/oidn/arm32.patch` (OIDN
+refuses 32-bit platforms). They are RenderKit/oidn#309 and #310: delete them
+and their names in `ANDROID` once an OIDN release has them. oneTBB links with
+`-Wl,--undefined-version` for the NDK's lld. The libraries are stripped and
+16 KB aligned; each architecture is about 49 MB (47 MB compressed, almost all
+OIDN's weights). The Android job caches both builds under the hash of the
+script and the patches; a cold build is about half a minute per ABI on a
+Mac. A Moto G(6) (armv7, Snapdragon 450) denoises 640 × 480 in 7.5 s and
+320 × 240 in 1.9 s; the result matches the Linux aarch64 build exactly.
+F-Droid builds without them (its recipe does not set `OIDN_ANDROID`; ISPC
+would have to be built from source there).
+
 `tools/check_oidn.py` renders the frog with `denoiser: "oidn"` and fails the
 job if the library does not load: for the macOS app, the Windows x64 and
 arm64 zips, the x86_64 and aarch64 tarballs, the unpacked deb and rpm, the
 installed x64 and arm64 MSIX (`msix_check.ps1`, each on a runner of its
 architecture), and, inside the sandbox, the ad-hoc Mac App Store app.
 Froxel loads the library at run time (`src/denoise.rs`), so the builds OIDN
-does not support (Linux riscv64, Windows x86, FreeBSD, Android, iOS) still
+does not support (Linux riscv64, Windows x86, FreeBSD, iOS, and the F-Droid
+build) still
 start and use the edge filter, or a system OIDN when one is installed. To
 move to a new OIDN, change `VERSION` and the digests in `tools/fetch_oidn.py`
 (the release page lists them) and the `oidn` module of

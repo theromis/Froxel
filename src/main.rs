@@ -115,6 +115,9 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
     if let Ok(mut slot) = ANDROID_APP.lock() {
         *slot = Some(app.clone());
     }
+    // The render strip asks whether Open Image Denoise is there on every
+    // frame; loading it then would stop the window for seconds.
+    denoise::preload();
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| main(app))) {
         Ok(Ok(())) => {}
         Ok(Err(err)) => log::error!("Froxel could not start: {err}"),

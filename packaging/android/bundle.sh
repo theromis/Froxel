@@ -8,6 +8,8 @@
 #
 # It reuses cargo-apk's AndroidManifest.xml, resources, and libfroxel.so, links
 # them again in aapt2's proto format, and has bundletool build the bundle.
+# With OIDN_ANDROID, Open Image Denoise goes beside libfroxel.so
+# (packaging/android/oidn.sh).
 # versionCode is the store build number from packaging/build_number.sh, and
 # versionName is VERSION (default: Cargo.toml). With KEYSTORE and
 # KEYSTORE_PASSWORD the bundle is signed with the keystore's only key, the
@@ -67,6 +69,7 @@ mkdir -p "$work/base/manifest"
 (cd "$work/base" && unzip -q "$work/linked.apk")
 mv "$work/base/AndroidManifest.xml" "$work/base/manifest/"
 (cd "$work/base" && unzip -q "$apk_dir/froxel.apk" 'lib/*')
+"$root/packaging/android/oidn.sh" "$work/base"
 (cd "$work/base" && zip -qr -X "$work/base.zip" .)
 
 aab="$apk_dir/froxel.aab"

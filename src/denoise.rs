@@ -9,7 +9,10 @@
 //! the RPATH `$ORIGIN/../lib`, so their folder is named `lib`),
 //! `../lib/froxel/` and `../lib/` (Linux packages), then where the system
 //! loader looks
-//! (`tools/fetch_oidn.py` puts the release libraries there).
+//! (`tools/fetch_oidn.py` puts the release libraries there). On Android the
+//! APK carries them beside `libfroxel.so` under their plain names
+//! (`packaging/android/oidn.sh`), and the loader finds them by name in the
+//! app's native library folder.
 //!
 //! OIDN gets the frame's mean colour and the albedo and normal averaged over
 //! the same samples, and filters the colour with `cleanAux`, the
@@ -67,6 +70,54 @@ impl Denoiser {
     }
 }
 
+/// Open Image Denoise's `quality`: how much network it runs. Fast is about
+/// half the time of High (on a phone CPU, 3.9 s against 7.5 s at 640 x 480)
+/// with a little less fine detail; Balanced is between on a GPU device and
+/// the same as High on a CPU (OIDN 2.5).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Quality {
+    #[default]
+    High,
+    Balanced,
+    Fast,
+}
+
+impl Quality {
+    pub const ALL: [Quality; 3] = [Quality::High, Quality::Balanced, Quality::Fast];
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Quality::High => "high",
+            Quality::Balanced => "balanced",
+            Quality::Fast => "fast",
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Quality::High => "High",
+            Quality::Balanced => "Balanced",
+            Quality::Fast => "Fast",
+        }
+    }
+
+    pub fn parse(text: &str) -> Result<Quality, String> {
+        Quality::ALL
+            .into_iter()
+            .find(|quality| quality.key() == text)
+            .ok_or_else(|| "denoiseQuality must be 'high', 'balanced', or 'fast'".to_string())
+    }
+
+    /// `OIDNQuality` (oidn.h).
+    fn oidn(self) -> i32 {
+        match self {
+            Quality::Fast => 4,
+            Quality::Balanced => 5,
+            Quality::High => 6,
+        }
+    }
+}
+
 /// What a frame with `denoise` and `choice` runs: `Some(true)` for Open
 /// Image Denoise, `Some(false)` for the edge filter, `None` when denoise is
 /// off.
@@ -107,6 +158,20 @@ pub fn available() -> bool {
     load().is_ok()
 }
 
+/// Load the library on a thread of its own, so the first frame that asks
+/// does not wait for it: a phone reads OIDN's 50 MB of weights for seconds.
+pub fn preload() {
+    std::thread::spawn(|| {
+        let _ = load();
+    });
+}
+
+/// Whether the library loaded, without waiting: `None` while [`preload`]
+/// is still loading it, or before anything asked.
+pub fn loaded() -> Option<bool> {
+    OIDN.get().map(Result::is_ok)
+}
+
 /// The denoiser `Auto` picks, for the Render panel.
 pub fn name() -> String {
     match load() {
@@ -133,7 +198,11 @@ pub fn noisy_guides(session: &crate::state::Session) -> bool {
     session.aperture > 0.0
 }
 
-pub fn denoise_image(image: &Image, prefilter: bool) -> Result<Vec<[f32; 3]>, String> {
+pub fn denoise_image(
+    image: &Image,
+    prefilter: bool,
+    quality: Quality,
+) -> Result<Vec<[f32; 3]>, String> {
     let mut color = image.mean();
     let (albedo, normal) = image.aux();
     denoise_buffers(
@@ -143,13 +212,15 @@ pub fn denoise_image(image: &Image, prefilter: bool) -> Result<Vec<[f32; 3]>, St
         image.width,
         image.height,
         prefilter,
+        quality,
     )?;
     Ok(color)
 }
 
 /// Denoise `color` in place with Open Image Denoise. `albedo` and `normal`
 /// are the guides averaged over the same samples; with `prefilter` they are
-/// denoised before the colour pass ([`noisy_guides`]).
+/// denoised before the colour pass ([`noisy_guides`]). `quality` is OIDN's
+/// filter quality for every pass.
 pub fn denoise_buffers(
     color: &mut [[f32; 3]],
     albedo: &[[f32; 3]],
@@ -157,6 +228,7 @@ pub fn denoise_buffers(
     width: u32,
     height: u32,
     prefilter: bool,
+    quality: Quality,
 ) -> Result<(), String> {
     let count = (width as usize).saturating_mul(height as usize);
     if count == 0 || color.len() != count || albedo.len() != count || normal.len() != count {
@@ -169,6 +241,7 @@ pub fn denoise_buffers(
         width as usize,
         height as usize,
         prefilter,
+        quality,
     )
 }
 
@@ -193,6 +266,7 @@ struct Api {
     set_image:
         unsafe extern "C" fn(Handle, *const c_char, Handle, i32, usize, usize, usize, usize, usize),
     set_bool: unsafe extern "C" fn(Handle, *const c_char, bool),
+    set_int: unsafe extern "C" fn(Handle, *const c_char, i32),
     set_float: unsafe extern "C" fn(Handle, *const c_char, f32),
     commit_filter: unsafe extern "C" fn(Handle),
     execute_filter: unsafe extern "C" fn(Handle),
@@ -227,7 +301,10 @@ pub fn load() -> Result<&'static Oidn, String> {
 const FILE: &str = "libOpenImageDenoise.2.dylib";
 #[cfg(target_os = "windows")]
 const FILE: &str = "OpenImageDenoise.dll";
-#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+// An APK holds only plain lib*.so names (tools/build_oidn.py, Android).
+#[cfg(target_os = "android")]
+const FILE: &str = "libOpenImageDenoise.so";
+#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "android")))]
 const FILE: &str = "libOpenImageDenoise.so.2";
 
 /// Where the library is looked for, in order.
@@ -308,6 +385,7 @@ fn open_at(path: &Path) -> Result<Oidn, String> {
         new_filter: sym!("oidnNewFilter"),
         set_image: sym!("oidnSetFilterImage"),
         set_bool: sym!("oidnSetFilterBool"),
+        set_int: sym!("oidnSetFilterInt"),
         set_float: sym!("oidnSetFilterFloat"),
         commit_filter: sym!("oidnCommitFilter"),
         execute_filter: sym!("oidnExecuteFilter"),
@@ -388,6 +466,7 @@ unsafe fn last_error(api: &Api, device: Handle) -> Option<String> {
 struct Filters {
     width: usize,
     height: usize,
+    quality: Quality,
     color: Handle,
     albedo: Handle,
     normal: Handle,
@@ -428,8 +507,8 @@ impl State {
 }
 
 impl Oidn {
-    /// The cached filters for `width` x `height`, built and committed when
-    /// the size changed.
+    /// The cached filters for `width` x `height` at `quality`, built and
+    /// committed when either changed.
     ///
     /// # Safety
     /// `state.device` is this library's live device.
@@ -438,12 +517,13 @@ impl Oidn {
         state: &'a mut State,
         width: usize,
         height: usize,
+        quality: Quality,
     ) -> Result<&'a Filters, String> {
         let api = &self.api;
         if state
             .filters
             .as_ref()
-            .is_some_and(|f| f.width == width && f.height == height)
+            .is_some_and(|f| f.width == width && f.height == height && f.quality == quality)
         {
             return Ok(state.filters.as_ref().expect("checked above"));
         }
@@ -456,6 +536,7 @@ impl Oidn {
         let mut filters = Filters {
             width,
             height,
+            quality,
             color: std::ptr::null_mut(),
             albedo: std::ptr::null_mut(),
             normal: std::ptr::null_mut(),
@@ -517,6 +598,7 @@ impl Oidn {
                 filters.normal_filter,
                 filters.color_filter,
             ] {
+                (api.set_int)(filter, c"quality".as_ptr(), quality.oidn());
                 (api.commit_filter)(filter);
             }
             if let Some(err) = last_error(api, device) {
@@ -542,6 +624,7 @@ impl Oidn {
         width: usize,
         height: usize,
         prefilter: bool,
+        quality: Quality,
     ) -> Result<(), String> {
         let mut state = self.state.lock().unwrap_or_else(|err| err.into_inner());
         let api = &self.api;
@@ -552,7 +635,7 @@ impl Oidn {
         unsafe {
             let device = state.device;
             let result = (|| -> Result<(), String> {
-                let filters = self.filters_for(&mut state, width, height)?;
+                let filters = self.filters_for(&mut state, width, height, quality)?;
                 (api.write_buffer)(filters.color, 0, bytes, color.as_ptr().cast());
                 (api.write_buffer)(filters.albedo, 0, bytes, albedo.as_ptr().cast());
                 (api.write_buffer)(filters.normal, 0, bytes, normal.as_ptr().cast());

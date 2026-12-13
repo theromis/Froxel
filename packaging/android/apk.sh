@@ -12,7 +12,8 @@
 # AndroidManifest.xml and resources again with versionCode from
 # packaging/build_number.sh and versionName VERSION (default: Cargo.toml),
 # adds lib/ from cargo-apk's APK uncompressed, and aligns the native library
-# to 16 KB pages. With KEYSTORE and KEYSTORE_PASSWORD it is signed with the
+# to 16 KB pages. With OIDN_ANDROID, Open Image Denoise goes beside it
+# (packaging/android/oidn.sh). With KEYSTORE and KEYSTORE_PASSWORD it is signed with the
 # keystore's only key; without them it is unsigned, which is what F-Droid's
 # build server signs.
 #
@@ -52,7 +53,8 @@ trap 'rm -rf "$work"' EXIT
 # The native library from cargo-apk's APK, stored so that it can be aligned.
 mkdir -p "$work/libs"
 (cd "$work/libs" && unzip -q "$apk_dir/froxel.apk" 'lib/*')
-(cd "$work/libs" && zip -q -0 -r -X "$work/linked.apk" lib)
+"$root/packaging/android/oidn.sh" "$work/libs"
+(cd "$work/libs" && zip -q -0 -r -X "$work/linked.apk" .)
 
 out="$apk_dir/froxel-store.apk"
 rm -f "$out"

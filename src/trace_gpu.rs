@@ -606,6 +606,7 @@ impl Tracer {
                 self.size[0],
                 self.size[1],
                 crate::denoise::noisy_guides(session),
+                session.denoise_quality,
             )?;
         } else if session.denoise {
             // The display shader's edge filter, as the CPU tracer runs it.

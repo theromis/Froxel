@@ -652,6 +652,22 @@ jobs:
             "platforms;android-$sdk" "ndk;$NDK_VERSION" >/dev/null
           ls "$ANDROID_HOME/platforms/android-$sdk/android.jar"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VERSION" >>"$GITHUB_ENV"
+      # Open Image Denoise has no Android release: tools/build_oidn.py cross-compiles
+      # its CPU device for both ABIs with the NDK (with tools/oidn/*.patch, the
+      # Android and 32-bit ARM fixes sent upstream), and packaging/android/oidn.sh
+      # puts it into the APK and the bundle beside libfroxel.so.
+      - name: Restore the Open Image Denoise build
+        id: oidn-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: oidn-android
+          key: oidn-android-ndk29-${{ hashFiles('tools/build_oidn.py', 'tools/oidn/*.patch') }}
+      - name: Build Open Image Denoise
+        if: steps.oidn-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          python3 tools/build_oidn.py oidn-android/android-arm64 --platform android-arm64
+          python3 tools/build_oidn.py oidn-android/android-armv7 --platform android-armv7
       - name: Install cargo-apk
         run: |
           cargo install --locked --git https://github.com/parasyte/cargo-apk.git \
@@ -696,6 +712,7 @@ jobs:
       - name: Package
         env:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          OIDN_ANDROID: oidn-android
         run: |
           set -euo pipefail
           mkdir -p dist/release dist/store
@@ -709,6 +726,18 @@ jobs:
           cp "$apk" "dist/store/froxel-$VERSION-android.apk"
           aab=$(KEYSTORE="$CARGO_APK_RELEASE_KEYSTORE" packaging/android/bundle.sh)
           cp "$aab" "dist/store/froxel-$VERSION-android.aab"
+          # Open Image Denoise for both ABIs, in the APK and the bundle.
+          unzip -Z1 "$apk" >"$RUNNER_TEMP/apk.txt"
+          unzip -Z1 "$aab" >"$RUNNER_TEMP/aab.txt"
+          for abi in arm64-v8a armeabi-v7a; do
+            for lib in libOpenImageDenoise.so libOpenImageDenoise_core.so \
+              libOpenImageDenoise_device_cpu.so libtbb.so libc++_shared.so; do
+              grep -qx "lib/$abi/$lib" "$RUNNER_TEMP/apk.txt"
+              grep -qx "base/lib/$abi/$lib" "$RUNNER_TEMP/aab.txt"
+            done
+          done
+          grep -qx assets/licenses/oidn/LICENSE.txt "$RUNNER_TEMP/apk.txt"
+          grep -qx base/assets/licenses/oidn/LICENSE.txt "$RUNNER_TEMP/aab.txt"
           echo "Android: App Bundle versionCode $(packaging/build_number.sh "$VERSION")" >>"$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

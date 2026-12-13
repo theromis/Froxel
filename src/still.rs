@@ -19,6 +19,8 @@ pub struct Still {
     pub denoise: bool,
     /// Which denoiser `denoise` runs. `None` keeps the session's.
     pub denoiser: Option<crate::denoise::Denoiser>,
+    /// Open Image Denoise's quality. `None` keeps the session's.
+    pub denoise_quality: Option<crate::denoise::Quality>,
     pub atmospheric: Option<bool>,
     pub sky_intensity: Option<f32>,
     pub sun_intensity: Option<f32>,
@@ -83,6 +85,7 @@ pub(crate) struct Saved {
     aces: bool,
     denoise: bool,
     denoiser: crate::denoise::Denoiser,
+    denoise_quality: crate::denoise::Quality,
     atmospheric_sky: bool,
     sky_intensity: f32,
     sun_intensity: f32,
@@ -122,6 +125,7 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
         aces: session.aces,
         denoise: session.denoise,
         denoiser: session.denoiser,
+        denoise_quality: session.denoise_quality,
         atmospheric_sky: session.atmospheric_sky,
         sky_intensity: session.sky_intensity,
         sun_intensity: session.sun_intensity,
@@ -183,6 +187,9 @@ fn apply(session: &mut Session, still: &Still) -> Saved {
     session.denoise = still.denoise;
     if let Some(denoiser) = still.denoiser {
         session.denoiser = denoiser;
+    }
+    if let Some(quality) = still.denoise_quality {
+        session.denoise_quality = quality;
     }
     if let Some(value) = still.atmospheric {
         session.atmospheric_sky = value;
@@ -268,6 +275,7 @@ fn restore(session: &mut Session, saved: Saved) {
     session.aces = saved.aces;
     session.denoise = saved.denoise;
     session.denoiser = saved.denoiser;
+    session.denoise_quality = saved.denoise_quality;
     session.atmospheric_sky = saved.atmospheric_sky;
     session.sky_intensity = saved.sky_intensity;
     session.sun_intensity = saved.sun_intensity;

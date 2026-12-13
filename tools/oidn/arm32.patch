@@ -1,0 +1,71 @@
+diff --git a/cmake/oidn_ispc.cmake b/cmake/oidn_ispc.cmake
+index 3287c01..c9e6181 100644
+--- a/cmake/oidn_ispc.cmake
++++ b/cmake/oidn_ispc.cmake
+@@ -93,7 +93,11 @@ macro(ispc_compile)
+   if(OIDN_ARCH STREQUAL "X64")
+     set(ISPC_ARCHITECTURE "x86-64")
+   elseif(OIDN_ARCH STREQUAL "ARM64")
+-    set(ISPC_ARCHITECTURE "aarch64")
++    if(OIDN_ARM32)
++      set(ISPC_ARCHITECTURE "arm")
++    else()
++      set(ISPC_ARCHITECTURE "aarch64")
++    endif()
+     if(APPLE AND ISPC_VERSION VERSION_LESS "1.16.0")
+       set(ISPC_TARGET_OS "--target-os=ios")
+     endif()
+diff --git a/cmake/oidn_platform.cmake b/cmake/oidn_platform.cmake
+index bd18dad..647d496 100644
+--- a/cmake/oidn_platform.cmake
++++ b/cmake/oidn_platform.cmake
+@@ -4,10 +4,16 @@
+ include(CheckCXXCompilerFlag)
+ 
+ # Detect the processor architecture
++# 32-bit ARM (armv7-a with NEON) shares the ARM64 path, with 32-bit ISPC code.
++set(OIDN_ARM32 OFF)
+ if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+-  message(FATAL_ERROR "Intel(R) Open Image Denoise supports 64-bit platforms only")
++  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm|ARM)")
++    set(OIDN_ARM32 ON)
++  else()
++    message(FATAL_ERROR "Intel(R) Open Image Denoise supports 64-bit platforms only")
++  endif()
+ endif()
+-if(${CMAKE_SYSTEM_PROCESSOR} MATCHES "arm64|aarch64|ARM64" OR IOS)
++if(${CMAKE_SYSTEM_PROCESSOR} MATCHES "arm64|aarch64|ARM64" OR IOS OR OIDN_ARM32)
+   set(OIDN_ARCH "ARM64")
+ else()
+   set(OIDN_ARCH "X64")
+diff --git a/common/platform.h b/common/platform.h
+index 2cd55e4..6861d75 100644
+--- a/common/platform.h
++++ b/common/platform.h
+@@ -287,7 +287,9 @@ OIDN_NAMESPACE_BEGIN
+   void* alignedMalloc(size_t size, size_t alignment = memoryAlignment);
+   void alignedFree(void* ptr);
+ 
++#if !defined(__arm__)
+   static_assert(sizeof(size_t) == 8, "size_t is not 64-bit!");
++#endif
+ 
+   // -----------------------------------------------------------------------------------------------
+   // String functions
+diff --git a/devices/cpu/CMakeLists.txt b/devices/cpu/CMakeLists.txt
+index 4cc2594..bad4874 100644
+--- a/devices/cpu/CMakeLists.txt
++++ b/devices/cpu/CMakeLists.txt
+@@ -36,7 +36,11 @@ if(OIDN_ARCH STREQUAL "X64")
+ elseif(OIDN_ARCH STREQUAL "ARM64")
+   set(OIDN_ISPC_TARGET_LIST neon-i32x8)
+ endif()
+-set(ISPC_ADDRESSING 64)
++if(OIDN_ARM32)
++  set(ISPC_ADDRESSING 32)
++else()
++  set(ISPC_ADDRESSING 64)
++endif()
+ include(oidn_ispc)
+ 
+ set(OIDN_CPU_SOURCES

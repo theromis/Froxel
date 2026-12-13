@@ -123,6 +123,10 @@ impl MobileUi {
             session.undo();
             return true;
         }
+        if id == "mobile.denoise" {
+            cycle_denoise(session, crate::denoise::loaded().unwrap_or(true));
+            return true;
+        }
         if id == "mobile.flip" {
             self.flip = !self.flip;
             return true;
@@ -441,10 +445,11 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
 fn samples_save(ui: &mut Ui, session: &mut Session) {
     let width = ui.available_width();
     let save = if width >= 360.0 { 120.0 } else { 72.0 };
-    let label = width >= 420.0;
+    let denoise = 76.0;
+    let label = width >= 500.0;
     let label_w = if label { 72.0 } else { 0.0 };
-    let gaps = GAP * if label { 2.0 } else { 1.0 };
-    let step_w = (width - save - label_w - gaps).clamp(1.0, 180.0);
+    let gaps = GAP * if label { 3.0 } else { 2.0 };
+    let step_w = (width - save - denoise - label_w - gaps).clamp(1.0, 180.0);
     if label {
         ui.add_sized([label_w, TOUCH], egui::Label::new("Samples"));
     }
@@ -459,6 +464,7 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
         }
     });
     session.max_samples = samples;
+    denoise_button(ui, session, denoise);
     let save_label = if save >= 120.0 { "Save Render" } else { "Save" };
     if ui
         .add_sized([save, TOUCH], egui::Button::new(save_label))
@@ -466,6 +472,60 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
     {
         session.save_render();
     }
+}
+
+/// The render strip's denoiser: a tap steps Off, Fast, High (Open Image
+/// Denoise's quality, `cycle_denoise`), or Off and the edge filter when OIDN
+/// did not load. The finished frame is denoised once, so on a phone CPU Fast
+/// halves the wait after the last sample.
+fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
+    // Never waits for the library (main.rs preloads it): while it loads,
+    // the button steps as if it were there.
+    let oidn = crate::denoise::loaded().unwrap_or(true);
+    let state = denoise_label(session.denoise, session.denoise_quality, oidn);
+    let text = RichText::new(format!("Denoise\n{state}")).size(12.0);
+    let response = ui
+        .scope(|ui| {
+            // Two lines: the strip truncates to one otherwise.
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
+            ui.add_sized(
+                [width, TOUCH],
+                egui::Button::new(text).selected(session.denoise),
+            )
+        })
+        .inner
+        .on_hover_text(
+            "Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time",
+        );
+    session.note_ui("mobile.denoise", "Denoise", response.rect, UiAction::None);
+    if response.clicked() {
+        cycle_denoise(session, oidn);
+    }
+}
+
+fn denoise_label(denoise: bool, quality: crate::denoise::Quality, oidn: bool) -> &'static str {
+    match (denoise, oidn) {
+        (false, _) => "Off",
+        (true, false) => "Filter",
+        (true, true) => quality.label(),
+    }
+}
+
+/// The next denoiser setting of the render strip: Off, Fast, High, Off with
+/// Open Image Denoise (Balanced is High on a phone's CPU), Off and the edge
+/// filter without it. The denoiser itself stays Auto.
+fn cycle_denoise(session: &mut Session, oidn: bool) {
+    use crate::denoise::{Denoiser, Quality};
+    session.denoiser = Denoiser::Auto;
+    if !oidn {
+        session.denoise = !session.denoise;
+        return;
+    }
+    (session.denoise, session.denoise_quality) = match (session.denoise, session.denoise_quality) {
+        (false, _) => (true, Quality::Fast),
+        (true, Quality::Fast) => (true, Quality::High),
+        (true, _) => (false, session.denoise_quality),
+    };
 }
 
 fn stepper(
@@ -1233,6 +1293,33 @@ fn examples() -> Vec<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_render_strip_steps_off_fast_high() {
+        use crate::denoise::Quality;
+        let mut session = Session::new();
+        session.denoise = false;
+        let mut seen = Vec::new();
+        for _ in 0..4 {
+            cycle_denoise(&mut session, true);
+            seen.push(denoise_label(
+                session.denoise,
+                session.denoise_quality,
+                true,
+            ));
+        }
+        assert_eq!(seen, ["Fast", "High", "Off", "Fast"]);
+        assert_eq!(session.denoise_quality, Quality::Fast);
+        // Without the library the strip toggles the edge filter.
+        cycle_denoise(&mut session, false);
+        assert!(!session.denoise);
+        cycle_denoise(&mut session, false);
+        assert!(session.denoise);
+        assert_eq!(denoise_label(true, Quality::Fast, false), "Filter");
+        let mut ui = MobileUi::default();
+        assert!(ui.activate("mobile.denoise", &mut session));
+        assert!(!session.denoise);
+    }
 
     #[test]
     fn tool_button_cycles_sheets() {

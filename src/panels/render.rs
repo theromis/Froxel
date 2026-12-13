@@ -395,6 +395,20 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
                 .on_hover_text("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)");
         });
     });
+    ui.add_enabled_ui(crate::denoise::uses_oidn(session), |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label("Quality");
+            egui::ComboBox::from_id_salt("render-denoise-quality")
+                .selected_text(session.denoise_quality.label())
+                .show_ui(ui, |ui| {
+                    for choice in crate::denoise::Quality::ALL {
+                        ui.selectable_value(&mut session.denoise_quality, choice, choice.label());
+                    }
+                })
+                .response
+                .on_hover_text("Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)");
+        });
+    });
     let running = match crate::denoise::runs_oidn(session.denoise, session.denoiser) {
         None => "off".to_string(),
         Some(true) => crate::denoise::name(),

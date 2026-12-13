@@ -34,7 +34,16 @@ fn the_library_is_looked_for_beside_the_binary_and_then_by_name() {
 #[test]
 fn mismatched_guides_are_refused() {
     let mut color = vec![[0.5; 3]; 4];
-    let err = denoise_buffers(&mut color, &[[0.0; 3]; 3], &[[0.0; 3]; 4], 2, 2, false).unwrap_err();
+    let err = denoise_buffers(
+        &mut color,
+        &[[0.0; 3]; 3],
+        &[[0.0; 3]; 4],
+        2,
+        2,
+        false,
+        Quality::High,
+    )
+    .unwrap_err();
     assert!(err.contains("guides"), "{err}");
 }
 
@@ -64,7 +73,7 @@ fn noisy_edge(w: u32, h: u32) -> Field {
 }
 
 /// Open Image Denoise flattens noise on a flat field and keeps a step edge,
-/// with and without the prefilter passes.
+/// with and without the prefilter passes, at every quality.
 /// Skipped where the library is not found (run tools/fetch_oidn.py).
 #[test]
 fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
@@ -72,16 +81,18 @@ fn open_image_denoise_flattens_noise_and_keeps_an_edge() {
         eprintln!("Open Image Denoise not found; skipped");
         return;
     }
-    for prefilter in [false, true] {
-        flattens_and_keeps(prefilter);
+    for quality in Quality::ALL {
+        for prefilter in [false, true] {
+            flattens_and_keeps(prefilter, quality);
+        }
     }
 }
 
-fn flattens_and_keeps(prefilter: bool) {
+fn flattens_and_keeps(prefilter: bool, quality: Quality) {
     let (w, h) = (64u32, 48u32);
     let (mut color, albedo, normal) = noisy_edge(w, h);
     let before = color.clone();
-    denoise_buffers(&mut color, &albedo, &normal, w, h, prefilter).unwrap();
+    denoise_buffers(&mut color, &albedo, &normal, w, h, prefilter, quality).unwrap();
     let error = |img: &[[f32; 3]]| -> f32 {
         img.iter()
             .zip(&albedo)
@@ -91,7 +102,7 @@ fn flattens_and_keeps(prefilter: bool) {
     };
     assert!(
         error(&color) < error(&before) / 4.0,
-        "{} vs {}",
+        "{quality:?}: {} vs {}",
         error(&color),
         error(&before)
     );
@@ -99,7 +110,7 @@ fn flattens_and_keeps(prefilter: bool) {
     let row = (h / 2 * w) as usize;
     let left = color[row + (w / 2) as usize - 1][0];
     let right = color[row + (w / 2) as usize][0];
-    assert!(right - left > 0.4, "{left} {right}");
+    assert!(right - left > 0.4, "{quality:?}: {left} {right}");
 }
 
 /// The filters kept between frames give the frame a fresh device would: a
@@ -113,7 +124,7 @@ fn kept_filters_give_the_same_frame() {
     }
     let run = |w: u32, h: u32| {
         let (mut color, albedo, normal) = noisy_edge(w, h);
-        denoise_buffers(&mut color, &albedo, &normal, w, h, false).unwrap();
+        denoise_buffers(&mut color, &albedo, &normal, w, h, false, Quality::High).unwrap();
         color
     };
     let first = run(40, 30);
@@ -211,4 +222,58 @@ fn the_aarch64_flatpak_builds_the_sources_build_oidn_pins() {
             "the Flatpak has no {url} with {digest}"
         );
     }
+}
+
+#[test]
+fn the_android_build_ships_what_the_release_checks() {
+    // tools/build_oidn.py's Android libraries are what the release workflow
+    // looks for in the APK and the bundle, and its patches exist.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let script = std::fs::read_to_string(root.join("tools/build_oidn.py")).unwrap();
+    let workflow = std::fs::read_to_string(root.join(".github/workflows/release.yml")).unwrap();
+    let start = script.find("    \"android\": [").expect("EXPECTED android");
+    let list = &script[start..start + script[start..].find(']').unwrap()];
+    let libs: Vec<&str> = list.split('"').skip(3).step_by(2).collect();
+    assert_eq!(libs.len(), 5, "{libs:?}");
+    assert!(libs.contains(&"libOpenImageDenoise.so"));
+    for lib in &libs {
+        assert!(
+            workflow.contains(lib),
+            "release.yml does not check {lib} in the APK"
+        );
+    }
+    for patch in ["android.patch", "arm32.patch"] {
+        assert!(script.contains(&format!("\"{patch}\"")));
+        let text = std::fs::read_to_string(root.join("tools/oidn").join(patch)).unwrap();
+        assert!(text.starts_with("diff --git a/"), "tools/oidn/{patch}");
+    }
+}
+
+#[test]
+fn every_quality_parses_from_its_key() {
+    for quality in Quality::ALL {
+        assert_eq!(Quality::parse(quality.key()), Ok(quality));
+    }
+    assert!(Quality::parse("best").is_err());
+    assert_eq!(Quality::default(), Quality::High);
+}
+
+/// Another quality builds the kept filters again: a High frame after a Fast
+/// one is the first High frame byte for byte, and Fast differs from it.
+#[test]
+fn another_quality_builds_the_filters_again() {
+    if !available() {
+        eprintln!("Open Image Denoise not found; skipped");
+        return;
+    }
+    let run = |quality: Quality| {
+        let (w, h) = (40u32, 32u32);
+        let (mut color, albedo, normal) = noisy_edge(w, h);
+        denoise_buffers(&mut color, &albedo, &normal, w, h, false, quality).unwrap();
+        color
+    };
+    let high = run(Quality::High);
+    let fast = run(Quality::Fast);
+    assert_ne!(high, fast, "fast ran the high network");
+    assert_eq!(run(Quality::High), high);
 }

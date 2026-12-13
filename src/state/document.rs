@@ -8,6 +8,15 @@ use super::geom::*;
 use super::vox::*;
 use super::*;
 
+/// Render mode's Samples in a new session. A phone GPU traces a full-screen
+/// frame at a few seconds a sample (an Adreno 506: about 7 s), so phones and
+/// tablets start at 16, the strip's lowest step, and leave the rest to the
+/// denoiser; the desktop keeps 1024.
+#[cfg(any(target_os = "android", target_os = "ios"))]
+const DEFAULT_SAMPLES: i32 = 16;
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+const DEFAULT_SAMPLES: i32 = 1024;
+
 impl Session {
     pub fn new() -> Self {
         let mut session = Self {
@@ -100,7 +109,7 @@ impl Session {
             render_mode: RenderMode::Edit,
             stochastic_gi: true,
             glass_mode: GlassMode::Probabilistic,
-            max_samples: 1024,
+            max_samples: DEFAULT_SAMPLES,
             adaptive_sampling: crate::ops::default_bool("render", "adaptive"),
             noise_threshold: crate::ops::default_f32("render", "noiseThreshold"),
             adaptive_min_samples: crate::ops::default_i32("render", "minSamples"),
@@ -112,6 +121,7 @@ impl Session {
             aces: true,
             denoise: false,
             denoiser: crate::denoise::Denoiser::Auto,
+            denoise_quality: crate::denoise::Quality::High,
             motion_preview: false,
             bevel_preview: false,
             bevel_mode: crate::bevel::BevelMode::Cubes,

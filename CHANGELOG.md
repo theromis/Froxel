@@ -27,9 +27,30 @@
 - A regression test checks that moving an object rebuilds every chunk of
   its viewport mesh; the move itself was fixed in 0.4.1 (theromis/Froxel#5).
 
-## Unreleased
-
 ### Changed
+
+- Android: the APK and the Play bundle carry Open Image Denoise for arm64
+  and armv7, so a finished render is denoised by OIDN as on the desktop.
+  OIDN has no Android release and does not build for Android or 32-bit ARM
+  as released: `tools/build_oidn.py --platform android-arm64` and
+  `android-armv7` cross-compile it with the NDK and the fixes sent upstream
+  (`tools/oidn/`, RenderKit/oidn#309 and #310). It adds about 47 MB to the
+  download per architecture. F-Droid's build keeps the edge filter.
+
+### Added
+
+- Render: Open Image Denoise's quality, `high` (the default, as before),
+  `balanced`, or `fast`: the Render panel's Quality beside Denoise and MCP
+  `render` `denoiseQuality`. Fast takes about half the time with a little
+  less fine detail, for a phone (a Moto G(6) denoises 640 × 480 in 3.9 s
+  instead of 7.5 s). Changing the denoiser or its quality now denoises a
+  finished frame again.
+- Android and iOS: Render mode's strip has a Denoise button beside Samples
+  and Save; a tap steps Off, Fast, and High (Open Image Denoise), or Off and
+  the edge filter where OIDN is missing. Android loads OIDN on a thread at
+  start, so the window does not stop while its 50 MB load.
+- Android and iOS: Render mode starts at 16 samples instead of 1024; a
+  phone GPU traces a full-screen frame at seconds a sample.
 
 - Open Image Denoise now ships in the Linux aarch64 and Windows arm64
   builds too: the aarch64 tarball, deb, rpm, COPR, AUR, Homebrew, Gentoo,

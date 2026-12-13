@@ -192,6 +192,11 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.adaptive_sampling as u64);
     mix(&mut hash, session.noise_threshold.to_bits() as u64);
     // Bloom is drawn on the finished frame, so a change finishes it again.
+    // A finished frame is denoised once: another denoiser or quality
+    // starts it again, as bloom does.
+    mix(&mut hash, session.denoise as u64);
+    mix(&mut hash, session.denoiser as u64);
+    mix(&mut hash, session.denoise_quality as u64);
     mix(&mut hash, session.bloom as u64);
     mix(&mut hash, session.bloom_threshold.to_bits() as u64);
     mix(&mut hash, session.bloom_intensity.to_bits() as u64);
@@ -937,7 +942,11 @@ pub fn view_size(viewport: [u32; 2], cap: u32) -> [u32; 2] {
 pub fn filtered(image: &Image, session: &Session) -> Result<Vec<[f32; 3]>, String> {
     if crate::denoise::uses_oidn(session) {
         if image.samples >= session.render_sample_cap() && image.row == 0 {
-            crate::denoise::denoise_image(image, crate::denoise::noisy_guides(session))
+            crate::denoise::denoise_image(
+                image,
+                crate::denoise::noisy_guides(session),
+                session.denoise_quality,
+            )
         } else {
             Ok(image.shown.clone())
         }

@@ -1154,6 +1154,8 @@ pub struct Session {
     pub denoise: bool,
     /// Which denoiser `denoise` runs; Auto is Open Image Denoise when it loads.
     pub denoiser: crate::denoise::Denoiser,
+    /// Open Image Denoise's quality: High, Balanced, or Fast.
+    pub denoise_quality: crate::denoise::Quality,
     /// Viewport-only sway and bob. Off leaves the mesh still. Not saved.
     pub motion_preview: bool,
     /// The viewport draws the Export section's bevel.
