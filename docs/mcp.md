@@ -1668,13 +1668,14 @@ binary, its `lib/`, the app's `Contents/Frameworks`, `../lib/froxel/lib`
 build on a CPU OIDN supports ships it: the macOS app (Developer ID and Mac
 App Store), the Windows x64 and arm64 zips and MSIX packages, and on Linux
 x86_64 and aarch64 the tarball, the deb and rpm, COPR, the AUR, Homebrew,
-Gentoo, the Snap, and the Flatpak, and the Android APK and Play bundle
-(arm64 and armv7, loaded by name from the app's native library folder), and
-the iOS app (`Frameworks/OpenImageDenoise.framework`, CPU and Metal devices;
-the arm64, aarch64, Android, and iOS builds carry an OIDN built from source,
-`tools/build_oidn.py`, since OIDN releases none for them; Linux riscv64,
-Windows x86, FreeBSD, and the F-Droid build have no OIDN, and there a
-system package of it, such as Nix's, is loaded by name). `python3
+Gentoo, the Snap, and the Flatpak (the arm64 and aarch64 builds carry an
+OIDN built from source, `tools/build_oidn.py`, since OIDN releases none for
+them; Linux riscv64, Windows x86, and FreeBSD have no OIDN, and there a
+system package of it, such as Nix's, is loaded by name). The Android and iOS
+apps leave it out to stay small: `tools/build_oidn.py` builds it for them,
+and with `OIDN_ANDROID` or `OIDN_IOS` (the release's `mobile-oidn` input) the
+APK carries it under `lib/<abi>/` and the iOS app as
+`Frameworks/OpenImageDenoise.framework`, where Froxel loads it. `python3
 tools/fetch_oidn.py <folder>` fetches it for a build from source (on Linux
 aarch64 and Windows arm64, `tools/build_oidn.py` builds it first and
 `--package` installs that). `FROXEL_NO_OIDN` keeps the filter. `atmospheric`,

@@ -353,9 +353,9 @@ in a menu strip at the top of the window.
 
 `--denoise` runs [Open Image Denoise](https://www.openimagedenoise.org), the
 neural denoiser of Blender Cycles, when its library is found at run time; the
-macOS app, the Windows x64 and arm64 zips, the Linux x86_64 and aarch64
-tarballs, the Android APK, and the iOS app ship it. A build from source fetches it with `python3
-tools/fetch_oidn.py target/release` (the official release for this platform,
+macOS app, the Windows x64 and arm64 zips, and the Linux x86_64 and aarch64
+tarballs ship it (the Android and iOS apps leave it out to stay small). A
+build from source fetches it with `python3 tools/fetch_oidn.py target/release` (the official release for this platform,
 checked by SHA-256); on Linux aarch64 and Windows arm64, which OIDN releases
 no binaries for, `python3 tools/build_oidn.py oidn-build` builds it from
 source first and `python3 tools/fetch_oidn.py target/release --package

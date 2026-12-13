@@ -59,7 +59,7 @@ KDE Discover read it, and the `Version` job fails without it
 Image Denoise release (pinned version and SHA-256 in the script) and copies
 the CPU device's libraries into every build OIDN has an official release
 for, and builds it from source for those that have none, Linux aarch64,
-Windows arm64, and Android:
+Windows arm64, and (with `mobile-oidn`) Android and iOS:
 
 - the macOS app's `Contents/Frameworks`, Developer ID and Mac App Store
   alike (universal, lipo'd, each signed before the app; the licences go to
@@ -71,10 +71,13 @@ Windows arm64, and Android:
   in their deb and rpm (the folder keeps the name `lib`, which the
   libraries' RPATH `$ORIGIN/../lib` needs; the rpm neither provides nor
   requires their sonames);
-- `lib/<abi>/` beside `libfroxel.so` in the Android APK and the Play bundle,
-  for arm64-v8a and armeabi-v7a (`packaging/android/oidn.sh`, called by
-  `apk.sh` and `bundle.sh` when `OIDN_ANDROID` names the builds), with the
-  licences in `assets/licenses/oidn/`.
+- only with the release's `mobile-oidn` input (off by default: it adds
+  about 50 MB per architecture to a phone app), `lib/<abi>/` beside
+  `libfroxel.so` in the Android APK and the Play bundle, for arm64-v8a and
+  armeabi-v7a (`packaging/android/oidn.sh`, called by `apk.sh` and
+  `bundle.sh` when `OIDN_ANDROID` names the builds), with the licences in
+  `assets/licenses/oidn/`, and `Frameworks/OpenImageDenoise.framework` in the
+  iOS app (`OIDN_IOS`, below).
 
 `tools/build_oidn.py` is the source build: OIDN's CPU device with the ISPC
 and oneTBB versions OIDN's own `scripts/build.py` names (each download
@@ -137,7 +140,8 @@ the simulator a wrapper makes ISPC emit LLVM bitcode and clang compiles it
 for `arm64-apple-ios16.0-simulator`. `packaging/ios/bundle.sh` copies the
 framework into `Frameworks/` and the licences into `licenses/oidn/` when
 `OIDN_IOS` names the builds; the job signs the framework before the app and
-checks both the ipa and the simulator app for it.
+checks both the ipa and the simulator app for it. Both mobile builds run
+only with `mobile-oidn`; without it the jobs neither build nor download them.
 
 `tools/check_oidn.py` renders the frog with `denoiser: "oidn"` and fails the
 job if the library does not load: for the macOS app, the Windows x64 and
@@ -145,8 +149,8 @@ arm64 zips, the x86_64 and aarch64 tarballs, the unpacked deb and rpm, the
 installed x64 and arm64 MSIX (`msix_check.ps1`, each on a runner of its
 architecture), and, inside the sandbox, the ad-hoc Mac App Store app.
 Froxel loads the library at run time (`src/denoise.rs`), so the builds OIDN
-does not support (Linux riscv64, Windows x86, FreeBSD, and the F-Droid
-build) still
+does not support (Linux riscv64, Windows x86, FreeBSD) and the apps that
+leave it out (Android and iOS without `mobile-oidn`, and F-Droid) still
 start and use the edge filter, or a system OIDN when one is installed. To
 move to a new OIDN, change `VERSION` and the digests in `tools/fetch_oidn.py`
 (the release page lists them) and the `oidn` module of
