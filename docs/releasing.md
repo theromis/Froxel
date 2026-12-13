@@ -81,8 +81,11 @@ binary), and the Windows arm64 job, which runs on a `windows-11-arm` runner
 for this, with MSVC and the x64 ISPC under emulation. Each job caches the
 result under a key of the script's hash, so it builds once per change of
 the script; `tools/fetch_oidn.py --package oidn-build` installs it from
-there. A cold Linux build took 86 s on 4 cores in the same AlmaLinux 8
-container (38 s of packages, 20 s of downloads and oneTBB, 27 s of OIDN).
+there. A cold build (a cache miss) takes about a minute in the Linux job and
+four in the Windows one (`windows-11-arm`: 3 min 48 s, oneTBB and OIDN with
+MSVC); a cache hit restores it in a second. The Windows build copies
+`tbb12.dll` from its oneTBB itself, since `OIDN_INSTALL_DEPENDENCIES` installs
+oneTBB only on Linux.
 
 The channels built from those files carry it on: Steam and itch.io (the
 zips and the tarball), winget, Scoop, and Chocolatey (the zips), the
