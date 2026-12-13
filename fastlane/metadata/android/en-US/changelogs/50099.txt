@@ -1,0 +1,3 @@
+• New: bloom, adaptive sampling, firefly clamping, and flat or gradient backgrounds for renders.
+• Glowing cells now light the scene, and glass renders as real refracting glass.
+• Cleaner path-traced noise from a new random sequence.

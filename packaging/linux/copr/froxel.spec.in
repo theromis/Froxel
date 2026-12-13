@@ -3,6 +3,10 @@
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 %define _build_id_links none
+# The x86_64 tarball's Open Image Denoise and oneTBB are private to froxel:
+# they neither provide sonames to other packages nor need them from the system.
+%global __provides_exclude_from ^%{_prefix}/lib/froxel/.*$
+%global __requires_exclude ^(libOpenImageDenoise.*|libtbb)\\.so.*$
 %global upstream_version @UPSTREAM_VERSION@
 
 Name: froxel
@@ -40,6 +44,13 @@ install -Dm644 com.lonje.Froxel.metainfo.xml %{buildroot}%{_datadir}/metainfo/co
 for png in icons/*.png; do
   install -Dm644 "$png" "%{buildroot}%{_datadir}/icons/hicolor/$(basename "$png" .png)/apps/froxel.png"
 done
+# Open Image Denoise (x86_64 only): froxel loads it from ../lib/froxel/lib, a
+# folder named lib as the libraries' RPATH ($ORIGIN/../lib) asks.
+%ifarch x86_64
+mkdir -p %{buildroot}%{_prefix}/lib/froxel
+cp -a lib %{buildroot}%{_prefix}/lib/froxel/lib
+rm %{buildroot}%{_prefix}/lib/froxel/lib/OIDN-*.txt
+%endif
 
 %files
 %license LICENSE
@@ -48,3 +59,7 @@ done
 %{_datadir}/applications/froxel.desktop
 %{_datadir}/metainfo/com.lonje.Froxel.metainfo.xml
 %{_datadir}/icons/hicolor/*/apps/froxel.png
+%ifarch x86_64
+%license lib/OIDN-*.txt
+%{_prefix}/lib/froxel
+%endif

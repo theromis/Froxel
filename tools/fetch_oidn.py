@@ -19,6 +19,8 @@ cached in ~/.cache/froxel/oidn (or $FROXEL_OIDN_CACHE).
 
 Platforms without an official build (Linux arm64 and riscv64, Windows x86
 and arm64, FreeBSD, phones) are not fetched; Froxel uses the filter there.
+The Flatpak manifest (packaging/flatpak/com.lonje.Froxel.yml) names the same
+Linux archive and digest: change both together.
 """
 
 import argparse

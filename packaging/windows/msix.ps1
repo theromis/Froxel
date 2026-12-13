@@ -9,7 +9,9 @@
 # last one 0, so the package version is major.minor.(patch * 100 + stage).0:
 # 0.3.3 is 0.3.399.0 and 0.3.4-rc.1 is 0.3.401.0, which keeps every upload newer.
 # The identity and publisher are Partner Center's (Product identity); the defaults
-# only make a package that installs locally after test signing.
+# only make a package that installs locally after test signing. -Oidn puts Open Image
+# Denoise beside froxel.exe (tools/fetch_oidn.py, x64 only: OIDN has no other Windows
+# build), as in the x64 zip.
 param(
     [Parameter(Mandatory)] [string] $Exe,
     [Parameter(Mandatory)] [ValidateSet('x64', 'x86', 'arm64')] [string] $Arch,
@@ -17,7 +19,8 @@ param(
     [Parameter(Mandatory)] [string] $Out,
     [string] $IdentityName = 'Lonje.Froxel',
     [string] $Publisher = 'CN=Froxel Development',
-    [string] $PublisherDisplayName = 'Roman Vasilyev'
+    [string] $PublisherDisplayName = 'Roman Vasilyev',
+    [switch] $Oidn
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -43,6 +46,11 @@ New-Item -ItemType Directory -Force -Path "$stage/Assets" | Out-Null
 Copy-Item $Exe "$stage/froxel.exe"
 Copy-Item "$root/README.md", "$root/LICENSE" $stage
 Copy-Item "$PSScriptRoot/Assets/*.png" "$stage/Assets"
+if ($Oidn) {
+    if ($Arch -ne 'x64') { throw "-Oidn needs -Arch x64: OIDN has no $Arch build" }
+    python "$root/tools/fetch_oidn.py" $stage --platform windows-x64
+    if ($LASTEXITCODE) { throw "fetch_oidn.py failed ($LASTEXITCODE)" }
+}
 
 $manifest = (Get-Content -Raw "$PSScriptRoot/AppxManifest.xml").
     Replace('@IDENTITY_NAME@', [System.Security.SecurityElement]::Escape($IdentityName)).

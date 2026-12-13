@@ -47,7 +47,7 @@ RDEPEND="
 	x11-libs/libxkbcommon
 "
 
-QA_PREBUILT="usr/bin/froxel"
+QA_PREBUILT="usr/bin/froxel usr/lib/froxel/lib/*"
 
 src_install() {
 	cd froxel-\${PV}-linux-* || die
@@ -61,6 +61,15 @@ src_install() {
 	insinto /usr/share/metainfo
 	doins com.lonje.Froxel.metainfo.xml
 	dodoc README.md
+	# Open Image Denoise (the amd64 tarball): froxel loads it from
+	# ../lib/froxel/lib, a folder named lib as its RPATH (\$ORIGIN/../lib) asks.
+	if [[ -d lib ]]; then
+		dodoc lib/OIDN-*.txt
+		rm lib/OIDN-*.txt || die
+		insinto /usr/lib/froxel/lib
+		insopts -m0755
+		doins lib/*
+	fi
 }
 EBUILD
 

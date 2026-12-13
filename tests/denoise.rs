@@ -130,3 +130,33 @@ fn only_a_lens_makes_the_guides_noisy() {
     session.aperture = 0.5;
     assert!(noisy_guides(&session));
 }
+
+#[test]
+fn the_flatpak_takes_the_oidn_archive_fetch_oidn_pins() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let script = std::fs::read_to_string(root.join("tools/fetch_oidn.py")).unwrap();
+    let manifest =
+        std::fs::read_to_string(root.join("packaging/flatpak/com.lonje.Froxel.yml")).unwrap();
+    let version = script
+        .lines()
+        .find_map(|line| line.strip_prefix("VERSION = \""))
+        .and_then(|rest| rest.strip_suffix('"'))
+        .expect("VERSION in fetch_oidn.py");
+    let start = script
+        .find("\"linux-x86_64\"")
+        .expect("linux-x86_64 in fetch_oidn.py");
+    let digest = script[start..].split('"').nth(5).expect("its digest");
+    assert_eq!(digest.len(), 64, "{digest}");
+    let url = format!(
+        "https://github.com/RenderKit/oidn/releases/download/v{version}/oidn-{version}.x86_64.linux.tar.gz"
+    );
+    assert!(
+        manifest.contains(&format!("url: {url}")),
+        "the Flatpak oidn module is not {url}"
+    );
+    assert!(
+        manifest.contains(&format!("sha256: {digest}")),
+        "the Flatpak oidn digest is not {digest}"
+    );
+    assert!(manifest.contains(&format!("libOpenImageDenoise_core.so.{version}")));
+}

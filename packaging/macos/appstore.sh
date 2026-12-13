@@ -20,7 +20,9 @@
 # Froxel.entitlements (with the profile's application and team identifiers),
 # CFBundleVersion from packaging/build_number.sh, an asset catalog icon, the
 # SDK and Xcode keys App Store Connect checks, ITSAppUsesNonExemptEncryption
-# false, and the privacy manifest. An ad-hoc build runs sandboxed on this Mac,
+# false, the privacy manifest, and Open Image Denoise in Contents/Frameworks
+# (tools/fetch_oidn.py, as in the Developer ID app; each library is signed with
+# the app's identity first). An ad-hoc build runs sandboxed on this Mac,
 # for testing; only a profile-signed one is accepted by the store.
 # Prints the app path, and the pkg path when one is made.
 set -eu
@@ -54,6 +56,10 @@ lipo -create -output "$app/Contents/MacOS/froxel" "$@"
 lipo -info "$app/Contents/MacOS/froxel" >&2
 cp "$root/packaging/icons/Froxel.icns" "$app/Contents/Resources/"
 cp "$root/packaging/ios/PrivacyInfo.xcprivacy" "$app/Contents/Resources/"
+# Open Image Denoise, loaded at run time from Contents/Frameworks (src/denoise.rs);
+# its licences go with the resources.
+python3 "$root/tools/fetch_oidn.py" "$app/Contents/Frameworks" --platform macos-universal >&2
+mv "$app"/Contents/Frameworks/OIDN-*.txt "$app/Contents/Resources/"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -137,6 +143,10 @@ fi
 plutil -lint "$entitlements" >&2
 
 # shellcheck disable=SC2086 # $keychain is empty or two words.
+for lib in "$app"/Contents/Frameworks/*.dylib; do
+  codesign --force --sign "$identity" $keychain "$lib" >&2
+done
+# shellcheck disable=SC2086
 codesign --force --sign "$identity" $keychain --entitlements "$entitlements" "$app" >&2
 codesign --verify --strict --verbose=2 "$app" >&2
 codesign --display --entitlements - "$app" >&2

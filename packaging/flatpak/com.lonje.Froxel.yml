@@ -23,6 +23,23 @@ finish-args:
   # path, which the file chooser portal cannot grant.
   - --filesystem=home
 modules:
+  # Open Image Denoise, the render denoiser froxel loads at run time from
+  # /app/lib (src/denoise.rs): the official x86_64 release, the same archive and
+  # digest as tools/fetch_oidn.py (keep the two in step). OIDN has no aarch64
+  # Linux build, so the aarch64 Flatpak keeps the edge filter.
+  - name: oidn
+    only-arches:
+      - x86_64
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 -t /app/lib lib/libOpenImageDenoise.so.2 lib/libOpenImageDenoise_core.so.2.5.1
+        lib/libOpenImageDenoise_device_cpu.so.2.5.1 lib/libtbb.so.12
+      - install -Dm644 -t /app/share/licenses/com.lonje.Froxel/oidn doc/LICENSE.txt doc/third-party-programs.txt
+        doc/third-party-programs-oneTBB.txt
+    sources:
+      - type: archive
+        url: https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x86_64.linux.tar.gz
+        sha256: 743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6
   - name: froxel
     buildsystem: simple
     build-options:

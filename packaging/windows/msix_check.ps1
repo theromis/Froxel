@@ -1,7 +1,8 @@
 # Installs an MSIX from msix.ps1 the way the Store would, to check it before upload:
 # signs a copy with a throwaway certificate whose subject is the package's Publisher,
 # trusts that certificate, installs the copy, runs `froxel --help` through the
-# execution alias, checks the .vox association, and removes it all again. Needs an
+# execution alias (and, when the package has Open Image Denoise, a render with it
+# through tools/check_oidn.py), checks the .vox association, and removes it all again. Needs an
 # elevated shell (GitHub's Windows runners are). The MSIX itself stays unsigned.
 #
 #   pwsh packaging/windows/msix_check.ps1 -Msix dist/msix/froxel-0.3.3-windows-x64.msix
@@ -28,6 +29,7 @@ try {
     $reader = [System.IO.StreamReader]::new($zip.GetEntry('AppxManifest.xml').Open())
     [xml] $manifest = $reader.ReadToEnd()
     $reader.Close()
+    $hasOidn = [bool] $zip.GetEntry('OpenImageDenoise.dll')
 } finally { $zip.Dispose() }
 $identity = $manifest.Package.Identity
 Write-Output "Package $($identity.Name) $($identity.Version) $($identity.ProcessorArchitecture), publisher $($identity.Publisher)"
@@ -56,6 +58,11 @@ try {
     if ($LASTEXITCODE) { throw "froxel --help through the alias exited $LASTEXITCODE" }
     if (-not ($help -match 'usage: froxel')) { throw "froxel --help printed no usage:`n$help" }
     Write-Output "froxel --help through the alias: ok"
+    if ($hasOidn) {
+        python "$PSScriptRoot/../../tools/check_oidn.py" $alias
+        if ($LASTEXITCODE) { throw "check_oidn.py through the alias failed ($LASTEXITCODE)" }
+        Write-Output "Open Image Denoise through the alias: ok"
+    }
 
     # A packaged association shows as an AppX… ProgID under the extension's OpenWithProgids.
     $ext = Get-Item 'Registry::HKEY_CURRENT_USER\Software\Classes\.vox\OpenWithProgids' -ErrorAction SilentlyContinue

@@ -4,8 +4,11 @@
 //! run time, not linked: a build without its libraries still starts, and
 //! keeps the tracer's edge-aware filter. [`load`] looks for the library in
 //! `FROXEL_OIDN` (a folder or the library file), beside the executable, in
-//! `lib/` and `../Frameworks/` (the macOS app), `../lib/froxel/` and `../lib/`
-//! (Linux packages), then where the system loader looks
+//! `lib/` and `../Frameworks/` (the macOS app), `../lib/froxel/lib/` (the deb,
+//! rpm, and repository packages: the official libraries find each other by
+//! the RPATH `$ORIGIN/../lib`, so their folder is named `lib`),
+//! `../lib/froxel/` and `../lib/` (Linux packages), then where the system
+//! loader looks
 //! (`tools/fetch_oidn.py` puts the release libraries there).
 //!
 //! OIDN gets the frame's mean colour and the albedo and normal averaged over
@@ -248,6 +251,7 @@ pub fn candidates() -> Vec<PathBuf> {
         out.push(dir.join(FILE));
         out.push(dir.join("lib").join(FILE));
         out.push(dir.join("../Frameworks").join(FILE));
+        out.push(dir.join("../lib/froxel/lib").join(FILE));
         out.push(dir.join("../lib/froxel").join(FILE));
         out.push(dir.join("../lib").join(FILE));
         // Test binaries run from target/<profile>/deps.

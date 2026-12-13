@@ -340,6 +340,8 @@ jobs:
           if ($env:MSSTORE_IDENTITY_NAME) { $identity.IdentityName = $env:MSSTORE_IDENTITY_NAME }
           if ($env:MSSTORE_PUBLISHER) { $identity.Publisher = $env:MSSTORE_PUBLISHER }
           if ($env:MSSTORE_PUBLISHER_DISPLAY_NAME) { $identity.PublisherDisplayName = $env:MSSTORE_PUBLISHER_DISPLAY_NAME }
+          # Open Image Denoise in the x64 package, as in the x64 zip.
+          if ("${{ matrix.arch }}" -eq "x64") { $identity.Oidn = $true }
           ./packaging/windows/msix.ps1 -Exe "target/${{ matrix.target }}/release/froxel.exe" `
             -Arch ${{ matrix.arch }} -Build $env:BUILD `
             -Out "dist/msix/froxel-$env:VERSION-windows-${{ matrix.arch }}.msix" @identity
@@ -506,7 +508,7 @@ jobs:
       # no -dev packages.
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
-      # Open Image Denoise for the x86_64 tarball (OIDN has no other Linux build).
+      # Open Image Denoise for the x86_64 tarball, deb and rpm (OIDN has no other Linux build).
       - name: Open Image Denoise
         if: matrix.arch == 'x86_64'
         run: |
@@ -519,6 +521,23 @@ jobs:
         run: packaging/linux/package.sh ${{ matrix.arch }} "target/${{ matrix.target }}/release/froxel" dist/release
         env:
           HOMEPAGE: https://github.com/${{ github.repository }}
+      # The deb and rpm install Open Image Denoise in /usr/lib/froxel/lib: unpack each
+      # and render with it from the unpacked usr/bin/froxel.
+      - name: Check the deb and rpm load Open Image Denoise
+        if: matrix.arch == 'x86_64'
+        run: |
+          set -euo pipefail
+          for pkg in deb rpm; do
+            dir="$RUNNER_TEMP/unpacked-$pkg"
+            mkdir -p "$dir"
+            file="$PWD/dist/release/froxel-$VERSION-linux-x86_64.$pkg"
+            if [ $pkg = deb ]; then dpkg-deb -x "$file" "$dir"; else (cd "$dir" && rpm2cpio "$file" | cpio -idm --quiet); fi
+            python3.9 tools/check_oidn.py "$dir/usr/bin/froxel"
+          done
+          if rpm -qRp "dist/release/froxel-$VERSION-linux-x86_64.rpm" | grep -E 'tbb|OpenImageDenoise'; then
+            echo "::error::the rpm asks the system for the libraries it bundles"
+            exit 1
+          fi
       - name: Smoke test
         if: ${{ !matrix.cross }}
         run: '"target/${{ matrix.target }}/release/froxel" --help'
@@ -878,6 +897,14 @@ jobs:
           # the ad-hoc build runs; the store build is checked by its signature.
           if [ -z "${SIGN_IDENTITY:-}" ]; then
             dist/stage/Froxel.app/Contents/MacOS/froxel --help >/dev/null
+            # Open Image Denoise loads inside the sandbox, which reaches only the
+            # app's container.
+            box="$HOME/Library/Containers/com.lonje.froxel/Data/tmp"
+            mkdir -p "$box"
+            cp examples/frog.vox "$box/"
+            dist/stage/Froxel.app/Contents/MacOS/froxel run render --input "$box/frog.vox" \
+              --json "{\"path\": \"$box/oidn.png\", \"width\": 32, \"height\": 32, \"samples\": 2, \"denoiser\": \"oidn\"}" \
+              | tee /dev/stderr | grep '"denoiser": "oidn"' >/dev/null
           else
             codesign --verify --strict --deep dist/stage/Froxel.app
           fi

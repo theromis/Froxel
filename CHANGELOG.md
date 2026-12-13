@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 – 2026-12-12
 
 ### Added
 
@@ -43,8 +43,11 @@
   Background toggle with top and bottom colours. Left out, renders are
   unchanged.
 - Release builds denoise with Open Image Denoise, the neural denoiser of
-  Blender Cycles: the macOS app, the Windows x64 zip, and the Linux x86_64
-  tarball ship its libraries, and Froxel loads them at run time (no
+  Blender Cycles: every build OIDN has an official release for ships its
+  libraries (the macOS app, Developer ID and Mac App Store; the Windows x64
+  zip and MSIX; the Linux x86_64 tarball, deb, rpm, COPR, AUR, Homebrew,
+  Gentoo, Snap, and Flatpak packages; Steam and itch.io), and Froxel loads
+  them at run time (no
   `--features oidn` build needed; a build from source gets them with
   `python3 tools/fetch_oidn.py target/release`). Where it is missing,
   `denoise` keeps the edge-aware filter. `render` takes `denoiser` (`auto`,

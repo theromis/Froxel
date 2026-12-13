@@ -1659,9 +1659,13 @@ above 0. OIDN runs on its GPU device where it has one (Metal on Apple
 silicon, CUDA, HIP, SYCL), else the CPU, and a `frames` or `turntable`
 sequence keeps its filters from frame to frame. The library is
 loaded at run time from `FROXEL_OIDN` (a folder or the file), beside the
-binary, its `lib/`, the app's `Contents/Frameworks`, `../lib/froxel`, or the
-system's library path; the macOS app, the Windows x64 zip, and the Linux
-x86_64 tarball ship it, and `python3 tools/fetch_oidn.py <folder>` fetches
+binary, its `lib/`, the app's `Contents/Frameworks`, `../lib/froxel/lib`
+(the Linux packages), `../lib/froxel`, or the system's library path. Every
+x86_64 and Apple build ships it: the macOS app (Developer ID and Mac App
+Store), the Windows x64 zip and MSIX, and on Linux x86_64 the tarball, the
+deb and rpm, COPR, the AUR, Homebrew, Gentoo, the Snap, and the Flatpak
+(OIDN has no official build for other systems; there a system package of
+it, such as Nix's, is loaded by name), and `python3 tools/fetch_oidn.py <folder>` fetches
 it for a build from source. `FROXEL_NO_OIDN` keeps the filter. `atmospheric`,
 `sky-intensity`, `sun-intensity`, `glass-mode` (`probabilistic` or
 `absorption`), `aperture`, and `focus` use the same names as

@@ -4,7 +4,8 @@
 #   VERSION=0.3.3 packaging/linux/package.sh <arch> <path/to/froxel> [out-dir]
 #
 # <arch> is x86_64, aarch64 or riscv64. Run from the repository root. OIDN_DIR,
-# when set, is a folder tools/fetch_oidn.py filled (the tarball gets its lib/). Needs
+# when set, is a folder tools/fetch_oidn.py filled: the tarball gets its lib/, the
+# deb and rpm install it as /usr/lib/froxel/lib. Needs
 # dpkg-deb, rpmbuild and an objdump that reads the binary (OBJDUMP, default
 # objdump). The minimum glibc in the package dependencies is read from the
 # binary's versioned symbols, so it follows the system the binary was built on.
@@ -48,8 +49,7 @@ cp "$bin" README.md LICENSE packaging/linux/froxel.desktop packaging/linux/com.l
   packaging/icons/froxel.png "$work/$name/"
 cp packaging/icons/hicolor/*.png "$work/$name/icons/"
 # Open Image Denoise, when tools/fetch_oidn.py put it in $OIDN_DIR/lib: froxel
-# loads it from lib/ beside itself (src/denoise.rs). The deb and rpm keep the
-# edge filter.
+# loads it from lib/ beside itself (src/denoise.rs).
 if [ -n "${OIDN_DIR:-}" ]; then
   cp -a "$OIDN_DIR/lib" "$work/$name/lib"
 fi
@@ -66,6 +66,16 @@ for png in packaging/icons/hicolor/*.png; do
 done
 install -Dm644 LICENSE "$root/usr/share/licenses/froxel/LICENSE"
 install -Dm644 README.md "$root/usr/share/doc/froxel/README.md"
+# Open Image Denoise: /usr/bin/froxel loads it from ../lib/froxel/lib. The folder
+# stays named lib, as the libraries' RPATH ($ORIGIN/../lib) asks for it.
+oidn_files=""
+if [ -n "${OIDN_DIR:-}" ]; then
+  mkdir -p "$root/usr/lib/froxel"
+  cp -a "$OIDN_DIR/lib" "$root/usr/lib/froxel/lib"
+  mv "$root"/usr/lib/froxel/lib/OIDN-*.txt "$root/usr/share/licenses/froxel/"
+  oidn_files="/usr/lib/froxel
+/usr/share/licenses/froxel/OIDN-*.txt"
+fi
 
 # Debian and Ubuntu. Debian sorts 1.0~rc1 before 1.0, as semver sorts 1.0-rc1;
 # rpm does the same with the tilde.
@@ -73,6 +83,9 @@ pkg_version=$(printf '%s' "$VERSION" | tr - '~')
 deb="$work/deb"
 cp -a "$root" "$deb"
 install -Dm644 LICENSE "$deb/usr/share/doc/froxel/copyright"
+if [ -n "$oidn_files" ]; then
+  mv "$deb"/usr/share/licenses/froxel/OIDN-*.txt "$deb/usr/share/doc/froxel/"
+fi
 rm -r "$deb/usr/share/licenses"
 mkdir -p "$deb/DEBIAN"
 cat >"$deb/DEBIAN/control" <<EOF
@@ -102,6 +115,10 @@ cat >"$top/SPECS/froxel.spec" <<EOF
 %global debug_package %{nil}
 %global __os_install_post %{nil}
 %define _build_id_links none
+# The bundled Open Image Denoise and its oneTBB are private to froxel: they
+# neither provide sonames to other packages nor need them from the system.
+%global __provides_exclude_from ^/usr/lib/froxel/.*\$
+%global __requires_exclude ^(libOpenImageDenoise.*|libtbb)\\\\.so.*\$
 Name: froxel
 Version: $pkg_version
 Release: 1
@@ -129,6 +146,7 @@ cp -a "$root/." %{buildroot}/
 /usr/share/applications/froxel.desktop
 /usr/share/metainfo/com.lonje.Froxel.metainfo.xml
 /usr/share/icons/hicolor/*/apps/froxel.png
+$oidn_files
 EOF
 rpmbuild -bb --target "$arch" --define "_topdir $top" "$top/SPECS/froxel.spec"
 cp "$top"/RPMS/*/froxel-*.rpm "$out/$name.rpm"
