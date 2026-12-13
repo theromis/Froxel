@@ -26,12 +26,24 @@ tools/oidn/arm32.patch, which are RenderKit/oidn#309 and #310: drop them once
 an OIDN release has them. The output is `lib/` with plain `lib*.so` names
 (an APK holds no others), stripped, libc++_shared.so from the NDK beside them,
 and `doc/`.
+
+`--platform ios-arm64` and `ios-arm64-simulator` build on macOS with Xcode
+and its Metal toolchain (`xcodebuild -downloadComponent MetalToolchain`), for
+packaging/ios/bundle.sh (OIDN_IOS). OIDN, its CPU and Metal devices, and
+oneTBB are built static and linked into one `OpenImageDenoise.framework`
+that exports the `oidn*` C API only: an iOS app embeds frameworks, not loose
+libraries. They apply tools/oidn/ios.patch (ISPC objects for iOS, a part of
+RenderKit/oidn#311), and android.patch, whose affinity shim is harmless
+there. ISPC has no simulator target: for the simulator a wrapper compiles
+its LLVM bitcode with clang. The output is the
+framework and `doc/`.
 """
 
 import argparse
 import hashlib
 import os
 import platform
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -103,6 +115,14 @@ ANDROID = {
     "android-arm64": ("arm64-v8a", "aarch64-linux-android", "aarch64", ["android.patch"]),
     "android-armv7": ("armeabi-v7a", "arm-linux-androideabi", "arm", ["android.patch", "arm32.patch"]),
 }
+# iOS platform: (Xcode SDK, the compiler's minimum-version flag, Info.plist platform).
+IOS = {
+    "ios-arm64": ("iphoneos", "-miphoneos-version-min", "iPhoneOS"),
+    "ios-arm64-simulator": ("iphonesimulator", "-mios-simulator-version-min", "iPhoneSimulator"),
+}
+# MinimumOSVersion of packaging/ios/bundle.sh.
+IOS_MIN = "16.0"
+IOS_FRAMEWORKS = ["Foundation", "Accelerate", "Metal", "MetalPerformanceShaders", "MetalPerformanceShadersGraph"]
 # Froxel's min_sdk_version (Cargo.toml).
 ANDROID_API = 24
 PATCHES = Path(__file__).resolve().parent / "oidn"
@@ -215,9 +235,17 @@ def run(*args, cwd=None):
     subprocess.run([str(arg) for arg in args], check=True, cwd=cwd)
 
 
-def configure(source, build, prefix, family, extra, android=None):
+def configure(source, build, prefix, family, extra, android=None, ios=None):
     args = ["cmake", "-S", source, "-B", build, "-D", "CMAKE_BUILD_TYPE=Release"]
     args += ["-D", f"CMAKE_INSTALL_PREFIX={prefix}"]
+    if ios:
+        args += [
+            "-D", "CMAKE_SYSTEM_NAME=iOS",
+            "-D", f"CMAKE_OSX_SYSROOT={ios}",
+            "-D", "CMAKE_OSX_ARCHITECTURES=arm64",
+            "-D", f"CMAKE_OSX_DEPLOYMENT_TARGET={IOS_MIN}",
+            "-D", "BUILD_SHARED_LIBS=OFF",
+        ]  # fmt: skip
     if family == "windows":
         # The newest Visual Studio CMake finds, building for ARM64.
         args += ["-A", "ARM64"]
@@ -233,6 +261,70 @@ def configure(source, build, prefix, family, extra, android=None):
     run(*args, *extra)
 
 
+def simulator_ispc(work, ispc):
+    """A wrapper for OIDN's build: ISPC has no iOS simulator target, and the
+    linker refuses its iOS objects in a simulator library. It emits LLVM
+    bitcode instead, which clang compiles for the simulator."""
+    wrapper = work / "ispc-simulator"
+    work.mkdir(parents=True, exist_ok=True)
+    wrapper.write_text(
+        f"""#!/bin/sh
+out=""
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = -o ]; then out=$arg; fi
+  prev=$arg
+done
+if [ -z "$out" ]; then exec "{ispc}" "$@"; fi
+"{ispc}" "$@" --emit-llvm -o "$out.bc" || exit 1
+exec xcrun -sdk iphonesimulator clang -c -target arm64-apple-ios{IOS_MIN}-simulator -O3 "$out.bc" -o "$out"
+"""
+    )
+    wrapper.chmod(0o755)
+    return wrapper
+
+
+def ios_framework(out, libs, tbb_libs, sdk, min_flag, plist_platform, source):
+    """Links the static OIDN and oneTBB into out/OpenImageDenoise.framework."""
+    framework = out / "OpenImageDenoise.framework"
+    framework.mkdir(parents=True)
+    binary = framework / "OpenImageDenoise"
+    exports = out / "exports.txt"
+    exports.write_text("_oidn*\n")
+    oidn_libs = [libs / f"libOpenImageDenoise{part}.a" for part in ["", "_core", "_device_cpu", "_device_metal"]]
+    args = ["xcrun", "-sdk", sdk, "clang++", "-dynamiclib", "-arch", "arm64", f"{min_flag}={IOS_MIN}"]
+    args += ["-o", binary, "-install_name", "@rpath/OpenImageDenoise.framework/OpenImageDenoise"]
+    args += [f"-Wl,-exported_symbols_list,{exports}", "-Wl,-dead_strip", f"-Wl,-force_load,{oidn_libs[0]}"]
+    args += [*oidn_libs[1:], tbb_libs / "libtbb.a"]
+    for name in IOS_FRAMEWORKS:
+        args += ["-framework", name]
+    run(*args)
+    exports.unlink()
+    run("xcrun", "strip", "-x", binary)
+    plist = {
+        "CFBundleIdentifier": "com.lonje.froxel.oidn",
+        "CFBundleName": "OpenImageDenoise",
+        "CFBundleExecutable": "OpenImageDenoise",
+        "CFBundlePackageType": "FMWK",
+        "CFBundleShortVersionString": VERSION,
+        "CFBundleVersion": VERSION,
+        "CFBundleSupportedPlatforms": [plist_platform],
+        "MinimumOSVersion": IOS_MIN,
+    }
+    with open(framework / "Info.plist", "wb") as handle:
+        plistlib.dump(plist, handle)
+    doc = out / "doc"
+    doc.mkdir()
+    for name in ["LICENSE.txt", "third-party-programs.txt", "third-party-programs-oneTBB.txt"]:
+        shutil.copyfile(source / name, doc / name)
+    built = subprocess.run(["lipo", "-archs", binary], check=True, capture_output=True, text=True).stdout.split()
+    if built != ["arm64"]:
+        sys.exit(f"build_oidn: the framework is built for {built}, not arm64")
+    symbols = subprocess.run(["nm", "-gU", binary], check=True, capture_output=True, text=True).stdout
+    if " _oidnNewDevice" not in symbols:
+        sys.exit("build_oidn: the framework does not export oidnNewDevice")
+
+
 def build_install(build, jobs):
     run("cmake", "--build", build, "--config", "Release", "--parallel", str(jobs))
     run("cmake", "--install", build, "--config", "Release")
@@ -243,7 +335,7 @@ def main():
     parser.add_argument("out", type=Path, help="the package folder to write (replaced)")
     parser.add_argument(
         "--platform",
-        choices=["linux-aarch64", "windows-arm64", *ANDROID],
+        choices=["linux-aarch64", "windows-arm64", *ANDROID, *IOS],
         help="defaults to this machine (pass it where Python runs emulated)",
     )
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
@@ -260,6 +352,12 @@ def main():
         ndk = ndk_root()
         android = (ndk, abi)
         ispc_key = android_ispc()
+    elif family == "ios":
+        if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
+            sys.exit("build_oidn: the iOS platforms build on an arm64 Mac with Xcode")
+        sdk, min_flag, plist_platform = IOS[name]
+        cpu, patches, android = "arm64", ["android.patch", "ios.patch"], None
+        ispc_key = "ispc-macos-arm64"
     else:
         cpu, patches, android = "aarch64", [], None
         ispc_key = "ispc-linux-aarch64" if family == "linux" else "ispc-windows"
@@ -275,12 +373,15 @@ def main():
         for patch in patches:
             run("git", "apply", "-p1", PATCHES / patch, cwd=source)
         oidn = source
+    if name == "ios-arm64-simulator":
+        ispc = simulator_ispc(work, ispc)
     tbb = work / "tbb"
     tbb_extra = ["-D", "TBB_TEST=OFF", "-D", "TBB_EXAMPLES=OFF", "-D", "TBB_STRICT=OFF"]
     if android:
         # The NDK's lld refuses version script entries oneTBB does not define.
         tbb_extra += ["-D", "CMAKE_SHARED_LINKER_FLAGS=-Wl,--undefined-version"]
-    configure(tbb_source, work / "tbb-build", tbb, family, tbb_extra, android)
+    ios = sdk if family == "ios" else None
+    configure(tbb_source, work / "tbb-build", tbb, family, tbb_extra, android, ios)
     build_install(work / "tbb-build", args.jobs)
     fetched = time.monotonic()
 
@@ -300,6 +401,16 @@ def main():
     if android:
         # The NDK toolchain searches packages under the sysroot only.
         extra += ["-D", f"CMAKE_FIND_ROOT_PATH={tbb}"]
+    if ios:
+        # Static libraries, linked into one framework below; Metal for Apple GPUs.
+        prefix = work / "oidn"
+        extra += ["-D", f"CMAKE_FIND_ROOT_PATH={tbb}", "-D", "OIDN_STATIC_LIB=ON", "-D", "OIDN_DEVICE_METAL=ON"]
+        configure(oidn, work / "oidn-build", prefix, family, extra, ios=ios)
+        build_install(work / "oidn-build", args.jobs)
+        ios_framework(out, prefix / "lib", tbb / "lib", sdk, min_flag, plist_platform, oidn)
+        shutil.rmtree(work, ignore_errors=True)
+        print(f"build_oidn: OIDN for {name} in {time.monotonic() - started:.0f} s, into {out}", file=sys.stderr)
+        return
     configure(oidn, work / "oidn-build", out, family, extra, android)
     build_install(work / "oidn-build", args.jobs)
 

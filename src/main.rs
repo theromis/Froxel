@@ -240,6 +240,9 @@ fn main(
     }
     #[cfg(target_os = "android")]
     hide_system_bars(&app);
+    // As android_main: the render strip must not wait for the library.
+    #[cfg(target_os = "ios")]
+    denoise::preload();
     let args: Vec<String> = std::env::args().skip(1).collect();
     // The Mac App Store build: reopen the granted folders and recent files.
     sandbox::restore();

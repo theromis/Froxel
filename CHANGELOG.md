@@ -45,6 +45,10 @@
   less fine detail, for a phone (a Moto G(6) denoises 640 × 480 in 3.9 s
   instead of 7.5 s). Changing the denoiser or its quality now denoises a
   finished frame again.
+- iOS: the app embeds Open Image Denoise as `OpenImageDenoise.framework`
+  (static OIDN 2.5.1 with its CPU and Metal devices, built by
+  `tools/build_oidn.py --platform ios-arm64`), so a finished render is
+  denoised by OIDN on iPhone and iPad, as on the desktop.
 - Android and iOS: Render mode's strip has a Denoise button beside Samples
   and Save; a tap steps Off, Fast, and High (Open Image Denoise), or Off and
   the edge filter where OIDN is missing. Android loads OIDN on a thread at

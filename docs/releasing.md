@@ -123,13 +123,29 @@ Mac. A Moto G(6) (armv7, Snapdragon 450) denoises 640 × 480 in 7.5 s and
 F-Droid builds without them (its recipe does not set `OIDN_ANDROID`; ISPC
 would have to be built from source there).
 
+For iOS, `tools/build_oidn.py --platform ios-arm64` and `ios-arm64-simulator`
+build on an arm64 Mac with Xcode. An iOS app embeds frameworks, not loose
+libraries, so OIDN (`OIDN_STATIC_LIB`, the CPU device and the Metal one, which
+OIDN uses on an A13 or newer), and oneTBB are built static and linked into one
+`OpenImageDenoise.framework` that exports the `oidn*` API only (about 51 MB;
+it also links Accelerate and the Metal frameworks). The Metal shaders need
+Xcode's Metal toolchain, a separate download (`xcodebuild -downloadComponent
+MetalToolchain`, about 840 MB), which the iOS job fetches only when its cache
+of the two builds misses. It applies `tools/oidn/ios.patch` (ISPC targets iOS,
+RenderKit/oidn#311) and `android.patch`. ISPC has no simulator target: for
+the simulator a wrapper makes ISPC emit LLVM bitcode and clang compiles it
+for `arm64-apple-ios16.0-simulator`. `packaging/ios/bundle.sh` copies the
+framework into `Frameworks/` and the licences into `licenses/oidn/` when
+`OIDN_IOS` names the builds; the job signs the framework before the app and
+checks both the ipa and the simulator app for it.
+
 `tools/check_oidn.py` renders the frog with `denoiser: "oidn"` and fails the
 job if the library does not load: for the macOS app, the Windows x64 and
 arm64 zips, the x86_64 and aarch64 tarballs, the unpacked deb and rpm, the
 installed x64 and arm64 MSIX (`msix_check.ps1`, each on a runner of its
 architecture), and, inside the sandbox, the ad-hoc Mac App Store app.
 Froxel loads the library at run time (`src/denoise.rs`), so the builds OIDN
-does not support (Linux riscv64, Windows x86, FreeBSD, iOS, and the F-Droid
+does not support (Linux riscv64, Windows x86, FreeBSD, and the F-Droid
 build) still
 start and use the edge filter, or a system OIDN when one is installed. To
 move to a new OIDN, change `VERSION` and the digests in `tools/fetch_oidn.py`

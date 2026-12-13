@@ -12,7 +12,9 @@
 //! (`tools/fetch_oidn.py` puts the release libraries there). On Android the
 //! APK carries them beside `libfroxel.so` under their plain names
 //! (`packaging/android/oidn.sh`), and the loader finds them by name in the
-//! app's native library folder.
+//! app's native library folder. The iOS app embeds one
+//! `Frameworks/OpenImageDenoise.framework` (`packaging/ios/bundle.sh`) with
+//! the CPU and Metal devices linked in.
 //!
 //! OIDN gets the frame's mean colour and the albedo and normal averaged over
 //! the same samples, and filters the colour with `cleanAux`, the
@@ -162,7 +164,14 @@ pub fn available() -> bool {
 /// does not wait for it: a phone reads OIDN's 50 MB of weights for seconds.
 pub fn preload() {
     std::thread::spawn(|| {
-        let _ = load();
+        let loaded = load();
+        // The phones' log file (main.rs); a desktop names it in the Render panel.
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        if let Err(err) = loaded {
+            log::warn!("Open Image Denoise is not loaded: {err}");
+        }
+        #[cfg(not(any(target_os = "ios", target_os = "android")))]
+        let _ = loaded;
     });
 }
 
@@ -304,7 +313,16 @@ const FILE: &str = "OpenImageDenoise.dll";
 // An APK holds only plain lib*.so names (tools/build_oidn.py, Android).
 #[cfg(target_os = "android")]
 const FILE: &str = "libOpenImageDenoise.so";
-#[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "android")))]
+// One framework of the static libraries (tools/build_oidn.py, iOS): an iOS
+// app embeds frameworks, not loose libraries.
+#[cfg(target_os = "ios")]
+const FILE: &str = "OpenImageDenoise.framework/OpenImageDenoise";
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "windows",
+    target_os = "android",
+    target_os = "ios"
+)))]
 const FILE: &str = "libOpenImageDenoise.so.2";
 
 /// Where the library is looked for, in order.
@@ -328,6 +346,8 @@ pub fn candidates() -> Vec<PathBuf> {
         out.push(dir.join(FILE));
         out.push(dir.join("lib").join(FILE));
         out.push(dir.join("../Frameworks").join(FILE));
+        // The iOS app: Froxel.app/froxel beside Froxel.app/Frameworks.
+        out.push(dir.join("Frameworks").join(FILE));
         out.push(dir.join("../lib/froxel/lib").join(FILE));
         out.push(dir.join("../lib/froxel").join(FILE));
         out.push(dir.join("../lib").join(FILE));

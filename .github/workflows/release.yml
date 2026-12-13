@@ -836,7 +836,23 @@ jobs:
           xcodebuild -version
           cargo build --release --locked --target aarch64-apple-ios --bin froxel
           cargo build --release --locked --target aarch64-apple-ios-sim --bin froxel
+      - name: Restore the Open Image Denoise build
+        id: oidn-ios-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: oidn-ios
+          key: oidn-ios-xcode26-${{ hashFiles('tools/build_oidn.py', 'tools/oidn/*.patch') }}
+      - name: Build Open Image Denoise
+        if: steps.oidn-ios-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # The Metal device's shaders need Xcode's Metal toolchain, a separate download.
+          xcrun metal --version >/dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          python3 tools/build_oidn.py oidn-ios/ios-arm64 --platform ios-arm64
+          python3 tools/build_oidn.py oidn-ios/ios-arm64-simulator --platform ios-arm64-simulator
       - name: Bundle the ipa and the simulator app
+        env:
+          OIDN_IOS: oidn-ios
         run: |
           set -euo pipefail
           mkdir -p dist/release dist/stage dist/store
@@ -847,6 +863,8 @@ jobs:
           app=$(TARGET=aarch64-apple-ios PROFILE=release packaging/ios/bundle.sh)
           if [ -n "${IOS_SIGN_IDENTITY:-}" ]; then
             cp "$IOS_PROFILE" "$app/embedded.mobileprovision"
+            codesign --force --keychain "$IOS_SIGN_KEYCHAIN" --sign "$IOS_SIGN_IDENTITY" \
+              "$app/Frameworks/OpenImageDenoise.framework"
             codesign --force --keychain "$IOS_SIGN_KEYCHAIN" --sign "$IOS_SIGN_IDENTITY" \
               --entitlements "$RUNNER_TEMP/entitlements.plist" "$app"
             codesign --verify --strict --verbose=2 "$app"
@@ -863,6 +881,16 @@ jobs:
           if [ "${IOS_APP_STORE:-false}" = true ]; then out=store; fi
           (cd dist/stage && zip -qr -X "../$out/$ipa" Payload)
           unzip -l "dist/$out/$ipa" | tail -n 1
+          # Open Image Denoise is in both apps, with its licences.
+          unzip -Z1 "dist/$out/$ipa" >"$RUNNER_TEMP/ipa.txt"
+          unzip -Z1 "dist/release/froxel-$VERSION-ios-simulator.zip" >"$RUNNER_TEMP/sim.txt"
+          for file in Frameworks/OpenImageDenoise.framework/OpenImageDenoise \
+            Frameworks/OpenImageDenoise.framework/Info.plist licenses/oidn/LICENSE.txt; do
+            grep -qx "Payload/Froxel.app/$file" "$RUNNER_TEMP/ipa.txt" ||
+              { echo "::error::The ipa has no $file"; exit 1; }
+            grep -qx "Froxel.app/$file" "$RUNNER_TEMP/sim.txt" ||
+              { echo "::error::The simulator app has no $file"; exit 1; }
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: froxel-${{ env.VERSION }}-ios

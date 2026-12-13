@@ -242,11 +242,37 @@ fn the_android_build_ships_what_the_release_checks() {
             "release.yml does not check {lib} in the APK"
         );
     }
-    for patch in ["android.patch", "arm32.patch"] {
+    for patch in ["android.patch", "arm32.patch", "ios.patch"] {
         assert!(script.contains(&format!("\"{patch}\"")));
         let text = std::fs::read_to_string(root.join("tools/oidn").join(patch)).unwrap();
         assert!(text.starts_with("diff --git a/"), "tools/oidn/{patch}");
     }
+}
+
+#[test]
+fn the_ios_build_embeds_what_the_release_checks() {
+    // packaging/ios/bundle.sh puts tools/build_oidn.py's framework where
+    // src/denoise.rs looks for it, and the release job checks it there.
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let script = std::fs::read_to_string(root.join("tools/build_oidn.py")).unwrap();
+    let bundle = std::fs::read_to_string(root.join("packaging/ios/bundle.sh")).unwrap();
+    let workflow = std::fs::read_to_string(root.join(".github/workflows/release.yml")).unwrap();
+    for platform in ["ios-arm64", "ios-arm64-simulator"] {
+        assert!(script.contains(&format!("\"{platform}\"")), "{platform}");
+        assert!(
+            bundle.contains(&format!("$OIDN_IOS/{platform}")),
+            "{platform}"
+        );
+        assert!(
+            workflow.contains(&format!("--platform {platform}")),
+            "{platform}"
+        );
+    }
+    assert!(bundle.contains("\"$app/Frameworks/OpenImageDenoise.framework\""));
+    assert!(workflow.contains("Frameworks/OpenImageDenoise.framework/OpenImageDenoise"));
+    let source = std::fs::read_to_string(root.join("src/denoise.rs")).unwrap();
+    assert!(source.contains("\"OpenImageDenoise.framework/OpenImageDenoise\""));
+    assert!(source.contains("dir.join(\"Frameworks\").join(FILE)"));
 }
 
 #[test]

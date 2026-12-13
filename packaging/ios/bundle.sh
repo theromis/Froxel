@@ -12,6 +12,10 @@
 # a provisioning profile. VERSION overrides the version from Cargo.toml.
 # CFBundleVersion is the store build number from packaging/build_number.sh,
 # and PrivacyInfo.xcprivacy is the App Store privacy manifest.
+# OIDN_IOS, when set, names the folder that holds tools/build_oidn.py's
+# ios-arm64 and ios-arm64-simulator builds: the target's
+# OpenImageDenoise.framework goes into Frameworks/ (src/denoise.rs loads it)
+# and its licences into licenses/oidn/. Unset, the app has the edge filter only.
 # Prints the path to the .app.
 set -eu
 
@@ -59,6 +63,21 @@ xcrun actool --compile "$app" --platform "$sdk" --minimum-deployment-target 16.0
   "$icons/Assets.xcassets" >&2
 cp "$root/examples/frog.vox" "$app/"
 cp "$root/packaging/ios/PrivacyInfo.xcprivacy" "$app/"
+if [ -n "${OIDN_IOS:-}" ]; then
+  case "$target" in
+  *-sim) oidn="$OIDN_IOS/ios-arm64-simulator" ;;
+  *) oidn="$OIDN_IOS/ios-arm64" ;;
+  esac
+  if [ ! -d "$oidn/OpenImageDenoise.framework" ]; then
+    echo "bundle.sh: no OpenImageDenoise.framework in $oidn" >&2
+    exit 1
+  fi
+  mkdir -p "$app/Frameworks" "$app/licenses/oidn"
+  ditto "$oidn/OpenImageDenoise.framework" "$app/Frameworks/OpenImageDenoise.framework"
+  cp "$oidn"/doc/*.txt "$app/licenses/oidn/"
+  # A nested framework is signed before the app that holds it.
+  codesign --force --sign - "$app/Frameworks/OpenImageDenoise.framework" >&2
+fi
 cat >"$app/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
