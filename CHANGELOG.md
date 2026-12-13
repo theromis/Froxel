@@ -1,5 +1,31 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `froxel mcp --connect` (and `--launch`) no longer loses the editor after a
+  while of editing by hand: the window closes a control connection idle for
+  10 minutes, and the client now checks its connection before each request
+  and opens a new one when it was closed or reset (on Windows, socket error
+  10053), without sending any request twice. The client also waits past
+  the window's own 60-second reply timeout, so a slow request's `timeout`
+  reply is no longer read as the answer to the next one, and a reply for
+  another request is refused (theromis/Froxel#5).
+- A regression test checks that moving an object rebuilds every chunk of
+  its viewport mesh; the move itself was fixed in 0.4.1 (theromis/Froxel#5).
+
+## Unreleased
+
+### Changed
+
+- Open Image Denoise now ships in the Linux aarch64 and Windows arm64
+  builds too: the aarch64 tarball, deb, rpm, COPR, AUR, Homebrew, Gentoo,
+  Snap, and Flatpak packages, and the arm64 zip and MSIX. OIDN releases no
+  binaries for them, so `tools/build_oidn.py` builds its CPU device from
+  source (OIDN 2.5.1 with the ISPC and oneTBB versions its own build names),
+  and `tools/fetch_oidn.py --package` installs the result.
+
 ## 0.5.0 – 2026-12-12
 
 ### Added

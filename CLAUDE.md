@@ -194,7 +194,8 @@ names the section. A row of buttons or toggles in the Inspector is
 through `panels::row`. A new Inspector section goes into
 `INSPECTOR_SECTIONS`.
 
-`ping_round_trips_with_the_token` needs a socket the sandbox does not allow.
+The tests named `ping_round_trips_*` (`tests/control.rs`) need a socket the
+sandbox does not allow; a new socket test takes that prefix.
 Do not filter on the substring `ping`: `save_round_trips` matches it too.
 The package is a binary, so `--lib` does not apply.
 

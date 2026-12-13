@@ -16,6 +16,9 @@ use glam::{Mat4, Vec3};
 use crate::mesh::{self, Mesh};
 use crate::state::Session;
 
+/// An object's cells by chunk, with their palette slots.
+type ChunkCells = HashMap<(i32, i32, i32), Vec<(crate::state::Cell, u8)>>;
+
 pub type SharedGpu = Arc<Mutex<SceneGpu>>;
 
 #[repr(C)]
@@ -267,84 +270,8 @@ impl SceneGpu {
             }
             let delta = session.skin_delta(index);
             let bevel = session.view_bevel();
-            // One pass puts each cell in its chunk; the hashes and the
-            // remesh below read only those lists.
-            let mut buckets: HashMap<(i32, i32, i32), Vec<(crate::state::Cell, u8)>> =
-                HashMap::new();
-            for (&cell, &slot) in &object.cells {
-                buckets
-                    .entry(mesh::chunk_key(cell))
-                    .or_default()
-                    .push((cell, slot));
-            }
+            let (buckets, next) = chunk_hashes(session, index);
             let base = mesh::motion_base(&object.cells);
-            let next: HashMap<(i32, i32, i32), u64> = buckets
-                .iter()
-                .map(|(key, listed)| {
-                    let colored: Vec<(crate::state::Cell, [u8; 3])> = listed
-                        .iter()
-                        .map(|(cell, slot)| (*cell, session.color(*slot)))
-                        .collect();
-                    let mut hash = mesh::occupancy_hash(&colored);
-                    let mut moves = false;
-                    for (cell, slot) in listed {
-                        let uv = session.motion_uv(*slot);
-                        if uv == [0.0, 0.0] {
-                            continue;
-                        }
-                        moves = true;
-                        hash = hash.wrapping_add(
-                            (cell.0 as u64).wrapping_mul(0x9E37_79B1)
-                                ^ (uv[0].to_bits() as u64)
-                                ^ (uv[1].to_bits() as u64).wrapping_mul(0xC2B2_AE3D),
-                        );
-                    }
-                    // Motion heights are measured from the object's lowest
-                    // cell, so a moving chunk changes when that does.
-                    if moves {
-                        hash = hash
-                            .wrapping_mul(0x9E37_79B1)
-                            .wrapping_add(base as u32 as u64);
-                    }
-                    if let Some(bevel) = bevel {
-                        // A bevelled chunk reads its neighbours' cells too.
-                        hash = hash
-                            .wrapping_mul(0x9E37_79B1)
-                            .wrapping_add(
-                                u64::from(bevel.size.to_bits()) ^ (bevel.mode as u64) << 40,
-                            )
-                            .wrapping_add(mesh::occupancy_hash(&neighbourhood(
-                                &object.cells,
-                                *key,
-                            )));
-                    }
-                    // The mesh is placed at the object's translation, so a
-                    // move rebuilds it.
-                    for value in [
-                        object.translation.0,
-                        object.translation.1,
-                        object.translation.2,
-                    ] {
-                        hash = hash
-                            .wrapping_mul(0x9E37_79B1)
-                            .wrapping_add(value as u32 as u64);
-                    }
-                    // The chunk mesh is baked in world space, so the object
-                    // transform belongs in the hash. Without it a position or
-                    // rotation edit left the old chunk on the GPU until
-                    // something else dirtied it.
-                    for matrix in [session.object_to_world(index)].into_iter().chain(delta) {
-                        for column in matrix.to_cols_array_2d() {
-                            for value in column {
-                                hash = hash
-                                    .wrapping_mul(0x9E37_79B1)
-                                    .wrapping_add(value.to_bits() as u64);
-                            }
-                        }
-                    }
-                    (*key, hash)
-                })
-                .collect();
             let previous: HashMap<(i32, i32, i32), u64> = self
                 .chunks
                 .iter()
@@ -607,6 +534,88 @@ impl SceneGpu {
             draw(&mut pass, handles);
         }
     }
+}
+
+/// Each chunk of an object with its cells, and the hash `sync_chunks`
+/// keeps its GPU mesh behind: cells, colours, motion, bevel, and the
+/// object's transform, since the chunk mesh is baked in world space.
+fn chunk_hashes(session: &Session, index: usize) -> (ChunkCells, HashMap<(i32, i32, i32), u64>) {
+    let object = &session.objects[index];
+    let delta = session.skin_delta(index);
+    let bevel = session.view_bevel();
+    // One pass puts each cell in its chunk; the hashes and the remesh in
+    // `sync_chunks` read only those lists.
+    let mut buckets: ChunkCells = HashMap::new();
+    for (&cell, &slot) in &object.cells {
+        buckets
+            .entry(mesh::chunk_key(cell))
+            .or_default()
+            .push((cell, slot));
+    }
+    let base = mesh::motion_base(&object.cells);
+    let next: HashMap<(i32, i32, i32), u64> = buckets
+        .iter()
+        .map(|(key, listed)| {
+            let colored: Vec<(crate::state::Cell, [u8; 3])> = listed
+                .iter()
+                .map(|(cell, slot)| (*cell, session.color(*slot)))
+                .collect();
+            let mut hash = mesh::occupancy_hash(&colored);
+            let mut moves = false;
+            for (cell, slot) in listed {
+                let uv = session.motion_uv(*slot);
+                if uv == [0.0, 0.0] {
+                    continue;
+                }
+                moves = true;
+                hash = hash.wrapping_add(
+                    (cell.0 as u64).wrapping_mul(0x9E37_79B1)
+                        ^ (uv[0].to_bits() as u64)
+                        ^ (uv[1].to_bits() as u64).wrapping_mul(0xC2B2_AE3D),
+                );
+            }
+            // Motion heights are measured from the object's lowest
+            // cell, so a moving chunk changes when that does.
+            if moves {
+                hash = hash
+                    .wrapping_mul(0x9E37_79B1)
+                    .wrapping_add(base as u32 as u64);
+            }
+            if let Some(bevel) = bevel {
+                // A bevelled chunk reads its neighbours' cells too.
+                hash = hash
+                    .wrapping_mul(0x9E37_79B1)
+                    .wrapping_add(u64::from(bevel.size.to_bits()) ^ (bevel.mode as u64) << 40)
+                    .wrapping_add(mesh::occupancy_hash(&neighbourhood(&object.cells, *key)));
+            }
+            // The mesh is placed at the object's translation, so a
+            // move rebuilds it.
+            for value in [
+                object.translation.0,
+                object.translation.1,
+                object.translation.2,
+            ] {
+                hash = hash
+                    .wrapping_mul(0x9E37_79B1)
+                    .wrapping_add(value as u32 as u64);
+            }
+            // The chunk mesh is baked in world space, so the object
+            // transform belongs in the hash. Without it a position or
+            // rotation edit left the old chunk on the GPU until
+            // something else dirtied it.
+            for matrix in [session.object_to_world(index)].into_iter().chain(delta) {
+                for column in matrix.to_cols_array_2d() {
+                    for value in column {
+                        hash = hash
+                            .wrapping_mul(0x9E37_79B1)
+                            .wrapping_add(value.to_bits() as u64);
+                    }
+                }
+            }
+            (*key, hash)
+        })
+        .collect();
+    (buckets, next)
 }
 
 /// The cells one cell around a chunk outside it, whose changes reshape its
@@ -1018,3 +1027,7 @@ impl CallbackTrait for ViewportCallback {
 pub fn paint_callback(rect: egui::Rect) -> egui::epaint::PaintCallback {
     egui_wgpu::Callback::new_paint_callback(rect, ViewportCallback)
 }
+
+#[cfg(test)]
+#[path = "../tests/gpu_chunks.rs"]
+mod tests;

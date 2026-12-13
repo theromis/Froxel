@@ -138,3 +138,49 @@ fn a_taken_request_is_answered_and_not_withdrawn() {
     assert!(matches!(waited, Waited::Reply(Ok(_))));
     answer.join().unwrap();
 }
+
+#[test]
+fn ping_round_trips_after_the_window_drops_the_connection() {
+    // A window that answers one request per connection and then closes it,
+    // as the real one does to a connection idle past IDLE_TIMEOUT.
+    let listener = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    issue(port).unwrap();
+    let handle = thread::spawn(move || {
+        let mut served = Vec::new();
+        for _ in 0..2 {
+            let (conn, _) = listener.accept().unwrap();
+            let mut write = conn.try_clone().unwrap();
+            let mut line = String::new();
+            BufReader::new(conn).read_line(&mut line).unwrap();
+            let msg: Value = serde_json::from_str(&line).unwrap();
+            let method = msg["method"].as_str().unwrap().to_string();
+            let result = match method.as_str() {
+                "server.version" => json!(env!("CARGO_PKG_VERSION")),
+                _ => json!("pong"),
+            };
+            writeln!(
+                write,
+                "{}",
+                json!({"id": msg["id"], "ok": true, "result": result})
+            )
+            .unwrap();
+            served.push(method);
+        }
+        served
+    });
+    let mut client = ControlClient::connect(&format!("127.0.0.1:{port}")).unwrap();
+    // Let the close reach the client before it asks again.
+    thread::sleep(Duration::from_millis(200));
+    assert_eq!(client.call("ping", &json!({})).unwrap(), json!("pong"));
+    assert_eq!(handle.join().unwrap(), ["server.version", "ping"]);
+    revoke(port);
+}
+
+#[test]
+fn the_client_outwaits_the_window_reply_timeout() {
+    // The window's own `timeout` reply must be read by the call it answers,
+    // or every later call would read the reply before its own.
+    assert!(CLIENT_READ_TIMEOUT > REPLY_TIMEOUT);
+    assert!(CLIENT_REFRESH < IDLE_TIMEOUT);
+}

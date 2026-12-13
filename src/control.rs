@@ -314,10 +314,34 @@ fn wait_reply(
     }
 }
 
+/// How long the client waits for a reply line: past the window's own
+/// [`REPLY_TIMEOUT`], so its `timeout` reply is read here and not left on
+/// the socket for the next request.
+const CLIENT_READ_TIMEOUT: Duration = Duration::from_secs(REPLY_TIMEOUT.as_secs() + 30);
+/// A connection idle this long is replaced before the next request, ahead
+/// of the window dropping it at [`IDLE_TIMEOUT`].
+const CLIENT_REFRESH: Duration = Duration::from_secs(IDLE_TIMEOUT.as_secs() - 30);
+
+/// One line-per-request connection to the window's control port.
+///
+/// The window closes a connection idle for [`IDLE_TIMEOUT`], and may drop
+/// one at any time. Before each request the client checks its connection
+/// and opens a new one if the window has closed it, so a session left alone
+/// while someone edits by hand goes on working. A request is never sent
+/// twice: if the connection fails after it was sent, the call fails and the
+/// next one connects again.
 pub struct ControlClient {
-    stream: TcpStream,
+    socket: std::net::SocketAddr,
+    port: u16,
     token: String,
+    conn: Option<Conn>,
     next_id: i64,
+}
+
+struct Conn {
+    reader: BufReader<TcpStream>,
+    writer: TcpStream,
+    used: Instant,
 }
 
 impl ControlClient {
@@ -338,18 +362,14 @@ impl ControlClient {
             )));
         }
         let token = read_token(port)?;
-        let stream = TcpStream::connect_timeout(&socket, Duration::from_secs(5)).map_err(|e| {
-            io::Error::other(format!(
-                "Froxel is not answering at {addr} ({e}). Open it with `froxel --control {port}`"
-            ))
-        })?;
-        stream.set_nodelay(true)?;
-        stream.set_read_timeout(Some(Duration::from_secs(60)))?;
         let mut client = Self {
-            stream,
+            socket,
+            port,
             token,
+            conn: None,
             next_id: 1,
         };
+        client.conn = Some(client.open()?);
         // The schema this client checks arguments against is its own; a
         // window of another version may run them differently, so say so.
         let ours = env!("CARGO_PKG_VERSION");
@@ -366,21 +386,57 @@ impl ControlClient {
         Ok(client)
     }
 
+    fn open(&self) -> io::Result<Conn> {
+        let addr = self.socket;
+        let port = self.port;
+        let stream = TcpStream::connect_timeout(&addr, Duration::from_secs(5)).map_err(|e| {
+            io::Error::other(format!(
+                "Froxel is not answering at {addr} ({e}). Open it with `froxel --control {port}`"
+            ))
+        })?;
+        stream.set_nodelay(true)?;
+        stream.set_read_timeout(Some(CLIENT_READ_TIMEOUT))?;
+        Ok(Conn {
+            writer: stream.try_clone()?,
+            reader: BufReader::new(stream),
+            used: Instant::now(),
+        })
+    }
+
+    /// The open connection, or a new one when the window has closed it,
+    /// it has idled near [`IDLE_TIMEOUT`], or the last call failed on it.
+    fn ready(&mut self) -> Result<&mut Conn, String> {
+        let stale = match &self.conn {
+            Some(conn) => conn.used.elapsed() >= CLIENT_REFRESH || dropped(conn),
+            None => true,
+        };
+        if stale {
+            self.conn = None;
+            self.conn = Some(self.open().map_err(|e| e.to_string())?);
+        }
+        Ok(self.conn.as_mut().expect("connection"))
+    }
+
     pub fn call(&mut self, method: &str, params: &Value) -> Result<Value, String> {
         let id = self.next_id;
         self.next_id += 1;
         let msg = json!({"id": id, "method": method, "params": params, "token": self.token});
-        writeln!(self.stream, "{msg}").map_err(|e| e.to_string())?;
-        self.stream.flush().map_err(|e| e.to_string())?;
-        let mut line = String::new();
-        BufReader::new(self.stream.try_clone().map_err(|e| e.to_string())?)
-            .read_line(&mut line)
-            .map_err(|e| format!("control reply: {e}"))?;
-        if line.is_empty() {
-            return Err("control connection closed".into());
-        }
+        let result = self.ready().and_then(|conn| exchange(conn, &msg));
+        let line = match result {
+            Ok(line) => line,
+            Err(err) => {
+                // Whatever is left on this connection is not this call's
+                // reply; the next call opens a new one.
+                self.conn = None;
+                return Err(err);
+            }
+        };
         let reply: Value =
             serde_json::from_str(&line).map_err(|e| format!("control reply: {e}"))?;
+        if reply.get("id") != Some(&json!(id)) {
+            self.conn = None;
+            return Err(format!("control reply for another request: {line}"));
+        }
         if reply.get("ok").and_then(Value::as_bool) == Some(true) {
             Ok(reply.get("result").cloned().unwrap_or(Value::Null))
         } else {
@@ -390,6 +446,44 @@ impl ControlClient {
                 .unwrap_or("control call failed")
                 .to_string())
         }
+    }
+}
+
+/// Send one request line and read its reply line.
+fn exchange(conn: &mut Conn, msg: &Value) -> Result<String, String> {
+    writeln!(conn.writer, "{msg}").map_err(|e| format!("control request: {e}"))?;
+    conn.writer
+        .flush()
+        .map_err(|e| format!("control request: {e}"))?;
+    let mut line = String::new();
+    conn.reader
+        .read_line(&mut line)
+        .map_err(|e| format!("control reply: {e}"))?;
+    if line.is_empty() {
+        return Err("control connection closed".into());
+    }
+    conn.used = Instant::now();
+    Ok(line)
+}
+
+/// True when the window has closed or reset the connection, or left bytes
+/// on it that no request asked for.
+fn dropped(conn: &Conn) -> bool {
+    if !conn.reader.buffer().is_empty() {
+        return true;
+    }
+    let stream = conn.reader.get_ref();
+    if stream.set_nonblocking(true).is_err() {
+        return true;
+    }
+    let mut byte = [0u8; 1];
+    let peeked = stream.peek(&mut byte);
+    let restored = stream.set_nonblocking(false).is_ok();
+    match peeked {
+        Err(err) if err.kind() == io::ErrorKind::WouldBlock => !restored,
+        // End of stream, a reset or abort (Windows 10053, 10054), or stray
+        // bytes.
+        _ => true,
     }
 }
 
