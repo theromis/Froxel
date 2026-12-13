@@ -81,6 +81,7 @@ modules:
     only-arches:
       - aarch64
     buildsystem: cmake-ninja
+    # OIDN 2.5.1 cannot build in-source (RenderKit/oidn#308).
     builddir: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release

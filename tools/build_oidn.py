@@ -214,6 +214,10 @@ def main():
         if not (doc / name).exists():
             shutil.copyfile(oidn / name, doc / name)
     libs = out / ("bin" if family == "windows" else "lib")
+    if family == "windows" and not (libs / "tbb12.dll").exists():
+        # OIDN_INSTALL_DEPENDENCIES installs oneTBB on Linux, but not on Windows,
+        # where OIDN finds it without its CMake package: copy it as the archives have it.
+        shutil.copyfile(tbb / "bin" / "tbb12.dll", libs / "tbb12.dll")
     missing = [name for name in EXPECTED[family] if not (libs / name).exists()]
     if missing:
         sys.exit(f"build_oidn: the build has no {', '.join(missing)} in {libs}")
