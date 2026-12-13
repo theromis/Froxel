@@ -285,15 +285,16 @@ jobs:
   windows:
     name: Windows ${{ matrix.arch }}
     needs: version
-    runs-on: windows-latest
+    # arm64 builds on Windows on ARM, so Open Image Denoise, built there, can be checked.
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { arch: x64, target: x86_64-pc-windows-msvc }
-          - { arch: x86, target: i686-pc-windows-msvc }
-          - { arch: arm64, target: aarch64-pc-windows-msvc }
+          - { arch: x64, target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { arch: x86, target: i686-pc-windows-msvc, runner: windows-latest }
+          - { arch: arm64, target: aarch64-pc-windows-msvc, runner: windows-11-arm }
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -307,6 +308,18 @@ jobs:
           key: release-windows-${{ matrix.arch }}
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
+      # OIDN has no official arm64 Windows build: tools/build_oidn.py builds its CPU
+      # device from source (MSVC, with the x64 ISPC emulated), cached by the script.
+      - name: Restore the Open Image Denoise build
+        if: matrix.arch == 'arm64'
+        id: oidn-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: oidn-build
+          key: oidn-windows-arm64-${{ hashFiles('tools/build_oidn.py') }}
+      - name: Build Open Image Denoise
+        if: matrix.arch == 'arm64' && steps.oidn-cache.outputs.cache-hit != 'true'
+        run: python tools/build_oidn.py oidn-build --platform windows-arm64
       - name: Zip
         shell: pwsh
         run: |
@@ -314,10 +327,16 @@ jobs:
           $stage = "dist/stage/$name"
           New-Item -ItemType Directory -Force -Path $stage, dist/release | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/froxel.exe", README.md, LICENSE $stage
-          # Open Image Denoise beside froxel.exe (x64 only: OIDN has no x86 or arm64 build).
+          # Open Image Denoise beside froxel.exe: the official x64 build, the arm64 one
+          # built above (OIDN has no x86 build).
           if ("${{ matrix.arch }}" -eq "x64") {
             python tools/fetch_oidn.py $stage --platform windows-x64
             if ($LASTEXITCODE -ne 0) { exit 1 }
+          } elseif ("${{ matrix.arch }}" -eq "arm64") {
+            python tools/fetch_oidn.py $stage --platform windows-arm64 --package oidn-build
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          if ("${{ matrix.arch }}" -ne "x86") {
             python tools/check_oidn.py "$stage/froxel.exe"
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
@@ -340,18 +359,20 @@ jobs:
           if ($env:MSSTORE_IDENTITY_NAME) { $identity.IdentityName = $env:MSSTORE_IDENTITY_NAME }
           if ($env:MSSTORE_PUBLISHER) { $identity.Publisher = $env:MSSTORE_PUBLISHER }
           if ($env:MSSTORE_PUBLISHER_DISPLAY_NAME) { $identity.PublisherDisplayName = $env:MSSTORE_PUBLISHER_DISPLAY_NAME }
-          # Open Image Denoise in the x64 package, as in the x64 zip.
+          # Open Image Denoise in the x64 and arm64 packages, as in their zips.
           if ("${{ matrix.arch }}" -eq "x64") { $identity.Oidn = $true }
+          if ("${{ matrix.arch }}" -eq "arm64") { $identity.OidnPackage = "oidn-build" }
           ./packaging/windows/msix.ps1 -Exe "target/${{ matrix.target }}/release/froxel.exe" `
             -Arch ${{ matrix.arch }} -Build $env:BUILD `
             -Out "dist/msix/froxel-$env:VERSION-windows-${{ matrix.arch }}.msix" @identity
-      # Installs a test-signed copy and runs it through its alias; the runner is x64.
+      # Installs a test-signed copy and runs it through its alias, on the runner of its
+      # architecture (x86 runs on x64 too, but has no OIDN to check).
       - name: Check the MSIX installs
         id: msix-check
-        if: matrix.arch == 'x64' && steps.msix.outcome == 'success'
+        if: matrix.arch != 'x86' && steps.msix.outcome == 'success'
         continue-on-error: true
         shell: pwsh
-        run: ./packaging/windows/msix_check.ps1 -Msix "dist/msix/froxel-$env:VERSION-windows-x64.msix"
+        run: ./packaging/windows/msix_check.ps1 -Msix "dist/msix/froxel-$env:VERSION-windows-${{ matrix.arch }}.msix"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: froxel-${{ env.VERSION }}-windows-${{ matrix.arch }}
@@ -508,12 +529,31 @@ jobs:
       # no -dev packages.
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
-      # Open Image Denoise for the x86_64 tarball, deb and rpm (OIDN has no other Linux build).
+      # OIDN has no official aarch64 Linux build: tools/build_oidn.py builds its CPU
+      # device from source here (glibc 2.28, as the binary), cached by the script, which
+      # names every version it builds.
+      - name: Restore the Open Image Denoise build
+        if: matrix.arch == 'aarch64'
+        id: oidn-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: oidn-build
+          key: oidn-linux-aarch64-almalinux8-${{ hashFiles('tools/build_oidn.py') }}
+      - name: Build Open Image Denoise
+        if: matrix.arch == 'aarch64' && steps.oidn-cache.outputs.cache-hit != 'true'
+        run: |
+          dnf install -y gcc-c++ make cmake python39
+          python3.9 tools/build_oidn.py oidn-build
+      # Open Image Denoise for the tarball, deb and rpm (riscv64 has none).
       - name: Open Image Denoise
-        if: matrix.arch == 'x86_64'
+        if: matrix.arch != 'riscv64'
         run: |
           dnf install -y python39
-          python3.9 tools/fetch_oidn.py "$RUNNER_TEMP/oidn" --platform linux-x86_64
+          if [ "${{ matrix.arch }}" = x86_64 ]; then
+            python3.9 tools/fetch_oidn.py "$RUNNER_TEMP/oidn" --platform linux-x86_64
+          else
+            python3.9 tools/fetch_oidn.py "$RUNNER_TEMP/oidn" --platform linux-aarch64 --package oidn-build
+          fi
           echo "OIDN_DIR=$RUNNER_TEMP/oidn" >>"$GITHUB_ENV"
           cp -a "$RUNNER_TEMP/oidn/lib" "target/${{ matrix.target }}/release/lib"
           python3.9 tools/check_oidn.py "target/${{ matrix.target }}/release/froxel"
@@ -524,17 +564,17 @@ jobs:
       # The deb and rpm install Open Image Denoise in /usr/lib/froxel/lib: unpack each
       # and render with it from the unpacked usr/bin/froxel.
       - name: Check the deb and rpm load Open Image Denoise
-        if: matrix.arch == 'x86_64'
+        if: matrix.arch != 'riscv64'
         run: |
           set -euo pipefail
           for pkg in deb rpm; do
             dir="$RUNNER_TEMP/unpacked-$pkg"
             mkdir -p "$dir"
-            file="$PWD/dist/release/froxel-$VERSION-linux-x86_64.$pkg"
+            file="$PWD/dist/release/froxel-$VERSION-linux-${{ matrix.arch }}.$pkg"
             if [ $pkg = deb ]; then dpkg-deb -x "$file" "$dir"; else (cd "$dir" && rpm2cpio "$file" | cpio -idm --quiet); fi
             python3.9 tools/check_oidn.py "$dir/usr/bin/froxel"
           done
-          if rpm -qRp "dist/release/froxel-$VERSION-linux-x86_64.rpm" | grep -E 'tbb|OpenImageDenoise'; then
+          if rpm -qRp "dist/release/froxel-$VERSION-linux-${{ matrix.arch }}.rpm" | grep -E 'tbb|OpenImageDenoise'; then
             echo "::error::the rpm asks the system for the libraries it bundles"
             exit 1
           fi

@@ -10,6 +10,7 @@ a folder:
     python3 tools/fetch_oidn.py target/release            # beside the binary
     python3 tools/fetch_oidn.py Froxel.app/Contents/Frameworks --platform macos-universal
     python3 tools/fetch_oidn.py dist/stage/froxel --platform windows-x64
+    python3 tools/fetch_oidn.py target/release --package dist/oidn   # built here
 
 On Linux the libraries go into `<dest>/lib/` (their RUNPATH is
 `$ORIGIN/../lib`), on Windows beside the executable, on macOS into `<dest>`
@@ -17,8 +18,10 @@ itself, with `@loader_path` added to each library's rpaths and an ad-hoc
 signature (the release job signs them again with the app). The download is
 cached in ~/.cache/froxel/oidn (or $FROXEL_OIDN_CACHE).
 
-Platforms without an official build (Linux arm64 and riscv64, Windows x86
-and arm64, FreeBSD, phones) are not fetched; Froxel uses the filter there.
+Linux aarch64 and Windows arm64 have no official build: tools/build_oidn.py
+builds one from source, and `--package <its output>` installs it here
+(`--platform linux-aarch64` or `windows-arm64`). Linux riscv64, Windows x86,
+FreeBSD, and phones have no OIDN at all; Froxel uses the filter there.
 The Flatpak manifest (packaging/flatpak/com.lonje.Froxel.yml) names the same
 Linux archive and digest: change both together.
 """
@@ -81,6 +84,8 @@ FILES = {
         "tbb12.dll",
     ],
 }
+# Built by tools/build_oidn.py, installed only with --package.
+BUILT = ["linux-aarch64", "windows-arm64"]
 # Apple silicon also gets the Metal device, which OIDN prefers there.
 METAL = f"libOpenImageDenoise_device_metal.{V}.dylib"
 
@@ -92,8 +97,12 @@ def host_platform():
         return "macos-arm64" if machine in ("arm64", "aarch64") else "macos-x86_64"
     if system == "Linux" and machine in ("x86_64", "amd64"):
         return "linux-x86_64"
+    if system == "Linux" and machine in ("aarch64", "arm64"):
+        return "linux-aarch64"
     if system == "Windows" and machine in ("amd64", "x86_64"):
         return "windows-x64"
+    if system == "Windows" and machine in ("arm64", "aarch64"):
+        return "windows-arm64"
     return None
 
 
@@ -166,7 +175,7 @@ def licenses(folder, dest):
     return names
 
 
-def install(name, dest):
+def install(name, dest, built=None):
     family = name.split("-")[0]
     files = list(FILES[family])
     if family == "linux":
@@ -187,7 +196,7 @@ def install(name, dest):
             )
             macos_finish(out)
         return dest, files + licenses(arm, dest)
-    folder = package(name)
+    folder = built or package(name)
     if name == "macos-arm64":
         files.append(METAL)
     source = folder / ("bin" if family == "windows" else "lib")
@@ -206,14 +215,23 @@ def main():
     parser.add_argument("dest", type=Path, help="the folder of the froxel binary (or the app's Frameworks)")
     parser.add_argument(
         "--platform",
-        choices=sorted(ARCHIVES) + ["macos-universal"],
+        choices=sorted(ARCHIVES) + ["macos-universal"] + BUILT,
         help="defaults to this machine",
+    )
+    parser.add_argument(
+        "--package",
+        type=Path,
+        help="install from this folder (tools/build_oidn.py's output, or an extracted archive) instead of downloading",
     )
     args = parser.parse_args()
     name = args.platform or host_platform()
     if name is None:
-        sys.exit("fetch_oidn: no official Open Image Denoise build for this platform; Froxel keeps the edge filter")
-    dest, files = install(name, args.dest)
+        sys.exit("fetch_oidn: no Open Image Denoise build for this platform; Froxel keeps the edge filter")
+    if name in BUILT and args.package is None:
+        sys.exit(f"fetch_oidn: {name} has no official Open Image Denoise build; make one with tools/build_oidn.py and pass --package")
+    if args.package is not None and name == "macos-universal":
+        sys.exit("fetch_oidn: --package takes one architecture, not macos-universal")
+    dest, files = install(name, args.dest, args.package)
     for file in files:
         print(dest / file)
 

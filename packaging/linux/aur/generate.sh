@@ -66,7 +66,7 @@ package() {
   done
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-  # Open Image Denoise (the x86_64 tarball): froxel loads it from
+  # Open Image Denoise (the x86_64 and aarch64 tarballs): froxel loads it from
   # ../lib/froxel/lib, a folder named lib as its RPATH ($ORIGIN/../lib) asks.
   if [ -d lib ]; then
     install -d "$pkgdir/usr/lib/froxel"

@@ -84,7 +84,7 @@ class Froxel < Formula
 
   def install
     bin.install "froxel"
-    # Open Image Denoise (the x86_64 tarball): froxel loads it from
+    # Open Image Denoise (the x86_64 and aarch64 tarballs): froxel loads it from
     # ../lib/froxel/lib, a folder named lib as its RPATH (\$ORIGIN/../lib) asks.
     (lib/"froxel/lib").install Dir["lib/*.so*"] if File.directory?("lib")
     (share/"doc/froxel").install Dir["lib/OIDN-*.txt"]

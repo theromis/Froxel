@@ -58,37 +58,58 @@ KDE Discover read it, and the `Version` job fails without it
 `release.yml` runs `tools/fetch_oidn.py`, which downloads the official Open
 Image Denoise release (pinned version and SHA-256 in the script) and copies
 the CPU device's libraries into every build OIDN has an official release
-for:
+for, and builds it from source for the two that have none, Linux aarch64 and
+Windows arm64:
 
 - the macOS app's `Contents/Frameworks`, Developer ID and Mac App Store
   alike (universal, lipo'd, each signed before the app; the licences go to
   `Contents/Resources`);
-- beside `froxel.exe` in the Windows x64 zip and the x64 MSIX
-  (`msix.ps1 -Oidn`), so the Microsoft Store bundle has it too;
-- `lib/` in the Linux x86_64 tarball, and `/usr/lib/froxel/lib` in the x86_64
-  deb and rpm (the folder keeps the name `lib`, which the libraries' RPATH
-  `$ORIGIN/../lib` needs; the rpm neither provides nor requires their
-  sonames).
+- beside `froxel.exe` in the Windows x64 and arm64 zips and MSIX packages
+  (`msix.ps1 -Oidn` for x64, `-OidnPackage <folder>` for arm64), so the
+  Microsoft Store bundle has it too;
+- `lib/` in the Linux x86_64 and aarch64 tarballs, and `/usr/lib/froxel/lib`
+  in their deb and rpm (the folder keeps the name `lib`, which the
+  libraries' RPATH `$ORIGIN/../lib` needs; the rpm neither provides nor
+  requires their sonames).
+
+`tools/build_oidn.py` is the source build: OIDN's CPU device with the ISPC
+and oneTBB versions OIDN's own `scripts/build.py` names (each download
+pinned by SHA-256 in the script), installed as the official archives lay it
+out (`OIDN_ZIP_MODE`), then checked to be aarch64 code. The Linux aarch64
+job builds it in its AlmaLinux 8 container (GCC 8, so glibc 2.28 as the
+binary), and the Windows arm64 job, which runs on a `windows-11-arm` runner
+for this, with MSVC and the x64 ISPC under emulation. Each job caches the
+result under a key of the script's hash, so it builds once per change of
+the script; `tools/fetch_oidn.py --package oidn-build` installs it from
+there. A cold Linux build took 86 s on 4 cores in the same AlmaLinux 8
+container (38 s of packages, 20 s of downloads and oneTBB, 27 s of OIDN).
 
 The channels built from those files carry it on: Steam and itch.io (the
-zips and the tarball), winget, Scoop, and Chocolatey (the x64 zip), the
+zips and the tarball), winget, Scoop, and Chocolatey (the zips), the
 Homebrew cask (the dmg), and the COPR/openSUSE rpm, the AUR package, the
-Homebrew Linux formula, Gentoo, and the Snap, which install the tarball's
-`lib/` to `lib/froxel/lib` (the Snap to its `lib/`). The Flatpak builds from
-source and takes the same official archive as an `oidn` module for x86_64;
-its URL and digest must follow `tools/fetch_oidn.py`. Nix depends on its own
-`oidn` package, loaded by name.
+Homebrew Linux formula, Gentoo, and the Snap, which install each tarball's
+`lib/` to `lib/froxel/lib` (the Snap to its `lib/`), x86_64 and aarch64
+alike. The Flatpak builds from source: for x86_64 it takes the same official
+archive as an `oidn` module (its URL and digest must follow
+`tools/fetch_oidn.py`), and for aarch64 the `ispc`, `onetbb`, and
+`oidn-source` modules build what `tools/build_oidn.py` builds, from the same
+URLs and digests (`tests/denoise.rs` checks both; about 45 s on Flathub's
+SDK). Nix depends on its own `oidn` package, loaded by name.
 
 `tools/check_oidn.py` renders the frog with `denoiser: "oidn"` and fails the
-job if the library does not load: for the macOS app, the Windows zip, the
-tarball, the unpacked deb and rpm, the installed MSIX (`msix_check.ps1`),
-and, inside the sandbox, the ad-hoc Mac App Store app. Froxel loads the
-library at run time (`src/denoise.rs`), so the builds OIDN has no release
-for (Linux aarch64 and riscv64, Windows x86 and arm64, FreeBSD, Android,
-iOS) still start and use the edge filter, or a system OIDN when one is
-installed. To move to a new OIDN, change `VERSION` and the digests in
-`tools/fetch_oidn.py` (the release page lists them) and the `oidn` module of
-`packaging/flatpak/com.lonje.Froxel.yml`.
+job if the library does not load: for the macOS app, the Windows x64 and
+arm64 zips, the x86_64 and aarch64 tarballs, the unpacked deb and rpm, the
+installed x64 and arm64 MSIX (`msix_check.ps1`, each on a runner of its
+architecture), and, inside the sandbox, the ad-hoc Mac App Store app.
+Froxel loads the library at run time (`src/denoise.rs`), so the builds OIDN
+does not support (Linux riscv64, Windows x86, FreeBSD, Android, iOS) still
+start and use the edge filter, or a system OIDN when one is installed. To
+move to a new OIDN, change `VERSION` and the digests in `tools/fetch_oidn.py`
+(the release page lists them) and the `oidn` module of
+`packaging/flatpak/com.lonje.Froxel.yml`, and `VERSION`, the source digest,
+and the ISPC and oneTBB versions its `scripts/build.py` names in
+`tools/build_oidn.py` (`tests/denoise.rs` checks the two scripts name one
+version).
 
 ## macOS signing
 

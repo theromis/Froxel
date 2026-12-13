@@ -25,8 +25,10 @@ finish-args:
 modules:
   # Open Image Denoise, the render denoiser froxel loads at run time from
   # /app/lib (src/denoise.rs): the official x86_64 release, the same archive and
-  # digest as tools/fetch_oidn.py (keep the two in step). OIDN has no aarch64
-  # Linux build, so the aarch64 Flatpak keeps the edge filter.
+  # digest as tools/fetch_oidn.py (keep the two in step). OIDN has no official
+  # aarch64 Linux build, so the aarch64 Flatpak builds it from source as
+  # tools/build_oidn.py does (the same versions and digests): oneTBB, the ISPC
+  # compiler (removed once the build ends), and OIDN's CPU device.
   - name: oidn
     only-arches:
       - x86_64
@@ -40,6 +42,65 @@ modules:
       - type: archive
         url: https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.x86_64.linux.tar.gz
         sha256: 743c3e2aff8c220d5d70fe6cb970fb3d36f2702d2693c61d1d148e404cf37cd6
+  - name: ispc
+    only-arches:
+      - aarch64
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 bin/ispc /app/ispc/bin/ispc
+    cleanup:
+      - /ispc
+    sources:
+      - type: archive
+        url: https://github.com/ispc/ispc/releases/download/v1.30.0/ispc-v1.30.0-linux.aarch64.tar.gz
+        sha256: 509399c399ec162d746889458a10cc13797a1aed1c0164b2bd3faddf7d023f13
+  - name: onetbb
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DTBB_TEST=OFF
+      - -DTBB_EXAMPLES=OFF
+      - -DTBB_STRICT=OFF
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/pkgconfig
+      - /lib/libtbb.so
+      - /lib/libtbbmalloc*
+      - /lib/libtbbbind*
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.1.0.tar.gz
+        sha256: 191288b52e1e6b17198000b64d77d194bb65e791be46ebc606e9b091781e2070
+  - name: oidn-source
+    only-arches:
+      - aarch64
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DISPC_EXECUTABLE=/app/ispc/bin/ispc
+      - -DTBB_ROOT=/app
+      - -DOIDN_APPS=OFF
+    # It runs in the build folder, so the licences come from OIDN's installed docs.
+    post-install:
+      - install -Dm644 -t /app/share/licenses/com.lonje.Froxel/oidn /app/share/doc/OpenImageDenoise/LICENSE.txt
+        /app/share/doc/OpenImageDenoise/third-party-programs.txt /app/share/doc/OpenImageDenoise/third-party-programs-oneTBB.txt
+    cleanup:
+      - /include
+      - /lib/cmake
+      - /lib/libOpenImageDenoise.so
+      - /share/doc
+    sources:
+      - type: archive
+        url: https://github.com/RenderKit/oidn/releases/download/v2.5.1/oidn-2.5.1.src.tar.gz
+        sha256: e71fd043a70f1cc80e301d1b90df6c1f536098c4dd94baa612742f6db3369c36
   - name: froxel
     buildsystem: simple
     build-options:

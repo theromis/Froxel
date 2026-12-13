@@ -61,7 +61,7 @@ src_install() {
 	insinto /usr/share/metainfo
 	doins com.lonje.Froxel.metainfo.xml
 	dodoc README.md
-	# Open Image Denoise (the amd64 tarball): froxel loads it from
+	# Open Image Denoise (the amd64 and arm64 tarballs): froxel loads it from
 	# ../lib/froxel/lib, a folder named lib as its RPATH (\$ORIGIN/../lib) asks.
 	if [[ -d lib ]]; then
 		dodoc lib/OIDN-*.txt

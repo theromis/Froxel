@@ -1,9 +1,9 @@
 # The Snap Store package. It repacks the release tarball: the publish workflow
 # (.github/workflows/linux-repos.yml) unpacks froxel-<version>-linux-<arch>.tar.gz
 # into packaging/snap/froxel, copies the icon to snap/gui/froxel.png, sets
-# `version`, and builds on an amd64 and an arm64 runner. The amd64 tarball's
-# lib/ is Open Image Denoise, which bin/froxel loads from ../lib (src/denoise.rs);
-# the workflow leaves an empty lib/ for arm64, which has no OIDN build.
+# `version`, and builds on an amd64 and an arm64 runner. Each tarball's lib/ is
+# Open Image Denoise (the official x86_64 build, and the aarch64 one
+# tools/build_oidn.py builds), which bin/froxel loads from ../lib (src/denoise.rs).
 name: froxel
 title: Froxel
 base: core24

@@ -4,7 +4,8 @@
 #   VERSION=0.3.3 packaging/linux/package.sh <arch> <path/to/froxel> [out-dir]
 #
 # <arch> is x86_64, aarch64 or riscv64. Run from the repository root. OIDN_DIR,
-# when set, is a folder tools/fetch_oidn.py filled: the tarball gets its lib/, the
+# when set, is a folder tools/fetch_oidn.py filled (aarch64: from tools/build_oidn.py's
+# build): the tarball gets its lib/, the
 # deb and rpm install it as /usr/lib/froxel/lib. Needs
 # dpkg-deb, rpmbuild and an objdump that reads the binary (OBJDUMP, default
 # objdump). The minimum glibc in the package dependencies is read from the
@@ -83,8 +84,11 @@ pkg_version=$(printf '%s' "$VERSION" | tr - '~')
 deb="$work/deb"
 cp -a "$root" "$deb"
 install -Dm644 LICENSE "$deb/usr/share/doc/froxel/copyright"
+deb_depends="libc6 (>= $glibc), libgcc-s1 | libgcc1, libvulkan1, libxkbcommon0"
 if [ -n "$oidn_files" ]; then
   mv "$deb"/usr/share/licenses/froxel/OIDN-*.txt "$deb/usr/share/doc/froxel/"
+  # The OIDN and oneTBB libraries are C++ (GLIBCXX_3.4.22 at most).
+  deb_depends="$deb_depends, libstdc++6 (>= 6)"
 fi
 rm -r "$deb/usr/share/licenses"
 mkdir -p "$deb/DEBIAN"
@@ -96,7 +100,7 @@ Maintainer: Froxel <noreply@github.com>
 Section: graphics
 Priority: optional
 Installed-Size: $(du -sk "$deb/usr" | cut -f1)
-Depends: libc6 (>= $glibc), libgcc-s1 | libgcc1, libvulkan1, libxkbcommon0
+Depends: $deb_depends
 Recommends: libwayland-client0, libxkbcommon-x11-0, libx11-6, xdg-desktop-portal
 Homepage: $homepage
 Description: Voxel editor

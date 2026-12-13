@@ -9,9 +9,10 @@
 # last one 0, so the package version is major.minor.(patch * 100 + stage).0:
 # 0.3.3 is 0.3.399.0 and 0.3.4-rc.1 is 0.3.401.0, which keeps every upload newer.
 # The identity and publisher are Partner Center's (Product identity); the defaults
-# only make a package that installs locally after test signing. -Oidn puts Open Image
-# Denoise beside froxel.exe (tools/fetch_oidn.py, x64 only: OIDN has no other Windows
-# build), as in the x64 zip.
+# only make a package that installs locally after test signing. -Oidn puts the official
+# x64 Open Image Denoise beside froxel.exe (tools/fetch_oidn.py), as in the x64 zip;
+# -OidnPackage <folder> puts the arm64 one tools/build_oidn.py built there (OIDN has
+# no official arm64 build, and none for x86).
 param(
     [Parameter(Mandatory)] [string] $Exe,
     [Parameter(Mandatory)] [ValidateSet('x64', 'x86', 'arm64')] [string] $Arch,
@@ -20,7 +21,8 @@ param(
     [string] $IdentityName = 'Lonje.Froxel',
     [string] $Publisher = 'CN=Froxel Development',
     [string] $PublisherDisplayName = 'Roman Vasilyev',
-    [switch] $Oidn
+    [switch] $Oidn,
+    [string] $OidnPackage
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -47,8 +49,13 @@ Copy-Item $Exe "$stage/froxel.exe"
 Copy-Item "$root/README.md", "$root/LICENSE" $stage
 Copy-Item "$PSScriptRoot/Assets/*.png" "$stage/Assets"
 if ($Oidn) {
-    if ($Arch -ne 'x64') { throw "-Oidn needs -Arch x64: OIDN has no $Arch build" }
+    if ($Arch -ne 'x64') { throw "-Oidn needs -Arch x64 (arm64 takes -OidnPackage): OIDN has no official $Arch build" }
     python "$root/tools/fetch_oidn.py" $stage --platform windows-x64
+    if ($LASTEXITCODE) { throw "fetch_oidn.py failed ($LASTEXITCODE)" }
+}
+if ($OidnPackage) {
+    if ($Arch -ne 'arm64') { throw "-OidnPackage needs -Arch arm64 (x64 takes -Oidn)" }
+    python "$root/tools/fetch_oidn.py" $stage --platform windows-arm64 --package $OidnPackage
     if ($LASTEXITCODE) { throw "fetch_oidn.py failed ($LASTEXITCODE)" }
 }
 
