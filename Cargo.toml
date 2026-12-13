@@ -88,7 +88,7 @@ version_code = 50099
 [package.metadata.android]
 package = "com.lonje.froxel"
 apk_name = "froxel"
-build_targets = ["aarch64-linux-android"]
+build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
 resources = "packaging/android/res"
 
 [package.metadata.android.sdk]

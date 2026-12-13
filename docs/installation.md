@@ -204,7 +204,8 @@ unpack it, and run `froxel`. It needs `vulkan-loader`, `libxkbcommon`, and
 
 ## Android
 
-Android 7.0 or newer, ARM64.
+Android 7.0 or newer, on 64-bit (arm64-v8a) or 32-bit (armeabi-v7a) ARM.
+Google Play installs the library for the phone's ABI; the APK carries both.
 
 **Google Play:**
 [Froxel on Google Play](https://play.google.com/store/apps/details?id=com.lonje.froxel).

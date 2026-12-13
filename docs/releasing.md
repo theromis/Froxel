@@ -30,7 +30,7 @@ gh workflow run release.yml -f upload-stores=true   # also App Store Connect and
 
 It builds macOS universal (`.dmg`, `.zip`), Windows x64, x86 and arm64
 (`.zip`), Linux x86_64, aarch64 and riscv64 (`.tar.gz`, `.deb`, `.rpm`) and FreeBSD
-x86_64 (`.tar.gz`), Android arm64 (`.apk`) and iOS (`.ipa` for devices, a
+x86_64 (`.tar.gz`), Android (`.apk`, arm64 and armv7) and iOS (`.ipa` for devices, a
 zipped `Froxel.app` for the simulator), then creates or updates the draft release `v<version>`
 with a `SHA256SUMS.txt`. It also zips the Godot plugin (`godot-addon.zip`,
 and `godot-assetlib.zip` for the Asset Library) and builds the Blender
@@ -494,7 +494,7 @@ Steamworks app, and the secrets below do not exist yet.
 | `osx-universal` | `froxel-<version>-macos-universal.zip` (`Froxel.app`) |
 | `windows-x64`, `windows-x86`, `windows-arm64` | `froxel-<version>-windows-<arch>.zip` |
 | `linux-x86_64`, `linux-aarch64` | `froxel-<version>-linux-<arch>.tar.gz` |
-| `android` | `froxel-<version>-android-arm64.apk`, as a download |
+| `android` | `froxel-<version>-android-arm64.apk` (arm64 and armv7 in one APK; the name is kept for existing links), as a download |
 
 Each folder gets the channel's manifest from `packaging/itch/` as
 `.itch.toml`, so the itch app launches `froxel.exe`, `froxel`, or

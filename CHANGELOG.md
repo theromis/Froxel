@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- Android: the app is built for 32-bit ARM (armeabi-v7a) as well as arm64.
+  Phones with a 64-bit CPU but a 32-bit Android, such as the Motorola Moto
+  G(6), were listed as not compatible on Google Play. The Play bundle and the
+  APK carry both libraries.
 - `froxel mcp --connect` (and `--launch`) no longer loses the editor after a
   while of editing by hand: the window closes a control connection idle for
   10 minutes, and the client now checks its connection before each request
