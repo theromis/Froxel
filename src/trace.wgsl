@@ -16,6 +16,8 @@ struct Uniforms {
     adapt: vec4<f32>,
     // Firefly clamp: direct, indirect (luminance per sample, 0 off).
     clamp: vec4<f32>,
+    // The trace pass's first row: it covers a band of rows (trace_gpu Bands).
+    band: vec4<u32>,
 }
 struct Material {
     ty: u32,
@@ -948,7 +950,8 @@ fn display_of(sum: vec3<f32>, shown: vec3<f32>, color: vec3<f32>, sample_i: u32)
 }
 
 @compute @workgroup_size(8, 8)
-fn trace_main(@builtin(global_invocation_id) id: vec3<u32>) {
+fn trace_main(@builtin(global_invocation_id) band_id: vec3<u32>) {
+    let id = vec3<u32>(band_id.x, band_id.y + u.band.x, band_id.z);
     if (id.x >= u.misc0.x || id.y >= u.misc0.y) { return; }
     let i = id.x + u.misc0.x * id.y;
     let adaptive = (u.misc1.x & 128u) != 0u;

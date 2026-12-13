@@ -8,6 +8,14 @@
   Phones with a 64-bit CPU but a 32-bit Android, such as the Motorola Moto
   G(6), were listed as not compatible on Google Play. The Play bundle and the
   APK carry both libraries.
+- Render mode no longer resets a slow phone GPU. The GPU tracer used to trace
+  the whole frame in one submission, which took longer than the driver
+  allows on an Adreno 506 (Moto G(6)); the device was lost and the app
+  stopped. The window now traces in bands of rows, each sized from how long
+  the last one took, and a slow GPU shows the frame filling from the top.
+  `froxel run render --gpu` still traces whole frames.
+- Android: after the app stops, its process exits, so the next launch starts
+  it again instead of showing an empty grey window.
 - `froxel mcp --connect` (and `--launch`) no longer loses the editor after a
   while of editing by hand: the window closes a control connection idle for
   10 minutes, and the client now checks its connection before each request

@@ -5,8 +5,14 @@
 //! accumulates a few samples into a buffer. A small pass then tonemaps into
 //! the texture egui shows. The CPU tracer remains the fallback for a scene
 //! that does not fit in one grid, and it is what the tests exercise.
+//!
+//! In the window the trace pass covers a band of rows at a time ([`Bands`]),
+//! sized from how long the last band took, so that one submission never runs
+//! long enough for a slow mobile GPU's driver to reset the device.
 
-use std::sync::mpsc;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{mpsc, Arc};
+use std::time::{Duration, Instant};
 
 use eframe::wgpu;
 use eframe::wgpu::util::DeviceExt;
@@ -20,6 +26,63 @@ const PIXEL_STRIDE: u64 = 96;
 const ADAPT_STRIDE: u64 = 32;
 /// The adaptive buffer's counters ahead of its pixels.
 const ADAPT_STATS: u64 = 16;
+/// A band's GPU time above which the next band is halved, and below which it
+/// is doubled.
+const BAND_SLOW: Duration = Duration::from_millis(40);
+const BAND_FAST: Duration = Duration::from_millis(12);
+/// The first band and the smallest: one row of workgroups and four.
+const BAND_MIN_ROWS: u32 = 8;
+const BAND_FIRST_ROWS: u32 = 32;
+/// [`Bands::done`] while a submitted band has not finished.
+const BAND_PENDING: u64 = u64::MAX;
+/// How often a sweep in bands shows the rows it has traced so far.
+const BAND_SHOW: Duration = Duration::from_millis(250);
+
+/// The trace pass in bands of rows: a sweep of bands adds one batch of
+/// samples to every pixel. Each band is one submission; the next one waits
+/// until the last has finished, and its height follows the last one's time.
+/// While a sweep takes more than one band, it traces one sample a pixel and
+/// the rows traced so far are shown every [`BAND_SHOW`], so a slow GPU fills
+/// the frame from the top down.
+struct Bands {
+    rows: u32,
+    /// The first row of the next band; 0 starts a sweep.
+    next_row: u32,
+    /// The samples of the sweep under way, fixed at its first band.
+    batch: u32,
+    /// When a band last ran the display pass.
+    shown: Instant,
+    /// Nanoseconds the last band took from submission, or [`BAND_PENDING`].
+    done: Arc<AtomicU64>,
+}
+
+impl Bands {
+    fn new() -> Self {
+        Self {
+            rows: BAND_FIRST_ROWS,
+            next_row: 0,
+            batch: 0,
+            shown: Instant::now(),
+            done: Arc::new(AtomicU64::new(0)),
+        }
+    }
+
+    /// False while the last band is still on the GPU. Otherwise sizes the
+    /// next band from its time.
+    fn ready(&mut self, height: u32) -> bool {
+        let nanos = self.done.load(Ordering::Acquire);
+        if nanos == BAND_PENDING {
+            return false;
+        }
+        let took = Duration::from_nanos(nanos);
+        if took > BAND_SLOW {
+            self.rows = (self.rows / 2).max(BAND_MIN_ROWS);
+        } else if took < BAND_FAST && nanos != 0 {
+            self.rows = self.rows.saturating_mul(2).min(height.next_multiple_of(8));
+        }
+        true
+    }
+}
 
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
@@ -45,6 +108,8 @@ struct Uniforms {
     adapt: [f32; 4],
     /// Firefly clamp: direct, indirect, unused, unused.
     clamp: [f32; 4],
+    /// The trace pass's first row (its band), unused x3.
+    band: [u32; 4],
 }
 
 #[repr(C)]
@@ -105,6 +170,8 @@ pub struct Tracer {
     /// blit passes, since nobody looks at the frames in between. The sums
     /// are the same either way, so the finished frame is too.
     final_only: bool,
+    /// The window traces in bands; headless traces whole frames.
+    bands: Option<Bands>,
 }
 
 pub struct Frame {
@@ -283,6 +350,7 @@ impl Tracer {
             seed: 0,
             oidn_done: false,
             final_only: false,
+            bands: Some(Bands::new()),
         }
     }
 
@@ -322,6 +390,9 @@ impl Tracer {
         }
         if size_changed || self.frame_key != key {
             self.samples = 0;
+            if let Some(bands) = &mut self.bands {
+                bands.next_row = 0;
+            }
             self.oidn_done = false;
             self.frame_key = key;
             self.adaptive = trace::Adaptive::from_session(session);
@@ -337,11 +408,50 @@ impl Tracer {
             }
         }
         let cap = session.max_samples.clamp(1, 8192) as u32;
-        let batch = cap.saturating_sub(self.samples).min(SAMPLES_PER_FRAME);
+        let mut batch = cap.saturating_sub(self.samples).min(SAMPLES_PER_FRAME);
         if batch > 0 {
-            let display = !self.final_only || self.samples + batch >= cap;
-            self.dispatch(device, queue, session, batch, display);
-            self.samples += batch;
+            let height = size[1];
+            if self.bands.is_some() {
+                // Runs the callback of a band that has finished.
+                let _ = device.poll(wgpu::PollType::Poll);
+            }
+            if self
+                .bands
+                .as_mut()
+                .is_some_and(|bands| !bands.ready(height))
+            {
+                let mut frame = self.frame(true);
+                frame.repaint = true;
+                return frame;
+            }
+            let rows = match &mut self.bands {
+                Some(bands) => {
+                    if bands.next_row == 0 {
+                        bands.batch = if bands.rows >= height { batch } else { 1 };
+                    }
+                    batch = bands.batch;
+                    [bands.next_row, bands.rows.min(height - bands.next_row)]
+                }
+                None => [0, height],
+            };
+            let last = rows[0] + rows[1] >= height;
+            let display = match &mut self.bands {
+                Some(bands) => {
+                    let show = last || bands.shown.elapsed() >= BAND_SHOW;
+                    if show {
+                        bands.shown = Instant::now();
+                    }
+                    show
+                }
+                None => last && (!self.final_only || self.samples + batch >= cap),
+            };
+            self.dispatch(device, queue, session, batch, rows, last, display);
+            if let Some(bands) = &mut self.bands {
+                bands.next_row = if last { 0 } else { rows[0] + rows[1] };
+            }
+            if last {
+                self.samples += batch;
+            }
         }
         let mut frame = self.frame(true);
         frame.repaint = self.samples < cap;
@@ -759,20 +869,28 @@ impl Tracer {
         self.blit_bind = blit_group(device, &self.blit_layout, &self.linear_view);
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn dispatch(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         session: &Session,
         batch: u32,
+        rows: [u32; 2],
+        last: bool,
         display: bool,
     ) {
-        let uniforms = uniforms_for(session, self, batch);
+        let mut uniforms = uniforms_for(session, self, batch);
+        uniforms.band = [rows[0], 0, 0, 0];
         queue.write_buffer(&self.uniforms, 0, bytemuck::bytes_of(&uniforms));
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("path-trace"),
         });
-        if self.adaptive.is_some() && self.samples == 0 {
+        if self.samples == 0 && rows[0] == 0 && rows[1] < self.size[1] {
+            // Rows a band has not reached yet show black, not the last frame.
+            encoder.clear_buffer(&self.pixels, 0, None);
+        }
+        if self.adaptive.is_some() && self.samples == 0 && rows[0] == 0 {
             encoder.clear_buffer(&self.adapt, 0, Some(ADAPT_STATS));
         }
         {
@@ -782,12 +900,13 @@ impl Tracer {
             });
             pass.set_pipeline(&self.trace_pipeline);
             pass.set_bind_group(0, &self.bind, &[]);
-            pass.dispatch_workgroups(self.size[0].div_ceil(8), self.size[1].div_ceil(8), 1);
+            pass.dispatch_workgroups(self.size[0].div_ceil(8), rows[1].div_ceil(8), 1);
         }
         let cap = session.render_sample_cap();
-        if self
-            .adaptive
-            .is_some_and(|adaptive| adaptive.checks_at(self.samples + batch, cap))
+        if last
+            && self
+                .adaptive
+                .is_some_and(|adaptive| adaptive.checks_at(self.samples + batch, cap))
         {
             let mut pass = encoder.begin_compute_pass(&wgpu::ComputePassDescriptor {
                 label: Some("path-trace-adapt"),
@@ -828,6 +947,18 @@ impl Tracer {
             pass.draw(0..3, 0..1);
         }
         queue.submit(Some(encoder.finish()));
+        if let Some(bands) = &self.bands {
+            let done = Arc::clone(&bands.done);
+            done.store(BAND_PENDING, Ordering::Release);
+            let start = Instant::now();
+            queue.on_submitted_work_done(move || {
+                let nanos = start
+                    .elapsed()
+                    .as_nanos()
+                    .clamp(1, u128::from(BAND_PENDING - 1));
+                done.store(nanos as u64, Ordering::Release);
+            });
+        }
     }
 }
 
@@ -912,6 +1043,7 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
             0.0,
             0.0,
         ],
+        band: [0; 4],
     }
 }
 
@@ -1038,6 +1170,7 @@ impl Headless {
         .map_err(|err| format!("could not open a GPU device: {err}"))?;
         let mut tracer = Tracer::new(&device);
         tracer.final_only = true;
+        tracer.bands = None;
         Ok(Self {
             device,
             queue,
