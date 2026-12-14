@@ -852,7 +852,7 @@ Prereleases go only to the Snap Store's `beta` channel.
 | Flathub | `flatpak install flathub com.lonje.Froxel` | `FLATHUB_TOKEN` | `packaging/flatpak` |
 | Homebrew tap | `brew install --cask theromis/froxel/froxel` (macOS), `brew install theromis/froxel/froxel` (Linux) | `HOMEBREW_TAP_DEPLOY_KEY`; variable `HOMEBREW_TAP` (default `<owner>/homebrew-froxel`) | `packaging/homebrew` |
 | Gentoo GURU, Void, FreeBSD ports, nixpkgs | by hand, from the `recipes-<version>` artifact | variables `PACKAGE_MAINTAINER` (`Name <email>`), `PACKAGE_MAINTAINER_NAME`, `PACKAGE_MAINTAINER_EMAIL` | `packaging/{gentoo,void,freebsd,nix}` |
-| Nix flake | `nix run github:theromis/Froxel` | none, it builds `main` or a tag | `flake.nix`, `packaging/nix` |
+| Nix flake | `nix run github:theromis/Froxel` | none, it builds `main` or a tag | `flake.nix`, `flake.lock`, `packaging/nix` |
 
 Set up on 2026-11-20: the apt repository (key in `secrets/linux`), COPR
 `theromis/froxel` (Fedora 43–45 and rawhide, EPEL 8–10; the `COPR_CONFIG`
@@ -867,6 +867,12 @@ closed), and Flathub (needs a release with the metainfo).
 The AUR, COPR, OBS, Gentoo, and Homebrew packages repack the release
 tarballs, which carry the binary, `froxel.desktop`, the AppStream metadata,
 and the hicolor icons. Flathub, Void, FreeBSD, and Nix build from source.
+
+The flake pins nixpkgs in `flake.lock`. `nix.yml` builds the flake on
+x86_64 and aarch64 Linux and on aarch64-darwin whenever `flake.nix`,
+`flake.lock`, or `packaging/nix` changes, and uploads the lock it used as
+`flake-lock-<system>`. To move nixpkgs forward, run it from the Actions tab
+with `update` and commit the artifact's `flake.lock` once every job passes.
 
 ### apt repository
 

@@ -29,7 +29,8 @@
 - Nix: `nix build` and `nix run github:theromis/Froxel` evaluate again. The
   package asked for an `oidn` argument, which nixpkgs does not have; it now
   takes `openimagedenoise`, in the flake and in the nixpkgs recipe alike
-  (theromis/Froxel#6).
+  (theromis/Froxel#6). The flake now pins nixpkgs in `flake.lock`, and CI
+  builds it on x86_64 and aarch64 Linux and on Apple silicon macOS.
 
 ### Changed
 
