@@ -102,6 +102,8 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
     };
     std::fs::create_dir_all(&dir)
         .map_err(|err| format!("Could not create {}: {err}", dir.display()))?;
+    let staging = tempfile::tempdir_in(&dir).map_err(|err| err.to_string())?;
+    let mut outputs = Vec::new();
     let mut variants = Vec::with_capacity(sets.len());
     for (name, values) in &sets {
         let entry = session.scratch_run(|session| {
@@ -111,16 +113,24 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
                     session.regenerate_script_within(index, Some(timeout))?;
                 }
             }
-            bake(session, &dir, name, values, &options, write_vox)
+            bake(session, staging.path(), name, values, &options, write_vox)
         });
-        variants.push(entry.map_err(|err| format!("variant `{name}`: {err}"))?);
+        let mut entry = entry.map_err(|err| format!("variant `{name}`: {err}"))?;
+        for ext in ["glb", "vox"] {
+            if entry.get(ext).is_some() {
+                let filename = format!("{name}.{ext}");
+                let dest = dir.join(&filename);
+                entry[ext] = json!(dest.display().to_string());
+                outputs.push((staging.path().join(filename), dest));
+            }
+        }
+        variants.push(entry);
     }
     let options = crate::remote::mesh_params(&options);
     let (manifest, changes) = merge_manifest(previous, variants, &options);
     let text = serde_json::to_string_pretty(&manifest).map_err(|err| err.to_string())?;
     crate::state::create_parent(&manifest_path)?;
-    std::fs::write(&manifest_path, text + "\n")
-        .map_err(|err| format!("Could not write {}: {err}", manifest_path.display()))?;
+    publish(staging, outputs, &manifest_path, (text + "\n").as_bytes())?;
     let mut reply = if full {
         manifest
     } else {
@@ -131,6 +141,74 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
     reply["replaced"] = json!(changes.replaced);
     reply["kept"] = json!(changes.kept);
     Ok(reply)
+}
+
+/// Keep stable asset names for existing consumers. Back up every destination
+/// before committing any changes and publish the manifest last.
+fn publish(
+    staging: tempfile::TempDir,
+    outputs: Vec<(PathBuf, PathBuf)>,
+    manifest: &Path,
+    bytes: &[u8],
+) -> Result<(), String> {
+    use std::fs;
+    let mut backups = Vec::new();
+    for (index, (_, dest)) in outputs.iter().enumerate() {
+        if dest == manifest || same_file::is_same_file(dest, manifest).unwrap_or(false) {
+            return Err(format!("Manifest conflicts with {}", dest.display()));
+        }
+        let backup = staging.path().join(format!("{index}.backup"));
+        if dest.is_symlink() {
+            return Err(format!(
+                "Refusing to replace linked asset {}",
+                dest.display()
+            ));
+        }
+        if dest.try_exists().map_err(|e| e.to_string())? {
+            if !dest.is_file()
+                || dest
+                    .metadata()
+                    .map_err(|e| e.to_string())?
+                    .permissions()
+                    .readonly()
+            {
+                return Err(format!("Cannot replace {}", dest.display()));
+            }
+            fs::copy(dest, &backup)
+                .map_err(|e| format!("Cannot back up {}: {e}", dest.display()))?;
+            backups.push(Some(backup));
+        } else {
+            backups.push(None);
+        }
+    }
+    let mut committed = 0;
+    let result = (|| {
+        for (source, dest) in &outputs {
+            fs::rename(source, dest)
+                .map_err(|e| format!("Cannot install {}: {e}", dest.display()))?;
+            committed += 1;
+        }
+        crate::state::storage::replace(manifest, bytes)
+            .map_err(|e| format!("Could not write {}: {e}", manifest.display()))
+    })();
+    if let Err(mut err) = result {
+        let mut failed = false;
+        for ((_, dest), backup) in outputs.iter().zip(backups).take(committed).rev() {
+            let restored = match backup {
+                Some(path) => fs::rename(path, dest),
+                None => fs::remove_file(dest),
+            };
+            if let Err(e) = restored {
+                failed = true;
+                err.push_str(&format!("; cannot restore {}: {e}", dest.display()));
+            }
+        }
+        if failed {
+            err.push_str(&format!("; recovery files in {}", staging.keep().display()));
+        }
+        return Err(err);
+    }
+    Ok(())
 }
 
 /// The default reply: per set exported now its name, files, bounds, voxels,

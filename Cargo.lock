@@ -1587,6 +1587,7 @@ dependencies = [
  "rhai",
  "same-file",
  "serde_json",
+ "tempfile",
  "winit",
  "winresource",
  "zune-jpeg",

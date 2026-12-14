@@ -309,8 +309,15 @@ pub(super) fn load_recent() -> Vec<PathBuf> {
     let Ok(text) = std::fs::read_to_string(file) else {
         return Vec::new();
     };
+    parse_recent(&text)
+}
+
+fn parse_recent(text: &str) -> Vec<PathBuf> {
+    if let Ok(mut paths) = serde_json::from_str::<Vec<PathBuf>>(text) {
+        paths.truncate(10);
+        return paths;
+    }
     text.lines()
-        .map(str::trim)
         .filter(|line| !line.is_empty())
         .map(PathBuf::from)
         .take(10)
@@ -324,10 +331,17 @@ pub(super) fn store_recent(paths: &[PathBuf]) {
     if let Some(parent) = file.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    let text = paths
-        .iter()
-        .map(|path| path.display().to_string())
-        .collect::<Vec<_>>()
-        .join("\n");
-    let _ = std::fs::write(file, text);
+    if let Ok(bytes) = serde_json::to_vec(paths) {
+        let _ = super::storage::replace(&file, &bytes);
+    }
+}
+
+#[test]
+fn recent_paths_preserve_whitespace_and_read_legacy_lists() {
+    let paths = [PathBuf::from("one\ntwo "), PathBuf::from(" three")];
+    assert_eq!(parse_recent(&serde_json::to_string(&paths).unwrap()), paths);
+    assert_eq!(
+        parse_recent("first\nsecond\n"),
+        [PathBuf::from("first"), PathBuf::from("second")]
+    );
 }

@@ -98,16 +98,30 @@ pub(crate) fn check_round_trip(path: &std::path::Path) -> Result<(), String> {
     for line in &failures {
         eprintln!("voxrt: FAIL: {line}");
     }
-    let mut tag = [0u8; 8];
-    let _ = getrandom::fill(&mut tag);
-    let tag = u64::from_le_bytes(tag);
-    let kept = std::env::temp_dir().join(format!("froxel-voxrt-{tag:016x}.vox"));
-    let _ = std::fs::write(&kept, &bytes);
-    Err(format!(
-        "voxrt: {} failure(s); round-trip file kept at {}",
-        failures.len(),
-        kept.display()
-    ))
+    let detail = match keep_diagnostic(&std::env::temp_dir(), &bytes) {
+        Ok(path) => format!("round-trip file kept at {}", path.display()),
+        Err(err) => format!("could not preserve round-trip file: {err}"),
+    };
+    Err(format!("voxrt: {} failure(s); {detail}", failures.len()))
+}
+
+fn keep_diagnostic(dir: &Path, bytes: &[u8]) -> std::io::Result<PathBuf> {
+    use std::io::Write;
+    let mut file = tempfile::Builder::new()
+        .prefix("froxel-voxrt-")
+        .suffix(".vox")
+        .tempfile_in(dir)?;
+    file.write_all(bytes)?;
+    file.as_file().sync_all()?;
+    Ok(file.keep()?.1)
+}
+
+#[test]
+fn diagnostic_requires_a_writable_directory() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = keep_diagnostic(dir.path(), b"ok").unwrap();
+    assert_eq!(std::fs::read(&file).unwrap(), b"ok");
+    assert!(keep_diagnostic(&file, b"bad").is_err());
 }
 
 fn valid_rotations() -> u32 {

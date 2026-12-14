@@ -711,7 +711,8 @@ impl Session {
     pub(crate) fn write_vox_copy(&self, path: &Path) -> Result<(), String> {
         let bytes = self.vox_bytes()?;
         super::create_parent(path)?;
-        std::fs::write(path, bytes).map_err(|e| format!("Could not write {}: {e}", path.display()))
+        super::storage::snapshot(path, &bytes)
+            .map_err(|e| format!("Could not write {}: {e}", path.display()))
     }
 
     pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
@@ -729,7 +730,7 @@ impl Session {
             }
         };
         if let Err(e) = super::create_parent(path).and_then(|()| {
-            std::fs::write(path, bytes)
+            super::storage::replace(path, &bytes)
                 .map_err(|e| format!("Could not write {}: {e}", path.display()))
         }) {
             self.status = e.clone();

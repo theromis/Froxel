@@ -195,7 +195,7 @@ fn build() -> Vec<Value> {
                 "tool": {"type": "string", "enum": remote::batch_tool_names(), "description": "The tool to run."},
                 "arguments": {"type": "object", "description": "The tool's arguments."}
             }, "required": ["tool"], "additionalProperties": false}},
-            "snapshots": str_prop("A folder to write the document into after each item, as 0001.vox (after item 0), 0002.vox, ...; it is created, files of the same names are replaced, and a failed batch removes the ones it wrote. Omit for no files.")
+            "snapshots": str_prop("A folder to write the document into after each item, as 0001.vox (after item 0), 0002.vox, ...; it is created if needed, existing snapshot names cause an error, and a failed batch removes only its new files. Omit for no files.")
         }), &["operations"]),
         define("new_document", "Replace the session with an empty one-object document and default palette.", json!({}), &[]),
         define("open_file", "Open a .vox file, replacing the session document. Replies with path, objectCount, voxels, world bounds, activeObject, canUndo, canRedo, bones (count), paletteSlots (used), motionSlots, the first 20 objectNames, moreObjects (names left out), and warnings (chunks not read, such as a newer Froxel's rig, clip, script, or markers; the voxels open, a save drops them). Froxel files open in their saved frame (older ones with a script or markers too); foreign files open centred and floored. World positions differing from the file's node positions are stated as sceneShift and sceneShiftNote, as in inspect_document and the exports.", json!({

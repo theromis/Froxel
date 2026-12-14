@@ -943,6 +943,7 @@ mod pointer;
 mod selection;
 mod silhouette;
 mod stone;
+pub(crate) mod storage;
 mod strand_tool;
 mod strands;
 mod vox;

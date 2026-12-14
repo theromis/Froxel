@@ -2524,8 +2524,8 @@ total.
 
 `snapshots` names a folder that gets the whole document after each item, as
 `0001.vox` (after item 0), `0002.vox`, and so on: the frames of a video where a
-model builds itself step by step. The folder is created and files of those
-names are replaced (others are left alone). Each result then also carries its
+model builds itself step by step. The folder is created if needed. Existing snapshot
+names stop the batch without overwriting those files. Each result then also carries its
 `snapshot` path and `voxels`, the total after that item, and the reply lists
 the paths as `snapshots`. The document's own path and saved state do not
 change. A batch that fails removes the snapshots it wrote.

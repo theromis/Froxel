@@ -9,6 +9,7 @@ description = "Froxel voxel editor."
 
 [dependencies]
 same-file = "1.0.6"
+tempfile = "3.27"
 egui = "0.37"
 getrandom = "0.3"
 glam = "0.29"

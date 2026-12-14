@@ -2015,6 +2015,26 @@ fn export_variants_writes_each_set_and_leaves_the_document() {
     ] {
         assert!(dir.join(name).is_file(), "{name} is missing");
     }
+    let saved = || {
+        ["low.vox", "low.glb", "variants.json"].map(|file| std::fs::read(dir.join(file)).unwrap())
+    };
+    let baseline = saved();
+    let failed = head.call(
+        "export_variants",
+        json!({"dir":dir,"variants":[
+            {"name":"low","params":{"height":8}}, {"name":"bad","params":{"width":42}}
+        ]}),
+    );
+    assert!(error_text(&failed).contains("unknown parameter"));
+    assert_eq!(saved(), baseline);
+    let failed = head.call(
+        "export_variants",
+        json!({"dir":dir, "replace":true, "manifest":dir,
+        "variants":[{"name":"low","params":{"height":9}},{"name":"extra"}]}),
+    );
+    assert_eq!(failed["result"]["isError"], true);
+    assert_eq!(saved(), baseline);
+    assert!(!dir.join("extra.glb").exists());
     // A written variant reopens with its own cells and markers.
     let mut tall = Session::new();
     tall.open_vox(&dir.join("tall.vox")).unwrap();
@@ -2888,6 +2908,19 @@ fn batch_snapshots_write_the_document_after_each_item() {
     // The snapshots are copies: the document keeps no path.
     assert!(head.session.path.is_none());
 
+    for name in ["0001.vox", "0002.vox"] {
+        let existing = tempfile::tempdir().unwrap();
+        let path = existing.path().join(name);
+        std::fs::write(&path, b"original").unwrap();
+        let op = json!({"tool":"fill_box","arguments":{"x0":5,"y0":5,"z0":5,"x1":6,"y1":6,"z1":6,"palette":7}});
+        let reply = head.call(
+            "batch",
+            json!({"snapshots":existing.path(),"operations":[op,op]}),
+        );
+        assert_eq!(reply["result"]["isError"], true);
+        assert_eq!(std::fs::read(path).unwrap(), b"original");
+        assert_eq!(existing.path().read_dir().unwrap().count(), 1);
+    }
     // A failing batch removes the snapshots it wrote and keeps older ones.
     let reply = head.call(
         "batch",
