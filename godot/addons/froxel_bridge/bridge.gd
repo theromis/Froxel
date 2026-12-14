@@ -490,9 +490,14 @@ func bake() -> void:
 	root.free()
 	# Written beside the target and moved over it only once complete, so a failed bake leaves
 	# the previous scene in place.
-	var staging := bake_path.get_basename() + ".baking.tscn"
-	if error == OK:
-		error = ResourceSaver.save(packed, staging, ResourceSaver.FLAG_BUNDLE_RESOURCES)
+	if error != OK:
+		fail("Pack failed: %s" % error)
+		return
+	var staging := bake_path.get_basename() + "." + Crypto.new().generate_random_bytes(16).hex_encode() + ".baking.tscn"
+	if FileAccess.file_exists(staging) or DirAccess.dir_exists_absolute(staging):
+		fail("Bake staging path already exists")
+		return
+	error = ResourceSaver.save(packed, staging, ResourceSaver.FLAG_BUNDLE_RESOURCES)
 	if error == OK:
 		error = DirAccess.rename_absolute(staging, bake_path)
 	if error != OK:

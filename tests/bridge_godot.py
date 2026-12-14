@@ -224,22 +224,26 @@ def main():
                 check=check,
             )
 
+        sibling = project / "out" / "placed.baking.tscn"
+        sibling.write_bytes(b"existing scene")
         bake("res://out/raw.tscn")
         bake("res://out/placed.tscn", "--voxel-size", "0.04", "--origin", "bottom_center", "--collision", "box")
         bake("res://out/capsule.tscn", "--voxel-size", "0.04", "--origin", "center", "--collision", "capsule")
         placed_raw = line(run_godot("--script", "res://bake_placed.gd", "--", session).stdout, "BOUNDS_RAW=")
 
-        # A failed bake keeps the previous scene: a bad option fails before writing, and a
-        # staging file that cannot be written fails before the old scene is replaced.
+        # Check both an invalid option and a failed rename onto a directory.
         placed = project / "out" / "placed.tscn"
         before = placed.read_bytes()
         refused = bake("res://out/placed.tscn", "--origin", "middle", check=False)
         assert refused.returncode != 0, refused.stdout
-        (project / "out" / "placed.baking.tscn").mkdir()
-        blocked = bake("res://out/placed.tscn", "--voxel-size", "0.08", "--collision", "box", check=False)
+        assert sibling.read_bytes() == b"existing scene"
+        (project / "out" / "blocked.tscn").mkdir()
+        blocked = bake("res://out/blocked.tscn", "--voxel-size", "0.08", "--collision", "box", check=False)
         assert blocked.returncode != 0, blocked.stdout
         assert placed.read_bytes() == before, "a failed bake replaced the previous scene"
-        (project / "out" / "placed.baking.tscn").rmdir()
+        assert sibling.read_bytes() == b"existing scene"
+        assert list(sibling.parent.glob("*.baking.tscn")) == [sibling]
+        sibling.unlink()
     finally:
         bridge.terminate()
         bridge.wait(timeout=10)
