@@ -63,7 +63,11 @@ enum Sheet {
     Scene,
 }
 
+mod files;
+use files::{FilePrompt, NextDocument};
+
 pub struct MobileUi {
+    prompt: Option<FilePrompt>,
     sheet: Sheet,
     /// Object-mode axis buttons flip instead of rotating.
     flip: bool,
@@ -83,6 +87,7 @@ pub struct MobileUi {
 impl Default for MobileUi {
     fn default() -> Self {
         Self {
+            prompt: None,
             sheet: Sheet::None,
             flip: false,
             redo_held: false,
@@ -244,6 +249,7 @@ pub fn show(
                 paint_chips(ui, session, chips);
             }
         });
+    files::show(&ctx, session, mobile);
     mobile.viewport = rect;
     rect
 }
@@ -911,11 +917,10 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
         if ui.add(touch("New", false)).clicked() {
-            session.new_document();
-            mobile.sheet = Sheet::None;
+            files::request(session, mobile, NextDocument::New);
         }
         if ui.add(touch("Save", false)).clicked() {
-            session.save();
+            files::save(session, mobile, None);
         }
     });
     scrolling(ui, |ui| {
@@ -924,22 +929,14 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
             caption(ui, "Your files");
             for path in saved {
                 if file_row(ui, &path) {
-                    session.load_path(&path);
-                    mobile.sheet = Sheet::None;
+                    files::request(session, mobile, NextDocument::Open(path));
                 }
             }
         }
         caption(ui, "Examples");
         for path in examples() {
             if file_row(ui, &path) {
-                session.load_path(&path);
-                // Examples ship inside the app and are read-only: saving
-                // writes a new file to Documents.
-                session.path = None;
-                session.name_hint = path
-                    .file_stem()
-                    .map(|stem| stem.to_string_lossy().into_owned());
-                mobile.sheet = Sheet::None;
+                files::request(session, mobile, NextDocument::Example(path));
             }
         }
         caption(ui, "Objects");

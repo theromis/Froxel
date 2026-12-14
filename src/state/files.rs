@@ -699,7 +699,15 @@ impl Session {
         let Some(path) = dialog::pick_save(None, "MagicaVoxel", &["vox"], &name) else {
             return;
         };
-        let _ = self.write_vox(&ensure_vox_extension(path));
+        #[cfg(any(target_os = "ios", target_os = "android"))]
+        if Path::new(&name).file_name() != Some(name.as_ref()) {
+            self.status = "Choose a file name without a path.".into();
+            return;
+        }
+        let _ = self.save_document_to(
+            &ensure_vox_extension(path),
+            cfg!(any(target_os = "ios", target_os = "android")),
+        );
     }
 
     /// The document as `.vox` file bytes, as a save writes them.
@@ -725,6 +733,14 @@ impl Session {
     }
 
     pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
+        self.save_document_to(path, false)
+    }
+
+    pub(crate) fn save_document_to(
+        &mut self,
+        path: &Path,
+        create_only: bool,
+    ) -> Result<(), String> {
         let count: usize = self.objects.iter().map(|object| object.cells.len()).sum();
         let saved = self
             .objects
@@ -739,8 +755,12 @@ impl Session {
             }
         };
         if let Err(e) = super::create_parent(path).and_then(|()| {
-            super::storage::replace(path, &bytes)
-                .map_err(|e| format!("Could not write {}: {e}", path.display()))
+            if create_only {
+                super::storage::snapshot(path, &bytes)
+            } else {
+                super::storage::replace(path, &bytes)
+            }
+            .map_err(|e| format!("Could not write {}: {e}", path.display()))
         }) {
             self.status = e.clone();
             return Err(e);

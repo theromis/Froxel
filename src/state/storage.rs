@@ -39,6 +39,7 @@ fn write_with(path: &Path, write: impl FnOnce(&mut fs::File) -> io::Result<()>) 
 pub(crate) fn snapshot(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let mut temp = NamedTempFile::new_in(path.parent().unwrap_or(Path::new(".")))?;
     temp.write_all(bytes)?;
+    temp.as_file().sync_all()?;
     temp.persist_noclobber(path)?;
     Ok(())
 }
