@@ -41,6 +41,7 @@
 //!
 //! Every order is fixed, so the result is deterministic.
 
+type ViewTargets = (Vec<View>, Vec<(Ink, usize)>);
 use std::collections::{HashMap, VecDeque};
 
 use super::colors::{self, Lab};
@@ -470,12 +471,12 @@ struct Solver<'a> {
 fn distances(grid: &Grid, from: &dyn Fn(usize) -> bool, outside: bool, cap: u32) -> Vec<u32> {
     let mut dist = vec![u32::MAX; grid.occ.len()];
     let mut queue = VecDeque::new();
-    for i in 0..grid.occ.len() {
+    for (i, value) in dist.iter_mut().enumerate() {
         if from(i) {
-            dist[i] = 0;
+            *value = 0;
             queue.push_back(i);
         } else if outside && grid.neighbours6(i).any(|n| n.is_none()) {
-            dist[i] = 1;
+            *value = 1;
             queue.push_back(i);
         }
     }
@@ -1412,7 +1413,7 @@ fn targets(
     spec: &OptimizeSpec,
     n: [usize; 3],
     palette: &[[u8; 4]; 256],
-) -> Result<(Vec<View>, Vec<(Ink, usize)>), String> {
+) -> Result<ViewTargets, String> {
     type Image = (
         Side,
         Mask,

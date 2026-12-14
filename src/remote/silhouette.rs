@@ -7,6 +7,8 @@
 //! access, so they pass rows; [`hull_writes`] and [`paint_writes`] are the
 //! code paths MCP and Rhai share, as is [`fit_writes`].
 
+type PaintResult = (Vec<(Cell, u8)>, Map<String, Value>);
+type SheetViews = (Vec<Value>, Vec<(Side, Mask)>);
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -160,9 +162,9 @@ fn carve_spec(
                 view.mask = mask;
                 view.scale = Scale::Size(pv.grid);
             }
-            for axis in 0..3 {
+            for (axis, value) in size.iter_mut().enumerate() {
                 if pixelated.size[axis] > 0 {
-                    size[axis] = Some(pixelated.size[axis]);
+                    *value = Some(pixelated.size[axis]);
                 }
             }
             Some(pixelated)
@@ -1911,7 +1913,7 @@ pub(crate) fn views_paint_spec(
 /// flip, ...}` with the sheet-wide keys at the top level), or, over MCP
 /// with a top-level `path` and no `views`, the layout `measure_sheet`
 /// finds in that sheet. Returns the list as read and each side and mask.
-fn sheet_views(params: &Value, files: bool) -> Result<(Vec<Value>, Vec<(Side, Mask)>), String> {
+fn sheet_views(params: &Value, files: bool) -> Result<SheetViews, String> {
     let list: Vec<Value> = match params.get("views") {
         Some(Value::Array(list)) => list.clone(),
         None | Some(Value::Null) if files && params.get("path").is_some_and(|p| p.is_string()) => {
@@ -2250,7 +2252,7 @@ pub(crate) fn views_paint_writes(
     params: &Value,
     files: bool,
     shades: &mut crate::tools::Shades,
-) -> Result<(Vec<(Cell, u8)>, Map<String, Value>), String> {
+) -> Result<PaintResult, String> {
     let mut used: Vec<u8> = cells.values().copied().collect();
     used.sort_unstable();
     used.dedup();
@@ -2593,7 +2595,7 @@ pub(crate) fn optimize_writes(
     params: &Value,
     files: bool,
     shades: &mut crate::tools::Shades,
-) -> Result<(Vec<(Cell, u8)>, Map<String, Value>), String> {
+) -> Result<PaintResult, String> {
     if cells.is_empty() {
         return Err("the active object has no cells to optimise".into());
     }

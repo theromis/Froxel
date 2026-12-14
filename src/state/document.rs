@@ -416,9 +416,7 @@ impl Session {
         if !extend {
             self.palette_slots.clear();
             self.palette_slots.insert(slot);
-        } else if !self.palette_slots.remove(&slot) {
-            self.palette_slots.insert(slot);
-        } else if self.palette_slots.is_empty() {
+        } else if !self.palette_slots.remove(&slot) || self.palette_slots.is_empty() {
             self.palette_slots.insert(slot);
         }
         self.active_slot = slot;

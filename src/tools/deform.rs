@@ -335,7 +335,11 @@ impl Mapping {
         }
         match spec.op {
             DeformOp::Bend { angle, toward } => {
-                if !(angle.abs() <= std::f64::consts::PI + 1.0e-9) {
+                if angle
+                    .abs()
+                    .partial_cmp(&(std::f64::consts::PI + 1.0e-9))
+                    .is_none_or(|order| order.is_gt())
+                {
                     return Err("bend angle must be -180..=180 degrees".into());
                 }
                 if toward.0 == axis || toward.0 > 2 {

@@ -223,10 +223,8 @@ pub fn flood_empty(
     cells: &HashMap<Cell, u8>,
     seed: Cell,
     axis: i32,
-    u_min: i32,
-    u_max: i32,
-    v_min: i32,
-    v_max: i32,
+    [u_min, u_max]: [i32; 2],
+    [v_min, v_max]: [i32; 2],
     eight: bool,
 ) -> Vec<Cell> {
     if cells.contains_key(&seed) {

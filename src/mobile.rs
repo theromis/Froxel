@@ -285,8 +285,7 @@ fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
         if icon_button(
             ui,
             session,
-            "mobile.scene",
-            "Scene",
+            ("mobile.scene", "Scene"),
             UiAction::None,
             scene,
             Vec2::splat(TOUCH),
@@ -342,8 +341,7 @@ fn model_tools(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     if icon_button(
         ui,
         session,
-        "mobile.tool",
-        tool.name(),
+        ("mobile.tool", tool.name()),
         UiAction::Tool(tool),
         open,
         Vec2::new(fitted.tool, TOUCH),
@@ -418,7 +416,7 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
             Axis::Y => glyph::SWAP_V,
             Axis::Z => glyph::OUT,
         };
-        if icon_button(ui, session, id, label, UiAction::None, false, size, glyph).clicked() {
+        if icon_button(ui, session, (id, label), UiAction::None, false, size, glyph).clicked() {
             if flip {
                 session.flip_object(axis);
             } else {
@@ -429,8 +427,7 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     if icon_button(
         ui,
         session,
-        "mobile.flip",
-        "Flip",
+        ("mobile.flip", "Flip"),
         UiAction::None,
         flip,
         size,
@@ -618,8 +615,7 @@ fn undo_button(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     let response = icon_button(
         ui,
         session,
-        "mobile.undo",
-        "Undo",
+        ("mobile.undo", "Undo"),
         UiAction::None,
         false,
         Vec2::new(UNDO_W, TOUCH),
@@ -1066,8 +1062,7 @@ fn model_strip(width: f32) -> ModelStrip {
 fn icon_button(
     ui: &mut Ui,
     session: &mut Session,
-    id: &str,
-    label: &str,
+    (id, label): (&str, &str),
     action: UiAction,
     selected: bool,
     size: Vec2,
@@ -1097,8 +1092,7 @@ fn mode_button(
     icon_button(
         ui,
         session,
-        id,
-        label,
+        (id, label),
         UiAction::Mode(mode),
         on,
         size,
@@ -1112,8 +1106,7 @@ fn editor_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        "mobile.editor.model",
-        "Model",
+        ("mobile.editor.model", "Model"),
         UiAction::Editor(EditorMode::Model),
         model,
         size,
@@ -1127,8 +1120,7 @@ fn editor_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        "mobile.editor.object",
-        "Object",
+        ("mobile.editor.object", "Object"),
         UiAction::Editor(EditorMode::Object),
         object,
         size,
@@ -1145,8 +1137,7 @@ fn render_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        "mobile.render.edit",
-        "Edit",
+        ("mobile.render.edit", "Edit"),
         UiAction::Render(RenderMode::Edit),
         edit,
         size,
@@ -1160,8 +1151,7 @@ fn render_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        "mobile.render.render",
-        "Render",
+        ("mobile.render.render", "Render"),
         UiAction::Render(RenderMode::Render),
         render,
         size,

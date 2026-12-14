@@ -287,7 +287,8 @@ pub(super) fn skin(ui: &mut Ui, session: &mut Session) {
                         next.length.swap(0, 1);
                     }
                     ui.end_row();
-                    let fields: [(&str, fn(&mut Skin) -> &mut f32); 10] = [
+type SkinField = (&'static str, fn(&mut Skin) -> &mut f32);
+                    let fields: [SkinField; 10] = [
                         ("width", |s| &mut s.width),
                         ("height", |s| &mut s.height),
                         ("depth", |s| &mut s.depth),

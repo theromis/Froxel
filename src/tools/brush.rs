@@ -292,13 +292,13 @@ fn dab_edits(
         }
         BrushOp::Deflate => {
             let (dist, _) = nearest(&grid, |i| grid.slots[i] == 0, push as f32 + 1.0);
-            for i in 0..grid.len() {
+            for (i, &distance) in dist.iter().enumerate() {
                 let cell = grid.cell(i);
                 let w = weight(cell);
                 if grid.slots[i] == 0 || !allowed(&spec.only, grid.slots[i]) || w <= 0.0 {
                     continue;
                 }
-                if f64::from(dist[i]) - 0.5 <= push * w + 1.0e-9 {
+                if f64::from(distance) - 0.5 <= push * w + 1.0e-9 {
                     edits.push((cell, 0));
                 }
             }
@@ -326,9 +326,9 @@ fn dab_edits(
                 }
                 slots = next;
             }
-            for i in 0..grid.len() {
-                if slots[i] != grid.slots[i] {
-                    edits.push((grid.cell(i), slots[i]));
+            for (i, &slot) in slots.iter().enumerate() {
+                if slot != grid.slots[i] {
+                    edits.push((grid.cell(i), slot));
                 }
             }
         }
@@ -390,7 +390,7 @@ fn dab_edits(
                     pit = pit.max(-h);
                 }
             }
-            for i in 0..grid.len() {
+            for (i, &source) in from.iter().enumerate() {
                 let cell = grid.cell(i);
                 let w = weight(cell);
                 if w <= 0.0 {
@@ -401,8 +401,8 @@ fn dab_edits(
                 let slot = grid.slots[i];
                 if slot != 0 && allowed(&spec.only, slot) && h > 0.5 + keep * (top - 0.5) {
                     edits.push((cell, 0));
-                } else if slot == 0 && -h > 0.5 + keep * (pit - 0.5) && from[i] != u32::MAX {
-                    edits.push((cell, spec.palette.unwrap_or(grid.slots[from[i] as usize])));
+                } else if slot == 0 && -h > 0.5 + keep * (pit - 0.5) && source != u32::MAX {
+                    edits.push((cell, spec.palette.unwrap_or(grid.slots[source as usize])));
                 }
             }
         }

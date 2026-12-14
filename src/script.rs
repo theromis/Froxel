@@ -511,7 +511,7 @@ fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
               -> Result<(), Box<EvalAltResult>> {
             state
                 .borrow_mut()
-                .fill_box(x0, y0, z0, x1, y1, z1, slot)
+                .fill_box([x0, y0, z0], [x1, y1, z1], slot)
                 .map_err(runtime)
         },
     );
@@ -684,12 +684,8 @@ impl Scratch {
 
     fn fill_box(
         &mut self,
-        x0: INT,
-        y0: INT,
-        z0: INT,
-        x1: INT,
-        y1: INT,
-        z1: INT,
+        [x0, y0, z0]: [INT; 3],
+        [x1, y1, z1]: [INT; 3],
         slot: INT,
     ) -> Result<(), String> {
         let slot = slot_index(slot)?;
@@ -802,7 +798,7 @@ fn noise3(x: f64, y: f64, z: f64, seed: INT) -> f64 {
 }
 
 fn hash2(x: i32, y: i32, seed: INT) -> f64 {
-    let mut n = (x as u32).wrapping_mul(3_747_61393)
+    let mut n = (x as u32).wrapping_mul(374_761_393)
         ^ (y as u32).wrapping_mul(668_265_263)
         ^ (seed as u32).wrapping_mul(1_442_695_041);
     n = (n ^ (n >> 13)).wrapping_mul(1_274_126_177);

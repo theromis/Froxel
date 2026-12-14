@@ -6,8 +6,7 @@ use super::*;
 pub(super) fn radiance(
     world: &World,
     session: &Shade,
-    origin: Vec3,
-    dir: Vec3,
+    (origin, dir): (Vec3, Vec3),
     bounce: i32,
     throughput: [f32; 3],
     after: Event,
@@ -20,7 +19,7 @@ pub(super) fn radiance(
     let Some(hit) = march(world, origin, dir) else {
         return clamp_light(session, sky(session, dir, bounce == 0), throughput, bounce);
     };
-    shade_hit(world, session, hit, dir, bounce, throughput, after, rng)
+    shade_hit(world, session, (hit, dir), bounce, throughput, after, rng)
 }
 
 /// What sent a ray: a diffuse bounce, whose hit already sampled the lights
@@ -39,8 +38,7 @@ pub(super) enum Event {
 pub(super) fn shade_hit(
     world: &World,
     session: &Shade,
-    hit: Hit,
-    dir: Vec3,
+    (hit, dir): (Hit, Vec3),
     bounce: i32,
     throughput: [f32; 3],
     after: Event,
@@ -82,8 +80,7 @@ pub(super) fn shade_hit(
                     let next = radiance(
                         world,
                         session,
-                        hit.point + wi * 0.001,
-                        wi,
+                        (hit.point + wi * 0.001, wi),
                         bounce + 1,
                         mul(throughput, albedo),
                         Event::Specular,
@@ -94,7 +91,13 @@ pub(super) fn shade_hit(
             }
         }
         MaterialType::Glass => glass(
-            world, session, &hit, albedo, &material, dir, bounce, throughput, rng,
+            world,
+            session,
+            (&hit, albedo, &material),
+            dir,
+            bounce,
+            throughput,
+            rng,
         ),
         MaterialType::Diffuse => diffuse(world, session, &hit, albedo, bounce, throughput, rng),
     }
@@ -126,8 +129,7 @@ pub(super) fn diffuse(
         let next = radiance(
             world,
             session,
-            hit.point + wi * 0.001,
-            wi,
+            (hit.point + wi * 0.001, wi),
             bounce + 1,
             mul(throughput, albedo),
             Event::Diffuse,
@@ -154,9 +156,7 @@ pub(super) fn diffuse(
 pub(super) fn glass(
     world: &World,
     session: &Shade,
-    hit: &Hit,
-    albedo: [f32; 3],
-    material: &Material,
+    (hit, albedo, material): (&Hit, [f32; 3], &Material),
     dir: Vec3,
     bounce: i32,
     throughput: [f32; 3],
@@ -169,8 +169,7 @@ pub(super) fn glass(
         let next = radiance(
             world,
             session,
-            leave(hit.at, hit.normal, dir),
-            dir,
+            (leave(hit.at, hit.normal, dir), dir),
             bounce + 1,
             mul(throughput, tint),
             Event::Specular,
@@ -185,8 +184,7 @@ pub(super) fn glass(
     let next = radiance(
         world,
         session,
-        leave(hit.at, hit.normal, wi),
-        wi,
+        (leave(hit.at, hit.normal, wi), wi),
         bounce + 1,
         mul(throughput, tint),
         Event::Specular,

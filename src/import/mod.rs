@@ -193,23 +193,23 @@ impl Mesh {
     /// base-colour factor and the vertex colours.
     pub(crate) fn unlit_color(&self, triangle: &Triangle, bary: [f64; 3]) -> [f64; 4] {
         let mut out = [0.0; 4];
-        for c in 0..4 {
-            out[c] = (0..3)
+        for (c, channel) in out.iter_mut().enumerate() {
+            *channel = (0..3)
                 .map(|k| bary[k] * self.colors[triangle.v[k] as usize][c])
                 .sum::<f64>();
         }
         let Some(material) = self.materials.get(triangle.material as usize) else {
             return out;
         };
-        for c in 0..4 {
-            out[c] *= material.color[c];
+        for (c, channel) in out.iter_mut().enumerate() {
+            *channel *= material.color[c];
         }
         if let Some(texture) = material.texture.and_then(|t| self.textures.get(t)) {
             let mut uv = [0.0; 2];
-            for k in 0..3 {
+            for (k, &weight) in bary.iter().enumerate() {
                 let at = self.uvs[triangle.v[k] as usize];
-                uv[0] += bary[k] * at[0];
-                uv[1] += bary[k] * at[1];
+                uv[0] += weight * at[0];
+                uv[1] += weight * at[1];
             }
             let x = (uv[0] * f64::from(texture.width)).floor() as i64;
             let y = (uv[1] * f64::from(texture.height)).floor() as i64;
@@ -227,8 +227,8 @@ impl Mesh {
     fn color_at(&self, triangle: &Triangle, bary: [f64; 3], colors: Colors) -> [f64; 4] {
         let mut out = [1.0; 4];
         let material = self.materials.get(triangle.material as usize);
-        for c in 0..4 {
-            out[c] = (0..3)
+        for (c, channel) in out.iter_mut().enumerate() {
+            *channel = (0..3)
                 .map(|k| bary[k] * self.colors[triangle.v[k] as usize][c])
                 .sum::<f64>();
         }
@@ -238,15 +238,15 @@ impl Mesh {
         let Some(material) = material else {
             return out;
         };
-        for c in 0..4 {
-            out[c] *= material.color[c];
+        for (c, channel) in out.iter_mut().enumerate() {
+            *channel *= material.color[c];
         }
         if let Some(texture) = material.texture.and_then(|t| self.textures.get(t)) {
             let mut uv = [0.0; 2];
-            for k in 0..3 {
+            for (k, &weight) in bary.iter().enumerate() {
                 let at = self.uvs[triangle.v[k] as usize];
-                uv[0] += bary[k] * at[0];
-                uv[1] += bary[k] * at[1];
+                uv[0] += weight * at[0];
+                uv[1] += weight * at[1];
             }
             if let Some([a, b, c, d, e, f]) = material.transform {
                 uv = [a * uv[0] + b * uv[1] + e, c * uv[0] + d * uv[1] + f];
@@ -658,7 +658,7 @@ fn voxelize_within(
     }
     let extent = hi - lo;
     let longest = extent.max_element();
-    if !(longest > 0.0) {
+    if longest.partial_cmp(&(0.0)) != Some(std::cmp::Ordering::Greater) {
         return Err("the mesh has no extent".into());
     }
     let nominal = match options.fit {
@@ -1152,7 +1152,7 @@ fn degenerate(a: DVec3, b: DVec3, c: DVec3) -> bool {
         .max((c - b).length_squared())
         .max((a - c).length_squared());
     let area2 = (b - a).cross(c - a).length_squared();
-    !(area2 > edge2 * edge2 * 1e-24)
+    area2.partial_cmp(&(edge2 * edge2 * 1e-24)) != Some(std::cmp::Ordering::Greater)
 }
 
 /// `num / den` on an edge of `closest_point`, 0 where the edge has no length.

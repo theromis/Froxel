@@ -143,7 +143,7 @@ pub fn godot_look_angles(look: [f64; 3]) -> Option<(f32, f32)> {
     // The eye is opposite the look; Godot (x, y, z) is Froxel (x, -z, y).
     let eye = [-look[0], look[2], -look[1]];
     let length = eye.iter().map(|c| c * c).sum::<f64>().sqrt();
-    if !(length > 1e-9) || !length.is_finite() {
+    if length <= 1e-9 || !length.is_finite() {
         return None;
     }
     let yaw = eye[1].atan2(eye[0]).to_degrees();
@@ -607,18 +607,16 @@ pub fn fit(image: &Image, width: u32, height: u32, background: [u8; 4]) -> Image
                 for sx in x0..x1 {
                     let i = ((sy * image.width + sx) * 4) as usize;
                     let a = u64::from(image.rgba[i + 3]);
-                    for c in 0..3 {
-                        sum[c] += u64::from(image.rgba[i + c]) * a;
+                    for (c, channel) in sum[..3].iter_mut().enumerate() {
+                        *channel += u64::from(image.rgba[i + c]) * a;
                     }
                     sum[3] += a;
                 }
             }
             let n = u64::from((y1 - y0) * (x1 - x0));
             let o = ((y * w + x) * 4) as usize;
-            if sum[3] > 0 {
-                for c in 0..3 {
-                    scaled.rgba[o + c] = (sum[c] / sum[3]) as u8;
-                }
+            for (dst, &total) in scaled.rgba[o..o + 3].iter_mut().zip(&sum) {
+                *dst = total.checked_div(sum[3]).unwrap_or_default() as u8;
             }
             scaled.rgba[o + 3] = (sum[3] / n) as u8;
         }

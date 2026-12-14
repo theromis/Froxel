@@ -959,10 +959,10 @@ fn append_instance(
             f64::from(corner[2]),
         ];
         let point = place.point(local).map(|value| value as f32);
-        for axis in 0..3 {
-            built.min[axis] = built.min[axis].min(point[axis]);
-            built.max[axis] = built.max[axis].max(point[axis]);
-            built.positions.push(point[axis]);
+        for (axis, value) in point.into_iter().enumerate() {
+            built.min[axis] = built.min[axis].min(value);
+            built.max[axis] = built.max[axis].max(value);
+            built.positions.push(value);
         }
     }
     for normal in own.normals.as_chunks::<3>().0 {

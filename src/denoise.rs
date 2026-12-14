@@ -162,6 +162,7 @@ pub fn available() -> bool {
 
 /// Load the library on a thread of its own, so the first frame that asks
 /// does not wait for it: a phone reads OIDN's 50 MB of weights for seconds.
+#[cfg(any(target_os = "android", target_os = "ios"))]
 pub fn preload() {
     std::thread::spawn(|| {
         let loaded = load();
@@ -247,8 +248,7 @@ pub fn denoise_buffers(
         color,
         albedo,
         normal,
-        width as usize,
-        height as usize,
+        [width as usize, height as usize],
         prefilter,
         quality,
     )
@@ -641,8 +641,7 @@ impl Oidn {
         color: &mut [[f32; 3]],
         albedo: &[[f32; 3]],
         normal: &[[f32; 3]],
-        width: usize,
-        height: usize,
+        [width, height]: [usize; 2],
         prefilter: bool,
         quality: Quality,
     ) -> Result<(), String> {

@@ -290,9 +290,7 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
     if world.count == 0 || dir.length_squared() < 1.0e-8 {
         return None;
     }
-    let Some(entry) = ray_box_entry(origin, dir, world.min, world.max) else {
-        return None;
-    };
+    let entry = ray_box_entry(origin, dir, world.min, world.max)?;
     // A ray from outside meets the box on the face of its entry axis; one
     // that starts inside has no face behind it.
     let face = if entry > 0.0 {

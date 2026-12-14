@@ -214,7 +214,8 @@ pub fn sweep(
         let pv = snap((u * sin + v * cos) / slab.scale);
         Some((along, slab.along, pu, pv))
     };
-    let mut found: HashMap<Cell, (f64, Option<(f64, f64, f64)>)> = HashMap::new();
+    type SlabSample = (f64, Option<(f64, f64, f64)>);
+    let mut found: HashMap<Cell, SlabSample> = HashMap::new();
     for (slab, (min, max)) in slabs.iter().zip(&boxes) {
         for z in min[2]..=max[2] {
             for y in min[1]..=max[1] {

@@ -481,8 +481,8 @@ pub fn skin_boxes(cells: &HashMap<Cell, u8>, skin: &Skin, origin: Cell) -> Vec<S
         let mut edge = start + run as f32 * mean * RUN as f32;
         let mut number = run * RUN;
         let mut len = lengths[0] * scale;
-        for k in 0..RUN as usize {
-            len = lengths[k] * scale;
+        for (k, &length) in lengths.iter().enumerate() {
+            len = length * scale;
             if edge + len > u || k + 1 == RUN as usize {
                 break;
             }

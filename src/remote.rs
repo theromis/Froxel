@@ -7,6 +7,8 @@ use std::path::{Component, Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+type PaletteEdit = (stone::Writes, Vec<(u8, [u8; 3])>, Value);
+
 mod batch;
 mod blend;
 mod collision;
@@ -71,11 +73,11 @@ struct Framing {
 
 fn framing(session: &Session, params: &Value) -> Result<Framing, String> {
     let distance = opt_f64(params, "distance")?.unwrap_or(1.0);
-    if !(distance > 0.0) || distance > 100.0 {
+    if distance.partial_cmp(&(0.0)) != Some(std::cmp::Ordering::Greater) || distance > 100.0 {
         return Err("distance is out of range".into());
     }
     let zoom = opt_f64(params, "zoom")?.unwrap_or(1.0);
-    if !(zoom >= 0.01) || zoom > 100.0 {
+    if !(0.01..=100.0).contains(&zoom) {
         return Err("zoom must be in 0.01..100".into());
     }
     let margin = opt_f64(params, "margin")?.unwrap_or(crate::still::MARGIN as f64);
@@ -421,7 +423,7 @@ fn model_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         if !orthographic {
             return Err("pixelsPerVoxel needs orthographic".into());
         }
-        if !(ppv >= 0.05) || ppv > 256.0 {
+        if !(0.05..=256.0).contains(&ppv) {
             return Err("pixelsPerVoxel must be in 0.05..256".into());
         }
         if params.get("zoom").is_some() || params.get("distance").is_some() {
@@ -888,7 +890,7 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         if !frame {
             return Err("distance multiplies the framing distance and needs frame".into());
         }
-        if !(distance > 0.0) || distance > 100.0 {
+        if distance.partial_cmp(&(0.0)) != Some(std::cmp::Ordering::Greater) || distance > 100.0 {
             return Err("distance is out of range".into());
         }
     }
@@ -1231,7 +1233,6 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
     // After the world-space hand-off, which says so itself when a method
     // takes no space world, and which calls back here with local arguments.
     crate::ops::check_arguments(method, &params)?;
-    let mut params = params;
     crate::ops::fill_defaults(method, &mut params);
     #[cfg(test)]
     if method == "test.panic_after_edit" {
@@ -2481,7 +2482,7 @@ pub(crate) fn fill_writes_mirrored(
     cells: &HashMap<Cell, u8>,
     params: &Value,
     sculpt: Sculpt,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Option<usize>), String> {
+) -> Result<(stone::Writes, Option<usize>), String> {
     let mirror = edit::mirror_arg(cells, params)?;
     if mirror.is_some() && fill_mode(params)? == FillMode::Intersect {
         return Err(
@@ -2501,13 +2502,13 @@ pub(crate) fn fill_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
     sculpt: Sculpt,
-) -> Result<Vec<(i32, i32, i32, i32)>, String> {
+) -> Result<stone::Writes, String> {
     let mode = fill_mode(params)?;
     if mode == FillMode::Intersect {
         let inside: HashSet<Cell> = sculpt_cells(params, sculpt)?.into_iter().collect();
         return Ok(intersect_writes(cells, &inside));
     }
-    let mut writes: Vec<(i32, i32, i32, i32)> = if sculpt == Sculpt::Tube {
+    let mut writes: stone::Writes = if sculpt == Sculpt::Tube {
         tube_writes(params)?
     } else if sculpt == Sculpt::Generate {
         generate_cells(params)?
@@ -2758,7 +2759,7 @@ fn shape_cells(params: &Value, rounded: bool) -> Result<Vec<Cell>, String> {
         for y in y0..=y1 {
             for x in x0..=x1 {
                 let keep = if rounded {
-                    rounded_inside(x, y, z, x0, y0, z0, x1, y1, z1, radius)
+                    rounded_inside((x, y, z), (x0, y0, z0), (x1, y1, z1), radius)
                 } else {
                     let nx = (f64::from(x) + 0.5 - cx) / rx;
                     let ny = (f64::from(y) + 0.5 - cy) / ry;
@@ -2807,10 +2808,7 @@ fn add_mode(params: &Value) -> Result<FillMode, String> {
 
 /// `mode: "intersect"`: erase every solid cell of `cells` outside `inside`.
 /// The cells inside keep their slots; nothing is added.
-fn intersect_writes(
-    cells: &HashMap<Cell, u8>,
-    inside: &HashSet<Cell>,
-) -> Vec<(i32, i32, i32, i32)> {
+fn intersect_writes(cells: &HashMap<Cell, u8>, inside: &HashSet<Cell>) -> stone::Writes {
     let mut writes: Vec<_> = cells
         .keys()
         .filter(|cell| !inside.contains(cell))
@@ -2903,7 +2901,7 @@ fn tube_shape(params: &Value) -> Result<crate::tools::TubeShape, String> {
 }
 
 /// A tube's cells with `palette`, or `palettes` laid out by `pattern`.
-pub(crate) fn tube_writes(params: &Value) -> Result<Vec<(i32, i32, i32, i32)>, String> {
+pub(crate) fn tube_writes(params: &Value) -> Result<stone::Writes, String> {
     let palettes = match (params.get("palette"), params.get("palettes")) {
         (Some(_), Some(_)) => return Err("pass palette or palettes, not both".into()),
         (Some(_), None) => vec![req_i32(params, "palette")?],
@@ -2989,7 +2987,7 @@ pub(crate) fn carve_shape(params: &Value) -> Result<Sculpt, String> {
 pub(crate) fn carve_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<Vec<(i32, i32, i32, i32)>, String> {
+) -> Result<stone::Writes, String> {
     Ok(sculpt_cells(params, carve_shape(params)?)?
         .into_iter()
         .filter(|cell| cells.contains_key(cell))
@@ -3242,15 +3240,9 @@ pub(crate) fn smooth_args(params: &Value) -> Result<(Cell, Cell, u32, i32, i32),
 }
 
 fn rounded_inside(
-    x: i32,
-    y: i32,
-    z: i32,
-    x0: i32,
-    y0: i32,
-    z0: i32,
-    x1: i32,
-    y1: i32,
-    z1: i32,
+    (x, y, z): (i32, i32, i32),
+    (x0, y0, z0): (i32, i32, i32),
+    (x1, y1, z1): (i32, i32, i32),
     radius: f64,
 ) -> bool {
     let point = [f64::from(x) + 0.5, f64::from(y) + 0.5, f64::from(z) + 0.5];
@@ -3328,7 +3320,7 @@ fn box_corners(params: &Value) -> Result<(i32, i32, i32, i32, i32, i32), String>
 pub(crate) fn set_many_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Option<usize>), String> {
+) -> Result<(stone::Writes, Option<usize>), String> {
     let writes = cell_writes(params)?;
     let mirror = edit::mirror_arg(cells, params)?;
     let (writes, _, mirrored) =
@@ -3337,7 +3329,7 @@ pub(crate) fn set_many_writes(
 }
 
 /// The writes of MCP `set_voxels` from its `cells`.
-pub(crate) fn cell_writes(params: &Value) -> Result<Vec<(i32, i32, i32, i32)>, String> {
+pub(crate) fn cell_writes(params: &Value) -> Result<stone::Writes, String> {
     let cells = params
         .get("cells")
         .and_then(Value::as_array)

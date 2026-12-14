@@ -1,5 +1,6 @@
 //! Open, save, export, and the clickable panel regions.
 
+type RegionPoint = (UiRegion, (f32, f32));
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -219,8 +220,7 @@ impl Session {
             &self.palette,
             &self.materials,
             self.graph.as_ref(),
-            &self.skeleton,
-            &self.clips,
+            (&self.skeleton, &self.clips),
             self.encode_markers(),
             self.face_uv,
         )
@@ -699,8 +699,7 @@ impl Session {
             &self.palette,
             &self.materials,
             self.graph.as_ref(),
-            &self.skeleton,
-            &self.clips,
+            (&self.skeleton, &self.clips),
             self.encode_markers(),
             self.face_uv,
         )
@@ -1334,7 +1333,7 @@ impl Session {
     pub fn ui_click_target(
         &self,
         params: &serde_json::Value,
-    ) -> Result<Option<(UiRegion, (f32, f32))>, String> {
+    ) -> Result<Option<RegionPoint>, String> {
         let number = |key: &str| params.get(key).and_then(serde_json::Value::as_f64);
         let point = match (number("x"), number("y")) {
             (Some(x), Some(y)) => Some((x as f32, y as f32)),
@@ -1591,18 +1590,20 @@ impl Session {
             object_band: None,
         };
         self.pointer(
-            true,
-            true,
-            true,
-            true,
-            false,
-            false,
-            false,
-            false,
-            false,
-            glam::Vec2::ZERO,
-            0.0,
-            Some(ray),
+            crate::state::PointerInput {
+                inside: true,
+                primary_down: true,
+                primary_pressed: true,
+                primary_released: true,
+                secondary_down: false,
+                secondary_pressed: false,
+                middle_down: false,
+                middle_pressed: false,
+                space: false,
+                delta: glam::Vec2::ZERO,
+                scroll: 0.0,
+                ray: Some(ray),
+            },
             &drag,
             false,
             false,

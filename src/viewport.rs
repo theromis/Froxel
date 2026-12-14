@@ -124,18 +124,23 @@ pub fn show(
     let gesturing = touch_gesture(ctx, session, cache, hover.is_some() || pointer.any_down());
     if !gesturing {
         session.pointer(
-            hover.is_some(),
-            pointer.button_down(egui::PointerButton::Primary),
-            pointer.button_pressed(egui::PointerButton::Primary) && hover.is_some(),
-            pointer.button_released(egui::PointerButton::Primary),
-            pointer.button_down(egui::PointerButton::Secondary),
-            pointer.button_pressed(egui::PointerButton::Secondary) && hover.is_some(),
-            pointer.button_down(egui::PointerButton::Middle),
-            pointer.button_pressed(egui::PointerButton::Middle) && hover.is_some(),
-            space,
-            glam::Vec2::new(pointer.delta().x, pointer.delta().y),
-            scroll,
-            ray,
+            crate::state::PointerInput {
+                inside: hover.is_some(),
+                primary_down: pointer.button_down(egui::PointerButton::Primary),
+                primary_pressed: pointer.button_pressed(egui::PointerButton::Primary)
+                    && hover.is_some(),
+                primary_released: pointer.button_released(egui::PointerButton::Primary),
+                secondary_down: pointer.button_down(egui::PointerButton::Secondary),
+                secondary_pressed: pointer.button_pressed(egui::PointerButton::Secondary)
+                    && hover.is_some(),
+                middle_down: pointer.button_down(egui::PointerButton::Middle),
+                middle_pressed: pointer.button_pressed(egui::PointerButton::Middle)
+                    && hover.is_some(),
+                space,
+                delta: glam::Vec2::new(pointer.delta().x, pointer.delta().y),
+                scroll,
+                ray,
+            },
             &drag,
             ctx.input(|i| i.modifiers.command),
             ctx.input(|i| i.modifiers.alt),

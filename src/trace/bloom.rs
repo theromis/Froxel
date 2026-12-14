@@ -68,7 +68,7 @@ pub fn glow(
     let mut any = false;
     for (i, color) in linear.iter().take(w * h).enumerate() {
         let lum = super::shade::luminance(*color);
-        if !(lum > threshold) || !lum.is_finite() {
+        if lum.partial_cmp(&(threshold)) != Some(std::cmp::Ordering::Greater) || !lum.is_finite() {
             continue;
         }
         let mut keep = (lum - threshold) / lum;

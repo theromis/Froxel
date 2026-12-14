@@ -66,8 +66,7 @@ pub(crate) fn save_document(
     palette: &[[u8; 4]; 256],
     materials: &[Material; 256],
     graph: Option<&VoxGraph>,
-    skeleton: &Skeleton,
-    clips: &[crate::rig::Clip],
+    (skeleton, clips): (&Skeleton, &[crate::rig::Clip]),
     markers: Option<Vec<u8>>,
     face_uv: Option<crate::export::face_uv::FaceUv>,
 ) -> Result<Vec<u8>, String> {
@@ -906,8 +905,8 @@ pub(crate) fn push_chunk(out: &mut Vec<u8>, id: &[u8; 4], content: &[u8]) {
 
 pub(crate) fn push_rgba(out: &mut Vec<u8>, palette: &[[u8; 4]; 256]) {
     let mut body = Vec::with_capacity(1024);
-    for slot in 1..=255 {
-        body.extend_from_slice(&palette[slot]);
+    for color in &palette[1..=255] {
+        body.extend_from_slice(color);
     }
     body.extend_from_slice(&[0, 0, 0, 0]);
     push_chunk(out, b"RGBA", &body);
@@ -943,8 +942,7 @@ pub(crate) fn matl_type(ty: MaterialType) -> &'static str {
 }
 
 pub(crate) fn push_matl(out: &mut Vec<u8>, materials: &[Material; 256]) {
-    for id in 1..=255 {
-        let material = materials[id];
+    for (id, &material) in materials.iter().enumerate().skip(1) {
         if material_is_default(&material) {
             continue;
         }

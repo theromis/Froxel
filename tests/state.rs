@@ -267,18 +267,20 @@ fn duplicate_places_the_copy_beside_the_original() {
 
 fn point(session: &mut Session, down: bool, pressed: bool, released: bool, ray: (Vec3, Vec3)) {
     session.pointer(
-        true,
-        down,
-        pressed,
-        released,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(ray),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: down,
+            primary_pressed: pressed,
+            primary_released: released,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(ray),
+        },
         &ToolDrag {
             rays: Vec::new(),
             face_steps: 1,
@@ -302,18 +304,20 @@ fn alt_click_copies_the_voxel_color_and_does_not_paint() {
     session.active_mut().cells.clear();
     session.active_mut().cells.insert((0, 0, 0), 7);
     session.pointer(
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(ray),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: true,
+            primary_pressed: true,
+            primary_released: false,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(ray),
+        },
         &ToolDrag {
             rays: Vec::new(),
             face_steps: 1,
@@ -331,18 +335,20 @@ fn alt_click_copies_the_voxel_color_and_does_not_paint() {
     session.active_slot = 36;
     session.sample_armed = true;
     session.pointer(
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(ray),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: true,
+            primary_pressed: true,
+            primary_released: false,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(ray),
+        },
         &ToolDrag {
             rays: Vec::new(),
             face_steps: 1,
@@ -786,36 +792,40 @@ fn move_slides_on_the_clicked_plane_and_undoes() {
         object_band: None,
     };
     session.pointer(
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(down),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: true,
+            primary_pressed: true,
+            primary_released: false,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(down),
+        },
         &empty,
         true,
         false,
     );
     let shifted = (Vec3::new(2.6, 0.4, 5.0), Vec3::new(0.0, 0.0, -1.0));
     session.pointer(
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(shifted),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: true,
+            primary_pressed: false,
+            primary_released: false,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(shifted),
+        },
         &empty,
         true,
         false,
@@ -824,18 +834,20 @@ fn move_slides_on_the_clicked_plane_and_undoes() {
     assert!(!session.active().cells.contains_key(&(0, 0, 0)));
     assert_eq!(session.active().cells.get(&(3, 0, 0)), Some(&9));
     session.pointer(
-        true,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        glam::Vec2::ZERO,
-        0.0,
-        Some(shifted),
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: false,
+            primary_pressed: false,
+            primary_released: true,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: Some(shifted),
+        },
         &empty,
         true,
         false,
@@ -1262,8 +1274,7 @@ fn scene_graph_keeps_hidden_layers_frames_and_groups() {
         &default_palette(),
         &[Material::default(); 256],
         loaded.graph.as_ref(),
-        &Skeleton::default(),
-        &[],
+        (&Skeleton::default(), &[]),
         None,
         None,
     )
@@ -1297,8 +1308,7 @@ fn scene_graph_keeps_hidden_layers_frames_and_groups() {
         &default_palette(),
         &[Material::default(); 256],
         loaded.graph.as_ref(),
-        &Skeleton::default(),
-        &[],
+        (&Skeleton::default(), &[]),
         None,
         None,
     )
@@ -1943,7 +1953,8 @@ fn edit_speed_of_a_256_object() {
 
     fn rebuild(session: &Session) -> (u128, usize) {
         let object = session.active();
-        let mut buckets: HashMap<(i32, i32, i32), Vec<(Cell, [u8; 3])>> = HashMap::new();
+        type CellBuckets = HashMap<(i32, i32, i32), Vec<(Cell, [u8; 3])>>;
+        let mut buckets: CellBuckets = HashMap::new();
         for (&cell, &slot) in &object.cells {
             buckets
                 .entry(crate::mesh::chunk_key(cell))

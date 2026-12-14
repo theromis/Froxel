@@ -147,8 +147,8 @@ pub fn kmeans(samples: &[(Lab, f32)], centres: &mut [Lab], iterations: usize) {
         let mut sums = vec![([0.0f64; 3], 0.0f64); centres.len()];
         for (lab, w) in samples {
             let i = nearest(*lab, centres);
-            for a in 0..3 {
-                sums[i].0[a] += f64::from(lab[a]) * f64::from(*w);
+            for (a, &channel) in lab.iter().enumerate() {
+                sums[i].0[a] += f64::from(channel) * f64::from(*w);
             }
             sums[i].1 += f64::from(*w);
         }

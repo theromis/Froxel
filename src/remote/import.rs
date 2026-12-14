@@ -21,7 +21,7 @@ pub(crate) const DEFAULT_MAX_NEW_SLOTS: usize = 32;
 pub(crate) const DEFAULT_TOLERANCE: f64 = 12.0;
 
 pub(crate) struct ImportPlan {
-    pub(crate) writes: Vec<(i32, i32, i32, i32)>,
+    pub(crate) writes: super::stone::Writes,
     /// Palette slots to write, with their sRGB colours.
     pub(crate) new_slots: Vec<(u8, [u8; 3])>,
     pub(crate) reply: Map<String, Value>,
@@ -240,7 +240,7 @@ pub(crate) fn import_plan(
     };
     let slot_of = |rgb: &[u8; 3]| one.unwrap_or_else(|| map[rgb]);
     let mut written: Vec<u8> = Vec::new();
-    let writes: Vec<(i32, i32, i32, i32)> = voxels
+    let writes: super::stone::Writes = voxels
         .cells
         .iter()
         .filter(|(cell, _)| match mode {
@@ -385,11 +385,11 @@ fn orient_mesh(
 /// in place; colours it needs beyond them take free slots.
 fn clean_import(
     clean: &Value,
-    writes: Vec<(i32, i32, i32, i32)>,
+    writes: super::stone::Writes,
     mut new_slots: Vec<(u8, [u8; 3])>,
     palette: &[[u8; 4]; 256],
     used: &[bool; 256],
-) -> Result<(Vec<(i32, i32, i32, i32)>, Vec<(u8, [u8; 3])>, Value), String> {
+) -> Result<super::PaletteEdit, String> {
     let clean = match clean {
         Value::Bool(true) => json!({"colors": 8, "despeckle": 1}),
         Value::Object(_) => clean.clone(),
@@ -432,7 +432,7 @@ fn clean_import(
     for shade in &shades.created {
         new_slots.push((shade.slot, [shade.rgba[0], shade.rgba[1], shade.rgba[2]]));
     }
-    let mut writes: Vec<(i32, i32, i32, i32)> = next
+    let mut writes: super::stone::Writes = next
         .into_iter()
         .map(|(c, s)| (c.0, c.1, c.2, i32::from(s)))
         .collect();

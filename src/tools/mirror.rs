@@ -8,6 +8,7 @@
 //! comes out mirrored, as a left eye mirrors a right one. Where both passes
 //! write a cell, the first one's slot stays.
 
+type MirroredWrites<R> = (Vec<(i32, i32, i32, i32)>, R, usize);
 use std::collections::HashMap;
 
 use crate::state::Cell;
@@ -76,7 +77,7 @@ pub fn mirrored<R>(
     cells: &HashMap<Cell, u8>,
     mirror: Option<Mirror>,
     mut op: impl FnMut(&HashMap<Cell, u8>) -> Result<(Vec<(i32, i32, i32, i32)>, R), String>,
-) -> Result<(Vec<(i32, i32, i32, i32)>, R, usize), String> {
+) -> Result<MirroredWrites<R>, String> {
     let (mut writes, reply) = op(cells)?;
     let Some(mirror) = mirror else {
         return Ok((writes, reply, 0));

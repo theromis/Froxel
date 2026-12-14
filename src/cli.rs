@@ -538,54 +538,54 @@ pub fn run_tool(args: &[String]) -> i32 {
         }
         return 0;
     }
-    let parsed =
-        (|| -> Result<(Option<PathBuf>, Option<PathBuf>, Option<String>, Value), String> {
-            let (mut input, mut output, mut object) = (None, None, None);
-            let mut params = json!({});
-            let mut index = 1;
-            while index < args.len() {
-                let flag = args[index].as_str();
-                index += 1;
-                let value = args
-                    .get(index)
-                    .cloned()
-                    .ok_or_else(|| format!("{flag} needs a value"))?;
-                index += 1;
-                match flag {
-                    "--input" => input = Some(PathBuf::from(value)),
-                    "--out" | "--output" => output = Some(PathBuf::from(value)),
-                    "--object" => object = Some(value),
-                    "--args" | "--json" => {
-                        let text = if flag == "--args" {
-                            std::fs::read_to_string(&value)
-                                .map_err(|err| format!("Could not read {value}: {err}"))?
-                        } else {
-                            value.clone()
-                        };
-                        let mut found: Value = serde_json::from_str(&text)
-                            .map_err(|err| format!("{flag} is not JSON: {err}"))?;
-                        if flag == "--args" {
-                            // A file's paths are relative to the file, so it
-                            // can sit beside its images and run from anywhere.
-                            let base = Path::new(&value).parent().unwrap_or(Path::new(""));
-                            args_relative(&mut found, base);
-                        }
-                        let Value::Object(found) = found else {
-                            return Err(format!("{flag} must be a JSON object"));
-                        };
-                        for (key, value) in found {
-                            params[key] = value;
-                        }
+    type RunOptions = (Option<PathBuf>, Option<PathBuf>, Option<String>, Value);
+    let parsed = (|| -> Result<RunOptions, String> {
+        let (mut input, mut output, mut object) = (None, None, None);
+        let mut params = json!({});
+        let mut index = 1;
+        while index < args.len() {
+            let flag = args[index].as_str();
+            index += 1;
+            let value = args
+                .get(index)
+                .cloned()
+                .ok_or_else(|| format!("{flag} needs a value"))?;
+            index += 1;
+            match flag {
+                "--input" => input = Some(PathBuf::from(value)),
+                "--out" | "--output" => output = Some(PathBuf::from(value)),
+                "--object" => object = Some(value),
+                "--args" | "--json" => {
+                    let text = if flag == "--args" {
+                        std::fs::read_to_string(&value)
+                            .map_err(|err| format!("Could not read {value}: {err}"))?
+                    } else {
+                        value.clone()
+                    };
+                    let mut found: Value = serde_json::from_str(&text)
+                        .map_err(|err| format!("{flag} is not JSON: {err}"))?;
+                    if flag == "--args" {
+                        // A file's paths are relative to the file, so it
+                        // can sit beside its images and run from anywhere.
+                        let base = Path::new(&value).parent().unwrap_or(Path::new(""));
+                        args_relative(&mut found, base);
                     }
-                    _ if flag.starts_with("--") => {
-                        let (key, value) = flag_argument(flag, &value)?;
+                    let Value::Object(found) = found else {
+                        return Err(format!("{flag} must be a JSON object"));
+                    };
+                    for (key, value) in found {
                         params[key] = value;
                     }
-                    other => return Err(format!("unexpected argument `{other}`\n\n{RUN_HELP}")),
                 }
+                _ if flag.starts_with("--") => {
+                    let (key, value) = flag_argument(flag, &value)?;
+                    params[key] = value;
+                }
+                other => return Err(format!("unexpected argument `{other}`\n\n{RUN_HELP}")),
             }
-            Ok((input, output, object, params))
-        })();
+        }
+        Ok((input, output, object, params))
+    })();
     let (input, output, object, params) = match parsed {
         Ok(parsed) => parsed,
         Err(err) => {

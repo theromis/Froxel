@@ -611,7 +611,7 @@ impl Fit<'_> {
                                 open = false;
                             }
                         }
-                        runs.sort_by(|a, b| b.len().cmp(&a.len()));
+                        runs.sort_by_key(|run| std::cmp::Reverse(run.len()));
                         runs
                     };
                     // Only runs that touch the object's own cells: a gap
@@ -944,8 +944,8 @@ fn sample(
                     }
                 };
                 vote.1 += wgt;
-                for k in 0..3 {
-                    vote.2[k] += f64::from(c[k]) * wgt;
+                for (k, &channel) in c.iter().take(3).enumerate() {
+                    vote.2[k] += f64::from(channel) * wgt;
                 }
             }
             px += 1.0;
@@ -1380,14 +1380,14 @@ pub fn fit_to_views(
     let mut writes = Vec::new();
     let (mut added, mut removed, mut recolored) = (0, 0, 0);
     let mut usage: HashMap<u8, usize> = HashMap::new();
-    for i in 0..fit.occ.len() {
+    for (i, &old) in original.iter().enumerate() {
         if !fit.context[i] && fit.occ[i] != 0 {
             *usage.entry(fit.occ[i]).or_default() += 1;
         }
         if fit.fixed[i] {
             continue;
         }
-        let (old, new) = (original[i], fit.occ[i]);
+        let new = fit.occ[i];
         if old == new {
             continue;
         }

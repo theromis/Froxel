@@ -47,7 +47,7 @@ fn flood_empty_stays_on_the_plane_and_skips_solid_cells() {
     let mut cells = HashMap::new();
     cells.insert((0, 0, 0), 1);
     cells.insert((1, 0, 0), 1);
-    let got = flood_empty(&cells, (0, 1, 0), 2, 0, 1, 0, 1, false);
+    let got = flood_empty(&cells, (0, 1, 0), 2, [0, 1], [0, 1], false);
     assert!(got.contains(&(0, 1, 0)));
     assert!(got.contains(&(1, 1, 0)));
     assert!(!got.contains(&(0, 0, 0)));
@@ -56,8 +56,10 @@ fn flood_empty_stays_on_the_plane_and_skips_solid_cells() {
 
 #[test]
 fn generator_fills_past_two_hundred_thousand_cells() {
-    let mut gen = Gen::default();
-    gen.palette = 4;
+    let gen = Gen {
+        palette: 4,
+        ..Gen::default()
+    };
     // 60 × 60 × 56 = 201600, above the old cap and under 2_000_000.
     let cells = generate((0, 0, 0), (59, 59, 55), &gen);
     assert!(cells

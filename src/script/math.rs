@@ -70,7 +70,7 @@ pub(super) fn register(engine: &mut Engine) {
                 float(&lo, "clamp")?,
                 float(&hi, "clamp")?,
             );
-            if !(l <= h) {
+            if l.partial_cmp(&(h)).is_none_or(|order| order.is_gt()) {
                 return Err(runtime("clamp range is empty"));
             }
             Ok(Dynamic::from_float(v.clamp(l, h)))

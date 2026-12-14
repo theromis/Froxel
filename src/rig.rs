@@ -768,9 +768,9 @@ pub fn checked_rotation(rotation: [f32; 4]) -> Result<[f32; 4], String> {
 /// Reflection of a local quaternion across a world axis through the origin.
 pub fn mirror_rotation(rotation: [f32; 4], axis: usize) -> [f32; 4] {
     let mut out = rotation;
-    for other in 0..3 {
+    for (other, value) in out.iter_mut().enumerate() {
         if other != axis {
-            out[other] = -out[other];
+            *value = -*value;
         }
     }
     out

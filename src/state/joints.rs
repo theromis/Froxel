@@ -14,6 +14,7 @@
 //! `(x, y, z)` spans `x..x + 1`, so a face between two cells sits on an
 //! integer coordinate across it and a cell centre on `n + 0.5`.
 
+type JointReports = (Vec<JointReport>, Vec<(String, String)>);
 use std::collections::{HashMap, HashSet};
 
 use serde_json::{json, Value};
@@ -396,7 +397,7 @@ impl Session {
         &mut self,
         bones: Option<&[String]>,
         options: JointOptions,
-    ) -> Result<(Vec<JointReport>, Vec<(String, String)>), String> {
+    ) -> Result<JointReports, String> {
         let named = bones.is_some();
         let names: Vec<String> = match bones {
             Some(list) => list.to_vec(),

@@ -217,7 +217,7 @@ pub(crate) fn recolor_map(params: &Value) -> Result<[Option<u8>; 256], String> {
 pub(crate) fn recolor_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, usize, usize), String> {
+) -> Result<(super::stone::Writes, usize, usize), String> {
     let mirror = mirror_arg(cells, params)?;
     crate::tools::mirrored(cells, mirror, |cells| recolor_pass(cells, params))
 }
@@ -225,7 +225,7 @@ pub(crate) fn recolor_writes(
 fn recolor_pass(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, usize), String> {
+) -> Result<(super::stone::Writes, usize), String> {
     let table = recolor_map(params)?;
     let corners = ["x0", "y0", "z0", "x1", "y1", "z1"];
     let given = corners
@@ -421,7 +421,7 @@ pub(crate) fn plates_spec(params: &Value) -> Result<crate::tools::PlateSpec, Str
 pub(crate) fn plates_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Value), String> {
+) -> Result<(super::stone::Writes, Value), String> {
     let spec = plates_spec(params)?;
     let plated = crate::tools::shell_plates(cells, &spec)?;
     let counts = json!({
@@ -563,7 +563,7 @@ pub(crate) fn stroke_spec(params: &Value) -> Result<crate::tools::StrokeSpec, St
 pub(crate) fn stroke_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Value), String> {
+) -> Result<(super::stone::Writes, Value), String> {
     let spec = stroke_spec(params)?;
     let mirror = mirror_arg(cells, params)?;
     let (writes, mut counts, mirrored) =
@@ -578,7 +578,7 @@ pub(crate) fn stroke_writes(
 fn stroke_pass(
     cells: &HashMap<Cell, u8>,
     spec: &crate::tools::StrokeSpec,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Value), String> {
+) -> Result<(super::stone::Writes, Value), String> {
     let stroked = crate::tools::surface_stroke(cells, spec)?;
     let counts = json!({
         "cells": stroked.writes.len(),
@@ -818,7 +818,7 @@ pub(crate) fn terrace_spec(params: &Value) -> Result<crate::tools::TerraceSpec, 
 pub(crate) fn terrace_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Value), String> {
+) -> Result<(super::stone::Writes, Value), String> {
     let spec = terrace_spec(params)?;
     let done = crate::tools::deterrace(cells, &spec)?;
     let mut reply = json!({
@@ -950,7 +950,7 @@ pub(crate) fn reduce_writes(
     params: &Value,
     shades: &mut crate::tools::Shades,
     exclusive: &[bool; 256],
-) -> Result<(Vec<(i32, i32, i32, i32)>, Vec<(u8, [u8; 3])>, Value), String> {
+) -> Result<super::PaletteEdit, String> {
     let spec = reduce_spec(params)?;
     let done = crate::tools::reduce_palette(cells, &spec, palette, shades, exclusive)?;
     let hex = |rgb: [u8; 3]| format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]);

@@ -410,10 +410,8 @@ pub fn trace_rows(image: &mut Image, session: &Session, rows: u32) -> bool {
             let sampled = shade_pixel(
                 &world,
                 &shade,
-                image.width,
-                image.height,
-                x,
-                y,
+                [image.width, image.height],
+                [x, y],
                 sample,
                 session.render_seed,
             );
@@ -533,7 +531,7 @@ pub fn render_still_in(
                 .map(|x| {
                     let i = (y * width + x) as usize;
                     (!image_ref.stopped(i))
-                        .then(|| shade_pixel(world, &shade, width, height, x, y, sample, seed))
+                        .then(|| shade_pixel(world, &shade, [width, height], [x, y], sample, seed))
                 })
                 .collect::<Vec<_>>()
         });
@@ -801,10 +799,8 @@ fn centre_offset(
 fn shade_pixel(
     world: &World,
     shade: &Shade,
-    width: u32,
-    height: u32,
-    x: u32,
-    y: u32,
+    [width, height]: [u32; 2],
+    [x, y]: [u32; 2],
     sample: u32,
     seed: u32,
 ) -> Sampled {
@@ -831,8 +827,7 @@ fn shade_pixel(
             shade_hit(
                 world,
                 shade,
-                hit,
-                dir,
+                (hit, dir),
                 0,
                 [1.0; 3],
                 shade::Event::Specular,

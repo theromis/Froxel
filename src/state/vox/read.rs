@@ -1,3 +1,4 @@
+type VoxModel = ([i32; 3], Vec<(i32, i32, i32, u8)>);
 use std::collections::{HashMap, HashSet};
 
 use super::*;
@@ -19,7 +20,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
         _ => return Err("truncated MAIN chunk".into()),
     };
 
-    let mut models: Vec<([i32; 3], Vec<(i32, i32, i32, u8)>)> = Vec::new();
+    let mut models: Vec<VoxModel> = Vec::new();
     let mut pending: Option<[i32; 3]> = None;
     let mut nodes: HashMap<i32, VoxNode> = HashMap::new();
     let mut order = Vec::new();
@@ -461,7 +462,7 @@ pub(crate) fn parse_translation(text: &str) -> Option<[i32; 3]> {
 }
 
 pub(crate) fn place_models(
-    models: &[([i32; 3], Vec<(i32, i32, i32, u8)>)],
+    models: &[VoxModel],
     nodes: &HashMap<i32, VoxNode>,
     saved_shift: Option<[i32; 3]>,
 ) -> Result<(Vec<LoadedObject>, [i32; 3]), String> {

@@ -329,7 +329,7 @@ fn merge_close(regions: &mut Vec<Region>, gap: u32) {
         dx <= gap + 1 && dy <= gap + 1
     };
     // Small regions first would merge noise into views; big ones lead.
-    regions.sort_by(|a, b| b.pixels.cmp(&a.pixels));
+    regions.sort_by_key(|region| std::cmp::Reverse(region.pixels));
     let mut merged = true;
     while merged {
         merged = false;

@@ -160,13 +160,20 @@ pub fn mesh_listed(
     for &(cell, slot) in listed {
         let rgb = color(slot);
         let motion = motion(slot);
-        for face in 0..6 {
-            let (dx, dy, dz) = OFFSETS[face];
+        for (face, &(dx, dy, dz)) in OFFSETS.iter().enumerate() {
             let neighbor = (cell.0 + dx, cell.1 + dy, cell.2 + dz);
             if cells.contains_key(&neighbor) {
                 continue;
             }
-            push_quad(&mut mesh, cell, face, rgb, 0.0, motion[0], motion[1], base);
+            push_quad(
+                &mut mesh,
+                cell,
+                face,
+                rgb,
+                0.0,
+                [motion[0], motion[1]],
+                base,
+            );
         }
     }
     mesh
@@ -284,13 +291,20 @@ pub fn selection_shell(cells: &HashMap<Cell, u8>, picked: &HashSet<Cell>) -> Mes
         if !cells.contains_key(cell) {
             continue;
         }
-        for face in 0..6 {
-            let (dx, dy, dz) = OFFSETS[face];
+        for (face, &(dx, dy, dz)) in OFFSETS.iter().enumerate() {
             let neighbor = (cell.0 + dx, cell.1 + dy, cell.2 + dz);
             if picked.contains(&neighbor) {
                 continue;
             }
-            push_quad(&mut mesh, *cell, face, [255, 214, 90], 0.03, 0.0, 0.0, 0.0);
+            push_quad(
+                &mut mesh,
+                *cell,
+                face,
+                [255, 214, 90],
+                0.03,
+                [0.0, 0.0],
+                0.0,
+            );
         }
     }
     mesh
@@ -299,7 +313,7 @@ pub fn selection_shell(cells: &HashMap<Cell, u8>, picked: &HashSet<Cell>) -> Mes
 pub fn highlight(cell: Cell, normal: Cell) -> Option<Mesh> {
     let face = OFFSETS.iter().position(|o| *o == normal)?;
     let mut mesh = Mesh::default();
-    push_quad(&mut mesh, cell, face, [255, 214, 90], 0.04, 0.0, 0.0, 0.0);
+    push_quad(&mut mesh, cell, face, [255, 214, 90], 0.04, [0.0, 0.0], 0.0);
     Some(mesh)
 }
 
@@ -388,8 +402,7 @@ fn push_quad(
     face: usize,
     rgb: [u8; 3],
     push: f32,
-    sway: f32,
-    bob: f32,
+    [sway, bob]: [f32; 2],
     base_y: f32,
 ) {
     let base = mesh.verts.len() as u32;

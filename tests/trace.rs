@@ -301,8 +301,8 @@ fn md5(message: &[u8]) -> String {
         15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
     ];
     let mut table = [0u32; 64];
-    for index in 0..64 {
-        table[index] = (((index as f64 + 1.0).sin().abs()) * 4294967296.0) as u32;
+    for (index, entry) in table.iter_mut().enumerate() {
+        *entry = (((index as f64 + 1.0).sin().abs()) * 4294967296.0) as u32;
     }
     let bit_len = (message.len() as u64).wrapping_mul(8);
     let mut padded = message.to_vec();

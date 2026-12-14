@@ -147,10 +147,10 @@ pub(super) fn rot_to_byte(matrix: [[i32; 3]; 3]) -> u8 {
     let mut s0 = 1;
     let mut s1 = 1;
     let mut s2 = 1;
-    for column in 0..3 {
-        if matrix[0][column] != 0 {
+    for (column, &first) in matrix[0].iter().enumerate() {
+        if first != 0 {
             c0 = column;
-            s0 = matrix[0][column];
+            s0 = first;
         }
         if matrix[1][column] != 0 {
             c1 = column;

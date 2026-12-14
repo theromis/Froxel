@@ -45,7 +45,7 @@ pub(super) fn apply_blend(session: &mut Session, params: &Value) -> Result<Value
 pub(crate) fn blend_writes(
     cells: &HashMap<Cell, u8>,
     params: &Value,
-) -> Result<(Vec<(i32, i32, i32, i32)>, Map<String, Value>), String> {
+) -> Result<(super::stone::Writes, Map<String, Value>), String> {
     let spec = blend_spec(params)?;
     let mode = fill_mode(params)?;
     let mirror = edit::mirror_arg(cells, params)?;

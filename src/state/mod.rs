@@ -940,6 +940,22 @@ mod op_args;
 mod organic;
 mod pick;
 mod pointer;
+
+/// Button transitions, motion and picking ray from one viewport update.
+pub(crate) struct PointerInput {
+    pub inside: bool,
+    pub primary_down: bool,
+    pub primary_pressed: bool,
+    pub primary_released: bool,
+    pub secondary_down: bool,
+    pub secondary_pressed: bool,
+    pub middle_down: bool,
+    pub middle_pressed: bool,
+    pub space: bool,
+    pub delta: glam::Vec2,
+    pub scroll: f32,
+    pub ray: Option<(Vec3, Vec3)>,
+}
 mod selection;
 mod silhouette;
 mod stone;

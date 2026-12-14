@@ -93,12 +93,12 @@ fn unmerged_row_keeps_one_quad_per_face() {
 
 #[test]
 fn unit_rectangle_matches_the_face_winding() {
-    for face in 0..6 {
+    for (face, quad) in QUADS.iter().enumerate() {
         let corners = quad_corners(face, (3, 4, 5), 1, 1);
         for (i, corner) in corners.iter().enumerate() {
-            assert_eq!(corner[0], 3 + QUADS[face][i][0] as i32);
-            assert_eq!(corner[1], 4 + QUADS[face][i][1] as i32);
-            assert_eq!(corner[2], 5 + QUADS[face][i][2] as i32);
+            assert_eq!(corner[0], 3 + quad[i][0] as i32);
+            assert_eq!(corner[1], 4 + quad[i][1] as i32);
+            assert_eq!(corner[2], 5 + quad[i][2] as i32);
         }
     }
 }
@@ -1199,8 +1199,8 @@ fn reference_split(quads: Vec<GreedyQuad>) -> Vec<GreedyQuad> {
     let limit = (quads.len() * 4).max(8);
     let mut quads = quads;
     for _ in 0..limit {
-        let mut on_plane: std::collections::BTreeMap<(usize, i32), Vec<([i32; 3], usize, u8)>> =
-            std::collections::BTreeMap::new();
+        type PlaneVertices = std::collections::BTreeMap<(usize, i32), Vec<([i32; 3], usize, u8)>>;
+        let mut on_plane: PlaneVertices = std::collections::BTreeMap::new();
         for quad in &quads {
             for corner in quad_corners(quad.face, quad.cell, quad.w, quad.h) {
                 for axis in 0..3 {

@@ -10,6 +10,7 @@
 //! sized from how long the last band took, so that one submission never runs
 //! long enough for a slow mobile GPU's driver to reset the device.
 
+type GuideBuffers = (Vec<[f32; 3]>, Vec<[f32; 3]>);
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{mpsc, Arc};
 use std::time::{Duration, Instant};
@@ -304,14 +305,9 @@ impl Tracer {
         let bind = bind_group(
             device,
             &layout,
-            &uniforms,
-            &materials,
-            &palette,
-            &voxels,
-            &lights,
-            &strands,
-            &pixels,
-            &adapt,
+            [
+                &uniforms, &materials, &palette, &voxels, &lights, &strands, &pixels, &adapt,
+            ],
             &linear_view,
         );
         let blit_bind = blit_group(device, &blit_layout, &linear_view);
@@ -658,7 +654,7 @@ impl Tracer {
         &self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
-    ) -> Result<(Vec<[f32; 3]>, Vec<[f32; 3]>), String> {
+    ) -> Result<GuideBuffers, String> {
         let pixels = self.read_pixels(device, queue)?;
         let count = (self.size[0] * self.size[1]) as usize;
         let mut albedo = Vec::with_capacity(count);
@@ -857,14 +853,16 @@ impl Tracer {
         self.bind = bind_group(
             device,
             &self.layout,
-            &self.uniforms,
-            &self.materials,
-            &self.palette,
-            &self.voxels,
-            &self.lights,
-            &self.strands,
-            &self.pixels,
-            &self.adapt,
+            [
+                &self.uniforms,
+                &self.materials,
+                &self.palette,
+                &self.voxels,
+                &self.lights,
+                &self.strands,
+                &self.pixels,
+                &self.adapt,
+            ],
             &self.linear_view,
         );
         self.blit_bind = blit_group(device, &self.blit_layout, &self.linear_view);
@@ -1347,14 +1345,7 @@ fn bind_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
 fn bind_group(
     device: &wgpu::Device,
     layout: &wgpu::BindGroupLayout,
-    uniforms: &wgpu::Buffer,
-    materials: &wgpu::Buffer,
-    palette: &wgpu::Buffer,
-    voxels: &wgpu::Buffer,
-    lights: &wgpu::Buffer,
-    strands: &wgpu::Buffer,
-    pixels: &wgpu::Buffer,
-    adapt: &wgpu::Buffer,
+    [uniforms, materials, palette, voxels, lights, strands, pixels, adapt]: [&wgpu::Buffer; 8],
     linear: &wgpu::TextureView,
 ) -> wgpu::BindGroup {
     device.create_bind_group(&wgpu::BindGroupDescriptor {

@@ -190,14 +190,14 @@ fn shell(
                 let mut p = [0usize; 3];
                 p[a] = i;
                 p[b] = j;
-                for k in 0..n[along] {
+                for (k, value) in line[..n[along]].iter_mut().enumerate() {
                     p[along] = k;
-                    line[k] = dist[index(p)];
+                    *value = dist[index(p)];
                 }
                 edt_1d(&line, &mut out_line);
-                for k in 0..n[along] {
+                for (k, &value) in out_line[..n[along]].iter().enumerate() {
                     p[along] = k;
-                    dist[index(p)] = out_line[k];
+                    dist[index(p)] = value;
                 }
             }
         }
@@ -538,17 +538,12 @@ fn tree_de(p: [f32; 3], depth: u32, wild: f32, trunk: f32, seed: u32) -> (f32, f
     let mut leaf = 1.0e10;
     fn walk(
         p: [f32; 3],
-        parent: [f32; 3],
-        dir: [f32; 3],
-        len: f32,
-        radius: f32,
+        (parent, dir): ([f32; 3], [f32; 3]),
+        (len, radius): (f32, f32),
         branch_seed: u32,
-        level: u32,
-        depth: u32,
-        tilt: f32,
-        wild: f32,
-        bark: &mut f32,
-        leaf: &mut f32,
+        (level, depth): (u32, u32),
+        (tilt, wild): (f32, f32),
+        (bark, leaf): (&mut f32, &mut f32),
     ) {
         if level > depth {
             return;
@@ -565,17 +560,12 @@ fn tree_de(p: [f32; 3], depth: u32, wild: f32, trunk: f32, seed: u32) -> (f32, f
                 *bark = bark.min(de);
                 walk(
                     p,
-                    tip,
-                    new_dir,
-                    new_len,
-                    r,
+                    (tip, new_dir),
+                    (new_len, r),
                     child_seed,
-                    level + 1,
-                    depth,
-                    tilt,
-                    wild,
-                    bark,
-                    leaf,
+                    (level + 1, depth),
+                    (tilt, wild),
+                    (bark, leaf),
                 );
             }
         }
@@ -583,17 +573,12 @@ fn tree_de(p: [f32; 3], depth: u32, wild: f32, trunk: f32, seed: u32) -> (f32, f
     if depth >= 1 {
         walk(
             p,
-            trunk_top,
-            [0.0, 1.0, 0.0],
-            BASE_LEN * LEN_FALL / LEN_FALL,
-            trunk,
+            (trunk_top, [0.0, 1.0, 0.0]),
+            (BASE_LEN * LEN_FALL / LEN_FALL, trunk),
             root,
-            1,
-            depth,
-            base_tilt,
-            wild,
-            &mut bark,
-            &mut leaf,
+            (1, depth),
+            (base_tilt, wild),
+            (&mut bark, &mut leaf),
         );
     }
     // The first grow_child multiplies length by the falloff, and the trunk

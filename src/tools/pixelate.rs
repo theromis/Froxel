@@ -698,7 +698,7 @@ fn pixelate_view(
     let mut locked = vec![false; cells.len()];
     let mut line_cells = 0;
     if let Some(f) = spec.features {
-        features = keep_features(src, grid, &mut cells, &mut locked, &f, centres, fx, fy);
+        features = keep_features(src, grid, &mut cells, &mut locked, &f, centres, [fx, fy]);
     }
     if let (Some(l), Some(s)) = (spec.lines, &strokes) {
         line_cells = keep_lines(
@@ -973,8 +973,7 @@ fn keep_features(
     locked: &mut [bool],
     f: &Features,
     centres: &[Lab],
-    fx: f64,
-    fy: f64,
+    [fx, fy]: [f64; 2],
 ) -> Vec<Feature> {
     let (w, h) = (src.w, src.h);
     let [cols, rows] = grid;

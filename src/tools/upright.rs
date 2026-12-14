@@ -188,7 +188,7 @@ pub fn upright(points: &[[f64; 3]], max_tilt: f64) -> Result<Upright, String> {
         }
     }
     let (spread, vectors) = eigen_symmetric(cov);
-    if !(spread[2] > 0.0) {
+    if spread[2].partial_cmp(&(0.0)) != Some(std::cmp::Ordering::Greater) {
         return Err("upright needs a mesh with extent".into());
     }
     let ratio = |a: f64, b: f64| (a.max(0.0) / b.max(1e-30)).sqrt();

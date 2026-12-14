@@ -766,13 +766,13 @@ pub(super) fn merged_quads_shaded(
     shade: Option<&dyn Fn(usize, Cell) -> [u8; 4]>,
     keep: Option<&dyn Fn(usize, Cell) -> bool>,
 ) -> Vec<GreedyQuad> {
-    let mut slices: BTreeMap<(u8, i32), BTreeMap<(i32, i32), (u8, [u8; 4])>> = BTreeMap::new();
+    type SliceCells = BTreeMap<(i32, i32), (u8, [u8; 4])>;
+    let mut slices: BTreeMap<(u8, i32), SliceCells> = BTreeMap::new();
     for (cell, slot) in cells {
         if *slot == 0 {
             continue;
         }
-        for face in 0..6 {
-            let offset = OFFSETS[face];
+        for (face, &offset) in OFFSETS.iter().enumerate() {
             let neighbor = (cell.0 + offset.0, cell.1 + offset.1, cell.2 + offset.2);
             if cells.contains_key(&neighbor) {
                 continue;
@@ -877,7 +877,8 @@ pub(super) fn split_junctions(quads: Vec<GreedyQuad>) -> Vec<GreedyQuad> {
         // line axis, line coordinate) to the coordinate along the line,
         // sorted. A quad then looks up only its own four edges, instead of
         // every corner on its plane.
-        let mut on_line: HashMap<(usize, i32, usize, i32), Vec<(i32, usize, u8)>> = HashMap::new();
+        type LineVertices = HashMap<(usize, i32, usize, i32), Vec<(i32, usize, u8)>>;
+        let mut on_line: LineVertices = HashMap::new();
         for quad in &quads {
             for corner in quad_corners(quad.face, quad.cell, quad.w, quad.h) {
                 for plane in 0..3 {
