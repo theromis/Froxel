@@ -60,9 +60,16 @@ rustPlatform.buildRustPackage {
     done
   '';
 
-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    wrapProgram $out/bin/froxel --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
-  '';
+  # Linux finds the libraries on LD_LIBRARY_PATH. macOS opens only
+  # Open Image Denoise, which src/denoise.rs takes from FROXEL_OIDN; a value
+  # the user sets wins.
+  postFixup =
+    lib.optionalString stdenv.hostPlatform.isLinux ''
+      wrapProgram $out/bin/froxel --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      wrapProgram $out/bin/froxel --set-default FROXEL_OIDN ${openimagedenoise}/lib/libOpenImageDenoise.2.dylib
+    '';
 
   meta = {
     description = "Voxel editor with a path tracer and an MCP server";
