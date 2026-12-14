@@ -334,6 +334,7 @@ fn main(
         Box::new(move |cc| {
             apply_theme(&cc.egui_ctx);
             Ok(Box::new(Shell {
+                recovery: state::recovery::Recovery::new(&session),
                 session,
                 cache: ViewCache::new(),
                 control,
@@ -385,6 +386,7 @@ fn window_icon() -> egui::IconData {
 }
 
 struct Shell {
+    recovery: state::recovery::Recovery,
     session: Session,
     cache: ViewCache,
     control: Option<ControlServer>,
@@ -487,8 +489,15 @@ impl eframe::App for Shell {
                 menu.poll(&mut self.session, ctx);
             }
         }
-        if ctx.input(|input| input.viewport().close_requested()) && !self.session.confirm_close() {
+        if ctx.input(|input| input.viewport().close_requested()) {
+            if self.session.confirm_close() {
+                self.recovery.clear();
+                return;
+            }
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+        }
+        if self.recovery.update(ui, &mut self.session) {
+            return;
         }
 
         let title = format!("Froxel — {}", self.session.document_label());

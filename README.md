@@ -99,6 +99,20 @@ left instead of the strip.
 
 <br clear="right">
 
+## Recover unsaved work
+
+While the editor runs, it checks for unsaved changes every 45 seconds.
+It writes up to three recent VOX copies in the recovery folder next to
+the recent-files list. A normal save, document switch or confirmed close
+retires the current copies. A running editor locks its copies.
+
+After an interruption, choose **Recover** to open a copy as an unsaved
+document, **Decide next launch** to keep it for later, or **Delete copy**
+and confirm to remove it. Save the recovered document under a new name.
+The original stays untouched. Recovery has the same size and content
+limits as a VOX save. It excludes undo history and preview poses.
+Changes since the last completed copy can be lost.
+
 ## Controls
 
 - **Right-drag** orbits. **Scroll** zooms. **Space-drag** or middle-drag pans.

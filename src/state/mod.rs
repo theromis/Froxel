@@ -939,6 +939,7 @@ mod objects;
 mod op_args;
 mod organic;
 mod pick;
+pub(crate) mod recovery;
 mod pointer;
 
 /// Button transitions, motion and picking ray from one viewport update.
@@ -1264,6 +1265,7 @@ pub struct Session {
     /// Document as last opened, saved, or created. Compared only when the
     /// window asks to close, so edits are not hashed every frame.
     clean: Option<Box<Snapshot>>,
+    saved_epoch: u64,
     /// A panel drag in progress: edits gather into one undo step until it ends.
     gesture: bool,
     undo: Vec<Snapshot>,

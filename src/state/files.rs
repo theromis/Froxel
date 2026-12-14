@@ -637,6 +637,7 @@ impl Session {
     }
 
     pub(super) fn mark_clean(&mut self) {
+        self.saved_epoch = self.saved_epoch.wrapping_add(1);
         let mut snapshot = self.snapshot();
         snapshot.pose.clear();
         self.clean = Some(Box::new(snapshot));

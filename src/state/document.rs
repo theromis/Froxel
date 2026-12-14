@@ -184,6 +184,7 @@ impl Session {
             palette_anchor: 36,
             pending: None,
             clean: None,
+            saved_epoch: 0,
             gesture: false,
             undo: Vec::new(),
             undo_pushed: 0,
