@@ -3242,3 +3242,55 @@ fn the_fill_polygon_panel_fills_its_outline_and_reads_one_from_the_selection() {
     assert_eq!(panel.points, "0 0\n6 0\n0 6");
     assert_eq!((panel.from, panel.to), (3, 4));
 }
+
+/// Run one size per process to measure peak RSS independently.
+#[test]
+#[ignore = "manual performance measurements"]
+fn document_benchmark() {
+    use std::time::Instant;
+    let n: i32 = std::env::var("FROXEL_BENCH_CELLS")
+        .unwrap_or_else(|_| "100000".into())
+        .parse()
+        .unwrap();
+    assert!((1..=5_000_000).contains(&n));
+    let side = (n as f64).cbrt().ceil() as i32;
+    let mut s = Session::new();
+    let cells: std::collections::HashMap<Cell, u8> = (0..n)
+        .map(|i| ((i % side, i / side % side, i / side / side), 1))
+        .collect();
+    s.objects[0].cells = cells.into();
+    s.mark_clean();
+    let start = Instant::now();
+    let bytes = s.vox_bytes().unwrap();
+    let encode = start.elapsed();
+    let start = Instant::now();
+    let mut copy = Session::new();
+    copy.import_bytes(&bytes).unwrap();
+    let decode = start.elapsed();
+    assert_eq!(copy.voxel_count(), n as usize);
+    drop(copy);
+    let start = Instant::now();
+    let mesh = crate::mesh::mesh_cells(&s.objects[0].cells, |_| [200; 3], |_| [0.; 2]);
+    let mesh_time = start.elapsed();
+    std::hint::black_box(mesh);
+    let steps = if n > 1_000_000 { 4 } else { 40 };
+    let start = Instant::now();
+    for i in 0..steps {
+        s.checkpoint();
+        s.objects[0].cells.insert((0, 0, 0), 2 + (i % 2) as u8);
+        s.commit();
+    }
+    let edit = start.elapsed() / steps;
+    let retained = s.undo.len();
+    let start = Instant::now();
+    for _ in 0..retained {
+        s.undo();
+    }
+    let undo = start.elapsed() / retained as u32;
+    let start = Instant::now();
+    for _ in 0..retained {
+        s.redo();
+    }
+    let redo = start.elapsed() / retained as u32;
+    println!("cells={n} encode={encode:?} decode={decode:?} mesh={mesh_time:?} edit={edit:?} undo={undo:?} redo={redo:?} retained={retained}");
+}
