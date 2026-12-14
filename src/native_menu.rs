@@ -159,7 +159,7 @@ impl NativeMenu {
             if let Some(rest) = id.strip_prefix("recent-") {
                 if let Ok(index) = rest.parse::<usize>() {
                     if let Some(path) = session.recent_paths().get(index).cloned() {
-                        session.load_path(&path);
+                        session.request_open(&path);
                     }
                     ctx.request_repaint();
                 }

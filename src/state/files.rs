@@ -67,7 +67,13 @@ impl Session {
         let Some(path) = dialog::pick_open("MagicaVoxel", &["vox"]) else {
             return;
         };
-        self.load_path(&path);
+        self.request_open(&path);
+    }
+
+    pub fn request_open(&mut self, path: &Path) {
+        if self.confirm_close() {
+            self.load_path(path);
+        }
     }
 
     pub fn load_path(&mut self, path: &Path) {
@@ -658,7 +664,11 @@ impl Session {
         if !self.has_unsaved_changes() {
             return true;
         }
-        match dialog::ask_close(&self.document_label()) {
+        self.resolve_close(dialog::ask_close(&self.document_label()))
+    }
+
+    fn resolve_close(&mut self, answer: CloseAnswer) -> bool {
+        match answer {
             CloseAnswer::Save => {
                 self.save();
                 !self.has_unsaved_changes()
@@ -1664,7 +1674,7 @@ impl Session {
                 .collect()
         });
         if let Some(path) = dropped.into_iter().next() {
-            self.load_path(&path);
+            self.request_open(&path);
         }
     }
 }
@@ -1739,4 +1749,20 @@ fn counts_status(reply: &serde_json::Value) -> String {
             export["triangles"], export["quads"]
         ),
     }
+}
+
+#[cfg(test)]
+#[test]
+fn replacement_requires_discard_or_successful_save() {
+    let mut session = Session::new();
+    session.mark_unsaved();
+    assert!(!session.resolve_close(CloseAnswer::Cancel));
+    let dir = tempfile::tempdir().unwrap();
+    session.path = Some(dir.path().to_owned());
+    assert!(!session.resolve_close(CloseAnswer::Save));
+    assert!(session.has_unsaved_changes());
+    assert!(session.resolve_close(CloseAnswer::DontSave));
+    session.path = Some(dir.path().join("saved.vox"));
+    assert!(session.resolve_close(CloseAnswer::Save));
+    assert!(!session.has_unsaved_changes());
 }

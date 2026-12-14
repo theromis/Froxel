@@ -197,7 +197,11 @@ impl Action {
 
     pub fn run(self, session: &mut Session, ctx: &egui::Context) {
         match self {
-            Action::New => session.new_document(),
+            Action::New => {
+                if session.confirm_close() {
+                    session.new_document();
+                }
+            }
             Action::Open => session.open_dialog(),
             Action::Save => session.save(),
             Action::SaveAs => session.save_as(),

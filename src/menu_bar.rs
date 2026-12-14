@@ -34,7 +34,7 @@ fn open_recent(ui: &mut egui::Ui, session: &mut Session) {
                 .unwrap_or_else(|| path.display().to_string());
             let response = ui.button(name).on_hover_text(path.display().to_string());
             if response.clicked() {
-                session.load_path(&path);
+                session.request_open(&path);
             }
         }
     });
