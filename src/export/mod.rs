@@ -1431,7 +1431,7 @@ pub fn export_with(session: &Session, path: &Path, options: &MeshExport) -> Resu
         return Err("Nothing to export.".into());
     }
     let bytes = encode(session, options)?;
-    std::fs::write(path, &bytes)
+    crate::state::storage::replace(path, &bytes)
         .map_err(|err| format!("Could not write {}: {err}", path.display()))?;
     Ok(quads)
 }

@@ -888,7 +888,7 @@ pub fn bake_scene(scene: &SceneBake, output: &Path) -> Result<Value, String> {
     let extras = json!({"instances": spans});
     let bytes = super::encode_scene(&built, &scene.bake, extras)?;
     crate::state::create_parent(output)?;
-    std::fs::write(output, &bytes)
+    crate::state::storage::replace(output, &bytes)
         .map_err(|err| format!("Could not write {}: {err}", output.display()))?;
     let grids: usize = sources.iter().map(|source| source.grid.bytes()).sum();
     Ok(json!({

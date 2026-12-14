@@ -1056,7 +1056,8 @@ pub fn encode_png(image: &Image, session: &Session) -> Result<Vec<u8>, String> {
 pub fn write_png(path: &std::path::Path, image: &Image, session: &Session) -> Result<(), String> {
     let bytes = encode_png(image, session)?;
     crate::state::create_parent(path)?;
-    std::fs::write(path, bytes).map_err(|err| format!("Could not write {}: {err}", path.display()))
+    crate::state::storage::replace(path, &bytes)
+        .map_err(|err| format!("Could not write {}: {err}", path.display()))
 }
 
 pub fn write_rgba_png(
@@ -1067,7 +1068,8 @@ pub fn write_rgba_png(
 ) -> Result<(), String> {
     let bytes = encode_rgba(width, height, rgba)?;
     crate::state::create_parent(path)?;
-    std::fs::write(path, bytes).map_err(|err| format!("Could not write {}: {err}", path.display()))
+    crate::state::storage::replace(path, &bytes)
+        .map_err(|err| format!("Could not write {}: {err}", path.display()))
 }
 
 pub(crate) fn tonemap_rgba(linear: &[[f32; 3]], aces_on: bool) -> Vec<u8> {

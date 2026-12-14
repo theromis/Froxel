@@ -1576,3 +1576,15 @@ fn bloom_glows_over_the_background_and_leaves_it_elsewhere() {
     // The grey block is under the threshold and adds nothing round itself.
     assert_eq!(px(&glowing, 4, 32), px(&plain, 4, 32));
 }
+
+#[test]
+fn exporting_png_replaces_only_the_requested_directory_entry() {
+    let dir = tempfile::tempdir().unwrap();
+    let output = dir.path().join("image.png");
+    let backup = dir.path().join("backup.png");
+    std::fs::write(&output, b"previous").unwrap();
+    std::fs::hard_link(&output, &backup).unwrap();
+    write_rgba_png(&output, 1, 1, &[255; 4]).unwrap();
+    assert_eq!(std::fs::read(backup).unwrap(), b"previous");
+    assert!(std::fs::read(output).unwrap().starts_with(b"\x89PNG"));
+}

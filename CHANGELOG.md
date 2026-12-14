@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- New, Open, recent files and dropped files now check for unsaved changes.
+  Cancelling a save or failing to write it keeps the current document open.
+- On phones and tablets, new models and edited examples get a suggested
+  unused name. Saving under an existing name asks for a different name.
+- GLB and PNG exports finish writing a temporary file before replacing
+  the destination, so an interrupted write leaves the previous file intact.
 - Android: the app is built for 32-bit ARM (armeabi-v7a) as well as arm64.
   Phones with a 64-bit CPU but a 32-bit Android, such as the Motorola Moto
   G(6), were listed as not compatible on Google Play. The Play bundle and the
