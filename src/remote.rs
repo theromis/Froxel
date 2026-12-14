@@ -3488,10 +3488,7 @@ fn one_slot(value: &Value) -> Result<crate::state::PaletteChange, String> {
         }
     };
     let key = alias(value, "motionAmount", "motion_amount")?;
-    let amount = match opt_f64(value, key)? {
-        None => None,
-        Some(number) => Some(number as f32),
-    };
+    let amount = opt_f64(value, key)?.map(|number| number as f32);
     let number = |key: &str| -> Result<Option<f32>, String> {
         Ok(opt_f64(value, key)?.map(|found| found as f32))
     };

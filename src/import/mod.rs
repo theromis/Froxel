@@ -1074,7 +1074,7 @@ fn inside_cells(
                 continue;
             }
             crossings.sort_by(f64::total_cmp);
-            for pair in crossings.chunks_exact(2) {
+            for pair in crossings.as_chunks::<2>().0 {
                 let first = ((pair[0] - 0.5).ceil() as i32 - low[axis]).max(0);
                 let last = ((pair[1] - 0.5).floor() as i32 - low[axis]).min(dims[axis] as i32 - 1);
                 for i in first..=last {

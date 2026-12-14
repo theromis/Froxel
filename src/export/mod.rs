@@ -1233,7 +1233,7 @@ fn push_f32s(out: &mut Vec<u8>, values: &[f32]) {
 }
 
 fn pad(buf: &mut Vec<u8>, fill: u8) {
-    while buf.len() % 4 != 0 {
+    while !buf.len().is_multiple_of(4) {
         buf.push(fill);
     }
 }
@@ -1457,7 +1457,7 @@ fn rgba_png(width: u32, height: u32, pixels: &[u8]) -> Result<Vec<u8>, String> {
         .write_header()
         .map_err(|err| format!("texture image: {err}"))?;
     writer
-        .write_image_data(&pixels)
+        .write_image_data(pixels)
         .map_err(|err| format!("texture image: {err}"))?;
     writer
         .finish()

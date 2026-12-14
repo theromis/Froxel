@@ -642,7 +642,7 @@ pub(crate) fn place_models(
                         (file_dims[0], file_dims[1], file_dims[2])
                     },
                     hidden,
-                    file: (trn >= 0).then(|| FileLink {
+                    file: (trn >= 0).then_some(FileLink {
                         trn,
                         model: model_id,
                         parent_rot,

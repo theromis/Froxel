@@ -1839,9 +1839,7 @@ pub fn optimize_with(
         }
     }
     let mut semantic = None;
-    if let (Some(sem), Some(scorer), Some(start)) =
-        (spec.semantic, scorer.as_deref_mut(), semantic_start)
-    {
+    if let (Some(sem), Some(scorer), Some(start)) = (spec.semantic, scorer, semantic_start) {
         let (mut means, mut patches) = solver.semantic_score(scorer)?;
         let mut report = SemanticReport {
             scorer: scorer.name(),

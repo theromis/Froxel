@@ -278,7 +278,7 @@ pub fn show(
     if session.motion_preview {
         ctx.request_repaint();
     }
-    if matches!(session.hover, Some(_))
+    if session.hover.is_some()
         && matches!(
             session.tool,
             Tool::Brush | Tool::Marquee | Tool::BoxSelect | Tool::FloodSelect

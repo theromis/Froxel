@@ -919,7 +919,7 @@ impl PartsPanel {
                         })
                     })
                     .collect::<Result<_, _>>()?;
-                if numbers.is_empty() || numbers.len() % 3 != 0 {
+                if numbers.is_empty() || !numbers.len().is_multiple_of(3) {
                     return Err(format!(
                         "Split parts: line {} is name x y z [x y z ...], name bone=NAME, or name marker=NAME",
                         n + 1
@@ -1058,7 +1058,7 @@ impl Session {
             self.commit();
             self.checkpoint();
             let object = &mut self.objects[index];
-            *object.cells = cells.clone().into();
+            *object.cells = cells.clone();
             object.translation = (0, 0, 0);
             object.box_min = (0, 0, 0);
             object.dims = (0, 0, 0);

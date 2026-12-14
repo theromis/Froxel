@@ -952,7 +952,7 @@ fn append_instance(
         any_motion,
     );
     let first = (built.positions.len() / 3) as u32;
-    for corner in own.positions.chunks_exact(3) {
+    for corner in own.positions.as_chunks::<3>().0 {
         let local = [
             f64::from(corner[0]),
             f64::from(corner[1]),
@@ -965,7 +965,7 @@ fn append_instance(
             built.positions.push(point[axis]);
         }
     }
-    for normal in own.normals.chunks_exact(3) {
+    for normal in own.normals.as_chunks::<3>().0 {
         let local = [
             f64::from(normal[0]),
             f64::from(normal[1]),
@@ -980,7 +980,7 @@ fn append_instance(
         built.motion.extend_from_slice(&own.motion);
     } else {
         let sway = place.sway as f32;
-        for pair in own.motion.chunks_exact(2) {
+        for pair in own.motion.as_chunks::<2>().0 {
             built.motion.extend_from_slice(&[pair[0] * sway, pair[1]]);
         }
     }

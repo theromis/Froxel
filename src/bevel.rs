@@ -292,7 +292,7 @@ pub fn cell_polys(
                                 continue;
                             }
                             let corner = normal * 0.5 + unit(p) * (0.5 * sp) + unit(q) * (0.5 * sq);
-                            let mut tri = vec![
+                            let mut tri = [
                                 corner,
                                 corner - unit(p) * (sp * size),
                                 corner - unit(q) * (sq * size),

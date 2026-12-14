@@ -118,7 +118,7 @@ fn clips_round_trip_through_the_mvan_body() {
             ],
         }],
     };
-    let body = encode_clips(&[clip.clone()]).unwrap().unwrap();
+    let body = encode_clips(std::slice::from_ref(&clip)).unwrap().unwrap();
     assert_eq!(decode_clips(&body).unwrap(), vec![clip]);
     assert!(encode_clips(&[]).unwrap().is_none());
 }
@@ -130,7 +130,8 @@ fn a_version_1_mvan_body_reads_every_key_with_its_translation() {
     for word in [1u32, 1] {
         body.extend_from_slice(&word.to_le_bytes());
     }
-    for text in ["wave"] {
+    {
+        let text = "wave";
         body.extend_from_slice(&(text.len() as u32).to_le_bytes());
         body.extend_from_slice(text.as_bytes());
     }

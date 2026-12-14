@@ -244,7 +244,7 @@ pub fn decal(
         .height
         .unwrap_or_else(|| width * f64::from(spec.mask.height) / f64::from(spec.mask.width.max(1)));
     for (what, n) in [("width", width), ("height", height)] {
-        if !(n >= 1.0 && n <= MAX_DECAL_SIZE) {
+        if !(1.0..=MAX_DECAL_SIZE).contains(&n) {
             return Err(format!(
                 "the decal's {what} must be 1..={MAX_DECAL_SIZE} cells, not {n:.2}"
             ));

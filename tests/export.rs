@@ -990,7 +990,7 @@ fn occlusion_adds_a_grey_color_to_the_texture_and_darkens_vertex_colors() {
 
     let built = build_with(&session, &ao_export(1.0, 0));
     assert!(built.shade.iter().any(|shade| *shade < 1.0));
-    assert!(built.shade.iter().any(|shade| *shade == 1.0));
+    assert!(built.shade.contains(&1.0));
     let mut colors = ao_export(1.0, 0);
     colors.vertex_colors = true;
     let lit = build_with(

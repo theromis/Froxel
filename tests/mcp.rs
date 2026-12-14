@@ -577,7 +577,7 @@ fn set_pose_is_undoable_and_render_pose_does_not_stick() {
     let bind = head.session.skeleton.bones[1].rotation;
     head.ok(
         "set_pose",
-        json!({"pose": {"arm": [0.0, 0.0, 0.70710678, 0.70710678]}}),
+        json!({"pose": {"arm": [0.0, 0.0, std::f64::consts::FRAC_1_SQRT_2, std::f64::consts::FRAC_1_SQRT_2]}}),
     );
     assert_eq!(head.session.skeleton.bones[1].rotation, bind);
     assert!(head.session.pose.contains_key("arm"));
@@ -586,7 +586,7 @@ fn set_pose_is_undoable_and_render_pose_does_not_stick() {
     assert_eq!(head.session.skeleton.bones[1].rotation, bind);
     head.ok(
         "set_pose",
-        json!({"pose": {"root": [0.0, 0.0, 0.70710678, 0.70710678]}}),
+        json!({"pose": {"root": [0.0, 0.0, std::f64::consts::FRAC_1_SQRT_2, std::f64::consts::FRAC_1_SQRT_2]}}),
     );
     let window = head.session.pose.clone();
     head.session.objects[0].cells.insert((0, 0, 0), 4);
@@ -603,7 +603,7 @@ fn set_pose_is_undoable_and_render_pose_does_not_stick() {
             "samples": 1,
             "bounces": 0,
             "denoise": false,
-            "pose": {"arm": [0.0, 0.0, 0.70710678, 0.70710678]}
+            "pose": {"arm": [0.0, 0.0, std::f64::consts::FRAC_1_SQRT_2, std::f64::consts::FRAC_1_SQRT_2]}
         }),
     );
     assert_eq!(head.session.pose, window);

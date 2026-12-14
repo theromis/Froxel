@@ -524,7 +524,7 @@ pub(super) fn nishita_sky(view: Vec3, sun: Vec3, sun_irradiance: [f32; 3]) -> [f
     let sun_irr = sun_irradiance;
     let cos_theta = view.dot(sun);
     let cos2 = cos_theta * cos_theta;
-    const INV_PI: f32 = 0.318_309_886_18;
+    const INV_PI: f32 = std::f32::consts::FRAC_1_PI;
     let phase_r = (3.0 / 16.0) * INV_PI * (1.0 + cos2);
     let g2 = MIE_G * MIE_G;
     let phase_m = (3.0 * 0.125 * INV_PI) * (1.0 - g2) * (1.0 + cos2)

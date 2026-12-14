@@ -543,7 +543,7 @@ fn a_gltf_accessor_with_an_enormous_count_is_refused_before_allocating() {
         "accessors":[{"componentType":5126,"type":"VEC3","count":1000000000000}]}"#;
     let path = std::env::temp_dir().join(format!("froxel-{}-huge.gltf", std::process::id()));
     std::fs::write(&path, doc).unwrap();
-    let err = load(&path).err().expect("refused");
+    let err = load(&path).expect_err("refused");
     std::fs::remove_file(&path).ok();
     assert!(err.contains("rows"), "{err}");
 }

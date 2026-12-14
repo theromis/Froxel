@@ -554,7 +554,7 @@ fn add_primitive(
     let corner = |i: u32| base + i;
     match mode {
         4 => {
-            for tri in indices.chunks_exact(3) {
+            for tri in indices.as_chunks::<3>().0 {
                 mesh.push_triangle([corner(tri[0]), corner(tri[1]), corner(tri[2])], material)?;
             }
         }

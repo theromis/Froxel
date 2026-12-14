@@ -60,7 +60,7 @@ impl Occlusion {
     /// open cells farther out, up to `ao_radius`.
     pub(super) fn shade(&self, corner: [i32; 3], face: usize) -> u8 {
         let (normal, u_axis, v_axis) = face_axes(face);
-        let layer = if face % 2 == 0 {
+        let layer = if face.is_multiple_of(2) {
             corner[normal]
         } else {
             corner[normal] - 1
@@ -102,7 +102,7 @@ impl Occlusion {
     pub(super) fn corners(&self, face: usize, cell: Cell) -> [u8; 4] {
         let (normal, u_axis, v_axis) = face_axes(face);
         let mut base = [cell.0, cell.1, cell.2];
-        if face % 2 == 0 {
+        if face.is_multiple_of(2) {
             base[normal] += 1;
         }
         let at = |du: i32, dv: i32| {
@@ -119,7 +119,7 @@ impl Occlusion {
 /// that touch the corner (the corner term has those).
 fn kernel(face: usize, radius: i32) -> Vec<(Cell, f32)> {
     let (normal, _, _) = face_axes(face);
-    let sign = if face % 2 == 0 { 1.0 } else { -1.0 };
+    let sign = if face.is_multiple_of(2) { 1.0 } else { -1.0 };
     let reach = radius as f32;
     let mut out = Vec::new();
     for x in -radius..radius {

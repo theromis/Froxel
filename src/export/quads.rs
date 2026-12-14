@@ -857,7 +857,7 @@ pub(super) fn quad_corners(face: usize, cell: Cell, w: i32, h: i32) -> [[i32; 3]
 pub(super) fn split_origin(quad: &GreedyQuad) -> [i32; 3] {
     let (normal, _, _) = face_axes(quad.face);
     let mut origin = [quad.cell.0, quad.cell.1, quad.cell.2];
-    if quad.face % 2 == 0 {
+    if quad.face.is_multiple_of(2) {
         origin[normal] += 1;
     }
     origin

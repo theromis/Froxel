@@ -258,7 +258,7 @@ fn colour(spec: &BlendSpec, prepared: &[Prepared], distances: &[f64], cell: Cell
             .filter(|&(_, slot)| slot != first)
             .min_by(|a, b| a.0.total_cmp(&b.0))
     });
-    let last = unions().filter(|&(d, _)| d <= 1.0e-9).last().map(|u| u.1);
+    let last = unions().rfind(|&(d, _)| d <= 1.0e-9).map(|u| u.1);
     let mut slot = match spec.colors {
         BlendColors::Last => last.or(best.map(|b| b.1)),
         BlendColors::Nearest => {

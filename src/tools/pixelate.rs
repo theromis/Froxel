@@ -440,7 +440,7 @@ pub fn pixelate(
                 continue;
             };
             n += 1;
-            if n % stride != 0 {
+            if !n.is_multiple_of(stride) {
                 continue;
             }
             if dist[i] > FRINGE {

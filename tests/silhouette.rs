@@ -62,7 +62,7 @@ fn a_key_colour_and_alpha_cut_the_mask() {
     assert_eq!((cropped.width, cropped.height, cropped.count()), (3, 3, 6));
     assert!(mask_from_rgba(4, 4, &rgba, Some([2, 2, 3, 3]), Background::default()).is_err());
     // Alpha: half the image transparent.
-    for (i, px) in rgba.chunks_exact_mut(4).enumerate() {
+    for (i, px) in rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
         px[3] = if i % 4 < 2 { 0 } else { 255 };
     }
     let alpha = mask_from_rgba(4, 4, &rgba, None, Background::default()).unwrap();
@@ -384,7 +384,9 @@ fn a_wider_concept_shows_what_is_missing() {
     let image = crate::sheet::read_png(&out).unwrap();
     let missing_pixels = image
         .rgba
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .filter(|px| px[0] > 140 && px[1] < 80 && px[2] > 90)
         .count();
     assert!(missing_pixels > 200, "{missing_pixels}");
@@ -919,10 +921,7 @@ fn fitting_fills_a_missing_column_and_recolours_from_the_palette() {
     );
     assert_eq!(reply["added"], 6, "{reply}");
     assert_eq!(reply["removed"], 0, "{reply}");
-    assert_eq!(
-        reply["views"][2]["before"]["missing"].as_f64().unwrap() > 0.0,
-        true
-    );
+    assert!(reply["views"][2]["before"]["missing"].as_f64().unwrap() > 0.0);
     assert_eq!(reply["views"][2]["after"]["iou"], 1.0);
     assert_eq!(reply["views"][2]["after"]["colorError"], 0.0);
     let cells = &session.active().cells;

@@ -252,7 +252,13 @@ pub fn compare(
         },
     )?;
     let (w, h) = (preview.width, preview.height);
-    let model: Vec<bool> = frame.rgba.chunks_exact(4).map(|px| px[3] >= 128).collect();
+    let model: Vec<bool> = frame
+        .rgba
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .map(|px| px[3] >= 128)
+        .collect();
     if !model.contains(&true) {
         return Err("the model covers no pixel of the image".into());
     }
@@ -260,7 +266,7 @@ pub fn compare(
     let concept_out = placed(concept, w, h, scale, offset);
     let (c, m, both) = counts(&concept_out, &model);
     let mut rgba = Vec::with_capacity((w * h * 4) as usize);
-    for (i, px) in frame.rgba.chunks_exact(4).enumerate() {
+    for (i, px) in frame.rgba.as_chunks::<4>().0.iter().enumerate() {
         let a = f32::from(px[3]) / 255.0;
         let bg = background;
         let mut rgb = [0, 1, 2].map(|k| {

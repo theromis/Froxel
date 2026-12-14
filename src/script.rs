@@ -1352,7 +1352,7 @@ impl Session {
             match key {
                 BuiltKey::Index(target) => {
                     if target < self.objects.len() {
-                        *self.objects[target].cells = cells.into();
+                        *self.objects[target].cells = cells;
                         if let Some(list) = run_strands {
                             self.objects[target].strands = list;
                         }
@@ -1364,7 +1364,7 @@ impl Session {
                 BuiltKey::Name(name) => {
                     if let Some(found) = self.objects.iter().position(|object| object.name == name)
                     {
-                        *self.objects[found].cells = cells.into();
+                        *self.objects[found].cells = cells;
                         if let Some(list) = run_strands {
                             self.objects[found].strands = list;
                         }

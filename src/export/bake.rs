@@ -243,7 +243,7 @@ impl Grid {
             max = [-1; 3];
         }
         let size = [0, 1, 2].map(|axis| max[axis] - min[axis] + 1);
-        let top = size.map(|cells| ((cells as usize) + 15) / 16);
+        let top = size.map(|cells| (cells as usize).div_ceil(16));
         let mut grid = Grid {
             min,
             size,
@@ -574,7 +574,7 @@ pub(super) fn cell_patch(face: usize, cell: Cell) -> Patch {
     let (normal, u_axis, v_axis) = face_axes(face);
     let mut corner = [f64::from(cell.0), f64::from(cell.1), f64::from(cell.2)];
     let mut out = [0.0; 3];
-    if face % 2 == 0 {
+    if face.is_multiple_of(2) {
         corner[normal] += 1.0;
         out[normal] = 1.0;
     } else {

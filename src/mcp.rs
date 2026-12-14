@@ -596,7 +596,7 @@ fn batch_arguments(name: &str, args: &Value) -> Result<(), String> {
     }
     let tools = tools();
     for (index, item) in remote::batch_items(args)?.iter().enumerate() {
-        known_arguments_in(&tools, item.tool, item.arguments)
+        known_arguments_in(tools, item.tool, item.arguments)
             .map_err(|err| format!("batch item {index} ({}): {err}", item.tool))?;
     }
     Ok(())

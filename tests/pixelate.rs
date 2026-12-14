@@ -388,10 +388,7 @@ fn the_outline_along_the_silhouette_is_kept_only_with_outline() {
         "{:?}",
         ringed.views[0].rows()
     );
-    assert_eq!(
-        cells_of(&ringed, 0, ORANGE),
-        36 - (28 - cells_of(&ringed, 0, DARK)).min(0)
-    );
+    assert_eq!(cells_of(&ringed, 0, ORANGE), 36);
 }
 
 #[test]

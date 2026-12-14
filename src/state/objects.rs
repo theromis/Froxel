@@ -619,15 +619,12 @@ impl Session {
             {
                 return Err(format!("bone `{new_name}` already exists"));
             }
-            let parent = match &bone.parent {
-                Some(parent) => Some(
-                    renamed
-                        .get(parent)
-                        .cloned()
-                        .unwrap_or_else(|| parent.clone()),
-                ),
-                None => None,
-            };
+            let parent = bone.parent.as_ref().map(|parent| {
+                renamed
+                    .get(parent)
+                    .cloned()
+                    .unwrap_or_else(|| parent.clone())
+            });
             let mut pivot = bone.pivot;
             pivot[axis] = -pivot[axis];
             let rotation = crate::rig::mirror_rotation(bone.rotation, axis);

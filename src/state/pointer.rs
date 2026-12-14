@@ -410,7 +410,7 @@ impl Session {
                         };
                         let mut cursor = cell;
                         for _ in 0..64 {
-                            if seeds.iter().any(|seed| *seed == cursor) {
+                            if seeds.contains(&cursor) {
                                 break;
                             }
                             cursor = crate::tools::add(cursor, back);

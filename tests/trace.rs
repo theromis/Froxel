@@ -315,7 +315,7 @@ fn md5(message: &[u8]) -> String {
     let mut b0 = 0xefcdab89u32;
     let mut c0 = 0x98badcfeu32;
     let mut d0 = 0x10325476u32;
-    for chunk in padded.chunks_exact(64) {
+    for chunk in padded.as_chunks::<64>().0 {
         let mut words = [0u32; 16];
         for (index, word) in words.iter_mut().enumerate() {
             *word = u32::from_le_bytes(chunk[index * 4..index * 4 + 4].try_into().unwrap());

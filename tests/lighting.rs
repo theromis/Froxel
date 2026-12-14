@@ -168,7 +168,7 @@ fn a_lut_is_trilinear_and_takes_either_slice_layout() {
     let b = Lut::from_rgba(5, 25, &stacked).unwrap();
     assert_eq!(a.apply([255, 0, 128]), b.apply([255, 0, 128]));
     assert_eq!(a.apply([255, 255, 255]), [255, 255, 127]);
-    assert!(Lut::from_rgba(10, 4, &vec![0; 160]).is_err());
+    assert!(Lut::from_rgba(10, 4, &[0; 160]).is_err());
 }
 
 /// A 4×4×4 block of one colour.

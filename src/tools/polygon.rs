@@ -109,7 +109,7 @@ pub fn polygon_cells(spec: &PolygonSpec) -> Result<Vec<Cell>, String> {
             }
         }
         crossings.sort_by(f64::total_cmp);
-        for pair in crossings.chunks_exact(2) {
+        for pair in crossings.as_chunks::<2>().0 {
             let start = (pair[0] - EPS).ceil() as i32;
             let end = (pair[1] + EPS).floor() as i32;
             for u in start..=end {

@@ -461,7 +461,7 @@ pub fn render(session: &Session, preview: &Preview) -> Result<Frame, String> {
     let mut color = vec![[0f32; 3]; (sw * sh) as usize];
     let mut triangles = 0;
     for (mesh, _) in &meshes {
-        for tri in mesh.indices.chunks_exact(3) {
+        for tri in mesh.indices.as_chunks::<3>().0 {
             let verts = [tri[0], tri[1], tri[2]].map(|i| &mesh.verts[i as usize]);
             let projected = [
                 camera.project(Vec3::from_array(verts[0].pos)),
@@ -575,7 +575,7 @@ fn grouped(n: usize) -> String {
     let digits = n.to_string();
     let mut out = String::new();
     for (i, c) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(c);

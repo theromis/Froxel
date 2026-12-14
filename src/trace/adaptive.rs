@@ -40,7 +40,7 @@ impl Adaptive {
 
     /// Whether the check runs once `traced` samples are in, of `cap`.
     pub fn checks_at(&self, traced: u32, cap: u32) -> bool {
-        traced % STEP == 0 && traced >= self.min_samples && traced < cap
+        traced.is_multiple_of(STEP) && traced >= self.min_samples && traced < cap
     }
 }
 

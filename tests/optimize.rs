@@ -160,7 +160,7 @@ fn a_missing_ray_gains_a_cell_that_touches_the_body() {
     };
     let done = optimize_to_views(&cells, &spec, &mut shades()).unwrap();
     assert_eq!(done.added, 1, "{done:?}");
-    assert_eq!(done.views[0].before.iou() < 1.0, true);
+    assert!(done.views[0].before.iou() < 1.0);
     assert_eq!(done.views[0].after.iou(), 1.0);
     let after = applied(&cells, &done.writes);
     assert_eq!(after.len(), cells.len() + 1);

@@ -201,7 +201,7 @@ fn every_schema_default_is_the_one_its_description_states() {
                     .parse::<f64>()
                     .is_ok_and(|text| (text - number.as_f64().unwrap()).abs() < 1e-9),
                 Value::String(text) => stated == *text,
-                _ => stated == default.to_string(),
+                _ => stated == *default,
             };
             assert!(
                 same,

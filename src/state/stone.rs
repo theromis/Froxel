@@ -727,7 +727,7 @@ pub(super) fn rows(
     what: &str,
     sizes: std::ops::RangeInclusive<usize>,
 ) -> Result<Vec<Vec<f64>>, String> {
-    text.split(|c| c == ';' || c == '\n')
+    text.split([';', '\n'])
         .map(str::trim)
         .filter(|row| !row.is_empty())
         .map(|row| {

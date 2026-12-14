@@ -471,9 +471,10 @@ fn the_camera_up_vector_is_continuous_through_both_poles() {
     );
     // An orbit from pole to pole never rolls the screen by a jump.
     for yaw in [-2.0f32, -1.0, 0.0, 0.7, 2.5] {
-        let mut last = basis(yaw, -1.5707);
+        let limit = std::f32::consts::FRAC_PI_2 - 0.0001;
+        let mut last = basis(yaw, -limit);
         for step in 1..=2000 {
-            let pitch = -1.5707 + 3.1414 * step as f32 / 2000.0;
+            let pitch = -limit + 2.0 * limit * step as f32 / 2000.0;
             let (right, up) = basis(yaw, pitch);
             assert!(right.is_finite() && up.is_finite());
             assert!((up.length() - 1.0).abs() < 1e-4);

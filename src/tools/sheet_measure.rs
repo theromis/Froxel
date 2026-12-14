@@ -745,7 +745,9 @@ fn count_parts(mask: &Mask, view: &SheetView, spec: &PartsSpec, name: String) ->
 
 /// Brightness (Rec. 601) of each pixel of an RGBA image.
 pub fn luma_of(rgba: &[u8]) -> Vec<f32> {
-    rgba.chunks_exact(4)
+    rgba.as_chunks::<4>()
+        .0
+        .iter()
         .map(|p| 0.299 * p[0] as f32 + 0.587 * p[1] as f32 + 0.114 * p[2] as f32)
         .collect()
 }
