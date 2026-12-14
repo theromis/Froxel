@@ -15,7 +15,7 @@
   libXi,
   libXrandr,
   fontconfig,
-  oidn,
+  openimagedenoise,
 }:
 
 let
@@ -24,7 +24,7 @@ let
   # Wayland, X11, Vulkan, fontconfig, and Open Image Denoise (the render
   # denoiser, src/denoise.rs) are opened at run time.
   runtimeLibs = [
-    oidn
+    openimagedenoise
     vulkan-loader
     wayland
     libxkbcommon

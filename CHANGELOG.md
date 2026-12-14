@@ -26,6 +26,10 @@
   another request is refused (theromis/Froxel#5).
 - A regression test checks that moving an object rebuilds every chunk of
   its viewport mesh; the move itself was fixed in 0.4.1 (theromis/Froxel#5).
+- Nix: `nix build` and `nix run github:theromis/Froxel` evaluate again. The
+  package asked for an `oidn` argument, which nixpkgs does not have; it now
+  takes `openimagedenoise`, in the flake and in the nixpkgs recipe alike
+  (theromis/Froxel#6).
 
 ### Changed
 
