@@ -31,6 +31,9 @@
   takes `openimagedenoise`, in the flake and in the nixpkgs recipe alike
   (theromis/Froxel#6). The flake now pins nixpkgs in `flake.lock`, and CI
   builds it on x86_64 and aarch64 Linux and on Apple silicon macOS.
+- Nix on macOS: the Render denoiser uses Open Image Denoise. The wrapper
+  set the library path on Linux only, so the macOS build fell back to the
+  edge filter; it now points `FROXEL_OIDN` at nixpkgs' `openimagedenoise`.
 
 ### Changed
 

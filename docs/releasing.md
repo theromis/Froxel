@@ -104,7 +104,9 @@ archive as an `oidn` module (its URL and digest must follow
 `tools/fetch_oidn.py`), and for aarch64 the `ispc`, `onetbb`, and
 `oidn-source` modules build what `tools/build_oidn.py` builds, from the same
 URLs and digests (`tests/denoise.rs` checks both; about 45 s on Flathub's
-SDK). Nix depends on nixpkgs' `openimagedenoise`, loaded by name.
+SDK). Nix depends on nixpkgs' `openimagedenoise`: its wrapper puts the
+library on `LD_LIBRARY_PATH` on Linux and sets `FROXEL_OIDN` (unless the
+user has) to its dylib on macOS; `nix.yml` runs `tools/check_oidn.py` on both.
 
 For Android, `tools/build_oidn.py --platform android-arm64` and
 `android-armv7` cross-compile the same sources with the NDK (the release
