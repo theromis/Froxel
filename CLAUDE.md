@@ -216,6 +216,10 @@ python3 tests/bridge_protocol.py
 cargo build && python3 tests/bridge_live.py
 ```
 
+`python3 tests/sprites_godot.py` (after `cargo build`, with `GODOT_PATH`;
+it skips without it) imports an `export_sprites` sheet into Godot and checks
+its alpha, frame order, pivot, alignment, and clip timing.
+
 `python3 tests/mcp_reload.py` (after `cargo build`) reloads a running
 `froxel mcp` by the tool and by `--watch` and checks the document and the
 `tools/list_changed` notification survive.

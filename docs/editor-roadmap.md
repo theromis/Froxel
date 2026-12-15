@@ -138,12 +138,18 @@ tools/asset_library.py consistent where they measure the same property.
   change or Cancel stops it and keeps the last sheet. MCP `export_sprites`
   writes the same sheet. Tests: tests/sprites.rs, tests/sprite_studio.rs;
   guide: [sprites](sprites.md).
-- [ ] **Start here.** Export PNG sheets and frame metadata. Verify alpha, frame order,
-  timing, pivots and alignment in Godot and Unity sample imports.
+- [x] PNG sheets and frame metadata (2026-12-15). `Sheet::write` writes the
+  PNG and Aseprite-style JSON through temporary files. tests/sprites_godot.py
+  imports a rigged sheet (rest row and an 8 fps clip, 4 directions) into a
+  headless Godot project and checks the imported texture's size and alpha,
+  Sprite2D grid order against the metadata, the documented pivot offset,
+  the same lowest row per direction, and the clip tags' play length; it
+  passes on Godot 4.5.1 and 4.8. Not verified in Unity: no Unity editor on
+  this machine. docs/sprites.md gives the Unity grid slice and pivot.
 
 ## 5. Large scenes
 
-- [ ] Record repeatable baselines for dense and sparse scenes, many objects
+- [ ] **Start here.** Record repeatable baselines for dense and sparse scenes, many objects
   and long brush strokes. Track frame times, peak memory, Undo cost,
   mesh rebuilds and preview latency. Include mobile measurements where
   devices are available. Record machine and scene details with results.
