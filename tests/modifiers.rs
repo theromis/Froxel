@@ -460,3 +460,128 @@ fn a_spread_stack_says_which_modifier_and_what_to_change() {
     assert!(error.starts_with("Smooth (modifier 3 of 3)"), "{error}");
     assert!(error.contains("put Smooth before Array"), "{error}");
 }
+
+/// Wait for the session's job to land, as the window's frames would.
+fn settle(doc: &mut Session) {
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while doc.poll_modifier_job() {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "the job never finished"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(2));
+    }
+}
+
+fn box_doc() -> Session {
+    let mut doc = Session::new();
+    doc.replace_empty();
+    doc.objects[0].cells = (0..6)
+        .flat_map(|x| (0..4).flat_map(move |y| (0..3).map(move |z| ((x, y, z), 2u8))))
+        .collect::<HashMap<_, _>>()
+        .into();
+    doc.add_modifier_stack(0).unwrap();
+    doc
+}
+
+/// A window edit runs on a worker and lands as `edit_modifiers` would: the
+/// same voxels, one undo step; edits made while it runs build on it.
+#[test]
+fn a_worker_edit_lands_like_a_direct_one() {
+    let push = |op: Op| {
+        move |stack: &mut Stack| {
+            stack.modifiers.push(Modifier { op, enabled: true });
+            Ok(())
+        }
+    };
+    let mirror = Op::Mirror { axis: 0, at: None };
+    let recolor = Op::Recolor { from: 2, to: 7 };
+    let mut direct = box_doc();
+    direct.edit_modifiers(0, push(mirror)).unwrap();
+    direct.edit_modifiers(0, push(recolor)).unwrap();
+
+    let mut doc = box_doc();
+    doc.start_modifier_edit(0, push(mirror)).unwrap();
+    // Before the first lands, the second builds on its stack.
+    doc.start_modifier_edit(0, push(recolor)).unwrap();
+    assert_eq!(doc.modifier_job().unwrap().1.modifiers.len(), 2);
+    settle(&mut doc);
+    assert_eq!(*doc.objects[0].cells, *direct.objects[0].cells);
+    assert!(!doc.modifiers_edited(0));
+    doc.undo();
+    assert!(doc.objects[0]
+        .modifiers
+        .as_ref()
+        .unwrap()
+        .modifiers
+        .is_empty());
+}
+
+/// Cancel, Undo, or a hand edit while a change runs leaves the document as
+/// it is: the result never lands on voxels it was not made from.
+#[test]
+fn a_stale_or_cancelled_worker_edit_does_not_land() {
+    let push = |stack: &mut Stack| {
+        stack.modifiers.push(Modifier {
+            op: Op::Recolor { from: 2, to: 9 },
+            enabled: true,
+        });
+        Ok(())
+    };
+    let mut doc = box_doc();
+    let before = doc.objects[0].cells.clone();
+    doc.start_modifier_edit(0, push).unwrap();
+    doc.cancel_modifier_job();
+    assert!(!doc.poll_modifier_job());
+    assert!(doc.objects[0].cells.same(&before));
+
+    doc.start_modifier_edit(0, push).unwrap();
+    doc.objects[0].cells.insert((40, 0, 0), 3);
+    let edited = doc.objects[0].cells.clone();
+    settle(&mut doc);
+    assert!(doc.objects[0].cells.same(&edited));
+    assert!(doc.status.contains("changed while the modifiers ran"));
+}
+
+/// A stack that takes a while stops soon after it is cancelled: well
+/// before it would have finished.
+#[test]
+fn cancelling_stops_a_long_stack_between_copies() {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let source: HashMap<Cell, u8> = (0..100)
+        .flat_map(|x| (0..100).flat_map(move |y| (0..20).map(move |z| ((x, y, z), 2u8))))
+        .collect();
+    let mut stack = line_stack(
+        1,
+        vec![Op::Array {
+            count: 64,
+            offset: [0, 0, 1],
+        }],
+    );
+    stack.source = source.into();
+    let started = std::time::Instant::now();
+    stack.evaluate((0, 0, 0)).unwrap();
+    let full = started.elapsed();
+
+    let cancel = std::sync::Arc::new(AtomicBool::new(false));
+    let flag = cancel.clone();
+    let work = stack.clone();
+    let worker =
+        std::thread::spawn(move || work.evaluate_until((0, 0, 0), super::MAX_STACK_CELLS, &flag));
+    std::thread::sleep(full / 8);
+    let stopped = std::time::Instant::now();
+    cancel.store(true, Ordering::Relaxed);
+    assert_eq!(worker.join().unwrap().unwrap_err(), super::CANCELLED);
+    assert!(
+        stopped.elapsed() < full / 2,
+        "{:?} of {full:?}",
+        stopped.elapsed()
+    );
+    // Set before the start, nothing runs.
+    assert_eq!(
+        stack
+            .evaluate_until((0, 0, 0), super::MAX_STACK_CELLS, &cancel)
+            .unwrap_err(),
+        super::CANCELLED
+    );
+}

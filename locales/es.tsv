@@ -107,6 +107,7 @@
 	Aperture	Apertura
 	Apex at	Vértice en
 	Apply	Aplicar
+	Applying the modifiers… {0} s	Aplicando los modificadores… {0} s
 	Apply…	Aplicar…
 	Array	Matriz
 	At selection	En la selección
@@ -1293,6 +1294,7 @@
 	Steps	Pasos
 	Stochastic Sampling GI	GI de muestreo estocástico
 	Stone width range in cells: column width, block length, or crack piece size.	Rango de anchura de piedra en celdas: anchura de columna, longitud de bloque o tamaño de pieza de grieta.
+	Stop and keep the voxels as they were	Detener y dejar los vóxeles como estaban
 	Stop each pixel once its noise is under the threshold	Detener cada píxel cuando su ruido baje del umbral
 	Stops early when a pass changes nothing	Se detiene antes cuando una pasada no cambia nada
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Guardar un COLOR_0 lineal en cada vértice en lugar de la textura de paleta.

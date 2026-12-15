@@ -107,6 +107,7 @@
 	Aperture	Apertur
 	Apex at	Puncak di
 	Apply	Terapkan
+	Applying the modifiers… {0} s	Menerapkan pengubah… {0} d
 	Apply…	Terapkan…
 	Array	Array
 	At selection	Di seleksi
@@ -1293,6 +1294,7 @@
 	Steps	Langkah
 	Stochastic Sampling GI	GI Sampling Stokastik
 	Stone width range in cells: column width, block length, or crack piece size.	Rentang lebar batu dalam sel: lebar kolom, panjang blok, atau ukuran pecahan retakan.
+	Stop and keep the voxels as they were	Hentikan dan biarkan voksel seperti semula
 	Stop each pixel once its noise is under the threshold	Hentikan tiap piksel setelah deraunya di bawah ambang
 	Stops early when a pass changes nothing	Berhenti lebih awal bila satu lintasan tidak mengubah apa pun
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Simpan COLOR_0 linear pada setiap verteks alih-alih tekstur palet.

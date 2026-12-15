@@ -107,6 +107,7 @@
 	Aperture	Aukko
 	Apex at	Kärki kohdassa
 	Apply	Käytä
+	Applying the modifiers… {0} s	Muokkaimia käytetään… {0} s
 	Apply…	Käytä…
 	Array	Toisto
 	At selection	Valintaan
@@ -1293,6 +1294,7 @@
 	Steps	Askeleet
 	Stochastic Sampling GI	Stokastinen GI-näytteistys
 	Stone width range in cells: column width, block length, or crack piece size.	Kiven leveysväli soluina: pylvään leveys, lohkon pituus tai halkeamapalan koko.
+	Stop and keep the voxels as they were	Pysäytä ja pidä vokselit ennallaan
 	Stop each pixel once its noise is under the threshold	Pysäytä jokainen pikseli, kun sen kohina on kynnyksen alla
 	Stops early when a pass changes nothing	Pysähtyy aiemmin, kun kierros ei muuta mitään
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Tallenna lineaarinen COLOR_0 jokaiseen verteksiin palettitekstuurin sijaan.

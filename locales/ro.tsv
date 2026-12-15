@@ -107,6 +107,7 @@
 	Aperture	Diafragmă
 	Apex at	Vârf la
 	Apply	Aplică
+	Applying the modifiers… {0} s	Se aplică modificatorii… {0} s
 	Apply…	Aplică…
 	Array	Matrice
 	At selection	La selecție
@@ -1293,6 +1294,7 @@
 	Steps	Pași
 	Stochastic Sampling GI	GI cu eșantionare stocastică
 	Stone width range in cells: column width, block length, or crack piece size.	Intervalul lățimii pietrei, în celule: lățimea coloanei, lungimea blocului sau mărimea piesei de crăpătură.
+	Stop and keep the voxels as they were	Oprește și păstrează voxelii cum erau
 	Stop each pixel once its noise is under the threshold	Oprește fiecare pixel când zgomotul său scade sub prag
 	Stops early when a pass changes nothing	Se oprește mai devreme când o trecere nu schimbă nimic
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Stochează un COLOR_0 liniar pe fiecare vârf în loc de textura paletei.

@@ -1,5 +1,7 @@
 //! The active object's modifier stack: Mirror and Recolor over an
-//! immutable source, evaluated again on every change.
+//! immutable source, evaluated again on every change, on a worker thread
+//! (`Session::start_modifier_edit`) so a large stack does not hold the
+//! window.
 
 use egui::{DragValue, RichText, Ui};
 
@@ -15,6 +17,7 @@ enum Change {
     Enable(bool),
     Bake,
     Drop,
+    Cancel,
 }
 
 pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
@@ -25,7 +28,16 @@ pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
     };
     let mut change = None;
     let mut dragging = false;
-    match object.modifiers.clone() {
+    // While a change runs, the panel shows the stack being evaluated.
+    let running = session
+        .modifier_job()
+        .filter(|(job, _, _)| *job == index)
+        .map(|(_, stack, started)| (stack.clone(), started));
+    let shown = match &running {
+        Some((stack, _)) => Some(stack.clone()),
+        None => object.modifiers.clone(),
+    };
+    match shown {
         None => {
             ui.label(
                 RichText::new(tr!(
@@ -48,6 +60,24 @@ pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
             }
         }
         Some(stack) => {
+            if let Some((_, started)) = &running {
+                ui.horizontal_wrapped(|ui| {
+                    ui.spinner();
+                    ui.label(trf!(
+                        "Applying the modifiers… {0} s",
+                        started.elapsed().as_secs()
+                    ));
+                    if ui
+                        .button(tr!("Cancel"))
+                        .on_hover_text(tr!("Stop and keep the voxels as they were"))
+                        .clicked()
+                    {
+                        change = Some(Change::Cancel);
+                    }
+                });
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_millis(100));
+            }
             if session.modifiers_edited(index) {
                 ui.label(
                     RichText::new(tr!("Edited by hand since the modifiers ran: bake to keep the edits, or remove to go back to the source."))
@@ -135,27 +165,36 @@ pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
     if dragging {
         session.begin_gesture();
     }
+    // Add, Bake, and Remove act on the voxels shown, so a pending change
+    // stops first.
+    if matches!(
+        change,
+        Change::Add | Change::Bake | Change::Drop | Change::Cancel
+    ) {
+        session.cancel_modifier_job();
+    }
     let result = match change {
+        Change::Cancel => Ok(()),
         Change::Add => session.add_modifier_stack(index),
         Change::Bake => session.bake_modifiers(index),
         Change::Drop => session.remove_modifier_stack(index),
-        Change::Push(op) => session.edit_modifiers(index, |stack| {
+        Change::Push(op) => session.start_modifier_edit(index, |stack| {
             stack.modifiers.push(Modifier { op, enabled: true });
             Ok(())
         }),
-        Change::Set(i, modifier) => session.edit_modifiers(index, |stack| {
+        Change::Set(i, modifier) => session.start_modifier_edit(index, |stack| {
             stack.modifiers[i] = modifier;
             Ok(())
         }),
-        Change::Move(from, to) => session.edit_modifiers(index, |stack| {
+        Change::Move(from, to) => session.start_modifier_edit(index, |stack| {
             stack.modifiers.swap(from, to);
             Ok(())
         }),
-        Change::Remove(i) => session.edit_modifiers(index, |stack| {
+        Change::Remove(i) => session.start_modifier_edit(index, |stack| {
             stack.modifiers.remove(i);
             Ok(())
         }),
-        Change::Enable(on) => session.edit_modifiers(index, |stack| {
+        Change::Enable(on) => session.start_modifier_edit(index, |stack| {
             stack.enabled = on;
             Ok(())
         }),

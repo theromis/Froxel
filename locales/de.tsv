@@ -107,6 +107,7 @@
 	Aperture	Blende
 	Apex at	Spitze bei
 	Apply	Anwenden
+	Applying the modifiers… {0} s	Modifikatoren werden angewendet… {0} s
 	Apply…	Anwenden…
 	Array	Array
 	At selection	An Auswahl
@@ -1293,6 +1294,7 @@
 	Steps	Schritte
 	Stochastic Sampling GI	Stochastisches Sampling-GI
 	Stone width range in cells: column width, block length, or crack piece size.	Steinbreitenbereich in Zellen: Säulenbreite, Blocklänge oder Rissstückgröße.
+	Stop and keep the voxels as they were	Abbrechen und die Voxel unverändert lassen
 	Stop each pixel once its noise is under the threshold	Jedes Pixel stoppen, sobald sein Rauschen unter der Schwelle liegt
 	Stops early when a pass changes nothing	Stoppt früher, wenn ein Durchgang nichts ändert
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Ein lineares COLOR_0 an jedem Vertex speichern statt der Palettentextur.

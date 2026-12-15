@@ -6,6 +6,12 @@
 //! but the stack refuses to run over it until it is baked or removed.
 use super::{Cell, Cells, Session};
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::time::Instant;
+
+/// The error of an evaluation stopped by its cancel flag.
+pub const CANCELLED: &str = "The modifiers were cancelled.";
 
 /// The axis names, for `Op::Mirror`.
 pub const AXES: [&str; 3] = ["X", "Y", "Z"];
@@ -127,6 +133,7 @@ impl Op {
         cells: &mut HashMap<Cell, u8>,
         frame: Cell,
         limit: usize,
+        cancel: &AtomicBool,
     ) -> Result<(), String> {
         let smooth = |cells: &mut HashMap<Cell, u8>, passes: u8, fill: i32, remove: i32| {
             let Some((min, max)) = super::occupied_bounds(cells) else {
@@ -203,6 +210,9 @@ impl Op {
                 }
                 let input: Vec<(Cell, u8)> = cells.iter().map(|(c, s)| (*c, *s)).collect();
                 for k in 1..i32::from(count) {
+                    if cancel.load(Ordering::Relaxed) {
+                        return Err(CANCELLED.into());
+                    }
                     for &(c, slot) in &input {
                         let at = (
                             c.0 + offset[0] * k,
@@ -306,6 +316,17 @@ impl Stack {
     /// [`Stack::evaluate`] with a voxel limit other than one full 256³
     /// model, so tests reach it with small stacks.
     pub(crate) fn evaluate_within(&self, translation: Cell, limit: usize) -> Result<Cells, String> {
+        self.evaluate_until(translation, limit, &AtomicBool::new(false))
+    }
+
+    /// [`Stack::evaluate_within`] that stops with [`CANCELLED`] soon after
+    /// `cancel` is set: between modifiers and between Array copies.
+    fn evaluate_until(
+        &self,
+        translation: Cell,
+        limit: usize,
+        cancel: &AtomicBool,
+    ) -> Result<Cells, String> {
         if self.modifiers.len() > MAX_MODIFIERS {
             return Err(too_long(self.modifiers.len()));
         }
@@ -318,10 +339,16 @@ impl Stack {
         let mut cells: HashMap<Cell, u8> = (*self.source).clone();
         for (at, modifier) in self.modifiers.iter().enumerate().filter(|(_, m)| m.enabled) {
             modifier.op.check()?;
+            if cancel.load(Ordering::Relaxed) {
+                return Err(CANCELLED.into());
+            }
             modifier
                 .op
-                .apply(&mut cells, frame, limit)
+                .apply(&mut cells, frame, limit, cancel)
                 .map_err(|error| {
+                    if error == CANCELLED {
+                        return error;
+                    }
                     let name = modifier.op.label();
                     let place = format!("{name} (modifier {} of {})", at + 1, self.modifiers.len());
                     match modifier.op {
@@ -397,6 +424,24 @@ impl StoredStack {
     }
 }
 
+/// A stack change evaluated on a worker thread for the window.
+pub(crate) struct ModifierJob {
+    index: usize,
+    /// The object's cells when the job began: the result lands only on them.
+    cells: Cells,
+    stack: Stack,
+    cancel: Arc<AtomicBool>,
+    handle: Option<std::thread::JoinHandle<Result<Cells, String>>>,
+    started: Instant,
+}
+
+impl Drop for ModifierJob {
+    fn drop(&mut self) {
+        // A dropped job stops at its next check; its thread is not joined.
+        self.cancel.store(true, Ordering::Relaxed);
+    }
+}
+
 impl Session {
     /// Start a stack on object `index` from its current cells. One undo step.
     pub fn add_modifier_stack(&mut self, index: usize) -> Result<(), String> {
@@ -437,11 +482,28 @@ impl Session {
         index: usize,
         change: impl FnOnce(&mut Stack) -> Result<(), String>,
     ) -> Result<(), String> {
+        self.cancel_modifier_job();
+        let stack = self.changed_stack(index, change)?;
+        let result = stack.evaluate(self.objects[index].translation)?;
+        self.commit_modifiers(index, stack, result)
+    }
+
+    /// Object `index`'s stack after `change`, checked but not run. While a
+    /// job evaluates this object's stack, `change` applies to the job's
+    /// stack, so quick edits in a row build on each other.
+    fn changed_stack(
+        &self,
+        index: usize,
+        change: impl FnOnce(&mut Stack) -> Result<(), String>,
+    ) -> Result<Stack, String> {
         let object = self.objects.get(index).ok_or("No such object.")?;
-        let mut stack = object
-            .modifiers
-            .clone()
-            .ok_or("This object has no modifier stack.")?;
+        let mut stack = match &self.modifier_job {
+            Some(job) if job.index == index && job.cells.same(&object.cells) => job.stack.clone(),
+            _ => object
+                .modifiers
+                .clone()
+                .ok_or("This object has no modifier stack.")?,
+        };
         if self.modifiers_edited(index) {
             return Err(
                 "The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source."
@@ -452,7 +514,17 @@ impl Session {
         if stack.modifiers.len() > MAX_MODIFIERS {
             return Err(too_long(stack.modifiers.len()));
         }
-        let result = stack.evaluate(object.translation)?;
+        Ok(stack)
+    }
+
+    /// Put `stack` and its evaluated `result` on object `index` as one undo
+    /// step, or as part of a panel drag.
+    fn commit_modifiers(
+        &mut self,
+        index: usize,
+        mut stack: Stack,
+        result: Cells,
+    ) -> Result<(), String> {
         stack.result = result.clone();
         self.transaction(|doc| {
             let object = &mut doc.objects[index];
@@ -463,6 +535,85 @@ impl Session {
         self.clear_picked();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         Ok(())
+    }
+
+    /// [`Session::edit_modifiers`] for the window: the stack is evaluated on
+    /// a worker thread, so a large stack does not hold the window. The
+    /// result lands when [`Session::poll_modifier_job`] finds it done, and
+    /// only on the voxels the job started from. A newer edit replaces a
+    /// pending one and builds on its stack.
+    pub fn start_modifier_edit(
+        &mut self,
+        index: usize,
+        change: impl FnOnce(&mut Stack) -> Result<(), String>,
+    ) -> Result<(), String> {
+        let stack = self.changed_stack(index, change)?;
+        self.cancel_modifier_job();
+        let object = &self.objects[index];
+        let cancel = Arc::new(AtomicBool::new(false));
+        let work = stack.clone();
+        let translation = object.translation;
+        let flag = cancel.clone();
+        let handle = std::thread::Builder::new()
+            .name("modifiers".into())
+            .spawn(move || work.evaluate_until(translation, MAX_STACK_CELLS, &flag))
+            .map_err(|e| format!("Could not start the modifiers: {e}"))?;
+        self.modifier_job = Some(ModifierJob {
+            index,
+            cells: object.cells.clone(),
+            stack,
+            cancel,
+            handle: Some(handle),
+            started: Instant::now(),
+        });
+        Ok(())
+    }
+
+    /// Land a finished job, or drop one whose object changed under it.
+    /// True while a job is still running, so the window keeps drawing.
+    pub fn poll_modifier_job(&mut self) -> bool {
+        let Some(job) = &self.modifier_job else {
+            return false;
+        };
+        let current = self
+            .objects
+            .get(job.index)
+            .is_some_and(|object| job.cells.same(&object.cells));
+        if !current {
+            self.cancel_modifier_job();
+            self.status =
+                "The object changed while the modifiers ran; that stack change was dropped.".into();
+            return false;
+        }
+        if !job.handle.as_ref().is_some_and(|h| h.is_finished()) {
+            return true;
+        }
+        let mut job = self.modifier_job.take().unwrap();
+        let outcome = job
+            .handle
+            .take()
+            .unwrap()
+            .join()
+            .unwrap_or_else(|_| Err("The modifiers failed.".into()));
+        let stack = job.stack.clone();
+        match outcome.and_then(|result| self.commit_modifiers(job.index, stack, result)) {
+            Ok(()) => {}
+            Err(error) if error == CANCELLED => {}
+            Err(error) => self.status = error,
+        }
+        false
+    }
+
+    /// Stop a pending job; the document does not change.
+    pub fn cancel_modifier_job(&mut self) {
+        self.modifier_job = None;
+    }
+
+    /// The object, the stack, and the start of a running job.
+    pub fn modifier_job(&self) -> Option<(usize, &Stack, Instant)> {
+        self.modifier_job
+            .as_ref()
+            .map(|job| (job.index, &job.stack, job.started))
     }
 
     /// Take the object's cells as its stack's new source and run the stack

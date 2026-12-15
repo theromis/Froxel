@@ -107,6 +107,7 @@
 	Aperture	Khẩu độ
 	Apex at	Đỉnh tại
 	Apply	Áp dụng
+	Applying the modifiers… {0} s	Đang áp dụng bộ sửa đổi… {0} giây
 	Apply…	Áp dụng…
 	Array	Mảng
 	At selection	Tại vùng chọn
@@ -1293,6 +1294,7 @@
 	Steps	Số bước
 	Stochastic Sampling GI	GI lấy mẫu ngẫu nhiên
 	Stone width range in cells: column width, block length, or crack piece size.	Khoảng chiều rộng đá tính bằng ô: độ rộng cột, chiều dài khối, hoặc kích thước mảnh nứt.
+	Stop and keep the voxels as they were	Dừng và giữ nguyên các voxel
 	Stop each pixel once its noise is under the threshold	Dừng mỗi pixel khi nhiễu của nó dưới ngưỡng
 	Stops early when a pass changes nothing	Dừng sớm khi một lượt không thay đổi gì
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Lưu COLOR_0 tuyến tính trên mỗi đỉnh thay vì texture bảng màu.

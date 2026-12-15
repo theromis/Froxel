@@ -189,6 +189,7 @@ impl Session {
             clean: None,
             saved_epoch: 0,
             gesture: false,
+            modifier_job: None,
             undo: Vec::new(),
             undo_pushed: 0,
             load_warnings: Vec::new(),

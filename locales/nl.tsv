@@ -107,6 +107,7 @@
 	Aperture	Diafragma
 	Apex at	Top bij
 	Apply	Toepassen
+	Applying the modifiers… {0} s	Modifiers worden toegepast… {0} s
 	Apply…	Toepassen…
 	Array	Array
 	At selection	Bij selectie
@@ -1293,6 +1294,7 @@
 	Steps	Stappen
 	Stochastic Sampling GI	Stochastische sampling-GI
 	Stone width range in cells: column width, block length, or crack piece size.	Bereik van de steenbreedte in cellen: kolombreedte, bloklengte of scheurstukgrootte.
+	Stop and keep the voxels as they were	Stoppen en de voxels laten zoals ze waren
 	Stop each pixel once its noise is under the threshold	Elke pixel stoppen zodra de ruis onder de drempel ligt
 	Stops early when a pass changes nothing	Stopt eerder als een ronde niets verandert
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Een lineaire COLOR_0 op elke vertex opslaan in plaats van de palettextuur.

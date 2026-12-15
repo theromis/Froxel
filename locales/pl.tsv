@@ -107,6 +107,7 @@
 	Aperture	Przysłona
 	Apex at	Wierzchołek w
 	Apply	Zastosuj
+	Applying the modifiers… {0} s	Stosowanie modyfikatorów… {0} s
 	Apply…	Zastosuj…
 	Array	Szyk
 	At selection	Przy zaznaczeniu
@@ -1293,6 +1294,7 @@
 	Steps	Kroki
 	Stochastic Sampling GI	Stochastyczne próbkowanie GI
 	Stone width range in cells: column width, block length, or crack piece size.	Zakres szerokości kamieni w komórkach: szerokość kolumny, długość bloku lub rozmiar kawałka pęknięcia.
+	Stop and keep the voxels as they were	Zatrzymaj i zostaw woksele bez zmian
 	Stop each pixel once its noise is under the threshold	Zatrzymaj każdy piksel, gdy jego szum spadnie poniżej progu
 	Stops early when a pass changes nothing	Kończy wcześniej, gdy przebieg nic nie zmienia
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Zapisz liniowy COLOR_0 na każdym wierzchołku zamiast tekstury palety.

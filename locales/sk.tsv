@@ -107,6 +107,7 @@
 	Aperture	Clona
 	Apex at	Vrchol pri
 	Apply	Použiť
+	Applying the modifiers… {0} s	Použitie modifikátorov… {0} s
 	Apply…	Použiť…
 	Array	Pole
 	At selection	Na výbere
@@ -1293,6 +1294,7 @@
 	Steps	Kroky
 	Stochastic Sampling GI	GI so stochastickým vzorkovaním
 	Stone width range in cells: column width, block length, or crack piece size.	Rozsah šírky kameňov v bunkách: šírka stĺpa, dĺžka bloku alebo veľkosť kúska prasklín.
+	Stop and keep the voxels as they were	Zastaviť a ponechať voxely, ako boli
 	Stop each pixel once its noise is under the threshold	Zastaviť každý pixel, keď je jeho šum pod prahom
 	Stops early when a pass changes nothing	Skončí skôr, keď prechod nič nezmení
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Uložiť lineárne COLOR_0 na každý vrchol namiesto textúry palety.

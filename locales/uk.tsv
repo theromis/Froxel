@@ -107,6 +107,7 @@
 	Aperture	Апертура
 	Apex at	Вершина в
 	Apply	Застосувати
+	Applying the modifiers… {0} s	Застосування модифікаторів… {0} с
 	Apply…	Застосувати…
 	Array	Масив
 	At selection	Біля виділення
@@ -1293,6 +1294,7 @@
 	Steps	Кроки
 	Stochastic Sampling GI	Стохастичне семплювання GI
 	Stone width range in cells: column width, block length, or crack piece size.	Діапазон ширини каменю в комірках: ширина стовпця, довжина блока або розмір шматка тріщини.
+	Stop and keep the voxels as they were	Зупинити й залишити вокселі як були
 	Stop each pixel once its noise is under the threshold	Зупиняти кожен піксель, коли його шум нижчий за поріг
 	Stops early when a pass changes nothing	Зупиняється раніше, якщо прохід нічого не змінює
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Зберігати лінійний COLOR_0 у кожній вершині замість текстури палітри.

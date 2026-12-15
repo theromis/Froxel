@@ -107,6 +107,7 @@
 	Aperture	Διάφραγμα
 	Apex at	Κορυφή στο
 	Apply	Εφαρμογή
+	Applying the modifiers… {0} s	Εφαρμογή των τροποποιητών… {0} s
 	Apply…	Εφαρμογή…
 	Array	Πίνακας
 	At selection	Στην επιλογή
@@ -1293,6 +1294,7 @@
 	Steps	Βήματα
 	Stochastic Sampling GI	Στοχαστική δειγματοληψία GI
 	Stone width range in cells: column width, block length, or crack piece size.	Εύρος πλάτους λίθων σε κελιά: πλάτος στήλης, μήκος λιθοσώματος ή μέγεθος κομματιού ρωγμής.
+	Stop and keep the voxels as they were	Διακοπή και διατήρηση των voxel όπως ήταν
 	Stop each pixel once its noise is under the threshold	Σταματά κάθε pixel μόλις ο θόρυβός του πέσει κάτω από το κατώφλι
 	Stops early when a pass changes nothing	Σταματά νωρίς όταν ένα πέρασμα δεν αλλάζει τίποτα
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Αποθηκεύει γραμμικό COLOR_0 σε κάθε κορυφή αντί για την υφή παλέτας.

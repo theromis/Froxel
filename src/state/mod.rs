@@ -1319,6 +1319,8 @@ pub struct Session {
     saved_epoch: u64,
     /// A panel drag in progress: edits gather into one undo step until it ends.
     gesture: bool,
+    /// A stack change the window is evaluating on a worker thread.
+    pub(crate) modifier_job: Option<modifiers::ModifierJob>,
     undo: Vec<history::Step>,
     /// Undo steps ever pushed, so a caller can tell how many one call added
     /// even when the history is at its cap.

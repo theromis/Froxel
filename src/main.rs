@@ -513,6 +513,10 @@ impl eframe::App for Shell {
         if self.recovery.update(ui, &mut self.session) {
             return;
         }
+        // Land a modifier stack evaluated on its worker thread.
+        if self.session.poll_modifier_job() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(30));
+        }
 
         let title = format!("Froxel — {}", self.session.document_label());
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));

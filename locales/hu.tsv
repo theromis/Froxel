@@ -107,6 +107,7 @@
 	Aperture	Rekesz
 	Apex at	Csúcs itt
 	Apply	Alkalmaz
+	Applying the modifiers… {0} s	Módosítók alkalmazása… {0} s
 	Apply…	Alkalmazás…
 	Array	Tömb
 	At selection	A kijelölésnél
@@ -1293,6 +1294,7 @@
 	Steps	Lépések
 	Stochastic Sampling GI	Sztochasztikus mintavételezésű GI
 	Stone width range in cells: column width, block length, or crack piece size.	Kőszélesség-tartomány cellákban: oszlopszélesség, blokkhossz vagy repedésdarab-méret.
+	Stop and keep the voxels as they were	Leállítás, a voxelek maradnak, ahogy voltak
 	Stop each pixel once its noise is under the threshold	Minden pixel leállítása, ha a zaja a küszöb alá esik
 	Stops early when a pass changes nothing	Korán leáll, ha egy menet nem változtat semmit
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Lineáris COLOR_0 tárolása minden csúcson a palettatextúra helyett.

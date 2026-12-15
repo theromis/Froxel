@@ -107,6 +107,7 @@
 	Aperture	Diyafram
 	Apex at	Tepe noktası
 	Apply	Uygula
+	Applying the modifiers… {0} s	Değiştiriciler uygulanıyor… {0} sn
 	Apply…	Uygula…
 	Array	Dizi
 	At selection	Seçimde
@@ -1293,6 +1294,7 @@
 	Steps	Adımlar
 	Stochastic Sampling GI	Stokastik örneklemeli GI
 	Stone width range in cells: column width, block length, or crack piece size.	Taş genişliği aralığı, hücre cinsinden: sütun genişliği, blok uzunluğu veya çatlak parça boyutu.
+	Stop and keep the voxels as they were	Durdur ve vokselleri olduğu gibi bırak
 	Stop each pixel once its noise is under the threshold	Gürültüsü eşiğin altına düşen her pikseli durdurur
 	Stops early when a pass changes nothing	Bir geçiş hiçbir şeyi değiştirmediğinde erken durur
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Palet dokusu yerine her köşede doğrusal bir COLOR_0 saklar.

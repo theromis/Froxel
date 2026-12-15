@@ -107,6 +107,7 @@
 	Aperture	Blender
 	Apex at	Toppunkt ved
 	Apply	Bruk
+	Applying the modifiers… {0} s	Bruker modifikatorene… {0} s
 	Apply…	Bruk…
 	Array	Matrise
 	At selection	Ved utvalg
@@ -1293,6 +1294,7 @@
 	Steps	Trinn
 	Stochastic Sampling GI	Stokastisk sampling-GI
 	Stone width range in cells: column width, block length, or crack piece size.	Steinbreddeområde i celler: søylebredde, blokklengde eller sprekkebitstørrelse.
+	Stop and keep the voxels as they were	Stopp og behold vokslene som de var
 	Stop each pixel once its noise is under the threshold	Stopp hver piksel når støyen er under terskelen
 	Stops early when a pass changes nothing	Stopper tidlig når et pass ikke endrer noe
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Lagre en lineær COLOR_0 på hver vertex i stedet for palett-teksturen.

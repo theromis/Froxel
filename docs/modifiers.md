@@ -39,6 +39,12 @@ stack opens with its voxels and without the stack, with a warning.
   hand edits since. Undo brings either back.
 
 Every change is one undo step; a drag on a number is one step when it ends.
+In the window a change is evaluated on a worker thread, so a large stack
+does not hold the editor: the panel shows **Applying the modifiers…** with
+the seconds so far and **Cancel**, which keeps the voxels as they were.
+Further changes meanwhile build on the one running. The result lands only
+on the voxels it was made from; after an Undo or a hand edit meanwhile it is
+dropped. MCP, Rhai, and recipes evaluate at once.
 A stack that is invalid or would put voxels outside the editor's world is
 refused and nothing changes. Bevel, Noise, and Smooth work on the box
 around the voxels made so far, so after an Array with copies far apart that

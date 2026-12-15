@@ -107,6 +107,7 @@
 	Aperture	Bländare
 	Apex at	Spets vid
 	Apply	Verkställ
+	Applying the modifiers… {0} s	Tillämpar modifierarna… {0} s
 	Apply…	Verkställ…
 	Array	Array
 	At selection	Vid markering
@@ -1293,6 +1294,7 @@
 	Steps	Steg
 	Stochastic Sampling GI	Stokastisk sampling-GI
 	Stone width range in cells: column width, block length, or crack piece size.	Stenbreddsintervall i celler: kolumnbredd, blocklängd eller sprickbitens storlek.
+	Stop and keep the voxels as they were	Avbryt och behåll voxlarna som de var
 	Stop each pixel once its noise is under the threshold	Stoppa varje pixel när dess brus är under tröskeln
 	Stops early when a pass changes nothing	Slutar tidigt när ett pass inte ändrar något
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Lagra en linjär COLOR_0 på varje vertex i stället för palettexturen.

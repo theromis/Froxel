@@ -201,8 +201,10 @@ pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
                 .max(scroll.content_size.x - scroll.inner_rect.width());
         },
     );
-    // A drag on a panel field ends with the button; its edits are one undo step.
-    if !ui.input(|input| input.pointer.any_down()) {
+    // A drag on a panel field ends with the button; its edits are one undo
+    // step. A stack change still running belongs to the drag that made it,
+    // so the step waits for it.
+    if !ui.input(|input| input.pointer.any_down()) && session.modifier_job().is_none() {
         session.end_gesture();
     }
     fit

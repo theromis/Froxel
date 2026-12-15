@@ -107,6 +107,7 @@
 	Aperture	Апертура
 	Apex at	Вершина в
 	Apply	Применить
+	Applying the modifiers… {0} s	Применение модификаторов… {0} с
 	Apply…	Применить…
 	Array	Массив
 	At selection	У выделения
@@ -1293,6 +1294,7 @@
 	Steps	Шаги
 	Stochastic Sampling GI	Стохастический сэмплинг GI
 	Stone width range in cells: column width, block length, or crack piece size.	Диапазон ширины камня в ячейках: ширина столбца, длина блока или размер куска трещины.
+	Stop and keep the voxels as they were	Остановить и оставить воксели как были
 	Stop each pixel once its noise is under the threshold	Останавливать каждый пиксель, когда его шум ниже порога
 	Stops early when a pass changes nothing	Останавливается раньше, если проход ничего не меняет
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Хранить линейный COLOR_0 в каждой вершине вместо текстуры палитры.

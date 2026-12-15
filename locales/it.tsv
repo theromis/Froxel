@@ -107,6 +107,7 @@
 	Aperture	Apertura
 	Apex at	Apice a
 	Apply	Applica
+	Applying the modifiers… {0} s	Applicazione dei modificatori… {0} s
 	Apply…	Applica…
 	Array	Array
 	At selection	Alla selezione
@@ -1293,6 +1294,7 @@
 	Steps	Passi
 	Stochastic Sampling GI	GI a campionamento stocastico
 	Stone width range in cells: column width, block length, or crack piece size.	Intervallo di larghezza delle pietre in celle: larghezza della colonna, lunghezza del blocco o dimensione dei pezzi di crepa.
+	Stop and keep the voxels as they were	Interrompi e lascia i voxel come erano
 	Stop each pixel once its noise is under the threshold	Ferma ogni pixel quando il suo rumore scende sotto la soglia
 	Stops early when a pass changes nothing	Si ferma prima quando una passata non cambia nulla
 	Store a linear COLOR_0 on each vertex instead of the palette texture.	Memorizza un COLOR_0 lineare su ogni vertice invece della texture della palette.
