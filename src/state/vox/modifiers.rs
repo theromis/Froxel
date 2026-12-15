@@ -33,7 +33,8 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
     let kept: Vec<(&Volume, i32)> = objects
         .iter()
         .zip(trns)
-        .filter_map(|(object, trn)| Some((object, (*trn)?)).filter(|_| object.modifiers.is_some()))
+        .filter(|(object, _)| object.modifiers.is_some())
+        .filter_map(|(object, trn)| Some((object, (*trn)?)))
         .collect();
     if kept.is_empty() {
         return Ok(None);

@@ -243,8 +243,11 @@ fn every_kind_round_trips_through_get_and_the_file() {
     }
 }
 
+/// An object's name, sorted cells, and stack.
+type Owner = (String, Vec<((i32, i32, i32), u8)>, Value);
+
 /// Each object's name, cells, and stack as `get_modifiers` gives it.
-fn owners(doc: &mut Session) -> Vec<(String, Vec<((i32, i32, i32), u8)>, Value)> {
+fn owners(doc: &mut Session) -> Vec<Owner> {
     (0..doc.objects.len())
         .map(|i| {
             let mut got = apply(doc, "modifiers.get", &json!({"object": i})).unwrap();

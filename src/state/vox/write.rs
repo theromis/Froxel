@@ -235,10 +235,8 @@ pub(crate) fn save_graph(
             }
         }
     }
-    let mut next = 0;
-    for slot in renumber.iter_mut().flatten() {
-        *slot = next;
-        next += 1;
+    for (next, slot) in renumber.iter_mut().flatten().enumerate() {
+        *slot = next as i32;
     }
     let models: Vec<StoredModel> = models
         .into_iter()
