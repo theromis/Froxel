@@ -3276,3 +3276,56 @@ fn document_benchmark() {
     let redo = start.elapsed() / retained as u32;
     println!("cells={n} encode={encode:?} decode={decode:?} mesh={mesh_time:?} edit={edit:?} undo={undo:?} redo={redo:?} retained={retained}");
 }
+
+/// A removed object's voxels leave the file: its model is not written,
+/// and so cannot come back when no other shape is left in the scene.
+#[test]
+fn a_removed_object_leaves_the_saved_file() {
+    use crate::remote::apply;
+    use serde_json::json;
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    let mut doc = Session::new();
+    doc.replace_empty();
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [3, 2, 2], "palette": 2}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"position": [20, 0, 0], "name": "b"}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [1, 1, 1], "palette": 3}),
+    )
+    .unwrap();
+    let mut loaded = Session::new();
+    loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+    let models = |bytes: &[u8]| bytes.windows(4).filter(|w| w == b"XYZI").count();
+    assert_eq!(models(&loaded.vox_bytes().unwrap()), 2);
+
+    apply(&mut loaded, "object.remove", &json!({"index": 0})).unwrap();
+    let bytes = loaded.vox_bytes().unwrap();
+    assert_eq!(models(&bytes), 1);
+    let mut back = Session::new();
+    back.import_bytes(&bytes).unwrap();
+    assert_eq!(back.objects.len(), 1);
+    assert_eq!(back.objects[0].name, "b");
+    assert_eq!(back.objects[0].cells.len(), 8);
+
+    // Left with one new, empty object, the document is empty: the save is
+    // refused, not filled with the removed object's voxels.
+    apply(
+        &mut loaded,
+        "object.add",
+        &json!({"position": [0, 0, 0], "name": "c"}),
+    )
+    .unwrap();
+    apply(&mut loaded, "object.remove", &json!({"index": 0})).unwrap();
+    assert!(loaded.vox_bytes().unwrap_err().contains("empty"));
+}

@@ -201,12 +201,55 @@ pub(crate) fn save_graph(
         }
     }
 
+    // A shape goes with its transforms: one every parent of which was
+    // skipped (a removed object) is left out, and so are the models only
+    // such shapes used, so a removed object's voxels leave the file.
+    let parents = |id: i32| {
+        nodes
+            .iter()
+            .filter(move |node| node.kind == VoxKind::Transform && node.child == id)
+    };
+    for node in &nodes {
+        if node.kind == VoxKind::Shape
+            && parents(node.id).next().is_some()
+            && parents(node.id).all(|parent| skip.contains(&parent.id))
+        {
+            skip.insert(node.id);
+        }
+    }
+    let mut renumber: Vec<Option<i32>> = vec![None; models.len()];
+    for node in nodes.iter().filter(|node| !skip.contains(&node.id)) {
+        for (model, _) in &node.models {
+            if let Some(slot) = renumber.get_mut(*model as usize) {
+                *slot = Some(0);
+            }
+        }
+    }
+    let mut next = 0;
+    for slot in renumber.iter_mut().flatten() {
+        *slot = next;
+        next += 1;
+    }
+    let models: Vec<StoredModel> = models
+        .into_iter()
+        .zip(&renumber)
+        .filter_map(|(model, slot)| slot.map(|_| model))
+        .collect();
     if models.is_empty() {
         return Err("cannot save an empty grid".into());
     }
     let mut children = Vec::new();
     for model in &models {
         push_model(&mut children, model)?;
+    }
+    for node in &mut nodes {
+        for (model, _) in &mut node.models {
+            *model = renumber
+                .get(*model as usize)
+                .copied()
+                .flatten()
+                .unwrap_or(-1);
+        }
     }
     for node in &nodes {
         if skip.contains(&node.id) {
@@ -229,7 +272,7 @@ pub(crate) fn save_graph(
                 let used: Vec<_> = node
                     .models
                     .iter()
-                    .filter(|(model, _)| (0..models.len()).contains(&(*model as usize)))
+                    .filter(|(model, _)| *model >= 0 && (*model as usize) < models.len())
                     .cloned()
                     .collect();
                 if used.is_empty() {

@@ -1377,6 +1377,10 @@ mod tests;
 #[path = "../../tests/scene_benchmark.rs"]
 mod scene_benchmark;
 
+#[cfg(test)]
+#[path = "../../tests/stateful.rs"]
+mod stateful;
+
 /// Where a phone or tablet keeps the user's files: the app's own Documents
 /// folder. The desktop picks paths in native dialogs instead.
 #[cfg(any(target_os = "ios", target_os = "android"))]
