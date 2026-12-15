@@ -333,45 +333,26 @@ pub fn show(
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(left), |ui| {
         hud_frame(ui, |ui| {
-            let model =
-                ui.selectable_value(&mut session.editor_mode, EditorMode::Model, tr!("Model"));
-            let model_rect = model.rect;
-            session.note_ui(
-                "editor.model",
-                "Model",
-                model_rect,
-                UiAction::Editor(EditorMode::Model),
-            );
-            let object =
-                ui.selectable_value(&mut session.editor_mode, EditorMode::Object, tr!("Object"));
-            let object_rect = object.rect;
-            session.note_ui(
-                "editor.object",
-                "Object",
-                object_rect,
-                UiAction::Editor(EditorMode::Object),
-            );
+            for mode in EditorMode::ALL {
+                let shown = crate::i18n::tr(mode.name());
+                let rect = ui
+                    .selectable_value(&mut session.editor_mode, mode, shown)
+                    .rect;
+                let id = format!("editor.{}", mode.id());
+                session.note_ui(&id, mode.name(), rect, UiAction::Editor(mode));
+            }
         });
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(right), |ui| {
         hud_frame(ui, |ui| {
-            let edit = ui.selectable_value(&mut session.render_mode, RenderMode::Edit, tr!("Edit"));
-            let edit_rect = edit.rect;
-            session.note_ui(
-                "render.edit",
-                "Edit",
-                edit_rect,
-                UiAction::Render(RenderMode::Edit),
-            );
-            let render =
-                ui.selectable_value(&mut session.render_mode, RenderMode::Render, tr!("Render"));
-            let render_rect = render.rect;
-            session.note_ui(
-                "render.render",
-                "Render",
-                render_rect,
-                UiAction::Render(RenderMode::Render),
-            );
+            for mode in RenderMode::ALL {
+                let shown = crate::i18n::tr(mode.name());
+                let rect = ui
+                    .selectable_value(&mut session.render_mode, mode, shown)
+                    .rect;
+                let id = format!("render.{}", mode.id());
+                session.note_ui(&id, mode.name(), rect, UiAction::Render(mode));
+            }
         });
     });
 

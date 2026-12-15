@@ -1,11 +1,12 @@
 //! Phone and tablet layout.
 //!
 //! The viewport fills the screen. A top bar carries the document name and
-//! the scene sheet. A bottom strip carries the tool, the mode, the brush
-//! size, the colour, and undo, drawn with Phosphor icons. Hover text is
-//! the English name. The tool grid, the tool's own settings, the palette,
-//! and the files open as sheets joined to that strip; names inside those
-//! sheets stay words. One finger edits, two orbit and pinch, three pan
+//! the menu (the scene sheet: files, view, language). A bottom strip
+//! carries the tool, the mode, the brush size, the colour, and undo, drawn
+//! with Phosphor icons. Hover text, a long press on a phone, is the name.
+//! The tool grid (icons, as on the desktop strip), the tool's own settings,
+//! the palette, and the files open as sheets joined to that strip; names
+//! inside the other sheets stay words. One finger edits, two orbit and pinch, three pan
 //! (see `viewport`). A long-press on the color swatch, then a tap on a
 //! voxel, copies that voxel's palette index. Desktop Alt-click does the
 //! same without the long-press.
@@ -22,10 +23,7 @@ use std::path::{Path, PathBuf};
 use egui::{Color32, RichText, Ui, Vec2};
 
 use crate::icons::{self, glyph};
-use crate::state::{
-    Axis, BrushShape, EditorMode, FaceExtrude, FaceWith, GeneratorKind, LineMode, RenderMode,
-    Session, Tool, ToolMode, UiAction,
-};
+use crate::state::{Axis, EditorMode, RenderMode, Session, Tool, ToolMode, UiAction};
 use crate::viewport::{self, ViewCache};
 
 /// Smallest comfortable touch target, in points.
@@ -38,20 +36,6 @@ const WIDE: f32 = 700.0;
 
 /// Secondary labels, the same quiet blue-gray as the desktop docks.
 const DIM: Color32 = Color32::from_rgb(196, 206, 220);
-
-const TOOLS: [Tool; 11] = [
-    Tool::Brush,
-    Tool::Line,
-    Tool::Circle,
-    Tool::Square,
-    Tool::Box,
-    Tool::Face,
-    Tool::Generator,
-    Tool::Mutator,
-    Tool::Marquee,
-    Tool::BoxSelect,
-    Tool::FloodSelect,
-];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 enum Sheet {
@@ -154,7 +138,7 @@ impl MobileUi {
             return true;
         }
         if let Some(slug) = id.strip_prefix("mobile.tools.") {
-            if let Some(tool) = tool_from_slug(slug) {
+            if let Some(tool) = Tool::ALL.into_iter().find(|tool| tool.id() == slug) {
                 let (next, sheet) = pick_tool(session.tool, tool);
                 session.tool = next;
                 self.sheet = sheet;
@@ -297,17 +281,16 @@ fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         let scene = mobile.sheet == Sheet::Scene;
-        if icon_button(
-            ui,
-            session,
-            ("mobile.scene", tr_mark!("Scene")),
-            UiAction::None,
-            scene,
-            Vec2::splat(TOUCH),
-            glyph::FOLDER,
-        )
-        .clicked()
-        {
+        // The menu: files, the scene, the view, and the language, so a
+        // menu icon rather than a folder.
+        let size = Vec2::splat(TOUCH);
+        let label = tr_mark!("Scene");
+        let response = ui
+            .add_sized(size, egui::Button::new("").min_size(size).selected(scene))
+            .on_hover_text(crate::i18n::tr(label));
+        icons::paint_menu(ui, &response, scene);
+        session.note_ui("mobile.scene", label, response.rect, UiAction::None);
+        if response.clicked() {
             mobile.sheet = if scene { Sheet::None } else { Sheet::Scene };
         }
         let width = ui.available_width();
@@ -353,17 +336,18 @@ fn model_tools(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     let _reserved = fitted.undo;
     let tool = session.tool;
     let open = matches!(mobile.sheet, Sheet::Tools | Sheet::Options);
-    if icon_button(
-        ui,
-        session,
-        ("mobile.tool", tool.name()),
+    let size = Vec2::new(fitted.tool, TOUCH);
+    let response = ui
+        .add_sized(size, egui::Button::new("").min_size(size).selected(open))
+        .on_hover_text(crate::i18n::tr(tool.name()));
+    icons::paint_tool(ui, &response, tool, open);
+    session.note_ui(
+        "mobile.tool",
+        tool.name(),
+        response.rect,
         UiAction::Tool(tool),
-        open,
-        Vec2::new(fitted.tool, TOUCH),
-        icons::tool(tool),
-    )
-    .clicked()
-    {
+    );
+    if response.clicked() {
         mobile.sheet = tool_tap(mobile.sheet);
     }
     mode_segment(ui, fitted.modes, session);
@@ -379,39 +363,8 @@ fn mode_segment(ui: &mut Ui, width: f32, session: &mut Session) {
     fit(ui, width, |ui| {
         ui.style_mut().spacing.button_padding = egui::vec2(2.0, 2.0);
         let each = (width - GAP * 2.0) / 3.0;
-        let size = Vec2::new(each, TOUCH);
-        if mode_button(
-            ui,
-            session,
-            "mobile.mode.add",
-            tr_mark!("Add"),
-            ToolMode::Add,
-            size,
-            icons::mode(ToolMode::Add),
-        ) {
-            session.tool_mode = ToolMode::Add;
-        }
-        if mode_button(
-            ui,
-            session,
-            "mobile.mode.remove",
-            tr_mark!("Remove"),
-            ToolMode::Remove,
-            size,
-            icons::mode(ToolMode::Remove),
-        ) {
-            session.tool_mode = ToolMode::Remove;
-        }
-        if mode_button(
-            ui,
-            session,
-            "mobile.mode.paint",
-            tr_mark!("Paint"),
-            ToolMode::Paint,
-            size,
-            icons::mode(ToolMode::Paint),
-        ) {
-            session.tool_mode = ToolMode::Paint;
+        for mode in ToolMode::ALL {
+            crate::panels::mode_button(ui, session, mode, Vec2::new(each, TOUCH), "mobile.mode");
         }
     });
 }
@@ -671,7 +624,8 @@ fn sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, max_h: f32) 
 }
 
 fn sheet_height(sheet: Sheet, max_h: f32) -> f32 {
-    let tools = 6.0 * (TOUCH + GAP) + 24.0;
+    // Fourteen tools in rows of five or more square buttons.
+    let tools = 3.0 * (TOUCH + 8.0 + GAP) + 24.0;
     match sheet {
         Sheet::Tools => tools.min(max_h),
         Sheet::Options => 300.0_f32.min(max_h),
@@ -689,31 +643,28 @@ fn scrolling(ui: &mut Ui, body: impl FnOnce(&mut Ui)) {
 
 fn tools_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h: f32) {
     scrolling(ui, |ui| {
-        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
-        let each = (ui.available_width() - GAP) / 2.0;
+        // The desktop strip's buttons, larger; a long press shows the name.
+        let side = TOUCH + 8.0;
+        let columns = (((ui.available_width() + GAP) / (side + GAP)).floor() as usize).max(1);
         egui::Grid::new("mobile_tools")
             .spacing(Vec2::splat(GAP))
             .show(ui, |ui| {
-                for (index, tool) in TOOLS.iter().enumerate() {
-                    let on = session.tool == *tool;
-                    let response = ui
-                        .add_sized(
-                            [each, TOUCH],
-                            egui::Button::new(crate::i18n::tr(tool.name())).selected(on),
-                        )
-                        .on_hover_text(crate::i18n::tr(tool.name()));
-                    session.note_ui(
-                        &format!("mobile.tools.{}", tool_slug(*tool)),
-                        tool.name(),
-                        response.rect,
-                        UiAction::Tool(*tool),
+                for (index, tool) in Tool::ALL.into_iter().enumerate() {
+                    let on = session.tool == tool;
+                    let response = crate::panels::tool_button(
+                        ui,
+                        session,
+                        tool,
+                        Vec2::splat(side),
+                        on,
+                        "mobile.tools",
                     );
                     if response.clicked() {
-                        let (next, sheet) = pick_tool(session.tool, *tool);
+                        let (next, sheet) = pick_tool(session.tool, tool);
                         session.tool = next;
                         mobile.sheet = sheet;
                     }
-                    if index % 2 == 1 {
+                    if index % columns == columns - 1 {
                         ui.end_row();
                     }
                 }
@@ -721,155 +672,16 @@ fn tools_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
     });
 }
 
+/// The tool's settings: the desktop tool options panel, with touch-sized
+/// controls.
 fn options_sheet(ui: &mut Ui, session: &mut Session, _max_h: f32) {
     scrolling(ui, |ui| {
-        ui.spacing_mut().item_spacing.y = 6.0;
-        caption(ui, crate::i18n::tr(session.tool.name()));
-        if let Some(hint) = select_hint(session.tool) {
-            caption(ui, crate::i18n::tr(hint));
-        }
-        match session.tool {
-            Tool::Generator => generator_options(ui, session),
-            Tool::Face => face_options(ui, session),
-            _ => brush_options(ui, session),
-        }
-        match session.tool {
-            Tool::Line => {
-                caption(ui, tr!("Line"));
-                choices(
-                    ui,
-                    &mut session.line_mode,
-                    &[
-                        (tr!("Straight"), LineMode::Straight),
-                        (tr!("Project"), LineMode::Project),
-                    ],
-                );
-            }
-            Tool::Circle => {
-                caption(ui, tr!("Circle"));
-                ui.horizontal(|ui| {
-                    flag(ui, &mut session.circle_fill, "Fill");
-                    flag(ui, &mut session.circle_even, "Even");
-                });
-            }
-            Tool::Square => {
-                caption(ui, tr!("Square"));
-                ui.horizontal(|ui| {
-                    flag(ui, &mut session.square_fill, "Fill");
-                    flag(ui, &mut session.square_even, "Even");
-                });
-            }
-            Tool::Box => {
-                caption(ui, tr!("Box"));
-                flag(ui, &mut session.box_fill, "Fill");
-            }
-            Tool::Mutator => mutator_options(ui, session),
-            _ => {}
-        }
+        let spacing = ui.spacing_mut();
+        spacing.interact_size.y = TOUCH;
+        spacing.item_spacing = Vec2::splat(6.0);
+        spacing.button_padding = egui::vec2(10.0, 8.0);
+        crate::panels::tool_options(ui, session);
     });
-}
-
-fn brush_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, tr!("Size"));
-    let mut size = session.brush_size;
-    stepper(ui, 160.0, &mut size, 1, 63, |_| 1);
-    session.brush_size = size;
-    caption(ui, tr!("Shape"));
-    choices(
-        ui,
-        &mut session.brush_shape,
-        &[
-            (tr!("Square"), BrushShape::Square),
-            (tr!("Circle"), BrushShape::Circle),
-        ],
-    );
-    choices(ui, &mut session.brush_3d, &[("2D", false), ("3D", true)]);
-}
-
-fn face_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, tr!("Extrude"));
-    choices(
-        ui,
-        &mut session.face_extrude,
-        &[
-            (tr!("Color"), FaceExtrude::Color),
-            (tr!("Geometry"), FaceExtrude::Geometry),
-        ],
-    );
-    caption(ui, tr!("With"));
-    choices(
-        ui,
-        &mut session.face_with,
-        &[
-            (tr!("Geometry"), FaceWith::Geometry),
-            (tr!("Palette"), FaceWith::Palette),
-        ],
-    );
-    caption(ui, tr!("Connectivity"));
-    choices(
-        ui,
-        &mut session.face_eight,
-        &[(tr!("4-side"), false), (tr!("8-side"), true)],
-    );
-}
-
-fn generator_options(ui: &mut Ui, session: &mut Session) {
-    let current = session.op_arg("generate", "kind");
-    let each = (ui.available_width() - GAP) / 2.0;
-    egui::Grid::new("mobile_generator")
-        .spacing(Vec2::splat(GAP))
-        .show(ui, |ui| {
-            for (index, kind) in GeneratorKind::ALL.iter().enumerate() {
-                let on = current == kind.key();
-                if ui
-                    .add_sized(
-                        [each, TOUCH],
-                        egui::Button::new(crate::i18n::tr(kind.name())).selected(on),
-                    )
-                    .clicked()
-                {
-                    session.set_op_arg("generate", "kind", Some(kind.key().into()));
-                }
-                if index % 2 == 1 {
-                    ui.end_row();
-                }
-            }
-        });
-    // The kind's own options, as on the desktop.
-    crate::panels::generator_options(ui, session);
-}
-
-fn mutator_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, tr!("Foliage seed"));
-    let mut seed = session.foliage_seed;
-    stepper(ui, 160.0, &mut seed, 1, 255, |_| 1);
-    session.foliage_seed = seed;
-    flag_set(ui, session, tr!("Use active palette slot"));
-    caption(ui, tr!("Density"));
-    ui.add(egui::Slider::new(&mut session.foliage_density, 0.0..=1.0));
-}
-
-fn flag_set(ui: &mut Ui, session: &mut Session, label: &str) {
-    if ui.add(touch(label, false)).clicked() {
-        session.foliage_seed = session.active_slot.max(1) as i32;
-    }
-}
-
-fn choices<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, opts: &[(&str, T)]) {
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = GAP;
-        for (name, option) in opts {
-            if ui.add(touch(name, *value == *option)).clicked() {
-                *value = *option;
-            }
-        }
-    });
-}
-
-fn flag(ui: &mut Ui, value: &mut bool, label: &str) {
-    if ui.add(touch(label, *value)).clicked() {
-        *value = !*value;
-    }
 }
 
 fn caption(ui: &mut Ui, text: &str) {
@@ -880,6 +692,8 @@ fn color_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
     if mobile.recent.is_empty() && session.active_slot != 0 {
         remember_slot(&mut mobile.recent, session.active_slot);
     }
+    // The desktop's active colour: its picker and hex field.
+    crate::panels::active_color(ui, session);
     let cell = palette_cell(ui.available_width());
     if !mobile.recent.is_empty() {
         caption(ui, tr!("Recent"));
@@ -1134,111 +948,48 @@ fn icon_button(
     response
 }
 
-fn mode_button(
-    ui: &mut Ui,
-    session: &mut Session,
-    id: &str,
-    label: &str,
-    mode: ToolMode,
-    size: Vec2,
-    glyph: char,
-) -> bool {
-    let on = session.tool_mode == mode;
-    icon_button(
-        ui,
-        session,
-        (id, label),
-        UiAction::Mode(mode),
-        on,
-        size,
-        glyph,
-    )
-    .clicked()
-}
-
+/// The Model and Object switch of the desktop viewport, as icons.
 fn editor_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
-    let model = session.editor_mode == EditorMode::Model;
-    if icon_button(
-        ui,
-        session,
-        ("mobile.editor.model", tr_mark!("Model")),
-        UiAction::Editor(EditorMode::Model),
-        model,
-        size,
-        glyph::CUBE,
-    )
-    .clicked()
-    {
-        session.editor_mode = EditorMode::Model;
-    }
-    let object = session.editor_mode == EditorMode::Object;
-    if icon_button(
-        ui,
-        session,
-        ("mobile.editor.object", tr_mark!("Object")),
-        UiAction::Editor(EditorMode::Object),
-        object,
-        size,
-        glyph::SHAPES,
-    )
-    .clicked()
-    {
-        session.editor_mode = EditorMode::Object;
+    for mode in EditorMode::ALL {
+        let on = session.editor_mode == mode;
+        let id = format!("mobile.editor.{}", mode.id());
+        let action = UiAction::Editor(mode);
+        if icon_button(
+            ui,
+            session,
+            (&id, mode.name()),
+            action,
+            on,
+            size,
+            icons::editor(mode),
+        )
+        .clicked()
+        {
+            session.editor_mode = mode;
+        }
     }
 }
 
+/// The Edit and Render switch of the desktop viewport, as icons.
 fn render_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
-    let edit = session.render_mode == RenderMode::Edit;
-    if icon_button(
-        ui,
-        session,
-        ("mobile.render.edit", tr_mark!("Edit")),
-        UiAction::Render(RenderMode::Edit),
-        edit,
-        size,
-        glyph::PENCIL,
-    )
-    .clicked()
-    {
-        session.render_mode = RenderMode::Edit;
+    for mode in RenderMode::ALL {
+        let on = session.render_mode == mode;
+        let id = format!("mobile.render.{}", mode.id());
+        let action = UiAction::Render(mode);
+        if icon_button(
+            ui,
+            session,
+            (&id, mode.name()),
+            action,
+            on,
+            size,
+            icons::render(mode),
+        )
+        .clicked()
+        {
+            session.render_mode = mode;
+        }
     }
-    let render = session.render_mode == RenderMode::Render;
-    if icon_button(
-        ui,
-        session,
-        ("mobile.render.render", tr_mark!("Render")),
-        UiAction::Render(RenderMode::Render),
-        render,
-        size,
-        glyph::CAMERA,
-    )
-    .clicked()
-    {
-        session.render_mode = RenderMode::Render;
-    }
-}
-
-fn tool_slug(tool: Tool) -> &'static str {
-    match tool {
-        Tool::Brush => "brush",
-        Tool::Line => "line",
-        Tool::Circle => "circle",
-        Tool::Square => "square",
-        Tool::Box => "box",
-        Tool::Face => "face",
-        Tool::Generator => "generator",
-        Tool::Tube => "tube",
-        Tool::Strand => "strand",
-        Tool::Sculpt => "sculpt",
-        Tool::Mutator => "mutator",
-        Tool::Marquee => "marquee",
-        Tool::BoxSelect => "box-select",
-        Tool::FloodSelect => "flood",
-    }
-}
-
-fn tool_from_slug(slug: &str) -> Option<Tool> {
-    TOOLS.into_iter().find(|tool| tool_slug(*tool) == slug)
 }
 
 fn axis_of(id: &str) -> Option<Axis> {
@@ -1246,15 +997,6 @@ fn axis_of(id: &str) -> Option<Axis> {
         "mobile.axis.x" => Some(Axis::X),
         "mobile.axis.y" => Some(Axis::Y),
         "mobile.axis.z" => Some(Axis::Z),
-        _ => None,
-    }
-}
-
-fn select_hint(tool: Tool) -> Option<&'static str> {
-    match tool {
-        Tool::Marquee => Some(tr_mark!("Drag a rectangle.")),
-        Tool::BoxSelect => Some(tr_mark!("Drag a box.")),
-        Tool::FloodSelect => Some(tr_mark!("Select connected cells.")),
         _ => None,
     }
 }

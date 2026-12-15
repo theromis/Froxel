@@ -8,85 +8,93 @@ use super::*;
 pub(super) const STRIP_ICON: f32 = 32.0;
 const STRIP_GAP: f32 = 4.0;
 
-/// The strip's tools and their names; the key is [`Tool::key`].
-pub(super) const TOOLS: [(Tool, &str); 14] = [
-    (Tool::Brush, tr_mark!("Brush")),
-    (Tool::Line, tr_mark!("Line")),
-    (Tool::Circle, tr_mark!("Circle")),
-    (Tool::Square, tr_mark!("Square")),
-    (Tool::Box, tr_mark!("Box")),
-    (Tool::Face, tr_mark!("Face")),
-    (Tool::Generator, tr_mark!("Generator")),
-    (Tool::Tube, tr_mark!("Tube")),
-    (Tool::Strand, tr_mark!("Strand")),
-    (Tool::Sculpt, tr_mark!("Sculpt")),
-    (Tool::Mutator, tr_mark!("Mutator")),
-    (Tool::Marquee, tr_mark!("Marquee")),
-    (Tool::BoxSelect, tr_mark!("Box Select")),
-    (Tool::FloodSelect, tr_mark!("Flood")),
-];
-
 /// The tool strip: one column of tool icons, then the Add, Remove, and
 /// Paint modes. Their settings are in [`options`].
 pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
-    let size = STRIP_ICON;
+    let size = egui::Vec2::splat(STRIP_ICON);
     ui.spacing_mut().item_spacing = egui::vec2(STRIP_GAP, STRIP_GAP);
-    for (tool, label) in TOOLS {
-        let shown = crate::i18n::tr(label);
-        let tip = format!("{shown} ({})", tool.key().name());
-        let on = session.tool == tool;
-        let resp = ui
-            .add_sized(
-                [size, size],
-                egui::Button::new("")
-                    .min_size(egui::vec2(size, size))
-                    .selected(on),
-            )
-            .on_hover_text(tip);
-        crate::icons::paint_tool(ui, &resp, tool, on);
-        let rect = resp.rect;
-        let clicked = resp.clicked();
-        let id = format!("tool.{}", label.to_ascii_lowercase().replace(' ', "-"));
-        session.note_ui(&id, shown, rect, UiAction::Tool(tool));
-        if clicked {
+    for tool in Tool::ALL {
+        if tool_button(ui, session, tool, size, session.tool == tool, "tool").clicked() {
             session.tool = tool;
         }
     }
-
     ui.separator();
-    for (name, key, mode) in [
-        (tr_mark!("Add"), "T", ToolMode::Add),
-        (tr_mark!("Remove"), "R", ToolMode::Remove),
-        (tr_mark!("Paint"), "G", ToolMode::Paint),
-    ] {
-        let shown = crate::i18n::tr(name);
-        let on = session.tool_mode == mode;
-        let resp = ui
-            .add_sized(
-                [size, size],
-                egui::Button::new("")
-                    .min_size(egui::vec2(size, size))
-                    .selected(on),
-            )
-            .on_hover_text(format!("{shown} ({key})"));
-        crate::icons::paint(ui, &resp, crate::icons::mode(mode), on);
-        let rect = resp.rect;
-        let clicked = resp.clicked();
-        session.note_ui(
-            &format!("mode.{}", name.to_ascii_lowercase()),
-            shown,
-            rect,
-            UiAction::Mode(mode),
-        );
-        if clicked {
-            session.tool_mode = mode;
-        }
+    for mode in crate::state::ToolMode::ALL {
+        mode_button(ui, session, mode, size, "mode");
+    }
+}
+
+/// A tool's button, as the desktop strip and the phone draw it: its icon,
+/// its name on hover (with its key where there is a keyboard), and the ui
+/// id `{prefix}.{id}` of MCP `set_tool`.
+pub(crate) fn tool_button(
+    ui: &mut Ui,
+    session: &mut Session,
+    tool: Tool,
+    size: egui::Vec2,
+    selected: bool,
+    prefix: &str,
+) -> egui::Response {
+    let shown = crate::i18n::tr(tool.name());
+    let resp = ui
+        .add_sized(
+            size,
+            egui::Button::new("").min_size(size).selected(selected),
+        )
+        .on_hover_text(with_key(shown, tool.key()));
+    crate::icons::paint_tool(ui, &resp, tool, selected);
+    session.note_ui(
+        &format!("{prefix}.{}", tool.id()),
+        shown,
+        resp.rect,
+        UiAction::Tool(tool),
+    );
+    resp
+}
+
+/// A mode's button, as the desktop strip and the phone draw it; a click
+/// picks the mode. True when clicked.
+pub(crate) fn mode_button(
+    ui: &mut Ui,
+    session: &mut Session,
+    mode: crate::state::ToolMode,
+    size: egui::Vec2,
+    prefix: &str,
+) -> bool {
+    let shown = crate::i18n::tr(mode.name());
+    let on = session.tool_mode == mode;
+    let resp = ui
+        .add_sized(size, egui::Button::new("").min_size(size).selected(on))
+        .on_hover_text(with_key(shown, mode.key()));
+    crate::icons::paint(ui, &resp, crate::icons::mode(mode), on);
+    session.note_ui(
+        &format!("{prefix}.{}", mode.id()),
+        shown,
+        resp.rect,
+        UiAction::Mode(mode),
+    );
+    let clicked = resp.clicked();
+    if clicked {
+        session.tool_mode = mode;
+    }
+    clicked
+}
+
+/// A name with its key, where the window has a keyboard.
+fn with_key(name: &str, key: egui::Key) -> String {
+    if crate::mobile::active() {
+        name.to_owned()
+    } else {
+        format!("{name} ({})", key.name())
     }
 }
 
 /// Settings of the current tool, laid out in a row that wraps.
-pub(super) fn options(ui: &mut Ui, session: &mut Session) {
+pub(crate) fn options(ui: &mut Ui, session: &mut Session) {
     ui.label(RichText::new(crate::i18n::tr(session.tool.name())).strong());
+    if let Some(hint) = select_hint(session.tool) {
+        ui.label(RichText::new(crate::i18n::tr(hint)).small().color(DIM));
+    }
     ui.separator();
 
     if !matches!(
@@ -219,6 +227,16 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
     }
     ui.separator();
     viewport_mirror(ui, &mut session.edit.viewport_mirror);
+}
+
+/// How a select tool is used, under its name.
+fn select_hint(tool: Tool) -> Option<&'static str> {
+    match tool {
+        Tool::Marquee => Some(tr_mark!("Drag a rectangle.")),
+        Tool::BoxSelect => Some(tr_mark!("Drag a box.")),
+        Tool::FloodSelect => Some(tr_mark!("Select connected cells.")),
+        _ => None,
+    }
 }
 
 /// Mirror of the brush and shape tools: every cell a stroke writes is

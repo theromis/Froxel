@@ -176,12 +176,12 @@ fn docks_tile_the_window() {
 
 #[test]
 fn every_tool_option_row_fits_a_small_window() {
-    for (tool, label) in tools::TOOLS {
+    for tool in Tool::ALL {
         let mut session = Session::new();
         session.tool = tool;
         let (width, height) = SMALL;
         check_docks(
-            &format!("{label} tool at {width}x{height}"),
+            &format!("{} tool at {width}x{height}", tool.name()),
             width,
             height,
             &mut session,
@@ -221,12 +221,16 @@ fn every_language_fits_the_inspector_and_a_small_window() {
         if !problems.is_empty() {
             continue;
         }
-        for (tool, label) in tools::TOOLS {
+        for tool in Tool::ALL {
             let mut session = Session::new();
             session.tool = tool;
             let (width, height) = SMALL;
             check_docks(
-                &format!("{}: {label} tool at {width}x{height}", language.code),
+                &format!(
+                    "{}: {} tool at {width}x{height}",
+                    language.code,
+                    tool.name()
+                ),
                 width,
                 height,
                 &mut session,
@@ -255,5 +259,4 @@ fn every_tool_has_its_own_key() {
         assert!(!seen.contains(&key), "{} repeats {key:?}", tool.name());
         seen.push(key);
     }
-    assert_eq!(tools::TOOLS.len(), Tool::ALL.len());
 }

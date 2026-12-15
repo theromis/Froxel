@@ -7,7 +7,6 @@ use crate::state::{Tool, ToolMode};
 
 /// Private-use codepoints in the vendored Phosphor subset.
 pub mod glyph {
-    pub const FOLDER: char = '\u{E24A}';
     pub const CUBE: char = '\u{E1DA}';
     pub const SHAPES: char = '\u{EC5E}';
     pub const PENCIL: char = '\u{E3B4}';
@@ -56,6 +55,20 @@ pub fn tool(tool: Tool) -> char {
         Tool::Marquee => glyph::MARQUEE,
         Tool::BoxSelect => glyph::SELECT_ALL,
         Tool::FloodSelect => glyph::DROP,
+    }
+}
+
+pub fn editor(mode: crate::state::EditorMode) -> char {
+    match mode {
+        crate::state::EditorMode::Model => glyph::CUBE,
+        crate::state::EditorMode::Object => glyph::SHAPES,
+    }
+}
+
+pub fn render(mode: crate::state::RenderMode) -> char {
+    match mode {
+        crate::state::RenderMode::Edit => glyph::PENCIL,
+        crate::state::RenderMode::Render => glyph::CAMERA,
     }
 }
 
@@ -157,6 +170,28 @@ pub fn paint_tool(ui: &egui::Ui, response: &egui::Response, tool: Tool, selected
     }
 }
 
+/// The menu icon, three dots, from egui's own fonts: the Phosphor subset
+/// has no list glyph, and the egui fonts have no ☰, ⋮, or ⚙.
+pub const MENU: char = '\u{2026}';
+
+/// Draw [`MENU`] in the middle of a button. The dots sit on the text
+/// baseline, so they are lifted to the middle.
+pub fn paint_menu(ui: &egui::Ui, response: &egui::Response, selected: bool) {
+    let color = if selected || response.hovered() {
+        egui::Color32::WHITE
+    } else {
+        ui.visuals().widgets.inactive.fg_stroke.color
+    };
+    let size = 28.0;
+    ui.painter().text(
+        response.rect.center() - egui::vec2(0.0, size * 0.3),
+        egui::Align2::CENTER_CENTER,
+        MENU.to_string(),
+        egui::FontId::proportional(size),
+        color,
+    );
+}
+
 /// Draw `glyph` in the middle of a button. Selected or hovered is white.
 pub fn paint(ui: &egui::Ui, response: &egui::Response, glyph: char, selected: bool) {
     let color = if selected || response.hovered() {
@@ -171,4 +206,20 @@ pub fn paint(ui: &egui::Ui, response: &egui::Response, glyph: char, selected: bo
         font(),
         color,
     );
+}
+
+#[cfg(test)]
+mod tests {
+    /// The menu glyph is in the fonts every platform has, so the phone's
+    /// menu button never draws an empty box.
+    #[test]
+    fn the_menu_glyph_is_in_the_bundled_fonts() {
+        let ctx = egui::Context::default();
+        ctx.set_fonts(crate::bundled_fonts());
+        ctx.run_ui(egui::RawInput::default(), |_| {})
+            .textures_delta
+            .clear();
+        let font = egui::FontId::proportional(28.0);
+        assert!(ctx.fonts_mut(|fonts| fonts.has_glyph(&font, super::MENU)));
+    }
 }

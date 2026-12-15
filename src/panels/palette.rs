@@ -5,7 +5,7 @@ use egui::{Color32, RichText, Ui};
 use super::*;
 
 /// The active slot and its color picker, beside the grid.
-pub(super) fn active_color(ui: &mut Ui, session: &mut Session) {
+pub(crate) fn active_color(ui: &mut Ui, session: &mut Session) {
     ui.label(RichText::new(tr!("Active")).small().color(DIM));
     ui.horizontal(|ui| {
         ui.monospace(format!("{:>3}", session.active_slot));

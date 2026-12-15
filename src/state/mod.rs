@@ -195,6 +195,37 @@ pub enum ToolMode {
     Paint,
 }
 
+impl ToolMode {
+    /// Every mode, in the order the tool strips show them.
+    pub const ALL: [ToolMode; 3] = [ToolMode::Add, ToolMode::Remove, ToolMode::Paint];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            ToolMode::Add => tr_mark!("Add"),
+            ToolMode::Remove => tr_mark!("Remove"),
+            ToolMode::Paint => tr_mark!("Paint"),
+        }
+    }
+
+    /// The key that selects the mode, in Model mode.
+    pub fn key(self) -> egui::Key {
+        match self {
+            ToolMode::Add => egui::Key::T,
+            ToolMode::Remove => egui::Key::R,
+            ToolMode::Paint => egui::Key::G,
+        }
+    }
+
+    /// The id of its button: `mode.add` on the desktop strip.
+    pub fn id(self) -> &'static str {
+        match self {
+            ToolMode::Add => "add",
+            ToolMode::Remove => "remove",
+            ToolMode::Paint => "paint",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum BrushShape {
     Square,
@@ -321,6 +352,46 @@ pub enum EditorMode {
 pub enum RenderMode {
     Edit,
     Render,
+}
+
+impl EditorMode {
+    /// Both modes, in the order their switch shows them.
+    pub const ALL: [EditorMode; 2] = [EditorMode::Model, EditorMode::Object];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            EditorMode::Model => tr_mark!("Model"),
+            EditorMode::Object => tr_mark!("Object"),
+        }
+    }
+
+    /// The id of its switch: `editor.model`.
+    pub fn id(self) -> &'static str {
+        match self {
+            EditorMode::Model => "model",
+            EditorMode::Object => "object",
+        }
+    }
+}
+
+impl RenderMode {
+    /// Both modes, in the order their switch shows them.
+    pub const ALL: [RenderMode; 2] = [RenderMode::Edit, RenderMode::Render];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            RenderMode::Edit => tr_mark!("Edit"),
+            RenderMode::Render => tr_mark!("Render"),
+        }
+    }
+
+    /// The id of its switch: `render.edit`.
+    pub fn id(self) -> &'static str {
+        match self {
+            RenderMode::Edit => "edit",
+            RenderMode::Render => "render",
+        }
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
