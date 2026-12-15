@@ -2,7 +2,7 @@
 //! exit releases the lock without deleting the snapshot.
 use super::{vox, Session};
 use std::fs::{self, File};
-use std::io::{self, Read, Write};
+use std::io::{self, Read, Seek, Write};
 use std::path::{Path, PathBuf};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant, SystemTime};
@@ -27,7 +27,7 @@ impl CopyFile {
     fn restore(&self, session: &mut Session) -> Result<(), String> {
         let mut bytes = Vec::new();
         let mut reader = &self.file;
-        std::io::Seek::rewind(&mut reader).map_err(|e| e.to_string())?;
+        reader.rewind().map_err(|e| e.to_string())?;
         reader.read_to_end(&mut bytes).map_err(|e| e.to_string())?;
         session.import_bytes(&bytes)?;
         session.path = None;
@@ -59,6 +59,23 @@ fn available(root: &Path) -> Vec<CopyFile> {
     }
     files.sort_by(|a, b| b.path.cmp(&a.path));
     files
+}
+
+// Compare in the worker. An unchanged idle document must not rotate
+// earlier distinct versions out of the recovery list.
+fn matches_last(mut file: File, bytes: &[u8]) -> io::Result<bool> {
+    if file.metadata()?.len() != bytes.len() as u64 {
+        return Ok(false);
+    }
+    file.rewind()?;
+    let mut buffer = [0u8; 16384];
+    for chunk in bytes.chunks(buffer.len()) {
+        file.read_exact(&mut buffer[..chunk.len()])?;
+        if &buffer[..chunk.len()] != chunk {
+            return Ok(false);
+        }
+    }
+    Ok(true)
 }
 
 fn stage(root: &Path, bytes: &[u8]) -> io::Result<NamedTempFile> {
@@ -99,7 +116,7 @@ pub(crate) struct Recovery {
     owned: Vec<CopyFile>,
     epoch: u64,
     due: Instant,
-    writer: Option<JoinHandle<Result<NamedTempFile, String>>>,
+    writer: Option<JoinHandle<Result<Option<NamedTempFile>, String>>>,
     error: Option<String>,
     confirm_delete: Option<usize>,
 }
@@ -147,9 +164,12 @@ impl Recovery {
                 self.writer = Some(worker);
                 return Ok(());
             }
-            let temp = worker
+            let Some(temp) = worker
                 .join()
-                .map_err(|_| "Background writer stopped".to_owned())??;
+                .map_err(|_| "Background writer stopped".to_owned())??
+            else {
+                return Ok(());
+            };
             if session.has_unsaved_changes() {
                 let copy = publish(temp, &session.document_name()).map_err(|e| e.to_string())?;
                 self.owned.push(copy);
@@ -167,6 +187,10 @@ impl Recovery {
             return Ok(());
         }
         let root = self.root.clone().ok_or("No writable recovery directory")?;
+        let previous = self
+            .owned
+            .last()
+            .and_then(|copy| copy.file.try_clone().ok());
         let snap = session.snapshot();
         let markers = session.encode_markers();
         self.writer = Some(
@@ -182,7 +206,10 @@ impl Recovery {
                         markers,
                         snap.face_uv,
                     )?;
-                    stage(&root, &bytes).map_err(|e| e.to_string())
+                    if previous.is_some_and(|file| matches_last(file, &bytes).unwrap_or(false)) {
+                        return Ok(None);
+                    }
+                    stage(&root, &bytes).map(Some).map_err(|e| e.to_string())
                 })
                 .map_err(|e| e.to_string())?,
         );
@@ -296,10 +323,14 @@ mod tests {
         session.path = Some(source.clone());
         session.mark_unsaved();
         let mut recovery = Recovery::at(&session, Some(dir.path().into()));
-        for _ in 0..4 {
+        for slot in 1..=4 {
+            session.objects[0].cells.insert((0, 0, 0), slot);
             write_now(&mut recovery, &mut session);
         }
         assert_eq!(recovery.owned.len(), KEEP);
+        let oldest = recovery.owned[0].path.clone();
+        write_now(&mut recovery, &mut session);
+        assert_eq!(recovery.owned[0].path, oldest);
         assert!(available(dir.path()).is_empty());
         drop(recovery);
         let files = available(dir.path());
