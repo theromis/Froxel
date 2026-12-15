@@ -20,13 +20,23 @@ after a successful download. Inspect Git changes and remove obsolete local scree
 before replacing a gallery. Play shares its numeric screenshot filenames with F-Droid.
 Apple contact details and review notes stay out of this public repository.
 
+## Where the text lives (2026-12-15)
+
+- Google Play and F-Droid: `metadata/android/<language>/` (title, short and full
+  description), en-US and 33 translations. F-Droid reads them from here; Google Play
+  gets them through Terraform in the lonjegames repository (`infra/googleplay/`), so
+  `push_play` sends only the images.
+- App Store: each version's description, keywords, promotional text and URLs are in
+  Terraform in the lonjegames repository (`infra/appstore/texts/froxel/`); this folder
+  keeps release notes, copyright and App Review details. `pull` drops the text files.
+
 ## Update a listing
 
 Review the diff and obtain approval for each store update first.
 
     fastlane push_apple platform:ios
     fastlane push_apple platform:macos
-    fastlane push_play
+    fastlane push_play images:true
 
 These commands send text only. Add `screenshots:true` on Apple or `images:true` on
 Play to replace the corresponding gallery. Apple needs an editable version.

@@ -1,0 +1,25 @@
+O Froxel é um editor de vóxeis para telemóveis e tablets Android. Construa modelos cubo a cubo, pinte-os com as cores da paleta e faça o render com um verdadeiro traçador de caminhos que corre na GPU.
+
+EDIÇÃO TÁTIL
+• Um dedo usa a ferramenta ativa. Com dois dedos roda a vista e faz zoom em pinça. Com três dedos desloca a vista.
+• Pincel, linha, círculo, quadrado, caixa e preenchimento de face.
+• Geradores e mutadores.
+• Retângulo de seleção, seleção por caixa e seleção por inundação.
+• Modos Adicionar, Remover e Pintar, com anulação de cada traço.
+• Toque sem soltar na cor e depois toque num vóxel para obter a sua cor.
+
+RENDER
+• O modo de render calcula a cena por traçado de caminhos, com céu, sol, metal, vidro e emissão.
+• A imagem continua a ser refinada enquanto olha para ela. «Guardar render» grava um PNG.
+
+FICHEIROS DO MAGICAVOXEL
+• Abre e guarda ficheiros .vox mantendo grupos, camadas, objetos ocultos e materiais.
+• Os ficheiros guardados no Froxel abrem no MagicaVoxel e na versão para computador do Froxel.
+• Os seus modelos ficam no armazenamento da aplicação.
+
+TABLETS
+• Num tablet, as ferramentas e a paleta ficam ao lado da área de visualização, como no computador.
+
+Experimente com a rã e o nenúfar incluídos, no botão da pasta.
+
+O Froxel é de código aberto (MIT) e também funciona em macOS, Windows, Linux, FreeBSD e iOS. Não recolhe dados, não precisa de conta e não pede permissões.

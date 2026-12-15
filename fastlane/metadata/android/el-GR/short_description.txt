@@ -1,0 +1,1 @@
+Επεξεργαστής voxel για αρχεία .vox του MagicaVoxel: 3D pixel art, απόδοση GPU

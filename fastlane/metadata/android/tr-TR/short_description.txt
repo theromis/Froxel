@@ -1,0 +1,1 @@
+MagicaVoxel .vox dosyaları için voksel editörü: 3D piksel sanatı, GPU render

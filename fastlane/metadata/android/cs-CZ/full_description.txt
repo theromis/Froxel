@@ -1,0 +1,25 @@
+Froxel je editor voxelů pro telefony a tablety s Androidem. Stavějte modely kostku po kostce, malujte je barvami z palety a renderujte je skutečným path tracerem, který běží na GPU.
+
+ÚPRAVY DOTYKEM
+• Jeden prst používá aktivní nástroj. Dvěma prsty otáčíte pohledem a sevřením přibližujete. Třemi prsty posouváte pohled.
+• Štětec, čára, kruh, čtverec, kvádr a výplň stěny.
+• Generátory a mutátory.
+• Výběr oblasti, výběr obdélníkem a výběr vyplněním.
+• Režimy Přidat, Odebrat a Malovat, s možností vrátit zpět každý tah.
+• Dlouze stiskněte barvu a pak klepněte na voxel, abyste převzali jeho barvu.
+
+RENDER
+• Režim renderu počítá scénu metodou path tracing, s oblohou, sluncem, kovem, sklem a emisí.
+• Obraz se dále zpřesňuje, zatímco se na něj díváte. „Uložit render“ zapíše soubor PNG.
+
+SOUBORY MAGICAVOXEL
+• Otevírá a ukládá soubory .vox se zachováním skupin, vrstev, skrytých objektů a materiálů.
+• Soubory uložené ve Froxelu se otevřou v MagicaVoxelu i v desktopové verzi Froxelu.
+• Vaše modely zůstávají v úložišti aplikace.
+
+TABLETY
+• Na tabletu jsou nástroje a paleta vedle zobrazení, stejně jako na počítači.
+
+Vyzkoušejte to na přiložené žábě a leknínovém listu pod tlačítkem složky.
+
+Froxel je open source (MIT) a běží také na macOS, Windows, Linuxu, FreeBSD a iOS. Nesbírá žádná data, nepotřebuje účet a nežádá o žádná oprávnění.

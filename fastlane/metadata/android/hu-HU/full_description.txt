@@ -1,0 +1,25 @@
+A Froxel voxelszerkesztő Android telefonokra és táblagépekre. Építsen modelleket kockáról kockára, fesse ki őket a paletta színeivel, és renderelje őket egy valódi, a GPU-n futó útvonalkövetővel.
+
+ÉRINTÉSES SZERKESZTÉS
+• Egy ujj az aktív eszközt használja. Két ujjal forgatja a nézetet, és csippentéssel nagyít. Három ujjal mozgatja a nézetet.
+• Ecset, vonal, kör, négyzet, doboz és lapkitöltés.
+• Generátorok és mutátorok.
+• Téglalapos kijelölés, dobozos kijelölés és elárasztásos kijelölés.
+• Hozzáadás, Eltávolítás és Festés mód, minden vonás visszavonható.
+• Nyomja hosszan a színt, majd koppintson egy voxelre a színe felvételéhez.
+
+RENDERELÉS
+• A render mód útvonalkövetéssel számolja ki a jelenetet, égbolttal, nappal, fémmel, üveggel és kibocsátással.
+• A kép folyamatosan finomodik, miközben nézi. A „Render mentése” PNG-fájlt ír.
+
+MAGICAVOXEL-FÁJLOK
+• Megnyitja és menti a .vox fájlokat, megőrizve a csoportokat, rétegeket, rejtett objektumokat és anyagokat.
+• A Froxelben mentett fájlok megnyílnak a MagicaVoxelben és a Froxel asztali változatában.
+• A modelljei az alkalmazás tárhelyén maradnak.
+
+TÁBLAGÉPEK
+• Táblagépen az eszközök és a paletta a nézetablak mellett vannak, mint az asztali változatban.
+
+Próbálja ki a mellékelt békán és tavirózsalevélen, a mappa gomb alatt.
+
+A Froxel nyílt forráskódú (MIT), és macOS, Windows, Linux, FreeBSD és iOS rendszeren is fut. Nem gyűjt adatokat, nem kell hozzá fiók, és nem kér engedélyeket.

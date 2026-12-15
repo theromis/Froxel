@@ -1,0 +1,25 @@
+Froxel on vokselieditori Android-puhelimille ja -tableteille. Rakenna malleja kuutio kerrallaan, maalaa ne paletin väreillä ja renderöi ne aidolla polunjäljittimellä, joka toimii GPU:lla.
+
+KOSKETUSMUOKKAUS
+• Yksi sormi käyttää aktiivista työkalua. Kahdella sormella kierrät näkymää ja zoomaat nipistämällä. Kolmella sormella panoroit.
+• Sivellin, viiva, ympyrä, neliö, laatikko ja tahkon täyttö.
+• Generaattorit ja mutaattorit.
+• Aluevalinta, laatikkovalinta ja tulvavalinta.
+• Lisää-, Poista- ja Maalaa-tilat, ja jokaisen vedon voi kumota.
+• Paina väriä pitkään ja napauta sitten vokselia valitaksesi sen värin.
+
+RENDERÖINTI
+• Renderöintitila laskee näkymän polunjäljityksellä, mukana taivas, aurinko, metalli, lasi ja emissio.
+• Kuva tarkentuu koko ajan, kun katselet sitä. ”Tallenna renderöinti” kirjoittaa PNG-tiedoston.
+
+MAGICAVOXEL-TIEDOSTOT
+• Avaa ja tallentaa .vox-tiedostot niin, että ryhmät, kerrokset, piilotetut objektit ja materiaalit säilyvät.
+• Froxelissa tallennetut tiedostot aukeavat MagicaVoxelissa ja Froxelin työpöytäversiossa.
+• Mallisi pysyvät sovelluksen tallennustilassa.
+
+TABLETIT
+• Tabletilla työkalut ja paletti ovat näkymäikkunan vieressä, kuten työpöytäversiossa.
+
+Kokeile mukana tulevalla sammakolla ja lumpeenlehdellä, jotka löytyvät kansiopainikkeen takaa.
+
+Froxel on avointa lähdekoodia (MIT) ja toimii myös macOS:llä, Windowsilla, Linuxilla, FreeBSD:llä ja iOS:llä. Se ei kerää tietoja, ei vaadi tiliä eikä pyydä käyttöoikeuksia.

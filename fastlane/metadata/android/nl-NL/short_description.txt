@@ -1,0 +1,1 @@
+Voxel-editor voor MagicaVoxel .vox: 3D-pixelart met een GPU-pathtracer

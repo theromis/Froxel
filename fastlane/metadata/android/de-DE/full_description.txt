@@ -1,0 +1,25 @@
+Froxel ist ein Voxel-Editor für Android-Smartphones und -Tablets. Bauen Sie Modelle Würfel für Würfel, bemalen Sie sie mit Farben aus der Palette und rendern Sie sie mit einem echten Pathtracer, der auf der GPU läuft.
+
+BEARBEITEN PER TOUCH
+• Ein Finger nutzt das aktive Werkzeug. Mit zwei Fingern drehen Sie die Ansicht und zoomen per Pinch-Geste. Mit drei Fingern verschieben Sie sie.
+• Pinsel, Linie, Kreis, Quadrat, Box und Flächenfüllung.
+• Generatoren und Mutatoren.
+• Rahmen, Box-Auswahl und Flut-Auswahl.
+• Modi Hinzufügen, Entfernen und Malen, mit Rückgängig für jeden Strich.
+• Halten Sie die Farbe gedrückt und tippen Sie dann auf einen Voxel, um dessen Farbe aufzunehmen.
+
+RENDERN
+• Der Render-Modus berechnet die Szene per Pathtracing, mit Himmel, Sonne, Metall, Glas und Emission.
+• Das Bild wird immer feiner, während Sie es betrachten. „Render speichern“ schreibt eine PNG-Datei.
+
+MAGICAVOXEL-DATEIEN
+• Öffnet und speichert .vox-Dateien samt Gruppen, Schichten, ausgeblendeten Objekten und Materialien.
+• In Froxel gespeicherte Dateien öffnen sich in MagicaVoxel und in der Desktop-Version von Froxel.
+• Ihre Modelle bleiben im Speicher der App.
+
+TABLETS
+• Auf einem Tablet liegen Werkzeuge und Palette neben dem Viewport, wie auf dem Desktop.
+
+Probieren Sie es mit dem mitgelieferten Frosch und Seerosenblatt aus, unter der Ordner-Schaltfläche.
+
+Froxel ist Open Source (MIT) und läuft auch unter macOS, Windows, Linux, FreeBSD und iOS. Es erfasst keine Daten, braucht kein Konto und fragt nach keinen Berechtigungen.

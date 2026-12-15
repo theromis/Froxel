@@ -12,6 +12,8 @@ APP_INFO = %w[name.txt subtitle.txt privacy_url.txt apple_tv_privacy_policy.txt
               primary_category.txt secondary_category.txt primary_first_sub_category.txt
               primary_second_sub_category.txt secondary_first_sub_category.txt
               secondary_second_sub_category.txt].freeze
+# Each version's text per locale, which Terraform holds instead (lonjegames infra/appstore/texts/, 2026-12-15).
+VERSION_TEXT = %w[description.txt keywords.txt promotional_text.txt marketing_url.txt support_url.txt].freeze
 
 def here
   File.expand_path(FastlaneCore::FastlaneFolder.path)
@@ -36,6 +38,7 @@ def download(root, options)
       # The app's information (name, subtitle, privacy URLs, categories) lives in Terraform
       # (~/work/lonjegames/infra/appstore/app_info.tf), so no platform's files keep a copy for deliver to send.
       APP_INFO.each { |file| Dir.glob(File.join(meta, "**", file)).each { |path| FileUtils.rm_f(path) } }
+      VERSION_TEXT.each { |file| Dir.glob(File.join(meta, "*", file)).each { |path| FileUtils.rm_f(path) } }
       shots = File.join(root, "screenshots", name)
       sh("fastlane", "deliver", "download_screenshots", "--platform", APPLE[name], "--screenshots_path", shots)
       next unless Dir.glob(File.join(shots, "**", "*.{png,jpg,jpeg}")).empty?
@@ -115,6 +118,7 @@ lane :push_play do |options|
   end
   supply(
     metadata_path: File.join(here, "metadata", "android"),
+    skip_upload_metadata: true, # the text goes to Play through Terraform (lonjegames infra/googleplay/listings.tf), from these files
     skip_upload_apk: true,
     skip_upload_aab: true,
     skip_upload_changelogs: true,

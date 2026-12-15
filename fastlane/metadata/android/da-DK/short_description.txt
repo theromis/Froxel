@@ -1,0 +1,1 @@
+Voxel-editor til MagicaVoxel .vox: 3D-pixelkunst med GPU-stisporer

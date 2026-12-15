@@ -1,0 +1,1 @@
+Editor voxel pentru fișiere MagicaVoxel .vox: pixel art 3D și randare pe GPU

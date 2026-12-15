@@ -1,0 +1,25 @@
+Froxel este un editor voxel pentru telefoane și tablete Android. Construiți modele cub cu cub, pictați-le cu culorile din paletă și randați-le cu un trasor de căi adevărat, care rulează pe GPU.
+
+EDITARE PRIN ATINGERE
+• Un deget folosește unealta activă. Cu două degete rotiți vederea și apropiați prin ciupire. Cu trei degete deplasați vederea.
+• Pensulă, linie, cerc, pătrat, cutie și umplere de față.
+• Generatoare și mutatoare.
+• Marchiză, selecție cutie și selecție prin inundare.
+• Modurile Adăugare, Eliminare și Pictare, cu anulare pentru fiecare tușă.
+• Apăsați lung pe culoare, apoi atingeți un voxel pentru a-i prelua culoarea.
+
+RANDARE
+• Modul de randare calculează scena prin trasarea căilor, cu cer, soare, metal, sticlă și emisie.
+• Imaginea continuă să se rafineze cât timp o priviți. „Salvează randarea” scrie un fișier PNG.
+
+FIȘIERE MAGICAVOXEL
+• Deschide și salvează fișiere .vox, păstrând grupurile, straturile, obiectele ascunse și materialele.
+• Fișierele salvate în Froxel se deschid în MagicaVoxel și în versiunea desktop a Froxel.
+• Modelele dvs. rămân în spațiul de stocare al aplicației.
+
+TABLETE
+• Pe tabletă, uneltele și paleta stau lângă viewport, ca pe desktop.
+
+Încercați-l cu broasca și frunza de nufăr incluse, de sub butonul dosarului.
+
+Froxel este open source (MIT) și rulează și pe macOS, Windows, Linux, FreeBSD și iOS. Nu colectează date, nu necesită cont și nu cere permisiuni.

@@ -1,0 +1,25 @@
+Froxel är en voxelredigerare för Android-telefoner och surfplattor. Bygg modeller kub för kub, måla dem med färger från paletten och rendera dem med en riktig banspårare som körs på GPU:n.
+
+REDIGERA MED PEKSKÄRMEN
+• Ett finger använder det aktiva verktyget. Med två fingrar roterar du vyn och nyper för att zooma. Med tre fingrar panorerar du.
+• Pensel, linje, cirkel, fyrkant, låda och ytfyllning.
+• Generatorer och mutatorer.
+• Rektangelmarkering, lådmarkering och flödesmarkering.
+• Lägena Lägg till, Ta bort och Måla, med ångra för varje drag.
+• Håll länge på färgen och tryck sedan på en voxel för att hämta dess färg.
+
+RENDERING
+• Renderingsläget beräknar scenen med banspårning, med himmel, sol, metall, glas och emission.
+• Bilden fortsätter att förfinas medan du tittar på den. ”Spara rendering” skriver en PNG.
+
+MAGICAVOXEL-FILER
+• Öppnar och sparar .vox-filer med grupper, lager, dolda objekt och material bevarade.
+• Filer som sparats i Froxel öppnas i MagicaVoxel och i datorversionen av Froxel.
+• Dina modeller stannar i appens lagring.
+
+SURFPLATTOR
+• På en surfplatta sitter verktygen och paletten bredvid visningsytan, som på datorn.
+
+Prova med den medföljande grodan och näckrosbladet, under mappknappen.
+
+Froxel är öppen källkod (MIT) och körs även på macOS, Windows, Linux, FreeBSD och iOS. Appen samlar inte in några data, kräver inget konto och ber inte om några behörigheter.

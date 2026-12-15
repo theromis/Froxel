@@ -1,0 +1,25 @@
+Froxel is een voxel-editor voor Android-telefoons en -tablets. Bouw modellen kubus voor kubus, schilder ze met kleuren uit het palet en render ze met een echte pathtracer die op de GPU draait.
+
+BEWERKEN MET AANRAKING
+• Eén vinger gebruikt het actieve gereedschap. Met twee vingers draai je om het model en zoom je in door te knijpen. Met drie vingers verschuif je het beeld.
+• Penseel, lijn, cirkel, vierkant, box en vlakvulling.
+• Generators en mutators.
+• Kader, boxselectie en vloedselectie.
+• Modi Toevoegen, Verwijderen en Schilderen, met ongedaan maken voor elke streek.
+• Druk lang op de kleur en tik dan op een voxel om de kleur ervan op te nemen.
+
+RENDEREN
+• De rendermodus berekent de scène met pathtracing, met hemel, zon, metaal, glas en emissie.
+• Het beeld wordt steeds verder verfijnd terwijl je ernaar kijkt. ‘Render opslaan’ schrijft een PNG.
+
+MAGICAVOXEL-BESTANDEN
+• Opent en bewaart .vox-bestanden met behoud van groepen, lagen, verborgen objecten en materialen.
+• Bestanden die in Froxel zijn opgeslagen, openen in MagicaVoxel en in de desktopversie van Froxel.
+• Je modellen blijven in de opslag van de app.
+
+TABLETS
+• Op een tablet staan het gereedschap en het palet naast de viewport, zoals op de desktop.
+
+Probeer het uit met de meegeleverde kikker en het waterlelieblad, onder de mapknop.
+
+Froxel is open source (MIT) en draait ook op macOS, Windows, Linux, FreeBSD en iOS. Het verzamelt geen gegevens, heeft geen account nodig en vraagt geen machtigingen.

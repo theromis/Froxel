@@ -1,0 +1,1 @@
+Trình chỉnh sửa voxel cho tệp .vox MagicaVoxel: pixel art 3D, render bằng GPU

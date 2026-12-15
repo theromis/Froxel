@@ -1,0 +1,1 @@
+Voxel-Editor für MagicaVoxel .vox: 3D-Pixel-Art mit GPU-Pathtracer

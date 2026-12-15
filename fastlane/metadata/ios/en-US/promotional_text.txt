@@ -1,1 +1,0 @@
-Sculpt voxel models with your fingers, then path-trace them on the GPU. Opens and saves MagicaVoxel .vox files.

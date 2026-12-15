@@ -1,0 +1,1 @@
+Editor voxelov pre súbory MagicaVoxel .vox: 3D pixel art a path tracing na GPU

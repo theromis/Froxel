@@ -1,0 +1,25 @@
+Froxel, Android telefon ve tabletler için bir voksel editörüdür. Modelleri küp küp oluşturun, paletteki renklerle boyayın ve GPU üzerinde çalışan gerçek bir yol izleyiciyle render alın.
+
+DOKUNARAK DÜZENLEME
+• Tek parmak etkin aracı kullanır. İki parmakla görünümü döndürür, sıkıştırarak yakınlaştırırsınız. Üç parmakla görünümü kaydırırsınız.
+• Fırça, çizgi, çember, kare, kutu ve yüz doldurma.
+• Üreteçler ve mutatorlar.
+• Seçim çerçevesi, kutu seçimi ve taşma seçimi.
+• Ekle, Kaldır ve Boya kipleri; her fırça darbesi geri alınabilir.
+• Renge uzun basın, ardından rengini almak için bir voksele dokunun.
+
+RENDER
+• Render kipi sahneyi yol izleme yöntemiyle hesaplar: gökyüzü, güneş, metal, cam ve ışıma.
+• Siz bakarken görüntü netleşmeye devam eder. "Render'ı kaydet" bir PNG dosyası yazar.
+
+MAGICAVOXEL DOSYALARI
+• .vox dosyalarını grupları, katmanları, gizli nesneleri ve malzemeleri koruyarak açar ve kaydeder.
+• Froxel'de kaydedilen dosyalar MagicaVoxel'de ve Froxel'in masaüstü sürümünde açılır.
+• Modelleriniz uygulamanın depolama alanında kalır.
+
+TABLETLER
+• Tablette araçlar ve palet, masaüstündeki gibi görüntü alanının yanında durur.
+
+Klasör düğmesinin altındaki hazır kurbağa ve nilüfer yaprağıyla deneyin.
+
+Froxel açık kaynaklıdır (MIT) ve macOS, Windows, Linux, FreeBSD ve iOS'ta da çalışır. Veri toplamaz, hesap gerektirmez ve hiçbir izin istemez.

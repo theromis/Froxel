@@ -1,0 +1,1 @@
+Voxelszerkesztő MagicaVoxel .vox fájlokhoz: 3D pixel art, GPU-s renderelés

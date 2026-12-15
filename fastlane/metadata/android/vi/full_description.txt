@@ -1,0 +1,25 @@
+Froxel là trình chỉnh sửa voxel cho điện thoại và máy tính bảng Android. Dựng mô hình từng khối một, tô màu bằng bảng màu và render bằng trình dò đường tia thực thụ chạy trên GPU.
+
+CHỈNH SỬA BẰNG CẢM ỨNG
+• Một ngón tay dùng công cụ đang chọn. Hai ngón tay để xoay quanh mô hình và chụm để thu phóng. Ba ngón tay để di chuyển khung nhìn.
+• Cọ, đường thẳng, hình tròn, hình vuông, hộp và lấp đầy mặt.
+• Trình tạo và biến đổi.
+• Khung chọn, chọn hộp và chọn loang.
+• Chế độ Thêm, Xóa và Tô, có hoàn tác cho từng nét.
+• Nhấn giữ ô màu, rồi chạm vào một voxel để lấy màu của nó.
+
+RENDER
+• Chế độ render tính toán cảnh bằng dò đường tia, với bầu trời, mặt trời, kim loại, thủy tinh và phát sáng.
+• Hình ảnh tiếp tục được tinh chỉnh trong khi bạn xem. Lưu render ghi ra một tệp PNG.
+
+TỆP MAGICAVOXEL
+• Mở và lưu tệp .vox, giữ nguyên nhóm, lớp, đối tượng ẩn và vật liệu.
+• Tệp lưu trong Froxel mở được trong MagicaVoxel và trong phiên bản Froxel dành cho máy tính.
+• Mô hình của bạn nằm trong bộ nhớ của ứng dụng.
+
+MÁY TÍNH BẢNG
+• Trên máy tính bảng, công cụ và bảng màu nằm bên cạnh khung nhìn, giống như trên máy tính.
+
+Hãy thử với chú ếch và lá súng có sẵn, trong nút thư mục.
+
+Froxel là phần mềm mã nguồn mở (MIT) và cũng chạy trên macOS, Windows, Linux, FreeBSD và iOS. Ứng dụng không thu thập dữ liệu, không cần tài khoản và không yêu cầu quyền nào.

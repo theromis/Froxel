@@ -1,0 +1,25 @@
+Froxel adalah editor voxel untuk ponsel dan tablet Android. Bangun model kubus demi kubus, warnai dengan warna dari palet, lalu render dengan path tracer sungguhan yang berjalan di GPU.
+
+EDIT DENGAN SENTUHAN
+• Satu jari memakai alat yang aktif. Dua jari untuk memutar tampilan dan mencubit untuk zoom. Tiga jari untuk menggeser tampilan.
+• Kuas, garis, lingkaran, persegi, kotak, dan isi sisi.
+• Generator dan mutator.
+• Seleksi area, pilih kotak, dan pilih banjir.
+• Mode Tambah, Hapus, dan Warnai, dengan urungkan untuk setiap goresan.
+• Tekan lama warna, lalu ketuk voxel untuk mengambil warnanya.
+
+RENDER
+• Mode render menghitung adegan dengan path tracing, lengkap dengan langit, matahari, logam, kaca, dan emisi.
+• Gambar terus diperhalus selama Anda melihatnya. Simpan Render menulis file PNG.
+
+FILE MAGICAVOXEL
+• Membuka dan menyimpan file .vox dengan tetap mempertahankan grup, lapisan, objek tersembunyi, dan material.
+• File yang disimpan di Froxel dapat dibuka di MagicaVoxel dan di Froxel versi desktop.
+• Model Anda tetap berada di penyimpanan aplikasi.
+
+TABLET
+• Di tablet, alat dan palet berada di samping viewport, seperti di desktop.
+
+Coba dengan katak dan daun teratai bawaan, di bawah tombol folder.
+
+Froxel bersifat open source (MIT) dan juga berjalan di macOS, Windows, Linux, FreeBSD, dan iOS. Aplikasi ini tidak mengumpulkan data, tidak memerlukan akun, dan tidak meminta izin apa pun.

@@ -1,0 +1,1 @@
+Editor de vóxeles para archivos .vox de MagicaVoxel: pixel art 3D, render GPU

@@ -1,0 +1,1 @@
+MagicaVoxel .vox 파일용 복셀 에디터: 3D 도트 아트와 GPU 패스 트레이싱 렌더링

@@ -423,7 +423,9 @@ has been run with a store account yet.
 F-Droid builds the app from source and signs it with its own key, so its
 install does not update one from the other channels. The listing is in this
 repository, in the Fastlane layout that F-Droid reads:
-`fastlane/metadata/android/en-US/` holds `title.txt`, `short_description.txt`
+`fastlane/metadata/android/en-US/` (and since 2026-12-15 the same three texts
+in 33 more languages, `fastlane/metadata/android/<language>/`, which Google Play
+also gets from these files through Terraform in the lonjegames repository) holds `title.txt`, `short_description.txt`
 (80 characters), `full_description.txt` (4000), `images/icon.png`,
 `images/featureGraphic.png`, `images/phoneScreenshots/`,
 `images/tenInchScreenshots/` (copies of `promo/store/play-*.png`), and
