@@ -282,42 +282,18 @@ pub(super) fn install(
     warnings: &mut Vec<String>,
 ) {
     for entry in stored {
-        let by_trn: Vec<usize> = entry
-            .trn
-            .map(|trn| {
-                objects
-                    .iter()
-                    .enumerate()
-                    .filter(|(_, o)| o.file.as_ref().is_some_and(|link| link.trn == trn))
-                    .map(|(i, _)| i)
-                    .collect()
-            })
-            .unwrap_or_default();
-        let target = if by_trn.len() == 1 {
-            by_trn[0]
-        } else {
-            let by_name: Vec<usize> = objects
-                .iter()
-                .enumerate()
-                .filter(|(_, o)| o.name == entry.name)
-                .map(|(i, _)| i)
-                .collect();
-            match by_name.len() {
-                1 => by_name[0],
-                0 => {
-                    warnings.push(format!(
-                        "The modifier stack of `{}` has no object in the file; it was left out.",
-                        entry.name
-                    ));
-                    continue;
-                }
-                n => {
-                    warnings.push(format!(
-                        "{n} objects are named `{}`, and the file does not say which one owns its modifier stack; the stack was left out and the voxels kept. Rename one and set the stack again.",
-                        entry.name
-                    ));
-                    continue;
-                }
+        let target = match owner(objects, entry.trn, &entry.name) {
+            Owner::At(index) => index,
+            Owner::Missing => {
+                warnings.push(format!(
+                    "The modifier stack of `{}` has no object in the file; it was left out.",
+                    entry.name
+                ));
+                continue;
+            }
+            Owner::Ambiguous(count) => {
+                warnings.push(ambiguous_warning("modifier stack", &entry.name, count));
+                continue;
             }
         };
         let object = &mut objects[target];

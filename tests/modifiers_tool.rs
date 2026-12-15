@@ -374,3 +374,61 @@ fn version_one_stacks_bind_by_a_unique_name_only() {
     assert!(resaved.load_warnings.is_empty());
     assert_eq!(owners(&mut resaved)[1].1, sorted(&ambiguous, 1));
 }
+
+/// Scripts, strands, and skins stay with their objects when names repeat,
+/// as stacks do, and an object with no voxels keeps its script and strands
+/// together.
+#[test]
+fn scripts_strands_and_skins_keep_their_owners_when_names_repeat() {
+    let mut doc = Session::new();
+    doc.objects[0].name = "rock".into();
+    doc.objects[0].cells = (0..4).map(|x| ((x, 0, 0), 1u8)).collect();
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"position": [30, 0, 0], "name": "rock"}),
+    )
+    .unwrap();
+    doc.objects[1].cells = (0..6)
+        .flat_map(|x| (0..6).flat_map(move |y| (0..6).map(move |z| ((x, y, z), 2u8))))
+        .collect();
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"position": [60, 0, 0], "name": "ghost"}),
+    )
+    .unwrap();
+    for index in [1, 2] {
+        apply(
+            &mut doc,
+            "strand.add",
+            &json!({"object": index, "points": [[0, 0, 0], [0, 0, 6]], "palette": 3}),
+        )
+        .unwrap();
+        apply(
+            &mut doc,
+            "script.set",
+            &json!({"object": index, "source": "// kept\n"}),
+        )
+        .unwrap();
+    }
+    apply(&mut doc, "skin.set", &json!({"object": 1})).unwrap();
+    for loaded in [reload(&doc), reload(&reload(&doc))] {
+        assert!(
+            loaded.load_warnings.is_empty(),
+            "{:?}",
+            loaded.load_warnings
+        );
+        assert_eq!(loaded.objects.len(), 3);
+        let by_cells = |n: usize| loaded.objects.iter().find(|o| o.cells.len() == n).unwrap();
+        let (small, big, ghost) = (by_cells(4), by_cells(216), by_cells(0));
+        assert!(small.strands.is_empty() && small.skin.is_none());
+        assert!(small.script.source.is_empty());
+        assert_eq!(big.strands.len(), 1);
+        assert!(big.skin.is_some());
+        assert_eq!(big.script.source, "// kept\n");
+        assert_eq!(ghost.name, "ghost");
+        assert_eq!(ghost.strands.len(), 1);
+        assert_eq!(ghost.script.source, "// kept\n");
+    }
+}

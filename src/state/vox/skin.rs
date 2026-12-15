@@ -10,12 +10,17 @@
 use super::*;
 use crate::tools::{Skin, SkinAxis};
 
-pub(crate) const MVSK_VERSION: u32 = 1;
+pub(crate) const MVSK_VERSION: u32 = 2;
 
-pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
-    let kept: Vec<(&str, &Skin)> = objects
+/// The chunk for `objects`, each with the transform node it was written as
+/// (`trns`). Version 2 puts that node id (i32) before each record's name;
+/// version 1 had the name alone. A skin of an object left out of the file
+/// (it has no cells) is left out too.
+pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>> {
+    let kept: Vec<(&str, &Skin, i32)> = objects
         .iter()
-        .filter_map(|o| o.skin.as_ref().map(|s| (o.name.as_str(), s)))
+        .zip(trns)
+        .filter_map(|(o, trn)| Some((o.name.as_str(), o.skin.as_ref()?, (*trn)?)))
         .collect();
     if kept.is_empty() {
         return None;
@@ -23,7 +28,8 @@ pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
     let mut body = Vec::new();
     body.extend_from_slice(&MVSK_VERSION.to_le_bytes());
     body.extend_from_slice(&(kept.len() as u32).to_le_bytes());
-    for (name, skin) in kept {
+    for (name, skin, trn) in kept {
+        body.extend_from_slice(&trn.to_le_bytes());
         body.extend_from_slice(&(name.len() as u32).to_le_bytes());
         body.extend_from_slice(name.as_bytes());
         body.push(skin.axis.code());
@@ -66,10 +72,10 @@ fn read_f32(body: &[u8], at: &mut usize) -> Result<f32, String> {
     Ok(f32::from_le_bytes(take(body, at, 4)?.try_into().unwrap()))
 }
 
-pub(crate) fn decode(body: &[u8]) -> Result<Vec<(String, Skin)>, String> {
+pub(crate) fn decode(body: &[u8]) -> Result<Vec<(Option<i32>, String, Skin)>, String> {
     let mut at = 0usize;
     let version = read_u32(body, &mut at)?;
-    if version != MVSK_VERSION {
+    if !(1..=MVSK_VERSION).contains(&version) {
         return Err(format!("MVSK version {version} is not supported"));
     }
     let count = read_u32(body, &mut at)? as usize;
@@ -78,6 +84,11 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<(String, Skin)>, String> {
     }
     let mut out = Vec::with_capacity(count.min(1024));
     for _ in 0..count {
+        let trn = if version >= 2 {
+            Some(read_u32(body, &mut at)? as i32)
+        } else {
+            None
+        };
         let len = read_u32(body, &mut at)? as usize;
         if len > 4096 {
             return Err("MVSK name is too long".into());
@@ -109,17 +120,24 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<(String, Skin)>, String> {
             seed: read_u32(body, &mut at)?,
         };
         skin.check().map_err(|e| format!("MVSK {name}: {e}"))?;
-        out.push((name, skin));
+        out.push((trn, name, skin));
     }
     Ok(out)
 }
 
-/// Gives the loaded objects their skins by name. A name with no object is
-/// dropped: a skin needs cells.
-pub(super) fn install(objects: &mut [LoadedObject], stored: Vec<(String, Skin)>) {
-    for (name, skin) in stored {
-        if let Some(object) = objects.iter_mut().find(|o| o.name == name) {
-            object.skin = Some(skin);
+/// Gives the loaded objects their skins ([`owner`]). A record with no
+/// object is dropped, since a skin needs cells, and one whose name several
+/// objects share is left out with a warning.
+pub(super) fn install(
+    objects: &mut [LoadedObject],
+    stored: Vec<(Option<i32>, String, Skin)>,
+    warnings: &mut Vec<String>,
+) {
+    for (trn, name, skin) in stored {
+        match owner(objects, trn, &name) {
+            Owner::At(index) => objects[index].skin = Some(skin),
+            Owner::Missing => {}
+            Owner::Ambiguous(count) => warnings.push(ambiguous_warning("skin", &name, count)),
         }
     }
 }

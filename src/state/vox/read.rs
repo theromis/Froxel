@@ -227,12 +227,21 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     };
     if let Some(scripts) = scripts {
         for crate::script::StoredScript {
+            trn,
             name,
             script,
             local_min,
         } in scripts
         {
-            if let Some(object) = objects.iter_mut().find(|object| object.name == name) {
+            let target = match super::owner(&objects, trn, &name) {
+                super::Owner::At(index) => Some(index),
+                super::Owner::Missing => None,
+                super::Owner::Ambiguous(count) => {
+                    warnings.push(super::ambiguous_warning("script", &name, count));
+                    continue;
+                }
+            };
+            if let Some(object) = target.map(|index| &mut objects[index]) {
                 if let (Some(saved), Some((loaded, _))) =
                     (local_min, crate::state::occupied_bounds(&object.cells))
                 {
@@ -292,10 +301,10 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
         }
     }
     if let Some(stored) = strands {
-        super::strands::install(&mut objects, stored);
+        super::strands::install(&mut objects, stored, &mut warnings);
     }
     if let Some(stored) = skins {
-        super::skin::install(&mut objects, stored);
+        super::skin::install(&mut objects, stored, &mut warnings);
     }
     if let Some(stored) = stacks {
         super::modifiers::install(&mut objects, stored, &mut warnings);
@@ -335,7 +344,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
 pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 8] = [
     (b"MVRG", 2),
     (b"MVAN", 3),
-    (b"MVSC", 2),
+    (b"MVSC", crate::script::MVSC_VERSION),
     (b"MVMK", 1),
     (b"MVST", super::strands::MVST_VERSION),
     (b"MVSK", super::skin::MVSK_VERSION),

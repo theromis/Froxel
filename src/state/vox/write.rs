@@ -249,13 +249,13 @@ pub(crate) fn save_graph(
     crate::rig::shift_pivots(&mut skeleton, graph.shift.map(|axis| -axis));
     push_rig(&mut children, &rig_saved, &skeleton)?;
     push_anims(&mut children, clips)?;
-    if let Some(body) = crate::script::encode_chunk(objects) {
+    if let Some(body) = crate::script::encode_chunk(objects, &trns) {
         push_chunk(&mut children, b"MVSC", &body);
     }
-    if let Some(body) = super::strands::encode(objects) {
+    if let Some(body) = super::strands::encode(objects, &trns) {
         push_chunk(&mut children, b"MVST", &body);
     }
-    if let Some(body) = super::skin::encode(objects) {
+    if let Some(body) = super::skin::encode(objects, &trns) {
         push_chunk(&mut children, b"MVSK", &body);
     }
     if let Some(body) = super::modifiers::encode(objects, &trns) {
@@ -736,18 +736,19 @@ pub(crate) fn save_scene(
         .collect();
     push_rig(&mut children, &rig_saved, skeleton)?;
     push_anims(&mut children, clips)?;
-    if let Some(body) = crate::script::encode_chunk(objects) {
-        push_chunk(&mut children, b"MVSC", &body);
-    }
-    if let Some(body) = super::strands::encode(objects) {
-        push_chunk(&mut children, b"MVST", &body);
-    }
-    if let Some(body) = super::skin::encode(objects) {
-        push_chunk(&mut children, b"MVSK", &body);
-    }
+    // Each written object's transform node, the key its Froxel chunks use.
     let mut trns: Vec<Option<i32>> = vec![None; objects.len()];
     for model in &packed {
         trns[model.object] = Some(model.trn);
+    }
+    if let Some(body) = crate::script::encode_chunk(objects, &trns) {
+        push_chunk(&mut children, b"MVSC", &body);
+    }
+    if let Some(body) = super::strands::encode(objects, &trns) {
+        push_chunk(&mut children, b"MVST", &body);
+    }
+    if let Some(body) = super::skin::encode(objects, &trns) {
+        push_chunk(&mut children, b"MVSK", &body);
     }
     if let Some(body) = super::modifiers::encode(objects, &trns) {
         push_chunk(&mut children, b"MVMD", &body);

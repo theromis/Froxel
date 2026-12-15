@@ -1,7 +1,11 @@
-//! The `MVST` chunk: each object's strands (`tools/strand.rs`), by object
-//! name, as their definitions. MagicaVoxel skips the chunk.
+//! The `MVST` chunk: each object's strands (`tools/strand.rs`), by the id of
+//! its transform node, as their definitions. MagicaVoxel skips the chunk.
 //!
-//! Version 1 body: version, object count, then per object its name, whether
+//! Version 2 body: version, object count, then per object its transform node
+//! id (i32; -1 for an object with no model, such as strands alone), then the
+//! version 1 record. Version 1 kept the name alone (see `vox::owner`).
+//!
+//! Version 1 record: its name, whether
 //! it has cells and their local minimum (XYZI rebases local cells to the
 //! SIZE corner, so reopening shifts the strands by the same amount), its
 //! translation (a strands-only object has no model to carry it), and its
@@ -11,24 +15,34 @@
 use super::*;
 use crate::tools::{Strand, StrandPattern, StrandPoint, MAX_STRANDS, MAX_STRAND_POINTS};
 
-pub(crate) const MVST_VERSION: u32 = 1;
+pub(crate) const MVST_VERSION: u32 = 2;
 
 pub(crate) struct StoredStrands {
+    /// The owner's transform node; `None` in version 1.
+    pub trn: Option<i32>,
     pub name: String,
     pub local_min: Option<Cell>,
     pub translation: Cell,
     pub strands: Vec<Strand>,
 }
 
-pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
-    let kept: Vec<&Volume> = objects.iter().filter(|o| !o.strands.is_empty()).collect();
+/// The chunk for `objects`, each with the transform node it was written as
+/// (`trns`, `None` for one without a model).
+pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>> {
+    let kept: Vec<(&Volume, i32)> = objects
+        .iter()
+        .zip(trns)
+        .filter(|(o, _)| !o.strands.is_empty())
+        .map(|(o, trn)| (o, trn.unwrap_or(-1)))
+        .collect();
     if kept.is_empty() {
         return None;
     }
     let mut body = Vec::new();
     push_u32(&mut body, MVST_VERSION);
     push_u32(&mut body, kept.len() as u32);
-    for object in kept {
+    for (object, trn) in kept {
+        push_i32(&mut body, trn);
         push_str(&mut body, &object.name);
         match occupied_bounds(&object.cells) {
             Some((min, _)) => {
@@ -77,7 +91,7 @@ pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
 pub(crate) fn decode(body: &[u8]) -> Result<Vec<StoredStrands>, String> {
     let mut at = 0usize;
     let version = read_u32(body, &mut at)?;
-    if version != MVST_VERSION {
+    if !(1..=MVST_VERSION).contains(&version) {
         return Err(format!("MVST version {version} is not supported"));
     }
     let count = read_u32(body, &mut at)? as usize;
@@ -86,6 +100,11 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<StoredStrands>, String> {
     }
     let mut out = Vec::with_capacity(count.min(1024));
     for _ in 0..count {
+        let trn = if version >= 2 {
+            Some(read_i32(body, &mut at)?)
+        } else {
+            None
+        };
         let name = read_str(body, &mut at)?;
         let local_min = match read_u8(body, &mut at)? {
             0 => None,
@@ -159,6 +178,7 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<StoredStrands>, String> {
             strands.push(strand);
         }
         out.push(StoredStrands {
+            trn,
             name,
             local_min,
             translation,
@@ -168,12 +188,25 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<StoredStrands>, String> {
     Ok(out)
 }
 
-/// Gives the loaded objects their strands. An object found by name with
-/// cells moves its strands by the shift XYZI gave its cells; a name with no
-/// object becomes a strands-only object at its saved translation.
-pub(super) fn install(objects: &mut Vec<LoadedObject>, stored: Vec<StoredStrands>) {
+/// Gives the loaded objects their strands ([`owner`]). An object with cells
+/// moves its strands by the shift XYZI gave its cells; a record with no
+/// object becomes a strands-only object at its saved translation, and one
+/// whose name several objects share is left out with a warning.
+pub(super) fn install(
+    objects: &mut Vec<LoadedObject>,
+    stored: Vec<StoredStrands>,
+    warnings: &mut Vec<String>,
+) {
     for entry in stored {
-        if let Some(object) = objects.iter_mut().find(|o| o.name == entry.name) {
+        let target = match owner(objects, entry.trn, &entry.name) {
+            Owner::At(index) => Some(index),
+            Owner::Missing => None,
+            Owner::Ambiguous(count) => {
+                warnings.push(ambiguous_warning("strands", &entry.name, count));
+                continue;
+            }
+        };
+        if let Some(object) = target.map(|index| &mut objects[index]) {
             let loaded = occupied_bounds(&object.cells).map(|(min, _)| min);
             object.strands = match (entry.local_min, loaded) {
                 (Some(saved), Some(now)) => {

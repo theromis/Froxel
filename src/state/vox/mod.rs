@@ -34,6 +34,51 @@ pub(super) struct LoadedObject {
     pub(super) modifiers: Option<crate::state::modifiers::StoredStack>,
 }
 
+/// Which loaded object a record of a Froxel chunk (`MVSC`, `MVST`, `MVSK`,
+/// `MVMD`) belongs to.
+#[derive(Debug, PartialEq, Eq)]
+pub(super) enum Owner {
+    At(usize),
+    /// No object: a record of an object the file has no model for (only
+    /// strands or a script) makes one.
+    Missing,
+    /// This many objects have the record's name, and the record does not
+    /// say which: binding it to any could give one object another's data.
+    Ambiguous(usize),
+}
+
+/// The owner of a record saved for transform node `trn` and object `name`.
+/// A node id (`Some(id >= 0)`) names the object written as that node; `-1`
+/// one written without a model, so only the objects made from records so
+/// far are candidates; `None` (a version that kept names alone) any object.
+/// Without a unique node match, the name must be unique among candidates.
+pub(super) fn owner(objects: &[LoadedObject], trn: Option<i32>, name: &str) -> Owner {
+    if let Some(id) = trn.filter(|id| *id >= 0) {
+        let hits: Vec<usize> = (0..objects.len())
+            .filter(|&i| objects[i].file.as_ref().is_some_and(|link| link.trn == id))
+            .collect();
+        if let [one] = hits[..] {
+            return Owner::At(one);
+        }
+    }
+    let modelless = trn == Some(-1);
+    let hits: Vec<usize> = (0..objects.len())
+        .filter(|&i| objects[i].name == name && (!modelless || objects[i].file.is_none()))
+        .collect();
+    match hits[..] {
+        [one] => Owner::At(one),
+        [] => Owner::Missing,
+        _ => Owner::Ambiguous(hits.len()),
+    }
+}
+
+/// The warning for a record [`owner`] could not place.
+pub(super) fn ambiguous_warning(what: &str, name: &str, count: usize) -> String {
+    format!(
+        "{count} objects are named `{name}`, and the file does not say which one owns its {what}; it was left out and the voxels kept. Rename one and set it again."
+    )
+}
+
 pub(super) struct Loaded {
     pub(super) objects: Vec<LoadedObject>,
     pub(super) palette: Option<[[u8; 4]; 256]>,

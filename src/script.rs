@@ -21,7 +21,7 @@ use crate::state::{Cell, Motion, Session, Volume};
 
 mod bind;
 mod chunk;
-pub(crate) use chunk::{decode_chunk, encode_chunk, StoredScript};
+pub(crate) use chunk::{decode_chunk, encode_chunk, StoredScript, MVSC_VERSION};
 #[cfg(test)]
 use chunk::{push_str, push_u32};
 mod document;

@@ -1,18 +1,31 @@
 //! Binary MVSC script parameters and source stored inside VOX documents.
+//!
+//! Version 3 puts each record's transform node id (i32; -1 for an object
+//! with no model) before its name, so a record finds its object when names
+//! repeat; versions 1 and 2 had the name alone. Version 2 added the local
+//! minimum.
 use super::*;
 
-pub(crate) fn encode_chunk(objects: &[Volume]) -> Option<Vec<u8>> {
-    let kept: Vec<&Volume> = objects
+/// The newest MVSC version.
+pub(crate) const MVSC_VERSION: u32 = 3;
+
+/// The chunk for `objects`, each with the transform node it was written as
+/// (`trns`, `None` for one without a model).
+pub(crate) fn encode_chunk(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>> {
+    let kept: Vec<(&Volume, i32)> = objects
         .iter()
-        .filter(|object| !object.script.source.is_empty())
+        .zip(trns)
+        .filter(|(object, _)| !object.script.source.is_empty())
+        .map(|(object, trn)| (object, trn.unwrap_or(-1)))
         .collect();
     if kept.is_empty() {
         return None;
     }
     let mut body = Vec::new();
-    push_u32(&mut body, 2);
+    push_u32(&mut body, MVSC_VERSION);
     push_u32(&mut body, kept.len() as u32);
-    for object in kept {
+    for (object, trn) in kept {
+        push_i32(&mut body, trn);
         push_str(&mut body, &object.name);
         // XYZI packs away the local minimum. Retain it so reopening can
         // restore the generator's coordinate frame without running code.
@@ -72,6 +85,8 @@ pub(crate) fn encode_chunk(objects: &[Volume]) -> Option<Vec<u8>> {
 }
 
 pub(crate) struct StoredScript {
+    /// The owner's transform node; `None` before version 3.
+    pub trn: Option<i32>,
     pub name: String,
     pub script: ObjectScript,
     pub local_min: Option<Cell>,
@@ -80,7 +95,7 @@ pub(crate) struct StoredScript {
 pub(crate) fn decode_chunk(body: &[u8]) -> Result<Vec<StoredScript>, String> {
     let mut cursor = 0;
     let version = read_u32(body, &mut cursor)?;
-    if version != 1 && version != 2 {
+    if !(1..=MVSC_VERSION).contains(&version) {
         return Err(format!("MVSC version {version} is not supported"));
     }
     let count = read_u32(body, &mut cursor)? as usize;
@@ -89,6 +104,11 @@ pub(crate) fn decode_chunk(body: &[u8]) -> Result<Vec<StoredScript>, String> {
     }
     let mut scripts = Vec::with_capacity(count);
     for _ in 0..count {
+        let trn = if version >= 3 {
+            Some(read_i32(body, &mut cursor)?)
+        } else {
+            None
+        };
         let name = read_str(body, &mut cursor)?;
         let local_min = if version >= 2 {
             Some((
@@ -172,6 +192,7 @@ pub(crate) fn decode_chunk(body: &[u8]) -> Result<Vec<StoredScript>, String> {
             params.push(ScriptParam { name, value });
         }
         scripts.push(StoredScript {
+            trn,
             name,
             script: ObjectScript {
                 source,

@@ -458,7 +458,7 @@ fn list_parameters_round_trip_through_the_chunk() {
     session
         .write_script_floats(0, "posts", vec![1.5, 2.0, 3.25, 0.0, 16.0, 8.0])
         .unwrap();
-    let body = encode_chunk(&session.objects).unwrap();
+    let body = encode_chunk(&session.objects, &[Some(2)]).unwrap();
     let scripts = decode_chunk(&body).unwrap();
     assert_eq!(scripts[0].script.params, session.objects[0].script.params);
 
