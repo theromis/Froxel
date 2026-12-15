@@ -271,6 +271,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("edit::stroke", edit::stroke),
     ("edit::plates", edit::plates),
     ("edit::components", edit::components),
+    ("check::check", check::check),
     ("edit::deterrace", edit::deterrace),
     ("edit::reduce", edit::reduce),
     ("edit::parts", edit::parts),
@@ -684,6 +685,7 @@ pub(super) fn material_slider(ui: &mut Ui, session: &mut Session, target: Slider
     });
 }
 
+mod check;
 mod edit;
 mod foliage;
 mod import;
@@ -697,6 +699,7 @@ mod silhouette;
 mod stone;
 mod tools;
 
+pub(crate) use check::findings as model_check_findings;
 use props::{
     choice_label, op_choice, op_combo, op_slider, op_slider_as, op_toggle, prop_action_checkbox,
     prop_check, prop_drag, prop_label, prop_slider,

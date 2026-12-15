@@ -33,10 +33,17 @@ Python, a catalog build or a browser.
   **Parametric** narrow the list together with the search and **Needs
   review**. Favorites are kept in `favorites.json` beside My models; a
   favorite whose file was removed is no longer listed.
-- **Check current** takes a snapshot of the open scene. It checks visible
+- **Check current** (and **Check scene** in the Inspector's **Model
+  check** section) takes a snapshot of the open scene. It checks visible
   objects in the background and reports empty objects, disconnected parts
-  and the number of voxels outside each largest part. Face, edge and corner
-  contact all count as connected. The check leaves the scene unchanged.
+  and the number of voxels outside each largest part; hidden objects are
+  listed as not checked. Face, edge and corner contact (26 neighbours) all
+  count as connected. Select a finding to select its object in Model mode,
+  pick the voxels outside its largest part, the same highlight as
+  **Marquee**, and frame them; Delete then removes them as one undo step.
+  The palette and the document stay unchanged. Any edit, rename, show or
+  hide makes the findings stale until the next check; Undo back to the
+  checked state makes them current again.
 - **Add current** writes a separate VOX snapshot under **My models**.
   This keeps the original document path and its unsaved state. Existing
   names are protected. The folder is stored beside the recent-files list.

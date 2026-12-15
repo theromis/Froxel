@@ -10,6 +10,7 @@
 - Draw a random seed, save a variation to My models as a reusable template, mark favorites, and filter the Model Library by favorites or parametric models.
 - Check the current scene for empty objects and disconnected parts in the background.
 - Clustered Tree, Faceted Boulder, Gabled Cottage and Plank Dock join the Model Library as editable Rhai templates.
+- Select a model check finding to pick the voxels outside the object's largest part; the Inspector's Model check section runs the same check, lists hidden objects, and marks findings stale after an edit.
 
 ### Fixed
 

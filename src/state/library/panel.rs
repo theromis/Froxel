@@ -41,43 +41,6 @@ pub(super) fn render_thumbnail(doc: &Session, yaw: f32) -> Result<Thumbnail, Str
     })
 }
 
-// Cells share immutable storage until edited, so checking a snapshot does
-// not block painting or change the active object, undo history or script.
-fn check_parts(objects: Vec<(String, crate::state::Cells)>) -> Vec<String> {
-    use crate::tools::{components, ComponentOp, ComponentSpec};
-    let spec = ComponentSpec {
-        op: ComponentOp::List,
-        connectivity: 26,
-        seed: None,
-        anchor: None,
-        reach: 0.,
-        radius: None,
-    };
-    let mut notes = Vec::new();
-    if objects.is_empty() {
-        notes.push("No visible objects.".into());
-    }
-    for (name, cells) in objects {
-        if cells.is_empty() {
-            notes.push(format!("{name} is empty."));
-            continue;
-        }
-        match components(&cells, &spec) {
-            Ok(parts) if parts.components.len() > 1 => notes.push(format!(
-                "{name}: {} disconnected parts, voxels outside the largest: {}.",
-                parts.components.len(),
-                cells.len() - parts.components[0].cells
-            )),
-            Ok(_) => {}
-            Err(error) => notes.push(format!("{name} could not be checked: {error}")),
-        }
-    }
-    if notes.is_empty() {
-        notes.push("Each visible object is nonempty and connected.".into());
-    }
-    notes
-}
-
 struct Job {
     index: usize,
     generation: u64,
@@ -96,8 +59,8 @@ pub(crate) struct Library {
     angles: HashMap<usize, u8>,
     images: HashMap<usize, Result<(TextureHandle, String), String>>,
     job: Option<Job>,
-    check: Option<JoinHandle<Vec<String>>>,
-    report: Vec<String>,
+    /// Show the model check's findings above the models.
+    report: bool,
     generation: u64,
     variation: Option<super::variation::Variation>,
 }
@@ -115,8 +78,7 @@ impl Library {
     fn close(&mut self, session: &mut Session) {
         session.library_open = false;
         self.variation = None;
-        self.report.clear();
-        self.check = None;
+        self.report = false;
     }
 
     fn refresh(&mut self) {
@@ -434,16 +396,6 @@ impl Library {
             self.refresh();
         }
         self.poll(&ctx);
-        if let Some(worker) = self.check.take() {
-            if worker.is_finished() {
-                self.report = worker
-                    .join()
-                    .unwrap_or_else(|_| vec!["Model check failed.".into()]);
-            } else {
-                self.check = Some(worker);
-                ctx.request_repaint_after(Duration::from_millis(50));
-            }
-        }
         if let Some(variation) = &mut self.variation {
             variation.poll(&ctx, ctx.input(|i| i.time));
         }
@@ -463,26 +415,18 @@ impl Library {
                     return;
                 }
                 ui.heading("Model library");
-                if self.check.is_some() {
+                if session.model_check.running() {
                     ui.label("Checking…");
                 } else if ui
                     .button("Check current")
-                    .on_hover_text("Check visible objects for empty or disconnected geometry")
+                    .on_hover_text(
+                        "Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.",
+                    )
                     .clicked()
                 {
-                    let objects = session
-                        .objects
-                        .iter()
-                        .filter(|o| !o.hidden)
-                        .map(|o| (o.name.clone(), o.cells.clone()))
-                        .collect();
-                    self.report.clear();
-                    match std::thread::Builder::new()
-                        .name("model-check".into())
-                        .spawn(move || check_parts(objects))
-                    {
-                        Ok(worker) => self.check = Some(worker),
-                        Err(error) => self.message = error.to_string(),
+                    match session.start_model_check() {
+                        Ok(()) => self.report = true,
+                        Err(error) => self.message = error,
                     }
                     ctx.request_repaint();
                 }
@@ -551,21 +495,22 @@ impl Library {
                 ui.checkbox(&mut self.filter.favorites, "Favorites");
                 ui.checkbox(&mut self.filter.parametric, "Parametric");
             });
-            if !self.report.is_empty() {
+            if self.report {
                 ui.horizontal(|ui| {
                     ui.strong("Snapshot check");
                     if ui.small_button("Close").clicked() {
-                        self.report.clear();
+                        self.report = false;
                     }
                 });
-                egui::ScrollArea::vertical()
+                let focused = egui::ScrollArea::vertical()
                     .id_salt("parts")
-                    .max_height(80.)
-                    .show(ui, |ui| {
-                        for line in &self.report {
-                            ui.label(line);
-                        }
-                    });
+                    .max_height(110.)
+                    .show(ui, |ui| crate::panels::model_check_findings(ui, session))
+                    .inner;
+                if focused {
+                    self.close(session);
+                    return;
+                }
             }
             if !self.message.is_empty() {
                 ui.horizontal_wrapped(|ui| {
@@ -673,20 +618,6 @@ impl Library {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn check_separates_gaps_but_keeps_diagonal_neighbors() {
-        let cells = HashMap::from([((0, 0, 0), 1), ((1, 1, 1), 1), ((4, 4, 4), 2)]);
-        let report = check_parts(vec![
-            ("Tree".into(), cells.into()),
-            ("Blank".into(), Default::default()),
-        ]);
-        assert!(
-            report[0].contains("2 disconnected parts, voxels outside the largest: 1"),
-            "{report:?}"
-        );
-        assert!(report[1].contains("empty"));
-    }
 
     fn texts(output: &egui::FullOutput, label: &str) -> Vec<egui::Rect> {
         output

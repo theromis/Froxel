@@ -65,10 +65,17 @@ commands or scripts supplied by that folder.
 
 ## 2. Model quality
 
-- [ ] **Start here.** Make each finding selectable. Focus the affected object and highlight
-  isolated cells without changing its palette. Explain 26-neighbour contact.
-  Invalidate results when the scene changes. Cover hidden and empty objects.
-- [ ] Detect enclosed cavities and optionally compare symmetry on a chosen
+- [x] Selectable findings (2026-12-15). `src/state/check.rs` checks every
+  object on a worker (26-neighbour `components`, keep largest) and lists
+  empty, hidden (not checked) and disconnected objects. A finding selects
+  the object in Model mode, picks the voxels outside the largest part as
+  the Marquee highlight and frames them, without touching the palette or
+  Undo. The library's Check current and the Inspector's Model check share
+  it. Findings go stale when an object is added, removed, renamed, shown,
+  hidden or edited (shared cell storage, so Undo makes them current
+  again). tools/asset_library.py also counts with connectivity 26.
+  Tests: tests/model_check.rs.
+- [ ] **Start here.** Detect enclosed cavities and optionally compare symmetry on a chosen
   axis. Bound memory on sparse scenes. Distinguish intentional openings,
   hollow models and separate details. Add compact test fixtures.
 - [ ] Offer preview and explicit application of repairs such as removing

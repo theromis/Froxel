@@ -513,6 +513,14 @@ impl std::ops::DerefMut for Cells {
     }
 }
 
+impl Cells {
+    /// True when both share one storage: neither was edited since one was
+    /// cloned from the other. Cheap, and false for equal copies.
+    pub fn same(&self, other: &Cells) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &other.0)
+    }
+}
+
 impl PartialEq for Cells {
     fn eq(&self, other: &Self) -> bool {
         std::sync::Arc::ptr_eq(&self.0, &other.0)
@@ -933,6 +941,7 @@ impl UiRegion {
         x >= self.x && y >= self.y && x < self.x + self.w && y < self.y + self.h
     }
 }
+pub(crate) mod check;
 mod dialog;
 mod document;
 mod drag;
@@ -1197,6 +1206,8 @@ pub struct Session {
     pub script_due: Option<(usize, f64)>,
     /// The script running on a worker thread, collected by `poll_script`.
     pub script_job: Option<crate::script::ScriptJob>,
+    /// The model check in flight and its last findings.
+    pub model_check: check::ModelCheck,
     pub aperture: f32,
     pub focus_distance: f32,
     pub max_bounces: i32,
