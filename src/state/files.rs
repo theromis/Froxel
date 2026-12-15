@@ -58,7 +58,7 @@ impl Session {
         self.script_due = None;
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         self.frame_camera();
-        self.status = IDLE.into();
+        self.status = idle().into();
     }
 
     pub fn open_dialog(&mut self) {

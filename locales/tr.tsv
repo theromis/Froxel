@@ -883,6 +883,7 @@
 	Offset of each row from the next	Her sıranın bir sonrakine göre kayması
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Açık: ışığı sektirir ve ışıyan yüzleri örnekler. Kapalı: yalnızca güneş ve gökyüzü.
 	One finger draws. Two orbit and pinch. Three pan.	Bir parmak çizer. İki parmak yörüngede döndürür ve yakınlaştırır. Üç parmak kaydırır.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Tek parmak etkin araçla düzenler, iki parmak döndürür ve kıstırarak yakınlaştırır, üç parmak kaydırır.
 	One frame	Tek kare
 	One frame's height in pixels	Bir karenin yüksekliği, piksel cinsinden
 	One frame's width in pixels	Bir karenin genişliği, piksel cinsinden

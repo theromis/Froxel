@@ -165,7 +165,7 @@ impl Session {
             distance: 28.0,
             target: Vec3::new(0.0, 0.0, 4.0),
             mesh_epoch: 1,
-            status: IDLE.into(),
+            status: idle().into(),
             library_open: false,
             sprites_open: false,
             hover: None,

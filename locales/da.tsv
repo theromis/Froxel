@@ -883,6 +883,7 @@
 	Offset of each row from the next	Forskydning af hver række fra den næste
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Slået til: spring lys og sample selvlysende flader. Slået fra: kun sol og himmel.
 	One finger draws. Two orbit and pinch. Three pan.	Én finger tegner. To kredser og kniber. Tre panorerer.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Én finger redigerer med det aktive værktøj, to drejer og zoomer med knib, tre panorerer.
 	One frame	Ét billede
 	One frame's height in pixels	Ét billedes højde i pixels
 	One frame's width in pixels	Ét billedes bredde i pixels

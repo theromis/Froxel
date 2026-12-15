@@ -883,6 +883,7 @@
 	Offset of each row from the next	Förskjutning av varje rad från nästa
 	On: bounce light and sample emissive faces. Off: sun and sky only.	På: studsljus och sampla självlysande ytor. Av: bara sol och himmel.
 	One finger draws. Two orbit and pinch. Three pan.	Ett finger ritar. Två roterar och nyper. Tre panorerar.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ett finger redigerar med det aktiva verktyget, två roterar och nyper för att zooma, tre panorerar.
 	One frame	En bildruta
 	One frame's height in pixels	En bildrutas höjd i pixlar
 	One frame's width in pixels	En bildrutas bredd i pixlar

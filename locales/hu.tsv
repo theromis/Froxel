@@ -883,6 +883,7 @@
 	Offset of each row from the next	Az egyes sorok eltolása a következőtől
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Be: visszavert fény és emisszív lapok mintavételezése. Ki: csak nap és égbolt.
 	One finger draws. Two orbit and pinch. Three pan.	Egy ujj rajzol. Kettő forgat és nagyít. Három mozgat.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Egy ujj az aktív eszközzel szerkeszt, kettő forgat és csippentéssel nagyít, három mozgatja a nézetet.
 	One frame	Egy képkocka
 	One frame's height in pixels	Egy képkocka magassága pixelben
 	One frame's width in pixels	Egy képkocka szélessége pixelben

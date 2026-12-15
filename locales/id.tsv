@@ -883,6 +883,7 @@
 	Offset of each row from the next	Offset tiap baris dari baris berikutnya
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Hidup: cahaya pantul dan sampel sisi emisif. Mati: hanya matahari dan langit.
 	One finger draws. Two orbit and pinch. Three pan.	Satu jari menggambar. Dua untuk orbit dan cubit. Tiga untuk geser.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Satu jari mengedit dengan alat aktif, dua memutar dan mencubit untuk zoom, tiga menggeser.
 	One frame	Satu bingkai
 	One frame's height in pixels	Tinggi satu bingkai dalam piksel
 	One frame's width in pixels	Lebar satu bingkai dalam piksel

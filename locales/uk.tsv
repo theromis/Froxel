@@ -883,6 +883,7 @@
 	Offset of each row from the next	Зміщення кожного ряду відносно наступного
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Увімк.: відбите світло й семплювання випромінювальних граней. Вимк.: лише сонце й небо.
 	One finger draws. Two orbit and pinch. Three pan.	Один палець малює. Два — обертання й масштаб щипком. Три — панорама.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Один палець редагує активним інструментом, два обертають і масштабують щипком, три зсувають вигляд.
 	One frame	Один кадр
 	One frame's height in pixels	Висота одного кадру в пікселях
 	One frame's width in pixels	Ширина одного кадру в пікселях

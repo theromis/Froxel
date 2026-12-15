@@ -226,7 +226,11 @@ The benchmark has no window. To time the window itself on a phone, start
 Froxel with frame reports on (`src/frame_stats.rs`): every 240 drawn
 frames it writes one line with the update's CPU time, the interval between
 frames (intervals over 0.25 s are the window idle and are only counted),
-and the peak memory.
+the peak memory, and the code that asked for the most frames (egui's
+repaint causes, `file:line`). An idle window should print nothing: a
+report while nothing moves names what keeps it drawing. That is how the
+window title, sent on every frame, was found to keep every idle window at
+60 frames a second.
 
 - Desktop or iOS: set `FROXEL_FRAME_STATS=1`. On an iPhone,
   `xcrun devicectl device process launch --console --environment-variables

@@ -343,6 +343,7 @@ fn main(
             apply_theme(&cc.egui_ctx);
             Ok(Box::new(Shell {
                 frame_stats: frame_stats::FrameStats::new(),
+                title: String::new(),
                 recovery: state::recovery::Recovery::new(&session),
                 library: Default::default(),
                 sprites: Default::default(),
@@ -399,6 +400,8 @@ fn window_icon() -> egui::IconData {
 struct Shell {
     /// `FROXEL_FRAME_STATS`: frame times written to the log.
     frame_stats: frame_stats::FrameStats,
+    /// The window title last sent.
+    title: String,
     recovery: state::recovery::Recovery,
     library: state::library::Library,
     sprites: panels::SpriteStudio,
@@ -468,6 +471,9 @@ impl eframe::App for Shell {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let started = self.frame_stats.begin();
+        if started.is_some() {
+            self.frame_stats.note(&ui.ctx().repaint_causes());
+        }
         self.draw(ui, frame);
         self.frame_stats.end(started);
     }
@@ -531,8 +537,13 @@ impl Shell {
             ctx.request_repaint_after(std::time::Duration::from_millis(30));
         }
 
+        // Only a change is sent: every viewport command asks egui for another
+        // frame, so sending the title each frame kept an idle window drawing.
         let title = format!("Froxel — {}", self.session.document_label());
-        ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));
+        if title != self.title {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
+            self.title = title;
+        }
         if !self.session.library_open && !self.session.sprites_open {
             self.session.take_drops(ctx);
             self.session.take_keys(ctx);

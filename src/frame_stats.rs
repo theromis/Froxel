@@ -6,9 +6,12 @@
 //! (`adb shell setprop debug.froxel.frame_stats 1`). On, every
 //! [`REPORT`] drawn frames one line goes to standard error (on Android, the
 //! log with tag `froxel`): the CPU time of the window's frame, the interval
-//! between frames, and the peak resident memory. Intervals over [`IDLE`]
-//! are the window waiting for input and are left out.
+//! between frames, the peak resident memory, and the code that asked for the
+//! most of those frames (egui's repaint causes), to find what keeps an idle
+//! window drawing. Intervals over [`IDLE`] are the window waiting for input
+//! and are left out.
 
+use std::collections::HashMap;
 use std::time::Instant;
 
 /// Frames in one report.
@@ -24,6 +27,8 @@ pub struct FrameStats {
     /// Milliseconds from one frame's start to the next.
     gaps: Vec<f64>,
     idle: usize,
+    /// How many frames each `file:line` asked for.
+    causes: HashMap<String, usize>,
 }
 
 impl FrameStats {
@@ -38,6 +43,23 @@ impl FrameStats {
             work: Vec::with_capacity(if on { REPORT } else { 0 }),
             gaps: Vec::with_capacity(if on { REPORT } else { 0 }),
             idle: 0,
+            causes: HashMap::new(),
+        }
+    }
+
+    /// Count what asked for this frame.
+    pub fn note(&mut self, causes: &[egui::RepaintCause]) {
+        if !self.on {
+            return;
+        }
+        let mut seen = Vec::new();
+        for cause in causes {
+            let file = cause.file.rsplit(['/', '\\']).next().unwrap_or(cause.file);
+            let key = format!("{file}:{}", cause.line);
+            if !seen.contains(&key) {
+                *self.causes.entry(key.clone()).or_default() += 1;
+                seen.push(key);
+            }
         }
     }
 
@@ -75,9 +97,18 @@ impl FrameStats {
         }
         let work = summary(&mut self.work);
         let gaps = summary(&mut self.gaps);
+        let mut causes: Vec<_> = self.causes.drain().collect();
+        causes.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        let asked = causes
+            .iter()
+            .take(3)
+            .map(|(at, n)| format!("{at} x{n}"))
+            .collect::<Vec<_>>()
+            .join(", ");
         let line = format!(
             "froxel frames: {REPORT} frames, update ms p50 {:.2} p95 {:.2} max {:.2}; \
-             interval ms p50 {:.2} p95 {:.2} max {:.2} ({} idle); peak {:.0} MiB",
+             interval ms p50 {:.2} p95 {:.2} max {:.2} ({} idle); peak {:.0} MiB; \
+             asked by {}",
             work[0],
             work[1],
             work[2],
@@ -86,6 +117,11 @@ impl FrameStats {
             gaps[2],
             self.idle,
             peak_mib(),
+            if asked.is_empty() {
+                "input"
+            } else {
+                asked.as_str()
+            },
         );
         self.work.clear();
         self.gaps.clear();

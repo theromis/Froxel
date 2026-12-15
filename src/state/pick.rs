@@ -15,7 +15,7 @@ impl Session {
             return;
         }
         self.clear_picked();
-        self.status = IDLE.into();
+        self.status = idle().into();
     }
 
     pub fn brush_cell_count(&self) -> i32 {
@@ -134,7 +134,7 @@ impl Session {
         self.selection_epoch = self.selection_epoch.wrapping_add(1);
         let n = self.picked.len();
         self.status = if n == 0 {
-            IDLE.into()
+            idle().into()
         } else {
             format!("{n} voxels selected.")
         };

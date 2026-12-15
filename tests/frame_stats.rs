@@ -30,6 +30,7 @@ fn a_report_every_batch_of_frames() {
         "{line}"
     );
     assert!(line.contains("MiB"), "{line}");
+    assert!(line.ends_with("asked by input"), "{line}");
     assert!(stats.work.is_empty() && stats.gaps.is_empty() && stats.idle == 0);
     stats.work.push(1.0);
     assert!(stats.report().is_none());
@@ -51,4 +52,26 @@ fn a_frame_after_a_pause_is_idle_not_slow() {
 #[test]
 fn the_summary_of_nothing_is_zero() {
     assert_eq!(summary(&mut []), [0.0; 3]);
+}
+
+/// The report names the code that asked for the most frames.
+#[test]
+fn the_report_names_what_asked_for_the_frames() {
+    let mut stats = FrameStats::with(true);
+    let cause = |line| egui::RepaintCause {
+        file: "src/viewport.rs",
+        line,
+        reason: "".into(),
+    };
+    for _ in 0..5 {
+        stats.note(&[cause(10), cause(10)]);
+    }
+    stats.note(&[cause(20)]);
+    stats.work = vec![1.0; REPORT];
+    let line = stats.report().unwrap();
+    assert!(
+        line.ends_with("asked by viewport.rs:10 x5, viewport.rs:20 x1"),
+        "{line}"
+    );
+    assert!(stats.causes.is_empty());
 }

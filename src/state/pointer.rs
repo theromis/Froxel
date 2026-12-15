@@ -79,7 +79,7 @@ impl Session {
                 self.grab = Grab::Paint;
                 self.checkpoint();
                 if self.status_is_blocked() {
-                    self.status = IDLE.into();
+                    self.status = idle().into();
                 }
             } else if self.can_select() {
                 self.grab = Grab::Select;

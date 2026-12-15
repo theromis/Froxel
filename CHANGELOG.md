@@ -4,7 +4,7 @@
 
 ### Added
 
-- `FROXEL_FRAME_STATS=1` (on Android `adb shell setprop debug.froxel.frame_stats 1`) writes the window's frame times and peak memory to the log every 240 frames, to measure the editor on a phone (docs/editor-benchmark.md).
+- `FROXEL_FRAME_STATS=1` (on Android `adb shell setprop debug.froxel.frame_stats 1`) writes the window's frame times, peak memory, and the code that asked for the frames to the log every 240 frames, to measure the editor on a phone (docs/editor-benchmark.md).
 - The editor window is translated into 22 languages (Bulgarian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Indonesian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Romanian, Russian, Slovak, Spanish, Swedish, Turkish, Ukrainian, Vietnamese). It follows the system language; the Language menu (the application menu on macOS, File elsewhere) or `FROXEL_LANG` picks another. MCP, the command line, and Rhai stay English (docs/localization.md).
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
 - Open Lily Pad and Hollow Log as editable Rhai templates in the Model Library.
@@ -34,6 +34,8 @@
 
 ### Fixed
 
+- An idle window no longer draws 60 frames a second: the window title was sent on every frame, and every viewport command asks egui for another frame. It is sent only when it changes, which saves the battery on a laptop or phone.
+- On a phone the status line's hint describes touch (one finger edits, two orbit and pinch, three pan) instead of the mouse. The Mirror plane field is wide enough for its hint.
 - Objects added or duplicated after a file was opened moved to the end of the list when it was saved and reopened. They now keep their place.
 - A removed object's voxels stayed in a saved file, and came back on reopening when no other model was left. A save now writes only the models of the objects it keeps.
 - A modifier stack, script, strands, or skin could move to another object of the same name on reopening, and a script could shift that object's voxels. They are now saved by the object's node (`MVMD` 2, `MVSC` 3, `MVST` 2, `MVSK` 2). An older file's record opens on the one object of its name, or, when several share it, on none with a warning, keeping the voxels.

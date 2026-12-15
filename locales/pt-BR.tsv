@@ -883,6 +883,7 @@
 	Offset of each row from the next	Deslocamento de cada fileira em relação à próxima
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Ligado: rebate a luz e amostra faces emissivas. Desligado: só sol e céu.
 	One finger draws. Two orbit and pinch. Three pan.	Um dedo desenha. Dois orbitam e fazem pinça. Três deslocam.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Um dedo edita com a ferramenta ativa, dois giram e pinçam para zoom, três deslocam a vista.
 	One frame	Um quadro
 	One frame's height in pixels	Altura de um quadro em pixels
 	One frame's width in pixels	Largura de um quadro em pixels

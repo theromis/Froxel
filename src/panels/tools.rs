@@ -258,7 +258,7 @@ fn viewport_mirror(ui: &mut Ui, field: &mut crate::state::MirrorField) {
             ui.add(
                 egui::TextEdit::singleline(&mut field.at)
                     .hint_text(tr!("centre"))
-                    .desired_width(50.0),
+                    .desired_width(64.0),
             )
             .on_hover_text(tr!("The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds."));
         });

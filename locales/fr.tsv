@@ -883,6 +883,7 @@
 	Offset of each row from the next	Décalage de chaque rangée par rapport à la suivante
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Activé : lumière indirecte et échantillonnage des faces émissives. Désactivé : soleil et ciel seulement.
 	One finger draws. Two orbit and pinch. Three pan.	Un doigt dessine. Deux pour orbiter et pincer. Trois pour panoramiquer.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un doigt modifie avec l’outil actif, deux font pivoter et pincent pour zoomer, trois déplacent la vue.
 	One frame	Une image
 	One frame's height in pixels	Hauteur d'une image en pixels
 	One frame's width in pixels	Largeur d'une image en pixels

@@ -883,6 +883,7 @@
 	Offset of each row from the next	Kunkin rivin siirtymä seuraavasta
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Päällä: heijastunut valo ja hehkuvien tahkojen näytteistys. Pois: vain aurinko ja taivas.
 	One finger draws. Two orbit and pinch. Three pan.	Yksi sormi piirtää. Kaksi kiertää ja nipistää. Kolme panoroi.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Yksi sormi muokkaa aktiivisella työkalulla, kaksi kiertää ja nipistys zoomaa, kolme panoroi.
 	One frame	Yksi kuva
 	One frame's height in pixels	Yhden kuvan korkeus pikseleinä
 	One frame's width in pixels	Yhden kuvan leveys pikseleinä

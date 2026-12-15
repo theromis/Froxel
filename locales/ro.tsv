@@ -883,6 +883,7 @@
 	Offset of each row from the next	Decalajul fiecărui rând față de următorul
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Pornit: reflectă lumina și eșantionează fețele emisive. Oprit: doar soarele și cerul.
 	One finger draws. Two orbit and pinch. Three pan.	Un deget desenează. Două orbitează și ciupesc. Trei deplasează.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un deget editează cu instrumentul activ, două rotesc și apropie prin ciupire, trei deplasează vederea.
 	One frame	Un cadru
 	One frame's height in pixels	Înălțimea unui cadru, în pixeli
 	One frame's width in pixels	Lățimea unui cadru, în pixeli

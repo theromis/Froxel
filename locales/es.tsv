@@ -883,6 +883,7 @@
 	Offset of each row from the next	Desplazamiento de cada fila respecto a la siguiente
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Activado: rebota la luz y muestrea caras emisivas. Desactivado: solo sol y cielo.
 	One finger draws. Two orbit and pinch. Three pan.	Un dedo dibuja. Dos orbitan y pellizcan. Tres desplazan.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un dedo edita con la herramienta activa, dos giran y pellizcan para hacer zoom, tres desplazan.
 	One frame	Un fotograma
 	One frame's height in pixels	Altura de un fotograma en píxeles
 	One frame's width in pixels	Anchura de un fotograma en píxeles

@@ -883,6 +883,7 @@
 	Offset of each row from the next	Отместване на всеки ред спрямо следващия
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Вкл.: отразена светлина и проби от излъчващи стени. Изкл.: само слънце и небе.
 	One finger draws. Two orbit and pinch. Three pan.	Един пръст рисува. Два въртят и мащабират. Три местят.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Един пръст редактира с активния инструмент, два въртят и мащабират с щипване, три местят изгледа.
 	One frame	Един кадър
 	One frame's height in pixels	Височина на един кадър в пиксели
 	One frame's width in pixels	Ширина на един кадър в пиксели

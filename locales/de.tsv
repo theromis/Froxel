@@ -883,6 +883,7 @@
 	Offset of each row from the next	Versatz jeder Reihe zur nächsten
 	On: bounce light and sample emissive faces. Off: sun and sky only.	An: Licht abprallen lassen und emittierende Flächen abtasten. Aus: nur Sonne und Himmel.
 	One finger draws. Two orbit and pinch. Three pan.	Ein Finger zeichnet. Zwei kreisen und zoomen. Drei schwenken.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ein Finger bearbeitet mit dem aktiven Werkzeug, zwei drehen und zoomen per Zusammenziehen, drei verschieben.
 	One frame	Ein Bild
 	One frame's height in pixels	Höhe eines Bilds in Pixeln
 	One frame's width in pixels	Breite eines Bilds in Pixeln

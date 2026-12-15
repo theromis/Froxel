@@ -883,6 +883,7 @@
 	Offset of each row from the next	Độ lệch giữa hàng này và hàng kế
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Bật: ánh sáng nảy và lấy mẫu mặt phát sáng. Tắt: chỉ mặt trời và bầu trời.
 	One finger draws. Two orbit and pinch. Three pan.	Một ngón vẽ. Hai ngón xoay và chụm. Ba ngón kéo.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Một ngón chỉnh sửa bằng công cụ đang chọn, hai ngón xoay và chụm để thu phóng, ba ngón kéo khung nhìn.
 	One frame	Một khung hình
 	One frame's height in pixels	Chiều cao một khung hình tính bằng pixel
 	One frame's width in pixels	Chiều rộng một khung hình tính bằng pixel

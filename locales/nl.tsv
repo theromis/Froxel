@@ -883,6 +883,7 @@
 	Offset of each row from the next	Verschuiving van elke rij ten opzichte van de volgende
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Aan: licht laten weerkaatsen en emissieve vlakken samplen. Uit: alleen zon en hemel.
 	One finger draws. Two orbit and pinch. Three pan.	Eén vinger tekent. Twee draaien en knijpen. Drie pannen.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Eén vinger bewerkt met het actieve gereedschap, twee draaien en knijpen om te zoomen, drie verschuiven.
 	One frame	Eén frame
 	One frame's height in pixels	Hoogte van één frame in pixels
 	One frame's width in pixels	Breedte van één frame in pixels

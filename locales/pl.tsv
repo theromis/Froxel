@@ -883,6 +883,7 @@
 	Offset of each row from the next	Przesunięcie każdego rzędu względem następnego
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Wł.: odbijaj światło i próbkuj emisyjne ściany. Wył.: tylko słońce i niebo.
 	One finger draws. Two orbit and pinch. Three pan.	Jeden palec rysuje. Dwa obracają i przybliżają. Trzy przesuwają.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Jeden palec edytuje aktywnym narzędziem, dwa obracają i przybliżają szczypaniem, trzy przesuwają.
 	One frame	Jedna klatka
 	One frame's height in pixels	Wysokość jednej klatki w pikselach
 	One frame's width in pixels	Szerokość jednej klatki w pikselach

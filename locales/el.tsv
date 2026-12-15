@@ -883,6 +883,7 @@
 	Offset of each row from the next	Μετατόπιση κάθε σειράς από την επόμενη
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Ενεργό: ανακλώμενο φως και δειγματοληψία εκπεμπουσών εδρών. Ανενεργό: μόνο ήλιος και ουρανός.
 	One finger draws. Two orbit and pinch. Three pan.	Ένα δάχτυλο σχεδιάζει. Δύο περιστρέφουν και κάνουν ζουμ. Τρία μετακινούν.
+	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ένα δάχτυλο επεξεργάζεται με το ενεργό εργαλείο, δύο περιστρέφουν και μεγεθύνουν με τσίμπημα, τρία μετακινούν.
 	One frame	Ένα καρέ
 	One frame's height in pixels	Ύψος ενός καρέ σε pixel
 	One frame's width in pixels	Πλάτος ενός καρέ σε pixel

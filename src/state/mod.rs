@@ -1405,9 +1405,21 @@ pub struct Session {
     recent: Vec<PathBuf>,
 }
 
-pub(super) const IDLE: &str = tr_mark!(
+const IDLE_DESKTOP: &str = tr_mark!(
     "Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene."
 );
+const IDLE_TOUCH: &str =
+    tr_mark!("One finger edits with the active tool, two orbit and pinch to zoom, three pan.");
+
+/// The status line's hint when nothing is going on, for the mouse or for
+/// touch, as the window is laid out.
+pub(super) fn idle() -> &'static str {
+    if crate::mobile::active() {
+        IDLE_TOUCH
+    } else {
+        IDLE_DESKTOP
+    }
+}
 
 pub use edit::{EditPanels, MirrorField, SplitInto, SplitSpec, INTERSECT_SHAPES};
 pub use foliage::{FoliagePanel, FOLIAGE_SOURCES};
