@@ -1,0 +1,221 @@
+//! Scene baselines (docs/editor-benchmark.md): one scene per process, chosen
+//! by FROXEL_BENCH_SCENE (dense, sparse, objects, stroke). Prints one
+//! `BENCH {json}` line. `python3 tools/scene_benchmark.py` runs them all,
+//! adds the machine's details, and writes the table.
+
+use std::time::Instant;
+
+use super::*;
+use crate::gpu::tests::SceneChunks;
+
+/// A stable pseudo-random number for a cell index, so every run builds the
+/// same scene.
+fn hash(i: u64) -> u64 {
+    let mut x = i.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    x = (x ^ (x >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    x ^ (x >> 31)
+}
+
+fn scene(name: &str) -> Session {
+    let mut s = Session::new();
+    s.replace_empty();
+    s.objects[0].cells.clear();
+    match name {
+        // One solid 128³ block in two slots.
+        "dense" => {
+            let mut cells = HashMap::new();
+            for x in 0..128 {
+                for y in 0..128 {
+                    for z in 0..128 {
+                        cells.insert((x, y, z), 1 + ((x / 16 + y / 16 + z / 16) % 2) as u8);
+                    }
+                }
+            }
+            s.objects[0].cells = cells.into();
+        }
+        // 250,000 scattered cells in a 256 x 256 x 128 box (a .vox model
+        // is at most 256 a side), about 6% full.
+        "sparse" => {
+            let mut cells = HashMap::new();
+            let mut i = 0;
+            while cells.len() < 250_000 {
+                let h = hash(i);
+                i += 1;
+                let cell = (
+                    (h % 256) as i32 - 128,
+                    ((h >> 16) % 256) as i32 - 128,
+                    ((h >> 32) % 128) as i32,
+                );
+                cells.insert(cell, 1 + ((h >> 48) % 6) as u8);
+            }
+            s.objects[0].cells = cells.into();
+        }
+        // 512 objects of 8³ cells on an 8 x 8 x 8 grid.
+        "objects" => {
+            let block: HashMap<Cell, u8> = (0..512)
+                .map(|i| ((i % 8, i / 8 % 8, i / 64), 1 + (i % 3) as u8))
+                .collect();
+            s.objects.clear();
+            for i in 0..512 {
+                let at = [(i % 8) * 12, (i / 8 % 8) * 12, (i / 64) * 12];
+                let index = s
+                    .add_object(Some(&format!("part{i}")), at, None, false)
+                    .unwrap();
+                s.objects[index].cells = block.clone().into();
+            }
+            s.selected = 0;
+        }
+        // A 256 x 256 floor in a 256³ object; the stroke draws above it.
+        "stroke" => {
+            s.objects[0].dims = (256, 256, 256);
+            s.objects[0].cells = (0..256 * 256)
+                .map(|i| ((i % 256, i / 256, 0), 2u8))
+                .collect::<HashMap<_, _>>()
+                .into();
+        }
+        other => panic!("unknown scene {other}"),
+    }
+    s.mark_clean();
+    s.undo.clear();
+    s
+}
+
+fn ms(seconds: f64) -> f64 {
+    (seconds * 1000.0 * 1000.0).round() / 1000.0
+}
+
+fn percentile(sorted: &[f64], p: f64) -> f64 {
+    sorted[((sorted.len() - 1) as f64 * p).round() as usize]
+}
+
+fn peak_rss_mib() -> f64 {
+    let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
+    unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
+    let raw = usage.ru_maxrss as f64;
+    // Bytes on macOS, KiB elsewhere.
+    let bytes = if cfg!(target_os = "macos") {
+        raw
+    } else {
+        raw * 1024.0
+    };
+    (bytes / (1024.0 * 1024.0) * 10.0).round() / 10.0
+}
+
+#[test]
+#[ignore = "manual performance measurements: tools/scene_benchmark.py"]
+fn scene_benchmark() {
+    let name = std::env::var("FROXEL_BENCH_SCENE").unwrap_or_else(|_| "sparse".into());
+    let started = Instant::now();
+    let mut s = scene(&name);
+    let build = started.elapsed().as_secs_f64();
+    let count = |s: &Session| s.objects.iter().map(|o| o.cells.len()).sum::<usize>();
+    let cells = count(&s);
+    let objects = s.objects.len();
+
+    let started = Instant::now();
+    let bytes = s.vox_bytes().unwrap();
+    let save = started.elapsed().as_secs_f64();
+    let started = Instant::now();
+    let mut copy = Session::new();
+    copy.import_bytes(&bytes).unwrap();
+    let load = started.elapsed().as_secs_f64();
+    assert_eq!(count(&copy), cells);
+    drop(copy);
+
+    let mut chunks = SceneChunks::default();
+    let (mesh_full, chunks_full, quads_full) = chunks.sync(&s);
+
+    let started = Instant::now();
+    let preview = if cells > 0 {
+        let frame = crate::preview::render(
+            &s,
+            &crate::preview::Preview {
+                width: 512,
+                height: 512,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        std::hint::black_box(frame.rgba.len());
+        Some(ms(started.elapsed().as_secs_f64()))
+    } else {
+        None
+    };
+
+    // Frames after an edit: the edit itself plus the chunk sync a frame does.
+    let mut frames = Vec::new();
+    let mut stroke = None;
+    if name == "stroke" {
+        s.brush_size = 17;
+        s.brush_shape = BrushShape::Circle;
+        s.brush_3d = true;
+        s.tool_mode = ToolMode::Add;
+        s.active_slot = 1;
+        s.checkpoint();
+        let begun = Instant::now();
+        for step in 0..2000 {
+            let t = step as f32 * 0.02;
+            let cell = (
+                128 + (t.cos() * 90.0) as i32,
+                128 + (t.sin() * 90.0) as i32,
+                40 + step / 20,
+            );
+            let started = Instant::now();
+            s.stamp(Hit {
+                cell,
+                normal: (0, 0, 1),
+            });
+            chunks.sync(&s);
+            frames.push(started.elapsed().as_secs_f64());
+        }
+        s.commit();
+        stroke = Some(ms(begun.elapsed().as_secs_f64()));
+    } else {
+        let at = *s.objects[0].cells.keys().next().unwrap();
+        for i in 0..30 {
+            let started = Instant::now();
+            s.checkpoint();
+            s.objects[0].cells.insert(at, 3 + (i % 2) as u8);
+            s.commit();
+            chunks.sync(&s);
+            frames.push(started.elapsed().as_secs_f64());
+        }
+    }
+    frames.sort_by(f64::total_cmp);
+    let started = Instant::now();
+    s.undo();
+    let (undo_sync, undo_chunks, _) = chunks.sync(&s);
+    let undo = started.elapsed().as_secs_f64();
+    let started = Instant::now();
+    s.redo();
+    chunks.sync(&s);
+    let redo = started.elapsed().as_secs_f64();
+    let cells_after = count(&s);
+
+    let report = serde_json::json!({
+        "scene": name,
+        "cells": cells,
+        "cellsAfter": cells_after,
+        "objects": objects,
+        "buildMs": ms(build),
+        "saveMs": ms(save),
+        "loadMs": ms(load),
+        "fileBytes": bytes.len(),
+        "meshFullMs": ms(mesh_full),
+        "meshChunks": chunks_full,
+        "quads": quads_full,
+        "previewMs": preview,
+        "frames": frames.len(),
+        "frameP50Ms": ms(percentile(&frames, 0.5)),
+        "frameP95Ms": ms(percentile(&frames, 0.95)),
+        "frameMaxMs": ms(*frames.last().unwrap()),
+        "strokeMs": stroke,
+        "undoMs": ms(undo),
+        "undoSyncMs": ms(undo_sync),
+        "undoChunks": undo_chunks,
+        "redoMs": ms(redo),
+        "peakMiB": peak_rss_mib(),
+    });
+    println!("BENCH {report}");
+}

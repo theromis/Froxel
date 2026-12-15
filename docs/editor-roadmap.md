@@ -149,11 +149,15 @@ tools/asset_library.py consistent where they measure the same property.
 
 ## 5. Large scenes
 
-- [ ] **Start here.** Record repeatable baselines for dense and sparse scenes, many objects
-  and long brush strokes. Track frame times, peak memory, Undo cost,
-  mesh rebuilds and preview latency. Include mobile measurements where
-  devices are available. Record machine and scene details with results.
-- [ ] Profile before changing caching, chunk updates or worker scheduling.
+- [x] Scene baselines (2026-12-15). tools/scene_benchmark.py runs the
+  ignored `scene_benchmark` test per scene in a fresh process (dense 128³,
+  250,000 sparse cells, 512 objects, a 2,000-stamp stroke) and reports save,
+  load, full mesh, preview, frame (edit plus chunk sync) p50/p95/max, Undo,
+  Redo and peak memory with the machine's details; results in
+  [editor-benchmark](editor-benchmark.md#scene-baselines). Mobile not
+  measured: no device attached. Main finding: a one-cell edit in a 2M-cell
+  object costs about 55 ms of chunk sync.
+- [ ] **Start here.** Profile before changing caching, chunk updates or worker scheduling.
   Recheck the same scenes and compare output geometry and memory use.
   Exercise cancellation, rapid edits and low-memory recovery.
 

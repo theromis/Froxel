@@ -64,3 +64,52 @@ hashing and rebuilding dirty chunks without bevel or GPU upload. The old
 test rescanned all cells separately for every chunk and started with an
 empty cache on each step. Its 21.7 seconds after extrusion was a test
 artifact. The editor already used the incremental path.
+
+## Scene baselines
+
+`python3 tools/scene_benchmark.py` builds the test binary and runs the
+ignored `scene_benchmark` test (tests/scene_benchmark.rs) once per scene in a
+fresh process, three times each, and prints the medians with the machine's
+details. `--scenes` picks scenes and `--runs` the count. The scenes are fixed,
+so runs on another commit or machine compare directly:
+
+- **dense**: one solid 128³ object in two slots.
+- **sparse**: 250,000 scattered cells in a 256 × 256 × 128 box (one object).
+- **objects**: 512 objects of 8³ cells on a grid.
+- **stroke**: a 256 × 256 floor, then one 2,000-stamp stroke of a radius-8
+  round 3D brush along a rising helix, as one undo step.
+
+Save and load are the `.vox` bytes in memory. Full mesh is the viewport's CPU
+chunk meshing of every object from nothing (no bevel, no GPU upload). Preview
+is MCP `preview` at 512 × 512. A frame is an edit plus the chunk sync the
+viewport runs before drawing: a single-cell repaint (30 of them), or one
+stamp of the stroke (2,000). Undo and redo include the sync after them. Peak
+is the process's resident maximum, test harness included. GPU frame time,
+upload, and touch latency are not measured here.
+
+### macOS, Apple M4, 2026-12-15
+
+Mac16,12, Apple M4, 10 cores, 16 GiB, Darwin 27.2.0; commit d2412af with the
+benchmark added; median of 3 runs, test profile. Times in milliseconds.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Quads | Preview 512² | Frame p50 | Frame p95 | Frame max | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense | 2,097,152 | 1 | 97.57 | 216 | 407 | 98,304 | 818 | 54.74 | 55.31 | 55.42 | 51.27 | 50.45 | 494 |
+| sparse | 250,000 | 1 | 10.33 | 23.87 | 59.99 | 1,454,904 | 715 | 7.25 | 7.50 | 7.79 | 7.03 | 7.06 | 526 |
+| objects | 262,144 | 512 | 5.05 | 24.56 | 29.38 | 196,608 | 174 | 4.95 | 5.16 | 5.17 | 4.95 | 4.93 | 138 |
+| stroke | 65,536 | 1 | 2.30 | 6.02 | 9.94 | 132,096 | 77.29 | 12.78 | 20.75 | 25.42 | 1.77 | 121 | 117 |
+
+The stroke made 869,816 cells in 24,984 ms in all.
+
+What stands out, for the profiling step:
+
+- A one-cell edit in the dense object costs about 55 ms of chunk sync, under
+  20 frames a second, though only a few chunks change: the sync hashes every
+  chunk of the edited object each frame. Undo and redo pay the same.
+- A stroke stamp costs 13 ms at the median and rises to 25 ms as the object
+  grows, for the same reason; the stroke's redo (121 ms) rewrites 870,000
+  cells.
+- Preview is 0.7 to 0.8 s for the dense and sparse scenes, dominated by the
+  unmerged mesh it rasterises (1.45 million quads for the sparse cells).
+
+Mobile was not measured: no phone or tablet is attached to this machine.

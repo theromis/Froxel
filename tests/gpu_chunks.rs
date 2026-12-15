@@ -66,6 +66,58 @@ impl ChunkBenchmark {
     }
 }
 
+/// [`ChunkBenchmark`] over every object, as the viewport syncs each frame:
+/// only dirty chunks of any object are rebuilt.
+#[derive(Default)]
+pub(crate) struct SceneChunks {
+    previous: HashMap<(usize, (i32, i32, i32)), u64>,
+    quads: HashMap<(usize, (i32, i32, i32)), usize>,
+}
+
+impl SceneChunks {
+    /// Sync every object; returns the seconds taken, the chunks rebuilt and
+    /// the total quads.
+    pub(crate) fn sync(&mut self, session: &Session) -> (f64, usize, usize) {
+        let started = std::time::Instant::now();
+        let mut next = HashMap::new();
+        let mut rebuilt = 0;
+        for index in 0..session.objects.len() {
+            let object = &session.objects[index];
+            let (buckets, hashes) = chunk_hashes(session, index);
+            let before: HashMap<(i32, i32, i32), u64> = self
+                .previous
+                .iter()
+                .filter(|((i, _), _)| *i == index)
+                .map(|((_, k), h)| (*k, *h))
+                .collect();
+            let base = mesh::motion_base(&object.cells);
+            for key in mesh::dirty_chunks(&before, &hashes) {
+                rebuilt += 1;
+                let Some(listed) = buckets.get(&key) else {
+                    self.quads.remove(&(index, key));
+                    continue;
+                };
+                let built = mesh::mesh_listed(
+                    &object.cells,
+                    listed,
+                    base,
+                    |slot| session.color(slot),
+                    |slot| session.motion_uv(slot),
+                );
+                self.quads.insert((index, key), built.indices.len() / 6);
+            }
+            next.extend(hashes.into_iter().map(|(k, h)| ((index, k), h)));
+        }
+        self.quads.retain(|(i, _), _| *i < session.objects.len());
+        self.previous = next;
+        (
+            started.elapsed().as_secs_f64(),
+            rebuilt,
+            self.quads.values().sum(),
+        )
+    }
+}
+
 #[test]
 fn incremental_benchmark_matches_full_mesh_across_a_boundary() {
     let mut model = session();
