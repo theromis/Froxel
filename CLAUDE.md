@@ -18,7 +18,10 @@ parts), `pointer`,
 object's strands, and `SkinCache`, an object's skin bricks kept until its
 cells change), `strand_tool` (the Strand tool), and `vox/` (`.vox` read,
 write, the `MVRG` rig chunk, the `MVAN` clip chunk, the `MVST` strand
-chunk, and the `MVSK` skin chunk). `viewport.rs` is orbit and pointer input. `panels/` is the side
+chunk, the `MVSK` skin chunk, and the `MVMD` modifier chunk), `modifiers`
+(an object's non-destructive modifier stack, `docs/modifiers.md`; MCP
+`set_modifiers`, `remote/modifiers.rs`), and `check` (the model check).
+`viewport.rs` is orbit and pointer input. `panels/` is the side
 UI. `tools/` is brush shapes, generators (`generate.rs`: MCP `generate`,
 the Generator tool), and the MCP sculpt shapes
 (`sculpt.rs`: `fill_tube`, `carve`, `smooth`; `loft.rs`, `deform.rs`, and
