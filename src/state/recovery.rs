@@ -350,6 +350,189 @@ mod tests {
         assert_eq!(fs::read(source).unwrap(), b"original");
     }
 
+    /// A document with every modifier alone and in a mix, a scripted
+    /// object, two objects of one name, a hidden one, a hand-edited stack,
+    /// and Undo and Redo behind it.
+    fn busy_document() -> Session {
+        use crate::remote::apply;
+        use serde_json::json;
+        let mut doc = Session::new();
+        doc.replace_empty();
+        let fill = crate::ops::by_tool("fill_box").unwrap().method;
+        let stacks = [
+            json!([{"type": "mirror", "axis": "x"}]),
+            json!([{"type": "recolor", "from": 2, "to": 6}]),
+            json!([{"type": "array", "count": 3, "offset": [0, 9, 0]}]),
+            json!([{"type": "bevel", "size": 1}]),
+            json!([{"type": "noise", "amplitude": 2, "scale": 4, "seed": 7}]),
+            json!([{"type": "smooth"}]),
+            json!([
+                {"type": "array", "count": 2, "offset": [0, 0, 9]},
+                {"type": "noise", "amplitude": 1.5, "scale": 3, "seed": 3},
+                {"type": "recolor", "from": 2, "to": 9, "enabled": false},
+                {"type": "mirror", "axis": "y"}
+            ]),
+        ];
+        for (i, stack) in stacks.iter().enumerate() {
+            if i > 0 {
+                let position = [i as i32 * 30, 0, 0];
+                apply(&mut doc, "object.add", &json!({"position": position})).unwrap();
+            }
+            apply(
+                &mut doc,
+                fill,
+                &json!({"min": [-3, -4, -2], "max": [4, 3, 5], "palette": 2}),
+            )
+            .unwrap();
+            let name = if i < 2 {
+                "twin".to_string()
+            } else {
+                format!("part {i}")
+            };
+            apply(&mut doc, "object.set", &json!({"index": i, "name": name})).unwrap();
+            apply(
+                &mut doc,
+                "modifiers.set",
+                &json!({"object": i, "modifiers": stack}),
+            )
+            .unwrap();
+        }
+        apply(&mut doc, "object.set", &json!({"index": 3, "hidden": true})).unwrap();
+        // A hand edit after the stack ran: it waits for Bake or Remove.
+        doc.objects[5].cells.remove(&(0, 0, 0));
+        apply(
+            &mut doc,
+            "object.add",
+            &json!({"position": [0, 60, 0], "name": "scripted"}),
+        )
+        .unwrap();
+        let scripted = doc.objects.len() - 1;
+        doc.set_script(scripted, "fill_box(0, 0, 0, 5, 2, 3, 4);")
+            .unwrap();
+        doc.regenerate_script(scripted).unwrap();
+        apply(
+            &mut doc,
+            "modifiers.set",
+            &json!({"object": scripted, "modifiers": [{"type": "mirror", "axis": "z"}]}),
+        )
+        .unwrap();
+        doc.undo();
+        doc.redo();
+        doc
+    }
+
+    /// Recovery restores every object, stack, and owner of a busy document
+    /// into an unsaved copy that edits and saves again; a failed
+    /// serialization or a failed disk write keeps the copies made before.
+    #[test]
+    fn recovery_restores_modifier_stacks_and_survives_failed_writes() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = busy_document();
+        session.mark_unsaved();
+        assert!(session.modifiers_edited(5));
+        let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+        write_now(&mut recovery, &mut session);
+        assert_eq!(recovery.owned.len(), 1);
+        let good = recovery.owned[0].path.clone();
+
+        // A stack the writer refuses: the copy made before stays.
+        let stack = session.objects[0].modifiers.as_mut().unwrap();
+        let one = stack.modifiers[0];
+        stack
+            .modifiers
+            .resize(crate::state::modifiers::MAX_MODIFIERS + 1, one);
+        recovery.due = Instant::now();
+        recovery.tick(&mut session).unwrap();
+        while !recovery.writer.as_ref().unwrap().is_finished() {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        assert!(recovery.tick(&mut session).unwrap_err().contains("256"));
+        session.objects[0]
+            .modifiers
+            .as_mut()
+            .unwrap()
+            .modifiers
+            .truncate(1);
+
+        // A folder that refuses new files: the copy made before stays.
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let colour = session.palette[200];
+            session.palette[200] = [1, 2, 3, 255];
+            fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o500)).unwrap();
+            recovery.due = Instant::now();
+            recovery.tick(&mut session).unwrap();
+            while !recovery.writer.as_ref().unwrap().is_finished() {
+                std::thread::sleep(Duration::from_millis(1));
+            }
+            let failed = recovery.tick(&mut session);
+            fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o700)).unwrap();
+            assert!(failed.is_err());
+            session.palette[200] = colour;
+        }
+        assert_eq!(recovery.owned.len(), 1);
+        assert!(good.exists());
+
+        drop(recovery);
+        let files = available(dir.path());
+        assert_eq!(files.len(), 1);
+        let mut restored = Session::new();
+        files[0].restore(&mut restored).unwrap();
+        let mut normal = Session::new();
+        normal.import_bytes(&session.vox_bytes().unwrap()).unwrap();
+        assert_eq!(
+            normal.round_trip_differences(&restored),
+            Vec::<String>::new()
+        );
+        assert!(
+            restored.load_warnings.is_empty(),
+            "{:?}",
+            restored.load_warnings
+        );
+        // Each stack is with its own object: the same stacks, by voxels.
+        for (i, object) in restored.objects.iter().enumerate() {
+            let twin = session
+                .objects
+                .iter()
+                .position(|o| o.name == object.name && o.cells.len() == object.cells.len())
+                .unwrap_or_else(|| panic!("object {i} `{}` has no match", object.name));
+            assert_eq!(
+                object.modifiers.as_ref().map(|s| (&s.modifiers, s.enabled)),
+                session.objects[twin]
+                    .modifiers
+                    .as_ref()
+                    .map(|s| (&s.modifiers, s.enabled)),
+                "object {i}"
+            );
+            assert_eq!(
+                restored.modifiers_edited(i),
+                session.modifiers_edited(twin),
+                "{i}"
+            );
+        }
+        assert!(restored.objects[3].hidden);
+        // The copy edits and saves again.
+        crate::remote::apply(
+            &mut restored,
+            "modifiers.set",
+            &serde_json::json!({"object": 2, "modifiers": [{"type": "recolor", "from": 2, "to": 8}]}),
+        )
+        .unwrap();
+        let mut once = Session::new();
+        once.import_bytes(&restored.vox_bytes().unwrap()).unwrap();
+        let mut twice = Session::new();
+        twice.import_bytes(&once.vox_bytes().unwrap()).unwrap();
+        assert_eq!(once.round_trip_differences(&twice), Vec::<String>::new());
+        let recoloured = once
+            .objects
+            .iter()
+            .find(|o| o.name == restored.objects[2].name)
+            .unwrap();
+        assert!(recoloured.cells.values().all(|slot| *slot == 8));
+        assert!(once.load_warnings.is_empty());
+    }
+
     #[test]
     fn save_or_switch_retires_completed_and_inflight_copies() {
         let dir = tempfile::tempdir().unwrap();

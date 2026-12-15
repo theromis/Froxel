@@ -291,6 +291,15 @@ impl Session {
             {
                 out.push(format!("object {index} script differs"));
             }
+            if left.modifiers != right.modifiers {
+                out.push(format!("object {index} modifier stack differs"));
+            }
+            if left.strands != right.strands {
+                out.push(format!("object {index} strands differ"));
+            }
+            if left.skin != right.skin {
+                out.push(format!("object {index} skin differs"));
+            }
         }
         if self.palette != other.palette {
             out.push("palette differs".into());
