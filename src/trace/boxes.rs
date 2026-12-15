@@ -127,8 +127,7 @@ impl Boxes {
             }
             for b in &self.boxes[node.first as usize..(node.first + node.count) as usize] {
                 if let Some((t, normal, depth)) = box_hit(b, origin, dir) {
-                    if (inside || depth < -SURFACE || depth > SURFACE) && t >= MIN_T && t < nearest
-                    {
+                    if (inside || depth.abs() > SURFACE) && t >= MIN_T && t < nearest {
                         nearest = t;
                         best = Some((t, normal, b.slot));
                     }

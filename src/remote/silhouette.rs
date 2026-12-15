@@ -752,7 +752,7 @@ fn sheet_keys(params: &Value, item: &Value) -> Value {
             // flood or fill holes with.
             let rows = map.contains_key("rows");
             let image_only = key == "path" || key == "flood" || key == "fillHoles";
-            if !map.contains_key(key) && !(rows && image_only) {
+            if !(map.contains_key(key) || rows && image_only) {
                 map.insert(key.into(), value.clone());
             }
         }

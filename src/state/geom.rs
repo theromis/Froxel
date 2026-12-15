@@ -446,7 +446,7 @@ pub(super) fn wall_hit(cells: &HashMap<Cell, u8>, origin: Vec3, dir: Vec3) -> Op
                 continue;
             }
             let t = (plane - ro[axis]) / rd[axis];
-            if t < 0.0 || t > 4096.0 || t >= best_t {
+            if !(0.0..=4096.0).contains(&t) || t >= best_t {
                 continue;
             }
             let hit = [ro[0] + t * rd[0], ro[1] + t * rd[1], ro[2] + t * rd[2]];

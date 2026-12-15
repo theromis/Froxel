@@ -240,7 +240,7 @@ pub fn compare(
         return Err("the concept mask is empty: check crop and background".into());
     }
     if let Align::Given { scale, offset } = align {
-        if !(scale > 0.0 && scale.is_finite()) || !offset.iter().all(|v| v.is_finite()) {
+        if !(scale > 0.0 && scale.is_finite() && offset.iter().all(|v| v.is_finite())) {
             return Err("align scale must be above 0 and offset finite".into());
         }
     }

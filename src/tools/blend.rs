@@ -556,7 +556,11 @@ pub fn blend_writes(
         .iter()
         .filter(|(cell, _)| {
             let solid = cells.contains_key(cell);
-            !(empty_only && solid) && !(paint_only && !solid)
+            if solid {
+                !empty_only
+            } else {
+                !paint_only
+            }
         })
         .map(|&((x, y, z), slot)| (x, y, z, i32::from(slot)))
         .collect()

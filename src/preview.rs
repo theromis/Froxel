@@ -178,13 +178,14 @@ pub fn check(preview: &Preview) -> Result<(), String> {
         if !preview.orthographic {
             return Err("a fixed camera is orthographic".into());
         }
-        if !(fixed.pixels_per_voxel.is_finite() && fixed.pixels_per_voxel > 0.0)
-            || !fixed
+        let finite = fixed.pixels_per_voxel.is_finite()
+            && fixed.pixels_per_voxel > 0.0
+            && fixed
                 .pivot
                 .iter()
                 .chain(&fixed.pixel)
-                .all(|v| v.is_finite())
-        {
+                .all(|v| v.is_finite());
+        if !finite {
             return Err("a fixed camera needs a positive scale and finite points".into());
         }
     }

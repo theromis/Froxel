@@ -1116,7 +1116,7 @@ pub fn fit_to_views(
             ));
         }
         if let Align::Given { scale, offset } = view.align {
-            if !(scale > 0.0 && scale.is_finite()) || !offset.iter().all(|v| v.is_finite()) {
+            if !(scale > 0.0 && scale.is_finite() && offset.iter().all(|v| v.is_finite())) {
                 return Err("align scale must be above 0 and offset finite".into());
             }
         }

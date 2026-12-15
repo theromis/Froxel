@@ -1003,15 +1003,14 @@ fn keep_features(
             let p = pixels[head];
             head += 1;
             let (x, y) = (p % w, p / w);
-            let mut near = |q: usize| match src.label[q] {
-                Some(l) if l == label => {
-                    if region[q] == usize::MAX {
-                        region[q] = id;
-                        pixels.push(q);
-                    }
+            let mut near = |q: usize| {
+                let Some(l) = src.label[q] else { return };
+                if l != label {
+                    ring_labels.push(l);
+                } else if region[q] == usize::MAX {
+                    region[q] = id;
+                    pixels.push(q);
                 }
-                Some(l) => ring_labels.push(l),
-                None => {}
             };
             if x > 0 {
                 near(p - 1);
