@@ -106,8 +106,10 @@ pub(crate) fn save_graph(
     let mut next_id = nodes.iter().map(|node| node.id).max().unwrap_or(0) + 1;
     let index_of = |nodes: &[VoxNode], id: i32| nodes.iter().position(|node| node.id == id);
     let mut rig_saved: Vec<(i32, String, Option<String>)> = Vec::new();
+    // Each written object's transform node, the key its Froxel chunks use.
+    let mut trns: Vec<Option<i32>> = vec![None; objects.len()];
 
-    for object in objects {
+    for (index, object) in objects.iter().enumerate() {
         let Some(link) = &object.file else {
             continue;
         };
@@ -121,10 +123,11 @@ pub(crate) fn save_graph(
             rewrite_leaf(&mut nodes[index], object, link, graph.shift, keep_rotation);
         }
         rig_saved.push((link.trn, object.name.clone(), object.bone.clone()));
+        trns[index] = Some(link.trn);
     }
 
     let mut added = Vec::new();
-    for object in objects {
+    for (index, object) in objects.iter().enumerate() {
         if object.file.is_some() {
             continue;
         }
@@ -151,6 +154,7 @@ pub(crate) fn save_graph(
         ));
         added.push(trn_id);
         rig_saved.push((trn_id, object.name.clone(), object.bone.clone()));
+        trns[index] = Some(trn_id);
     }
     if !added.is_empty() {
         let group_id = ensure_group(&mut nodes, &mut next_id);
@@ -254,7 +258,7 @@ pub(crate) fn save_graph(
     if let Some(body) = super::skin::encode(objects) {
         push_chunk(&mut children, b"MVSK", &body);
     }
-    if let Some(body) = super::modifiers::encode(objects) {
+    if let Some(body) = super::modifiers::encode(objects, &trns) {
         push_chunk(&mut children, b"MVMD", &body);
     }
     Ok(wrap_vox(children))
@@ -619,11 +623,12 @@ pub(crate) fn save_scene(
         leaf_t: [i32; 3],
         rot: [[i32; 3]; 3],
         trn: i32,
+        object: usize,
         bone: Option<String>,
         hidden: bool,
     }
     let mut packed = Vec::new();
-    for object in objects {
+    for (object_index, object) in objects.iter().enumerate() {
         let mut voxels: Vec<(i32, i32, i32, u8)> = object
             .cells
             .iter()
@@ -646,6 +651,7 @@ pub(crate) fn save_scene(
                 leaf_t: [object.pivot.0, object.pivot.1, object.pivot.2],
                 rot: object.rot,
                 trn: (2 + packed.len() * 2) as i32,
+                object: object_index,
                 bone: object.bone.clone(),
                 hidden: object.hidden,
             });
@@ -678,6 +684,7 @@ pub(crate) fn save_scene(
             ],
             rot: ROT_IDENTITY,
             trn: (2 + packed.len() * 2) as i32,
+            object: object_index,
             bone: object.bone.clone(),
             hidden: object.hidden,
         });
@@ -738,7 +745,11 @@ pub(crate) fn save_scene(
     if let Some(body) = super::skin::encode(objects) {
         push_chunk(&mut children, b"MVSK", &body);
     }
-    if let Some(body) = super::modifiers::encode(objects) {
+    let mut trns: Vec<Option<i32>> = vec![None; objects.len()];
+    for model in &packed {
+        trns[model.object] = Some(model.trn);
+    }
+    if let Some(body) = super::modifiers::encode(objects, &trns) {
         push_chunk(&mut children, b"MVMD", &body);
     }
     Ok(wrap_vox(children))

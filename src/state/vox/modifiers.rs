@@ -1,7 +1,13 @@
 //! The `MVMD` chunk: each object's modifier stack (`state/modifiers.rs`), by
-//! object name. Other readers skip the chunk and see the result voxels.
+//! the id of the object's transform node (`nTRN`), as `MVRG` binds bones.
+//! Other readers skip the chunk and see the result voxels.
 //!
-//! Version 1 body: version, object count, then per object its name, whether
+//! Version 2 body: version, object count, then per object its transform
+//! node id (i32), then the version 1 record. Version 1 keyed a stack by the
+//! object's name alone: it is still read, and a name two objects share binds
+//! to neither, with a warning, since either could be the owner.
+//!
+//! Version 1 record, after version and object count: its name, whether
 //! it has cells and their local minimum (XYZI rebases local cells to the
 //! SIZE corner, so reopening shifts the source and planes by the same
 //! amount), whether the stack is on, the source cell count and cells
@@ -15,20 +21,27 @@
 use super::*;
 use crate::state::modifiers::{Modifier, Op, StoredStack};
 
-pub(crate) const MVMD_VERSION: u32 = 1;
+pub(crate) const MVMD_VERSION: u32 = 2;
 const MAX_SOURCE: usize = 1 << 24;
 const MAX_MODIFIERS: usize = 256;
 
-pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
-    let kept: Vec<&Volume> = objects.iter().filter(|o| o.modifiers.is_some()).collect();
+/// The chunk for `objects`, each with the transform node it was written as
+/// (`trns`, `None` for an object the file leaves out).
+pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>> {
+    let kept: Vec<(&Volume, i32)> = objects
+        .iter()
+        .zip(trns)
+        .filter_map(|(object, trn)| Some((object, (*trn)?)).filter(|_| object.modifiers.is_some()))
+        .collect();
     if kept.is_empty() {
         return None;
     }
     let mut body = Vec::new();
     push_u32(&mut body, MVMD_VERSION);
     push_u32(&mut body, kept.len() as u32);
-    for object in kept {
+    for (object, trn) in kept {
         let stack = object.modifiers.as_ref().expect("kept");
+        body.extend_from_slice(&trn.to_le_bytes());
         push_u32(&mut body, object.name.len() as u32);
         body.extend_from_slice(object.name.as_bytes());
         match occupied_bounds(&object.cells) {
@@ -127,6 +140,8 @@ fn read_flag(body: &[u8], at: &mut usize, what: &str) -> Result<bool, String> {
 }
 
 pub(crate) struct Stored {
+    /// The owner's transform node; `None` in version 1.
+    trn: Option<i32>,
     name: String,
     local_min: Option<Cell>,
     stack: StoredStack,
@@ -135,7 +150,7 @@ pub(crate) struct Stored {
 pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
     let mut at = 0usize;
     let version = read_u32(body, &mut at)?;
-    if version != MVMD_VERSION {
+    if !(1..=MVMD_VERSION).contains(&version) {
         return Err(format!("MVMD version {version} is not supported"));
     }
     let count = read_u32(body, &mut at)? as usize;
@@ -144,6 +159,11 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
     }
     let mut out = Vec::with_capacity(count.min(1024));
     for _ in 0..count {
+        let trn = if version >= 2 {
+            Some(read_i32(body, &mut at)?)
+        } else {
+            None
+        };
         let len = read_u32(body, &mut at)? as usize;
         let name = String::from_utf8(take(body, &mut at, len)?.to_vec())
             .map_err(|_| "MVMD name is not UTF-8".to_string())?;
@@ -235,6 +255,7 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
             modifiers.push(Modifier { op, enabled });
         }
         out.push(Stored {
+            trn,
             name,
             local_min,
             stack: StoredStack {
@@ -251,12 +272,62 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
 }
 
 /// Gives the loaded objects their stacks, moved by the shift XYZI gave
-/// their cells. A stack whose object is gone is dropped.
-pub(super) fn install(objects: &mut [LoadedObject], stored: Vec<Stored>) {
+/// their cells. A record goes to the one object written as its transform
+/// node, or, without one (version 1, or a node that is gone), to the one
+/// object of its name. A name several objects share binds to none: the
+/// visible voxels stay, the stack is left out, and a warning says so.
+pub(super) fn install(
+    objects: &mut [LoadedObject],
+    stored: Vec<Stored>,
+    warnings: &mut Vec<String>,
+) {
     for entry in stored {
-        let Some(object) = objects.iter_mut().find(|o| o.name == entry.name) else {
-            continue;
+        let by_trn: Vec<usize> = entry
+            .trn
+            .map(|trn| {
+                objects
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, o)| o.file.as_ref().is_some_and(|link| link.trn == trn))
+                    .map(|(i, _)| i)
+                    .collect()
+            })
+            .unwrap_or_default();
+        let target = if by_trn.len() == 1 {
+            by_trn[0]
+        } else {
+            let by_name: Vec<usize> = objects
+                .iter()
+                .enumerate()
+                .filter(|(_, o)| o.name == entry.name)
+                .map(|(i, _)| i)
+                .collect();
+            match by_name.len() {
+                1 => by_name[0],
+                0 => {
+                    warnings.push(format!(
+                        "The modifier stack of `{}` has no object in the file; it was left out.",
+                        entry.name
+                    ));
+                    continue;
+                }
+                n => {
+                    warnings.push(format!(
+                        "{n} objects are named `{}`, and the file does not say which one owns its modifier stack; the stack was left out and the voxels kept. Rename one and set the stack again.",
+                        entry.name
+                    ));
+                    continue;
+                }
+            }
         };
+        let object = &mut objects[target];
+        if object.modifiers.is_some() {
+            warnings.push(format!(
+                "Object `{}` has two modifier stacks in the file; the second was left out.",
+                object.name
+            ));
+            continue;
+        }
         let now = occupied_bounds(&object.cells).map(|(min, _)| min);
         let mut stack = entry.stack;
         if let (Some(saved), Some(now)) = (entry.local_min, now) {

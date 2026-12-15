@@ -49,6 +49,12 @@ skip the chunk and see the result voxels, and mesh export writes the result.
 A file whose voxels no longer match its stack (edited elsewhere) opens with
 the stack waiting, as after a hand edit.
 
+A stack belongs to its object's node in the file, not to its name, so
+objects may share a name. Files from Froxel 0.6 and earlier kept stacks by
+name: such a stack opens on the one object of that name, and when several
+objects share it, on none, with a warning; the voxels stay as saved, and
+setting the stack again on the right object saves it the new way.
+
 When a script regenerates an object with a stack, the cells the script
 writes become the new source and the stack runs over them in the same undo
 step. Scripts and recipes use the same operations as MCP, with the same defaults: `set_modifiers`,

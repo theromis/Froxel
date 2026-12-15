@@ -242,3 +242,135 @@ fn every_kind_round_trips_through_get_and_the_file() {
         );
     }
 }
+
+/// Each object's name, cells, and stack as `get_modifiers` gives it.
+fn owners(doc: &mut Session) -> Vec<(String, Vec<((i32, i32, i32), u8)>, Value)> {
+    (0..doc.objects.len())
+        .map(|i| {
+            let mut got = apply(doc, "modifiers.get", &json!({"object": i})).unwrap();
+            got.as_object_mut().unwrap().remove("object");
+            (doc.objects[i].name.clone(), sorted(doc, i), got)
+        })
+        .collect()
+}
+
+/// [`owners`] in a fixed order: a graph save appends new objects after the
+/// file's own, so the order of objects may change on reopening.
+fn owner_set(doc: &mut Session) -> Vec<(String, Vec<((i32, i32, i32), u8)>, Value)> {
+    let mut all = owners(doc);
+    all.sort_by_key(|o| (o.0.clone(), o.1.clone(), o.2.to_string()));
+    all
+}
+
+fn reload(doc: &Session) -> Session {
+    let mut loaded = Session::new();
+    loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+    loaded
+}
+
+/// Stacks on objects of one name stay with their owners through renames,
+/// a duplicate, a removal with Undo and Redo, a fresh scene save and the
+/// saves of its loaded graph after it.
+#[test]
+fn stacks_on_objects_of_one_name_keep_their_owners() {
+    let mut doc = Session::new();
+    doc.objects[0].name = "body".into();
+    doc.objects[0].cells = (0..4).map(|x| ((x, 0, 0), 1u8)).collect();
+    apply(&mut doc, "object.add", &json!({"position": [20, 0, 0]})).unwrap();
+    doc.objects[1].name = "body".into();
+    doc.objects[1].cells = (0..3)
+        .flat_map(|x| (0..3).map(move |y| ((x, y, 0), 1u8)))
+        .collect();
+    apply(
+        &mut doc,
+        "modifiers.set",
+        &json!({"object": 1, "modifiers": [{"type": "recolor", "from": 1, "to": 2}]}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        "modifiers.set",
+        &json!({"object": 0, "enabled": false, "modifiers": [{"type": "mirror", "axis": "y"}]}),
+    )
+    .unwrap();
+    let want = owners(&mut doc);
+    assert_eq!(want[0].2["modifiers"]["enabled"], false);
+    let mut once = reload(&doc);
+    assert_eq!(owners(&mut once), want, "a fresh scene save");
+    let mut twice = reload(&once);
+    assert_eq!(owners(&mut twice), want, "a save of the loaded graph");
+    assert!(twice.load_warnings.is_empty(), "{:?}", twice.load_warnings);
+
+    // A rename does not move a stack; neither does a third `body`, a copy
+    // of the first with its stack.
+    twice.selected = 0;
+    twice.duplicate_object();
+    let copy = twice.selected;
+    assert_ne!(copy, 0);
+    twice.objects[copy].name = "body".into();
+    let other = if copy == 1 { 2 } else { 1 };
+    apply(
+        &mut twice,
+        "object.set",
+        &json!({"index": other, "name": "renamed"}),
+    )
+    .unwrap();
+    let want = owner_set(&mut twice);
+    assert_eq!(
+        want.iter().filter(|o| o.2["modifiers"].is_object()).count(),
+        3
+    );
+    let mut again = reload(&twice);
+    assert_eq!(
+        owner_set(&mut again),
+        want,
+        "after a rename and a duplicate"
+    );
+
+    // Removing the first object shifts the rest down a place.
+    apply(&mut again, "object.remove", &json!({"index": 0})).unwrap();
+    again.undo();
+    again.redo();
+    let want = owner_set(&mut again);
+    assert_eq!(want.len(), 2);
+    assert_eq!(owner_set(&mut reload(&again)), want, "after a removal");
+    assert_eq!(owner_set(&mut reload(&reload(&again))), want);
+}
+
+/// A version 1 file keyed stacks by name: one owner of that name still gets
+/// its stack, and a name two objects share gives neither, with a warning,
+/// keeping every visible voxel.
+#[test]
+fn version_one_stacks_bind_by_a_unique_name_only() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/mvmd");
+    let mut unique = Session::new();
+    unique
+        .import_bytes(&std::fs::read(root.join("v1-unique.vox")).unwrap())
+        .unwrap();
+    let got = apply(&mut unique, "modifiers.get", &json!({})).unwrap();
+    assert_eq!(got["modifiers"]["modifiers"][0]["to"], 5);
+    assert_eq!(got["edited"], false);
+    assert!(unique.load_warnings.is_empty());
+
+    let bytes = std::fs::read(root.join("v1-ambiguous.vox")).unwrap();
+    let mut ambiguous = Session::new();
+    ambiguous.import_bytes(&bytes).unwrap();
+    assert_eq!(ambiguous.objects[0].name, ambiguous.objects[1].name);
+    assert!(ambiguous.objects.iter().all(|o| o.modifiers.is_none()));
+    assert!(
+        ambiguous
+            .load_warnings
+            .iter()
+            .any(|w| w.contains("named `body`")),
+        "{:?}",
+        ambiguous.load_warnings
+    );
+    // The visible voxels are the ones the file holds.
+    let counts: Vec<usize> = ambiguous.objects.iter().map(|o| o.cells.len()).collect();
+    assert_eq!(&counts[..2], &[568, 790]);
+    // Saved again, the stack stays out, so nothing is bound later by chance.
+    let mut resaved = reload(&ambiguous);
+    assert!(resaved.objects.iter().all(|o| o.modifiers.is_none()));
+    assert!(resaved.load_warnings.is_empty());
+    assert_eq!(owners(&mut resaved)[1].1, sorted(&ambiguous, 1));
+}

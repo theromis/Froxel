@@ -595,7 +595,11 @@ pub fn run_tool(args: &[String]) -> i32 {
     };
     let mut session = Session::new();
     let done = match &input {
-        Some(input) => session.open_vox(input),
+        Some(input) => session.open_vox(input).inspect(|()| {
+            for warning in &session.load_warnings {
+                eprintln!("warning: {warning}");
+            }
+        }),
         None => {
             session.replace_empty();
             Ok(())

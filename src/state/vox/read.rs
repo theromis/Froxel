@@ -298,7 +298,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
         super::skin::install(&mut objects, stored);
     }
     if let Some(stored) = stacks {
-        super::modifiers::install(&mut objects, stored);
+        super::modifiers::install(&mut objects, stored, &mut warnings);
     }
     let graph = if order.is_empty() && layers.is_empty() {
         None

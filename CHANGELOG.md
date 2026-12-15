@@ -28,6 +28,8 @@
 
 ### Fixed
 
+- A modifier stack could move to another object of the same name on reopening. Stacks are now saved by the object's node (`MVMD` version 2). An older file's stack opens on the one object of its name, or, when several share it, on none with a warning.
+- `froxel run --input` prints the warnings of opening the file.
 - The viewport built a model's inside chunks, which show no faces, again after every edit. It now keeps them as built, like any other unchanged chunk.
 - A modifier stack could use up memory (an Array of a large model, or one Array after another) before its result was checked. A stack past one full 256³ model of voxels is now refused as it grows.
 - A solid `import_mesh` or Rhai `voxelize` gave inside cells the same colour on every run only by chance: a cell as near to two shell colours took either. The choice now follows cell order.
