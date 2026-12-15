@@ -43,7 +43,7 @@ impl SkinAxis {
 
     pub fn name(self) -> &'static str {
         match self {
-            SkinAxis::Auto => "auto",
+            SkinAxis::Auto => tr_mark!("auto"),
             SkinAxis::X => "x",
             SkinAxis::Y => "y",
             SkinAxis::Z => "z",

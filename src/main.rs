@@ -21,6 +21,10 @@
 // This file is the desktop binary crate and, via `include!` from `src/lib.rs`,
 // the Android cdylib. Inner doc comments cannot be included that way.
 
+// First, so `tr!` and `trf!` are in scope in every module below.
+#[macro_use]
+mod i18n;
+
 mod bevel;
 mod bridge;
 mod cli;
@@ -333,6 +337,8 @@ fn main(
         "Froxel",
         options,
         Box::new(move |cc| {
+            // Only the window is translated; MCP and the commands stay English.
+            i18n::init();
             apply_theme(&cc.egui_ctx);
             Ok(Box::new(Shell {
                 recovery: state::recovery::Recovery::new(&session),
@@ -492,6 +498,9 @@ impl eframe::App for Shell {
             }
             if let Some(menu) = &mut self.native_menu {
                 menu.poll(&mut self.session, ctx);
+                if menu.rebuild {
+                    self.native_menu = Some(native_menu::NativeMenu::install());
+                }
             }
         }
         if ctx.input(|input| input.viewport().close_requested()) {
@@ -539,30 +548,32 @@ impl eframe::App for Shell {
         egui::Panel::bottom("status").show(ui, |ui| {
             ui.horizontal(|ui| {
                 if ui
-                    .button("Library")
-                    .on_hover_text("Browse models and add the current document")
+                    .button(tr!("Library"))
+                    .on_hover_text(tr!("Browse models and add the current document"))
                     .clicked()
                 {
                     self.session.library_open = true;
                 }
                 if ui
-                    .button("Sprites")
-                    .on_hover_text("Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet")
+                    .button(tr!("Sprites"))
+                    .on_hover_text(tr!("Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet"))
                     .clicked()
                 {
                     self.session.sprites_open = true;
                 }
+                // The idle hint is translated; operation messages stay
+                // English, as MCP reads them.
                 ui.label(
-                    RichText::new(&self.session.status)
+                    RichText::new(i18n::tr(&self.session.status))
                         .small()
                         .color(Color32::from_rgb(196, 206, 220)),
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let n = self.session.voxel_count();
-                    ui.monospace(format!("{n} voxels"));
+                    ui.monospace(trf!("{0} voxels", n));
                     if let Some(path) = &bridge_path {
                         ui.monospace(
-                            RichText::new(format!("bridge {path}"))
+                            RichText::new(trf!("bridge {0}", path))
                                 .small()
                                 .color(Color32::from_rgb(160, 176, 196)),
                         );
@@ -837,15 +848,24 @@ fn parse_port(text: &str) -> Result<u16, String> {
 }
 
 /// Load a system UI sans close to Godot's editor font (Inter), and the
-/// vendored Phosphor subset used by the tool icons.
+/// bundled fonts (`bundled_fonts`).
 ///
 /// San Francisco is the macOS UI face; the others are regular single-face
 /// fallbacks. Collections are skipped so a hairline weight is not picked by
 /// index. Returns false when no UI face is present, in which case the theme
-/// uses a larger default size. The icon font is installed either way.
+/// uses a larger default size. The bundled fonts are installed either way.
 fn install_ui_font(ctx: &egui::Context) -> bool {
-    let mut fonts = egui::FontDefinitions::default();
+    let mut fonts = bundled_fonts();
     let loaded = load_system_ui(&mut fonts);
+    ctx.set_fonts(fonts);
+    loaded
+}
+
+/// egui's own fonts, the Phosphor icon subset, and the Vietnamese letters
+/// of Inter (`assets/fonts`), which egui's fonts lack: the faces every
+/// platform has, under the system UI face [`load_system_ui`] adds.
+fn bundled_fonts() -> egui::FontDefinitions {
+    let mut fonts = egui::FontDefinitions::default();
     fonts.font_data.insert(
         "Phosphor".to_owned(),
         std::sync::Arc::new(egui::FontData::from_static(include_bytes!(
@@ -856,8 +876,18 @@ fn install_ui_font(ctx: &egui::Context) -> bool {
         egui::FontFamily::Name("Phosphor".into()),
         vec!["Phosphor".to_owned()],
     );
-    ctx.set_fonts(fonts);
-    loaded
+    fonts.font_data.insert(
+        "Vietnamese".to_owned(),
+        std::sync::Arc::new(egui::FontData::from_static(include_bytes!(
+            "../assets/fonts/InterVietnamese.ttf"
+        ))),
+    );
+    for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+        if let Some(faces) = fonts.families.get_mut(&family) {
+            faces.push("Vietnamese".to_owned());
+        }
+    }
+    fonts
 }
 
 fn load_system_ui(fonts: &mut egui::FontDefinitions) -> bool {

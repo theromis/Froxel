@@ -38,29 +38,29 @@ impl Default for SculptBrush {
 
 pub const SCULPT_OPS: [(&str, BrushOp, &str); 5] = [
     (
-        "Inflate",
+        tr_mark!("Inflate"),
         BrushOp::Inflate,
-        "Push the surface out along the drag",
+        tr_mark!("Push the surface out along the drag"),
     ),
     (
-        "Deflate",
+        tr_mark!("Deflate"),
         BrushOp::Deflate,
-        "Push the surface in (dig) along the drag",
+        tr_mark!("Push the surface in (dig) along the drag"),
     ),
     (
-        "Smooth",
+        tr_mark!("Smooth"),
         BrushOp::Smooth,
-        "Melt bumps and pits under the drag",
+        tr_mark!("Melt bumps and pits under the drag"),
     ),
     (
-        "Flatten",
+        tr_mark!("Flatten"),
         BrushOp::Flatten,
-        "Cut bumps and fill pits toward the mean plane",
+        tr_mark!("Cut bumps and fill pits toward the mean plane"),
     ),
     (
-        "Grab",
+        tr_mark!("Grab"),
         BrushOp::Grab,
-        "Pull the cells under the press along the drag, in the view plane",
+        tr_mark!("Pull the cells under the press along the drag, in the view plane"),
     ),
 ];
 

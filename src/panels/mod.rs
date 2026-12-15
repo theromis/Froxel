@@ -137,7 +137,7 @@ pub fn around_viewport(ui: &mut Ui, session: &mut Session) -> (egui::Rect, egui:
         .show(ui, |ui| {
             dock_row(
                 ui,
-                &["Palette"],
+                &[tr!("Palette")],
                 0,
                 true,
                 |_| {},
@@ -163,7 +163,7 @@ pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
     outliner::tree_panel(ui, session);
     dock(
         ui,
-        &["Inspector"],
+        &[tr!("Inspector")],
         0,
         true,
         |_| {},
@@ -401,7 +401,7 @@ fn dock_tab(ui: &mut Ui, name: &str, selected: bool) -> egui::Response {
 
 pub(super) fn section(ui: &mut Ui, title: &str) {
     ui.add_space(4.0);
-    ui.label(RichText::new(title.to_ascii_uppercase()).small().strong());
+    ui.label(RichText::new(title.to_uppercase()).small().strong());
 }
 
 /// A button `ui_click` can press. Both run [`Session::activate_ui`].
@@ -519,7 +519,7 @@ pub(super) fn slider_i32(
 fn slider_label(ui: &mut Ui, label: &str, column: bool) {
     let text = RichText::new(label).small().color(DIM);
     if column {
-        ui.add_sized([96.0, 16.0], egui::Label::new(text));
+        ui.add_sized([96.0, 16.0], egui::Label::new(text).truncate());
         return;
     }
     ui.add(egui::Label::new(text));
@@ -662,9 +662,9 @@ pub(super) fn material_slider(ui: &mut Ui, session: &mut Session, target: Slider
     let mut shown = material_shown(session, target);
     let column = !ui.layout().is_horizontal();
     row(ui, |ui| {
-        let text = RichText::new(prop.label).small().color(DIM);
+        let text = RichText::new(prop.shown_label()).small().color(DIM);
         let name = if column {
-            ui.add_sized([96.0, 16.0], egui::Label::new(text))
+            ui.add_sized([96.0, 16.0], egui::Label::new(text).truncate())
         } else {
             ui.add(egui::Label::new(text))
         };
@@ -674,7 +674,7 @@ pub(super) fn material_slider(ui: &mut Ui, session: &mut Session, target: Slider
             slider = slider.integer();
         }
         let resp = ui.add(slider).on_hover_text(prop.tooltip());
-        note_slider(session, prop.label, target, resp.rect, min, max);
+        note_slider(session, prop.shown_label(), target, resp.rect, min, max);
         if resp.changed() {
             session.begin_edit();
             session.write_slider(target, shown);

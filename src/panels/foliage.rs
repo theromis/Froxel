@@ -19,7 +19,7 @@ pub(super) fn foliage(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     let mut at_selection = false;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Foliage");
+        section(ui, tr!("Foliage"));
         let panel = &mut session.stone.foliage;
         egui::Grid::new("foliage-panel")
             .num_columns(2)
@@ -41,17 +41,17 @@ pub(super) fn foliage(ui: &mut Ui, session: &mut Session) {
                                 .desired_width(150.0),
                         );
                         at_selection = ui
-                            .small_button("Ellipsoid at selection")
-                            .on_hover_text("Add the ellipsoid that fills the selection's box.")
+                            .small_button(tr!("Ellipsoid at selection"))
+                            .on_hover_text(tr!("Add the ellipsoid that fills the selection's box."))
                             .clicked();
                     });
                 } else {
                     prop_label(ui, "foliage", "from");
-                    slots_field(ui, &mut panel.from, "leaf slots");
+                    slots_field(ui, &mut panel.from, tr!("leaf slots"));
                 }
                 ui.end_row();
                 prop_label(ui, "foliage", "palettes");
-                slots_field(ui, &mut panel.palettes, "active slot");
+                slots_field(ui, &mut panel.palettes, tr!("active slot"));
                 ui.end_row();
                 prop_label(ui, "foliage", "core");
                 prop_drag(ui, "foliage", "core", &mut panel.core);
@@ -90,20 +90,20 @@ pub(super) fn foliage(ui: &mut Ui, session: &mut Session) {
                 prop_slider(ui, "foliage", "groove", &mut panel.groove);
                 ui.end_row();
                 prop_label(ui, "foliage", "protect");
-                slots_field(ui, &mut panel.protect, "none");
+                slots_field(ui, &mut panel.protect, tr!("none"));
                 ui.end_row();
                 prop_label(ui, "foliage", "seed");
                 prop_drag(ui, "foliage", "seed", &mut panel.seed);
                 ui.end_row();
             });
         let verb = if session.picked.is_empty() {
-            "Grow crown".to_string()
+            tr!("Grow crown")
         } else {
-            "Grow crown in selection".to_string()
+            tr!("Grow crown in selection")
         };
         if ui
             .button(verb)
-            .on_hover_text("MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step.")
+            .on_hover_text(tr!("MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step."))
             .clicked()
         {
             session.foliage_from_panel();

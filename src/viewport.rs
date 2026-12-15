@@ -237,7 +237,7 @@ pub fn show(
         painter.text(
             rect.left_bottom() + egui::vec2(12.0, -18.0),
             egui::Align2::LEFT_BOTTOM,
-            "The view changed. A new frame starts once it holds still.",
+            tr!("The view changed. A new frame starts once it holds still."),
             egui::FontId::proportional(13.0),
             egui::Color32::from_rgb(244, 246, 250),
         );
@@ -265,13 +265,13 @@ pub fn show(
             painter.text(
                 rect.center(),
                 egui::Align2::CENTER_CENTER,
-                "empty",
+                tr!("empty"),
                 egui::FontId::proportional(14.0),
                 color,
             );
         } else {
             let galley = painter.layout(
-                "One finger draws. Two orbit and pinch. Three pan.".to_owned(),
+                tr!("One finger draws. Two orbit and pinch. Three pan.").to_owned(),
                 egui::FontId::proportional(15.0),
                 color,
                 (rect.width() - 32.0).max(40.0),
@@ -299,12 +299,14 @@ pub fn show(
             let edit = session.render_mode == RenderMode::Edit;
             ui.add_enabled(
                 edit,
-                egui::Checkbox::new(&mut session.motion_preview, "Motion"),
+                egui::Checkbox::new(&mut session.motion_preview, tr!("Motion")),
             )
-            .on_hover_text("Sway and bob of palette slots with motion, in the edit view only")
-            .on_disabled_hover_text(
-                "Motion previews in the edit view only. Render traces a still scene.",
-            );
+            .on_hover_text(tr!(
+                "Sway and bob of palette slots with motion, in the edit view only"
+            ))
+            .on_disabled_hover_text(tr!(
+                "Motion previews in the edit view only. Render traces a still scene."
+            ));
         });
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(bevel_chip), |ui| {
@@ -314,14 +316,14 @@ pub fn show(
             let response = ui
                 .add_enabled(
                     can,
-                    egui::Checkbox::new(&mut session.bevel_preview, "Bevel"),
+                    egui::Checkbox::new(&mut session.bevel_preview, tr!("Bevel")),
                 )
-                .on_hover_text(
-                    "Draw the cells and strands bevelled as the Export section's Bevel writes them",
-                )
-                .on_disabled_hover_text(
-                    "Set Bevel in the Export section to preview it here, in the edit view.",
-                );
+                .on_hover_text(tr!(
+                    "Draw the cells and strands bevelled as the Export section's Bevel writes them"
+                ))
+                .on_disabled_hover_text(tr!(
+                    "Set Bevel in the Export section to preview it here, in the edit view."
+                ));
             let rect = response.rect;
             session.note_ui("viewport.bevel", "Bevel", rect, UiAction::BevelPreview);
             if before != session.bevel_preview {
@@ -331,7 +333,8 @@ pub fn show(
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(left), |ui| {
         hud_frame(ui, |ui| {
-            let model = ui.selectable_value(&mut session.editor_mode, EditorMode::Model, "Model");
+            let model =
+                ui.selectable_value(&mut session.editor_mode, EditorMode::Model, tr!("Model"));
             let model_rect = model.rect;
             session.note_ui(
                 "editor.model",
@@ -340,7 +343,7 @@ pub fn show(
                 UiAction::Editor(EditorMode::Model),
             );
             let object =
-                ui.selectable_value(&mut session.editor_mode, EditorMode::Object, "Object");
+                ui.selectable_value(&mut session.editor_mode, EditorMode::Object, tr!("Object"));
             let object_rect = object.rect;
             session.note_ui(
                 "editor.object",
@@ -352,7 +355,7 @@ pub fn show(
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(right), |ui| {
         hud_frame(ui, |ui| {
-            let edit = ui.selectable_value(&mut session.render_mode, RenderMode::Edit, "Edit");
+            let edit = ui.selectable_value(&mut session.render_mode, RenderMode::Edit, tr!("Edit"));
             let edit_rect = edit.rect;
             session.note_ui(
                 "render.edit",
@@ -361,7 +364,7 @@ pub fn show(
                 UiAction::Render(RenderMode::Edit),
             );
             let render =
-                ui.selectable_value(&mut session.render_mode, RenderMode::Render, "Render");
+                ui.selectable_value(&mut session.render_mode, RenderMode::Render, tr!("Render"));
             let render_rect = render.rect;
             session.note_ui(
                 "render.render",

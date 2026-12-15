@@ -211,7 +211,7 @@ pub struct BarkPanel {
 }
 
 /// The Bark panel's grain directions; the last follows the panel's points.
-pub const BARK_ALONG: [&str; 4] = ["X", "Y", "Z", "Points"];
+pub const BARK_ALONG: [&str; 4] = ["X", "Y", "Z", tr_mark!("Points")];
 
 impl Default for BarkPanel {
     fn default() -> Self {
@@ -428,9 +428,9 @@ pub struct RadialPanel {
 }
 
 /// The Radial relief panel's kinds, profiles, ends, and axes.
-pub const RADIAL_KINDS: [&str; 2] = ["flutes", "gores"];
-pub const RADIAL_PROFILES: [&str; 3] = ["u", "v", "flat"];
-pub const RADIAL_ENDS: [&str; 3] = ["round", "taper", "square"];
+pub const RADIAL_KINDS: [&str; 2] = [tr_mark!("flutes"), tr_mark!("gores")];
+pub const RADIAL_PROFILES: [&str; 3] = ["u", "v", tr_mark!("flat")];
+pub const RADIAL_ENDS: [&str; 3] = [tr_mark!("round"), tr_mark!("taper"), tr_mark!("square")];
 pub const RADIAL_AXES: [&str; 3] = ["x", "y", "z"];
 
 impl Default for RadialPanel {
@@ -548,7 +548,7 @@ pub struct GrowthPanel {
 
 /// The Growth panel's facing choices.
 pub const FACINGS: [(&str, Option<[i32; 3]>); 7] = [
-    ("Any", None),
+    (tr_mark!("Any"), None),
     ("−Y", Some([0, -1, 0])),
     ("+Y", Some([0, 1, 0])),
     ("−X", Some([-1, 0, 0])),

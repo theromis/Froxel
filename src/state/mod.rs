@@ -92,20 +92,20 @@ impl Tool {
 
     pub fn name(self) -> &'static str {
         match self {
-            Tool::Brush => "Brush",
-            Tool::Line => "Line",
-            Tool::Circle => "Circle",
-            Tool::Square => "Square",
-            Tool::Box => "Box",
-            Tool::Face => "Face",
-            Tool::Generator => "Generator",
-            Tool::Tube => "Tube",
-            Tool::Strand => "Strand",
-            Tool::Sculpt => "Sculpt",
-            Tool::Mutator => "Mutator",
-            Tool::Marquee => "Marquee",
-            Tool::BoxSelect => "Box Select",
-            Tool::FloodSelect => "Flood Select",
+            Tool::Brush => tr_mark!("Brush"),
+            Tool::Line => tr_mark!("Line"),
+            Tool::Circle => tr_mark!("Circle"),
+            Tool::Square => tr_mark!("Square"),
+            Tool::Box => tr_mark!("Box"),
+            Tool::Face => tr_mark!("Face"),
+            Tool::Generator => tr_mark!("Generator"),
+            Tool::Tube => tr_mark!("Tube"),
+            Tool::Strand => tr_mark!("Strand"),
+            Tool::Sculpt => tr_mark!("Sculpt"),
+            Tool::Mutator => tr_mark!("Mutator"),
+            Tool::Marquee => tr_mark!("Marquee"),
+            Tool::BoxSelect => tr_mark!("Box Select"),
+            Tool::FloodSelect => tr_mark!("Flood Select"),
         }
     }
 }
@@ -295,18 +295,18 @@ impl GeneratorKind {
 
     pub fn name(self) -> &'static str {
         match self {
-            GeneratorKind::Ellipsoid => "Ellipsoid",
-            GeneratorKind::RoundedBox => "Rounded box",
-            GeneratorKind::Cylinder => "Cylinder",
-            GeneratorKind::Cone => "Cone",
-            GeneratorKind::Pyramid => "Pyramid",
-            GeneratorKind::Wedge => "Wedge",
-            GeneratorKind::Prism => "Prism",
-            GeneratorKind::Torus => "Torus",
-            GeneratorKind::Perlin => "Perlin",
-            GeneratorKind::Tree => "Tree",
-            GeneratorKind::Helix => "Helix",
-            GeneratorKind::Conifer => "Conifer",
+            GeneratorKind::Ellipsoid => tr_mark!("Ellipsoid"),
+            GeneratorKind::RoundedBox => tr_mark!("Rounded box"),
+            GeneratorKind::Cylinder => tr_mark!("Cylinder"),
+            GeneratorKind::Cone => tr_mark!("Cone"),
+            GeneratorKind::Pyramid => tr_mark!("Pyramid"),
+            GeneratorKind::Wedge => tr_mark!("Wedge"),
+            GeneratorKind::Prism => tr_mark!("Prism"),
+            GeneratorKind::Torus => tr_mark!("Torus"),
+            GeneratorKind::Perlin => tr_mark!("Perlin"),
+            GeneratorKind::Tree => tr_mark!("Tree"),
+            GeneratorKind::Helix => tr_mark!("Helix"),
+            GeneratorKind::Conifer => tr_mark!("Conifer"),
         }
     }
 }
@@ -362,10 +362,10 @@ impl MaterialType {
 
     pub fn name(self) -> &'static str {
         match self {
-            MaterialType::Diffuse => "Diffuse",
-            MaterialType::Metal => "Metal",
-            MaterialType::Emissive => "Emissive",
-            MaterialType::Glass => "Glass",
+            MaterialType::Diffuse => tr!("Diffuse"),
+            MaterialType::Metal => tr!("Metal"),
+            MaterialType::Emissive => tr!("Emissive"),
+            MaterialType::Glass => tr!("Glass"),
         }
     }
 }
@@ -383,9 +383,9 @@ pub enum Motion {
 impl Motion {
     pub fn label(self) -> &'static str {
         match self {
-            Motion::None => "None",
-            Motion::Sway => "Sway",
-            Motion::Bob => "Bob",
+            Motion::None => tr!("None"),
+            Motion::Sway => tr!("Sway"),
+            Motion::Bob => tr!("Bob"),
         }
     }
 
@@ -1332,7 +1332,9 @@ pub struct Session {
     recent: Vec<PathBuf>,
 }
 
-pub(super) const IDLE: &str = "Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.";
+pub(super) const IDLE: &str = tr_mark!(
+    "Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene."
+);
 
 pub use edit::{EditPanels, MirrorField, SplitInto, SplitSpec, INTERSECT_SHAPES};
 pub use foliage::{FoliagePanel, FOLIAGE_SOURCES};

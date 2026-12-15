@@ -1,0 +1,1640 @@
+@id	language.name	Čeština
+# Czech (cs) catalog of the Froxel window. Format: docs/localization.md.
+# Columns, separated by a TAB: context <TAB> English source <TAB> translation.
+# Escapes \n \t \\ inside a column. Lines starting with # are comments.
+# Drafted from the plain meaning of the English text; native review welcome.
+
+	#3a6ea5 #ffffff	#3a6ea5 #ffffff
+	(shape derives from bounds)	(tvar vychází z hranic)
+	+x	+x
+	+y	+y
+	+z	+z
+	, from the script	, ze skriptu
+	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 jen promáčkliny, 0 promáčkliny i boule, 1 jen boule.
+	-x	-x
+	-y	-y
+	-z	-z
+	0 grows in smooth patches, 1 in ragged speckle.	0 roste v hladkých skvrnách, 1 v roztřepeném kropenatění.
+	0 keeps the base radius to the tip; 1 thins it to one cell.	0 drží základní poloměr až ke špičce; 1 jej ztenčí na jednu buňku.
+	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 rozprostře kusy rovnoměrně po kvádru; 1 je nahromadí uprostřed.
+	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Nafouknutí a vyfouknutí posouvají až o síla × poloměr / 2 buněk na tah; uchopení při 1 posune o celé tažení.
+	2x2 supersampling; off keeps hard pixel edges	Supersampling 2x2; vypnuto zachová ostré hrany pixelů
+	4-side	4 strany
+	8-side	8 stran
+	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Soubor .glb, .gltf nebo .obj (s jeho .mtl a texturami). Načte se každé primitivum výchozí scény glTF s transformacemi jeho uzlů.
+	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Buňka x y z části, se kterou pracují Smazat, Přesunout a Rozdělit, v lokálních buňkách; přichytí se k nejbližší plné buňce.
+	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Barva pokrývající méně než tento podíl pixelů pohledů (oči, zornice, nozdry) si ponechá své buňky a žádná buňka ji nepřevezme, pokud ji tam pohled nenamaluje.
+	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Sloupec končící pod korunou prořízne stěnu nad sebou, takže koruna je nerovná. Vyp.: sloupce jen přidávají buňky.
+	A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)	Koncept PNG umístěný jako první dlaždice příštího kontaktního archu (MCP preview reference)
+	A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)	Kontaktní arch vybraných souborů .vox z tohoto úhlu kamery, každý popsaný svým názvem (MCP preview inputs)
+	A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)	Kontaktní arch skriptu zapečeného jednou pro každou sadu parametrů ze souboru JSON variant, popsaný názvem a parametry sady (MCP preview variants)
+	A curve through the points instead of straight segments	Křivka přes body místo rovných úseků
+	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Šedá hloubková mapa stejného výřezu, bílá blízko a černá daleko (hloubkový průchod generátoru obrázků nebo Depth Anything V2 ve stupních šedi). Buňky před jejím povrchem se odřežou, takže kulatý tvar vyjde kulatý. Bez obrázku pohledu se použije silueta mapy.
+	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Maska PNG: zůstanou jen pixely konceptu pod jejím inkoustem (průhlednost nebo barva okraje je prázdná, takže bílá na černé funguje); Invertovat je naopak zahodí (MCP mask).
+	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Nový objekt na pozici aktivního objektu, nebo existující. Buňky si v obou případech zachovají světové pozice.
+	A pixel stops once its noise is under this; lower is cleaner	Pixel skončí, jakmile jeho šum klesne pod tuto hodnotu; nižší je čistší
+	A point on the break plane, in local cells.	Bod na rovině lomu, v lokálních buňkách.
+	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Soubor JSON s předvolbami kamer projektu: jeho game je kamera pohledu Hra a Hra v Porovnání, nad camera_presets.json uživatele a vestavěnou (MCP preview, compare_silhouette a set_view presets)
+	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Soubor JSON s předvolbami osvětlení projektu, nabízený ve Světle náhledu vedle lighting_presets.json uživatele a vestavěných (MCP preview lightingPresets)
+	A rounded rectangle standing on the path, or a polygon of u v points (u to the left of the path, v up). A cell is in when its centre is inside the profile at the nearest point of the path.	Zaoblený obdélník stojící na dráze, nebo mnohoúhelník z bodů u v (u vlevo od dráhy, v nahoru). Buňka patří do tvaru, když její střed leží uvnitř profilu v nejbližším bodě dráhy.
+	A second depth sheet laid out as the views: its regions give the curvature inside each part, and each row's depth map gives their order and offsets. Use the image generator's sheet here and Depth Anything's as the rows' maps.	Druhý hloubkový arch rozvržený jako pohledy: jeho oblasti dávají zakřivení uvnitř každé části a hloubková mapa každého řádku jejich pořadí a posuny. Použijte zde arch generátoru obrázků a Depth Anything jako mapy řádků.
+	A surface cell keeps its slot when at least this many surface neighbours share it, so lines and patches stay.	Povrchová buňka si ponechá svůj slot, když jej sdílí alespoň tolik povrchových sousedů, takže čáry a skvrny zůstanou.
+	A views sheet PNG (front, side, top, back in two rows and two columns), read as Measure sheet reads it. Empty takes the views of Carve from views.	Arch pohledů PNG (zepředu, zboku, shora, zezadu ve dvou řádcích a dvou sloupcích), čtený jako v Změřit arch. Prázdné vezme pohledy z Vyřezat z pohledů.
+	A views sheet PNG: front, side, top, and back in two rows and two columns on a key background.	Arch pohledů PNG: zepředu, zboku, shora a zezadu ve dvou řádcích a dvou sloupcích na klíčovém pozadí.
+	A wedge: full thickness at one edge, one cell at the other	Klín: plná tloušťka na jedné hraně, jedna buňka na druhé
+	ACES filmic tonemap.	Mapování tónů ACES filmic.
+	ACES tonemap	Mapování tónů ACES
+	AO radius	Poloměr AO
+	AO target	Cíl AO
+	About how many lumps around the outline.	Přibližně kolik hrbolů kolem obrysu.
+	Above 0 cuts the top flat (1 halves the section); below 0 the bottom, for a log on the ground.	Nad 0 seřízne vršek naplocho (1 rozpůlí průřez); pod 0 spodek, pro kládu na zemi.
+	Absorption	Absorpce
+	Accents	Akcenty
+	Across the path, centred on it.	Napříč dráhou, se středem na ní.
+	Act only on solid cells of these palette slots, such as a deck filled to a curved outline; empty lays boards over the whole rectangle.	Působit jen na plné buňky těchto slotů palety, např. paluba vyplněná do zakřiveného obrysu; prázdné pokládá prkna po celém obdélníku.
+	Act only on these palette slots, the wood; empty acts on every slot.	Působit jen na tyto sloty palety, dřevo; prázdné působí na každý slot.
+	Act only on these palette slots; empty acts on every slot.	Působit jen na tyto sloty palety; prázdné působí na každý slot.
+	Active	Aktivní
+	Active object only	Jen aktivní objekt
+	Adaptive	Adaptivní
+	Add	Přidat
+	Add Array	Přidat pole
+	Add Bevel	Přidat zkosení
+	Add Mirror	Přidat zrcadlení
+	Add Noise	Přidat šum
+	Add Recolor	Přidat přebarvení
+	Add Smooth	Přidat vyhlazení
+	Add an ellipsoid over the selection's box, in the active slot.	Přidat elipsoid přes kvádr výběru, v aktivním slotu.
+	Add at selection	Přidat u výběru
+	Add bone	Přidat kost
+	Add current	Přidat aktuální
+	Add modifier stack	Přidat zásobník modifikátorů
+	Add selection	Přidat výběr
+	Add the ellipsoid that fills the selection's box.	Přidat elipsoid vyplňující kvádr výběru.
+	Add the selection's box, such as a walking surface.	Přidat kvádr výběru, např. pochozí plochu.
+	Add the selection's centre as a new part line, named part.	Přidat střed výběru jako nový řádek části s názvem part.
+	Add the selection's centre as the next outline point.	Přidat střed výběru jako další bod obrysu.
+	Add the selection's centre as the next point, with the default radii.	Přidat střed výběru jako další bod, s výchozími poloměry.
+	Add the selection's centre as the next point.	Přidat střed výběru jako další bod.
+	Add the strand (Enter)	Přidat pramen (Enter)
+	Add this variation's visible cells beside the scene as one undoable static edit	Přidat viditelné buňky této variace vedle scény jako jednu statickou úpravu, kterou lze vrátit
+	Add to favorites	Přidat do oblíbených
+	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Přidat viditelné buňky vedle této scény jako statické objekty. Rig, skripty a prameny zůstanou v knihovně.
+	Add, remove, or paint	Přidat, odebrat nebo malovat
+	Added {0} to My models.	{0} přidáno do Mých modelů.
+	Algae	Řasy
+	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty řas od spodku pásu po vršek. Prázdné je aktivní slot.
+	Align	Zarovnat
+	All	Vše
+	All 24	Všech 24
+	All tries the 24 axis-aligned turns; Upright only the 4 about up, for an object already standing on its base.	Vše zkusí 24 otočení podle os; Vzpřímeně jen 4 kolem svislé osi, pro objekt, který už stojí na své základně.
+	All visible	Vše viditelné
+	Along	Podél
+	Alpha	Alfa
+	Also lighten exposed ridges and corners more convex than this: 0 a flat face, 1 a lone spike.	Zesvětlit také odkryté hřebeny a rohy vypouklejší než toto: 0 rovná stěna, 1 osamělý hrot.
+	Also list voxels with no mirror across the middle of this axis	Vypsat také voxely bez zrcadlového protějšku přes střed této osy
+	Ambient colour	Barva okolí
+	Ambient energy	Energie okolí
+	Amount	Množství
+	Amplitude	Amplituda
+	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Index nebo název objektu, např. sítě importované pomocí import_mesh do nového objektu, jejíž přední povrch mají paprsky každého pohledu zasáhnout: hloubkový cíl. Prázdné znamená žádný.
+	Anchor	Kotva
+	Angle	Úhel
+	Another seed flips other teeth.	Jiné semínko otočí jiné zuby.
+	Another seed gives every face another step	Jiné semínko dá každé stěně jiný krok
+	Another seed lays the bricks out anew	Jiné semínko rozloží cihly znovu
+	Any	Libovolný
+	Aperture	Clona
+	Apex at	Vrchol v
+	Apply	Použít
+	Apply…	Použít…
+	Array	Pole
+	At selection	U výběru
+	Atmospheric sky	Atmosférická obloha
+	Auto	Auto
+	Auto curve	Auto křivka
+	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Auto křivka: přizpůsobí křivku mapy (gamma) obrysu siluety, pro mapu nelineární v hloubce, jako je ta z Depth Anything. Oblasti: kalibruje každou část mapy (po jednom vrcholu, oddělené tam, kde šedá skočí nebo klesne o více než Hrana) samostatně vůči siluetám, pro mapu, která normalizuje každou část jako stínování, jak ji kreslí generátor obrázků.
+	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise, pokud se načte jeho knihovna, jinak hranový filtr (MCP render denoiser)
+	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Osy, jejichž průřezy jsou zaoblené: y přední průřezy, z půdorys, x boční průřezy (přes krk).
+	Axis	Osa
+	Azimuth	Azimut
+	Back	Zezadu
+	Back to editor	Zpět do editoru
+	Background	Pozadí
+	Background at the bottom; the same as the top for a flat colour	Pozadí dole; stejné jako nahoře pro jednolitou barvu
+	Background at the top of the frame	Pozadí v horní části snímku
+	Bake	Zapéct
+	Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)	Zapéct rozmístění mnoha souborů .vox ze souboru JSON scény (posun, natočení, měřítko, náklon a houpání pro každou instanci), každý stínovaný sousedy a zemí, do jednoho .glb s jedním atlasem. Hodnoty Světla zapékání nahradí hodnoty ze souboru, když je zapnuto (MCP bake_scene)
+	Bake ambient occlusion so crevices, joints, and undersides export darker; 0 is off.	Zapéct okolní okluzi, aby se škvíry, spoje a spodky exportovaly tmavší; 0 je vypnuto.
+	Bake distance	Vzdálenost zapékání
+	Bake light	Světlo zapékání
+	Bake occlusion	Zapéct okluzi
+	Bake rays	Paprsky zapékání
+	Bake scene…	Zapéct scénu…
+	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Zapéct skript jednou pro každou sadu parametrů ze souboru JSON variant a zapsat .vox a .glb s těmito volbami pro každou sadu, pak aktualizovat manifest složky: tyto sady nahradí své záznamy podle názvu a ostatní zůstanou (MCP export_variants)
+	Bake with the Light section's sun direction.	Zapékat se směrem slunce ze sekce Světlo.
+	Balanced	Vyvážený
+	Band	Pás
+	Band length along the tube in cells	Délka pásu podél trubky v buňkách
+	Band or ring size in cells.	Velikost pásu nebo prstence v buňkách.
+	Bands	Pásy
+	Bands by height in the profile (strata), rings along the path, or random cells.	Pásy podle výšky v profilu (vrstvy), prstence podél dráhy nebo náhodné buňky.
+	Bare	Holý
+	Bark	Kůra
+	Bark slot	Slot kůry
+	Bend	Ohyb
+	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Ohyb zakřiví buňky ke směru; zúžení je škáluje napříč osou; zkroucení je otáčí kolem ní; posun vytlačí povrch šumem dovnitř a ven, pro hrboly a nádory; měřítko zvětší část (hlavu, oko, ploutev) kolem bodu s plynulým útlumem, aby rysy malého tvora dostaly potřebné buňky.
+	Bevel	Zkosení
+	Bevel mode	Režim zkosení
+	Bias	Zkreslení
+	Bind	Svázat
+	Bind each part to the bone of its name when there is one.	Svázat každou část s kostí stejného názvu, pokud existuje.
+	Black is near.	Černá je blízko.
+	Blade	Čepel
+	Blend	Prolnutí
+	Blend shapes	Prolnutí tvarů
+	Blend the shapes again mirrored across x about the object's centre.	Prolnout tvary znovu zrcadlené podle x kolem středu objektu.
+	Blocks	Bloky
+	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Bloky znovu kvantizují tvar na kostky o Velikosti buněk, takže každý stupeň je vysoký Velikost (kostičkový vzhled konceptu). Prostřídání posune hrany jednobuňkových stupňů na horním povrchu do zubů, aby netvořily dlouhé rovné vrstevnice.
+	Bloom	Záře
+	Bloom chance	Šance na květ
+	Bloom slots beside the strands; empty grows none.	Sloty květů vedle pramenů; prázdné nevypěstuje žádné.
+	Blooms	Květy
+	Blur of the surface the bricks follow	Rozmazání povrchu, který cihly sledují
+	Board length range along the axis, in cells. End joints keep clear of those of the neighbouring rows, and a row's first and last boards are sawn to fit.	Rozsah délky prken podél osy, v buňkách. Čelní spoje se vyhýbají spojům sousedních řad a první a poslední prkno řady se zařízne na míru.
+	Board tones, at least two different slots; each board takes one, never that of the board before it, so the boards never read as one stripe.	Tóny prken, alespoň dva různé sloty; každé prkno vezme jeden, nikdy stejný jako předchozí, takže prkna nikdy nesplynou v jeden pruh.
+	Board width range across the axis, in cells.	Rozsah šířky prken napříč osou, v buňkách.
+	Bob	Pohupování
+	Bone	Kost
+	Bones	Kosti
+	Bones on saved render	Kosti na uloženém renderu
+	Both	Obojí
+	Bottom	Zespodu
+	Bounces	Odrazy
+	Box	Kvádr
+	Box Select	Výběr obdélníkem
+	Box markers over the active object's solid cells, for a game's colliders. Hollows stay open: a hold under a deck, a hatch, a hole in a hull.	Značky kvádrů přes plné buňky aktivního objektu, pro kolidery hry. Dutiny zůstanou otevřené: podpalubí, poklop, díra v trupu.
+	Box_select	Výběr obdélníkem
+	Boxes	Kvádry
+	Boxes Scatter, Relief, Joints, Weather, Bark, Planks, Cavity, Radial relief, Foliage, and Growth leave alone: ledge tops, cave floors, river beds.	Kvádry, kterých se Rozptyl, Reliéf, Spáry, Zvětrávání, Kůra, Prkna, Dutiny, Radiální reliéf, Listí a Růst nedotknou: vršky říms, dna jeskyní, koryta řek.
+	Boxes are named prefix_1, prefix_2, and so on. Building again replaces this prefix's boxes on the object. Empty is the object's name plus _collider.	Kvádry se jmenují prefix_1, prefix_2 a tak dále. Opětovné sestavení nahradí kvádry tohoto prefixu na objektu. Prázdné je název objektu plus _collider.
+	Branching levels	Úrovně větvení
+	Break	Rozlomit
+	Bricks	Cihly
+	Broken	Rozbitý
+	Browse models and add the current document	Procházet modely a přidat aktuální dokument
+	Brush	Štětec
+	Brush size in cells	Velikost štětce v buňkách
+	Build collision	Sestavit kolize
+	Building the sheet…	Sestavuji arch…
+	Bump size in cells	Velikost hrbolů v buňkách
+	Bump size in cells.	Velikost hrbolů v buňkách.
+	CCW (right-hand rule)	CCW (pravidlo pravé ruky)
+	CLIP	CLIP
+	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: porovná každý pohled s modelem po plochách a v plochách nejméně podobných nechá každý pohled ukázat vlastní barvy, ponechané jen tehdy, když se pohledy stanou podobnějšími (obličeje, oči, nohy). Vyžaduje váhy CLIP ViT-B/32 v models/clip-vit-base-patch32.safetensors v podpůrné složce Froxelu. Kola a plochy zkoušené za kolo.
+	CW	CW
+	Calibrate each map against the silhouette hull.	Kalibrovat každou mapu vůči obálce siluet.
+	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrovat každou oblast hloubkové mapy samostatně vůči siluetám.
+	Camera	Kamera
+	Camera presets…	Předvolby kamer…
+	Cancel	Zrušit
+	Cancelled: the last finished sheet is shown.	Zrušeno: zobrazen je poslední dokončený arch.
+	Candidates per light sample	Kandidáti na vzorek světla
+	Caps	Čepice
+	Caps: caps on tops (and undersides with Bottom) and curtains down the sides. Cushions: separate cushions where the surface faces up, or Facing, never one band, with drapes over the edges.	Čepice: čepice na vrších (a spodcích se Zespodu) a závěsy dolů po stranách. Polštáře: oddělené polštáře tam, kde povrch míří nahoru nebo ke Směru, nikdy jeden pás, s převisy přes hrany.
+	Carve	Vyřezat
+	Carve from views	Vyřezat z pohledů
+	Carve from views row	Řádek Vyřezat z pohledů
+	Carve's views	Pohledy vyřezávání
+	Catalog	Katalog
+	Cavity	Dutiny
+	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Buňka minimálního rohu kvádru: lokální pro aktivní objekt, nebo světová buňka se Světem.
+	Cells / px	Buňky / px
+	Cells a plate's slot reaches in along the normal.	Kolik buněk slot desky zasahuje dovnitř podél normály.
+	Cells across along the surface; the height follows the picture.	Buňky napříč podél povrchu; výška se řídí obrázkem.
+	Cells along the longest axis, at most 256.	Buňky podél nejdelší osy, nejvýše 256.
+	Cells around the point scaled as one rigid piece.	Buňky kolem bodu škálované jako jeden tuhý kus.
+	Cells from one copy to the next	Buňky od jedné kopie k další
+	Cells from the starting surface that may be added outside or removed inside.	Buňky od výchozího povrchu, které lze přidat vně nebo odebrat uvnitř.
+	Cells into the solid; 1 is the surface alone.	Buňky do hmoty; 1 je jen povrch.
+	Cells of path per slot of the rings	Buňky dráhy na slot prstenců
+	Cells over which a recess fades in from its ends (flutes) or the foot (gores, which also fade toward the crown). Off: the width (at least 2) for flutes, 6 for gores.	Buňky, na kterých prohlubeň slábne od konců (kanelury) nebo od paty (klíny, které slábnou i ke koruně). Vyp.: šířka (alespoň 2) pro kanelury, 6 pro klíny.
+	Cells painted into the solid along the normal; 1 is the surface alone.	Buňky malované do hmoty podél normály; 1 je jen povrch.
+	Cells past the radius over which the scale eases back to none, so the part stays attached and the rest stays put.	Buňky za poloměrem, na kterých se měřítko plynule vrací k žádnému, aby část zůstala připojená a zbytek na místě.
+	Cells per file unit.	Buňky na jednotku souboru.
+	Cells per image pixel, such as 0.25 for 4 pixels a cell. Used for every view when Size is empty.	Buňky na pixel obrázku, např. 0.25 pro 4 pixely na buňku. Použije se pro každý pohled, když je Velikost prázdná.
+	Cells per image pixel.	Buňky na pixel obrázku.
+	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Buňky sdílející stěnu, hranu nebo roh (26 sousedů) se počítají jako jedna část.
+	Cells: a surface cell off a view's ink takes the nearest ink within this.	Buňky: povrchová buňka mimo inkoust pohledu vezme nejbližší inkoust v tomto dosahu.
+	Center	Střed
+	Central	Středový
+	Centres	Středy
+	Chain	Řetěz
+	Chance of a bloom beside each strand cell.	Šance na květ vedle každé buňky pramene.
+	Chance per cell across a board's end that it is cut back 1 or 2 cells: about 0.3 for old wood, 0 for square ends.	Šance pro buňku napříč koncem prkna, že bude zkrácena o 1 nebo 2 buňky: asi 0.3 pro staré dřevo, 0 pro rovné konce.
+	Chance that a flat face cell is dented.	Šance, že buňka rovné stěny bude promáčknutá.
+	Chance that an edge cell loses a chip; corners are likelier.	Šance, že buňka hrany ztratí úštěp; rohy častěji.
+	Change the model as previewed, as one undo step	Změnit model podle náhledu, jako jeden krok zpět
+	Check current	Zkontrolovat aktuální
+	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Zkontrolovat každý objekt na prázdnou, skrytou nebo nesouvislou geometrii. Vyberte nález, abyste vybrali jeho voxely.
+	Check scene	Zkontrolovat scénu
+	Checking…	Kontroluji…
+	Chip	Úštěp
+	Chip size	Velikost úštěpu
+	Choose a folder of VOX files or a generated library containing library.json	Vyberte složku souborů VOX nebo vygenerovanou knihovnu obsahující library.json
+	Choose a mesh and import it.	Vyberte síť a importujte ji.
+	Choose a model name without a path.	Zvolte název modelu bez cesty.
+	Choose folder…	Vybrat složku…
+	Choose the PNG.	Vyberte PNG.
+	Choose the concept PNG.	Vyberte koncept PNG.
+	Choose the depth PNG.	Vyberte hloubkové PNG.
+	Choose the detail depth PNG.	Vyberte detailní hloubkové PNG.
+	Choose the mask PNG.	Vyberte PNG masky.
+	Choose the original catalog folder.	Vyberte původní složku katalogu.
+	Choose the sheet PNG.	Vyberte PNG archu.
+	Choose where to write the PNG.	Vyberte, kam zapsat PNG.
+	Chunk	Blok
+	Circle	Kruh
+	Clamp direct	Omezit přímé
+	Clamp indirect	Omezit nepřímé
+	Clean	Vyčistit
+	Clear	Vymazat
+	Clear object	Vyprázdnit objekt
+	Clear pose	Vymazat pózu
+	Click points on a surface; click a strand to edit it.	Klikejte body na povrchu; klikněte na pramen pro jeho úpravu.
+	Clips	Klipy
+	Clockwise	Po směru hodin
+	Close	Zavřít
+	Close the comparison over the viewport.	Zavřít porovnání nad zobrazením.
+	Clump	Trs
+	Clump height over width; below 1 clumps are wider than tall.	Výška trsu ku šířce; pod 1 jsou trsy širší než vyšší.
+	Clump radius range in cells.	Rozsah poloměru trsů v buňkách.
+	Cluster	Shluk
+	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Shluk: barvy objektu se stanou shluky Barev (k-means v Oklab), se zachovanými malými výraznými akcenty, jako jsou oči. Přichytit: každá barva vezme nejbližší ze seznamu Paleta. Odstranit skvrny: jen většinový filtr.
+	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Shluky palety sdílené všemi pohledy (k-means v Oklab) plus zachované akcenty, jako jsou oči.
+	Coil radius as a share of the box	Poloměr cívky jako podíl kvádru
+	Collision from voxels	Kolize z voxelů
+	Color	Barva
+	Color. Long-press, then tap a voxel to pick its color	Barva. Dlouze stiskněte a pak klepněte na voxel pro převzetí jeho barvy
+	Colors	Barvy
+	Colour	Barva
+	Colour atlas	Barevný atlas
+	Colour from	Barva z
+	Colour of the baked ambient light.	Barva zapečeného okolního světla.
+	Colour of the baked sun.	Barva zapečeného slunce.
+	Colour weight	Váha barvy
+	Colours	Barvy
+	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Barvy pixelizace sdílené všemi pohledy (pixelate_views colors), oči a zornice zachované jako akcenty.
+	Colours of the shared palette, plus kept accents such as eyes.	Barvy sdílené palety plus zachované akcenty, jako jsou oči.
+	Colours whose pixels are background too, such as water and splashes: #rrggbb separated by spaces, with their RGB tolerance (MCP excludeColors, excludeTolerance).	Barvy, jejichž pixely jsou také pozadí, např. voda a cákance: #rrggbb oddělené mezerami, s jejich tolerancí RGB (MCP excludeColors, excludeTolerance).
+	Column top range relative to the crown: negative ends short of it, positive rises above it.	Rozsah vršku sloupce vůči koruně: záporný končí před ní, kladný ji přesahuje.
+	Column width range along the face, in cells.	Rozsah šířky sloupců podél stěny, v buňkách.
+	Columns	Sloupce
+	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Sloupce: svislé sloupce náhodných šířek s ložnými spárami. Vrstvy: bloky v běhounové vazbě. Praskliny: nepravidelná síť prasklin.
+	Compare	Porovnat
+	Compare silhouette	Porovnat siluetu
+	Components	Komponenty
+	Concept	Koncept
+	Cone	Kužel
+	Confirm delete	Potvrdit smazání
+	Conifer	Jehličnan
+	Connectivity	Souvislost
+	Connector	Konektor
+	Constant	Konstantní
+	Copies in all, the input first	Kopií celkem, první je vstup
+	Copy	Kopírovat
+	Copy color	Kopírovat barvu
+	Copy the Sweep panel's points and curve.	Zkopírovat body a křivku z panelu Tažení.
+	Core	Jádro
+	Corner radius in cells	Poloměr rohu v buňkách
+	Corner rounding.	Zaoblení rohů.
+	Corners	Rohy
+	Corners (26)	Rohy (26)
+	Could not remember folder: {0}	Nelze si zapamatovat složku: {0}
+	Could not save favorites: {0}	Nelze uložit oblíbené: {0}
+	Could not write {0}: {1}	Nelze zapsat {0}: {1}
+	Count	Počet
+	Count parts	Spočítat části
+	Count the parts sticking out of the top view's body (flippers, legs, head, tail), to catch a top view with too many.	Spočítá části vyčnívající z těla pohledu shora (ploutve, nohy, hlava, ocas), aby se odhalil pohled shora s jejich nadbytkem.
+	Counts on preview	Počty v náhledu
+	Course	Vrstva
+	Course height range in cells with Courses; with Columns, the spacing of the bed joints across a column.	Rozsah výšky vrstev v buňkách s Vrstvami; se Sloupci rozestup ložných spár napříč sloupcem.
+	Courses	Vrstvy
+	Cover only these slots. Empty is every slot.	Pokrýt jen tyto sloty. Prázdné je každý slot.
+	Cover this slot again	Pokrýt tento slot znovu
+	Coverage	Pokrytí
+	Coverage at the bottom of the band.	Pokrytí ve spodní části pásu.
+	Coverage of the faces.	Pokrytí stěn.
+	Cracks	Praskliny
+	Crop	Výřez
+	Crown	Koruna
+	Cube length along the path, in cells	Délka kostky podél dráhy, v buňkách
+	Cubes	Kostky
+	Cubes whose decision would move the surface further than this many cells stay as they are, so thin parts survive.	Kostky, jejichž rozhodnutí by posunulo povrch o více než tolik buněk, zůstanou beze změny, takže tenké části přežijí.
+	Current pose	Aktuální póza
+	Curtain length range in cells with Caps, drape length with Cushions.	Rozsah délky závěsů v buňkách s Čepicemi, délka převisu s Polštáři.
+	Curtains	Závěsy
+	Curve	Křivka
+	Cushion radius range in cells.	Rozsah poloměru polštářů v buňkách.
+	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Tloušťka polštáře: na vrších s Čepicemi (1 až 3), uprostřed polštáře s Polštáři (1 až 4).
+	Cushions	Polštáře
+	Customize parameters	Upravit parametry
+	Customize {0}	Upravit {0}
+	Cut	Vyříznout
+	Cut bark on object	Vyřezat kůru na objektu
+	Cut bark on selection	Vyřezat kůru na výběru
+	Cut bumps and fill pits toward the mean plane	Srážet hrboly a vyplňovat jamky směrem k průměrné rovině
+	Cut every cube's edges this many cells back	Seříznout hrany každé kostky o tolik buněk
+	Cut joints in object	Vyřezat spáry v objektu
+	Cut joints in selection	Vyřezat spáry ve výběru
+	Cut only these palette slots, such as the stone; empty cuts every slot.	Řezat jen tyto sloty palety, např. kámen; prázdné řeže každý slot.
+	Cut recesses on object	Vyřezat prohlubně na objektu
+	Cut recesses on selection	Vyřezat prohlubně na výběru
+	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Uříznout trubku rovně v prvním a posledním bodě místo zaoblení, pro potrubí, disky, ráfky a kola
+	Cylinder	Válec
+	Dab radius in cells.	Poloměr tahu v buňkách.
+	Dark	Tmavé
+	De-terrace	Odstranit terasy
+	Decal	Obtisk
+	Decide next launch	Rozhodnout při příštím spuštění
+	Deepest pit in cells.	Nejhlubší jamka v buňkách.
+	Deepest point of a recess, in cells in from the outer surface.	Nejhlubší bod prohlubně, v buňkách od vnějšího povrchu.
+	Default half-width across the path and half-height (up for a level path).	Výchozí poloviční šířka napříč dráhou a poloviční výška (nahoru pro vodorovnou dráhu).
+	Default turn of the section about the path, in degrees.	Výchozí natočení průřezu kolem dráhy, ve stupních.
+	Deflate	Vyfouknout
+	Deform	Deformace
+	Deform object	Deformovat objekt
+	Deform selection	Deformovat výběr
+	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	O kolik stupňů smí Vzpřímeně posunout horní směr sítě. Nejtenčí osa ryby leží naplocho, takže větší náklon by ji položil na bok; nad touto hodnotou zůstane horní směr ze souboru.
+	Degrees about X, then Y, then Z, after the up axis.	Stupně kolem X, pak Y, pak Z, po svislé ose.
+	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	O kolik stupňů kolem svislice je asset otočen tam, kde je umístěn v úrovni, jako rotation_degrees.y v Godotu. Používá to pohled Hra, Hra v Porovnání a slunce herního světla, aby asset vypadal jako v úrovni (MCP placementYaw)
+	Degrees above level; 90 looks straight down	Stupně nad vodorovnou; 90 se dívá přímo dolů
+	Degrees between fine steps about up around the best turn, and how far they go each way. 0 turns them off. Tilt also steps about X and Y.	Stupně mezi jemnými kroky kolem svislice u nejlepšího otočení a jak daleko jdou na každou stranu. 0 je vypne. Náklon krokuje také kolem X a Y.
+	Degrees from straight up a surface may face and still take the pattern; the selection's box limits it too.	O kolik stupňů od svislice může povrch mířit a stále dostat vzor; omezuje jej i kvádr výběru.
+	Degrees over the length: the bend (negative bends away from the direction), or the twist.	Stupně na délku: ohyb (záporný ohýbá od směru) nebo zkroucení.
+	Degrees the flat sky's horizon blends over	Stupně, přes které se prolíná obzor ploché oblohy
+	Degrees to turn a flat or blade cross-section about the axis	Stupně natočení plochého nebo čepelového průřezu kolem osy
+	Degrees: a surface turned further than this from the view is left alone, so steep sides get no streaks. 90 is no limit.	Stupně: povrch natočený od pohledu více než toto zůstane nedotčen, takže strmé boky nedostanou šmouhy. 90 je bez omezení.
+	Degrees: a view recolours only cells whose surface faces it within this angle; a seen cell no view faces takes the view facing it most. 90 is no limit.	Stupně: pohled přebarví jen buňky, jejichž povrch k němu míří v tomto úhlu; viděná buňka, ke které nemíří žádný pohled, vezme pohled, který k ní míří nejvíc. 90 je bez omezení.
+	Degrees: the decal stops where the surface turns further than this from the point's normal, so it never wraps round a thin part.	Stupně: obtisk končí tam, kde se povrch odkloní od normály bodu více než toto, takže se nikdy neovine kolem tenké části.
+	Delete	Smazat
+	Delete bone	Smazat kost
+	Delete copy	Smazat kopii
+	Delete the selected point, or the strand (Delete)	Smazat vybraný bod nebo pramen (Delete)
+	Denoise	Odšumění
+	Denoise\n{0}	Odšumění\n{0}
+	Density	Hustota
+	Depth	Hloubka
+	Depth detail	Detail hloubky
+	Depth parts	Hloubkové části
+	Depth weight	Váha hloubky
+	Deselect	Zrušit výběr
+	Despeckle	Odstranit skvrny
+	Despeckle passes.	Průchody odstranění skvrn.
+	Diffuse	Difuzní
+	Directions	Směry
+	Dirt	Špína
+	Disc size	Velikost disku
+	Disconnect	Odpojit
+	Dismiss	Zavřít
+	Displace	Posun
+	Distance	Vzdálenost
+	Do not start over on every orbit or edit step; trace again once the view holds still	Nezačínat znovu při každém kroku orbitu nebo úpravy; trasovat znovu, až se pohled ustálí
+	Document	Dokument
+	Don't Save	Neukládat
+	Don't save	Neukládat
+	Down	Dolů
+	Downscale	Zmenšení
+	Drag a box.	Táhněte kvádr.
+	Drag a rectangle.	Táhněte obdélník.
+	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Tažením v prázdném místě vyberte. X Y Z otáčí výběr. Shift převrací.
+	Drapes	Převisy
+	Draw a new seed within the script's range	Vylosovat nové semínko v rozsahu skriptu
+	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Kreslit kolizní kvádry, body a konektory s jejich názvy přes Uložit náhled a kontaktní archy; co model zakrývá, je vybledlé a čárkované (MCP preview overlay)
+	Draw the cells and strands bevelled as the Export section's Bevel writes them	Kreslit buňky a prameny zkosené tak, jak je zapisuje Zkosení ze sekce Export
+	Drop the points (Esc)	Zahodit body (Esc)
+	Duplicate	Duplikovat
+	Each drag adds a point to one tube	Každé tažení přidá bod do jedné trubky
+	Each visible object is nonempty, connected and has no enclosed cavity.	Každý viditelný objekt je neprázdný, souvislý a nemá uzavřenou dutinu.
+	Edge bevel of the rounded box in cells.	Zkosení hran zaobleného kvádru v buňkách.
+	Edge filter	Hranový filtr
+	Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({0}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there.	Filtr zohledňující hrany na dokončeném snímku. Open Image Denoise se použije, když je nalezena jeho knihovna ({0}); python3 tools/fetch_oidn.py <složka binárky froxel> ji tam umístí.
+	Edge: the grey step (0..1) between two regions, a jump or a valley between two peaks.	Hrana: stupeň šedi (0..1) mezi dvěma oblastmi, skok nebo údolí mezi dvěma vrcholy.
+	Edges	Hrany
+	Edges (18)	Hrany (18)
+	Edit	Úpravy
+	Edit it with the Strand tool	Upravit nástrojem Pramen
+	Edited by hand since the modifiers ran: bake to keep the edits, or remove to go back to the source.	Ručně upraveno od spuštění modifikátorů: zapečte pro zachování úprav, nebo odeberte pro návrat ke zdroji.
+	Elevation	Výška
+	Ellipsoid	Elipsoid
+	Ellipsoid at selection	Elipsoid u výběru
+	Ellipsoids	Elipsoidy
+	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Elipsoidy: tvar koruny, široký střed a několik laloků. Ze slotů: buňky již vymodelované koruny, znovu shlukované; ty, které žádný trs neponechá, se odstraní.
+	Emission	Emise
+	Emissive	Emisní
+	Empty	Prázdné
+	End	Konec
+	Ends	Konce
+	Erase	Gumovat
+	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Vymazat buňky tahu místo malování aktivním slotem: šev vyříznutý do hloubky Hloubka buněk.
+	Euclidean	Euklidovská
+	Even	Rovnoměrný
+	Every cube rounded, grooves between them	Každá kostka zaoblená, drážky mezi nimi
+	Every cube, or only the shape's outer edges	Každá kostka, nebo jen vnější hrany tvaru
+	Examples	Příklady
+	Exclude	Vyloučit
+	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exponent váhy natočení pohledu: vyšší nechá rozhodnout samotný pohled, který k buňce míří nejpříměji.
+	Export	Export
+	Export .vox files on disk to .glb with these options	Exportovat soubory .vox na disku do .glb s těmito volbami
+	Export Mesh…	Exportovat síť…
+	Export Models…	Exportovat modely…
+	Export PNG…	Exportovat PNG…
+	Export mesh…	Exportovat síť…
+	Export models…	Exportovat modely…
+	Export sprite sheet	Exportovat sprite sheet
+	Export variants…	Exportovat varianty…
+	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exportovat varianty… zapíše nový manifest jen s exportovanými sadami místo sloučení s tím ve složce (MCP export_variants replace)
+	Exposure	Expozice
+	Extra cells between neighbouring clumps; larger shows more dark core.	Další buňky mezi sousedními trsy; větší odhalí více tmavého jádra.
+	Extrude	Vysunout
+	Face	Stěna
+	Face UVs	UV stěn
+	FaceUv	FaceUv
+	Faces	Stěny
+	Faces (6)	Stěny (6)
+	Facing	Směr
+	Factor	Faktor
+	Fade	Útlum
+	Falloff	Útlum
+	Fast	Rychlá
+	Favorites	Oblíbené
+	Features	Rysy
+	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Rysy: každá malá oblast, která vyniká z okolí (oči, zornice, zuby, nozdry, skvrny), si ponechá alespoň buňku. Tenké: buňka na středové linii části tenčí než buňka (ploutev, noha) zůstane zabarvená. Odstranit skvrny: průchody většinového filtru přes osamělé buňky.
+	Fewest cells between two cushions.	Nejmenší počet buněk mezi dvěma polštáři.
+	File	Soubor
+	File is Z-up	Soubor má Z nahoru
+	Fill	Výplň
+	Fill an empty cell with at least this many solid neighbours; 27 never fills	Vyplnit prázdnou buňku s alespoň tolika plnými sousedy; 27 nikdy nevyplní
+	Fill an empty cell with at least this many solid neighbours; 27 never fills.	Vyplnit prázdnou buňku s alespoň tolika plnými sousedy; 27 nikdy nevyplní.
+	Fill at	Vyplnit v
+	Fill holes	Vyplnit díry
+	Fill pockets	Vyplnit kapsy
+	Fill polygon	Vyplnit mnohoúhelník
+	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Šířka zaoblení v buňkách, kde se tvary stýkají: 0 je tvrdé sjednocení, 2 až 6 je slije dohromady jako hlínu.
+	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Vyplní jamky a odstraní hroty, se zachováním barev. Odstraní také vše o tloušťce jedné buňky.
+	Filter	Filtr
+	Find empty, hidden and disconnected objects and enclosed cavities on a snapshot	Najít prázdné, skryté a nesouvislé objekty a uzavřené dutiny na snímku stavu
+	Fine steps	Jemné kroky
+	Finer layers, each half the size and height.	Jemnější vrstvy, každá o polovinu menší a nižší.
+	Finish	Dokončit
+	Finish ({0} points)	Dokončit ({0} b.)
+	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	První a poslední buňka podél osy: konce kanelur, nebo pata a vrchol kopule. Vyp.: rozsah tělesa.
+	First depth along the extrusion axis	První hloubka podél osy vysunutí
+	Fissure depth range in cells; plate ends and cracks take the smaller.	Rozsah hloubky puklin v buňkách; konce desek a praskliny berou menší.
+	Fit	Přizpůsobit
+	Fit box	Přizpůsobit kvádr
+	Fit finds the one scale and offset with the most overlap; Height and Width match that extent. Proportions are kept.	Přizpůsobit najde jedno měřítko a posun s největším překryvem; Výška a Šířka sladí tento rozměr. Proporce se zachovají.
+	Fit scale	Měřítko přizpůsobení
+	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Přizpůsobit roztáhne obrázek přes kvádr, jak je vidět z pohledu; vypnuto jej umístí podle Buňky / px, na střed a na dno kvádru, jako Vyřezat z pohledů.
+	Fit to views	Přizpůsobit pohledům
+	Flat	Plochý
+	Flat ends	Ploché konce
+	Flat palette colours, no light, from this camera angle	Ploché barvy palety, bez světla, z tohoto úhlu kamery
+	Flat top	Plochý vršek
+	Flatten	Zploštit
+	Flip	Převrátit
+	Flood	Zaplavení
+	Flood Select	Výběr vyplněním
+	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Zaplavit pozadí od okraje výřezu, s přechodem na sousedy v této vzdálenosti RGB, pro pozadí podobné fotografii nebo přechodu (MCP flood).
+	Flood_select	Výběr vyplněním
+	Flutes	Kanelury
+	Flutes: cells across each flute. Off: 0.6 of the pitch.	Kanelury: buňky napříč každou kanelurou. Vyp.: 0.6 rozteče.
+	Focus	Ostření
+	Focus distance in cells, with an aperture above 0.	Vzdálenost ostření v buňkách, s clonou nad 0.
+	Folder	Složka
+	Foliage	Listí
+	Foliage seed	Semínko listí
+	Follow	Sledovat
+	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pro malého tvora (20 až 60 buněk): pohledy z Vyřezat z pohledů, pixelizované na kvádr objektu.
+	Frame	Snímek
+	Frames a second, sampled from 0 to the last key	Snímky za sekundu, vzorkované od 0 po poslední klíč
+	From	Od
+	From Sweep	Z Tažení
+	From image	Z obrázku
+	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Z obrázku: každý pixel kvantizovaný na nejbližší slot palety. Vypnuto maluje aktivním slotem tam, kde má obrázek inkoust.
+	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Z pohledů: každá buňka vezme pixel pohledu, jehož povrch je nejblíž, kvantizovaný na paletu. Vypnuto vyplní aktivním slotem.
+	From views	Z pohledů
+	Front	Zepředu
+	Game	Hra
+	Game view	Herní pohled
+	Gap	Mezera
+	Gap depth under the surface, in cells.	Hloubka mezery pod povrchem, v buňkách.
+	Gap range between boards, in cells: empty down through the boards to the dirt.	Rozsah mezer mezi prkny, v buňkách: prázdno skrz prkna až k hlíně.
+	Gap width in cells.	Šířka mezery v buňkách.
+	Generator	Generátor
+	Geodesic	Geodetický
+	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetický: každá buňka připadne semínku nejbližšímu skrz hmotu, takže čelist nevezme tvář přes ústa. Vyp.: vzdálenost vzdušnou čarou.
+	Geometry	Geometrie
+	Give the length	Zadejte délku
+	Give the origin	Zadejte počátek
+	Give the strand the active palette slot	Přiřadit pramenu aktivní slot palety
+	Glass	Sklo
+	Glow around light brighter than the threshold, on the finished frame	Záře kolem světla jasnějšího než práh, na dokončeném snímku
+	Go back to the source voxels and drop the stack: what the modifiers made and any hand edits since are dropped. Undo brings them back	Vrátit se ke zdrojovým voxelům a zahodit zásobník: co vytvořily modifikátory a všechny pozdější ruční úpravy se zahodí. Zpět je vrátí
+	Gores	Klíny
+	Grab	Uchopit
+	Gradient	Přechod
+	Grant Folder Access…	Udělit přístup ke složce…
+	Greedy-merge coplanar faces of one palette slot.	Hladově sloučit koplanární stěny jednoho slotu palety.
+	Groove	Drážka
+	Groove between bricks, in cells	Drážka mezi cihlami, v buňkách
+	Grow	Růst
+	Grow algae on object	Vypěstovat řasy na objektu
+	Grow algae on selection	Vypěstovat řasy na výběru
+	Grow crown	Vypěstovat korunu
+	Grow crown in selection	Vypěstovat korunu ve výběru
+	Grow moss on object	Vypěstovat mech na objektu
+	Grow moss on selection	Vypěstovat mech na výběru
+	Grow only on these palette slots, such as the stone; empty grows on every slot.	Růst jen na těchto slotech palety, např. kameni; prázdné roste na každém slotu.
+	Growth	Růst
+	Guard	Ochrana
+	Half cells	Poloviny buněk
+	Hang vines from object	Zavěsit liány z objektu
+	Hang vines from selection	Zavěsit liány z výběru
+	Height	Výška
+	Height the column tops scatter around. Off: the highest solid cell of the box.	Výška, kolem které se rozptýlí vršky sloupců. Vyp.: nejvyšší plná buňka kvádru.
+	Helix	Šroubovice
+	Hidden objects	Skryté objekty
+	Hide	Skrýt
+	Hide Froxel	Skrýt Froxel
+	Hide Others	Skrýt ostatní
+	Hide overlay	Skrýt překryv
+	Hide the tree	Skrýt strom
+	High	Vysoká
+	Hole size	Velikost díry
+	Horizon	Obzor
+	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Vodorovné řezy mezi kvádry leží na rovinách vzdálených o tolik buněk, pokud dutinu neotevírá jen jiná výška. 1 je libovolná výška. Pásma Z ji nahrazují.
+	How a dab fades from its centre to its radius	Jak tah slábne od středu k poloměru
+	How a recess fades out over Fade cells: round (a cupped end), taper, or square.	Jak prohlubeň slábne přes Útlum buněk: zaobleně (miskovitý konec), zúženě, nebo rovně.
+	How concave a cell must be to darken: 0 a flat face, 1 a closed pocket.	Jak konkávní musí buňka být, aby ztmavla: 0 rovná stěna, 1 uzavřená kapsa.
+	How deep a brick reaches in, in cells	Jak hluboko cihla sahá dovnitř, v buňkách
+	How each view's crop is placed over the object's projection, once, before the fit: Fit finds the scale and offset with the most overlap; Height and Width match that extent, bottoms and centres lined up.	Jak se výřez každého pohledu umístí na průmět objektu, jednou, před přizpůsobením: Přizpůsobit najde měřítko a posun s největším překryvem; Výška a Šířka sladí tento rozměr, se zarovnanými spodky a středy.
+	How far a brick stands out, in cells	Jak moc cihla vystupuje, v buňkách
+	How far a cell must face up (or Facing) to take moss: 0 the upper half of a log, 0.7 only its crown.	Jak moc musí buňka mířit nahoru (nebo ke Směru), aby dostala mech: 0 horní polovina klády, 0.7 jen její vrchol.
+	How far a column reaches back into the face, and how deep the cut above a short column goes.	Jak daleko sloupec sahá zpět do stěny a jak hluboko jde řez nad krátkým sloupcem.
+	How far a column stands out of the face, in cells.	Jak moc sloupec vystupuje ze stěny, v buňkách.
+	How far a point may be from the surface it snaps to, in cells.	Jak daleko smí být bod od povrchu, ke kterému se přichytí, v buňkách.
+	How far along the axis it runs. Off: the cells' extent.	Jak daleko podél osy sahá. Vyp.: rozsah buněk.
+	How far branches bend from regular	Jak moc se větve odchylují od pravidelnosti
+	How far inward the surface stands at each height, one pair per line: z inset. Linear between pairs, the end value beyond them, and a negative inset is outside the outline. One number is the same at every height.	Jak moc je povrch v každé výšce zapuštěn dovnitř, jedna dvojice na řádek: z zapuštění. Lineárně mezi dvojicemi, za nimi krajní hodnota, a záporné zapuštění je vně obrysu. Jedno číslo je stejné v každé výšce.
+	How far pits and the uneven face reach into the wood, in cells.	Jak hluboko sahají jamky a nerovný povrch do dřeva, v buňkách.
+	How far the glow spreads, as a share of the frame height	Jak daleko se záře šíří, jako podíl výšky snímku
+	How far the point may be from the surface, in cells.	Jak daleko smí být bod od povrchu, v buňkách.
+	How far, in cells, a ray still finds an occluder.	Jak daleko, v buňkách, paprsek ještě najde překážku.
+	How many colours the object keeps, plus accents.	Kolik barev si objekt ponechá, plus akcenty.
+	How many new colours, plus kept accents.	Kolik nových barev, plus zachované akcenty.
+	How many pieces fall.	Kolik kusů spadne.
+	How metallic the surface is	Jak kovový je povrch
+	How much a fully blocked texel darkens, 0..1.	Jak moc ztmavne zcela zakrytý texel, 0..1.
+	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	O kolik větší podél x, y a z, 0.25..4: 1.5 1.5 1.5 zvětší část o polovinu; pod 1 ji zmenší.
+	How much more often and longer splinters are near the rim.	O kolik častější a delší jsou třísky u okraje.
+	How much the top narrows to a crown	Jak moc se vršek zužuje do koruny
+	How ragged the tier edges are	Jak roztřepené jsou okraje pater
+	How strong the glow is	Jak silná je záře
+	How strongly sunlit tops lighten toward the last palette.	Jak silně se osluněné vršky zesvětlí k poslední paletě.
+	How strongly undersides and seams darken toward the first palette.	Jak silně spodky a švy ztmavnou k první paletě.
+	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Jak se čtou hloubkové mapy. Obálka umístí nejbližší pixel každého řádku obrázku tam, kde jsou siluety v tom řádku nejblíž; Kvádr roztáhne mapu přes kvádr, pro reliéf. Invertovat: černá je blízko. Zezadu: zrcadlit povrch na odvrácenou stranu, když protější pohled nemá mapu. Tolerance: buňky před povrchem, které zůstanou.
+	How the palettes are laid out along and around the tube	Jak jsou palety rozloženy podél a kolem trubky
+	How the slots lay out along the strand	Jak se sloty rozkládají podél pramene
+	Hull	Obálka
+	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorovat detaily tenké ve dvou osách, jako liány a lana: buňka potřebuje plný čtverec této šířky v rovině osy. Paluba nebo stěna tenká v jedné ose zůstane. 1 ponechá vše.
+	Image	Obrázek
+	Import Mesh…	Importovat síť…
+	Import into a new object, or into the active one.	Importovat do nového objektu, nebo do aktivního.
+	Import mesh	Importovat síť
+	Include hidden objects.	Zahrnout skryté objekty.
+	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Kvádry včetně hranic x0 y0 z0 x1 y1 z1, jeden na řádek, v lokálních buňkách aktivního objektu nebo, se Světem, ve světových buňkách. Buňka uvnitř kteréhokoli z nich se vezme. Prázdné bere jen podle slotu.
+	Index of refraction	Index lomu
+	Index {0}	Index {0}
+	Inflate	Nafouknout
+	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Znovu zabarvit, vlastní barvou obrázku, oblasti pozadí uzavřené konceptem (až desetinu jeho inkoustu): bílé oči a zuby na bílém archu, které pravidlo pozadí vyklíčuje (MCP fillHoles).
+	Insert voxels	Vložit voxely
+	Inset	Odsazení
+	Inspector	Inspektor
+	Intensity	Intenzita
+	Intersect	Průnik
+	Into	Do
+	Invalid asset folder for {0}	Neplatná složka assetu pro {0}
+	Invert	Invertovat
+	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Invertovat vezme každou buňku, kterou kvádry a sloty nevybírají. Kopírovat ponechá buňky i v aktivním objektu.
+	IoR	IoR
+	IoU {0}   missing {1}%   excess {2}%	IoU {0}   chybí {1}%   přebývá {2}%
+	Isolate	Izolovat
+	JSON	JSON
+	Jitter	Rozkmit
+	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Rozkmit posouvá hranice a semínka; Symetrický je zrcadlí zleva doprava; Semínko je mění i s výběrem slotů.
+	Joined by	Spojeno pomocí
+	Joints	Spáry
+	Keep	Ponechat
+	Keep accents	Ponechat akcenty
+	Keep as rest	Ponechat jako klidovou
+	Keep inside	Ponechat uvnitř
+	Keep inside only	Ponechat jen vnitřek
+	Keep largest	Ponechat největší
+	Keep largest leaves this many of the largest parts.	Ponechat největší nechá tolik největších částí.
+	Keep largest part	Ponechat největší část
+	Keep only cells within this many cells of the outside. 0 is solid.	Ponechat jen buňky do této vzdálenosti od vnějšku. 0 je plné.
+	Keep only the largest connected region of the concept, dropping specks and a separate splash (MCP keepLargest).	Ponechat jen největší souvislou oblast konceptu, zahodit drobky a oddělený cákanec (MCP keepLargest).
+	Keep the active slot bare: eyes, teeth, markings	Ponechat aktivní slot holý: oči, zuby, kresba
+	Keep the current voxels as the source and add modifiers over them	Ponechat aktuální voxely jako zdroj a přidat nad ně modifikátory
+	Keep the scale, or scale to these cells on the longest axis or up.	Zachovat měřítko, nebo škálovat na tolik buněk na nejdelší ose či nahoru.
+	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Ponechat voxely, které vidíte, včetně ručních úprav, a zahodit zásobník: jeho modifikátory již nepůjde měnit. Zpět vrátí zásobník
+	Keep thin	Ponechat tenké
+	Keep this variation with its script and values as a template in My models	Uložit tuto variaci se skriptem a hodnotami jako šablonu v Mých modelech
+	Key	Klíč
+	Key pose	Klíčová póza
+	Kind	Druh
+	Kinds	Druhy
+	Knobbly outline, as a fraction of the radius.	Hrbolatý obrys, jako zlomek poloměru.
+	Knots	Suky
+	Language	Jazyk
+	Largest only	Jen největší
+	Last	Poslední
+	Last depth along the extrusion axis	Poslední hloubka podél osy vysunutí
+	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Položit novou kůži podél povrchu, kam řez dosáhl: plné buňky vedle něj se přebarví a dutina, kterou řez otevřel, se uzavře.
+	Lay decal	Položit obtisk
+	Lay planks on object	Položit prkna na objekt
+	Lay planks on selection	Položit prkna na výběr
+	Layer	Vrstva
+	Layers of board under the top; the gaps run through them all.	Vrstvy prken pod vrchní; mezery procházejí všemi.
+	Layout	Rozvržení
+	Leaf color	Barva listí
+	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Sloty listí od nejtmavšího po nejsvětlejší: stín, střed, světlo, osluněné špičky. Každý trs je stínován jako celek, vršek světlý a spodek tmavý. Prázdné je aktivní slot.
+	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Šum listnatého obrysu každého trsu; 0 je hladký elipsoid.
+	Least weight a new live frame gets	Nejmenší váha, kterou dostane nový živý snímek
+	Leave out	Vynechat
+	Leave the last key out: the first frame follows it	Vynechat poslední klíč: první snímek následuje po něm
+	Left	Vlevo
+	Left (side)	Vlevo (bok)
+	Length	Délka
+	Lens aperture; 0 keeps everything in focus.	Clona objektivu; 0 ponechá vše zaostřené.
+	Library	Knihovna
+	Light	Světlo
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Osvětlit Uložit náhled a kontaktní archy jako hra: slunce, ploché okolí, expozice, pozadí a gradace LUT, bez stínů. old_pond je oblast Old Pond z frog-world; viewport je světlo editoru (MCP preview lighting)
+	Light and background	Světlo a pozadí
+	Light given off	Vyzařované světlo
+	Light preset	Předvolba světla
+	Light presets…	Předvolby světla…
+	Lighten	Zesvětlit
+	Line	Čára
+	Linear	Lineární
+	Lines	Čáry
+	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Čáry: nakreslená čára tenčí než buňka (kroužek oka, ústa) si ponechá řadu buněk ve své barvě, místo aby prohrála hlas každé buňky s výplní (MCP lines). Obrys: zachová se i obrys podél siluety, jako lem buněk (MCP outline; vypnuto, jeho pixely hlasují jen tam, kde nic jiného). Sloučit: barvy tahů blízké nejčastější, např. obrys splývající se stínem, se stanou jednou barvou obrysu (MCP mergeLines). Vyplnit díry: bílé oči a zuby na bílém archu, vyklíčované jako pozadí, se znovu zabarví vlastní barvou (MCP fillHoles).
+	List	Seznam
+	Loading…	Načítání…
+	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Laloky, do kterých se trsy seskupují, oddělené hlubšími drážkami; 0 je žádný.
+	Loft	Loft
+	Long-press to redo	Dlouhým stiskem znovu
+	Longest	Nejdelší
+	Loop	Smyčka
+	Lower	Snížit
+	Luminance above which light glows	Jas, nad kterým světlo září
+	Lumps	Hrboly
+	MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step.	MCP bake_strands s kůží: zapsat cihly do buněk a odebrat kůži, pro MagicaVoxel. Jeden krok zpět.
+	MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step.	MCP bake_strands: zapsat buňky uvnitř kvádrů pramenů a odebrat prameny, pro MagicaVoxel nebo mřížkové nástroje. Jeden krok zpět.
+	MCP bark over the selection's box, or the whole object, keeping the Protect boxes. End grain is left alone. A flat plate gets boards across its surface and is never cut through; the status line says when a shape could not be cut. One undo step.	MCP bark přes kvádr výběru nebo celý objekt, se zachováním kvádrů Ochrany. Čelní dřevo zůstane nedotčeno. Plochá deska dostane prkna napříč povrchem a nikdy se neprořízne skrz; stavový řádek oznámí, když tvar nešlo vyříznout. Jeden krok zpět.
+	MCP blend_shapes of the shapes. One undo step.	MCP blend_shapes tvarů. Jeden krok zpět.
+	MCP carve_from_views: fill the cells every view covers into the active object. One undo step.	MCP carve_from_views: vyplnit v aktivním objektu buňky, které pokrývá každý pohled. Jeden krok zpět.
+	MCP cavity_tint over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP cavity_tint přes kvádr výběru nebo celý objekt, se zachováním kvádrů Ochrany. Nové odstíny a buňky jsou jeden krok zpět.
+	MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step.	MCP clear_object: odebrat každou buňku, pramen a kůži aktivního objektu, bez omezení kvádrem. Název, pozice, kost, skript a značky zůstanou. Jeden krok zpět.
+	MCP collision_from_voxels on the active object. The status gives the box count, the solid covered, and the empty cells filled. Check with Markers on preview. One undo step.	MCP collision_from_voxels na aktivním objektu. Stav udává počet kvádrů, pokrytou hmotu a vyplněné prázdné buňky. Zkontrolujte pomocí Značky v náhledu. Jeden krok zpět.
+	MCP column_relief over the selection's box, or the whole object, keeping the Protect boxes. One undo step.	MCP column_relief přes kvádr výběru nebo celý objekt, se zachováním kvádrů Ochrany. Jeden krok zpět.
+	MCP compare_silhouette: IoU, missing, and excess, with an overlay over the viewport: the concept's outline in cyan, what the model misses in magenta, excess in orange.	MCP compare_silhouette: IoU, chybějící a přebývající, s překryvem nad zobrazením: obrys konceptu azurově, co modelu chybí purpurově, přebytek oranžově.
+	MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.	MCP components op delete: vymazat část semínka (odříznutou u krčku od kotvy, je-li nastavena). Jeden krok zpět.
+	MCP components op keep_largest: erase every part but the largest Keep. One undo step.	MCP components op keep_largest: vymazat všechny části kromě největších podle Ponechat. Jeden krok zpět.
+	MCP components op list: count the parts and their sizes, with no change.	MCP components op list: spočítat části a jejich velikosti, beze změny.
+	MCP components op move: shift the seed's part by Offset. One undo step.	MCP components op move: posunout část semínka o Posun. Jeden krok zpět.
+	MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.	MCP components op remove_small: vymazat části s méně než Min buněk. Jeden krok zpět.
+	MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.	MCP components op split: přesunout část semínka do nového objektu, se zachováním její světové pozice. Jeden krok zpět.
+	MCP coverage: keep a cell only when this share of it is solid (measured 2 to 4 times finer) instead of every cell the surface touches, so a small creature's legs and fins do not merge into lumps. Keep thin: a part thinner than a cell (a fin, an ear, a leg) keeps the one cell its midline crosses instead of vanishing.	MCP coverage: ponechat buňku jen tehdy, když je takový její podíl plný (měřeno 2 až 4krát jemněji), místo každé buňky, které se povrch dotkne, aby nohy a ploutve malého tvora nesplývaly v hroudy. Ponechat tenké: část tenčí než buňka (ploutev, ucho, noha) si ponechá jednu buňku, kterou prochází její středová linie, místo aby zmizela.
+	MCP decal: lay the picture on the surface around the point, following the surface so it keeps its size and shape on a curved form. Never adds or removes cells. One undo step.	MCP decal: položit obrázek na povrch kolem bodu, podél povrchu, aby si na zakřiveném tvaru zachoval velikost a tvar. Nikdy nepřidává ani neodebírá buňky. Jeden krok zpět.
+	MCP deform over the selection's box, or the whole object. Slots are kept. One undo step.	MCP deform přes kvádr výběru nebo celý objekt. Sloty se zachovají. Jeden krok zpět.
+	MCP deterrace over the selection's box, or the whole object. One undo step.	MCP deterrace přes kvádr výběru nebo celý objekt. Jeden krok zpět.
+	MCP downscale: pixelate every view at the box first (Size, an axis of 0 following the views' proportions), as Pixelate views does, so a creature 20 to 60 cells long keeps its eyes, teeth, spots, and thin legs. Not with depth maps.	MCP downscale: nejprve pixelizovat každý pohled na kvádr (Velikost, osa 0 se řídí proporcemi pohledů), jako Pixelizovat pohledy, aby tvor dlouhý 20 až 60 buněk zachoval oči, zuby, skvrny a tenké nohy. Ne s hloubkovými mapami.
+	MCP downscale: pixelate every view at the object's box first, as Pixelate views does, so a small creature's eyes, pupils, and spots land as whole cells instead of smears. Inset and Fit do not apply then.	MCP downscale: nejprve pixelizovat každý pohled na kvádr objektu, jako Pixelizovat pohledy, aby oči, zornice a skvrny malého tvora dopadly jako celé buňky místo šmouh. Odsazení a Přizpůsobit se pak neuplatní.
+	MCP exclude: inclusive boxes in local cells. No cell inside one is cut, chipped, pitted, recoloured, or grown on, and no debris lands in one.	MCP exclude: kvádry včetně hranic v lokálních buňkách. Žádná buňka uvnitř se neřeže, neodštípne, nedůlkuje, nepřebarví ani neporoste a nespadnou do nich žádné úlomky.
+	MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step.	MCP fill_box, fill_ellipsoid nebo fill_rounded_box s režimem intersect přes kvádr výběru: hranatá obálka seříznutá do kopule. Jeden krok zpět.
+	MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.	MCP fill_polygon obrysu v aktivním slotu (slot 0 maže). Jeden krok zpět.
+	MCP fit_to_views: refine the active object so its orthographic views match the sheet, colours from the palette. One undo step.	MCP fit_to_views: doladit aktivní objekt, aby jeho ortografické pohledy odpovídaly archu, barvy z palety. Jeden krok zpět.
+	MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step.	MCP foliage: v kvádru výběru, nebo v celé koruně bez něj, se zachováním kvádrů Ochrany a dřeva. Sloty listí si zachovají svůj pohyb. Jeden krok zpět.
+	MCP import_mesh clean: reduce the imported colours and despeckle them with the Reduce palette section's options before they are written.	MCP import_mesh clean: zredukovat importované barvy a odstranit skvrny volbami sekce Redukce palety, než se zapíší.
+	MCP import_mesh orient, before voxelizing. Upright: stand a tilted mesh level from its shape (thinnest principal axis up, narrowing upward, the taller end of its long axis toward −Y), tilting up at most Max tilt. Views: the axis-aligned turn and fine yaw whose silhouettes best match the views of Carve from views (with the Orient to views options). Both: upright, then the views' yaw.	MCP import_mesh orient, před voxelizací. Vzpřímeně: postavit nakloněnou síť rovně podle jejího tvaru (nejtenčí hlavní osa nahoru, zužování směrem nahoru, vyšší konec dlouhé osy k −Y), náklon nahoru nejvýše o Max. náklon. Pohledy: otočení podle os a jemné natočení, jejichž siluety nejlépe odpovídají pohledům z Vyřezat z pohledů (s volbami Orientovat podle pohledů). Obojí: vzpřímeně, pak natočení pohledů.
+	MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step.	MCP import_mesh s těmito volbami (Soubor > Importovat síť… vybere soubor). Jeden krok zpět.
+	MCP joints over the selection's box, or the whole object. One undo step.	MCP joints přes kvádr výběru nebo celý objekt. Jeden krok zpět.
+	MCP loft along the points. One undo step.	MCP loft podél bodů. Jeden krok zpět.
+	MCP measure_sheet: each view's crop, its cube pitch in pixels from the seams, and whether the front, side, and top agree in size. Writes no file.	MCP measure_sheet: výřez každého pohledu, jeho rozteč kostek v pixelech od švů a zda se přední, boční a horní pohled shodují ve velikosti. Nezapisuje soubor.
+	MCP minFeature: after the deform, report the parts thinner than this many cells (a fin, an ear, a leg too thin for the size). 0 is off.	MCP minFeature: po deformaci nahlásit části tenčí než tolik buněk (ploutev, ucho, noha příliš tenké na velikost). 0 je vypnuto.
+	MCP minFeature: report the imported parts thinner than this many cells. 0 is off.	MCP minFeature: nahlásit importované části tenčí než tolik buněk. 0 je vypnuto.
+	MCP mode intersect: keep only the active object's cells inside the hull, as they are, and erase the rest, instead of filling the hull.	MCP mode intersect: ponechat jen buňky aktivního objektu uvnitř obálky, tak jak jsou, a zbytek vymazat, místo vyplnění obálky.
+	MCP moss, algae, or vines over the selection's box, or the whole object. One undo step.	MCP moss, algae nebo vines přes kvádr výběru nebo celý objekt. Jeden krok zpět.
+	MCP optimize_to_views: iterate the active object's shape and colours until its orthographic views match the pixel-art views; the status shows each view's agreement before and after. One undo step.	MCP optimize_to_views: iterovat tvar a barvy aktivního objektu, dokud jeho ortografické pohledy neodpovídají pohledům pixel artu; stav ukazuje shodu každého pohledu před a po. Jeden krok zpět.
+	MCP orient_to_views: turn (and scale) the active object to the turn whose silhouettes best match the views. One undo step.	MCP orient_to_views: otočit (a škálovat) aktivní objekt do otočení, jehož siluety nejlépe odpovídají pohledům. Jeden krok zpět.
+	MCP paint_from_views over the selection's box, or the whole object: every surface cell from the views that see it. Never adds or removes cells. One undo step.	MCP paint_from_views přes kvádr výběru nebo celý objekt: každá povrchová buňka z pohledů, které ji vidí. Nikdy nepřidává ani neodebírá buňky. Jeden krok zpět.
+	MCP pixelate_views: the views as pixel art at the cell grid, for checking before Carve or Paint from views with Pixel art. Changes no cells.	MCP pixelate_views: pohledy jako pixel art v mřížce buněk, pro kontrolu před Vyřezat nebo Malovat z pohledů s Pixel art. Nemění buňky.
+	MCP planks over the selection's rectangle, or the whole object's, keeping the Protect boxes. One undo step.	MCP planks přes obdélník výběru nebo celého objektu, se zachováním kvádrů Ochrany. Jeden krok zpět.
+	MCP project_paint: recolour the cells the view sees under the image. Never adds or removes cells. One undo step.	MCP project_paint: přebarvit buňky, které pohled vidí pod obrázkem. Nikdy nepřidává ani neodebírá buňky. Jeden krok zpět.
+	MCP radial_relief over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP radial_relief přes kvádr výběru nebo celý objekt, se zachováním kvádrů Ochrany. Nové odstíny a buňky jsou jeden krok zpět.
+	MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step.	MCP recolor přes kvádr výběru nebo celý objekt: sloty se mění, tvar ne. Jeden krok zpět.
+	MCP reduce_palette over the selection's box, or the whole object. One undo step.	MCP reduce_palette přes kvádr výběru nebo celý objekt. Jeden krok zpět.
+	MCP remove_strand	MCP remove_strand
+	MCP remove_strand with all. One undo step.	MCP remove_strand s all. Jeden krok zpět.
+	MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.	MCP set_face_uv: krok TEXCOORD_0 na stěnu (x = k / steps, y = 1 - x), uložený v dokumentu, aby jej mohl číst herní shader. Zapisují jej exporty s barvami vrcholů.
+	MCP set_marker on the active object at the selection. Saved in the .vox and exported as a glTF node.	MCP set_marker na aktivním objektu u výběru. Ukládá se do .vox a exportuje jako uzel glTF.
+	MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step.	MCP shell_plates přes kvádr výběru nebo celý objekt: desky, švy, pás a lem sledující povrch. Jeden krok zpět.
+	MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay.	MCP skin: pokrýt povrch aktivního objektu nepravidelnými cihlami v prostřídaných řadách podél těla. Vypnuto (MCP skin off) je odebere; buňky zůstanou.
+	MCP space world: the boxes are world cells, and the object's position is subtracted first.	MCP space world: kvádry jsou světové buňky a pozice objektu se nejprve odečte.
+	MCP space world: the origin is a world cell, and the object's position is subtracted first.	MCP space world: počátek je světová buňka a pozice objektu se nejprve odečte.
+	MCP space world: the seeds and planes are world cells.	MCP space world: semínka a roviny jsou světové buňky.
+	MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step.	MCP split_object: přesunout (nebo zkopírovat) vybrané buňky do druhého objektu, se zachováním jejich světových pozic. Jeden krok zpět.
+	MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step.	MCP split_parts: každá část se stane vlastním objektem ve světě [0, 0, 0], s buňkami ve světových buňkách, připraveným pro bind_object. Jeden krok zpět.
+	MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step.	MCP surface_stroke: malovat aktivním slotem (nebo vyříznout drážku) podél bodů, na nejbližších povrchových buňkách. Jeden krok zpět.
+	MCP sweep along the points; Erase is its palette 0. One undo step.	MCP sweep podél bodů; Gumovat je jeho paleta 0. Jeden krok zpět.
+	MCP trim_outline, inside the selection's box or on the whole object. One undo step.	MCP trim_outline, uvnitř kvádru výběru nebo na celém objektu. Jeden krok zpět.
+	MCP weather over the selection's box, or the whole object. One undo step.	MCP weather přes kvádr výběru nebo celý objekt. Jeden krok zpět.
+	Majority filter passes; stops early when a pass changes nothing.	Průchody většinového filtru; skončí dříve, když průchod nic nezmění.
+	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Vytvořit chybějící pravý pohled ze zrcadleného levého (a naopak), pro symetrického tvora.
+	Make active	Nastavit aktivní
+	Make gradient	Vytvořit přechod
+	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Mapovat barvy jen na tyto indexy palety, paletu ponechat. Prázdné kvantizuje do palety.
+	Markers	Značky
+	Markers on preview	Značky v náhledu
+	Marquee	Výběr oblasti
+	Mask	Maska
+	Mask weight	Váha masky
+	Mask: a missing or excess view pixel. Colour: the first visible cell against the sheet (up to 1 at 255 RGB apart). Depth: up to 1 at 8 cells from the reference. Smooth: each exposed cell face.	Maska: chybějící nebo přebývající pixel pohledu. Barva: první viditelná buňka vůči archu (až 1 při rozdílu 255 RGB). Hloubka: až 1 při 8 buňkách od reference. Hladkost: každá odkrytá stěna buňky.
+	Masses	Hmoty
+	Material	Materiál
+	Max	Max.
+	Max boxes	Max. kvádrů
+	Max tilt	Max. náklon
+	Measure	Změřit
+	Measure sheet	Změřit arch
+	Melt bumps and pits under the drag	Rozpouštět hrboly a jamky pod tažením
+	Merge	Sloučit
+	Merge faces	Sloučit stěny
+	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Sloučit stěny všech slotů a malovat každou buňku do textury barevného atlasu pro každou síť místo palety.
+	Metadata	Metadata
+	Metal	Kov
+	Metallic	Kovovost
+	Metres per cell.	Metrů na buňku.
+	Min	Min.
+	Min cells	Min. buněk
+	Min feature	Min. detail
+	Min same	Min. stejných
+	Min samples	Min. vzorků
+	Mirror	Zrcadlit
+	Mirror and recolor without losing the original voxels.	Zrcadlit a přebarvit bez ztráty původních voxelů.
+	Mirror bones too	Zrcadlit i kosti
+	Mirror the concept left to right.	Zrcadlit koncept zleva doprava.
+	Mirror the image left to right.	Zrcadlit obrázek zleva doprava.
+	Mirror the near surface about the hull's middle for the far side.	Zrcadlit blízký povrch kolem středu obálky na odvrácenou stranu.
+	Mirror the picture left to right.	Zrcadlit obrázek zleva doprava.
+	Mirror x	Zrcadlit x
+	Missing or linked model for {0}	Chybějící nebo propojený model pro {0}
+	Missing side	Chybějící strana
+	Mode	Režim
+	Model	Model
+	Model Library…	Knihovna modelů…
+	Model check	Kontrola modelu
+	Model library	Knihovna modelů
+	Model name	Název modelu
+	Modifiers	Modifikátory
+	Moss	Mech
+	Moss slots, picked in patches. Empty is the active slot.	Sloty mechu, vybírané ve skvrnách. Prázdné je aktivní slot.
+	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mech: čepice na vrších a závěsy dolů po stěnách, nebo oddělené polštáře. Řasy: pás u vodní hladiny, hustý dole a řídnoucí nahoru. Liány: prameny visící z horních hran.
+	Most boxes. Spare boxes split the emptiest further; too many merge, cheapest added volume first, and if Hole size stops that the boxes with the least solid are dropped and the status says so. 0 splits only until no box holds a hollow.	Nejvíce kvádrů. Volné kvádry dále dělí nejprázdnější; přebytečné se slučují, nejdříve s nejlevnějším přidaným objemem, a pokud to Velikost díry zastaví, kvádry s nejmenší hmotou se zahodí a stav to oznámí. 0 dělí jen, dokud žádný kvádr neobsahuje dutinu.
+	Most cells one chip takes.	Nejvíce buněk, které vezme jeden úštěp.
+	Most light bounces a path takes.	Nejvíce odrazů světla na cestu.
+	Most luminance a bounce's light may add per sample, against fireflies; 0 is off	Nejvyšší jas, který světlo odrazu smí přidat na vzorek, proti světluškám; 0 je vypnuto
+	Most luminance the first hit's light may add per sample; 0 is off	Nejvyšší jas, který světlo prvního zásahu smí přidat na vzorek; 0 je vypnuto
+	Most palette slots written with new colours, taken from 255 down among slots no cell uses. 0 maps to the nearest existing slots.	Nejvíce slotů palety zapsaných novými barvami, branými od 255 dolů mezi sloty, které žádná buňka nepoužívá. 0 mapuje na nejbližší existující sloty.
+	Most shape passes; the solver stops sooner when a pass keeps no move. 0 only recolours.	Nejvíce průchodů tvaru; řešič skončí dříve, když průchod neponechá žádný tah. 0 jen přebarvuje.
+	Most shape sweeps; the fit stops sooner when a sweep keeps no move. 0 only recolours.	Nejvíce průběhů tvaru; přizpůsobení skončí dříve, když průběh neponechá žádný tah. 0 jen přebarvuje.
+	Motion	Pohyb
+	Motion previews in the edit view only. Render traces a still scene.	Pohyb se zobrazuje jen v pohledu úprav. Render trasuje statickou scénu.
+	Motion strength	Síla pohybu
+	Move	Přesunout
+	Move shifts the part by these whole cells.	Přesunout posune část o tolik celých buněk.
+	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Přesunout tento pivot tam, kde se část kosti stýká s částí rodiče (MCP set_bone joint), s přichytáváním ze seznamu Kosti
+	Moves	Tahy
+	Mutator	Mutátor
+	My models	Moje modely
+	Nails	Hřebíky
+	Name	Název
+	Name already in use. Choose another name.	Název je již použit. Zvolte jiný.
+	Name of the new object.	Název nového objektu.
+	Name of the object Split makes; empty is <object>_part.	Název objektu, který vytvoří Rozdělit; prázdné je <object>_part.
+	Nearest	Nejbližší
+	Nearest: each cell takes the slot of the shape it is deepest inside. Last: the last listed shape that holds it, so eyes and spots after the body keep their colour.	Nejbližší: každá buňka vezme slot tvaru, ve kterém je nejhlouběji. Poslední: poslední uvedený tvar, který ji obsahuje, takže oči a skvrny po těle si zachovají barvu.
+	Nearest: each surface cell takes the view its normal faces most, blending the two best within Seam degrees of their boundary. Soft: every view that sees the cell, weighted by how much it faces it.	Nejbližší: každá povrchová buňka vezme pohled, ke kterému nejvíc míří její normála, a prolne dva nejlepší v rozsahu Šev stupňů od jejich hranice. Měkký: každý pohled, který buňku vidí, vážený tím, jak moc k ní míří.
+	Needle	Jehla
+	Needle clump size in cells	Velikost trsu jehlic v buňkách
+	Needs review	Vyžaduje kontrolu
+	New	Nový
+	New Object	Nový objekt
+	New clip	Nový klip
+	New object	Nový objekt
+	New skin	Nová kůže
+	New slots	Nové sloty
+	Nishita single-scatter sky (Rayleigh and Mie), lit by the sun's colour and direction. Off: a flat horizon gradient.	Obloha Nishita s jednoduchým rozptylem (Rayleigh a Mie), osvětlená barvou a směrem slunce. Vyp.: plochý přechod obzoru.
+	No Recent Files	Žádné nedávné soubory
+	No VOX models in the selected folder.	Ve vybrané složce nejsou žádné modely VOX.
+	No animation clips in this document.	V tomto dokumentu nejsou žádné animační klipy.
+	No face UVs	Žádné UV stěn
+	No library folder available	Není dostupná žádná složka knihovny
+	No markers.	Žádné značky.
+	No matching models. Clear the search or filters.	Žádné odpovídající modely. Vymažte hledání nebo filtry.
+	No presets file	Žádný soubor předvoleb
+	No reference	Bez reference
+	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Žádné odebrání nenechá buňku tenčí než tolik buněk (její nejkratší úsek podél x, y nebo z), pokud už taková nebyla. 1 je vypnuto; 2 drží nohy a ploutve alespoň na dvou buňkách.
+	No snap	Bez přichytávání
+	Noise	Šum
+	Noise feature size in cells	Velikost prvků šumu v buňkách
+	Noise layers	Vrstvy šumu
+	Noise patch size in cells.	Velikost skvrn šumu v buňkách.
+	Noise seed.	Semínko šumu.
+	Noise threshold	Práh šumu
+	Noise value a cell must reach	Hodnota šumu, které musí buňka dosáhnout
+	None	Žádné
+	Normal	Normální
+	Normal limit	Limit normály
+	Number of splinters.	Počet třísek.
+	Object	Objekt
+	Objects	Objekty
+	Occlusion	Okluze
+	Occlusion rays per cell face; more is smoother and slower.	Paprsky okluze na stěnu buňky; více je hladší a pomalejší.
+	Octaves	Oktávy
+	Off	Vyp.
+	Off shows the source exactly	Vypnuto ukazuje přesně zdroj
+	Off turns the file's Y-up (glTF and most OBJ) to Z-up; on keeps its axes.	Vypnuto otočí Y nahoru souboru (glTF a většina OBJ) na Z nahoru; zapnuto zachová jeho osy.
+	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Vyp.: ostatní viditelné objekty v pohledech zakrývají a skrývají se, ale nikdy se nemění. Zap.: aktivní objekt se přizpůsobí sám.
+	Offset	Posun
+	Offset of each row from the next	Posun každé řady vůči další
+	On: bounce light and sample emissive faces. Off: sun and sky only.	Zap.: odrážet světlo a vzorkovat emisní stěny. Vyp.: jen slunce a obloha.
+	One finger draws. Two orbit and pinch. Three pan.	Jeden prst kreslí. Dva otáčejí a přibližují. Tři posouvají.
+	One frame	Jeden snímek
+	One frame's height in pixels	Výška jednoho snímku v pixelech
+	One frame's width in pixels	Šířka jednoho snímku v pixelech
+	One mesh node per object, still sharing one skin, so a game can hide a part.	Jeden uzel sítě na objekt, stále se sdíleným skinem, aby hra mohla část skrýt.
+	One mesh per object	Jedna síť na objekt
+	One part per line: name x y z (a seed cell; more triples for more seeds of the part), name bone=NAME (that bone's pivot), or name marker=NAME. Add | nx ny nz ax ay az for a cutting plane the part keeps the normal's side of.	Jedna část na řádek: name x y z (buňka semínka; další trojice pro další semínka části), name bone=NAME (pivot této kosti) nebo name marker=NAME. Přidejte | nx ny nz ax ay az pro řeznou rovinu, ze které si část ponechá stranu normály.
+	One per line in local cells: x y z radius, or x y z rx ry rz.	Jeden na řádek v lokálních buňkách: x y z radius nebo x y z rx ry rz.
+	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Jeden na řádek, v pořadí: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Pak volitelná slova: sub (měkce jej vyřezat) nebo int (ponechat jen uvnitř), k=N (vyhlazení tohoto tvaru), slot=N (jeho barva; výchozí je aktivní slot), rot=x,y,z (stupně). Celé číslo je střed buňky.
+	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Jeden na řádek: x y z, pak volitelně rx ry roll flatTop noise frequency. Vynechaná hodnota vezme výchozí hodnoty níže.
+	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Jeden bod x y z na řádek, v lokálních buňkách aktivního objektu (nebo světových buňkách se Světem). Mohou se vznášet nad povrchem nebo klesat pod něj: každý vzorek se přichytí k nejbližší povrchové buňce.
+	Only	Jen
+	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Vzor dostanou jen buňky těchto slotů, např. 2. Prázdné je každý slot.
+	Only cells of these slots, such as 3 4. Empty is every slot.	Jen buňky těchto slotů, např. 3 4. Prázdné je každý slot.
+	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Jen buňky se z v tomto pásmu, např. u vodní hladiny. Řasy řídnou od spodku k vršku.
+	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Jen stěny mířící do 60 stupňů od tohoto směru. +Z zapne Shora a −Z Zespodu, jediné stěny mířící tím směrem.
+	Only the shape's outer edges rounded	Zaoblené jen vnější hrany tvaru
+	Op	Op
+	Open	Otevřít
+	Open Image Denoise	Open Image Denoise
+	Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {0}.	Open Image Denoise na dokončeném snímku, řízený albedem a normálou zprůměrovanými přes jeho vzorky (předfiltrovanými s objektivem, Clona nad 0). Zobrazení se na něj přepne po dosažení Vzorků. Načteno z {0}.
+	Open Image Denoise {0} ({1})	Open Image Denoise {0} ({1})
+	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kvalita Open Image Denoise: Rychlá trvá zhruba polovinu času Vysoké s o něco menším detailem, pro pomalý procesor, např. v telefonu (MCP render denoiseQuality)
+	Open Recent	Otevřít nedávné
+	Open a copy as a new document. The original file stays unchanged.	Otevřít kopii jako nový dokument. Původní soubor zůstane beze změny.
+	Open copy	Otevřít kopii
+	Open the full model, including its rig, as an unsaved copy	Otevřít celý model včetně rigu jako neuloženou kopii
+	Open this variation as an unsaved copy that keeps its script and parameters	Otevřít tuto variaci jako neuloženou kopii, která si ponechá skript a parametry
+	Open…	Otevřít…
+	Optimize	Optimalizovat
+	Optimize to views	Optimalizovat podle pohledů
+	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Volitelné: buňka části, která zůstane. Část semínka se od ní nejprve odřízne v nejtenčím krčku mezi nimi, takže jezdec dotýkající se ulity odpadne. Prázdné: bez řezu.
+	Orient	Orientovat
+	Orient to views	Orientovat podle pohledů
+	Origin	Počátek
+	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Počátek x y z a velikost x y z buněk, které lze malovat. Prázdné jsou hranice objektu.
+	Orthographic	Ortografický
+	Out	Ven
+	Out of the wood, toward the part that breaks off.	Ze dřeva, směrem k části, která se odlomí.
+	Outline	Obrys
+	Outline from selection	Obrys z výběru
+	Outline points, one u v pair per line, in order	Body obrysu, jedna dvojice u v na řádek, v pořadí
+	PNG	PNG
+	Paint	Malovat
+	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Malovat obě strany v jednom kroku: nástroj proběhne znovu na druhé straně roviny napříč osou, na vlastním povrchu té strany, se zrcadleným obrázkem. Rovina je střed objektu, pokud V neudává její souřadnici v buňkách (násobek 0.5; buňka c sahá c..c+1, takže 16 prohodí buňky 15 a 16).
+	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Malovat všechny viditelné objekty společně (části rigu se v pohledech navzájem zakrývají) místo jen aktivního.
+	Paint from view	Malovat z pohledu
+	Paint from views	Malovat z pohledů
+	Paint plates	Malovat desky
+	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Malovat paprskově trasovanou okluzi a slunce se stíny do barevného atlasu, jeden texel na stěnu buňky, pro kreslení bez stínování ve hře. Vyžaduje Barevný atlas.
+	Paint voxels with random selected colors	Malovat voxely náhodnými vybranými barvami
+	Paint voxels with selected color	Malovat voxely vybranou barvou
+	Pairs	Dvojice
+	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Dvojice z>do, např. 3>5 4>6: každá buňka slotu 3 se stane 5. 0 jako cíl maže. Dvojice platí naráz, takže 3>4 4>3 prohodí.
+	Palette	Paleta
+	Palette hi	Paleta horní
+	Palette indices mixed over the new face and the splinters.	Indexy palety míchané přes novou stěnu a třísky.
+	Palette indices of the pattern, base to tip	Indexy palety vzoru, od základny ke špičce
+	Palette indices, one picked per piece.	Indexy palety, jeden vybraný na kus.
+	Palette lo	Paleta dolní
+	Palette slot for the cell at the bottom of each gap. 0 keeps its colour.	Slot palety pro buňku na dně každé mezery. 0 ponechá její barvu.
+	Palette slot for the faces a chip or pit uncovers, a slightly darker stone. 0 keeps their colour.	Slot palety pro stěny, které odkryje úštěp nebo jamka, mírně tmavší kámen. 0 ponechá jejich barvu.
+	Palette slot for the outer part of each splinter, often a lighter wood. 0 uses the sapwood.	Slot palety pro vnější část každé třísky, často světlejší dřevo. 0 použije běl.
+	Palette slot for the rim of the new face and the base of rim splinters. 0 keeps the cells' colour.	Slot palety pro lem nové stěny a základnu třísek u okraje. 0 ponechá barvu buněk.
+	Palette slot of nails and knots. 0 lays neither.	Slot palety hřebíků a suků. 0 nepoloží ani jedno.
+	Palette slot of the cell at the bottom of each fissure, a dark brown. 0 keeps its colour.	Slot palety buňky na dně každé pukliny, tmavě hnědá. 0 ponechá její barvu.
+	Palette slot of the cell under each gap, a dark brown. 0 leaves that cell as it is.	Slot palety buňky pod každou mezerou, tmavě hnědá. 0 ponechá tu buňku, jak je.
+	Palette slots of the subtle colour noise; empty adds none.	Sloty palety jemného barevného šumu; prázdné nepřidá žádný.
+	Palette slots the brush may change, such as 3, 4; empty changes every slot	Sloty palety, které smí štětec měnit, např. 3, 4; prázdné mění každý slot
+	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Sloty palety, které mohou barvy získat, např. 3 4 7. Prázdné jsou sloty, které objekt již má.
+	Palette slots the cut and the skin may touch; empty is every slot.	Sloty palety, kterých se smí dotknout řez a kůže; prázdné je každý slot.
+	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Sloty palety, do kterých dopadnou barvy pohledů, nejbližší první, např. 3 4 7. Prázdné vytvoří slot pro každou barvu pohledu.
+	Palettes	Palety
+	Parallel projection in the viewport, the tracer, and saved images.	Rovnoběžná projekce v zobrazení, trasovači a uložených obrázcích.
+	Parametric	Parametrický
+	Parent	Rodič
+	Parity	Parita
+	Parts	Části
+	Passes	Průchody
+	Passes of the majority filter: a surface cell whose slot fewer than Min same of its surface neighbours share takes the slot most of them hold. 0 is off.	Průchody většinového filtru: povrchová buňka, jejíž slot sdílí méně než Min. stejných jejích povrchových sousedů, vezme slot většiny z nich. 0 je vypnuto.
+	Passes: each rounds the outside edges and corners off once more	Průchody: každý ještě jednou zaoblí vnější hrany a rohy
+	Paste	Vložit
+	Paste color	Vložit barvu
+	Patch	Skvrna
+	Patches tried per round	Plochy zkoušené za kolo
+	Path	Dráha
+	Path points in local cells, one per line: x y z, then optional twist (degrees) and scale.	Body dráhy v lokálních buňkách, jeden na řádek: x y z, pak volitelně zkroucení (stupně) a měřítko.
+	Path tracer	Path tracer
+	Path-trace samples per pixel before the frame is done.	Vzorky sledování cest na pixel, než je snímek hotový.
+	Pattern	Vzor
+	Pebble	Oblázek
+	Period	Perioda
+	Perlin	Perlin
+	Phase	Fáze
+	Pick a bone in the Bones tree.	Vyberte kost ve stromu Kosti.
+	Pick emissive faces by power for direct light	Vybírat emisní stěny podle výkonu pro přímé světlo
+	Piece kinds to mix.	Druhy kusů k míchání.
+	Piece size [min, max] in cells, 1..=16, or one number.	Velikost kusu [min, max] v buňkách, 1..=16, nebo jedno číslo.
+	Pieces	Kusy
+	Pieces fall from the top of the box and rest on what is below.	Kusy padají z vrchu kvádru a spočinou na tom, co je pod nimi.
+	Pit depth	Hloubka jamek
+	Pits	Jamky
+	Pivot	Pivot
+	Pivot at joint	Pivot v kloubu
+	Pixel art	Pixel art
+	Pixelate	Pixelizovat
+	Pixelate views	Pixelizovat pohledy
+	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Pixely uvnitř okraje každé siluety, ze kterých se čtou barvy, aby vyhlazené pozadí nikdy nedopadlo na model.
+	Pixels kept clear inside each frame's edge	Pixely ponechané volné uvnitř okraje každého snímku
+	Pixels near the key colour are background.	Pixely blízké klíčové barvě jsou pozadí.
+	Pixels with alpha below 128 are background.	Pixely s alfou pod 128 jsou pozadí.
+	Place joints	Umístit klouby
+	Placement turn	Otočení umístění
+	Plane	Rovina
+	Planks	Prkna
+	Plant	Rostlina
+	Plate length range in cells along the grain.	Rozsah délky desek v buňkách podél vláken.
+	Plate slots	Sloty desek
+	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Sloty desek, několik tónů kůry; každá deska vezme jeden, takže tón se mění deska po desce, ne v pruzích. Prázdné je aktivní slot.
+	Plate width range in cells around the wood, or across a flat plate such as a deck.	Rozsah šířky desek v buňkách kolem dřeva nebo napříč plochou deskou, např. palubou.
+	Plates in the band.	Desky v pásu.
+	Plates per ring from the centre out, such as 5 9.	Desky na prstenec od středu ven, např. 5 9.
+	Point	Bod
+	Point at selection	Bod u výběru
+	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Bod: střed vršku výběru. Kvádr: kolizní kvádr přes výběr. Konektor: spojovací konec ve středu výběru.
+	Points	Body
+	Polygon	Mnohoúhelník
+	Polyline	Lomená čára
+	Pose	Póza
+	Position	Pozice
+	Power	Výkon
+	Power-weighted NEE	NEE vážené výkonem
+	Prefix	Prefix
+	Preview failed	Náhled selhal
+	Preview failed.	Náhled selhal.
+	Preview light	Světlo náhledu
+	Preview the cells this changes before applying it	Zobrazit náhled buněk, které se změní, před použitím
+	Preview variations before opening or inserting	Zobrazit náhled variací před otevřením nebo vložením
+	Prism	Hranol
+	Probabilistic	Pravděpodobnostní
+	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Pravděpodobnostní sklo láme a odráží podle Fresnela; Absorpce je zabarvený přímý paprsek.
+	Profile	Profil
+	Project	Projekt
+	Protect	Ochrana
+	Pull the cells under the press along the drag, in the view plane	Táhnout buňky pod stiskem podél tažení, v rovině pohledu
+	Push the surface in (dig) along the drag	Vtlačit povrch dovnitř (kopat) podél tažení
+	Push the surface out along the drag	Vytlačit povrch ven podél tažení
+	Put every bone's pivot where its bound part meets its parent's part (MCP place_joints): the overlap, the contact faces, or the nearest band	Umístit pivot každé kosti tam, kde se svázaná část stýká s částí rodiče (MCP place_joints): v překryvu, na stykových stěnách nebo v nejbližším pásu
+	Put the plane just past the far side, so the copy touches	Umístit rovinu těsně za odvrácenou stranu, aby se kopie dotýkala
+	Put the sheet and the measured crops into the Carve from views rows (front, left, top), which Fit to views shares.	Vložit arch a změřené výřezy do řádků Vyřezat z pohledů (zepředu, vlevo, shora), které sdílí Přizpůsobit pohledům.
+	Pyramid	Jehlan
+	Quality	Kvalita
+	Quit	Ukončit
+	Quit Froxel	Ukončit Froxel
+	RIS samples	Vzorky RIS
+	Radial relief	Radiální reliéf
+	Radii	Poloměry
+	Radius	Poloměr
+	Radius of the ball of neighbours counted around each cell; larger finds broader hollows.	Poloměr koule sousedů počítaných kolem každé buňky; větší najde širší prohlubně.
+	Ragged	Roztřepený
+	Raggedness	Roztřepenost
+	Raise columns on object	Vyzdvihnout sloupce na objektu
+	Raise columns on selection	Vyzdvihnout sloupce na výběru
+	Random	Náhodný
+	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Náhodná změna hloubky a polohy každé prohlubně, ze Semínka. 0 ponechá pravidelnost.
+	Random change of each brick's height	Náhodná změna výšky každé cihly
+	Random seed	Náhodné semínko
+	Random tilt of each brick, in degrees	Náhodný náklon každé cihly, ve stupních
+	Range	Rozsah
+	Reach	Dosah
+	Reach of the occlusion in cells beyond the four that touch a corner.	Dosah okluze v buňkách za čtyřmi, které se dotýkají rohu.
+	Recent	Nedávné
+	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Prohlubně rovnoměrně kolem osy. Čtvercový dřík o straně s má dokola 4 (s - 1) povrchových buněk, takže 2 (s - 1) kanelur střídá kaneluru a hřbet.
+	Recolor	Přebarvit
+	Recolor to the active palette slot	Přebarvit na aktivní slot palety
+	Recolour the surface instead of adding a layer on it.	Přebarvit povrch místo přidání vrstvy na něj.
+	Recover	Obnovit
+	Recover unsaved work	Obnovit neuloženou práci
+	Rectangle	Obdélník
+	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Obdélníky k zahození, např. jezdec: x y width height na řádek, v pixelech obrázku jako Výřez (MCP erase).
+	Redo	Znovu
+	Reduce palette	Redukce palety
+	Reference	Reference
+	Reference…	Reference…
+	Refresh	Obnovit
+	Regenerate	Znovu vygenerovat
+	Regions	Oblasti
+	Relief	Reliéf
+	Remove	Odebrat
+	Remove a solid cell with at most this many solid neighbours; -1 never removes	Odebrat plnou buňku s nejvýše tolika plnými sousedy; -1 nikdy neodebere
+	Remove a solid cell with at most this many solid neighbours; -1 never removes.	Odebrat plnou buňku s nejvýše tolika plnými sousedy; -1 nikdy neodebere.
+	Remove all	Odebrat vše
+	Remove at	Odebrat v
+	Remove from favorites	Odebrat z oblíbených
+	Remove small	Odebrat malé
+	Remove small erases every part with fewer cells: floaters, foam bits.	Odebrat malé vymaže každou část s menším počtem buněk: plovoucí kousky, kousky pěny.
+	Remove stack	Odebrat zásobník
+	Remove stray voxels	Odebrat zbloudilé voxely
+	Remove the emptied object afterwards (a part named like it keeps it).	Poté odebrat vyprázdněný objekt (část pojmenovaná stejně jej zachová).
+	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Odebrat plné buňky, které tažení pokryje, místo vyplnění: šikmý řez podél uzavřeného nebo zakřiveného obrysu. Palety, Vzor, Perioda, Režim a Semínko se neuplatní.
+	Remove this marker (MCP remove_marker).	Odebrat tuto značku (MCP remove_marker).
+	Render	Render
+	Render frame	Renderovat snímek
+	Replace	Nahradit
+	Replace manifest	Nahradit manifest
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Nahradit zapíše každou buňku; Prázdné přidá jen do prázdných buněk; Malovat přebarví plné buňky, pro promítnutí textury na tvar.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Nahradit zapíše každou buňku; Prázdné přidá jen do prázdných buněk; Malovat přebarví plné buňky.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Nahradit zapíše každou buňku; Prázdné přidá jen do prázdných buněk; Malovat přebarví plné buňky; Průnik vymaže plné buňky mimo prolnutí.
+	Replace, fill only empty cells, or paint solid ones	Nahradit, vyplnit jen prázdné buňky, nebo malovat plné
+	Reset	Obnovit výchozí
+	Reset bone	Obnovit kost
+	Rest	Klid
+	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Klid je uložený úhel, ve kterém části sedí: kreslené, upravované a exportované natočené, buňky naplocho na vlastní mřížce.
+	Rest pose	Klidová póza
+	Restore the script's default parameters	Obnovit výchozí parametry skriptu
+	Review {0} notes	Zkontrolovat poznámky ({0})
+	Ribs	Žebra
+	Right	Vpravo
+	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Tažení pravým tlačítkem otáčí pohled, kolečko přibližuje, tažení levým upravuje aktivním nástrojem. Režim Render scénu vykreslí sledováním paprsků.
+	Rim	Lem
+	Rim bias	Důraz na lem
+	Rim width in cells along the surface at the dome's edge; 0 for none.	Šířka lemu v buňkách podél povrchu na okraji kopule; 0 pro žádný.
+	Ring length in cells.	Délka prstence v buňkách.
+	Rings	Prstence
+	Rings along the length, stripes around it, or random cells.	Prstence podél délky, pruhy kolem ní, nebo náhodné buňky.
+	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Prstence rozdělí každý prstenec na výseče, prostřídané mezi prstenci; Voronoi dá každé buňce nejbližší ze semínek rozložených v prstencích, pro kulatější, nepravidelné desky.
+	Roll	Klopení
+	Root	Kořen
+	Rotate 90°	Otočit o 90°
+	Rotation	Rotace
+	Roughness	Drsnost
+	Round	Kulatý
+	Round ends	Kulaté konce
+	Round joint pivots to cell corners, cell centres, or half cells	Zaokrouhlit pivoty kloubů na rohy buněk, středy buněk nebo poloviny buněk
+	Round weight	Váha zaoblení
+	Rounded box	Zaoblený kvádr
+	Rounded_box	Zaoblený kvádr
+	Rounding	Zaoblení
+	Roundness exponent	Exponent zaoblení
+	Rounds	Kola
+	Row spacing around the body, in cells	Rozestup řad kolem těla, v buňkách
+	Rows	Řady
+	Run	Spustit
+	Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails.	Spustit skript. Vše, co zapíše, je jeden krok zpět, jako MCP batch, a dokument zůstane, jak byl, pokud skript selže.
+	Running {0}… {1} s	Spouštím {0}… {1} s
+	Same seed, same boards.	Stejné semínko, stejná prkna.
+	Same seed, same break.	Stejné semínko, stejný lom.
+	Same seed, same clumps.	Stejné semínko, stejné trsy.
+	Same seed, same columns.	Stejné semínko, stejné sloupce.
+	Same seed, same growth.	Stejné semínko, stejný růst.
+	Same seed, same heap.	Stejné semínko, stejná hromada.
+	Same seed, same joints.	Stejné semínko, stejné spáry.
+	Same seed, same plates.	Stejné semínko, stejné desky.
+	Same seed, same weathering.	Stejné semínko, stejné zvětrání.
+	Samples	Vzorky
+	Samples every pixel takes before it may stop	Vzorky, které každý pixel vezme, než smí skončit
+	Sampling seed: the same seed gives the same noise, frame after frame	Semínko vzorkování: stejné semínko dává stejný šum, snímek po snímku
+	Sapwood	Běl
+	Save	Uložit
+	Save As…	Uložit jako…
+	Save Render	Uložit render
+	Save a new model	Uložit nový model
+	Save changes to {0}?	Uložit změny v {0}?
+	Save copy	Uložit kopii
+	Save model view…	Uložit pohled modelu…
+	Save preview…	Uložit náhled…
+	Save render…	Uložit render…
+	Save the current document before recovering another copy.	Před obnovením jiné kopie uložte aktuální dokument.
+	Save the sheet with the selected metadata format	Uložit arch ve vybraném formátu metadat
+	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Uložit toto otočení jako Klid kosti, aby si část zachovala úhel v souboru i v exportu glTF (MCP set_bone restFromPose)
+	Save to My models	Uložit do Mých modelů
+	Scale	Měřítko
+	Scale across the axis at the origin.	Měřítko napříč osou v počátku.
+	Scale at the end of the length.	Měřítko na konci délky.
+	Scatter	Rozptyl
+	Scatter over object	Rozptýlit po objektu
+	Scatter over selection	Rozptýlit po výběru
+	Scene	Scéna
+	Script	Skript
+	Sculpt	Modelování
+	Seam	Šev
+	Seam size	Velikost švu
+	Seam: degrees around the boundary between two views where they blend; 0 is a hard seam.	Šev: stupně kolem hranice mezi dvěma pohledy, ve kterých se prolínají; 0 je ostrý šev.
+	Seams	Švy
+	Search models or categories	Hledat modely nebo kategorie
+	Second slot	Druhý slot
+	Section across a recess: u round-bottomed, v straight sides, flat a flat floor with sloped sides.	Průřez napříč prohlubní: u se zaobleným dnem, v s rovnými boky, flat s plochým dnem a šikmými boky.
+	Section across the path, in cells	Průřez napříč dráhou, v buňkách
+	Section up from the path, in cells	Průřez nahoru od dráhy, v buňkách
+	Sectors	Výseče
+	Seed	Semínko
+	Seed at selection	Semínko u výběru
+	Seed color	Barva semínka
+	Seed of the noise or branching	Semínko šumu nebo větvení
+	Seed of the outline noise and the random pattern.	Semínko šumu obrysu a náhodného vzoru.
+	Seed of the random pattern	Semínko náhodného vzoru
+	Seed of the random pattern.	Semínko náhodného vzoru.
+	Select a bone to pose it.	Vyberte kost pro nastavení její pózy.
+	Select connected cells.	Vybrat souvislé buňky.
+	Select the object and pick the voxels this is about	Vyberte objekt a vyberte voxely, kterých se to týká
+	Select the preview to rotate	Vyberte náhled k otáčení
+	Select voxels by color	Vybrat voxely podle barvy
+	Selection	Výběr
+	Semantic	Sémantický
+	Set	Nastavit
+	Set Bevel in the Export section to preview it here, in the edit view.	Nastavte Zkosení v sekci Export pro jeho náhled zde, v pohledu úprav.
+	Shade	Odstín
+	Shade cavities on object	Stínovat dutiny na objektu
+	Shade cavities on selection	Stínovat dutiny na výběru
+	Shades	Odstíny
+	Shape	Tvar
+	Shape adds and removes cells along the view rays (excess rays cleared, missing ones filled, rough cells tidied); Colour gives every cell a view sees the slot nearest the sheet's colours.	Tvar přidává a odebírá buňky podél paprsků pohledů (přebývající paprsky vyčistí, chybějící vyplní, hrubé buňky uklidí); Barva dá každé buňce, kterou pohled vidí, slot nejbližší barvám archu.
+	Shape at selection	Tvar u výběru
+	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Tvar: vyčistit přebývající paprsky a přidat jednu buňku na chybějící paprsek (dotýkající se těla, uvnitř každého jiného pohledu), ponechanou jen tehdy, když se pohledy shodují lépe. Barva: každá povrchová buňka vezme slot, na kterém se shodnou pohledy, které ji vidí, vážený tím, jak přímo k ní každý míří, vyhlazený do skvrn. Vyřezat: buňka na hraně, kterou dva pohledy malují různě, zmizí, když oba stále zasáhnou tělo za ní a shodují se lépe.
+	Shapes	Tvary
+	Shard	Střep
+	Share of boards with a knot along the middle, with Dark.	Podíl prken se sukem uprostřed, s Tmavé.
+	Share of boards with a nail near each end, with Dark.	Podíl prken s hřebíkem u každého konce, s Tmavé.
+	Share of cushion edges over a drop that a drape hangs from.	Podíl hran polštářů nad srázem, ze kterých visí převis.
+	Share of free cells that grow	Podíl volných buněk, které rostou
+	Share of light that passes through the glass; the rest is its diffuse surface	Podíl světla, které projde sklem; zbytek je jeho difuzní povrch
+	Share of piece boundaries that crack.	Podíl hranic kusů, které prasknou.
+	Share of plates with a crack part way across.	Podíl desek s prasklinou přes část šířky.
+	Share of the dome's radius the central plate spans; 0 for none.	Podíl poloměru kopule, který zabírá středová deska; 0 pro žádnou.
+	Share of the exposed cells the noise recolours.	Podíl odkrytých buněk, které šum přebarví.
+	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Podíl poloměru, který zabírá vnější pás, a jeho desky (0 je jeden nepřerušený pás).
+	Share of top edge cells a strand starts from.	Podíl buněk horních hran, ze kterých začíná pramen.
+	Share of top edges a curtain runs down from.	Podíl horních hran, ze kterých stéká závěs.
+	Sharpness	Ostrost
+	Sharpness: the power of the facing weight; higher is closer to Nearest.	Ostrost: mocnina váhy natočení; vyšší se blíží Nejbližšímu.
+	Sheet	Arch
+	Sheet of files…	Arch souborů…
+	Sheet of variants…	Arch variant…
+	Shell	Skořepina
+	Shell plates	Desky krunýře
+	Shell thickness in cells; 0 is solid	Tloušťka skořepiny v buňkách; 0 je plné
+	Shortest and longest brick, in cells	Nejkratší a nejdelší cihla, v buňkách
+	Show	Zobrazit
+	Show All	Zobrazit vše
+	Show the tree	Zobrazit strom
+	Shuffles the order rays are visited in; the same seed gives the same result.	Zamíchá pořadí, v jakém se paprsky procházejí; stejné semínko dává stejný výsledek.
+	Side	Bok
+	Sides	Strany
+	Sides of the prism's polygon	Strany mnohoúhelníku hranolu
+	Size	Velikost
+	Size: cells along the longest axis. Voxel: metres per cell, so the mesh keeps its real size (0.08 for 0.08 m voxels). Scale: cells per file unit.	Velikost: buňky podél nejdelší osy. Voxel: metrů na buňku, takže síť si zachová skutečnou velikost (0.08 pro voxely 0.08 m). Měřítko: buňky na jednotku souboru.
+	Skin	Kůže
+	Sky	Obloha
+	Sky intensity.	Intenzita oblohy.
+	Slope	Sklon
+	Slot	Slot
+	Slot at the noise peak	Slot na vrcholu šumu
+	Slot just above the threshold	Slot těsně nad prahem
+	Slot of the columns, usually the stone. 0 is the active slot.	Slot sloupců, obvykle kámen. 0 je aktivní slot.
+	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Slot tmavého nitra viditelného v mezerách mezi trsy. 0 je první z palet.
+	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Slot linií mezi prohlubněmi (žebra kopule, lišty sloupu), jejich šířka pro klíny a buňky, o které je vyzdvihnout. Slot 0 je ponechá.
+	Slots	Sloty
+	Slots both passes leave alone, such as the eyes.	Sloty, kterých se oba průchody nedotknou, např. oči.
+	Slots laid out by the pattern; empty is the active slot.	Sloty rozložené vzorem; prázdné je aktivní slot.
+	Slots never written even if they are crown slots. Any slot outside Palettes, Core, and From (the wood) is kept already.	Sloty, které se nikdy nezapíší, i když jsou sloty koruny. Každý slot mimo Palety, Jádro a Od (dřevo) je již zachován.
+	Slots of the existing crown, the leaves.	Sloty stávající koruny, listí.
+	Slots or #rrggbb colours to snap to, such as 3 4 #e8822a.	Sloty nebo barvy #rrggbb k přichycení, např. 3 4 #e8822a.
+	Slots per kind, such as 3 4 5: each plate picks one by Seed. Empty ring slots paint the active slot; empty central and band take the ring's, an empty rim the band's.	Sloty pro každý druh, např. 3 4 5: každá deska vybere jeden podle Semínka. Prázdné sloty prstenců malují aktivním slotem; prázdný středový a pás vezmou sloty prstence, prázdný lem sloty pásu.
+	Slots that may be repainted, such as 3 4. Empty is every slot.	Sloty, které lze přemalovat, např. 3 4. Prázdné je každý slot.
+	Slots that may be repainted, such as 3 4; other cells keep theirs. Empty is every slot.	Sloty, které lze přemalovat, např. 3 4; ostatní buňky si ponechají své. Prázdné je každý slot.
+	Slots that may change, such as 3 4; others keep theirs. Empty is every slot.	Sloty, které se smí změnit, např. 3 4; ostatní si ponechají své. Prázdné je každý slot.
+	Slots the skin never covers	Sloty, které kůže nikdy nepokryje
+	Slots to ignore, such as moss, vines, and rope.	Sloty k ignorování, např. mech, liány a lana.
+	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Sloty, jejichž buňky se nikdy neodeberou ani nepřebarví, např. ručně nastavené oči 9 10.
+	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Sloty, jejichž buňky přizpůsobení nikdy neodebere ani nepřebarví, např. ručně nastavené oči 9 10. Stále zakrývají a skrývají se.
+	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Malé výrazné barvy (oči, ústa) dostanou vlastní slot, místo aby splynuly ve velkém shluku.
+	Small distinct colours (eyes, a mouth) keep a slot of their own.	Malé výrazné barvy (oči, ústa) si ponechají vlastní slot.
+	Smooth	Vyhladit
+	Smooth edges	Hladké hrany
+	Smooth follows a curve through the points, as a smooth tube does.	Vyhlazení vede křivku přes body, jako hladká trubka.
+	Smooth k	Vyhlazení k
+	Smooth object	Vyhladit objekt
+	Smooth passes a closed curve through the points; off joins them with straight runs.	Vyhlazení vede uzavřenou křivku přes body; vypnuto je spojí rovnými úseky.
+	Smooth passes a curve through the points; off joins them straight.	Vyhlazení vede křivku přes body; vypnuto je spojí rovně.
+	Smooth passes a curve through the points; off joins them with straight runs.	Vyhlazení vede křivku přes body; vypnuto je spojí rovnými úseky.
+	Smooth passes over the hull.	Průchody vyhlazení obálky.
+	Smooth selection	Vyhladit výběr
+	Smooth weight	Váha vyhlazení
+	Snap	Přichytit
+	Snapshot check	Kontrola snímku stavu
+	Soft	Měkký
+	Solid	Plné
+	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Plné buňky malované pod viditelným povrchem podél každého paprsku; 1 je jen povrch.
+	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Plné vyplní vše, kam nedosáhne zaplavení od okraje kvádru, takže dutá nebo dvoustěnná síť vyjde plná; otevřená síť (díry, švy, otevřený spodek) má nejprve otvory uzavřené u jejich okrajů. Parita je starší hlasování paritou paprsků podél X, Y a Z. Skořepina zapíše jen buňky, kterých se povrch dotýká.
+	Source	Zdroj
+	Spacing	Rozestup
+	Splinter length [min, max] in cells, 1..=64.	Délka třísky [min, max] v buňkách, 1..=64.
+	Splinter radius at its base.	Poloměr třísky u základny.
+	Splinters	Třísky
+	Split	Rozdělit
+	Split object	Rozdělit objekt
+	Split parts	Rozdělit na části
+	Sprite Studio	Sprite Studio
+	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: vykreslit model ze 4, 8 nebo 16 směrů do sprite sheetu
+	Sprite Studio…	Sprite Studio…
+	Sprites	Sprity
+	Square	Čtverec
+	Stack on	Skládat na
+	Stagger	Prostřídání
+	Start	Začátek
+	Starter	Startovní
+	Statistics	Statistiky
+	Step	Krok
+	Steps	Kroky
+	Stochastic Sampling GI	Stochastické vzorkování GI
+	Stone width range in cells: column width, block length, or crack piece size.	Rozsah šířky kamenů v buňkách: šířka sloupce, délka bloku nebo velikost kusu praskliny.
+	Stop each pixel once its noise is under the threshold	Zastavit každý pixel, jakmile jeho šum klesne pod práh
+	Stops early when a pass changes nothing	Skončí dříve, když průchod nic nezmění
+	Store a linear COLOR_0 on each vertex instead of the palette texture.	Uložit lineární COLOR_0 na každý vrchol místo textury palety.
+	Straight	Rovný
+	Straight spans between the points instead of a smooth curve	Rovné úseky mezi body místo hladké křivky
+	Strand	Pramen
+	Strand length range in cells.	Rozsah délky pramenů v buňkách.
+	Strand {0}	Pramen {0}
+	Strand {0} of {1}	Pramen {0} z {1}
+	Strands	Prameny
+	Strength	Síla
+	Strength of the baked ambient light.	Síla zapečeného okolního světla.
+	Strength of the baked sun.	Síla zapečeného slunce.
+	Stripes	Pruhy
+	Stripes around the tube	Pruhy kolem trubky
+	Stroke	Tah
+	Style	Styl
+	Sun	Slunce
+	Sun colour	Barva slunce
+	Sun direction round up in degrees	Směr slunce kolem svislice ve stupních
+	Sun disc size in degrees	Velikost slunečního disku ve stupních
+	Sun energy	Energie slunce
+	Sun from Light	Slunce ze Světla
+	Sun height above the horizon in degrees	Výška slunce nad obzorem ve stupních
+	Sun intensity.	Intenzita slunce.
+	Sun softness	Měkkost slunce
+	Surface roughness; 0 is a mirror	Drsnost povrchu; 0 je zrcadlo
+	Surface stroke	Tah po povrchu
+	Sway	Houpání
+	Sway and bob of palette slots with motion, in the edit view only	Houpání a pohupování slotů palety s pohybem, jen v pohledu úprav
+	Sweep	Tažení
+	Sweeps	Průběhy
+	Symmetric	Symetrický
+	Symmetry	Symetrie
+	System Language	Jazyk systému
+	TEXCOORD_0 steps for a face-by-face twinkle shader	Kroky TEXCOORD_0 pro shader třpytu stěnu po stěně
+	Take	Vzít
+	Take the sun and ambient light of a lighting preset, such as old_pond.	Vzít slunce a okolní světlo z předvolby osvětlení, např. old_pond.
+	Tap a voxel, or tap here to cancel	Klepněte na voxel, nebo sem pro zrušení
+	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Klepnutí: vyp., Rychlá, Vysoká (kvalita Open Image Denoise); Rychlá trvá zhruba polovinu času
+	Taper	Zúžení
+	Target	Cíl
+	Temporal smooth	Časové vyhlazení
+	Texture	Textura
+	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textura: textura základní barvy krát její faktor krát barvy vrcholů, v nejbližším bodě povrchu. Vrchol: jen barvy vrcholů.
+	That name is taken. Choose another name.	Tento název je obsazen. Zvolte jiný.
+	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Verze z Mac App Store běží v sandboxu: nástroje MCP dosáhnou jen na soubory otevřené nebo uložené zde a složky, ke kterým udělíte přístup. Udělený přístup ke složce trvá i po novém spuštění.
+	The PNG of this view. Several views can be crops of one sheet.	PNG tohoto pohledu. Několik pohledů může být výřezy jednoho archu.
+	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG k malování: vzor nebo výřez otočného archu. Pixely pozadí ponechají povrch nedotčený.
+	The active palette slot	Aktivní slot palety
+	The axis across it, the two other coordinates in x, y, z order. Off: the middle of the solid.	Osa napříč, další dvě souřadnice v pořadí x, y, z. Vyp.: střed tělesa.
+	The axis the bend, taper, or twist runs along.	Osa, podél které probíhá ohyb, zúžení nebo zkroucení.
+	The axis the recesses repeat round.	Osa, kolem které se prohlubně opakují.
+	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Kvádr x y z v buňkách; 0 se řídí proporcemi pohledů, takže 0 20 0 je tvor dlouhý 20 buněk.
+	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Kvádr x y z v buňkách; každý pohled se na něj roztáhne. Prázdné vezme pohledy podle Buňky / px.
+	The brush's shape	Tvar štětce
+	The centre of the part to scale, in local cells. With a selection, its centre is used.	Střed části ke škálování, v lokálních buňkách. S výběrem se použije jeho střed.
+	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Uzavřený obrys půdorysu v lokálních buňkách, jeden bod na řádek: x y. Každá plná buňka mimo povrch zmizí, např. boky trupu zužující se ke kýlu.
+	The concept PNG: a turnaround sheet or one view.	Koncept PNG: otočný arch nebo jeden pohled.
+	The convex outline of the selected cells in the plane, and their depth range.	Konvexní obrys vybraných buněk v rovině a rozsah jejich hloubky.
+	The cube side in cells.	Strana kostky v buňkách.
+	The end the point or crown is at	Konec, na kterém je špička nebo koruna
+	The ends of the axis left without a cap	Konce osy ponechané bez víčka
+	The face's outward direction. The face is found in the cells, so a swept, curved wall works.	Směr stěny ven. Stěna se hledá v buňkách, takže tažená, zakřivená stěna funguje.
+	The fast lit raster of the viewport, from this camera angle	Rychlý osvětlený rastr zobrazení, z tohoto úhlu kamery
+	The first column's yaw; −90 is face-on for a model facing −Y	Natočení prvního sloupce; −90 je čelní pohled pro model mířící k −Y
+	The flow the rows run along	Tok, podél kterého řady vedou
+	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Herní kamera: z frog-world, ortografická, natočení -135, sklon 32, pokud Předvolby kamer… nebo camera_presets.json uživatele nepředefinují game; otočená o Otočení umístění (MCP set_view a preview preset game)
+	The image's rectangle in pixels: x y width height. Empty is the whole image.	Obdélník obrázku v pixelech: x y width height. Prázdné je celý obrázek.
+	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Největší snímek vyplní svůj rámec mínus okraj; vypnuto, pevný počet pixelů na voxel
+	The leaves' slot	Slot listí
+	The length of a tooth along a step, in cells.	Délka zubu podél stupně, v buňkách.
+	The map's range spans the box along the view.	Rozsah mapy pokrývá kvádr podél pohledu.
+	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Název značky, např. ledge_top_4m; značka stejného názvu se nahradí. Uzel glTF jej převezme.
+	The most the surface moves, in cells	Největší posun povrchu, v buňkách
+	The most the surface moves, in cells.	Největší posun povrchu, v buňkách.
+	The needles' slot	Slot jehlic
+	The outline's plane; it is extruded along the other axis	Rovina obrysu; vysune se podél druhé osy
+	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Obrázek k položení na povrch: oko, ústa, kresba. Pixely pozadí ponechají povrch nedotčený.
+	The plane's cell edge on this axis	Hrana buňky roviny na této ose
+	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Souřadnice roviny podél osy v buňkách; prázdné je střed hranic objektu.
+	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Souřadnice roviny podél osy v lokálních buňkách, násobek 0.5; prázdné je střed hranic objektu.
+	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Bod kvádru sítě umístěný na Pozici: dolní roh, střed, nebo střed spodku.
+	The preview is still loading.	Náhled se stále načítá.
+	The preview pose as it is in the editor	Náhledová póza, jak je v editoru
+	The same seed gives the same voxels	Stejné semínko dává stejné voxely
+	The scene changed since this check. Check again.	Scéna se od této kontroly změnila. Zkontrolujte znovu.
+	The seam slot, or Groove to cut the seams Seam depth cells deep.	Slot švu, nebo Drážka pro vyříznutí švů do hloubky Hloubka švu buněk.
+	The selection's centre.	Střed výběru.
+	The shape generated inside the box	Tvar generovaný uvnitř kvádru
+	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Tvar vepsaný do kvádru výběru. Aktivní objekt si ponechá buňky uvnitř, tak jak jsou, a ztratí zbytek.
+	The shape's long axis	Dlouhá osa tvaru
+	The share of a cube's cells that makes it solid.	Podíl buněk kostky, který ji činí plnou.
+	The share of teeth flipped from the alternating pattern.	Podíl zubů převrácených oproti střídavému vzoru.
+	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Strana, ze které se obrázek dívá, pro model mířící k −Y: Shora se dívá dolů se spodkem obrázku k −Y; Vlevo (bok) se dívá z +X s předkem modelu na levé straně obrázku.
+	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Strana, ze které se pohled dívá, pro model mířící k −Y: Vlevo (bok) se dívá z +X s předkem modelu na levé straně obrázku.
+	The skin's palette slot; 0 is the active slot.	Slot palety kůže; 0 je aktivní slot.
+	The skin's thickness inward from the surface, in cells.	Tloušťka kůže dovnitř od povrchu, v buňkách.
+	The slot foliage grows from	Slot, ze kterého listí roste
+	The slot's material in Render mode and the tracers	Materiál slotu v režimu Render a trasovačích
+	The slots colours quantise into, such as 3 4 7.	Sloty, do kterých se barvy kvantizují, např. 3 4 7.
+	The sprite build stopped unexpectedly.	Sestavení spritů se nečekaně zastavilo.
+	The sun disc's half angle in degrees; 0 is a hard shadow.	Poloviční úhel slunečního disku ve stupních; 0 je ostrý stín.
+	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Tolerance: žádný kvádr neobsahuje prázdný blok této šířky v každé ose, takže podpalubí, poklop nebo díra alespoň této šířky zůstane otevřená. Větší znamená méně kvádrů a více vyplněného prázdného objemu; 1 nevyplní nic.
+	The top layer of the boards. Off: the top of the selection's box, or of the object.	Vrchní vrstva prken. Vyp.: vršek kvádru výběru, nebo objektu.
+	The view changed. A new frame starts once it holds still.	Pohled se změnil. Nový snímek začne, až se ustálí.
+	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Obdélník pohledu v konceptu, v pixelech: x y width height. Prázdné je celý obrázek.
+	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Obdélník pohledu v obrázku, v pixelech: x y width height. Prázdné je celý obrázek.
+	The way the boards run.	Směr, kterým prkna vedou.
+	The way the cells curl, across the axis.	Směr, kterým se buňky stáčejí, napříč osou.
+	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Směr vláken: osa středem dřeva, nebo body trubky či tažení, které jej vytvořily, aby desky sledovaly jeho ohyb.
+	The way the joining end faces.	Směr, kterým míří spojovací konec.
+	The way the wedge's slope climbs	Směr, kterým stoupá sklon klínu
+	The window's active tool	Aktivní nástroj okna
+	The wood's path in local cells, one point per line: x y z (a tube's radius or a sweep's twist and scale after them are ignored).	Dráha dřeva v lokálních buňkách, jeden bod na řádek: x y z (poloměr trubky nebo zkroucení a měřítko tažení za nimi se ignorují).
+	Thicken (above 0) or thin (below 0) the whole blended form, in cells.	Zesílit (nad 0) nebo ztenčit (pod 0) celý prolnutý tvar, v buňkách.
+	Thickness	Tloušťka
+	Thickness over width; 1 is round	Tloušťka ku šířce; 1 je kulatý
+	Thin	Tenké
+	Thinner parts keep their cells	Tenčí části si ponechají buňky
+	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Tento froxel je sestaven bez funkce clip (cargo build --release --features clip-metal).
+	This model has no parameters.	Tento model nemá parametry.
+	This model has no script.	Tento model nemá skript.
+	This object carries a script. It runs when you regenerate.	Tento objekt nese skript. Spustí se při novém vygenerování.
+	Threshold	Práh
+	Through the solid	Skrz hmotu
+	Tiers	Patra
+	Tiers of needles	Patra jehlic
+	Tilt	Náklon
+	Time	Čas
+	Tip slot	Slot špičky
+	To	Do
+	To bones	Ke kostem
+	Tolerance	Tolerance
+	Tolerance: RGB distance from the key colour that still counts as background.	Tolerance: vzdálenost RGB od klíčové barvy, která se ještě počítá jako pozadí.
+	Tolerance: cells in front of a depth surface that stay.	Tolerance: buňky před hloubkovým povrchem, které zůstanou.
+	Tone the floor cells in the middle of each recess. Slot 0 makes a darker shade of each cell's own slot.	Zabarvit buňky dna uprostřed každé prohlubně. Slot 0 vytvoří tmavší odstín vlastního slotu každé buňky.
+	Tone the slope cells by the ridges. Slot 0 makes a lighter shade of each cell's own slot.	Zabarvit buňky svahů u hřbetů. Slot 0 vytvoří světlejší odstín vlastního slotu každé buňky.
+	Tool	Nástroj
+	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Nástroje upravují část v póze tam, kde je kreslena; její buňky zůstávají na vlastní mřížce.
+	Top	Shora
+	Torus	Torus
+	Touching	Dotýkající se
+	Toward	Směrem k
+	Trace a new frame of the view as it is now, without waiting for it to hold still	Trasovat nový snímek pohledu v aktuálním stavu, bez čekání na ustálení
+	Transparency	Průhlednost
+	Transparent	Průhledné
+	Transparent pixels if the crop has any, else the commonest colour of the image border.	Průhledné pixely, pokud je výřez má, jinak nejčastější barva okraje obrázku.
+	Tree	Strom
+	Trim	Oříznout
+	Trim object	Oříznout objekt
+	Trim selection	Oříznout výběr
+	Trunk	Kmen
+	Trunk thickness	Tloušťka kmene
+	Tube	Trubka
+	Tube radius in cells; 0.5 is one cell thick	Poloměr trubky v buňkách; 0.5 je tloušťka jedné buňky
+	Tube thickness as a share of the radius	Tloušťka trubky jako podíl poloměru
+	Turn	Otočení
+	Turn 90°	Otočit o 90°
+	Turn bricks toward the surface	Natáčet cihly k povrchu
+	Turns	Otáčky
+	Turns along the axis	Otáčky podél osy
+	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Pootočí vzor, ve stupních: pro kanelury podíl délky obrysu, pro klíny úhel. 0 umístí hřbet nebo žebro na 0.
+	Twist	Zkroucení
+	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Zadejte #rrggbb nebo #rrggbbaa a stiskněte Return: MCP set_palette color na aktivním slotu.
+	U	U
+	Undo	Zpět
+	Untitled	Bez názvu
+	Up	Nahoru
+	Up from the path.	Nahoru od dráhy.
+	Upright	Vzpřímeně
+	Use active palette slot	Použít aktivní slot palety
+	Use color	Použít barvu
+	Use crops	Použít výřezy
+	Use the top colour for the whole background	Použít horní barvu pro celé pozadí
+	Use this view. Carve needs 2 or 3, or 1 with a depth map.	Použít tento pohled. Vyřezávání potřebuje 2 nebo 3, nebo 1 s hloubkovou mapou.
+	Used	Použité
+	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Použité: sloty, které objekt již používá. Nové: až N nových barev shlukovaných z barev archu, ve volných slotech, s vlastními sloty pro oči a ústa. Sloty: uvedené sloty.
+	Uses the views, crops, and background of Carve from views.	Používá pohledy, výřezy a pozadí z Vyřezat z pohledů.
+	V	V
+	Variation	Variace
+	Vertex	Vrchol
+	Vertex colors	Barvy vrcholů
+	View	Pohled
+	Viewport	Zobrazení
+	Viewport is the window's camera now; Game is the gameplay preset, with the Camera section's Camera presets… and Placement turn; Front, Left, and Top are orthographic views like a turnaround sheet.	Zobrazení je nyní kamera okna; Hra je herní předvolba, s Předvolbami kamer… a Otočením umístění ze sekce Kamera; Zepředu, Vlevo a Shora jsou ortografické pohledy jako v otočném archu.
+	Viewport light	Světlo zobrazení
+	Views	Pohledy
+	Vine slots from the anchor to the tip; give them rising sway in Material. Empty is the active slot.	Sloty lián od úchytu ke špičce; dejte jim v Materiálu rostoucí houpání. Prázdné je aktivní slot.
+	Vines	Liány
+	Volume	Objem
+	Voronoi	Voronoi
+	Voxel	Voxel
+	Voxel size	Velikost voxelu
+	Voxels	Voxely
+	Wait for the sheet to finish	Počkejte na dokončení archu
+	Wall	Stěna
+	Weather	Zvětrávání
+	Weather object	Zvětrat objekt
+	Weather selection	Zvětrat výběr
+	Wedge	Klín
+	Weight and superellipse exponent of the rounding prior. Three axis views cannot see a round head's diagonal corners; cells outside the superellipse inscribed in each cross-section (or outside the Reference) go wherever no silhouette needs them. Weight 0 keeps the box-like hull; exponent 2 is an ellipse, larger is squarer.	Váha a exponent superelipsy předpokladu zaoblení. Tři osové pohledy nevidí diagonální rohy kulaté hlavy; buňky mimo superelipsu vepsanou do každého průřezu (nebo mimo Referenci) jdou tam, kde je žádná silueta nepotřebuje. Váha 0 ponechá hranatou obálku; exponent 2 je elipsa, větší je hranatější.
+	Weight of the neighbours against the views' vote: higher merges colour patches more and drops specks.	Váha sousedů vůči hlasu pohledů: vyšší více slučuje barevné skvrny a zahazuje drobky.
+	Weights	Váhy
+	What the camera sees where it hits no cell; the sky still lights the model	Co kamera vidí tam, kde nezasáhne žádnou buňku; obloha model stále osvětluje
+	Where along the axis it starts, in local cells. Off: the cells' lowest.	Kde podél osy začíná, v lokálních buňkách. Vyp.: nejnižší z buněk.
+	Where aoStrength goes.	Kam jde aoStrength.
+	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Kam dopadne kotva, v buňkách aktivního objektu; s Novým objektem světová pozice nového objektu.
+	Where the pixelated views are written, side by side, 8 pixels a cell.	Kam se zapíší pixelizované pohledy, vedle sebe, 8 pixelů na buňku.
+	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Na kterých stěnách roste. Zespodu bere spodky, např. tmavý spodek koruny stromu.
+	Which neighbours join cells into one part: faces (6), faces and edges (18), or faces, edges, and corners (26).	Kteří sousedé spojují buňky do jedné části: stěny (6), stěny a hrany (18), nebo stěny, hrany a rohy (26).
+	Which pixels of every view are background.	Které pixely každého pohledu jsou pozadí.
+	Which pixels of the concept are background.	Které pixely konceptu jsou pozadí.
+	Which pixels of the image are background.	Které pixely obrázku jsou pozadí.
+	Which pixels of the image are background. Alpha on an opaque image paints every pixel.	Které pixely obrázku jsou pozadí. Alfa na neprůhledném obrázku maluje každý pixel.
+	Which pixels of the sheet are background.	Které pixely archu jsou pozadí.
+	Which views of Carve from views (in their row order) recolour cells; a view turned off here still shapes the object. Turn the side view off when its features would land beside the front view's (a face's eyes).	Které pohledy z Vyřezat z pohledů (v pořadí řádků) přebarvují buňky; pohled zde vypnutý stále tvaruje objekt. Vypněte boční pohled, když by jeho rysy dopadly vedle rysů předního pohledu (oči obličeje).
+	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Které pohledy z Vyřezat z pohledů (v pořadí řádků) hlasují o barvách; pohled zde vypnutý stále tvaruje objekt.
+	Whole multiplier of the emission	Celkový násobitel emise
+	Whole object	Celý objekt
+	Width	Šířka
+	Width across the surface in cells; 1 is a one-cell line.	Šířka napříč povrchem v buňkách; 1 je čára o jedné buňce.
+	Width in cells and depth into the solid.	Šířka v buňkách a hloubka do hmoty.
+	Wildness	Divokost
+	Wind the helix clockwise	Vinout šroubovici po směru hodin
+	Wire thickness as a share of the box	Tloušťka drátu jako podíl kvádru
+	With	S
+	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	S Nejbližším: rozptýlit hranici mezi dvěma sloty přes tolik buněk; 0 ji ponechá ostrou.
+	With masses: how many cells deeper the grooves between lobes go.	S hmotami: o kolik buněk hlouběji jdou drážky mezi laloky.
+	Without pairs: the darker and lighter shade as factors of the slot's colour.	Bez dvojic: tmavší a světlejší odstín jako faktory barvy slotu.
+	World	Svět
+	World cells	Světové buňky
+	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Zapsat každou buňku tahu znovu přes rovinu, aby jeden tah upravil obě strany (MCP mirror u set_voxels a výplní). Rovina je střed aktivního objektu, pokud ji neudává V.
+	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Vypsat dva počty trojúhelníků do rohu Uložit náhled a každé dlaždice kontaktního archu: nesloučenou síť, kterou náhled kreslí, a co zapíše Soubor > Export s volbami panelu Export (sloučení, barevný atlas). Stavový řádek uvádí oba také (MCP preview countsLabel a export)
+	Written with Vertex colors only	Zapisuje se jen s Barvami vrcholů
+	X	X
+	Xy	Xy
+	Xz	Xz
+	Y	Y
+	Your files	Vaše soubory
+	Yz	Yz
+	Z	Z
+	Z bands	Pásma Z
+	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Roviny Z pro vodorovné řezy místo Vrstvy, vzestupně, např. 0 3 8 12. Umístěte jednu na každou palubu a pochozí úroveň.
+	Z up	Z nahoru
+	active slot	aktivní slot
+	all slots	všechny sloty
+	amount	množství
+	and {0} more	a {0} dalších
+	at	v
+	auto	auto
+	band	pás
+	bone	kost
+	bones	kosti
+	both	obojí
+	box	kvádr
+	box {0}..{1} {2}..{3} {4}..{5}	kvádr {0}..{1} {2}..{3} {4}..{5}
+	bridge {0}	most {0}
+	central	středový
+	centre	střed
+	concept.png	concept.png
+	connector	konektor
+	connector {0} {1} {2} → {3} {4} {5}	konektor {0} {1} {2} → {3} {4} {5}
+	count	počet
+	crop x y w h	výřez x y w h
+	depth.png (optional)	depth.png (volitelné)
+	detail.png (optional)	detail.png (volitelné)
+	direction	směr
+	e.g. 11, 12	např. 11, 12
+	edge filter	hranový filtr
+	edge filter: Open Image Denoise was not found	hranový filtr: Open Image Denoise nebyl nalezen
+	empty	prázdné
+	every slot	každý slot
+	eye.png	eye.png
+	fill at	vyplnit v
+	first yaw	první natočení
+	flat	plochý
+	flutes	kanelury
+	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	kanelury: drážky podél sloupu, vázy nebo boku sudu, rozmístěné podél obrysu. klíny: segmenty kopule vyduté mezi vystouplými poledníkovými žebry.
+	from	od
+	from the cells	z buněk
+	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponent, jehož kalibrace nejlépe sedí na obrys siluety.
+	gores	klíny
+	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	key	klíč
+	keys	klíče
+	leaf slots	sloty listí
+	make shades	vytvořit odstíny
+	mask.png	mask.png
+	mesh.glb	mesh.glb
+	no noise	bez šumu
+	no reference	bez reference
+	none	žádné
+	object's slots	sloty objektu
+	object_collider	object_collider
+	off	vyp.
+	origin	počátek
+	padding	okraj
+	passes	průchody
+	pattern.png	pattern.png
+	pitch	rozteč
+	pixelated.png	pixelated.png
+	point	bod
+	point {0} {1} {2}	bod {0} {1} {2}
+	quantize	kvantizovat
+	remove at	odebrat v
+	rim	lem
+	ring: active	prstenec: aktivní
+	round	kulatý
+	sRGB distance under which a colour reuses an existing slot.	Vzdálenost sRGB, pod kterou barva znovu použije existující slot.
+	scale	měřítko
+	script	skript
+	seed	semínko
+	seed 	semínko 
+	size	velikost
+	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot tmavší [světlejší] pro každý slot, oddělené středníky; sloty bez dvojice zůstanou. Prázdné vytvoří odstíny vlastní barvy každého slotu ve volných slotech palety.
+	square	čtverec
+	taper	zúžení
+	texture	textura
+	to	do
+	u v pairs separated by semicolons.	dvojice u v oddělené středníky.
+	use Layer	použít Vrstvu
+	vertex	vrchol
+	view colours	barvy pohledů
+	view.png	view.png
+	views.png	views.png
+	whole rectangle	celý obdélník
+	x takes the values 0, 1/steps .. 1	x nabývá hodnot 0, 1/steps .. 1
+	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z blízko povrchu, v lokálních buňkách aktivního objektu (nebo světových buňkách se Světem): obtisk se vystředí na nejbližší povrchovou buňku.
+	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: horní směr obrázku, položený na povrch v bodě. 0 0 1 drží obličej vzpřímeně.
+	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, jeden kvádr na řádek
+	yz	yz
+	{0} bricks	Cihly: {0}
+	{0} points placed	Umístěné body: {0}
+	{0} strands, {1} boxes	Prameny: {0}, kvádry: {1}
+	{0} voxels	Voxely: {0}
+	{0} voxels · {1} objects	Voxely: {0} · objekty: {1}
+	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · snímky: {2} · {3} px/voxel · pivot {4}, {5}
+	{0} · frame {1} · {2} s · yaw {3}°	{0} · snímek {1} · {2} s · natočení {3}°
+	{0} · {1} min ago	{0} · před {1} min
+	{0} · {1} selected	{0} · vybráno: {1}
+	{0} · {1} triangles	{0} · trojúhelníky: {1}
+	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  (buněk: {1}, v rovině stěny)
+	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  (buněk: {1})
+	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokální jednotky sítě: buňka (x, y, z) sahá x..x+1.
+	⌘-drag moves it. Paste lands on the hovered face.	⌘-tažení jej přesune. Vložení dopadne na stěnu pod kurzorem.

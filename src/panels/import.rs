@@ -10,7 +10,7 @@ use crate::state::{EditorMode, Session};
 pub(super) fn import(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Import mesh");
+        section(ui, tr!("Import mesh"));
         let panel = &mut session.import;
         let mut browse = false;
         egui::Grid::new("import-panel")
@@ -21,15 +21,15 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 ui.horizontal_wrapped(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut panel.path)
-                            .hint_text("mesh.glb")
+                            .hint_text(tr!("mesh.glb"))
                             .desired_width(110.0),
                     );
-                    browse = ui.button("…").on_hover_text("Choose a mesh and import it.").clicked();
+                    browse = ui.button("…").on_hover_text(tr!("Choose a mesh and import it.")).clicked();
                 });
                 ui.end_row();
                 choice_label(ui, "import_mesh", "fit");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Size", "Voxel", "Scale"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Size"), tr!("Voxel"), tr!("Scale")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.fit, index, name);
                     }
                 });
@@ -50,7 +50,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 }
                 ui.end_row();
                 prop_label(ui, "import_mesh", "upAxis");
-                ui.checkbox(&mut panel.z_up, "File is Z-up");
+                ui.checkbox(&mut panel.z_up, tr!("File is Z-up"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "rotation");
                 ui.horizontal_wrapped(|ui| {
@@ -68,28 +68,28 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "import_mesh", "anchor");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Min", "Center", "Bottom"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Min"), tr!("Center"), tr!("Bottom")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.anchor, index, name);
                     }
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "fill");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Solid", "Parity", "Shell"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Solid"), tr!("Parity"), tr!("Shell")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.fill, index, name);
                     }
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "colors");
                 ui.horizontal_wrapped(|ui| {
-                    ui.selectable_value(&mut panel.vertex_only, false, "Texture");
-                    ui.selectable_value(&mut panel.vertex_only, true, "Vertex");
+                    ui.selectable_value(&mut panel.vertex_only, false, tr!("Texture"));
+                    ui.selectable_value(&mut panel.vertex_only, true, tr!("Vertex"));
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "slots");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.slots)
-                        .hint_text("quantize")
+                        .hint_text(tr!("quantize"))
                         .desired_width(120.0),
                 );
                 ui.end_row();
@@ -101,17 +101,17 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "import_mesh", "mode");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Replace", "Empty", "Paint"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Replace"), tr!("Empty"), tr!("Paint")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.mode, index, name);
                     }
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "newObject");
-                ui.checkbox(&mut panel.new_object, "New object");
+                ui.checkbox(&mut panel.new_object, tr!("New object"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "orient");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Off", "Upright", "Views", "Both"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Off"), tr!("Upright"), tr!("Views"), tr!("Both")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.orient, index, name);
                     }
                 });
@@ -122,7 +122,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                     ui.end_row();
                 }
                 prop_label(ui, "import_mesh", "clean");
-                ui.checkbox(&mut panel.clean, "Reduce palette");
+                ui.checkbox(&mut panel.clean, tr!("Reduce palette"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "coverage");
                 ui.horizontal_wrapped(|ui| {
@@ -131,7 +131,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                         panel.coverage,
                         egui::DragValue::new(&mut panel.coverage_share).range(0.0..=1.0).speed(0.01),
                     );
-                    ui.add_enabled(panel.coverage, egui::Checkbox::new(&mut panel.keep_thin, "Keep thin"));
+                    ui.add_enabled(panel.coverage, egui::Checkbox::new(&mut panel.keep_thin, tr!("Keep thin")));
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "minFeature");
@@ -142,8 +142,8 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
             session.import_mesh_dialog();
         }
         if ui
-            .button("Import mesh")
-            .on_hover_text("MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step.")
+            .button(tr!("Import mesh"))
+            .on_hover_text(tr!("MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step."))
             .clicked()
         {
             session.import_from_panel();

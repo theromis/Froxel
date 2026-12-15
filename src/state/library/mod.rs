@@ -93,7 +93,11 @@ impl Asset {
         {
             return false;
         }
-        let text = format!("{} {} {}", self.name, self.category, self.tags).to_lowercase();
+        // The category as shown matches too, so a search in the interface
+        // language finds a built-in category.
+        let shown = crate::i18n::tr(&self.category);
+        let text =
+            format!("{} {} {} {}", self.name, self.category, shown, self.tags).to_lowercase();
         query
             .to_lowercase()
             .split_whitespace()
@@ -103,15 +107,15 @@ impl Asset {
 
 fn starters() -> Vec<Asset> {
     vec![
-        Asset::new("Frog", "Starter", Source::Frog),
+        Asset::new("Frog", tr_mark!("Starter"), Source::Frog),
         Asset::new(
             "Alpine",
-            "Starter",
+            tr_mark!("Starter"),
             Source::Recipe(include_str!("../../../examples/library/Alpine.froxel.json")),
         ),
         Asset::new(
             "Porcini",
-            "Starter",
+            tr_mark!("Starter"),
             Source::Recipe(include_str!(
                 "../../../examples/library/Porcini.froxel.json"
             )),
@@ -144,7 +148,7 @@ fn starters() -> Vec<Asset> {
 }
 
 fn scripted(name: &'static str, text: &'static str) -> Asset {
-    let mut asset = Asset::new(name, "Parametric", Source::Script(name, text));
+    let mut asset = Asset::new(name, tr_mark!("Parametric"), Source::Script(name, text));
     asset.tags = "rhai script procedural".into();
     asset.parametric = true;
     asset
@@ -183,10 +187,10 @@ fn files(root: &Path, category: &str, scripts: bool) -> Result<Vec<Asset>, Strin
 fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
     let manifest = root.join("library.json");
     if !manifest.exists() {
-        return files(root, "Folder", false);
+        return files(root, tr_mark!("Folder"), false);
     }
     if manifest.is_symlink() {
-        return Err("Choose the original catalog folder.".into());
+        return Err(tr!("Choose the original catalog folder.").into());
     }
     let data: Value = serde_json::from_slice(&fs::read(manifest).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
@@ -196,16 +200,16 @@ fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
         let folder = item["folder"].as_str().ok_or("Missing asset folder")?;
         let mut parts = Path::new(folder).components();
         if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() {
-            return Err(format!("Invalid asset folder for {name}"));
+            return Err(trf!("Invalid asset folder for {0}", name));
         }
         let dir = root.join(folder);
         let path = dir.join("model.vox");
         if dir.is_symlink() || path.is_symlink() || !path.is_file() {
-            return Err(format!("Missing or linked model for {name}"));
+            return Err(trf!("Missing or linked model for {0}", name));
         }
         let mut asset = Asset::new(
             name,
-            item["category"].as_str().unwrap_or("Catalog"),
+            item["category"].as_str().unwrap_or(tr_mark!("Catalog")),
             Source::File(path),
         );
         asset.triangles = item["triangles"].as_u64();
@@ -269,7 +273,7 @@ fn model_path(root: &Path, name: &str) -> Result<PathBuf, String> {
         || name.contains(['/', '\\', ':'])
         || name.chars().any(char::is_control)
     {
-        return Err("Choose a model name without a path.".into());
+        return Err(tr!("Choose a model name without a path.").into());
     }
     let path = root.join(format!("{name}.vox"));
     let taken = |entry: fs::DirEntry| {
@@ -281,7 +285,7 @@ fn model_path(root: &Path, name: &str) -> Result<PathBuf, String> {
                 .is_some_and(|stem| stem.to_string_lossy().eq_ignore_ascii_case(name))
     };
     if path.exists() || fs::read_dir(root).is_ok_and(|list| list.flatten().any(taken)) {
-        return Err("That name is taken. Choose another name.".into());
+        return Err(tr!("That name is taken. Choose another name.").into());
     }
     Ok(path)
 }
@@ -293,7 +297,7 @@ fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
 fn save_bytes(root: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
     let path = model_path(root, name)?;
     fs::create_dir_all(root).map_err(|e| e.to_string())?;
-    storage::snapshot(&path, bytes).map_err(|e| format!("Could not write {}: {e}", path.display()))
+    storage::snapshot(&path, bytes).map_err(|e| trf!("Could not write {0}: {1}", path.display(), e))
 }
 
 fn load_favorites(root: &Path) -> std::collections::BTreeSet<String> {

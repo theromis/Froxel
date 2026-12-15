@@ -35,9 +35,9 @@ pub enum MarkerKind {
 impl MarkerKind {
     pub fn name(&self) -> &'static str {
         match self {
-            MarkerKind::Point { .. } => "point",
-            MarkerKind::Box { .. } => "box",
-            MarkerKind::Connector { .. } => "connector",
+            MarkerKind::Point { .. } => tr_mark!("point"),
+            MarkerKind::Box { .. } => tr_mark!("box"),
+            MarkerKind::Connector { .. } => tr_mark!("connector"),
         }
     }
 

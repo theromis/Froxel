@@ -7,7 +7,7 @@
 use egui::{RichText, Slider, Ui};
 
 use super::{note_slider, row, slider_value, DIM};
-use crate::ops::{prop_ui, PropUi};
+use crate::ops::{prop_ui, title_case, PropUi};
 use crate::state::{Session, SliderTarget, UiAction};
 
 /// A toggle for a tool argument in [`Session::op_args`]: a boolean, or an
@@ -21,12 +21,12 @@ pub(super) fn op_toggle(ui: &mut Ui, session: &mut Session, tool: &str, key: &st
         None => current == true,
     };
     let response = ui
-        .toggle_value(&mut on, prop.label)
+        .toggle_value(&mut on, prop.shown_label())
         .on_hover_text(prop.tooltip());
     // ui_click and ui_inspect see it as the argument it sets.
     session.note_ui(
         &format!("op.{}.{}", prop.tool, prop.key),
-        prop.label,
+        prop.shown_label(),
         response.rect,
         UiAction::OpToggle(prop.tool, prop.key),
     );
@@ -58,7 +58,7 @@ pub(super) fn op_choice(
             .chain(
                 prop.items
                     .iter()
-                    .map(|item| (title_case(item), Some(*item))),
+                    .map(|item| (crate::i18n::tr(&title_case(item)).to_owned(), Some(*item))),
             );
         for (label, item) in choices {
             let selected = match item {
@@ -146,20 +146,11 @@ pub(super) fn op_combo(
     }
 }
 
-/// `stripes` as a button label: `Stripes`.
-fn title_case(item: &str) -> String {
-    let mut chars = item.chars();
-    chars
-        .next()
-        .map(|first| first.to_uppercase().chain(chars).collect())
-        .unwrap_or_default()
-}
-
 /// A slider for the argument `target` names (`SliderTarget::schema_prop`):
 /// over its registry range, with its digits (whole steps for an integer).
 pub(super) fn op_slider(ui: &mut Ui, session: &mut Session, target: SliderTarget) {
     let prop = schema_prop(target);
-    slider(ui, session, prop.label, &prop, target);
+    slider(ui, session, prop.shown_label(), &prop, target);
 }
 
 /// [`op_slider`] under another label, for an argument a tool shows more
@@ -192,7 +183,7 @@ fn slider(ui: &mut Ui, session: &mut Session, label: &str, prop: &PropUi, target
     row(ui, |ui| {
         let text = RichText::new(label).small().color(DIM);
         let name = if column {
-            ui.add_sized([96.0, 16.0], egui::Label::new(text))
+            ui.add_sized([96.0, 16.0], egui::Label::new(text).truncate())
         } else {
             ui.add(egui::Label::new(text))
         };
@@ -214,8 +205,21 @@ fn slider(ui: &mut Ui, session: &mut Session, label: &str, prop: &PropUi, target
 /// schema `title`, small and dim, with the hint as its tooltip.
 pub(super) fn prop_label(ui: &mut Ui, tool: &str, key: &str) {
     let prop = prop_ui(tool, key);
-    ui.label(RichText::new(prop.label).small().color(DIM))
+    grid_label(ui, RichText::new(prop.shown_label()).small().color(DIM))
         .on_hover_text(prop.tooltip());
+}
+
+/// The widest a grid row's label gets: a longer one (a translation) ends in
+/// "…", so the row's widget keeps its place in the narrowest Inspector.
+const GRID_LABEL: f32 = 84.0;
+
+/// A grid row's label, cut to [`GRID_LABEL`].
+pub(super) fn grid_label(ui: &mut Ui, text: RichText) -> egui::Response {
+    ui.scope(|ui| {
+        ui.set_max_width(GRID_LABEL);
+        ui.add(egui::Label::new(text).truncate())
+    })
+    .inner
 }
 
 /// A slider over the argument's soft range, with its decimals.
@@ -258,7 +262,8 @@ pub(super) fn prop_drag<N: egui::emath::Numeric>(
 /// the argument it sets.
 pub(super) fn prop_check(ui: &mut Ui, tool: &str, key: &str, value: &mut bool) -> egui::Response {
     let prop = prop_ui(tool, key);
-    ui.checkbox(value, prop.label).on_hover_text(prop.tooltip())
+    ui.checkbox(value, prop.shown_label())
+        .on_hover_text(prop.tooltip())
 }
 
 fn soft_range(prop: &PropUi) -> (f64, f64) {
@@ -281,15 +286,14 @@ pub(super) fn prop_action_checkbox(
     let prop = prop_ui(tool, key);
     let mut shown = on;
     let resp = ui
-        .checkbox(&mut shown, prop.label)
+        .checkbox(&mut shown, prop.shown_label())
         .on_hover_text(prop.tooltip());
-    super::run_action(session, id, prop.label, resp, action);
+    super::run_action(session, id, prop.shown_label(), resp, action);
 }
 
 /// A grid row's label for a panel row that chooses between arguments (or
 /// tools), from `ops::panel::CHOICES`.
 pub(super) fn choice_label(ui: &mut Ui, tool: &str, id: &str) {
     let (label, tooltip) = crate::ops::choice_ui(tool, id);
-    ui.label(RichText::new(label).small().color(DIM))
-        .on_hover_text(tooltip);
+    grid_label(ui, RichText::new(label).small().color(DIM)).on_hover_text(tooltip);
 }

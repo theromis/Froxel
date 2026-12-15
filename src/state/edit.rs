@@ -373,9 +373,9 @@ pub struct IntersectPanel {
 
 /// The shapes of the Intersect section and their MCP methods.
 pub const INTERSECT_SHAPES: [(&str, &str); 3] = [
-    ("Box", "voxel.fill"),
-    ("Ellipsoid", "voxel.ellipsoid"),
-    ("Rounded box", "voxel.rounded"),
+    (tr_mark!("Box"), "voxel.fill"),
+    (tr_mark!("Ellipsoid"), "voxel.ellipsoid"),
+    (tr_mark!("Rounded box"), "voxel.rounded"),
 ];
 
 impl IntersectPanel {

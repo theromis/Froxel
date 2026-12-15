@@ -58,9 +58,9 @@ impl Denoiser {
 
     pub fn label(self) -> &'static str {
         match self {
-            Denoiser::Auto => "Auto",
-            Denoiser::Oidn => "Open Image Denoise",
-            Denoiser::Filter => "Edge filter",
+            Denoiser::Auto => tr!("Auto"),
+            Denoiser::Oidn => tr!("Open Image Denoise"),
+            Denoiser::Filter => tr!("Edge filter"),
         }
     }
 
@@ -97,9 +97,9 @@ impl Quality {
 
     pub fn label(self) -> &'static str {
         match self {
-            Quality::High => "High",
-            Quality::Balanced => "Balanced",
-            Quality::Fast => "Fast",
+            Quality::High => tr!("High"),
+            Quality::Balanced => tr!("Balanced"),
+            Quality::Fast => tr!("Fast"),
         }
     }
 
@@ -185,19 +185,20 @@ pub fn loaded() -> Option<bool> {
 /// The denoiser `Auto` picks, for the Render panel.
 pub fn name() -> String {
     match load() {
-        Ok(oidn) => format!("Open Image Denoise {} ({})", oidn.version, oidn.device),
-        Err(_) => "edge filter".into(),
+        Ok(oidn) => trf!("Open Image Denoise {0} ({1})", oidn.version, oidn.device),
+        Err(_) => tr!("edge filter").into(),
     }
 }
 
 pub fn hover() -> String {
     match load() {
-        Ok(oidn) => format!(
-            "Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {}.",
+        Ok(oidn) => trf!(
+            "Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {0}.",
             oidn.path.display()
         ),
-        Err(err) => format!(
-            "Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({err}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there."
+        Err(err) => trf!(
+            "Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({0}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there.",
+            err
         ),
     }
 }

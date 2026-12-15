@@ -431,11 +431,27 @@ pub(crate) struct PropUi {
 }
 
 impl PropUi {
-    /// The tooltip: the hint, then the MCP argument it sets.
+    /// The label in the interface language.
+    pub(crate) fn shown_label(&self) -> &'static str {
+        crate::i18n::tr(self.label)
+    }
+
+    /// The hint in the interface language.
+    pub(crate) fn shown_hint(&self) -> &'static str {
+        crate::i18n::tr(self.hint)
+    }
+
+    /// The tooltip: the hint in the interface language, then the MCP
+    /// argument it sets.
     pub(crate) fn tooltip(&self) -> String {
         match self.on {
-            Some(on) => format!("{} (MCP {} {} {on})", self.hint, self.tool, self.key),
-            None => format!("{} (MCP {} {})", self.hint, self.tool, self.key),
+            Some(on) => format!(
+                "{} (MCP {} {} {on})",
+                self.shown_hint(),
+                self.tool,
+                self.key
+            ),
+            None => format!("{} (MCP {} {})", self.shown_hint(), self.tool, self.key),
         }
     }
 }
@@ -502,7 +518,7 @@ pub(crate) fn field_ui(tool: &str, path: &str) -> PropUi {
 }
 
 /// A panel's choice row of `tool` (`ops::panel::CHOICES`): its label and
-/// tooltip, the hint then the MCP arguments it sets. Panics on an unknown
+/// tooltip in the interface language, the hint then the MCP arguments it sets. Panics on an unknown
 /// row, as [`prop_ui`] does.
 pub(crate) fn choice_ui(tool: &str, id: &str) -> (&'static str, String) {
     let choice = panel::CHOICES
@@ -514,7 +530,55 @@ pub(crate) fn choice_ui(tool: &str, id: &str) -> (&'static str, String) {
     } else {
         format!("{} {}", choice.tools[0], choice.keys.join(", "))
     };
-    (choice.label, format!("{} (MCP {names})", choice.hint))
+    (
+        crate::i18n::tr(choice.label),
+        format!("{} (MCP {names})", crate::i18n::tr(choice.hint)),
+    )
+}
+
+/// Every label, hint, and enum item a panel shows from the registry: the
+/// schema properties with a `title`, `ops::panel::CHOICES`, and
+/// `ops::panel::FIELDS`. `tests/i18n.rs` asks each catalog for them.
+#[cfg(test)]
+pub(crate) fn panel_strings() -> Vec<String> {
+    let mut found = Vec::new();
+    for tool in schema::tools() {
+        let Some(properties) = tool["inputSchema"]["properties"].as_object() else {
+            continue;
+        };
+        for property in properties.values() {
+            let Some(title) = property["title"].as_str() else {
+                continue;
+            };
+            found.push(title.to_owned());
+            if let Some(hint) = property[schema::UI]["hint"].as_str() {
+                found.push(hint.to_owned());
+            }
+            for item in property["enum"].as_array().into_iter().flatten() {
+                if let Some(item) = item.as_str() {
+                    found.push(title_case(item));
+                }
+            }
+        }
+    }
+    for choice in panel::CHOICES {
+        found.push(choice.label.to_owned());
+        found.push(choice.hint.to_owned());
+    }
+    for field in panel::FIELDS {
+        found.push(field.label.to_owned());
+        found.push(field.hint.to_owned());
+    }
+    found
+}
+
+/// `stripes` as a panel button shows an enum item: `Stripes`.
+pub(crate) fn title_case(item: &str) -> String {
+    let mut chars = item.chars();
+    chars
+        .next()
+        .map(|first| first.to_uppercase().chain(chars).collect())
+        .unwrap_or_default()
 }
 
 /// The options map keys of a Rhai function that runs MCP `tool`: every

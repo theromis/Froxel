@@ -300,7 +300,7 @@ fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
         if icon_button(
             ui,
             session,
-            ("mobile.scene", "Scene"),
+            ("mobile.scene", tr_mark!("Scene")),
             UiAction::None,
             scene,
             Vec2::splat(TOUCH),
@@ -384,7 +384,7 @@ fn mode_segment(ui: &mut Ui, width: f32, session: &mut Session) {
             ui,
             session,
             "mobile.mode.add",
-            "Add",
+            tr_mark!("Add"),
             ToolMode::Add,
             size,
             icons::mode(ToolMode::Add),
@@ -395,7 +395,7 @@ fn mode_segment(ui: &mut Ui, width: f32, session: &mut Session) {
             ui,
             session,
             "mobile.mode.remove",
-            "Remove",
+            tr_mark!("Remove"),
             ToolMode::Remove,
             size,
             icons::mode(ToolMode::Remove),
@@ -406,7 +406,7 @@ fn mode_segment(ui: &mut Ui, width: f32, session: &mut Session) {
             ui,
             session,
             "mobile.mode.paint",
-            "Paint",
+            tr_mark!("Paint"),
             ToolMode::Paint,
             size,
             icons::mode(ToolMode::Paint),
@@ -442,7 +442,7 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     if icon_button(
         ui,
         session,
-        ("mobile.flip", "Flip"),
+        ("mobile.flip", tr_mark!("Flip")),
         UiAction::None,
         flip,
         size,
@@ -463,7 +463,7 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
     let gaps = GAP * if label { 3.0 } else { 2.0 };
     let step_w = (width - save - denoise - label_w - gaps).clamp(1.0, 180.0);
     if label {
-        ui.add_sized([label_w, TOUCH], egui::Label::new("Samples"));
+        ui.add_sized([label_w, TOUCH], egui::Label::new(tr!("Samples")));
     }
     let mut samples = session.max_samples;
     stepper(ui, step_w, &mut samples, 16, 8192, |value| {
@@ -477,7 +477,11 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
     });
     session.max_samples = samples;
     denoise_button(ui, session, denoise);
-    let save_label = if save >= 120.0 { "Save Render" } else { "Save" };
+    let save_label = if save >= 120.0 {
+        tr!("Save Render")
+    } else {
+        tr!("Save")
+    };
     if ui
         .add_sized([save, TOUCH], egui::Button::new(save_label))
         .clicked()
@@ -495,7 +499,7 @@ fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
     // the button steps as if it were there.
     let oidn = crate::denoise::loaded().unwrap_or(true);
     let state = denoise_label(session.denoise, session.denoise_quality, oidn);
-    let text = RichText::new(format!("Denoise\n{state}")).size(12.0);
+    let text = RichText::new(trf!("Denoise\n{0}", state)).size(12.0);
     let response = ui
         .scope(|ui| {
             // Two lines: the strip truncates to one otherwise.
@@ -506,9 +510,9 @@ fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
             )
         })
         .inner
-        .on_hover_text(
-            "Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time",
-        );
+        .on_hover_text(tr!(
+            "Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time"
+        ));
     session.note_ui("mobile.denoise", "Denoise", response.rect, UiAction::None);
     if response.clicked() {
         cycle_denoise(session, oidn);
@@ -517,8 +521,8 @@ fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
 
 fn denoise_label(denoise: bool, quality: crate::denoise::Quality, oidn: bool) -> &'static str {
     match (denoise, oidn) {
-        (false, _) => "Off",
-        (true, false) => "Filter",
+        (false, _) => tr!("Off"),
+        (true, false) => tr!("Filter"),
         (true, true) => quality.label(),
     }
 }
@@ -596,9 +600,9 @@ fn color_button(ui: &mut Ui, width: f32, session: &mut Session, mobile: &mut Mob
         })
         .selected(open && !armed);
     let tip = if armed {
-        "Tap a voxel, or tap here to cancel"
+        tr!("Tap a voxel, or tap here to cancel")
     } else {
-        "Color. Long-press, then tap a voxel to pick its color"
+        tr!("Color. Long-press, then tap a voxel to pick its color")
     };
     let response = ui.add_sized([width, TOUCH], swatch).on_hover_text(tip);
     session.note_ui(
@@ -630,13 +634,13 @@ fn undo_button(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     let response = icon_button(
         ui,
         session,
-        ("mobile.undo", "Undo"),
+        ("mobile.undo", tr_mark!("Undo")),
         UiAction::None,
         false,
         Vec2::new(UNDO_W, TOUCH),
         glyph::UNDO,
     )
-    .on_hover_text("Long-press to redo");
+    .on_hover_text(tr!("Long-press to redo"));
     if response.long_touched() && !mobile.redo_held {
         session.redo();
         mobile.redo_held = true;
@@ -693,8 +697,11 @@ fn tools_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
                 for (index, tool) in TOOLS.iter().enumerate() {
                     let on = session.tool == *tool;
                     let response = ui
-                        .add_sized([each, TOUCH], egui::Button::new(tool.name()).selected(on))
-                        .on_hover_text(tool.name());
+                        .add_sized(
+                            [each, TOUCH],
+                            egui::Button::new(crate::i18n::tr(tool.name())).selected(on),
+                        )
+                        .on_hover_text(crate::i18n::tr(tool.name()));
                     session.note_ui(
                         &format!("mobile.tools.{}", tool_slug(*tool)),
                         tool.name(),
@@ -717,9 +724,9 @@ fn tools_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
 fn options_sheet(ui: &mut Ui, session: &mut Session, _max_h: f32) {
     scrolling(ui, |ui| {
         ui.spacing_mut().item_spacing.y = 6.0;
-        caption(ui, session.tool.name());
+        caption(ui, crate::i18n::tr(session.tool.name()));
         if let Some(hint) = select_hint(session.tool) {
-            caption(ui, hint);
+            caption(ui, crate::i18n::tr(hint));
         }
         match session.tool {
             Tool::Generator => generator_options(ui, session),
@@ -728,32 +735,32 @@ fn options_sheet(ui: &mut Ui, session: &mut Session, _max_h: f32) {
         }
         match session.tool {
             Tool::Line => {
-                caption(ui, "Line");
+                caption(ui, tr!("Line"));
                 choices(
                     ui,
                     &mut session.line_mode,
                     &[
-                        ("Straight", LineMode::Straight),
-                        ("Project", LineMode::Project),
+                        (tr!("Straight"), LineMode::Straight),
+                        (tr!("Project"), LineMode::Project),
                     ],
                 );
             }
             Tool::Circle => {
-                caption(ui, "Circle");
+                caption(ui, tr!("Circle"));
                 ui.horizontal(|ui| {
                     flag(ui, &mut session.circle_fill, "Fill");
                     flag(ui, &mut session.circle_even, "Even");
                 });
             }
             Tool::Square => {
-                caption(ui, "Square");
+                caption(ui, tr!("Square"));
                 ui.horizontal(|ui| {
                     flag(ui, &mut session.square_fill, "Fill");
                     flag(ui, &mut session.square_even, "Even");
                 });
             }
             Tool::Box => {
-                caption(ui, "Box");
+                caption(ui, tr!("Box"));
                 flag(ui, &mut session.box_fill, "Fill");
             }
             Tool::Mutator => mutator_options(ui, session),
@@ -763,46 +770,46 @@ fn options_sheet(ui: &mut Ui, session: &mut Session, _max_h: f32) {
 }
 
 fn brush_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, "Size");
+    caption(ui, tr!("Size"));
     let mut size = session.brush_size;
     stepper(ui, 160.0, &mut size, 1, 63, |_| 1);
     session.brush_size = size;
-    caption(ui, "Shape");
+    caption(ui, tr!("Shape"));
     choices(
         ui,
         &mut session.brush_shape,
         &[
-            ("Square", BrushShape::Square),
-            ("Circle", BrushShape::Circle),
+            (tr!("Square"), BrushShape::Square),
+            (tr!("Circle"), BrushShape::Circle),
         ],
     );
     choices(ui, &mut session.brush_3d, &[("2D", false), ("3D", true)]);
 }
 
 fn face_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, "Extrude");
+    caption(ui, tr!("Extrude"));
     choices(
         ui,
         &mut session.face_extrude,
         &[
-            ("Color", FaceExtrude::Color),
-            ("Geometry", FaceExtrude::Geometry),
+            (tr!("Color"), FaceExtrude::Color),
+            (tr!("Geometry"), FaceExtrude::Geometry),
         ],
     );
-    caption(ui, "With");
+    caption(ui, tr!("With"));
     choices(
         ui,
         &mut session.face_with,
         &[
-            ("Geometry", FaceWith::Geometry),
-            ("Palette", FaceWith::Palette),
+            (tr!("Geometry"), FaceWith::Geometry),
+            (tr!("Palette"), FaceWith::Palette),
         ],
     );
-    caption(ui, "Connectivity");
+    caption(ui, tr!("Connectivity"));
     choices(
         ui,
         &mut session.face_eight,
-        &[("4-side", false), ("8-side", true)],
+        &[(tr!("4-side"), false), (tr!("8-side"), true)],
     );
 }
 
@@ -815,7 +822,10 @@ fn generator_options(ui: &mut Ui, session: &mut Session) {
             for (index, kind) in GeneratorKind::ALL.iter().enumerate() {
                 let on = current == kind.key();
                 if ui
-                    .add_sized([each, TOUCH], egui::Button::new(kind.name()).selected(on))
+                    .add_sized(
+                        [each, TOUCH],
+                        egui::Button::new(crate::i18n::tr(kind.name())).selected(on),
+                    )
                     .clicked()
                 {
                     session.set_op_arg("generate", "kind", Some(kind.key().into()));
@@ -830,12 +840,12 @@ fn generator_options(ui: &mut Ui, session: &mut Session) {
 }
 
 fn mutator_options(ui: &mut Ui, session: &mut Session) {
-    caption(ui, "Foliage seed");
+    caption(ui, tr!("Foliage seed"));
     let mut seed = session.foliage_seed;
     stepper(ui, 160.0, &mut seed, 1, 255, |_| 1);
     session.foliage_seed = seed;
-    flag_set(ui, session, "Use active palette slot");
-    caption(ui, "Density");
+    flag_set(ui, session, tr!("Use active palette slot"));
+    caption(ui, tr!("Density"));
     ui.add(egui::Slider::new(&mut session.foliage_density, 0.0..=1.0));
 }
 
@@ -872,7 +882,7 @@ fn color_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
     }
     let cell = palette_cell(ui.available_width());
     if !mobile.recent.is_empty() {
-        caption(ui, "Recent");
+        caption(ui, tr!("Recent"));
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing = Vec2::splat(6.0);
             for slot in mobile.recent.clone() {
@@ -880,7 +890,7 @@ fn color_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
             }
         });
     }
-    caption(ui, "Palette");
+    caption(ui, tr!("Palette"));
     scrolling(ui, |ui| {
         ui.spacing_mut().item_spacing = Vec2::splat(6.0);
         let cell = palette_cell(ui.available_width());
@@ -908,7 +918,9 @@ fn swatch(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, slot: u8, c
         } else {
             egui::Stroke::NONE
         });
-    let response = ui.add_sized([cell, cell], button).on_hover_text("Color");
+    let response = ui
+        .add_sized([cell, cell], button)
+        .on_hover_text(tr!("Color"));
     session.note_ui(
         &format!("mobile.palette.{slot}"),
         &format!("Color {slot}"),
@@ -925,13 +937,13 @@ fn swatch(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, slot: u8, c
 fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h: f32) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
-        if ui.add(touch("New", false)).clicked() {
+        if ui.add(touch(tr!("New"), false)).clicked() {
             files::request(session, mobile, NextDocument::New);
         }
-        if ui.add(touch("Save", false)).clicked() {
+        if ui.add(touch(tr!("Save"), false)).clicked() {
             files::save(session, mobile, None);
         }
-        if ui.add(touch("Library", false)).clicked() {
+        if ui.add(touch(tr!("Library"), false)).clicked() {
             session.library_open = true;
             mobile.sheet = Sheet::None;
         }
@@ -939,24 +951,57 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
     scrolling(ui, |ui| {
         let saved = vox_files(&documents());
         if !saved.is_empty() {
-            caption(ui, "Your files");
+            caption(ui, tr!("Your files"));
             for path in saved {
                 if file_row(ui, &path) {
                     files::request(session, mobile, NextDocument::Open(path));
                 }
             }
         }
-        caption(ui, "Examples");
+        caption(ui, tr!("Examples"));
         for path in examples() {
             if file_row(ui, &path) {
                 files::request(session, mobile, NextDocument::Example(path));
             }
         }
-        caption(ui, "Objects");
+        caption(ui, tr!("Objects"));
         for index in 0..session.objects.len() {
             object_row(ui, session, index);
         }
+        caption(ui, crate::i18n::tr(crate::menu::LANGUAGE));
+        language_row(ui);
     });
+}
+
+/// The phone's Language choice, as the desktop Language menu offers it:
+/// the system's language or one by its own name.
+fn language_row(ui: &mut Ui) {
+    let items = crate::menu::language_items();
+    let shown = items
+        .iter()
+        .find(|(_, _, chosen)| *chosen)
+        .map(|(_, name, _)| name.clone())
+        .unwrap_or_default();
+    let mut picked = None;
+    egui::ComboBox::from_id_salt("mobile.language")
+        .selected_text(shown)
+        .height(f32::INFINITY)
+        .show_ui(ui, |ui| {
+            for (code, name, chosen) in &items {
+                if ui
+                    .add_sized(
+                        [200.0, TOUCH],
+                        egui::Button::selectable(*chosen, name.as_str()),
+                    )
+                    .clicked()
+                {
+                    picked = Some(*code);
+                }
+            }
+        });
+    if let Some(code) = picked {
+        crate::i18n::choose(code);
+    }
 }
 
 fn object_row(ui: &mut Ui, session: &mut Session, index: usize) {
@@ -965,7 +1010,7 @@ fn object_row(ui: &mut Ui, session: &mut Session, index: usize) {
     let selected = index == session.selected;
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
-        let eye = if hidden { "Show" } else { "Hide" };
+        let eye = if hidden { tr!("Show") } else { tr!("Hide") };
         if ui
             .add_sized([72.0, TOUCH], egui::Button::new(eye))
             .clicked()
@@ -1083,7 +1128,7 @@ fn icon_button(
             size,
             egui::Button::new("").min_size(size).selected(selected),
         )
-        .on_hover_text(label);
+        .on_hover_text(crate::i18n::tr(label));
     icons::paint(ui, &response, glyph, selected);
     session.note_ui(id, label, response.rect, action);
     response
@@ -1116,7 +1161,7 @@ fn editor_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        ("mobile.editor.model", "Model"),
+        ("mobile.editor.model", tr_mark!("Model")),
         UiAction::Editor(EditorMode::Model),
         model,
         size,
@@ -1130,7 +1175,7 @@ fn editor_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        ("mobile.editor.object", "Object"),
+        ("mobile.editor.object", tr_mark!("Object")),
         UiAction::Editor(EditorMode::Object),
         object,
         size,
@@ -1147,7 +1192,7 @@ fn render_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        ("mobile.render.edit", "Edit"),
+        ("mobile.render.edit", tr_mark!("Edit")),
         UiAction::Render(RenderMode::Edit),
         edit,
         size,
@@ -1161,7 +1206,7 @@ fn render_icons(ui: &mut Ui, session: &mut Session, size: Vec2) {
     if icon_button(
         ui,
         session,
-        ("mobile.render.render", "Render"),
+        ("mobile.render.render", tr_mark!("Render")),
         UiAction::Render(RenderMode::Render),
         render,
         size,
@@ -1207,9 +1252,9 @@ fn axis_of(id: &str) -> Option<Axis> {
 
 fn select_hint(tool: Tool) -> Option<&'static str> {
     match tool {
-        Tool::Marquee => Some("Drag a rectangle."),
-        Tool::BoxSelect => Some("Drag a box."),
-        Tool::FloodSelect => Some("Select connected cells."),
+        Tool::Marquee => Some(tr_mark!("Drag a rectangle.")),
+        Tool::BoxSelect => Some(tr_mark!("Drag a box.")),
+        Tool::FloodSelect => Some(tr_mark!("Select connected cells.")),
         _ => None,
     }
 }

@@ -10,17 +10,23 @@ use super::Session;
 
 /// The views a row can look from, as `carve_from_views` names them.
 pub const SIDES: [(&str, &str); 6] = [
-    ("Front", "front"),
-    ("Back", "back"),
-    ("Left (side)", "left"),
-    ("Right", "right"),
-    ("Top", "top"),
-    ("Bottom", "bottom"),
+    (tr_mark!("Front"), "front"),
+    (tr_mark!("Back"), "back"),
+    (tr_mark!("Left (side)"), "left"),
+    (tr_mark!("Right"), "right"),
+    (tr_mark!("Top"), "top"),
+    (tr_mark!("Bottom"), "bottom"),
 ];
 
 /// The cameras Compare offers: the viewport's own, or a preview preset or
 /// named view.
-pub const CAMERAS: [&str; 5] = ["Viewport", "Game", "Front", "Left (side)", "Top"];
+pub const CAMERAS: [&str; 5] = [
+    tr_mark!("Viewport"),
+    tr_mark!("Game"),
+    tr_mark!("Front"),
+    tr_mark!("Left (side)"),
+    tr_mark!("Top"),
+];
 
 /// A background rule: auto, alpha, or a key colour.
 #[derive(Clone, Debug, PartialEq)]

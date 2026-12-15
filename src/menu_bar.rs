@@ -9,9 +9,9 @@ use crate::state::Session;
 fn item(ui: &mut egui::Ui, session: &mut Session, action: Action) {
     let shortcut = ui.ctx().format_shortcut(&action.shortcut());
     let label = if action == Action::Quit {
-        "Quit"
+        tr!("Quit")
     } else {
-        action.label()
+        action.shown_label()
     };
     if ui
         .add(egui::Button::new(label).shortcut_text(shortcut))
@@ -22,10 +22,10 @@ fn item(ui: &mut egui::Ui, session: &mut Session, action: Action) {
 }
 
 fn open_recent(ui: &mut egui::Ui, session: &mut Session) {
-    ui.menu_button("Open Recent", |ui| {
+    ui.menu_button(tr!("Open Recent"), |ui| {
         let paths = session.recent_paths();
         if paths.is_empty() {
-            ui.add_enabled(false, egui::Button::new("No Recent Files"));
+            ui.add_enabled(false, egui::Button::new(tr!("No Recent Files")));
         }
         for path in paths {
             let name = path
@@ -40,6 +40,18 @@ fn open_recent(ui: &mut egui::Ui, session: &mut Session) {
     });
 }
 
+/// The Language menu: the system's language or one chosen by name.
+fn language(ui: &mut egui::Ui) {
+    ui.menu_button(crate::i18n::tr(menu::LANGUAGE), |ui| {
+        for (code, name, chosen) in menu::language_items() {
+            if ui.selectable_label(chosen, name).clicked() {
+                crate::i18n::choose(code);
+                ui.close();
+            }
+        }
+    });
+}
+
 pub fn show(ui: &mut egui::Ui, session: &mut Session) {
     if menu::native() {
         return;
@@ -47,7 +59,7 @@ pub fn show(ui: &mut egui::Ui, session: &mut Session) {
     egui::Panel::top("menu_bar").show(ui, |ui| {
         egui::MenuBar::new().ui(ui, |ui| {
             for (index, menu) in menu::MENUS.iter().enumerate() {
-                ui.menu_button(menu.title, |ui| {
+                ui.menu_button(crate::i18n::tr(menu.title), |ui| {
                     for entry in menu.entries {
                         match entry {
                             Entry::Item(action) => item(ui, session, *action),
@@ -55,8 +67,8 @@ pub fn show(ui: &mut egui::Ui, session: &mut Session) {
                             Entry::GrantFolder => {
                                 if crate::sandbox::active()
                                     && ui
-                                        .button(menu::GRANT_FOLDER)
-                                        .on_hover_text(menu::GRANT_FOLDER_HINT)
+                                        .button(crate::i18n::tr(menu::GRANT_FOLDER))
+                                        .on_hover_text(crate::i18n::tr(menu::GRANT_FOLDER_HINT))
                                         .clicked()
                                 {
                                     session.grant_folder_dialog();
@@ -67,8 +79,11 @@ pub fn show(ui: &mut egui::Ui, session: &mut Session) {
                             }
                         }
                     }
-                    // Without an application menu, Quit closes File.
+                    // Without an application menu, Language and Quit close
+                    // File.
                     if index == 0 {
+                        ui.separator();
+                        language(ui);
                         item(ui, session, Action::Quit);
                     }
                 });

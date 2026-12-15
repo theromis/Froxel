@@ -105,25 +105,25 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
         ui.set_max_width(260.0);
         match &mut prompt {
             FilePrompt::Unsaved(_) => {
-                ui.label(format!("Save changes to {}?", session.document_label()));
-                accept = ui.add(touch("Save", false)).clicked();
-                discard = ui.add(touch("Don't Save", false)).clicked();
+                ui.label(trf!("Save changes to {0}?", session.document_label()));
+                accept = ui.add(touch(tr!("Save"), false)).clicked();
+                discard = ui.add(touch(tr!("Don't Save"), false)).clicked();
             }
             FilePrompt::Name(name, _, error) => {
-                ui.label("Save a new model");
+                ui.label(tr!("Save a new model"));
                 ui.text_edit_singleline(name);
                 if !error.is_empty() {
                     ui.label(error.as_str());
                 }
                 accept = ui
-                    .add_enabled(stem(name).is_some(), touch("Save", false))
+                    .add_enabled(stem(name).is_some(), touch(tr!("Save"), false))
                     .clicked();
             }
             FilePrompt::Error(message) => {
                 ui.label(message.as_str());
             }
         }
-        cancel = ui.add(touch("Cancel", false)).clicked();
+        cancel = ui.add(touch(tr!("Cancel"), false)).clicked();
     });
     if cancel {
         return;
@@ -135,7 +135,7 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
             let path = documents().join(format!("{}.vox", stem(&name).unwrap()));
             if let Err(error) = session.save_document_to(&path, true) {
                 let message = if path.exists() {
-                    "Name already in use. Choose another name.".into()
+                    tr!("Name already in use. Choose another name.").into()
                 } else {
                     error
                 };

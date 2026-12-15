@@ -1,5 +1,6 @@
 //! macOS application menu bar, built from [`menu::MENUS`]. The window then
-//! shows no menu strip; items dispatch through [`Action::run`].
+//! shows no menu strip; items dispatch through [`Action::run`]. The
+//! application menu also holds Language; choosing one rebuilds the menu in it.
 //!
 //! Set `FROXEL_NO_NATIVE_MENU` to leave the process menu untouched (the
 //! in-window strip and egui shortcuts then carry these commands).
@@ -8,7 +9,7 @@ use std::path::PathBuf;
 use std::str::FromStr;
 
 use muda::accelerator::Accelerator;
-use muda::{Menu, MenuEvent, MenuItem, PredefinedMenuItem, Submenu};
+use muda::{CheckMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem, Submenu};
 use objc2::runtime::AnyObject;
 use objc2_foundation::{NSDictionary, NSNumber, NSString, NSUserDefaults};
 
@@ -50,6 +51,9 @@ pub struct NativeMenu {
     _items: Vec<MenuItem>,
     recent_items: Vec<MenuItem>,
     recent_paths: Vec<PathBuf>,
+    _languages: Vec<CheckMenuItem>,
+    /// A language was chosen: the menu is rebuilt in it.
+    pub rebuild: bool,
 }
 
 fn accel(action: Action) -> Option<Accelerator> {
@@ -68,14 +72,14 @@ fn accel(action: Action) -> Option<Accelerator> {
 fn item(action: Action) -> MenuItem {
     MenuItem::with_id(
         format!("mv-{}", action.id()),
-        action.label(),
+        action.shown_label(),
         true,
         accel(action),
     )
 }
 
 fn recent_empty() -> MenuItem {
-    let empty = MenuItem::with_id("mv-recent-empty", "No Recent Files", true, None);
+    let empty = MenuItem::with_id("mv-recent-empty", tr!("No Recent Files"), true, None);
     empty.set_enabled(false);
     empty
 }
@@ -85,14 +89,28 @@ impl NativeMenu {
         let menu = Menu::new();
         let app = Submenu::new("Froxel", true);
         let mut predefined = vec![
-            PredefinedMenuItem::hide(Some("Hide Froxel")),
-            PredefinedMenuItem::hide_others(Some("Hide Others")),
-            PredefinedMenuItem::show_all(Some("Show All")),
+            PredefinedMenuItem::hide(Some(tr!("Hide Froxel"))),
+            PredefinedMenuItem::hide_others(Some(tr!("Hide Others"))),
+            PredefinedMenuItem::show_all(Some(tr!("Show All"))),
             PredefinedMenuItem::separator(),
         ];
         for item in &predefined {
             let _ = app.append(item);
         }
+        let language = Submenu::new(crate::i18n::tr(menu::LANGUAGE), true);
+        let languages: Vec<CheckMenuItem> = menu::language_items()
+            .into_iter()
+            .map(|(code, name, chosen)| {
+                CheckMenuItem::with_id(format!("mv-lang-{code}"), name, true, chosen, None)
+            })
+            .collect();
+        for entry in &languages {
+            let _ = language.append(entry);
+        }
+        let _ = app.append(&language);
+        let separator = PredefinedMenuItem::separator();
+        let _ = app.append(&separator);
+        predefined.push(separator);
         // The predefined Quit terminates the app without a close request,
         // which would skip the unsaved-changes prompt.
         let quit = item(Action::Quit);
@@ -100,12 +118,12 @@ impl NativeMenu {
         let _ = menu.append(&app);
 
         let mut items = vec![quit];
-        let mut submenus = vec![app];
-        let recent = Submenu::new("Open Recent", true);
+        let mut submenus = vec![app, language];
+        let recent = Submenu::new(tr!("Open Recent"), true);
         let empty = recent_empty();
         let _ = recent.append(&empty);
         for spec in menu::MENUS {
-            let submenu = Submenu::new(spec.title, true);
+            let submenu = Submenu::new(crate::i18n::tr(spec.title), true);
             for entry in spec.entries {
                 match entry {
                     Entry::Item(action) => {
@@ -120,7 +138,7 @@ impl NativeMenu {
                         if crate::sandbox::active() {
                             let entry = MenuItem::with_id(
                                 "mv-grant-folder",
-                                menu::GRANT_FOLDER,
+                                crate::i18n::tr(menu::GRANT_FOLDER),
                                 true,
                                 None,
                             );
@@ -148,6 +166,8 @@ impl NativeMenu {
             _items: items,
             recent_items: vec![empty],
             recent_paths: Vec::new(),
+            _languages: languages,
+            rebuild: false,
         }
     }
 
@@ -163,6 +183,12 @@ impl NativeMenu {
                     }
                     ctx.request_repaint();
                 }
+                continue;
+            }
+            if let Some(code) = id.strip_prefix("lang-") {
+                crate::i18n::choose(code);
+                self.rebuild = true;
+                ctx.request_repaint();
                 continue;
             }
             if id == "grant-folder" {

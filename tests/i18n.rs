@@ -1,0 +1,370 @@
+//! The interface catalogs: every string the window shows has a translation
+//! in every language, with the same `{0}` placeholders, in a font every
+//! platform has.
+//!
+//! After adding or changing a `tr!` string or a panel label or hint:
+//!
+//! ```sh
+//! cargo test --offline --bin froxel -- --ignored sync_catalogs
+//! ```
+//!
+//! adds the new strings to every `locales/*.tsv` with an empty translation
+//! and drops the ones no longer used; then fill in the empty translations.
+
+use super::*;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
+
+/// Every string a catalog must translate, by [`key`]: the literals of
+/// `tr!`, `trf!`, `trc!`, and `tr_mark!` in the sources, and the panel
+/// labels and hints of the registry.
+fn required() -> BTreeSet<String> {
+    let mut found = BTreeSet::new();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    for file in rust_files(&root) {
+        let text = std::fs::read_to_string(&file).unwrap();
+        if file.ends_with("i18n.rs") {
+            continue;
+        }
+        for literal in literals(&text) {
+            found.insert(literal);
+        }
+    }
+    found.extend(crate::ops::panel_strings());
+    found.retain(|text| !text.trim().is_empty());
+    found
+}
+
+fn rust_files(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            files.extend(rust_files(&path));
+        } else if path.extension().is_some_and(|ext| ext == "rs") {
+            files.push(path);
+        }
+    }
+    files.sort();
+    files
+}
+
+/// The catalog key of each `tr!(`, `trf!(`, `tr_mark!(`, and `trc!(` call
+/// in `text`: the literal right after it, or for `trc!` its context and
+/// text.
+fn literals(text: &str) -> Vec<String> {
+    let mut found = Vec::new();
+    for marker in ["tr!(", "trf!(", "tr_mark!(", "trc!("] {
+        let mut rest = text;
+        while let Some(at) = rest.find(marker) {
+            // Skip a longer name ending in the marker, such as `xtr!(`.
+            let before = rest[..at].chars().next_back();
+            rest = &rest[at + marker.len()..];
+            if before.is_some_and(|c| c.is_alphanumeric() || c == '_') {
+                continue;
+            }
+            let body = rest.trim_start();
+            let Some(first) = body.strip_prefix('"').and_then(unescape) else {
+                continue;
+            };
+            if marker != "trc!(" {
+                found.push(first);
+                continue;
+            }
+            // The text after the context: skip the context literal's end.
+            let after = body[1..]
+                .char_indices()
+                .scan(false, |escaped, (at, c)| {
+                    let end = !*escaped && c == '"';
+                    *escaped = !*escaped && c == '\\';
+                    Some((at, end))
+                })
+                .find(|(_, end)| *end)
+                .map(|(at, _)| &body[at + 2..]);
+            let text = after
+                .and_then(|after| after.trim_start().strip_prefix(','))
+                .and_then(|after| after.trim_start().strip_prefix('"'))
+                .and_then(unescape);
+            if let Some(text) = text {
+                found.push(key(&first, &text));
+            }
+        }
+    }
+    found
+}
+
+/// A Rust string literal's value, read up to its closing quote.
+fn unescape(body: &str) -> Option<String> {
+    let mut out = String::new();
+    let mut chars = body.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '"' => return Some(out),
+            '\\' => match chars.next()? {
+                'n' => out.push('\n'),
+                't' => out.push('\t'),
+                '\\' => out.push('\\'),
+                '"' => out.push('"'),
+                '\'' => out.push('\''),
+                '0' => out.push('\0'),
+                // A line continuation drops the next line's indent.
+                '\n' => {
+                    while chars.peek().is_some_and(|c| c.is_whitespace()) {
+                        chars.next();
+                    }
+                }
+                'u' => {
+                    let mut code = String::new();
+                    for c in chars.by_ref() {
+                        match c {
+                            '{' => {}
+                            '}' => break,
+                            c => code.push(c),
+                        }
+                    }
+                    out.push(char::from_u32(u32::from_str_radix(&code, 16).ok()?)?);
+                }
+                _ => return None,
+            },
+            c => out.push(c),
+        }
+    }
+    None
+}
+
+fn locales_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("locales")
+}
+
+fn placeholders(text: &str) -> BTreeMap<String, usize> {
+    let mut found = BTreeMap::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('{') {
+        let after = &rest[open + 1..];
+        match after.find('}') {
+            Some(close) if after[..close].parse::<usize>().is_ok() => {
+                *found.entry(after[..close].to_owned()).or_insert(0) += 1;
+                rest = &after[close + 1..];
+            }
+            _ => rest = after,
+        }
+    }
+    found
+}
+
+#[test]
+fn literals_read_escapes_and_continuations() {
+    let source = r#"tr!("Plain") trf!("{0} \"cells\"", n) str!("no") tr!(
+        "Long \
+         line") trc!("profile", "Smooth")"#;
+    assert_eq!(
+        literals(source),
+        vec![
+            "Plain".to_owned(),
+            "Long line".to_owned(),
+            "{0} \"cells\"".to_owned(),
+            key("profile", "Smooth"),
+        ]
+    );
+}
+
+#[test]
+fn fill_puts_arguments_where_the_template_says() {
+    assert_eq!(fill("{1} of {0}", &[&3, &"cells"]), "cells of 3");
+    assert_eq!(fill("{x} {0} {", &[&1]), "{x} 1 {");
+}
+
+#[test]
+fn locales_match_by_code_and_language() {
+    assert_eq!(match_locale("pt_BR.UTF-8"), Some("pt-BR"));
+    assert_eq!(match_locale("pt-PT"), Some("pt-BR"));
+    assert_eq!(match_locale("de-AT"), Some("de"));
+    assert_eq!(match_locale("nn_NO"), Some("nb"));
+    assert_eq!(match_locale("ru"), Some("ru"));
+    assert_eq!(match_locale("en_US.UTF-8"), Some("en"));
+    assert_eq!(match_locale("C"), None);
+    assert_eq!(match_locale("ja_JP"), None);
+}
+
+#[test]
+fn english_is_shown_until_a_language_is_chosen() {
+    assert_eq!(current().code, "en");
+    assert_eq!(tr("Save"), "Save");
+}
+
+#[test]
+fn every_language_has_a_catalog_file() {
+    let mut files: Vec<String> = std::fs::read_dir(locales_dir())
+        .unwrap()
+        .filter_map(|entry| entry.unwrap().file_name().into_string().ok())
+        .collect();
+    files.sort();
+    let mut listed: Vec<String> = LANGUAGES[1..]
+        .iter()
+        .map(|language| format!("{}.tsv", language.code))
+        .collect();
+    listed.sort();
+    assert_eq!(files, listed, "locales/ and i18n::LANGUAGES differ");
+    for language in &LANGUAGES[1..] {
+        let id = format!("@id\tlanguage.name\t{}", language.name);
+        assert!(
+            language.source.lines().any(|line| line == id),
+            "locales/{}.tsv has no `{id}` line",
+            language.code
+        );
+    }
+}
+
+/// Every non-comment line is a well-formed row, and no row repeats.
+#[test]
+fn every_catalog_line_is_well_formed() {
+    let mut problems = Vec::new();
+    for language in &LANGUAGES[1..] {
+        let entries = language
+            .source
+            .lines()
+            .filter(|line| {
+                !line.trim().is_empty() && !line.starts_with('#') && !line.starts_with('@')
+            })
+            .count();
+        let rows = rows(language.source);
+        if rows.len() != entries {
+            problems.push(format!(
+                "{}: {} of {entries} lines are not context<TAB>source<TAB>translation \
+                 with only \\n, \\t, and \\\\ escaped",
+                language.code,
+                entries - rows.len()
+            ));
+        }
+        let keys: BTreeSet<String> = rows
+            .iter()
+            .map(|row| key(&row.context, &row.source))
+            .collect();
+        if keys.len() != rows.len() {
+            problems.push(format!("{}: a row repeats", language.code));
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
+#[test]
+fn every_catalog_translates_every_string() {
+    let required = required();
+    let mut problems = Vec::new();
+    for (index, language) in LANGUAGES.iter().enumerate().skip(1) {
+        let translated = catalog(index);
+        let listed: BTreeSet<String> = rows(language.source)
+            .iter()
+            .map(|row| key(&row.context, &row.source))
+            .collect();
+        let missing: Vec<_> = required
+            .iter()
+            .filter(|key| !translated.contains_key(key.as_str()))
+            .collect();
+        let stale: Vec<_> = listed
+            .iter()
+            .filter(|key| !required.contains(*key))
+            .collect();
+        if !missing.is_empty() {
+            problems.push(format!(
+                "{}: {} untranslated, such as {:?}",
+                language.code,
+                missing.len(),
+                missing[0]
+            ));
+        }
+        if !stale.is_empty() {
+            problems.push(format!(
+                "{}: {} no longer used, such as {:?}",
+                language.code,
+                stale.len(),
+                stale[0]
+            ));
+        }
+        for (key, text) in catalog(index) {
+            if placeholders(key) != placeholders(text) {
+                problems.push(format!(
+                    "{}: {key:?} and {text:?} have different placeholders",
+                    language.code
+                ));
+            }
+        }
+    }
+    assert!(
+        problems.is_empty(),
+        "run `cargo test --offline --bin froxel -- --ignored sync_catalogs`, then translate:\n{}",
+        problems.join("\n")
+    );
+}
+
+/// Every letter a translation adds draws with the fonts every platform has
+/// (`bundled_fonts`: egui's own and the bundled Vietnamese letters), which
+/// the window falls back to where the system UI face lacks one.
+#[test]
+fn every_translation_has_glyphs_in_the_fallback_font() {
+    let ctx = egui::Context::default();
+    ctx.set_fonts(crate::bundled_fonts());
+    ctx.run_ui(egui::RawInput::default(), |_| {})
+        .textures_delta
+        .clear();
+    let font = egui::FontId::proportional(14.0);
+    let mut problems = Vec::new();
+    ctx.fonts_mut(|fonts| {
+        for (index, language) in LANGUAGES.iter().enumerate().skip(1) {
+            let mut missing = BTreeSet::new();
+            for (key, text) in catalog(index) {
+                // A symbol the English text has too (an arrow, ⌘) is the
+                // English fallback's, not the translation's.
+                for c in text.chars().filter(|c| !key.contains(*c)) {
+                    if !c.is_whitespace() && !fonts.has_glyph(&font, c) {
+                        missing.insert(c);
+                    }
+                }
+            }
+            if !missing.is_empty() {
+                problems.push(format!("{}: {missing:?}", language.code));
+            }
+        }
+    });
+    assert!(
+        problems.is_empty(),
+        "no glyph for:\n{}",
+        problems.join("\n")
+    );
+}
+
+/// Brings every catalog's rows in line with the sources: new strings get an
+/// empty translation, strings no longer used go, the header stays. Run by
+/// hand (see the top).
+#[test]
+#[ignore]
+fn sync_catalogs() {
+    let required = required();
+    for language in &LANGUAGES[1..] {
+        let path = locales_dir().join(format!("{}.tsv", language.code));
+        let old = std::fs::read_to_string(&path).unwrap_or_default();
+        let mut text: String = old
+            .lines()
+            .take_while(|line| line.starts_with('#') || line.starts_with('@') || line.is_empty())
+            .map(|line| format!("{line}\n"))
+            .collect();
+        if !text.contains("@id\t") {
+            text = format!("@id\tlanguage.name\t{}\n\n{text}", language.name);
+        }
+        let translations: BTreeMap<String, String> = rows(&old)
+            .into_iter()
+            .map(|row| (key(&row.context, &row.source), row.translation))
+            .collect();
+        for key in &required {
+            let (context, source) = key.split_once('\u{4}').unwrap_or(("", key));
+            let translation = translations.get(key).map_or("", String::as_str);
+            text.push_str(&format!(
+                "{}\t{}\t{}\n",
+                escape(context),
+                escape(source),
+                escape(translation)
+            ));
+        }
+        std::fs::write(&path, text).unwrap();
+    }
+}

@@ -42,12 +42,14 @@ pub enum Entry {
 }
 
 /// The label of [`Entry::GrantFolder`].
-pub const GRANT_FOLDER: &str = "Grant Folder Access…";
+pub const GRANT_FOLDER: &str = tr_mark!("Grant Folder Access…");
 
 /// What [`Entry::GrantFolder`] does, for its tooltip in the in-window menu.
-pub const GRANT_FOLDER_HINT: &str = "The Mac App Store build is sandboxed: MCP tools reach \
+pub const GRANT_FOLDER_HINT: &str = tr_mark!(
+    "The Mac App Store build is sandboxed: MCP tools reach \
      only files you opened or saved here and the folders you grant. A granted folder stays \
-     granted after a relaunch.";
+     granted after a relaunch."
+);
 
 pub struct Menu {
     pub title: &'static str,
@@ -58,7 +60,7 @@ pub struct Menu {
 /// in-window strip appends it to File.
 pub const MENUS: &[Menu] = &[
     Menu {
-        title: "File",
+        title: tr_mark!("File"),
         entries: &[
             Entry::Item(Action::New),
             Entry::Item(Action::Open),
@@ -78,7 +80,7 @@ pub const MENUS: &[Menu] = &[
         ],
     },
     Menu {
-        title: "Edit",
+        title: tr_mark!("Edit"),
         entries: &[
             Entry::Item(Action::Undo),
             Entry::Item(Action::Redo),
@@ -156,29 +158,35 @@ impl Action {
         ALL.into_iter().find(|action| action.id() == id)
     }
 
+    /// The English label; [`Self::shown_label`] is the one drawn.
     pub fn label(self) -> &'static str {
         match self {
-            Action::New => "New",
-            Action::Open => "Open…",
-            Action::Library => "Model Library…",
-            Action::Save => "Save",
-            Action::SaveAs => "Save As…",
-            Action::ImportMesh => "Import Mesh…",
-            Action::ExportMesh => "Export Mesh…",
-            Action::ExportModels => "Export Models…",
-            Action::SpriteStudio => "Sprite Studio…",
-            Action::Close => "Close",
-            Action::Quit => "Quit Froxel",
-            Action::Undo => "Undo",
-            Action::Redo => "Redo",
-            Action::Cut => "Cut",
-            Action::Copy => "Copy",
-            Action::Paste => "Paste",
-            Action::Delete => "Delete",
-            Action::NewObject => "New Object",
-            Action::Duplicate => "Duplicate",
-            Action::Deselect => "Deselect",
+            Action::New => tr_mark!("New"),
+            Action::Open => tr_mark!("Open…"),
+            Action::Library => tr_mark!("Model Library…"),
+            Action::Save => tr_mark!("Save"),
+            Action::SaveAs => tr_mark!("Save As…"),
+            Action::ImportMesh => tr_mark!("Import Mesh…"),
+            Action::ExportMesh => tr_mark!("Export Mesh…"),
+            Action::ExportModels => tr_mark!("Export Models…"),
+            Action::SpriteStudio => tr_mark!("Sprite Studio…"),
+            Action::Close => tr_mark!("Close"),
+            Action::Quit => tr_mark!("Quit Froxel"),
+            Action::Undo => tr_mark!("Undo"),
+            Action::Redo => tr_mark!("Redo"),
+            Action::Cut => tr_mark!("Cut"),
+            Action::Copy => tr_mark!("Copy"),
+            Action::Paste => tr_mark!("Paste"),
+            Action::Delete => tr_mark!("Delete"),
+            Action::NewObject => tr_mark!("New Object"),
+            Action::Duplicate => tr_mark!("Duplicate"),
+            Action::Deselect => tr_mark!("Deselect"),
         }
+    }
+
+    /// The label in the interface language.
+    pub fn shown_label(self) -> &'static str {
+        crate::i18n::tr(self.label())
     }
 
     pub fn shortcut(self) -> KeyboardShortcut {
@@ -238,6 +246,31 @@ impl Action {
         }
         ctx.request_repaint();
     }
+}
+
+/// The title of the Language menu, and its first item, which follows the
+/// system's language.
+pub const LANGUAGE: &str = tr_mark!("Language");
+pub const SYSTEM_LANGUAGE: &str = tr_mark!("System Language");
+
+/// The Language menu's items: `auto` for the system's language, then every
+/// language by its own name, and whether each is the one chosen.
+pub fn language_items() -> Vec<(&'static str, String, bool)> {
+    let saved = crate::i18n::saved().unwrap_or_else(|| "auto".to_owned());
+    let current = crate::i18n::current().code;
+    let mut items = vec![(
+        "auto",
+        crate::i18n::tr(SYSTEM_LANGUAGE).to_owned(),
+        saved == "auto",
+    )];
+    for language in crate::i18n::LANGUAGES {
+        items.push((
+            language.code,
+            language.name.to_owned(),
+            saved != "auto" && language.code == current,
+        ));
+    }
+    items
 }
 
 /// Consumes the first menu shortcut pressed this frame. Shortcuts with

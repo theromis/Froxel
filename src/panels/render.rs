@@ -5,14 +5,21 @@ use egui::{RichText, Ui};
 use super::*;
 
 pub(super) fn document(ui: &mut Ui, session: &Session) {
-    section(ui, "Document");
-    ui.label(RichText::new(session.document_label()).small().color(DIM));
-    section(ui, "Statistics");
+    section(ui, tr!("Document"));
+    let label = session.document_label();
+    // The name of a new document, which is English in MCP and the title bar's tests.
+    let label = if session.path.is_none() && label == "Untitled" {
+        tr!("Untitled").to_owned()
+    } else {
+        label
+    };
+    ui.label(RichText::new(label).small().color(DIM));
+    section(ui, tr!("Statistics"));
     if session.voxel_count() == 0 {
-        ui.label(RichText::new("empty").color(DIM));
+        ui.label(RichText::new(tr!("empty")).color(DIM));
     } else if let Some((x, y, z)) = session.size_xyz() {
-        stat(ui, "Voxels", &format_count(session.voxel_count()));
-        stat(ui, "Size", &format!("{x} × {y} × {z}"));
+        stat(ui, tr!("Voxels"), &format_count(session.voxel_count()));
+        stat(ui, tr!("Size"), &format!("{x} × {y} × {z}"));
     }
 }
 
@@ -40,7 +47,7 @@ pub(super) fn format_count(n: usize) -> String {
 
 /// Options for File > Export Mesh, the same ones `export_mesh` takes.
 pub(super) fn export(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Export");
+    section(ui, tr!("Export"));
     let options = [
         (
             "export.merge",
@@ -89,20 +96,20 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
         let prop = crate::ops::prop_ui("export_mesh", "bevelMode");
         ui.add_sized(
             [64.0, 16.0],
-            egui::Label::new(RichText::new(prop.label).small().color(DIM)),
+            egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
         )
         .on_hover_text(prop.tooltip());
         let before = session.bevel_mode;
         for (mode, label, tip) in [
             (
                 crate::bevel::BevelMode::Cubes,
-                "Cubes",
-                "Every cube rounded, grooves between them",
+                tr!("Cubes"),
+                tr!("Every cube rounded, grooves between them"),
             ),
             (
                 crate::bevel::BevelMode::Edges,
-                "Edges",
-                "Only the shape's outer edges rounded",
+                tr!("Edges"),
+                tr!("Only the shape's outer edges rounded"),
             ),
         ] {
             ui.selectable_value(&mut session.bevel_mode, mode, label)
@@ -122,12 +129,12 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
             let prop = crate::ops::prop_ui("export_mesh", "aoTarget");
             ui.add_sized(
                 [64.0, 16.0],
-                egui::Label::new(RichText::new(prop.label).small().color(DIM)),
+                egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
             )
             .on_hover_text(prop.tooltip());
             let target = &mut session.export.ao_target;
             egui::ComboBox::from_id_salt("ao-target")
-                .selected_text(target.name())
+                .selected_text(crate::i18n::tr(target.name()))
                 .show_ui(ui, |ui| {
                     for choice in [
                         crate::export::AoTarget::Auto,
@@ -135,7 +142,7 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
                         crate::export::AoTarget::Texture,
                         crate::export::AoTarget::Both,
                     ] {
-                        ui.selectable_value(target, choice, choice.name());
+                        ui.selectable_value(target, choice, crate::i18n::tr(choice.name()));
                     }
                 });
         });
@@ -143,45 +150,45 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
     bake_light(ui, session);
     // Wraps so the four buttons never widen the Inspector past its panel.
     ui.horizontal_wrapped(|ui| {
-        if ui.button("Export mesh…").clicked() {
+        if ui.button(tr!("Export mesh…")).clicked() {
             session.export_mesh_dialog();
         }
         if ui
-            .button("Export models…")
-            .on_hover_text("Export .vox files on disk to .glb with these options")
+            .button(tr!("Export models…"))
+            .on_hover_text(tr!("Export .vox files on disk to .glb with these options"))
             .clicked()
         {
             session.export_models_dialog();
         }
         if ui
-            .button("Bake scene…")
-            .on_hover_text("Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)")
+            .button(tr!("Bake scene…"))
+            .on_hover_text(tr!("Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)"))
             .clicked()
         {
             session.bake_scene_dialog();
         }
         if ui
-            .button("Export variants…")
-            .on_hover_text("Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)")
+            .button(tr!("Export variants…"))
+            .on_hover_text(tr!("Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)"))
             .clicked()
         {
             session.export_variants_dialog();
         }
     });
-    ui.checkbox(&mut session.variants_replace, "Replace manifest")
-        .on_hover_text("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)");
+    ui.checkbox(&mut session.variants_replace, tr!("Replace manifest"))
+        .on_hover_text(tr!("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)"));
 }
 
 /// MCP `set_face_uv`: the document's per-face UVs, on or off, with their
 /// seed and steps, applied live (a drag is one undo step).
 pub(super) fn face_uv(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Face UVs");
+    section(ui, tr!("Face UVs"));
     let current = session.face_uv;
     let mut on = current.is_some();
     let mut next = current.unwrap_or_default();
     let mut started = false;
-    ui.checkbox(&mut on, "Face UVs")
-        .on_hover_text("MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.");
+    ui.checkbox(&mut on, tr!("Face UVs"))
+        .on_hover_text(tr!("MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports."));
     if on {
         egui::Grid::new("face-uv-panel")
             .num_columns(2)
@@ -196,7 +203,7 @@ pub(super) fn face_uv(ui: &mut Ui, session: &mut Session) {
             });
         if !session.export.vertex_colors {
             ui.label(
-                RichText::new("Written with Vertex colors only")
+                RichText::new(tr!("Written with Vertex colors only"))
                     .small()
                     .color(DIM),
             );
@@ -252,7 +259,7 @@ fn bake_light(ui: &mut Ui, session: &mut Session) {
                 .on_hover_text(crate::ops::field_ui("export_mesh", "bake.ambientColor").tooltip());
             let from_light = crate::ops::field_ui("export_mesh", "bake.sunDirection");
             if ui
-                .button(from_light.label)
+                .button(from_light.shown_label())
                 .on_hover_text(from_light.tooltip())
                 .clicked()
             {
@@ -263,11 +270,11 @@ fn bake_light(ui: &mut Ui, session: &mut Session) {
             let preset = crate::ops::field_ui("export_mesh", "bake.preset");
             ui.add_sized(
                 [64.0, 16.0],
-                egui::Label::new(RichText::new(preset.label).small().color(DIM)),
+                egui::Label::new(RichText::new(preset.shown_label()).small().color(DIM)),
             )
             .on_hover_text(preset.tooltip());
             egui::ComboBox::from_id_salt("bake-preset")
-                .selected_text("Apply…")
+                .selected_text(tr!("Apply…"))
                 .show_ui(ui, |ui| {
                     let names = crate::lighting::Presets::load(None)
                         .map(|presets| presets.names())
@@ -294,13 +301,13 @@ fn bake_light(ui: &mut Ui, session: &mut Session) {
 }
 
 pub(super) fn render(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Render");
+    section(ui, tr!("Render"));
     prop_check(ui, "render", "stochasticGi", &mut session.stochastic_gi);
     ui.horizontal_wrapped(|ui| {
         ui.add_sized(
             [64.0, 16.0],
             egui::Label::new(
-                RichText::new(crate::ops::prop_ui("render", "glassMode").label)
+                RichText::new(crate::ops::prop_ui("render", "glassMode").shown_label())
                     .small()
                     .color(DIM),
             ),
@@ -308,16 +315,20 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         .on_hover_text(crate::ops::prop_ui("render", "glassMode").tooltip());
         egui::ComboBox::from_id_salt("glass")
             .selected_text(match session.glass_mode {
-                GlassMode::Probabilistic => "Probabilistic",
-                GlassMode::Absorption => "Absorption",
+                GlassMode::Probabilistic => tr!("Probabilistic"),
+                GlassMode::Absorption => tr!("Absorption"),
             })
             .show_ui(ui, |ui| {
                 ui.selectable_value(
                     &mut session.glass_mode,
                     GlassMode::Probabilistic,
-                    "Probabilistic",
+                    tr!("Probabilistic"),
                 );
-                ui.selectable_value(&mut session.glass_mode, GlassMode::Absorption, "Absorption");
+                ui.selectable_value(
+                    &mut session.glass_mode,
+                    GlassMode::Absorption,
+                    tr!("Absorption"),
+                );
             });
     });
     op_slider(ui, session, SliderTarget::MaxSamples);
@@ -333,28 +344,31 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
     ui.horizontal_wrapped(|ui| {
         prop_check(ui, "set_view", "oneFrame", &mut session.render_one_frame);
         if ui
-            .add_enabled(session.render_one_frame, egui::Button::new("Render frame"))
-            .on_hover_text(
-                "Trace a new frame of the view as it is now, without waiting for it to hold still",
+            .add_enabled(
+                session.render_one_frame,
+                egui::Button::new(tr!("Render frame")),
             )
+            .on_hover_text(tr!(
+                "Trace a new frame of the view as it is now, without waiting for it to hold still"
+            ))
             .clicked()
         {
             session.request_render_frame();
         }
     });
-    section(ui, "Camera");
+    section(ui, tr!("Camera"));
     ui.horizontal_wrapped(|ui| {
         prop_check(ui, "render", "orthographic", &mut session.orthographic);
         if ui
-            .button("Game view")
-            .on_hover_text("The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)")
+            .button(tr!("Game view"))
+            .on_hover_text(tr!("The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)"))
             .clicked()
         {
             session.game_view();
         }
         if ui
-            .button("Camera presets…")
-            .on_hover_text("A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)")
+            .button(tr!("Camera presets…"))
+            .on_hover_text(tr!("A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)"))
             .clicked()
         {
             session.pick_camera_presets_file();
@@ -366,13 +380,13 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
             .map(|name| name.to_string_lossy().into_owned())
         {
             ui.label(RichText::new(name).small().color(DIM));
-            if ui.small_button("✕").on_hover_text("No presets file").clicked() {
+            if ui.small_button("✕").on_hover_text(tr!("No presets file")).clicked() {
                 session.camera_presets_file = None;
             }
         }
     });
     ui.horizontal_wrapped(|ui| {
-        ui.label("Placement turn").on_hover_text("Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)");
+        ui.label(tr!("Placement turn")).on_hover_text(tr!("Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)"));
         ui.add(
             egui::DragValue::new(&mut session.placement_yaw)
                 .speed(1.0)
@@ -381,7 +395,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
     });
     prop_check(ui, "render", "aces", &mut session.aces);
     ui.horizontal_wrapped(|ui| {
-        ui.checkbox(&mut session.denoise, "Denoise")
+        ui.checkbox(&mut session.denoise, tr!("Denoise"))
             .on_hover_text(crate::denoise::hover());
         ui.add_enabled_ui(session.denoise, |ui| {
             egui::ComboBox::from_id_salt("render-denoiser")
@@ -392,12 +406,12 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
                     }
                 })
                 .response
-                .on_hover_text("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)");
+                .on_hover_text(tr!("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)"));
         });
     });
     ui.add_enabled_ui(crate::denoise::uses_oidn(session), |ui| {
         ui.horizontal_wrapped(|ui| {
-            ui.label("Quality");
+            ui.label(tr!("Quality"));
             egui::ComboBox::from_id_salt("render-denoise-quality")
                 .selected_text(session.denoise_quality.label())
                 .show_ui(ui, |ui| {
@@ -406,16 +420,17 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
                     }
                 })
                 .response
-                .on_hover_text("Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)");
+                .on_hover_text(tr!("Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)"));
         });
     });
     let running = match crate::denoise::runs_oidn(session.denoise, session.denoiser) {
-        None => "off".to_string(),
-        Some(true) => crate::denoise::name(),
+        None => tr!("off").to_string(),
+        // `name` is the library and its version, or "edge filter" without it.
+        Some(true) => crate::i18n::tr(&crate::denoise::name()).to_string(),
         Some(false) if session.denoiser == crate::denoise::Denoiser::Oidn => {
-            "edge filter: Open Image Denoise was not found".to_string()
+            tr!("edge filter: Open Image Denoise was not found").to_string()
         }
-        Some(false) => "edge filter".to_string(),
+        Some(false) => tr!("edge filter").to_string(),
     };
     ui.label(egui::RichText::new(running).small().color(DIM))
         .on_hover_text(crate::denoise::hover());
@@ -423,29 +438,33 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
     ui.add_enabled_ui(session.aperture > 0.0, |ui| {
         op_slider(ui, session, SliderTarget::FocusDistance);
     });
-    if ui.button("Save render…").clicked() {
+    if ui.button(tr!("Save render…")).clicked() {
         session.save_render();
     }
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("Save preview…")
-            .on_hover_text("The fast lit raster of the viewport, from this camera angle")
+            .button(tr!("Save preview…"))
+            .on_hover_text(tr!(
+                "The fast lit raster of the viewport, from this camera angle"
+            ))
             .clicked()
         {
             session.save_still("render.preview");
         }
         if ui
-            .button("Save model view…")
-            .on_hover_text("Flat palette colours, no light, from this camera angle")
+            .button(tr!("Save model view…"))
+            .on_hover_text(tr!(
+                "Flat palette colours, no light, from this camera angle"
+            ))
             .clicked()
         {
             session.save_still("render.flat");
         }
     });
-    ui.checkbox(&mut session.preview_overlay, "Markers on preview")
-        .on_hover_text("Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)");
+    ui.checkbox(&mut session.preview_overlay, tr!("Markers on preview"))
+        .on_hover_text(tr!("Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)"));
     ui.horizontal_wrapped(|ui| {
-        ui.label("Preview light");
+        ui.label(tr!("Preview light"));
         egui::ComboBox::from_id_salt("preview_lighting")
             .selected_text(session.preview_lighting.clone())
             .show_ui(ui, |ui| match session.preview_lighting_names() {
@@ -459,10 +478,10 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
                 }
             })
             .response
-            .on_hover_text("Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)");
+            .on_hover_text(tr!("Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)"));
         if ui
-            .button("Light presets…")
-            .on_hover_text("A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)")
+            .button(tr!("Light presets…"))
+            .on_hover_text(tr!("A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)"))
             .clicked()
         {
             session.pick_preview_lighting_file();
@@ -474,24 +493,24 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
             .map(|name| name.to_string_lossy().into_owned())
         {
             ui.label(RichText::new(name).small().color(DIM));
-            if ui.small_button("✕").on_hover_text("No presets file").clicked() {
+            if ui.small_button("✕").on_hover_text(tr!("No presets file")).clicked() {
                 session.preview_lighting_file = None;
             }
         }
     });
-    ui.checkbox(&mut session.preview_counts_label, "Counts on preview")
-        .on_hover_text("Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)");
+    ui.checkbox(&mut session.preview_counts_label, tr!("Counts on preview"))
+        .on_hover_text(tr!("Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)"));
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("Sheet of files…")
-            .on_hover_text("A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)")
+            .button(tr!("Sheet of files…"))
+            .on_hover_text(tr!("A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)"))
             .clicked()
         {
             session.save_sheet(false);
         }
         if ui
-            .button("Sheet of variants…")
-            .on_hover_text("A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)")
+            .button(tr!("Sheet of variants…"))
+            .on_hover_text(tr!("A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)"))
             .clicked()
         {
             session.save_sheet(true);
@@ -504,8 +523,8 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
             .and_then(|path| path.file_name())
             .map(|name| name.to_string_lossy().into_owned());
         if ui
-            .button("Reference…")
-            .on_hover_text("A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)")
+            .button(tr!("Reference…"))
+            .on_hover_text(tr!("A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)"))
             .clicked()
         {
             session.pick_sheet_reference();
@@ -513,12 +532,12 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         match name {
             Some(name) => {
                 ui.label(RichText::new(name).small().color(DIM));
-                if ui.small_button("✕").on_hover_text("No reference").clicked() {
+                if ui.small_button("✕").on_hover_text(tr!("No reference")).clicked() {
                     session.sheet_reference = None;
                 }
             }
             None => {
-                ui.label(RichText::new("no reference").small().color(DIM));
+                ui.label(RichText::new(tr!("no reference")).small().color(DIM));
             }
         }
     });
@@ -527,15 +546,15 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         ui,
         session,
         "render.bones",
-        "Bones on saved render",
+        tr!("Bones on saved render"),
         show_bones,
         UiAction::ShowBones,
     );
 
     ui.separator();
-    section(ui, "Material");
+    section(ui, tr!("Material"));
     ui.label(
-        RichText::new(format!("Index {}", session.active_slot))
+        RichText::new(trf!("Index {0}", session.active_slot))
             .small()
             .color(DIM),
     );
@@ -596,7 +615,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
 }
 
 pub(super) fn light(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Path tracer");
+    section(ui, tr!("Path tracer"));
     op_slider(ui, session, SliderTarget::MaxBounces);
     ui.add_enabled_ui(session.stochastic_gi, |ui| {
         prop_check(ui, "render", "nee", &mut session.power_weighted_nee);
@@ -606,7 +625,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     op_slider(ui, session, SliderTarget::IndirectClamp);
     op_slider(ui, session, SliderTarget::EmaFloor);
 
-    section(ui, "Bloom");
+    section(ui, tr!("Bloom"));
     prop_check(ui, "render", "bloom", &mut session.bloom);
     ui.add_enabled_ui(session.bloom, |ui| {
         op_slider(ui, session, SliderTarget::BloomThreshold);
@@ -614,7 +633,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
         op_slider(ui, session, SliderTarget::BloomRadius);
     });
 
-    section(ui, "Sky");
+    section(ui, tr!("Sky"));
     prop_check(ui, "render", "atmospheric", &mut session.atmospheric_sky);
     op_slider(ui, session, SliderTarget::SkyIntensity);
     ui.add_enabled_ui(!session.atmospheric_sky, |ui| {
@@ -622,7 +641,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     });
     background(ui, session);
 
-    section(ui, "Sun");
+    section(ui, tr!("Sun"));
     op_slider(ui, session, SliderTarget::SunElevation);
     op_slider(ui, session, SliderTarget::SunAzimuth);
     op_slider(ui, session, SliderTarget::SunDisc);
@@ -631,7 +650,7 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
         let color = crate::ops::prop_ui("render", "sunColor");
         ui.add_sized(
             [96.0, 16.0],
-            egui::Label::new(RichText::new(color.label).small().color(DIM)),
+            egui::Label::new(RichText::new(color.shown_label()).small().color(DIM)),
         )
         .on_hover_text(color.tooltip());
         let mut rgb = [
@@ -662,13 +681,15 @@ fn background(ui: &mut Ui, session: &mut Session) {
             let mut pick = session.render_background_pick;
             let top = ui
                 .color_edit_button_srgb(&mut pick.top)
-                .on_hover_text("Background at the top of the frame");
+                .on_hover_text(tr!("Background at the top of the frame"));
             let bottom = ui
                 .color_edit_button_srgb(&mut pick.bottom)
-                .on_hover_text("Background at the bottom; the same as the top for a flat colour");
+                .on_hover_text(tr!(
+                    "Background at the bottom; the same as the top for a flat colour"
+                ));
             let flat = ui
-                .small_button("Flat")
-                .on_hover_text("Use the top colour for the whole background");
+                .small_button(tr!("Flat"))
+                .on_hover_text(tr!("Use the top colour for the whole background"));
             if flat.clicked() {
                 pick.bottom = pick.top;
             }
@@ -686,7 +707,7 @@ pub(super) fn selection(ui: &mut Ui, session: &mut Session) {
     let enabled = session.voxel_count() > 0;
     let object = session.editor_mode == EditorMode::Object;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Rotate 90°");
+        section(ui, tr!("Rotate 90°"));
         axis_buttons(ui, "CCW", |axis| {
             if object {
                 session.rotate_object(axis, false);
@@ -694,7 +715,11 @@ pub(super) fn selection(ui: &mut Ui, session: &mut Session) {
                 session.rotate_selection(axis, false);
             }
         });
-        ui.label(RichText::new("CCW (right-hand rule)").small().color(DIM));
+        ui.label(
+            RichText::new(tr!("CCW (right-hand rule)"))
+                .small()
+                .color(DIM),
+        );
         axis_buttons(ui, "CW", |axis| {
             if object {
                 session.rotate_object(axis, true);
@@ -702,9 +727,9 @@ pub(super) fn selection(ui: &mut Ui, session: &mut Session) {
                 session.rotate_selection(axis, true);
             }
         });
-        ui.label(RichText::new("CW").small().color(DIM));
+        ui.label(RichText::new(tr!("CW")).small().color(DIM));
         ui.separator();
-        section(ui, "Flip");
+        section(ui, tr!("Flip"));
         axis_buttons(ui, "Flip", |axis| {
             if object {
                 session.flip_object(axis);
@@ -713,19 +738,19 @@ pub(super) fn selection(ui: &mut Ui, session: &mut Session) {
             }
         });
         let scope = if object || session.picked.is_empty() {
-            "Whole object"
+            tr!("Whole object")
         } else {
-            "Selection"
+            tr!("Selection")
         };
         ui.label(
-            RichText::new(format!("{scope} · {} selected", session.picked.len()))
+            RichText::new(trf!("{0} · {1} selected", scope, session.picked.len()))
                 .small()
                 .color(DIM),
         );
         let hint = if object {
-            "Drag empty space to select. X Y Z rotate the selection. Shift flips."
+            tr!("Drag empty space to select. X Y Z rotate the selection. Shift flips.")
         } else {
-            "⌘-drag moves it. Paste lands on the hovered face."
+            tr!("⌘-drag moves it. Paste lands on the hovered face.")
         };
         ui.label(RichText::new(hint).small().color(DIM));
     });
@@ -736,22 +761,22 @@ pub(super) fn selection(ui: &mut Ui, session: &mut Session) {
 pub(super) fn smooth(ui: &mut Ui, session: &mut Session) {
     let enabled = session.voxel_count() > 0 && session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Smooth");
+        section(ui, tr!("Smooth"));
         op_slider(ui, session, SliderTarget::SmoothIterations);
         op_slider(ui, session, SliderTarget::SmoothFillAt);
         op_slider(ui, session, SliderTarget::SmoothRemoveAt);
         let scope = if session.picked.is_empty() {
-            "Smooth object"
+            tr!("Smooth object")
         } else {
-            "Smooth selection"
+            tr!("Smooth selection")
         };
         if ui.button(scope).clicked() {
             session.smooth_picked();
         }
         ui.label(
-            RichText::new(
-                "Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.",
-            )
+            RichText::new(tr!(
+                "Fills pits and removes spikes, keeping colours. It also removes anything one cell thick."
+            ))
             .small()
             .color(DIM),
         );
@@ -762,7 +787,7 @@ pub(super) fn smooth(ui: &mut Ui, session: &mut Session) {
 pub(super) fn break_end(ui: &mut Ui, session: &mut Session) {
     let enabled = session.voxel_count() > 0 && session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Break");
+        section(ui, tr!("Break"));
         let panel = &mut session.break_panel;
         egui::Grid::new("break-panel")
             .num_columns(2)
@@ -838,7 +863,7 @@ pub(super) fn break_end(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "break_end", "sapwood");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.sapwood)
-                        .hint_text("e.g. 11, 12")
+                        .hint_text(tr!("e.g. 11, 12"))
                         .desired_width(120.0),
                 );
                 ui.end_row();
@@ -850,10 +875,10 @@ pub(super) fn break_end(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
             });
         ui.horizontal_wrapped(|ui| {
-            if ui.button("Point at selection").clicked() {
+            if ui.button(tr!("Point at selection")).clicked() {
                 session.break_point_at_selection();
             }
-            if ui.button("Break").clicked() {
+            if ui.button(tr!("Break")).clicked() {
                 session.break_from_panel();
             }
         });
@@ -864,7 +889,7 @@ pub(super) fn break_end(ui: &mut Ui, session: &mut Session) {
 pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Scatter");
+        section(ui, tr!("Scatter"));
         let panel = &mut session.scatter_panel;
         egui::Grid::new("scatter-panel")
             .num_columns(2)
@@ -875,11 +900,12 @@ pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "scatter", "kinds");
                 ui.horizontal_wrapped(|ui| {
-                    for (on, name) in panel
-                        .kinds
-                        .iter_mut()
-                        .zip(["Shard", "Chip", "Pebble", "Chunk"])
-                    {
+                    for (on, name) in panel.kinds.iter_mut().zip([
+                        tr!("Shard"),
+                        tr!("Chip"),
+                        tr!("Pebble"),
+                        tr!("Chunk"),
+                    ]) {
                         ui.toggle_value(on, name);
                     }
                 });
@@ -893,7 +919,7 @@ pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "scatter", "palettes");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.palettes)
-                        .hint_text("active slot")
+                        .hint_text(tr!("active slot"))
                         .desired_width(120.0),
                 );
                 ui.end_row();
@@ -905,17 +931,19 @@ pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
             });
         let scope = if session.picked.is_empty() {
-            "Scatter over object"
+            tr!("Scatter over object")
         } else {
-            "Scatter over selection"
+            tr!("Scatter over selection")
         };
         if ui.button(scope).clicked() {
             session.scatter_from_panel();
         }
         ui.label(
-            RichText::new("Pieces fall from the top of the box and rest on what is below.")
-                .small()
-                .color(DIM),
+            RichText::new(tr!(
+                "Pieces fall from the top of the box and rest on what is below."
+            ))
+            .small()
+            .color(DIM),
         );
     });
 }

@@ -10,29 +10,31 @@ use super::*;
 use crate::state::check::{Repair, AXES, CONTACT};
 
 pub(super) fn check(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Model check");
+    section(ui, tr!("Model check"));
     ui.horizontal_wrapped(|ui| {
         let symmetry = &mut session.model_check.options.symmetry;
-        ui.label(RichText::new("Symmetry").small().color(DIM));
+        ui.label(RichText::new(tr!("Symmetry")).small().color(DIM));
         egui::ComboBox::from_id_salt("model-check-symmetry")
             .width(70.0)
-            .selected_text(symmetry.map_or("Off", |axis| AXES[axis]))
+            .selected_text(symmetry.map_or(tr!("Off"), |axis| AXES[axis]))
             .show_ui(ui, |ui| {
-                ui.selectable_value(symmetry, None, "Off");
+                ui.selectable_value(symmetry, None, tr!("Off"));
                 for (axis, name) in AXES.iter().enumerate() {
                     ui.selectable_value(symmetry, Some(axis), *name);
                 }
             })
             .response
-            .on_hover_text("Also list voxels with no mirror across the middle of this axis");
+            .on_hover_text(tr!(
+                "Also list voxels with no mirror across the middle of this axis"
+            ));
         if session.model_check.running() {
             ui.spinner();
-            ui.label("Checking…");
+            ui.label(tr!("Checking…"));
         } else if ui
-            .button("Check scene")
-            .on_hover_text(
-                "Find empty, hidden and disconnected objects and enclosed cavities on a snapshot",
-            )
+            .button(tr!("Check scene"))
+            .on_hover_text(tr!(
+                "Find empty, hidden and disconnected objects and enclosed cavities on a snapshot"
+            ))
             .clicked()
         {
             if let Err(error) = session.start_model_check() {
@@ -54,16 +56,18 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
         return false;
     };
     let stale = session.model_check.stale(&session.objects);
-    ui.label(RichText::new(CONTACT).small().color(DIM));
+    ui.label(RichText::new(crate::i18n::tr(CONTACT)).small().color(DIM));
     if stale {
         ui.label(
-            RichText::new("The scene changed since this check. Check again.")
+            RichText::new(tr!("The scene changed since this check. Check again."))
                 .small()
                 .color(DIM),
         );
     }
     if list.is_empty() {
-        ui.label("Each visible object is nonempty, connected and has no enclosed cavity.");
+        ui.label(tr!(
+            "Each visible object is nonempty, connected and has no enclosed cavity."
+        ));
         return false;
     }
     enum Act {
@@ -90,7 +94,7 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
                 .wrap()
                 .sense(egui::Sense::click()),
             )
-            .on_hover_text("Select the object and pick the voxels this is about")
+            .on_hover_text(tr!("Select the object and pick the voxels this is about"))
             .clicked()
         {
             act = Some(Act::Focus(index));
@@ -100,13 +104,13 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
                 ui.label(RichText::new(shown.text()).small());
                 ui.horizontal_wrapped(|ui| {
                     if ui
-                        .button("Apply")
-                        .on_hover_text("Change the model as previewed, as one undo step")
+                        .button(tr!("Apply"))
+                        .on_hover_text(tr!("Change the model as previewed, as one undo step"))
                         .clicked()
                     {
                         act = Some(Act::Apply);
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(tr!("Cancel")).clicked() {
                         act = Some(Act::Cancel);
                     }
                 });
@@ -117,8 +121,10 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
                     ui.horizontal_wrapped(|ui| {
                         for repair in repairs {
                             if ui
-                                .small_button(repair.label())
-                                .on_hover_text("Preview the cells this changes before applying it")
+                                .small_button(crate::i18n::tr(repair.label()))
+                                .on_hover_text(tr!(
+                                    "Preview the cells this changes before applying it"
+                                ))
                                 .clicked()
                             {
                                 act = Some(Act::Preview(index, repair));

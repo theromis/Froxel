@@ -68,12 +68,12 @@ impl Eq for Op {}
 impl Op {
     pub fn label(&self) -> &'static str {
         match self {
-            Op::Mirror { .. } => "Mirror",
-            Op::Recolor { .. } => "Recolor",
-            Op::Array { .. } => "Array",
-            Op::Bevel { .. } => "Bevel",
-            Op::Noise { .. } => "Noise",
-            Op::Smooth { .. } => "Smooth",
+            Op::Mirror { .. } => tr_mark!("Mirror"),
+            Op::Recolor { .. } => tr_mark!("Recolor"),
+            Op::Array { .. } => tr_mark!("Array"),
+            Op::Bevel { .. } => tr_mark!("Bevel"),
+            Op::Noise { .. } => tr_mark!("Noise"),
+            Op::Smooth { .. } => tr_mark!("Smooth"),
         }
     }
 

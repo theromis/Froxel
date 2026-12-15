@@ -233,12 +233,14 @@ impl Recovery {
         let mut selected = 0;
         let mut deleting = false;
         egui::CentralPanel::default().show(ui, |ui| {
-            ui.heading("Recover unsaved work");
-            ui.label("Open a copy as a new document. The original file stays unchanged.");
+            ui.heading(tr!("Recover unsaved work"));
+            ui.label(tr!(
+                "Open a copy as a new document. The original file stays unchanged."
+            ));
             if let Some(e) = &self.error {
                 ui.label(e);
             }
-            if ui.button("Decide next launch").clicked() {
+            if ui.button(tr!("Decide next launch")).clicked() {
                 self.pending.clear();
                 return;
             }
@@ -253,24 +255,24 @@ impl Recovery {
                         .unwrap_or_default();
                     let name = copy.path.file_stem().unwrap().to_string_lossy();
                     ui.separator();
-                    ui.label(format!(
-                        "{} · {} min ago",
+                    ui.label(trf!(
+                        "{0} · {1} min ago",
                         name.splitn(3, '-').nth(2).unwrap_or(&name),
                         age.as_secs() / 60
                     ));
                     ui.horizontal_wrapped(|ui| {
-                        if ui.button("Recover").clicked() {
+                        if ui.button(tr!("Recover")).clicked() {
                             selected = i + 1;
                         }
                         if self.confirm_delete == Some(i) {
-                            if ui.button("Confirm delete").clicked() {
+                            if ui.button(tr!("Confirm delete")).clicked() {
                                 deleting = true;
                                 selected = i + 1;
                             }
-                            if ui.button("Cancel").clicked() {
+                            if ui.button(tr!("Cancel")).clicked() {
                                 self.confirm_delete = None;
                             }
-                        } else if ui.button("Delete copy").clicked() {
+                        } else if ui.button(tr!("Delete copy")).clicked() {
                             self.confirm_delete = Some(i);
                         }
                     });
@@ -284,7 +286,7 @@ impl Recovery {
                 self.pending.remove(i).discard();
             } else if session.has_unsaved_changes() {
                 self.error =
-                    Some("Save the current document before recovering another copy.".into());
+                    Some(tr!("Save the current document before recovering another copy.").into());
             } else {
                 match self.pending[i].restore(session) {
                     Ok(()) => {

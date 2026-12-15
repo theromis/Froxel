@@ -4,10 +4,10 @@ use std::collections::HashMap;
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-const INSERT_TIP: &str = "Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.";
-const OPEN_TIP: &str = "Open the full model, including its rig, as an unsaved copy";
+const INSERT_TIP: &str = tr_mark!("Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.");
+const OPEN_TIP: &str = tr_mark!("Open the full model, including its rig, as an unsaved copy");
 const PICK_TIP: &str =
-    "Choose a folder of VOX files or a generated library containing library.json";
+    tr_mark!("Choose a folder of VOX files or a generated library containing library.json");
 const SIDE: usize = 256;
 
 pub(super) struct Thumbnail {
@@ -90,7 +90,7 @@ impl Library {
         self.message.clear();
         if let Some(root) = home() {
             if root.is_dir() {
-                match files(&root, "My models", true) {
+                match files(&root, tr_mark!("My models"), true) {
                     Ok(assets) => self.assets.extend(assets),
                     Err(e) => self.message = e,
                 }
@@ -99,7 +99,7 @@ impl Library {
         if let Some(folder) = &self.folder {
             match catalog(folder) {
                 Ok(list) if list.is_empty() => {
-                    self.message = "No VOX models in the selected folder.".into()
+                    self.message = tr!("No VOX models in the selected folder.").into()
                 }
                 Ok(list) => self.assets.extend(list),
                 Err(e) => self.message = e,
@@ -120,7 +120,7 @@ impl Library {
                 storage::replace(&root.join("folder.json"), &bytes).map_err(|e| e.to_string())
             };
             if let Err(e) = write() {
-                self.message = format!("Could not remember folder: {e}");
+                self.message = trf!("Could not remember folder: {0}", e);
             }
         }
     }
@@ -140,7 +140,7 @@ impl Library {
         let result = job
             .worker
             .join()
-            .unwrap_or_else(|_| Err("Preview failed".into()))
+            .unwrap_or_else(|_| Err(tr!("Preview failed").into()))
             .map(|thumb| {
                 (
                     ctx.load_texture(
@@ -148,7 +148,7 @@ impl Library {
                         thumb.image,
                         egui::TextureOptions::LINEAR,
                     ),
-                    format!("{} voxels · {} objects", thumb.voxels, thumb.objects),
+                    trf!("{0} voxels · {1} objects", thumb.voxels, thumb.objects),
                 )
             });
         self.images.insert(job.index, result);
@@ -187,7 +187,7 @@ impl Library {
                     ui.allocate_exact_size(vec2(width - 20., 142.), egui::Sense::click());
                 ui.painter()
                     .rect_filled(rect, 6, Color32::from_rgb(24, 30, 40));
-                let mut summary = "Loading…";
+                let mut summary = tr!("Loading…");
                 match self.images.get(&i) {
                     Some(Ok((handle, stats))) => {
                         ui.painter().image(
@@ -197,7 +197,7 @@ impl Library {
                             Color32::WHITE,
                         );
                         summary = stats;
-                        if response.on_hover_text("Turn 90°").clicked() {
+                        if response.on_hover_text(tr!("Turn 90°")).clicked() {
                             action = Some(Action::Turn(i));
                         }
                     }
@@ -219,9 +219,9 @@ impl Library {
                     if ui
                         .selectable_label(favorite, if favorite { "★" } else { "☆" })
                         .on_hover_text(if favorite {
-                            "Remove from favorites"
+                            tr!("Remove from favorites")
                         } else {
-                            "Add to favorites"
+                            tr!("Add to favorites")
                         })
                         .clicked()
                     {
@@ -234,34 +234,39 @@ impl Library {
                 });
                 ui.add(egui::Label::new(summary).truncate())
                     .on_hover_text(summary);
-                let mut details = asset.category.clone();
-                if let Some(n) = asset.triangles {
-                    details.push_str(&format!(" · {n} triangles"));
-                }
+                let category = crate::i18n::tr(&asset.category);
+                let details = match asset.triangles {
+                    Some(n) => trf!("{0} · {1} triangles", category, n),
+                    None => category.to_string(),
+                };
                 ui.add(egui::Label::new(RichText::new(details).small()).truncate());
                 if asset.parametric {
                     if ui
-                        .link("Customize parameters")
-                        .on_hover_text("Preview variations before opening or inserting")
+                        .link(tr!("Customize parameters"))
+                        .on_hover_text(tr!("Preview variations before opening or inserting"))
                         .clicked()
                     {
                         action = Some(Action::Customize(i));
                     }
                 } else if asset.findings.is_empty() {
-                    ui.small("Select the preview to rotate");
+                    ui.small(tr!("Select the preview to rotate"));
                 } else if ui
-                    .link(format!("Review {} notes", asset.findings.len()))
+                    .link(trf!("Review {0} notes", asset.findings.len()))
                     .clicked()
                 {
                     self.message = asset.findings.join(" · ");
                 }
                 ui.horizontal(|ui| {
-                    if ui.button("Open copy").on_hover_text(OPEN_TIP).clicked() {
+                    if ui
+                        .button(tr!("Open copy"))
+                        .on_hover_text(crate::i18n::tr(OPEN_TIP))
+                        .clicked()
+                    {
                         action = Some(Action::Open(i));
                     }
                     if ui
-                        .button("Insert voxels")
-                        .on_hover_text(INSERT_TIP)
+                        .button(tr!("Insert voxels"))
+                        .on_hover_text(crate::i18n::tr(INSERT_TIP))
                         .clicked()
                     {
                         action = Some(Action::Insert(i));
@@ -292,7 +297,7 @@ impl Library {
                     Source::File(_) if asset.parametric => {
                         Template::File(std::sync::Arc::new(asset.source.bytes()?))
                     }
-                    _ => return Err("This model has no parameters.".into()),
+                    _ => return Err(tr!("This model has no parameters.").into()),
                 };
                 self.variation = Some(Variation::new(&asset.name, template));
                 Ok(())
@@ -304,7 +309,7 @@ impl Library {
                 }
                 if let Some(root) = home() {
                     save_favorites(&root, &self.favorites)
-                        .map_err(|e| format!("Could not save favorites: {e}"))?;
+                        .map_err(|e| trf!("Could not save favorites: {0}", e))?;
                 }
                 Ok(())
             }
@@ -364,13 +369,13 @@ impl Library {
             Some(Choice::Open(name, bytes)) => self.deliver(session, mobile, name, bytes, true),
             Some(Choice::Insert(name, bytes)) => self.deliver(session, mobile, name, bytes, false),
             Some(Choice::Save(name, bytes)) => home()
-                .ok_or_else(|| "No library folder available".to_string())
+                .ok_or_else(|| tr!("No library folder available").to_string())
                 .and_then(|root| save_bytes(&root, &name, &bytes))
                 .map(|()| {
                     self.search.clear();
                     self.filter = Filter::default();
                     self.refresh();
-                    self.message = format!("Added {} to My models.", name.trim());
+                    self.message = trf!("Added {0} to My models.", name.trim());
                 }),
         };
         if let Err(e) = result {
@@ -410,17 +415,17 @@ impl Library {
         }
         egui::CentralPanel::default().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                if ui.button("Back to editor").clicked() {
+                if ui.button(tr!("Back to editor")).clicked() {
                     self.close(session);
                     return;
                 }
-                ui.heading("Model library");
+                ui.heading(tr!("Model library"));
                 if session.model_check.running() {
-                    ui.label("Checking…");
+                    ui.label(tr!("Checking…"));
                 } else if ui
-                    .button("Check current")
+                    .button(tr!("Check current"))
                     .on_hover_text(
-                        "Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.",
+                        tr!("Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels."),
                     )
                     .clicked()
                 {
@@ -430,27 +435,27 @@ impl Library {
                     }
                     ctx.request_repaint();
                 }
-                if ui.button("Add current").clicked() {
+                if ui.button(tr!("Add current")).clicked() {
                     self.save_name =
                         Some(session.document_name().trim_end_matches(".vox").to_string());
                 }
                 if !cfg!(any(target_os = "ios", target_os = "android"))
                     && ui
-                        .button("Choose folder…")
-                        .on_hover_text(PICK_TIP)
+                        .button(tr!("Choose folder…"))
+                        .on_hover_text(crate::i18n::tr(PICK_TIP))
                         .clicked()
                 {
-                    if let Some(path) = dialog::pick_folder("Model library") {
+                    if let Some(path) = dialog::pick_folder(tr!("Model library")) {
                         self.set_folder(Some(path));
                     }
                 }
-                if ui.button("Refresh").clicked() {
+                if ui.button(tr!("Refresh")).clicked() {
                     self.refresh();
                 }
             });
             if let Some(folder) = self.folder.clone() {
                 ui.horizontal(|ui| {
-                    if ui.button("Disconnect").clicked() {
+                    if ui.button(tr!("Disconnect")).clicked() {
                         self.set_folder(None);
                     }
                     ui.add(egui::Label::new(folder.display().to_string()).truncate())
@@ -461,26 +466,26 @@ impl Library {
                 ui.horizontal_wrapped(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut name)
-                            .hint_text("Model name")
+                            .hint_text(tr!("Model name"))
                             .desired_width(180.),
                     );
-                    if ui.button("Save copy").clicked() {
+                    if ui.button(tr!("Save copy")).clicked() {
                         match home()
-                            .ok_or_else(|| "No library folder available".to_string())
+                            .ok_or_else(|| tr!("No library folder available").to_string())
                             .and_then(|root| save_copy(session, &root, &name))
                         {
                             Ok(()) => {
                                 self.search.clear();
                                 self.filter = Filter::default();
                                 self.refresh();
-                                self.message = format!("Added {name} to My models.");
+                                self.message = trf!("Added {0} to My models.", name);
                             }
                             Err(e) => {
                                 self.message = e;
                                 self.save_name = Some(name);
                             }
                         }
-                    } else if !ui.button("Cancel").clicked() {
+                    } else if !ui.button(tr!("Cancel")).clicked() {
                         self.save_name = Some(name);
                     }
                 });
@@ -488,17 +493,17 @@ impl Library {
             ui.horizontal_wrapped(|ui| {
                 ui.add(
                     egui::TextEdit::singleline(&mut self.search)
-                        .hint_text("Search models or categories")
+                        .hint_text(tr!("Search models or categories"))
                         .desired_width(220.),
                 );
-                ui.checkbox(&mut self.filter.review, "Needs review");
-                ui.checkbox(&mut self.filter.favorites, "Favorites");
-                ui.checkbox(&mut self.filter.parametric, "Parametric");
+                ui.checkbox(&mut self.filter.review, tr!("Needs review"));
+                ui.checkbox(&mut self.filter.favorites, tr!("Favorites"));
+                ui.checkbox(&mut self.filter.parametric, tr!("Parametric"));
             });
             if self.report {
                 ui.horizontal(|ui| {
-                    ui.strong("Snapshot check");
-                    if ui.small_button("Close").clicked() {
+                    ui.strong(tr!("Snapshot check"));
+                    if ui.small_button(tr!("Close")).clicked() {
                         self.report = false;
                     }
                 });
@@ -514,7 +519,7 @@ impl Library {
             }
             if !self.message.is_empty() {
                 ui.horizontal_wrapped(|ui| {
-                    if ui.button("Dismiss").clicked() {
+                    if ui.button(tr!("Dismiss")).clicked() {
                         self.message.clear();
                     }
                     ui.label(&self.message);
@@ -536,7 +541,7 @@ impl Library {
                 .collect();
             ui.separator();
             if ids.is_empty() {
-                ui.label("No matching models. Clear the search or filters.");
+                ui.label(tr!("No matching models. Clear the search or filters."));
                 return;
             }
             let mut action = None;

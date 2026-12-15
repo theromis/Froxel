@@ -1,0 +1,1640 @@
+@id	language.name	Български
+# Bulgarian (bg) catalog of the Froxel window. Format: docs/localization.md.
+# Columns, separated by a TAB: context <TAB> English source <TAB> translation.
+# Escapes \n \t \\ inside a column. Lines starting with # are comments.
+# Drafted from the plain meaning of the English text; native review welcome.
+
+	#3a6ea5 #ffffff	#3a6ea5 #ffffff
+	(shape derives from bounds)	(формата следва от границите)
+	+x	+x
+	+y	+y
+	+z	+z
+	, from the script	, от скрипта
+	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 само вдлъбнатини, 0 вдлъбнатини и издутини, 1 само издутини.
+	-x	-x
+	-y	-y
+	-z	-z
+	0 grows in smooth patches, 1 in ragged speckle.	0 расте на гладки петна, 1 на накъсани точки.
+	0 keeps the base radius to the tip; 1 thins it to one cell.	0 запазва основния радиус до върха; 1 го изтънява до една клетка.
+	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 разпределя частите равномерно в кутията; 1 ги трупа в средата ѝ.
+	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Надуване и спадане избутват до сила × радиус / 2 клетки на мазок; хващането мести цялото влачене при 1.
+	2x2 supersampling; off keeps hard pixel edges	Суперсемплиране 2x2; изключено запазва резки ръбове на пикселите
+	4-side	4 страни
+	8-side	8 страни
+	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Файл .glb, .gltf или .obj (с неговия .mtl и текстури). Всеки примитив от сцената по подразбиране на glTF се чете с трансформациите на възлите си.
+	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Клетка x y z от частта, върху която действат Изтриване, Преместване и Разделяне, в локални клетки; прилепва към най-близката плътна клетка.
+	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Цвят под този дял от пикселите на изгледите (очи, зеници, ноздри) запазва клетките си и никоя клетка не го приема, освен ако изглед не го нарисува там.
+	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Колона, завършваща под короната, изрязва стената над нея, така че короната е неравна. Изкл.: колоните само добавят клетки.
+	A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)	Концептуален PNG, поставен като първа плочка в следващия контактен лист (MCP preview reference)
+	A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)	Контактен лист от избрани .vox файлове от този ъгъл на камерата, всеки с името си (MCP preview inputs)
+	A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)	Контактен лист от скрипта, изпечен по веднъж за всеки набор параметри от JSON файл с варианти, с името и параметрите на всеки набор (MCP preview variants)
+	A curve through the points instead of straight segments	Крива през точките вместо прави отсечки
+	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Сива карта на дълбочината за същия изрез, бяло отблизо и черно отдалеч (проход на дълбочина от генератор на изображения или Depth Anything V2 в сиви тонове). Клетките пред повърхността ѝ се изрязват, така че кръглата форма излиза кръгла. Без изображение на изглед се използва силуетът на картата.
+	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Маска PNG: остават само пикселите на концепта под мастилото ѝ (прозрачното или цветът на рамката е празно, така че бяло върху черно работи); Обръщане ги премахва (MCP mask).
+	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Нов обект на мястото на активния обект или съществуващ. И в двата случая клетките запазват световните си позиции.
+	A pixel stops once its noise is under this; lower is cleaner	Пикселът спира, щом шумът му падне под това; по-ниско е по-чисто
+	A point on the break plane, in local cells.	Точка от равнината на разчупване, в локални клетки.
+	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	JSON файл с пресети на камерата на проекта: неговото game е изгледът Game на камерата и Game на Сравняване, над camera_presets.json на потребителя и вградения (MCP preview, compare_silhouette и set_view presets)
+	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	JSON файл с пресети на осветлението на проекта, предлаган в Светлина за преглед до lighting_presets.json на потребителя и вградените (MCP preview lightingPresets)
+	A rounded rectangle standing on the path, or a polygon of u v points (u to the left of the path, v up). A cell is in when its centre is inside the profile at the nearest point of the path.	Заоблен правоъгълник, стоящ върху пътя, или многоъгълник от точки u v (u вляво от пътя, v нагоре). Клетката е вътре, когато центърът ѝ е в профила при най-близката точка от пътя.
+	A second depth sheet laid out as the views: its regions give the curvature inside each part, and each row's depth map gives their order and offsets. Use the image generator's sheet here and Depth Anything's as the rows' maps.	Втори лист с дълбочини, подреден като изгледите: областите му дават кривината във всяка част, а картата на дълбочината на всеки ред дава реда и отместванията им. Използвайте тук листа на генератора на изображения, а този на Depth Anything като карти на редовете.
+	A surface cell keeps its slot when at least this many surface neighbours share it, so lines and patches stay.	Повърхностна клетка запазва слота си, когато поне толкова повърхностни съседи го споделят, така че линиите и петната остават.
+	A views sheet PNG (front, side, top, back in two rows and two columns), read as Measure sheet reads it. Empty takes the views of Carve from views.	PNG лист с изгледи (отпред, отстрани, отгоре и отзад в два реда и две колони), прочетен както го чете Измерване на лист. Празно взема изгледите от Изрязване от изгледи.
+	A views sheet PNG: front, side, top, and back in two rows and two columns on a key background.	PNG лист с изгледи: отпред, отстрани, отгоре и отзад в два реда и две колони върху ключов фон.
+	A wedge: full thickness at one edge, one cell at the other	Клин: пълна дебелина на единия ръб, една клетка на другия
+	ACES filmic tonemap.	Филмово тонално съпоставяне ACES.
+	ACES tonemap	Тонално съпоставяне ACES
+	AO radius	Радиус на AO
+	AO target	Цел на AO
+	About how many lumps around the outline.	Приблизително колко буци по контура.
+	Above 0 cuts the top flat (1 halves the section); below 0 the bottom, for a log on the ground.	Над 0 отрязва горната част плоско (1 разполовява сечението); под 0 — долната, за дънер на земята.
+	Absorption	Поглъщане
+	Accents	Акценти
+	Across the path, centred on it.	Напречно на пътя, центрирано върху него.
+	Act only on solid cells of these palette slots, such as a deck filled to a curved outline; empty lays boards over the whole rectangle.	Действа само върху плътни клетки от тези слотове на палитрата, например палуба, запълнена до извит контур; празно полага дъски върху целия правоъгълник.
+	Act only on these palette slots, the wood; empty acts on every slot.	Действа само върху тези слотове на палитрата, дървото; празно действа върху всеки слот.
+	Act only on these palette slots; empty acts on every slot.	Действа само върху тези слотове на палитрата; празно действа върху всеки слот.
+	Active	Активен
+	Active object only	Само активния обект
+	Adaptive	Адаптивно
+	Add	Добавяне
+	Add Array	Добави Масив
+	Add Bevel	Добави Скосяване
+	Add Mirror	Добави Огледало
+	Add Noise	Добави Шум
+	Add Recolor	Добави Преоцветяване
+	Add Smooth	Добави Изглаждане
+	Add an ellipsoid over the selection's box, in the active slot.	Добавя елипсоид върху кутията на селекцията, в активния слот.
+	Add at selection	Добави при селекцията
+	Add bone	Добави кост
+	Add current	Добави текущия
+	Add modifier stack	Добави стек модификатори
+	Add selection	Добави селекцията
+	Add the ellipsoid that fills the selection's box.	Добавя елипсоида, който запълва кутията на селекцията.
+	Add the selection's box, such as a walking surface.	Добавя кутията на селекцията, например повърхност за ходене.
+	Add the selection's centre as a new part line, named part.	Добавя центъра на селекцията като нова линия на част с име part.
+	Add the selection's centre as the next outline point.	Добавя центъра на селекцията като следваща точка от контура.
+	Add the selection's centre as the next point, with the default radii.	Добавя центъра на селекцията като следваща точка, с радиусите по подразбиране.
+	Add the selection's centre as the next point.	Добавя центъра на селекцията като следваща точка.
+	Add the strand (Enter)	Добави нишката (Enter)
+	Add this variation's visible cells beside the scene as one undoable static edit	Добавя видимите клетки на този вариант до сцената като една статична редакция с отмяна
+	Add to favorites	Добави в любими
+	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Добавя видимите клетки до тази сцена като статични обекти. Ригът, скриптовете и нишките остават в библиотеката.
+	Add, remove, or paint	Добавяне, премахване или боядисване
+	Added {0} to My models.	{0} е добавен в Моите модели.
+	Algae	Водорасли
+	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слотове за водорасли от дъното на ивицата до върха ѝ. Празно е активният слот.
+	Align	Подравняване
+	All	Всички
+	All 24	Всички 24
+	All tries the 24 axis-aligned turns; Upright only the 4 about up, for an object already standing on its base.	Всички опитва 24-те завъртания по осите; Изправено само 4-те около вертикалата, за обект, който вече стои на основата си.
+	All visible	Всички видими
+	Along	По дължина
+	Alpha	Алфа
+	Also lighten exposed ridges and corners more convex than this: 0 a flat face, 1 a lone spike.	Изсветлява и изложените хребети и ъгли, по-изпъкнали от това: 0 плоска стена, 1 самотен шип.
+	Also list voxels with no mirror across the middle of this axis	Изброява и воксели без огледален двойник спрямо средата на тази ос
+	Ambient colour	Цвят на околната светлина
+	Ambient energy	Енергия на околната светлина
+	Amount	Количество
+	Amplitude	Амплитуда
+	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Индекс или име на обект, например мрежа, внесена с import_mesh в нов обект, чиято предна повърхност лъчите на всеки изглед трябва да срещнат: целта на дълбочината. Празно е никакъв.
+	Anchor	Котва
+	Angle	Ъгъл
+	Another seed flips other teeth.	Друго семе обръща други зъбци.
+	Another seed gives every face another step	Друго семе дава на всяка стена друга стъпка
+	Another seed lays the bricks out anew	Друго семе подрежда тухлите наново
+	Any	Произволно
+	Aperture	Апертура
+	Apex at	Връх при
+	Apply	Прилагане
+	Apply…	Прилагане…
+	Array	Масив
+	At selection	При селекцията
+	Atmospheric sky	Атмосферно небе
+	Auto	Авто
+	Auto curve	Автоматична крива
+	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Автоматична крива: напасва кривата на картата (гама) към контура на силуета, за карта, която не е линейна по дълбочина, като тази на Depth Anything. Области: калибрира всяка част от картата (по един връх, разделени където сивото скача или пада с повече от Ръб) поотделно спрямо силуетите, за карта, която нормализира всяка част като засенчване, както я рисува генератор на изображения.
+	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Авто: Open Image Denoise, когато библиотеката му се зареди, иначе филтърът по ръбове (MCP render denoiser)
+	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Оси, чиито сечения са заоблени: y предни сечения, z планът, x странични сечения (през шия).
+	Axis	Ос
+	Azimuth	Азимут
+	Back	Отзад
+	Back to editor	Обратно към редактора
+	Background	Фон
+	Background at the bottom; the same as the top for a flat colour	Фон в долната част; същият като горния за плътен цвят
+	Background at the top of the frame	Фон в горната част на кадъра
+	Bake	Изпичане
+	Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)	Изпича разположение на много .vox файлове заедно от JSON файл на сцена (транслация, завъртане, мащаб, наклон и люлеене за всеки екземпляр), всеки засенчен от съседите си и от земята, в един .glb с един атлас. Стойностите на Светлина при изпичане заменят тези от файла, когато е включена (MCP bake_scene)
+	Bake ambient occlusion so crevices, joints, and undersides export darker; 0 is off.	Изпича околна оклузия, така че пукнатините, ставите и долните страни се експортират по-тъмни; 0 е изключено.
+	Bake distance	Разстояние на изпичане
+	Bake light	Светлина при изпичане
+	Bake occlusion	Изпичане на оклузия
+	Bake rays	Лъчи при изпичане
+	Bake scene…	Изпичане на сцена…
+	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Изпича скрипта по веднъж за всеки набор параметри от JSON файл с варианти и записва .vox и .glb с тези опции за всеки набор, после обновява манифеста на папката: тези набори заменят записите си по име, а другите се запазват (MCP export_variants)
+	Bake with the Light section's sun direction.	Изпича с посоката на слънцето от раздел Светлина.
+	Balanced	Балансирано
+	Band	Ивица
+	Band length along the tube in cells	Дължина на ивицата по тръбата в клетки
+	Band or ring size in cells.	Размер на ивица или пръстен в клетки.
+	Bands	Ивици
+	Bands by height in the profile (strata), rings along the path, or random cells.	Ивици по височина в профила (пластове), пръстени по пътя или случайни клетки.
+	Bare	Голо
+	Bark	Кора
+	Bark slot	Слот за кора
+	Bend	Огъване
+	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Огъването извива клетките към посока; стесняването ги мащабира напречно на оста; усукването ги върти около нея; изместването бута повърхността навътре и навън с шум, за буци и израстъци; мащабът уголемява част (глава, око, перка) около точка с плавно затихване, така че чертите на малко същество получават нужните им клетки.
+	Bevel	Скосяване
+	Bevel mode	Режим на скосяване
+	Bias	Отклонение
+	Bind	Свързване
+	Bind each part to the bone of its name when there is one.	Свързва всяка част с костта със същото име, ако има такава.
+	Black is near.	Черното е близо.
+	Blade	Острие
+	Blend	Смесване
+	Blend shapes	Смесване на форми
+	Blend the shapes again mirrored across x about the object's centre.	Смесва формите отново, огледално по x спрямо центъра на обекта.
+	Blocks	Блокове
+	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Блокове преквантува формата в кубове с размер Size клетки, така че всяко стъпало е високо Size (едрият вид на концептуални кубове). Разместване мести ръбовете на едноклетъчните стъпала по горната повърхност на зъбци, така че да не образуват дълги равни контури.
+	Bloom	Сияние
+	Bloom chance	Шанс за цвят
+	Bloom slots beside the strands; empty grows none.	Слотове за цветове до нишките; празно не отглежда нищо.
+	Blooms	Цветове
+	Blur of the surface the bricks follow	Размазване на повърхността, която тухлите следват
+	Board length range along the axis, in cells. End joints keep clear of those of the neighbouring rows, and a row's first and last boards are sawn to fit.	Диапазон на дължината на дъските по оста, в клетки. Челните фуги стоят далеч от тези на съседните редове, а първата и последната дъска на реда се срязват по мярка.
+	Board tones, at least two different slots; each board takes one, never that of the board before it, so the boards never read as one stripe.	Тонове на дъските, поне два различни слота; всяка дъска взема един, никога този на предишната, така че дъските никога не изглеждат като една ивица.
+	Board width range across the axis, in cells.	Диапазон на ширината на дъските напречно на оста, в клетки.
+	Bob	Поклащане
+	Bone	Кост
+	Bones	Кости
+	Bones on saved render	Кости в записания рендер
+	Both	И двете
+	Bottom	Отдолу
+	Bounces	Отскоци
+	Box	Кутия
+	Box Select	Избор с кутия
+	Box markers over the active object's solid cells, for a game's colliders. Hollows stay open: a hold under a deck, a hatch, a hole in a hull.	Маркери-кутии върху плътните клетки на активния обект, за колайдерите на игра. Кухините остават отворени: трюм под палуба, люк, дупка в корпус.
+	Box_select	Избор с кутия
+	Boxes	Кутии
+	Boxes Scatter, Relief, Joints, Weather, Bark, Planks, Cavity, Radial relief, Foliage, and Growth leave alone: ledge tops, cave floors, river beds.	Кутии, които Разпръскване, Релеф, Стави, Изветряне, Кора, Дъски, Кухини, Радиален релеф, Листа и Растеж не докосват: горни части на первази, подове на пещери, речни корита.
+	Boxes are named prefix_1, prefix_2, and so on. Building again replaces this prefix's boxes on the object. Empty is the object's name plus _collider.	Кутиите се наричат prefix_1, prefix_2 и т.н. Повторното изграждане заменя кутиите с този префикс върху обекта. Празно е името на обекта плюс _collider.
+	Branching levels	Нива на разклоняване
+	Break	Разчупване
+	Bricks	Тухли
+	Broken	Счупено
+	Browse models and add the current document	Разглеждане на модели и добавяне на текущия документ
+	Brush	Четка
+	Brush size in cells	Размер на четката в клетки
+	Build collision	Изгради колизия
+	Building the sheet…	Изграждане на листа…
+	Bump size in cells	Размер на издутината в клетки
+	Bump size in cells.	Размер на издутината в клетки.
+	CCW (right-hand rule)	Обратно на часовника (правило на дясната ръка)
+	CLIP	CLIP
+	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: сравнява всеки изглед с модела парче по парче и в най-несходните парчета оставя всеки изглед да покаже своите цветове, запазени само когато изгледите стават по-сходни (лица, очи, крака). Изисква теглата CLIP ViT-B/32 в models/clip-vit-base-patch32.safetensors в папката за поддръжка на Froxel. Кръгове и парчета, опитвани на кръг.
+	CW	По часовника
+	Calibrate each map against the silhouette hull.	Калибрира всяка карта спрямо обвивката на силуета.
+	Calibrate each region of the depth map on its own against the silhouettes.	Калибрира всяка област от картата на дълбочината поотделно спрямо силуетите.
+	Camera	Камера
+	Camera presets…	Пресети на камерата…
+	Cancel	Отказ
+	Cancelled: the last finished sheet is shown.	Отказано: показан е последният завършен лист.
+	Candidates per light sample	Кандидати на проба светлина
+	Caps	Шапки
+	Caps: caps on tops (and undersides with Bottom) and curtains down the sides. Cushions: separate cushions where the surface faces up, or Facing, never one band, with drapes over the edges.	Шапки: шапки отгоре (и отдолу с Отдолу) и завеси надолу по страните. Възглавници: отделни възглавници, където повърхността гледа нагоре или Посока, никога една ивица, с драперии през ръбовете.
+	Carve	Изрязване
+	Carve from views	Изрязване от изгледи
+	Carve from views row	Ред на Изрязване от изгледи
+	Carve's views	Изгледи на Изрязване
+	Catalog	Каталог
+	Cavity	Кухини
+	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Клетка на минималния ъгъл на кутията: локална за активния обект или световна клетка със Свят.
+	Cells / px	Клетки / px
+	Cells a plate's slot reaches in along the normal.	Колко клетки навлиза слотът на плочата по нормалата.
+	Cells across along the surface; the height follows the picture.	Клетки напречно по повърхността; височината следва картината.
+	Cells along the longest axis, at most 256.	Клетки по най-дългата ос, най-много 256.
+	Cells around the point scaled as one rigid piece.	Клетки около точката, мащабирани като едно твърдо парче.
+	Cells from one copy to the next	Клетки от едно копие до следващото
+	Cells from the starting surface that may be added outside or removed inside.	Клетки от началната повърхност, които може да се добавят отвън или премахнат отвътре.
+	Cells into the solid; 1 is the surface alone.	Клетки навътре в тялото; 1 е само повърхността.
+	Cells of path per slot of the rings	Клетки от пътя на слот от пръстените
+	Cells over which a recess fades in from its ends (flutes) or the foot (gores, which also fade toward the crown). Off: the width (at least 2) for flutes, 6 for gores.	Клетки, по които вдлъбнатината се появява плавно от краищата си (канелюри) или от основата (сегменти, които затихват и към короната). Изкл.: ширината (поне 2) за канелюри, 6 за сегменти.
+	Cells painted into the solid along the normal; 1 is the surface alone.	Клетки, боядисани навътре по нормалата; 1 е само повърхността.
+	Cells past the radius over which the scale eases back to none, so the part stays attached and the rest stays put.	Клетки след радиуса, през които мащабът плавно отслабва до нула, така че частта остава прикрепена, а останалото не мърда.
+	Cells per file unit.	Клетки на единица от файла.
+	Cells per image pixel, such as 0.25 for 4 pixels a cell. Used for every view when Size is empty.	Клетки на пиксел от изображението, например 0.25 за 4 пиксела на клетка. Използва се за всеки изглед, когато Размер е празно.
+	Cells per image pixel.	Клетки на пиксел от изображението.
+	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Клетки, които споделят стена, ръб или ъгъл (26 съседа), се броят за една част.
+	Cells: a surface cell off a view's ink takes the nearest ink within this.	Клетки: повърхностна клетка извън мастилото на изглед взема най-близкото мастило в този обхват.
+	Center	Център
+	Central	Централно
+	Centres	Центрове
+	Chain	Верига
+	Chance of a bloom beside each strand cell.	Шанс за цвят до всяка клетка на нишка.
+	Chance per cell across a board's end that it is cut back 1 or 2 cells: about 0.3 for old wood, 0 for square ends.	Шанс за клетка по края на дъската да е отрязана с 1 или 2 клетки: около 0.3 за старо дърво, 0 за прави краища.
+	Chance that a flat face cell is dented.	Шанс клетка от плоска стена да е вдлъбната.
+	Chance that an edge cell loses a chip; corners are likelier.	Шанс клетка от ръб да загуби отломка; ъглите са по-вероятни.
+	Change the model as previewed, as one undo step	Променя модела както в прегледа, като една стъпка за отмяна
+	Check current	Провери текущия
+	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Проверява всеки обект за празна, скрита или несвързана геометрия. Изберете находка, за да изберете вокселите ѝ.
+	Check scene	Провери сцената
+	Checking…	Проверка…
+	Chip	Отломка
+	Chip size	Размер на отломката
+	Choose a folder of VOX files or a generated library containing library.json	Изберете папка с VOX файлове или генерирана библиотека с library.json
+	Choose a mesh and import it.	Изберете мрежа и я внесете.
+	Choose a model name without a path.	Изберете име на модела без път.
+	Choose folder…	Избор на папка…
+	Choose the PNG.	Изберете PNG файла.
+	Choose the concept PNG.	Изберете концептуалния PNG.
+	Choose the depth PNG.	Изберете PNG с дълбочина.
+	Choose the detail depth PNG.	Изберете PNG с детайлна дълбочина.
+	Choose the mask PNG.	Изберете PNG с маска.
+	Choose the original catalog folder.	Изберете оригиналната папка на каталога.
+	Choose the sheet PNG.	Изберете PNG на листа.
+	Choose where to write the PNG.	Изберете къде да се запише PNG.
+	Chunk	Буца
+	Circle	Кръг
+	Clamp direct	Ограничаване на директната
+	Clamp indirect	Ограничаване на непреката
+	Clean	Почистване
+	Clear	Изчистване
+	Clear object	Изчисти обекта
+	Clear pose	Изчисти позата
+	Click points on a surface; click a strand to edit it.	Щракнете точки върху повърхност; щракнете нишка, за да я редактирате.
+	Clips	Клипове
+	Clockwise	По часовника
+	Close	Затваряне
+	Close the comparison over the viewport.	Затваря сравнението над изгледа.
+	Clump	Туфа
+	Clump height over width; below 1 clumps are wider than tall.	Височина на туфата към ширината; под 1 туфите са по-широки, отколкото високи.
+	Clump radius range in cells.	Диапазон на радиуса на туфите в клетки.
+	Cluster	Клъстер
+	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Клъстер: цветовете на обекта стават Colors клъстера (k-means в Oklab), като малките отличителни акценти като очите се запазват. Прилепване: всеки цвят взема най-близкия от списъка Палитра. Почистване на точки: само мажоритарният филтър.
+	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Клъстери на палитрата, споделени от всички изгледи (k-means в Oklab), плюс запазени акценти като очите.
+	Coil radius as a share of the box	Радиус на спиралата като дял от кутията
+	Collision from voxels	Колизия от воксели
+	Color	Цвят
+	Color. Long-press, then tap a voxel to pick its color	Цвят. Задръжте, после докоснете воксел, за да вземете цвета му
+	Colors	Цветове
+	Colour	Цвят
+	Colour atlas	Цветови атлас
+	Colour from	Цвят от
+	Colour of the baked ambient light.	Цвят на изпечената околна светлина.
+	Colour of the baked sun.	Цвят на изпеченото слънце.
+	Colour weight	Тежест на цвета
+	Colours	Цветове
+	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Цветове на пикселизацията, общи за всички изгледи (pixelate_views colors), с очите и зениците запазени като акценти.
+	Colours of the shared palette, plus kept accents such as eyes.	Цветове на общата палитра, плюс запазени акценти като очите.
+	Colours whose pixels are background too, such as water and splashes: #rrggbb separated by spaces, with their RGB tolerance (MCP excludeColors, excludeTolerance).	Цветове, чиито пиксели също са фон, например вода и пръски: #rrggbb, разделени с интервали, с допуска им в RGB (MCP excludeColors, excludeTolerance).
+	Column top range relative to the crown: negative ends short of it, positive rises above it.	Диапазон на върха на колоните спрямо короната: отрицателно свършва под нея, положително се издига над нея.
+	Column width range along the face, in cells.	Диапазон на ширината на колоните по стената, в клетки.
+	Columns	Колони
+	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Колони: вертикални колони със случайна ширина и хоризонтални фуги. Редове: блокове в превръзка. Пукнатини: неправилна мрежа от пукнатини.
+	Compare	Сравняване
+	Compare silhouette	Сравняване на силует
+	Components	Компоненти
+	Concept	Концепт
+	Cone	Конус
+	Confirm delete	Потвърдете изтриването
+	Conifer	Иглолистно
+	Connectivity	Свързаност
+	Connector	Съединител
+	Constant	Постоянно
+	Copies in all, the input first	Общо копия, първото е входът
+	Copy	Копиране
+	Copy color	Копирай цвета
+	Copy the Sweep panel's points and curve.	Копира точките и кривата от панела Изтегляне.
+	Core	Сърцевина
+	Corner radius in cells	Радиус на ъглите в клетки
+	Corner rounding.	Заобляне на ъглите.
+	Corners	Ъгли
+	Corners (26)	Ъгли (26)
+	Could not remember folder: {0}	Папката не може да бъде запомнена: {0}
+	Could not save favorites: {0}	Любимите не могат да бъдат записани: {0}
+	Could not write {0}: {1}	{0} не може да бъде записан: {1}
+	Count	Брой
+	Count parts	Преброяване на части
+	Count the parts sticking out of the top view's body (flippers, legs, head, tail), to catch a top view with too many.	Преброява частите, стърчащи от тялото в изгледа отгоре (перки, крака, глава, опашка), за да хване изглед отгоре с твърде много.
+	Counts on preview	Броене в прегледа
+	Course	Ред
+	Course height range in cells with Courses; with Columns, the spacing of the bed joints across a column.	Диапазон на височината на редовете в клетки с Редове; с Колони — разстоянието между хоризонталните фуги в колоната.
+	Courses	Редове
+	Cover only these slots. Empty is every slot.	Покрива само тези слотове. Празно е всеки слот.
+	Cover this slot again	Покрий отново този слот
+	Coverage	Покритие
+	Coverage at the bottom of the band.	Покритие в долната част на ивицата.
+	Coverage of the faces.	Покритие на стените.
+	Cracks	Пукнатини
+	Crop	Изрязване на кадъра
+	Crown	Корона
+	Cube length along the path, in cells	Дължина на куба по пътя, в клетки
+	Cubes	Кубове
+	Cubes whose decision would move the surface further than this many cells stay as they are, so thin parts survive.	Кубовете, чието решение би преместило повърхността с повече от толкова клетки, остават както са, така че тънките части оцеляват.
+	Current pose	Текуща поза
+	Curtain length range in cells with Caps, drape length with Cushions.	Диапазон на дължината на завесите в клетки с Шапки, дължина на драперията с Възглавници.
+	Curtains	Завеси
+	Curve	Крива
+	Cushion radius range in cells.	Диапазон на радиуса на възглавниците в клетки.
+	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Дебелина на възглавницата: отгоре с Шапки (1 до 3), в средата на възглавницата с Възглавници (1 до 4).
+	Cushions	Възглавници
+	Customize parameters	Настройка на параметрите
+	Customize {0}	Настройка на {0}
+	Cut	Изрязване
+	Cut bark on object	Изрежи кора на обекта
+	Cut bark on selection	Изрежи кора на селекцията
+	Cut bumps and fill pits toward the mean plane	Изрязва издутините и запълва ямите към средната равнина
+	Cut every cube's edges this many cells back	Отрязва ръбовете на всеки куб с толкова клетки навътре
+	Cut joints in object	Изрежи фуги в обекта
+	Cut joints in selection	Изрежи фуги в селекцията
+	Cut only these palette slots, such as the stone; empty cuts every slot.	Изрязва само тези слотове на палитрата, например камъка; празно изрязва всеки слот.
+	Cut recesses on object	Изрежи вдлъбнатини на обекта
+	Cut recesses on selection	Изрежи вдлъбнатини на селекцията
+	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Срязва тръбата право в първата и последната ѝ точка, вместо да ги заобля, за тръби, дискове, джанти и колела
+	Cylinder	Цилиндър
+	Dab radius in cells.	Радиус на мазка в клетки.
+	Dark	Тъмно
+	De-terrace	Премахване на тераси
+	Decal	Стикер
+	Decide next launch	Реши при следващото стартиране
+	Deepest pit in cells.	Най-дълбоката яма в клетки.
+	Deepest point of a recess, in cells in from the outer surface.	Най-дълбоката точка на вдлъбнатината, в клетки навътре от външната повърхност.
+	Default half-width across the path and half-height (up for a level path).	Полуширина по подразбиране напречно на пътя и полувисочина (нагоре за хоризонтален път).
+	Default turn of the section about the path, in degrees.	Завъртане по подразбиране на сечението около пътя, в градуси.
+	Deflate	Спадане
+	Deform	Деформация
+	Deform object	Деформирай обекта
+	Deform selection	Деформирай селекцията
+	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Градуси, с които Изправено може да мести посоката нагоре на мрежата. Най-тънката ос на рибата лежи хоризонтално, така че по-голям наклон би я положил на хълбок; над това се запазва посоката нагоре на файла.
+	Degrees about X, then Y, then Z, after the up axis.	Градуси около X, после Y, после Z, след оста нагоре.
+	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Градуси около вертикалата, на които активът е завъртян там, където е поставен в ниво, като Godot rotation_degrees.y. Изгледът Game, Game на Сравняване и слънцето на игрова светлина го използват, така че активът изглежда както в нивото (MCP placementYaw)
+	Degrees above level; 90 looks straight down	Градуси над хоризонта; 90 гледа право надолу
+	Degrees between fine steps about up around the best turn, and how far they go each way. 0 turns them off. Tilt also steps about X and Y.	Градуси между фините стъпки около вертикалата покрай най-доброто завъртане и докъде стигат във всяка посока. 0 ги изключва. Наклон стъпва и около X и Y.
+	Degrees from straight up a surface may face and still take the pattern; the selection's box limits it too.	Градуси от вертикалата, под които повърхността може да гледа и пак да получи шарката; кутията на селекцията също я ограничава.
+	Degrees over the length: the bend (negative bends away from the direction), or the twist.	Градуси по дължината: огъването (отрицателно огъва обратно на посоката) или усукването.
+	Degrees the flat sky's horizon blends over	Градуси, в които хоризонтът на плоското небе преминава
+	Degrees to turn a flat or blade cross-section about the axis	Градуси за завъртане на плоско или острие сечение около оста
+	Degrees: a surface turned further than this from the view is left alone, so steep sides get no streaks. 90 is no limit.	Градуси: повърхност, обърната повече от това спрямо изгледа, не се пипа, така че стръмните страни не получават ивици. 90 е без ограничение.
+	Degrees: a view recolours only cells whose surface faces it within this angle; a seen cell no view faces takes the view facing it most. 90 is no limit.	Градуси: изгледът преоцветява само клетки, чиято повърхност гледа към него в този ъгъл; видима клетка, към която не гледа никой изглед, взема изгледа, към който гледа най-много. 90 е без ограничение.
+	Degrees: the decal stops where the surface turns further than this from the point's normal, so it never wraps round a thin part.	Градуси: стикерът спира там, където повърхността се обръща повече от това спрямо нормалата на точката, така че никога не обвива тънка част.
+	Delete	Изтриване
+	Delete bone	Изтрий кост
+	Delete copy	Изтрий копието
+	Delete the selected point, or the strand (Delete)	Изтрива избраната точка или нишката (Delete)
+	Denoise	Обезшумяване
+	Denoise\n{0}	Обезшумяване\n{0}
+	Density	Плътност
+	Depth	Дълбочина
+	Depth detail	Детайл на дълбочината
+	Depth parts	Части по дълбочина
+	Depth weight	Тежест на дълбочината
+	Deselect	Отмяна на избора
+	Despeckle	Почистване на точки
+	Despeckle passes.	Проходи за почистване на точки.
+	Diffuse	Дифузно
+	Directions	Посоки
+	Dirt	Мръсотия
+	Disc size	Размер на диска
+	Disconnect	Прекъсване на връзката
+	Dismiss	Затвори
+	Displace	Изместване
+	Distance	Разстояние
+	Do not start over on every orbit or edit step; trace again once the view holds still	Не започва отначало при всяка стъпка на орбита или редакция; трасира отново, щом изгледът спре да се движи
+	Document	Документ
+	Don't Save	Без запис
+	Don't save	Без запис
+	Down	Надолу
+	Downscale	Смаляване
+	Drag a box.	Плъзнете кутия.
+	Drag a rectangle.	Плъзнете правоъгълник.
+	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Плъзнете в празно място, за да изберете. X Y Z въртят селекцията. Shift обръща.
+	Drapes	Драперии
+	Draw a new seed within the script's range	Изтегля ново семе в обхвата на скрипта
+	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Рисува кутиите за колизия, точките и съединителите с имената им върху Запис на преглед и контактните листове; скритото от модела е избледняло и прекъснато (MCP preview overlay)
+	Draw the cells and strands bevelled as the Export section's Bevel writes them	Рисува клетките и нишките скосени, както ги записва Скосяване в раздел Експорт
+	Drop the points (Esc)	Отхвърля точките (Esc)
+	Duplicate	Дублиране
+	Each drag adds a point to one tube	Всяко плъзгане добавя точка към една тръба
+	Each visible object is nonempty, connected and has no enclosed cavity.	Всеки видим обект е непразен, свързан и няма затворена кухина.
+	Edge bevel of the rounded box in cells.	Скосяване на ръбовете на заоблената кутия в клетки.
+	Edge filter	Филтър по ръбове
+	Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({0}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there.	Филтър, отчитащ ръбовете, върху завършения кадър. Open Image Denoise се използва, когато библиотеката му е открита ({0}); python3 tools/fetch_oidn.py <папка на двоичния файл froxel> я поставя там.
+	Edge: the grey step (0..1) between two regions, a jump or a valley between two peaks.	Ръб: стъпката в сивото (0..1) между две области, скок или долина между два върха.
+	Edges	Ръбове
+	Edges (18)	Ръбове (18)
+	Edit	Редактиране
+	Edit it with the Strand tool	Редактирайте я с инструмента Нишка
+	Edited by hand since the modifiers ran: bake to keep the edits, or remove to go back to the source.	Редактирано на ръка след изпълнението на модификаторите: изпечете, за да запазите редакциите, или премахнете, за да се върнете към източника.
+	Elevation	Височина
+	Ellipsoid	Елипсоид
+	Ellipsoid at selection	Елипсоид при селекцията
+	Ellipsoids	Елипсоиди
+	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Елипсоиди: формата на короната, широка среда и няколко дяла. От слотове: клетките на вече изваяна корона, прегрупирани; тези, които никоя туфа не запазва, се премахват.
+	Emission	Излъчване
+	Emissive	Излъчващ
+	Empty	Празно
+	End	Край
+	Ends	Краища
+	Erase	Изтриване
+	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Изтрива клетките на щриха, вместо да боядисва с активния слот: шев, дълбок Depth клетки.
+	Euclidean	Евклидово
+	Even	Равномерно
+	Every cube rounded, grooves between them	Всеки куб заоблен, с канали между тях
+	Every cube, or only the shape's outer edges	Всеки куб или само външните ръбове на формата
+	Examples	Примери
+	Exclude	Изключване
+	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Степен на тежестта по посока на изгледа: по-висока оставя изгледа, който гледа най-право към клетката, да решава сам.
+	Export	Експорт
+	Export .vox files on disk to .glb with these options	Експортира .vox файлове от диска в .glb с тези опции
+	Export Mesh…	Експорт на мрежа…
+	Export Models…	Експорт на модели…
+	Export PNG…	Експорт на PNG…
+	Export mesh…	Експорт на мрежа…
+	Export models…	Експорт на модели…
+	Export sprite sheet	Експорт на спрайт лист
+	Export variants…	Експорт на варианти…
+	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Експорт на варианти… записва нов манифест само с експортираните набори, вместо да ги слива с този в папката (MCP export_variants replace)
+	Exposure	Експозиция
+	Extra cells between neighbouring clumps; larger shows more dark core.	Допълнителни клетки между съседни туфи; повече показва повече тъмна сърцевина.
+	Extrude	Екструдиране
+	Face	Стена
+	Face UVs	UV на стените
+	FaceUv	UV на стените
+	Faces	Стени
+	Faces (6)	Стени (6)
+	Facing	Посока
+	Factor	Коефициент
+	Fade	Затихване
+	Falloff	Затихване
+	Fast	Бързо
+	Favorites	Любими
+	Features	Черти
+	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Черти: всяка малка област, която се отличава от околното (очи, зеници, зъби, ноздри, петна), запазва поне една клетка. Тънко: клетка по средната линия на част, по-тънка от клетка (перка, крак), остава с мастило. Почистване на точки: проходи на мажоритарен филтър върху самотни клетки.
+	Fewest cells between two cushions.	Най-малко клетки между две възглавници.
+	File	Файл
+	File is Z-up	Файлът е Z-нагоре
+	Fill	Запълване
+	Fill an empty cell with at least this many solid neighbours; 27 never fills	Запълва празна клетка с поне толкова плътни съседи; 27 никога не запълва
+	Fill an empty cell with at least this many solid neighbours; 27 never fills.	Запълва празна клетка с поне толкова плътни съседи; 27 никога не запълва.
+	Fill at	Запълване при
+	Fill holes	Запълни дупките
+	Fill pockets	Запълни джобовете
+	Fill polygon	Запълване на многоъгълник
+	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Ширина на закръглението в клетки, където формите се срещат: 0 е рязко обединение, 2 до 6 ги слива като глина.
+	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Запълва ямите и премахва шиповете, като пази цветовете. Премахва и всичко с дебелина една клетка.
+	Filter	Филтър
+	Find empty, hidden and disconnected objects and enclosed cavities on a snapshot	Намира празни, скрити и несвързани обекти и затворени кухини върху моментна снимка
+	Fine steps	Фини стъпки
+	Finer layers, each half the size and height.	По-фини слоеве, всеки с половин размер и височина.
+	Finish	Завършване
+	Finish ({0} points)	Завършване ({0} точки)
+	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Първа и последна клетка по оста: краищата на канелюрите или основата и върхът на купола. Изкл.: обхватът на тялото.
+	First depth along the extrusion axis	Първа дълбочина по оста на екструдиране
+	Fissure depth range in cells; plate ends and cracks take the smaller.	Диапазон на дълбочината на пукнатините в клетки; краищата на плочите и пукнатините вземат по-малката.
+	Fit	Напасване
+	Fit box	Напасване на кутия
+	Fit finds the one scale and offset with the most overlap; Height and Width match that extent. Proportions are kept.	Напасване намира единствения мащаб и отместване с най-голямо припокриване; Височина и Ширина съвпадат по този размер. Пропорциите се запазват.
+	Fit scale	Мащаб на напасване
+	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Напасване разтяга изображението върху кутията, както се вижда от изгледа; изключено го поставя при Клетки / px, центрирано и стъпило на дъното на кутията, както прави Изрязване от изгледи.
+	Fit to views	Напасване към изгледите
+	Flat	Плоско
+	Flat ends	Плоски краища
+	Flat palette colours, no light, from this camera angle	Плоски цветове от палитрата, без светлина, от този ъгъл на камерата
+	Flat top	Плосък връх
+	Flatten	Сплескване
+	Flip	Обръщане
+	Flood	Наводняване
+	Flood Select	Избор с наводняване
+	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Наводнява фона от рамката на изрязването, преминавайки към съседи в това RGB разстояние, за фон като на снимка или с преливане (MCP flood).
+	Flood_select	Избор с наводняване
+	Flutes	Канелюри
+	Flutes: cells across each flute. Off: 0.6 of the pitch.	Канелюри: клетки напречно на всеки канелюр. Изкл.: 0.6 от стъпката.
+	Focus	Фокус
+	Focus distance in cells, with an aperture above 0.	Фокусно разстояние в клетки, при апертура над 0.
+	Folder	Папка
+	Foliage	Листа
+	Foliage seed	Семе на листата
+	Follow	Следване
+	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	За малко същество (20 до 60 клетки): изгледите от Изрязване от изгледи, пикселизирани по кутията на обекта.
+	Frame	Кадър
+	Frames a second, sampled from 0 to the last key	Кадри в секунда, взети от 0 до последния ключ
+	From	От
+	From Sweep	От Изтегляне
+	From image	От изображение
+	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	От изображението: всеки пиксел се квантува до най-близкия слот на палитрата. Изключено боядисва с активния слот, където изображението има мастило.
+	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	От изгледите: всяка клетка взема пиксела от изгледа, чиято повърхност е най-близо, квантуван до палитрата. Изключено запълва с активния слот.
+	From views	От изгледи
+	Front	Отпред
+	Game	Игра
+	Game view	Изглед Game
+	Gap	Пролука
+	Gap depth under the surface, in cells.	Дълбочина на пролуката под повърхността, в клетки.
+	Gap range between boards, in cells: empty down through the boards to the dirt.	Диапазон на пролуките между дъските, в клетки: празно надолу през дъските до пръстта.
+	Gap width in cells.	Ширина на пролуката в клетки.
+	Generator	Генератор
+	Geodesic	Геодезично
+	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезично: всяка клетка отива към най-близкото семе през тялото, така че челюстта не взема бузата през устата. Изкл.: разстояние по права линия.
+	Geometry	Геометрия
+	Give the length	Задайте дължината
+	Give the origin	Задайте началото
+	Give the strand the active palette slot	Дава на нишката активния слот на палитрата
+	Glass	Стъкло
+	Glow around light brighter than the threshold, on the finished frame	Сияние около светлина, по-ярка от прага, върху завършения кадър
+	Go back to the source voxels and drop the stack: what the modifiers made and any hand edits since are dropped. Undo brings them back	Връща се към изходните воксели и премахва стека: създаденото от модификаторите и всякакви ръчни редакции оттогава се премахват. Отмяната ги връща
+	Gores	Сегменти
+	Grab	Хващане
+	Gradient	Преливане
+	Grant Folder Access…	Даване на достъп до папка…
+	Greedy-merge coplanar faces of one palette slot.	Сливане на копланарни стени от един слот на палитрата.
+	Groove	Канал
+	Groove between bricks, in cells	Канал между тухлите, в клетки
+	Grow	Растеж
+	Grow algae on object	Отгледай водорасли върху обекта
+	Grow algae on selection	Отгледай водорасли върху селекцията
+	Grow crown	Отгледай корона
+	Grow crown in selection	Отгледай корона в селекцията
+	Grow moss on object	Отгледай мъх върху обекта
+	Grow moss on selection	Отгледай мъх върху селекцията
+	Grow only on these palette slots, such as the stone; empty grows on every slot.	Расте само върху тези слотове на палитрата, например камъка; празно расте върху всеки слот.
+	Growth	Растеж
+	Guard	Защита
+	Half cells	Половин клетки
+	Hang vines from object	Окачи лиани на обекта
+	Hang vines from selection	Окачи лиани на селекцията
+	Height	Височина
+	Height the column tops scatter around. Off: the highest solid cell of the box.	Височина, около която се разпръскват върховете на колоните. Изкл.: най-високата плътна клетка на кутията.
+	Helix	Спирала
+	Hidden objects	Скрити обекти
+	Hide	Скриване
+	Hide Froxel	Скрий Froxel
+	Hide Others	Скрий другите
+	Hide overlay	Скрий наслагването
+	Hide the tree	Скрива дървото
+	High	Високо
+	Hole size	Размер на дупката
+	Horizon	Хоризонт
+	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Хоризонталните разрези между кутиите лежат в равнини през толкова клетки, освен ако само друга височина отваря кухина. 1 е всяка височина. Ивиците по Z го заменят.
+	How a dab fades from its centre to its radius	Как мазокът затихва от центъра до радиуса си
+	How a recess fades out over Fade cells: round (a cupped end), taper, or square.	Как вдлъбнатината изчезва през Fade клетки: заоблено (вдлъбнат край), стесняване или право.
+	How concave a cell must be to darken: 0 a flat face, 1 a closed pocket.	Колко вдлъбната трябва да е клетката, за да потъмнее: 0 плоска стена, 1 затворен джоб.
+	How deep a brick reaches in, in cells	Колко навътре стига тухлата, в клетки
+	How each view's crop is placed over the object's projection, once, before the fit: Fit finds the scale and offset with the most overlap; Height and Width match that extent, bottoms and centres lined up.	Как изрязването на всеки изглед се поставя върху проекцията на обекта, веднъж, преди напасването: Напасване намира мащаба и отместването с най-голямо припокриване; Височина и Ширина съвпадат по този размер, с подравнени дъна и центрове.
+	How far a brick stands out, in cells	Колко изпъква тухлата, в клетки
+	How far a cell must face up (or Facing) to take moss: 0 the upper half of a log, 0.7 only its crown.	Колко нагоре (или към Посока) трябва да гледа клетката, за да получи мъх: 0 горната половина на дънер, 0.7 само короната му.
+	How far a column reaches back into the face, and how deep the cut above a short column goes.	Колко навътре в стената стига колоната и колко дълбок е разрезът над къса колона.
+	How far a column stands out of the face, in cells.	Колко изпъква колоната от стената, в клетки.
+	How far a point may be from the surface it snaps to, in cells.	Колко далеч може да е точката от повърхността, към която прилепва, в клетки.
+	How far along the axis it runs. Off: the cells' extent.	Докъде стига по оста. Изкл.: обхватът на клетките.
+	How far branches bend from regular	Колко се отклоняват клоните от правилното
+	How far inward the surface stands at each height, one pair per line: z inset. Linear between pairs, the end value beyond them, and a negative inset is outside the outline. One number is the same at every height.	Колко навътре стои повърхността на всяка височина, по една двойка на ред: z отстъп. Линейно между двойките, крайната стойност извън тях, а отрицателен отстъп е извън контура. Едно число е еднакво на всяка височина.
+	How far pits and the uneven face reach into the wood, in cells.	Колко навътре в дървото стигат ямите и неравната повърхност, в клетки.
+	How far the glow spreads, as a share of the frame height	Колко далеч се разпростира сиянието, като дял от височината на кадъра
+	How far the point may be from the surface, in cells.	Колко далеч може да е точката от повърхността, в клетки.
+	How far, in cells, a ray still finds an occluder.	Колко далеч, в клетки, лъчът още намира препятствие.
+	How many colours the object keeps, plus accents.	Колко цвята запазва обектът, плюс акцентите.
+	How many new colours, plus kept accents.	Колко нови цвята, плюс запазените акценти.
+	How many pieces fall.	Колко парчета падат.
+	How metallic the surface is	Колко метална е повърхността
+	How much a fully blocked texel darkens, 0..1.	Колко потъмнява напълно закрит тексел, 0..1.
+	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Колко по-голямо по x, y и z, 0.25..4: 1.5 1.5 1.5 уголемява частта наполовина; под 1 я смалява.
+	How much more often and longer splinters are near the rim.	Колко по-често и по-дълги са треските близо до ръба.
+	How much the top narrows to a crown	Колко се стеснява върхът към корона
+	How ragged the tier edges are	Колко накъсани са ръбовете на етажите
+	How strong the glow is	Колко силно е сиянието
+	How strongly sunlit tops lighten toward the last palette.	Колко силно огрените от слънцето горни части изсветляват към последната палитра.
+	How strongly undersides and seams darken toward the first palette.	Колко силно долните страни и шевовете потъмняват към първата палитра.
+	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Как се четат картите на дълбочината. Обвивка поставя най-близкия пиксел на всеки ред от изображението там, където силуетите са най-близо в този ред; Кутия разпъва картата върху кутията, за релеф. Обръщане: черното е близо. Отзад: огледална повърхност за далечната страна, когато срещуположният изглед няма карта. Допуск: клетки пред повърхността, които остават.
+	How the palettes are laid out along and around the tube	Как палитрите са разположени по дължината и около тръбата
+	How the slots lay out along the strand	Как слотовете се разполагат по нишката
+	Hull	Обвивка
+	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Пренебрегва детайли, тънки по две оси, като лиани и въже: клетката се нуждае от пълен квадрат с тази ширина в равнина на оста. Палуба или стена, тънка по една ос, остава. 1 запазва всичко.
+	Image	Изображение
+	Import Mesh…	Внасяне на мрежа…
+	Import into a new object, or into the active one.	Внася в нов обект или в активния.
+	Import mesh	Внасяне на мрежа
+	Include hidden objects.	Включва скритите обекти.
+	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Включващи кутии x0 y0 z0 x1 y1 z1, по една на ред, в локалните клетки на активния обект или, със Свят, в световни клетки. Взема се клетка във всяка от тях. Празно взема само по слот.
+	Index of refraction	Коефициент на пречупване
+	Index {0}	Индекс {0}
+	Inflate	Надуване
+	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Отново мастило, в собствения цвят на изображението, за областите от фона, които концептът огражда (до една десета от мастилото му): бели очи и зъби на бял лист, които правилото за фона изрязва (MCP fillHoles).
+	Insert voxels	Вмъкване на воксели
+	Inset	Отстъп
+	Inspector	Инспектор
+	Intensity	Интензитет
+	Intersect	Сечение
+	Into	В
+	Invalid asset folder for {0}	Невалидна папка с активи за {0}
+	Invert	Обръщане
+	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Обръщане взема всяка клетка, която кутиите и слотовете не избират. Копие оставя клетките и в активния обект.
+	IoR	IoR
+	IoU {0}   missing {1}%   excess {2}%	IoU {0}   липсват {1}%   излишък {2}%
+	Isolate	Изолиране
+	JSON	JSON
+	Jitter	Неравномерност
+	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Неравномерност мести границите и семената; Симетрично ги отразява отляво надясно; Семе ги променя заедно с избора на слотове.
+	Joined by	Свързано с
+	Joints	Фуги
+	Keep	Запазване
+	Keep accents	Запази акцентите
+	Keep as rest	Запази като покой
+	Keep inside	Запази вътрешността
+	Keep inside only	Само вътрешността
+	Keep largest	Запази най-големите
+	Keep largest leaves this many of the largest parts.	Запази най-големите оставя толкова от най-големите части.
+	Keep largest part	Запази най-голямата част
+	Keep only cells within this many cells of the outside. 0 is solid.	Запазва само клетки на не повече от толкова клетки от външната страна. 0 е плътно.
+	Keep only the largest connected region of the concept, dropping specks and a separate splash (MCP keepLargest).	Запазва само най-голямата свързана област от концепта, като премахва петънцата и отделни пръски (MCP keepLargest).
+	Keep the active slot bare: eyes, teeth, markings	Оставя активния слот голо: очи, зъби, белези
+	Keep the current voxels as the source and add modifiers over them	Запазва текущите воксели като източник и добавя модификатори върху тях
+	Keep the scale, or scale to these cells on the longest axis or up.	Запазва мащаба или мащабира до толкова клетки по най-дългата ос или нагоре.
+	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Запазва вокселите, които виждате, включително ръчните редакции, и премахва стека: модификаторите му вече не могат да се променят. Отмяната връща стека
+	Keep thin	Запази тънките
+	Keep this variation with its script and values as a template in My models	Запазва този вариант със скрипта и стойностите му като шаблон в Моите модели
+	Key	Ключ
+	Key pose	Ключова поза
+	Kind	Вид
+	Kinds	Видове
+	Knobbly outline, as a fraction of the radius.	Буцест контур, като дял от радиуса.
+	Knots	Чепове
+	Language	Език
+	Largest only	Само най-голямата
+	Last	Последен
+	Last depth along the extrusion axis	Последна дълбочина по оста на екструдиране
+	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Полага нова обвивка по повърхността, докъдето е стигнал разрезът: съседните плътни клетки се преоцветяват, а кухина, отворена от разреза, се запечатва.
+	Lay decal	Положи стикер
+	Lay planks on object	Положи дъски върху обекта
+	Lay planks on selection	Положи дъски върху селекцията
+	Layer	Слой
+	Layers of board under the top; the gaps run through them all.	Слоеве дъски под горния; пролуките минават през всички тях.
+	Layout	Подредба
+	Leaf color	Цвят на листата
+	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Слотове за листа от най-тъмния към най-светлия: сянка, среден, светъл, огрени върхове. Всяка туфа се засенчва като едно цяло, отгоре светла, отдолу тъмна. Празно е активният слот.
+	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Шум на листния контур на всяка туфа; 0 е гладък елипсоид.
+	Least weight a new live frame gets	Най-малка тежест, която получава нов кадър на живо
+	Leave out	Изпускане
+	Leave the last key out: the first frame follows it	Изпуска последния ключ: първият кадър го следва
+	Left	Наляво
+	Left (side)	Отляво (страна)
+	Length	Дължина
+	Lens aperture; 0 keeps everything in focus.	Апертура на обектива; 0 държи всичко на фокус.
+	Library	Библиотека
+	Light	Светлина
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Осветява Запис на преглед и контактните листове както в игра: слънце, равномерна околна светлина, експозиция, фон и LUT корекция, без сенки. old_pond е регионът Old Pond на frog-world; viewport е светлината на редактора (MCP preview lighting)
+	Light and background	Светлина и фон
+	Light given off	Излъчвана светлина
+	Light preset	Пресет на светлината
+	Light presets…	Пресети на светлината…
+	Lighten	Изсветли
+	Line	Линия
+	Linear	Линейно
+	Lines	Линии
+	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Линии: начертана линия, по-тънка от клетка (пръстен на око, уста), запазва линия от клетки в своя цвят, вместо да загуби гласа на всяка клетка в полза на запълването (MCP lines). Контур: контурът по силуета също се запазва, като ръб от клетки (MCP outline; изключено, пикселите му гласуват само там, където нищо друго не гласува). Сливане: цветовете на щрихите, близки до най-честия, например контур, преливащ в сянка, стават един цвят на контура (MCP mergeLines). Запълване на дупки: белите очи и зъби на бял лист, изрязани като фон, отново получават мастило в собствения си цвят (MCP fillHoles).
+	List	Списък
+	Loading…	Зареждане…
+	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Дялове, на които са групирани туфите, разделени с по-дълбоки канали; 0 е никакви.
+	Loft	Лофт
+	Long-press to redo	Задръжте за повтаряне
+	Longest	Най-дългата
+	Loop	Цикъл
+	Lower	Долна
+	Luminance above which light glows	Яркост, над която светлината сияе
+	Lumps	Буци
+	MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step.	MCP bake_strands с обвивка: записва тухлите в клетки и премахва обвивката, за MagicaVoxel. Една стъпка за отмяна.
+	MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step.	MCP bake_strands: записва клетките в кутиите на нишките и премахва нишките, за MagicaVoxel или инструменти за решетки. Една стъпка за отмяна.
+	MCP bark over the selection's box, or the whole object, keeping the Protect boxes. End grain is left alone. A flat plate gets boards across its surface and is never cut through; the status line says when a shape could not be cut. One undo step.	MCP bark върху кутията на селекцията или целия обект, като пази кутиите Защита. Челното дърво не се пипа. Плоска плоча получава дъски по повърхността си и никога не се прорязва; редът на състоянието казва кога формата не може да се изреже. Една стъпка за отмяна.
+	MCP blend_shapes of the shapes. One undo step.	MCP blend_shapes на формите. Една стъпка за отмяна.
+	MCP carve_from_views: fill the cells every view covers into the active object. One undo step.	MCP carve_from_views: запълва клетките, покрити от всеки изглед, в активния обект. Една стъпка за отмяна.
+	MCP cavity_tint over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP cavity_tint върху кутията на селекцията или целия обект, като пази кутиите Защита. Новите нюанси и клетките са една стъпка за отмяна.
+	MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step.	MCP clear_object: премахва всяка клетка, нишка и обвивката на активния обект, без ограничение с кутия. Името, позицията, костта, скриптът и маркерите му остават. Една стъпка за отмяна.
+	MCP collision_from_voxels on the active object. The status gives the box count, the solid covered, and the empty cells filled. Check with Markers on preview. One undo step.	MCP collision_from_voxels върху активния обект. Състоянието дава броя кутии, покритото тяло и запълнените празни клетки. Проверете с Маркери в прегледа. Една стъпка за отмяна.
+	MCP column_relief over the selection's box, or the whole object, keeping the Protect boxes. One undo step.	MCP column_relief върху кутията на селекцията или целия обект, като пази кутиите Защита. Една стъпка за отмяна.
+	MCP compare_silhouette: IoU, missing, and excess, with an overlay over the viewport: the concept's outline in cyan, what the model misses in magenta, excess in orange.	MCP compare_silhouette: IoU, липсващо и излишно, с наслагване върху изгледа: контурът на концепта в циан, липсващото в модела в магента, излишното в оранжево.
+	MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.	MCP components op delete: изтрива частта на семето (срязана при шията от котвата, ако е зададена). Една стъпка за отмяна.
+	MCP components op keep_largest: erase every part but the largest Keep. One undo step.	MCP components op keep_largest: изтрива всички части освен най-големите Keep. Една стъпка за отмяна.
+	MCP components op list: count the parts and their sizes, with no change.	MCP components op list: преброява частите и размерите им, без промяна.
+	MCP components op move: shift the seed's part by Offset. One undo step.	MCP components op move: премества частта на семето с Offset. Една стъпка за отмяна.
+	MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.	MCP components op remove_small: изтрива частите с по-малко от Min клетки. Една стъпка за отмяна.
+	MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.	MCP components op split: премества частта на семето в нов обект, като пази световната ѝ позиция. Една стъпка за отмяна.
+	MCP coverage: keep a cell only when this share of it is solid (measured 2 to 4 times finer) instead of every cell the surface touches, so a small creature's legs and fins do not merge into lumps. Keep thin: a part thinner than a cell (a fin, an ear, a leg) keeps the one cell its midline crosses instead of vanishing.	MCP coverage: запазва клетка само когато този дял от нея е плътен (измерен 2 до 4 пъти по-фино), вместо всяка клетка, която повърхността докосва, така че краката и перките на малко същество не се сливат в буци. Запази тънките: част, по-тънка от клетка (перка, ухо, крак), запазва клетката, която средната ѝ линия пресича, вместо да изчезне.
+	MCP decal: lay the picture on the surface around the point, following the surface so it keeps its size and shape on a curved form. Never adds or removes cells. One undo step.	MCP decal: полага картината върху повърхността около точката, следвайки повърхността, така че тя пази размера и формата си върху извита форма. Никога не добавя и не премахва клетки. Една стъпка за отмяна.
+	MCP deform over the selection's box, or the whole object. Slots are kept. One undo step.	MCP deform върху кутията на селекцията или целия обект. Слотовете се запазват. Една стъпка за отмяна.
+	MCP deterrace over the selection's box, or the whole object. One undo step.	MCP deterrace върху кутията на селекцията или целия обект. Една стъпка за отмяна.
+	MCP downscale: pixelate every view at the box first (Size, an axis of 0 following the views' proportions), as Pixelate views does, so a creature 20 to 60 cells long keeps its eyes, teeth, spots, and thin legs. Not with depth maps.	MCP downscale: първо пикселизира всеки изглед по кутията (Size, ос с 0 следва пропорциите на изгледите), както прави Пикселизиране на изгледи, така че същество с дължина 20 до 60 клетки запазва очите, зъбите, петната и тънките си крака. Не с карти на дълбочината.
+	MCP downscale: pixelate every view at the object's box first, as Pixelate views does, so a small creature's eyes, pupils, and spots land as whole cells instead of smears. Inset and Fit do not apply then.	MCP downscale: първо пикселизира всеки изглед по кутията на обекта, както прави Пикселизиране на изгледи, така че очите, зениците и петната на малко същество попадат като цели клетки, а не като размазвания. Отстъп и Напасване тогава не се прилагат.
+	MCP exclude: inclusive boxes in local cells. No cell inside one is cut, chipped, pitted, recoloured, or grown on, and no debris lands in one.	MCP exclude: включващи кутии в локални клетки. Нито една клетка в тях не се изрязва, не губи отломки, не получава ями, не се преоцветява и върху нея нищо не расте, а и отломки не падат в тях.
+	MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step.	MCP fill_box, fill_ellipsoid или fill_rounded_box с mode intersect върху кутията на селекцията: ъгловата обвивка, изрязана до купол. Една стъпка за отмяна.
+	MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.	MCP fill_polygon на контура с активния слот (слот 0 изтрива). Една стъпка за отмяна.
+	MCP fit_to_views: refine the active object so its orthographic views match the sheet, colours from the palette. One undo step.	MCP fit_to_views: уточнява активния обект, така че ортографските му изгледи да съвпаднат с листа, с цветове от палитрата. Една стъпка за отмяна.
+	MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step.	MCP foliage: в кутията на селекцията или цялата корона без такава, като пази кутиите Защита и дървото. Слотовете за листа пазят движението си. Една стъпка за отмяна.
+	MCP import_mesh clean: reduce the imported colours and despeckle them with the Reduce palette section's options before they are written.	MCP import_mesh clean: намалява внесените цветове и ги почиства от точки с опциите от раздел Намаляване на палитрата, преди да се запишат.
+	MCP import_mesh orient, before voxelizing. Upright: stand a tilted mesh level from its shape (thinnest principal axis up, narrowing upward, the taller end of its long axis toward −Y), tilting up at most Max tilt. Views: the axis-aligned turn and fine yaw whose silhouettes best match the views of Carve from views (with the Orient to views options). Both: upright, then the views' yaw.	MCP import_mesh orient, преди вокселизиране. Изправено: изправя наклонена мрежа според формата ѝ (най-тънката главна ос нагоре, стесняваща се нагоре, по-високият край на дългата ос към −Y), с наклон нагоре най-много Max tilt. Изгледи: завъртането по осите и фината посока, чиито силуети най-добре съвпадат с изгледите от Изрязване от изгледи (с опциите на Ориентиране по изгледи). И двете: изправяне, после посоката от изгледите.
+	MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step.	MCP import_mesh с тези опции (Файл > Внасяне на мрежа… избира файла). Една стъпка за отмяна.
+	MCP joints over the selection's box, or the whole object. One undo step.	MCP joints върху кутията на селекцията или целия обект. Една стъпка за отмяна.
+	MCP loft along the points. One undo step.	MCP loft по точките. Една стъпка за отмяна.
+	MCP measure_sheet: each view's crop, its cube pitch in pixels from the seams, and whether the front, side, and top agree in size. Writes no file.	MCP measure_sheet: изрязването на всеки изглед, стъпката на кубовете му в пиксели от шевовете и дали изгледите отпред, отстрани и отгоре съвпадат по размер. Не записва файл.
+	MCP minFeature: after the deform, report the parts thinner than this many cells (a fin, an ear, a leg too thin for the size). 0 is off.	MCP minFeature: след деформацията докладва частите, по-тънки от толкова клетки (перка, ухо, крак, твърде тънки за размера). 0 е изключено.
+	MCP minFeature: report the imported parts thinner than this many cells. 0 is off.	MCP minFeature: докладва внесените части, по-тънки от толкова клетки. 0 е изключено.
+	MCP mode intersect: keep only the active object's cells inside the hull, as they are, and erase the rest, instead of filling the hull.	MCP mode intersect: запазва само клетките на активния обект в обвивката, както са, и изтрива останалите, вместо да запълва обвивката.
+	MCP moss, algae, or vines over the selection's box, or the whole object. One undo step.	MCP moss, algae или vines върху кутията на селекцията или целия обект. Една стъпка за отмяна.
+	MCP optimize_to_views: iterate the active object's shape and colours until its orthographic views match the pixel-art views; the status shows each view's agreement before and after. One undo step.	MCP optimize_to_views: итерира формата и цветовете на активния обект, докато ортографските му изгледи съвпаднат с пикселните изгледи; състоянието показва съвпадението на всеки изглед преди и след. Една стъпка за отмяна.
+	MCP orient_to_views: turn (and scale) the active object to the turn whose silhouettes best match the views. One undo step.	MCP orient_to_views: завърта (и мащабира) активния обект до завъртането, чиито силуети най-добре съвпадат с изгледите. Една стъпка за отмяна.
+	MCP paint_from_views over the selection's box, or the whole object: every surface cell from the views that see it. Never adds or removes cells. One undo step.	MCP paint_from_views върху кутията на селекцията или целия обект: всяка повърхностна клетка от изгледите, които я виждат. Никога не добавя и не премахва клетки. Една стъпка за отмяна.
+	MCP pixelate_views: the views as pixel art at the cell grid, for checking before Carve or Paint from views with Pixel art. Changes no cells.	MCP pixelate_views: изгледите като пикселна графика по решетката от клетки, за проверка преди Изрязване или Боядисване от изгледи с Пикселна графика. Не променя клетки.
+	MCP planks over the selection's rectangle, or the whole object's, keeping the Protect boxes. One undo step.	MCP planks върху правоъгълника на селекцията или на целия обект, като пази кутиите Защита. Една стъпка за отмяна.
+	MCP project_paint: recolour the cells the view sees under the image. Never adds or removes cells. One undo step.	MCP project_paint: преоцветява клетките, които изгледът вижда под изображението. Никога не добавя и не премахва клетки. Една стъпка за отмяна.
+	MCP radial_relief over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP radial_relief върху кутията на селекцията или целия обект, като пази кутиите Защита. Новите нюанси и клетките са една стъпка за отмяна.
+	MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step.	MCP recolor върху кутията на селекцията или целия обект: слотовете се променят, формата не. Една стъпка за отмяна.
+	MCP reduce_palette over the selection's box, or the whole object. One undo step.	MCP reduce_palette върху кутията на селекцията или целия обект. Една стъпка за отмяна.
+	MCP remove_strand	MCP remove_strand
+	MCP remove_strand with all. One undo step.	MCP remove_strand с all. Една стъпка за отмяна.
+	MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.	MCP set_face_uv: по една стъпка TEXCOORD_0 на стена (x = k / steps, y = 1 - x), записана в документа, за да я чете шейдър в игра. Записва се при експорт с цветове по върхове.
+	MCP set_marker on the active object at the selection. Saved in the .vox and exported as a glTF node.	MCP set_marker върху активния обект при селекцията. Записва се в .vox и се експортира като възел на glTF.
+	MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step.	MCP shell_plates върху кутията на селекцията или целия обект: плочи, шевове, ивица и ръб, които следват повърхността. Една стъпка за отмяна.
+	MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay.	MCP skin: покрива повърхността на активния обект с неправилни тухли в разместени редове по тялото му. Изключено (MCP skin off) ги премахва; клетките остават.
+	MCP space world: the boxes are world cells, and the object's position is subtracted first.	MCP space world: кутиите са световни клетки, а позицията на обекта се изважда първо.
+	MCP space world: the origin is a world cell, and the object's position is subtracted first.	MCP space world: началото е световна клетка, а позицията на обекта се изважда първо.
+	MCP space world: the seeds and planes are world cells.	MCP space world: семената и равнините са световни клетки.
+	MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step.	MCP split_object: премества (или копира) избраните клетки в другия обект, като пази световните им позиции. Една стъпка за отмяна.
+	MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step.	MCP split_parts: всяка част става отделен обект в света [0, 0, 0], с клетките си в световни клетки, готов за bind_object. Една стъпка за отмяна.
+	MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step.	MCP surface_stroke: боядисва с активния слот (или изрязва канал) по точките, върху най-близките повърхностни клетки. Една стъпка за отмяна.
+	MCP sweep along the points; Erase is its palette 0. One undo step.	MCP sweep по точките; Изтриване е неговата палитра 0. Една стъпка за отмяна.
+	MCP trim_outline, inside the selection's box or on the whole object. One undo step.	MCP trim_outline, в кутията на селекцията или върху целия обект. Една стъпка за отмяна.
+	MCP weather over the selection's box, or the whole object. One undo step.	MCP weather върху кутията на селекцията или целия обект. Една стъпка за отмяна.
+	Majority filter passes; stops early when a pass changes nothing.	Проходи на мажоритарния филтър; спира рано, когато проход не промени нищо.
+	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Създава липсващ десен изглед от левия, огледално (и обратно), за симетрично същество.
+	Make active	Направи активен
+	Make gradient	Създай преливане
+	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Свързва цветовете само с тези индекси на палитрата, без да я променя. Празно квантува в палитрата.
+	Markers	Маркери
+	Markers on preview	Маркери в прегледа
+	Marquee	Рамка
+	Mask	Маска
+	Mask weight	Тежест на маската
+	Mask: a missing or excess view pixel. Colour: the first visible cell against the sheet (up to 1 at 255 RGB apart). Depth: up to 1 at 8 cells from the reference. Smooth: each exposed cell face.	Маска: липсващ или излишен пиксел в изгледа. Цвят: първата видима клетка спрямо листа (до 1 при 255 RGB разлика). Дълбочина: до 1 при 8 клетки от еталона. Гладкост: всяка открита стена на клетка.
+	Masses	Маси
+	Material	Материал
+	Max	Макс.
+	Max boxes	Макс. кутии
+	Max tilt	Макс. наклон
+	Measure	Измерване
+	Measure sheet	Измерване на лист
+	Melt bumps and pits under the drag	Стопява издутините и ямите под влаченето
+	Merge	Сливане
+	Merge faces	Сливане на стени
+	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Слива стените на всеки слот и рисува всяка клетка в текстура-цветови атлас за всяка мрежа вместо в палитрата.
+	Metadata	Метаданни
+	Metal	Метал
+	Metallic	Металност
+	Metres per cell.	Метри на клетка.
+	Min	Мин.
+	Min cells	Мин. клетки
+	Min feature	Мин. детайл
+	Min same	Мин. еднакви
+	Min samples	Мин. проби
+	Mirror	Огледало
+	Mirror and recolor without losing the original voxels.	Отразява и преоцветява, без да губи оригиналните воксели.
+	Mirror bones too	Отрази и костите
+	Mirror the concept left to right.	Отразява концепта отляво надясно.
+	Mirror the image left to right.	Отразява изображението отляво надясно.
+	Mirror the near surface about the hull's middle for the far side.	Отразява близката повърхност спрямо средата на обвивката за далечната страна.
+	Mirror the picture left to right.	Отразява картината отляво надясно.
+	Mirror x	Огледало по x
+	Missing or linked model for {0}	Липсващ или свързан модел за {0}
+	Missing side	Липсваща страна
+	Mode	Режим
+	Model	Модел
+	Model Library…	Библиотека с модели…
+	Model check	Проверка на модела
+	Model library	Библиотека с модели
+	Model name	Име на модела
+	Modifiers	Модификатори
+	Moss	Мъх
+	Moss slots, picked in patches. Empty is the active slot.	Слотове за мъх, избирани на петна. Празно е активният слот.
+	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Мъх: шапки отгоре и завеси надолу по стените или отделни възглавници. Водорасли: ивица по водната линия, гъста отдолу и изтъняваща нагоре. Лиани: нишки, висящи от горните ръбове.
+	Most boxes. Spare boxes split the emptiest further; too many merge, cheapest added volume first, and if Hole size stops that the boxes with the least solid are dropped and the status says so. 0 splits only until no box holds a hollow.	Най-много кутии. Излишните кутии разделят още най-празните; твърде многото се сливат, като първо се добавя най-евтиният обем, а ако Размер на дупката спре това, кутиите с най-малко плътно се премахват и състоянието го казва. 0 разделя само докато никоя кутия не съдържа кухина.
+	Most cells one chip takes.	Най-много клетки, които взема една отломка.
+	Most light bounces a path takes.	Най-много отскоци, които прави един път.
+	Most luminance a bounce's light may add per sample, against fireflies; 0 is off	Най-голяма яркост, която светлината от отскок може да добави на проба, срещу светулки; 0 е изключено
+	Most luminance the first hit's light may add per sample; 0 is off	Най-голяма яркост, която светлината от първото попадение може да добави на проба; 0 е изключено
+	Most palette slots written with new colours, taken from 255 down among slots no cell uses. 0 maps to the nearest existing slots.	Най-много слотове на палитрата, записани с нови цветове, взети от 255 надолу сред слотовете, които никоя клетка не ползва. 0 свързва с най-близките съществуващи слотове.
+	Most shape passes; the solver stops sooner when a pass keeps no move. 0 only recolours.	Най-много проходи по формата; решаващият спира по-рано, когато проход не запази нито ход. 0 само преоцветява.
+	Most shape sweeps; the fit stops sooner when a sweep keeps no move. 0 only recolours.	Най-много обхождания по формата; напасването спира по-рано, когато обхождане не запази нито ход. 0 само преоцветява.
+	Motion	Движение
+	Motion previews in the edit view only. Render traces a still scene.	Движението се показва само в изгледа за редактиране. Рендерът трасира статична сцена.
+	Motion strength	Сила на движението
+	Move	Преместване
+	Move shifts the part by these whole cells.	Преместване мести частта с толкова цели клетки.
+	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Премества тази опорна точка там, където частта на костта среща частта на родителя си (MCP set_bone joint), с прилепването от списъка Кости
+	Moves	Ходове
+	Mutator	Мутатор
+	My models	Моите модели
+	Nails	Пирони
+	Name	Име
+	Name already in use. Choose another name.	Името вече се използва. Изберете друго име.
+	Name of the new object.	Име на новия обект.
+	Name of the object Split makes; empty is <object>_part.	Име на обекта, който Разделяне създава; празно е <object>_part.
+	Nearest	Най-близко
+	Nearest: each cell takes the slot of the shape it is deepest inside. Last: the last listed shape that holds it, so eyes and spots after the body keep their colour.	Най-близко: всяка клетка взема слота на формата, в която е най-дълбоко. Последна: последната изброена форма, която я съдържа, така че очите и петната след тялото пазят цвета си.
+	Nearest: each surface cell takes the view its normal faces most, blending the two best within Seam degrees of their boundary. Soft: every view that sees the cell, weighted by how much it faces it.	Най-близко: всяка повърхностна клетка взема изгледа, към който нормалата ѝ гледа най-много, смесвайки двата най-добри в рамките на Seam градуса от границата им. Меко: всеки изглед, който вижда клетката, с тежест според това колко гледа към него.
+	Needle	Игла
+	Needle clump size in cells	Размер на снопа иглички в клетки
+	Needs review	За преглед
+	New	Нов
+	New Object	Нов обект
+	New clip	Нов клип
+	New object	Нов обект
+	New skin	Нова обвивка
+	New slots	Нови слотове
+	Nishita single-scatter sky (Rayleigh and Mie), lit by the sun's colour and direction. Off: a flat horizon gradient.	Небе на Nishita с единично разсейване (Rayleigh и Mie), осветено от цвета и посоката на слънцето. Изкл.: плоско преливане към хоризонта.
+	No Recent Files	Няма скорошни файлове
+	No VOX models in the selected folder.	Няма VOX модели в избраната папка.
+	No animation clips in this document.	Няма анимационни клипове в този документ.
+	No face UVs	Без UV на стените
+	No library folder available	Няма налична папка за библиотека
+	No markers.	Няма маркери.
+	No matching models. Clear the search or filters.	Няма съвпадащи модели. Изчистете търсенето или филтрите.
+	No presets file	Няма файл с пресети
+	No reference	Без еталон
+	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Никое премахване не оставя клетка, по-тънка от толкова клетки (най-късата ѝ серия по x, y или z), освен ако вече не е била. 1 е изключено; 2 пази краката и перките поне по две клетки.
+	No snap	Без прилепване
+	Noise	Шум
+	Noise feature size in cells	Размер на детайла на шума в клетки
+	Noise layers	Слоеве на шума
+	Noise patch size in cells.	Размер на петната на шума в клетки.
+	Noise seed.	Семе на шума.
+	Noise threshold	Праг на шума
+	Noise value a cell must reach	Стойност на шума, която клетката трябва да достигне
+	None	Няма
+	Normal	Нормално
+	Normal limit	Макс. ъгъл
+	Number of splinters.	Брой трески.
+	Object	Обект
+	Objects	Обекти
+	Occlusion	Оклузия
+	Occlusion rays per cell face; more is smoother and slower.	Лъчи за оклузия на стена на клетка; повече е по-гладко и по-бавно.
+	Octaves	Октави
+	Off	Изкл.
+	Off shows the source exactly	Изключено показва източника точно
+	Off turns the file's Y-up (glTF and most OBJ) to Z-up; on keeps its axes.	Изключено обръща Y-нагоре на файла (glTF и повечето OBJ) в Z-нагоре; включено запазва осите му.
+	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Изкл.: другите видими обекти покриват и скриват в изгледите, но никога не се променят. Вкл.: активният обект се напасва сам.
+	Offset	Отместване
+	Offset of each row from the next	Отместване на всеки ред спрямо следващия
+	On: bounce light and sample emissive faces. Off: sun and sky only.	Вкл.: отразена светлина и проби от излъчващи стени. Изкл.: само слънце и небе.
+	One finger draws. Two orbit and pinch. Three pan.	Един пръст рисува. Два въртят и мащабират. Три местят.
+	One frame	Един кадър
+	One frame's height in pixels	Височина на един кадър в пиксели
+	One frame's width in pixels	Ширина на един кадър в пиксели
+	One mesh node per object, still sharing one skin, so a game can hide a part.	Един възел мрежа на обект, все още с обща кожа, така че играта може да скрие част.
+	One mesh per object	Една мрежа на обект
+	One part per line: name x y z (a seed cell; more triples for more seeds of the part), name bone=NAME (that bone's pivot), or name marker=NAME. Add | nx ny nz ax ay az for a cutting plane the part keeps the normal's side of.	Една част на ред: name x y z (клетка-семе; повече тройки за повече семена на частта), name bone=NAME (опорната точка на тази кост) или name marker=NAME. Добавете | nx ny nz ax ay az за режеща равнина, от чиято страна на нормалата частта остава.
+	One per line in local cells: x y z radius, or x y z rx ry rz.	По един на ред в локални клетки: x y z radius или x y z rx ry rz.
+	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	По една на ред, в ред: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. После незадължителни думи: sub (меко изрязване) или int (запазва само вътрешността), k=N (изглаждането на тази форма), slot=N (цветът ѝ; по подразбиране активният слот), rot=x,y,z (градуси). Цяло число е център на клетка.
+	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По един на ред: x y z, после незадължителни rx ry roll flatTop noise frequency. Пропусната стойност взема стойностите по подразбиране по-долу.
+	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	По една точка x y z на ред, в локалните клетки на активния обект (или световни клетки със Свят). Може да висят над или да потъват под повърхността: всяка проба прилепва към най-близката повърхностна клетка.
+	Only	Само
+	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Шарката получават само клетки от тези слотове, например 2. Празно е всеки слот.
+	Only cells of these slots, such as 3 4. Empty is every slot.	Само клетки от тези слотове, например 3 4. Празно е всеки слот.
+	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Само клетки със z в тази ивица, например водната линия. Водораслите изтъняват от дъното към върха ѝ.
+	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Само стени, сочещи в рамките на 60 градуса от тази посока. +Z включва Отгоре, а −Z — Отдолу, единствените стени, сочещи натам.
+	Only the shape's outer edges rounded	Заоблени само външните ръбове на формата
+	Op	Операция
+	Open	Отваряне
+	Open Image Denoise	Open Image Denoise
+	Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {0}.	Open Image Denoise върху завършения кадър, насочван от албедото и нормалите, осреднени по пробите му (предварително филтрирани при обектив с Апертура над 0). Изгледът преминава към него, когато се достигне Проби. Зареден от {0}.
+	Open Image Denoise {0} ({1})	Open Image Denoise {0} ({1})
+	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Качество на Open Image Denoise: Бързо отнема около половината от времето на Високо с малко по-малко детайл, за бавен процесор като този на телефон (MCP render denoiseQuality)
+	Open Recent	Отваряне на скорошни
+	Open a copy as a new document. The original file stays unchanged.	Отваря копие като нов документ. Оригиналният файл остава непроменен.
+	Open copy	Отвори копие
+	Open the full model, including its rig, as an unsaved copy	Отваря целия модел, включително рига му, като незаписано копие
+	Open this variation as an unsaved copy that keeps its script and parameters	Отваря този вариант като незаписано копие, което пази скрипта и параметрите му
+	Open…	Отваряне…
+	Optimize	Оптимизиране
+	Optimize to views	Оптимизиране по изгледи
+	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Незадължително: клетка от частта, която остава. Частта на семето първо се отрязва от нея при най-тънката шия между тях, така че ездач, докосващ черупка, се отделя. Празно: без рязане.
+	Orient	Ориентиране
+	Orient to views	Ориентиране по изгледи
+	Origin	Начало
+	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Начало x y z и размер x y z на клетките, които може да се боядисат. Празно е границите на обекта.
+	Orthographic	Ортографска
+	Out	Навън
+	Out of the wood, toward the part that breaks off.	Навън от дървото, към частта, която се отчупва.
+	Outline	Контур
+	Outline from selection	Контур от селекцията
+	Outline points, one u v pair per line, in order	Точки на контура, по една двойка u v на ред, по ред
+	PNG	PNG
+	Paint	Боядисване
+	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Боядисва двете страни на една стъпка: инструментът се изпълнява отново от другата страна на равнина през оста, върху собствената повърхност на тази страна, с огледална картина. Равнината е центърът на обекта, освен ако При не дава координатата ѝ в клетки (кратно на 0.5; клетка c обхваща c..c+1, така че 16 разменя клетки 15 и 16).
+	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Боядисва всички видими обекти заедно (частите на рига се скриват една друга от изгледите), вместо активния.
+	Paint from view	Боядисване от изглед
+	Paint from views	Боядисване от изгледи
+	Paint plates	Боядисай плочи
+	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Рисува трасирана оклузия и слънце със сенки в цветовия атлас, по един тексел на стена на клетка, за рисуване без засенчване в игра. Изисква Цветови атлас.
+	Paint voxels with random selected colors	Боядисва воксели със случайни избрани цветове
+	Paint voxels with selected color	Боядисва воксели с избрания цвят
+	Pairs	Двойки
+	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Двойки from>to, например 3>5 4>6: всяка клетка от слот 3 става 5. 0 като цел изтрива. Двойките се прилагат наведнъж, така че 3>4 4>3 разменя.
+	Palette	Палитра
+	Palette hi	Палитра горе
+	Palette indices mixed over the new face and the splinters.	Индекси на палитрата, смесени по новата стена и треските.
+	Palette indices of the pattern, base to tip	Индекси на палитрата на шарката, от основата до върха
+	Palette indices, one picked per piece.	Индекси на палитрата, по един избран за парче.
+	Palette lo	Палитра долу
+	Palette slot for the cell at the bottom of each gap. 0 keeps its colour.	Слот на палитрата за клетката на дъното на всяка пролука. 0 пази цвета ѝ.
+	Palette slot for the faces a chip or pit uncovers, a slightly darker stone. 0 keeps their colour.	Слот на палитрата за стените, които отломка или яма открива, малко по-тъмен камък. 0 пази цвета им.
+	Palette slot for the outer part of each splinter, often a lighter wood. 0 uses the sapwood.	Слот на палитрата за външната част на всяка треска, често по-светло дърво. 0 използва белината.
+	Palette slot for the rim of the new face and the base of rim splinters. 0 keeps the cells' colour.	Слот на палитрата за ръба на новата стена и основата на треските по ръба. 0 пази цвета на клетките.
+	Palette slot of nails and knots. 0 lays neither.	Слот на палитрата за пирони и чепове. 0 не полага нито едното.
+	Palette slot of the cell at the bottom of each fissure, a dark brown. 0 keeps its colour.	Слот на палитрата за клетката на дъното на всяка пукнатина, тъмнокафяво. 0 пази цвета ѝ.
+	Palette slot of the cell under each gap, a dark brown. 0 leaves that cell as it is.	Слот на палитрата за клетката под всяка пролука, тъмнокафяво. 0 оставя тази клетка както е.
+	Palette slots of the subtle colour noise; empty adds none.	Слотове на палитрата за лекия цветен шум; празно не добавя нищо.
+	Palette slots the brush may change, such as 3, 4; empty changes every slot	Слотове на палитрата, които четката може да променя, например 3, 4; празно променя всеки слот
+	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Слотове на палитрата, които цветовете може да заемат, например 3 4 7. Празно е слотовете, които обектът вече има.
+	Palette slots the cut and the skin may touch; empty is every slot.	Слотове на палитрата, които разрезът и обвивката може да докосват; празно е всеки слот.
+	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Слотове на палитрата, в които попадат цветовете на изгледите, първо най-близкият, например 3 4 7. Празно създава слот за всеки цвят на изглед.
+	Palettes	Палитри
+	Parallel projection in the viewport, the tracer, and saved images.	Паралелна проекция в изгледа, трасиращия рендер и записаните изображения.
+	Parametric	Параметрично
+	Parent	Родител
+	Parity	Четност
+	Parts	Части
+	Passes	Проходи
+	Passes of the majority filter: a surface cell whose slot fewer than Min same of its surface neighbours share takes the slot most of them hold. 0 is off.	Проходи на мажоритарния филтър: повърхностна клетка, чийто слот споделят по-малко от Min same от повърхностните ѝ съседи, взема слота, който имат повечето от тях. 0 е изключено.
+	Passes: each rounds the outside edges and corners off once more	Проходи: всеки заобля външните ръбове и ъгли още веднъж
+	Paste	Поставяне
+	Paste color	Постави цвета
+	Patch	Петно
+	Patches tried per round	Парчета, опитвани на кръг
+	Path	Път
+	Path points in local cells, one per line: x y z, then optional twist (degrees) and scale.	Точки на пътя в локални клетки, по една на ред: x y z, после незадължителни усукване (градуси) и мащаб.
+	Path tracer	Трасиране на пътища
+	Path-trace samples per pixel before the frame is done.	Проби за трасиране на пътища на пиксел, преди кадърът да е готов.
+	Pattern	Шарка
+	Pebble	Камъче
+	Period	Период
+	Perlin	Perlin
+	Phase	Фаза
+	Pick a bone in the Bones tree.	Изберете кост в дървото Кости.
+	Pick emissive faces by power for direct light	Избира излъчващите стени по мощност за директна светлина
+	Piece kinds to mix.	Видове парчета за смесване.
+	Piece size [min, max] in cells, 1..=16, or one number.	Размер на парчето [min, max] в клетки, 1..=16, или едно число.
+	Pieces	Парчета
+	Pieces fall from the top of the box and rest on what is below.	Парчетата падат от горната част на кутията и лягат върху това, което е отдолу.
+	Pit depth	Дълбочина на ямите
+	Pits	Ями
+	Pivot	Опорна точка
+	Pivot at joint	Опорна точка в ставата
+	Pixel art	Пикселна графика
+	Pixelate	Пикселизиране
+	Pixelate views	Пикселизиране на изгледи
+	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Пиксели навътре от ръба на всеки силует, от които се четат цветовете, така че изгладеният фон никога не попада върху модела.
+	Pixels kept clear inside each frame's edge	Пиксели, оставени празни навътре от ръба на всеки кадър
+	Pixels near the key colour are background.	Пикселите близо до ключовия цвят са фон.
+	Pixels with alpha below 128 are background.	Пикселите с алфа под 128 са фон.
+	Place joints	Постави стави
+	Placement turn	Завъртане при поставяне
+	Plane	Равнина
+	Planks	Дъски
+	Plant	Растение
+	Plate length range in cells along the grain.	Диапазон на дължината на плочите в клетки по влакната.
+	Plate slots	Слотове на плочите
+	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Слотове на плочите, няколко тона кора; всяка плоча взема един, така че тонът се сменя плоча по плоча, не на ивици. Празно е активният слот.
+	Plate width range in cells around the wood, or across a flat plate such as a deck.	Диапазон на ширината на плочите в клетки около дървото или напречно на плоска плоча като палуба.
+	Plates in the band.	Плочи в ивицата.
+	Plates per ring from the centre out, such as 5 9.	Плочи на пръстен от центъра навън, например 5 9.
+	Point	Точка
+	Point at selection	Точка при селекцията
+	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: горният център на селекцията. Кутия: кутия за колизия върху селекцията. Съединител: свързващ край в центъра на селекцията.
+	Points	Точки
+	Polygon	Многоъгълник
+	Polyline	Начупена линия
+	Pose	Поза
+	Position	Позиция
+	Power	Мощност
+	Power-weighted NEE	NEE с тежест по мощност
+	Prefix	Префикс
+	Preview failed	Прегледът не успя
+	Preview failed.	Прегледът не успя.
+	Preview light	Светлина за преглед
+	Preview the cells this changes before applying it	Показва клетките, които това променя, преди да се приложи
+	Preview variations before opening or inserting	Преглед на вариантите преди отваряне или вмъкване
+	Prism	Призма
+	Probabilistic	Вероятностно
+	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Вероятностното стъкло пречупва и отразява по Френел; Поглъщане е оцветен прав лъч.
+	Profile	Профил
+	Project	Проектиране
+	Protect	Защита
+	Pull the cells under the press along the drag, in the view plane	Издърпва клетките под натиска по посока на влаченето, в равнината на изгледа
+	Push the surface in (dig) along the drag	Вдлъбва повърхността (копае) по влаченето
+	Push the surface out along the drag	Избутва повърхността навън по влаченето
+	Put every bone's pivot where its bound part meets its parent's part (MCP place_joints): the overlap, the contact faces, or the nearest band	Поставя опорната точка на всяка кост там, където свързаната ѝ част среща частта на родителя (MCP place_joints): припокриването, допирните стени или най-близката ивица
+	Put the plane just past the far side, so the copy touches	Поставя равнината точно след далечната страна, така че копието да се допира
+	Put the sheet and the measured crops into the Carve from views rows (front, left, top), which Fit to views shares.	Поставя листа и измерените изрязвания в редовете на Изрязване от изгледи (отпред, отляво, отгоре), които Напасване към изгледите споделя.
+	Pyramid	Пирамида
+	Quality	Качество
+	Quit	Изход
+	Quit Froxel	Изход от Froxel
+	RIS samples	Проби RIS
+	Radial relief	Радиален релеф
+	Radii	Радиуси
+	Radius	Радиус
+	Radius of the ball of neighbours counted around each cell; larger finds broader hollows.	Радиус на кълбото от съседи, броени около всяка клетка; по-голям намира по-широки кухини.
+	Ragged	Накъсано
+	Raggedness	Накъсаност
+	Raise columns on object	Издигни колони върху обекта
+	Raise columns on selection	Издигни колони върху селекцията
+	Random	Случайно
+	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Случайна промяна в дълбочината и мястото на всяка вдлъбнатина, от Семе. 0 я запазва правилна.
+	Random change of each brick's height	Случайна промяна във височината на всяка тухла
+	Random seed	Случайно семе
+	Random tilt of each brick, in degrees	Случаен наклон на всяка тухла, в градуси
+	Range	Обхват
+	Reach	Обхват
+	Reach of the occlusion in cells beyond the four that touch a corner.	Обхват на оклузията в клетки отвъд четирите, които допират ъгъл.
+	Recent	Скорошни
+	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Вдлъбнатини, равномерно около оста. Квадратен ствол със страна s има 4 (s - 1) повърхностни клетки наоколо, така че 2 (s - 1) канелюра редуват канелюр и ребро.
+	Recolor	Преоцветяване
+	Recolor to the active palette slot	Преоцветява с активния слот на палитрата
+	Recolour the surface instead of adding a layer on it.	Преоцветява повърхността, вместо да добавя слой върху нея.
+	Recover	Възстановяване
+	Recover unsaved work	Възстановяване на незаписана работа
+	Rectangle	Правоъгълник
+	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Правоъгълници за премахване, например ездач: x y width height на ред, в пиксели на изображението като Изрязване на кадъра (MCP erase).
+	Redo	Повторение
+	Reduce palette	Сбий палитрата
+	Reference	Еталон
+	Reference…	Еталон…
+	Refresh	Опресняване
+	Regenerate	Генерирай отново
+	Regions	Области
+	Relief	Релеф
+	Remove	Премахване
+	Remove a solid cell with at most this many solid neighbours; -1 never removes	Премахва плътна клетка с най-много толкова плътни съседи; -1 никога не премахва
+	Remove a solid cell with at most this many solid neighbours; -1 never removes.	Премахва плътна клетка с най-много толкова плътни съседи; -1 никога не премахва.
+	Remove all	Премахни всички
+	Remove at	Премахване при
+	Remove from favorites	Премахни от любими
+	Remove small	Премахни малките
+	Remove small erases every part with fewer cells: floaters, foam bits.	Премахни малките изтрива всяка част с по-малко клетки: плаващи парчета, частици пяна.
+	Remove stack	Премахни стека
+	Remove stray voxels	Премахни разпилените воксели
+	Remove the emptied object afterwards (a part named like it keeps it).	Премахва изпразнения обект след това (част със същото име го запазва).
+	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Премахва плътните клетки, които изтеглянето покрива, вместо да запълва: наклонен разрез по затворен или извит контур. Палитри, Шарка, Период, Режим и Семе не се прилагат.
+	Remove this marker (MCP remove_marker).	Премахва този маркер (MCP remove_marker).
+	Render	Рендер
+	Render frame	Рендер на кадър
+	Replace	Замяна
+	Replace manifest	Замяна на манифеста
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки, за проектиране на текстура върху форма.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки; Сечение изтрива плътните клетки извън смесването.
+	Replace, fill only empty cells, or paint solid ones	Замяна, запълване само на празни клетки или боядисване на плътни
+	Reset	Нулиране
+	Reset bone	Нулирай костта
+	Rest	Покой
+	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Покой е записаният ъгъл, под който стоят частите: рисувани, редактирани и експортирани завъртени, с клетки, подравнени по собствената им решетка.
+	Rest pose	Поза на покой
+	Restore the script's default parameters	Възстановява параметрите по подразбиране на скрипта
+	Review {0} notes	Преглед на {0} бележки
+	Ribs	Ребра
+	Right	Надясно
+	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Плъзгане с десен бутон върти изгледа, колелцето мащабира, плъзгане с ляв бутон редактира с активния инструмент. Режимът Рендер проследява лъчите на сцената.
+	Rim	Ръб
+	Rim bias	Отклонение към ръба
+	Rim width in cells along the surface at the dome's edge; 0 for none.	Ширина на ръба в клетки по повърхността при края на купола; 0 за никакъв.
+	Ring length in cells.	Дължина на пръстена в клетки.
+	Rings	Пръстени
+	Rings along the length, stripes around it, or random cells.	Пръстени по дължината, ивици около нея или случайни клетки.
+	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Пръстени разделя всеки пръстен на сектори, разместени от пръстен на пръстен; Voronoi дава на всяка клетка най-близкото от семената, подредени в пръстените, за по-кръгли, неправилни плочи.
+	Roll	Крен
+	Root	Корен
+	Rotate 90°	Завърти на 90°
+	Rotation	Завъртане
+	Roughness	Грапавост
+	Round	Заоблено
+	Round ends	Заоблени краища
+	Round joint pivots to cell corners, cell centres, or half cells	Закръгля опорните точки на ставите към ъгли на клетки, центрове на клетки или половин клетки
+	Round weight	Тежест на заоблеността
+	Rounded box	Заоблена кутия
+	Rounded_box	Заоблена кутия
+	Rounding	Заобляне
+	Roundness exponent	Степен на заобленост
+	Rounds	Кръгове
+	Row spacing around the body, in cells	Разстояние между редовете около тялото, в клетки
+	Rows	Редове
+	Run	Изпълнение
+	Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails.	Изпълнява скрипта. Всичко, което записва, е една стъпка за отмяна, както MCP batch, а документът остава какъвто е бил, ако скриптът се провали.
+	Running {0}… {1} s	Изпълнение на {0}… {1} s
+	Same seed, same boards.	Същото семе, същите дъски.
+	Same seed, same break.	Същото семе, същото разчупване.
+	Same seed, same clumps.	Същото семе, същите туфи.
+	Same seed, same columns.	Същото семе, същите колони.
+	Same seed, same growth.	Същото семе, същият растеж.
+	Same seed, same heap.	Същото семе, същата купчина.
+	Same seed, same joints.	Същото семе, същите фуги.
+	Same seed, same plates.	Същото семе, същите плочи.
+	Same seed, same weathering.	Същото семе, същото изветряне.
+	Samples	Проби
+	Samples every pixel takes before it may stop	Проби, които всеки пиксел взема, преди да може да спре
+	Sampling seed: the same seed gives the same noise, frame after frame	Семе за пробите: едно и също семе дава един и същ шум, кадър след кадър
+	Sapwood	Белина
+	Save	Запис
+	Save As…	Запис като…
+	Save Render	Запиши рендера
+	Save a new model	Запиши нов модел
+	Save changes to {0}?	Да се запишат ли промените в {0}?
+	Save copy	Запиши копие
+	Save model view…	Запис на изглед на модела…
+	Save preview…	Запис на преглед…
+	Save render…	Запис на рендер…
+	Save the current document before recovering another copy.	Запишете текущия документ, преди да възстановите друго копие.
+	Save the sheet with the selected metadata format	Записва листа с избрания формат на метаданните
+	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Записва това завъртане като Покой на костта, така че частта пази ъгъла във файла и в експорта на glTF (MCP set_bone restFromPose)
+	Save to My models	Запиши в Моите модели
+	Scale	Мащаб
+	Scale across the axis at the origin.	Мащаб напречно на оста в началото.
+	Scale at the end of the length.	Мащаб в края на дължината.
+	Scatter	Разпръскване
+	Scatter over object	Разпръсни върху обекта
+	Scatter over selection	Разпръсни върху селекцията
+	Scene	Сцена
+	Script	Скрипт
+	Sculpt	Скулптиране
+	Seam	Шев
+	Seam size	Размер на шева
+	Seam: degrees around the boundary between two views where they blend; 0 is a hard seam.	Шев: градуси около границата между два изгледа, в които те се смесват; 0 е рязък шев.
+	Seams	Шевове
+	Search models or categories	Търсене на модели или категории
+	Second slot	Втори слот
+	Section across a recess: u round-bottomed, v straight sides, flat a flat floor with sloped sides.	Сечение на вдлъбнатината: u със заоблено дъно, v с прави страни, flat с плоско дъно и наклонени страни.
+	Section across the path, in cells	Сечение напречно на пътя, в клетки
+	Section up from the path, in cells	Сечение нагоре от пътя, в клетки
+	Sectors	Сектори
+	Seed	Семе
+	Seed at selection	Семе при селекцията
+	Seed color	Цвят на семето
+	Seed of the noise or branching	Семе на шума или разклоняването
+	Seed of the outline noise and the random pattern.	Семе на шума на контура и на случайната шарка.
+	Seed of the random pattern	Семе на случайната шарка
+	Seed of the random pattern.	Семе на случайната шарка.
+	Select a bone to pose it.	Изберете кост, за да я позирате.
+	Select connected cells.	Избира свързаните клетки.
+	Select the object and pick the voxels this is about	Изберете обекта и вокселите, за които става дума
+	Select the preview to rotate	Изберете прегледа за завъртане
+	Select voxels by color	Избор на воксели по цвят
+	Selection	Селекция
+	Semantic	Семантично
+	Set	Задаване
+	Set Bevel in the Export section to preview it here, in the edit view.	Задайте Скосяване в раздел Експорт, за да го видите тук, в изгледа за редактиране.
+	Shade	Сянка
+	Shade cavities on object	Засенчи кухините на обекта
+	Shade cavities on selection	Засенчи кухините на селекцията
+	Shades	Нюанси
+	Shape	Форма
+	Shape adds and removes cells along the view rays (excess rays cleared, missing ones filled, rough cells tidied); Colour gives every cell a view sees the slot nearest the sheet's colours.	Форма добавя и премахва клетки по лъчите на изгледите (излишните лъчи се изчистват, липсващите се запълват, грубите клетки се подреждат); Цвят дава на всяка клетка, видяна от изглед, слота, най-близък до цветовете на листа.
+	Shape at selection	Форма при селекцията
+	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Форма: изчиства излишните лъчи и добавя по една клетка на липсващ лъч (допираща тялото, вътре във всеки друг изглед), запазена само ако изгледите съвпадат по-добре. Цвят: всяка повърхностна клетка взема слота, за който изгледите, които я виждат, се съгласяват, с тежест според това колко право гледа всеки към нея, изгладено на петна. Изрязване: клетка на ръб, който два изгледа боядисват различно, изчезва, когато и двата още срещат тялото зад нея и съвпадат по-добре.
+	Shapes	Форми
+	Shard	Отломък
+	Share of boards with a knot along the middle, with Dark.	Дял на дъските с чеп по средата, с Тъмно.
+	Share of boards with a nail near each end, with Dark.	Дял на дъските с пирон близо до всеки край, с Тъмно.
+	Share of cushion edges over a drop that a drape hangs from.	Дял от ръбовете на възглавниците над пропаст, от които виси драперия.
+	Share of free cells that grow	Дял от свободните клетки, които растат
+	Share of light that passes through the glass; the rest is its diffuse surface	Дял от светлината, която минава през стъклото; останалото е дифузната му повърхност
+	Share of piece boundaries that crack.	Дял от границите между парчетата, които се пукат.
+	Share of plates with a crack part way across.	Дял от плочите с пукнатина отчасти напречно.
+	Share of the dome's radius the central plate spans; 0 for none.	Дял от радиуса на купола, който обхваща централната плоча; 0 за никаква.
+	Share of the exposed cells the noise recolours.	Дял от откритите клетки, които шумът преоцветява.
+	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Дял от радиуса, който обхваща външната ивица, и плочите ѝ (0 е една непрекъсната ивица).
+	Share of top edge cells a strand starts from.	Дял от клетките на горните ръбове, от които започва нишка.
+	Share of top edges a curtain runs down from.	Дял от горните ръбове, от които се спуска завеса.
+	Sharpness	Острота
+	Sharpness: the power of the facing weight; higher is closer to Nearest.	Острота: степента на тежестта по посока; по-висока е по-близо до Най-близко.
+	Sheet	Лист
+	Sheet of files…	Лист от файлове…
+	Sheet of variants…	Лист от варианти…
+	Shell	Черупка
+	Shell plates	Плочи на черупка
+	Shell thickness in cells; 0 is solid	Дебелина на черупката в клетки; 0 е плътно
+	Shortest and longest brick, in cells	Най-късата и най-дългата тухла, в клетки
+	Show	Показване
+	Show All	Покажи всички
+	Show the tree	Показва дървото
+	Shuffles the order rays are visited in; the same seed gives the same result.	Разбърква реда, в който се обхождат лъчите; едно и също семе дава един и същ резултат.
+	Side	Страна
+	Sides	Страни
+	Sides of the prism's polygon	Страни на многоъгълника на призмата
+	Size	Размер
+	Size: cells along the longest axis. Voxel: metres per cell, so the mesh keeps its real size (0.08 for 0.08 m voxels). Scale: cells per file unit.	Размер: клетки по най-дългата ос. Воксел: метри на клетка, така че мрежата пази реалния си размер (0.08 за воксели от 0.08 m). Мащаб: клетки на единица от файла.
+	Skin	Обвивка
+	Sky	Небе
+	Sky intensity.	Интензитет на небето.
+	Slope	Наклон
+	Slot	Слот
+	Slot at the noise peak	Слот при върха на шума
+	Slot just above the threshold	Слот точно над прага
+	Slot of the columns, usually the stone. 0 is the active slot.	Слот на колоните, обикновено камъкът. 0 е активният слот.
+	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Слот на тъмната вътрешност, видима в пролуките между туфите. 0 е първата от палитрите.
+	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Слот на линиите между вдлъбнатините (ребрата на купол, ръбчетата на колона), ширината им за сегменти и с колко клетки да се повдигнат. Слот 0 не ги пипа.
+	Slots	Слотове
+	Slots both passes leave alone, such as the eyes.	Слотове, които и двата прохода не пипат, например очите.
+	Slots laid out by the pattern; empty is the active slot.	Слотове, подредени от шарката; празно е активният слот.
+	Slots never written even if they are crown slots. Any slot outside Palettes, Core, and From (the wood) is kept already.	Слотове, които никога не се записват, дори да са слотове на корона. Всеки слот извън Палитри, Сърцевина и От (дървото) вече се запазва.
+	Slots of the existing crown, the leaves.	Слотове на съществуващата корона, листата.
+	Slots or #rrggbb colours to snap to, such as 3 4 #e8822a.	Слотове или цветове #rrggbb за прилепване, например 3 4 #e8822a.
+	Slots per kind, such as 3 4 5: each plate picks one by Seed. Empty ring slots paint the active slot; empty central and band take the ring's, an empty rim the band's.	Слотове за всеки вид, например 3 4 5: всяка плоча избира един по Семе. Празните слотове на пръстена боядисват с активния слот; празните централна и ивица вземат тези на пръстена, празен ръб — тези на ивицата.
+	Slots that may be repainted, such as 3 4. Empty is every slot.	Слотове, които може да се пребоядисат, например 3 4. Празно е всеки слот.
+	Slots that may be repainted, such as 3 4; other cells keep theirs. Empty is every slot.	Слотове, които може да се пребоядисат, например 3 4; другите клетки пазят своите. Празно е всеки слот.
+	Slots that may change, such as 3 4; others keep theirs. Empty is every slot.	Слотове, които може да се променят, например 3 4; другите пазят своите. Празно е всеки слот.
+	Slots the skin never covers	Слотове, които обвивката никога не покрива
+	Slots to ignore, such as moss, vines, and rope.	Слотове за пренебрегване, например мъх, лиани и въже.
+	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Слотове, чиито клетки никога не се премахват или преоцветяват, например ръчно поставени очи 9 10.
+	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Слотове, чиито клетки напасването никога не премахва или преоцветява, например ръчно поставени очи 9 10. Те пак покриват и скриват.
+	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Малки отличителни цветове (очи, уста) получават собствен слот, вместо да се стопят в голям клъстер.
+	Small distinct colours (eyes, a mouth) keep a slot of their own.	Малки отличителни цветове (очи, уста) пазят собствен слот.
+	Smooth	Изглаждане
+	Smooth edges	Гладки ръбове
+	Smooth follows a curve through the points, as a smooth tube does.	Изглаждане следва крива през точките, както гладка тръба.
+	Smooth k	Изглаждане k
+	Smooth object	Изглади обекта
+	Smooth passes a closed curve through the points; off joins them with straight runs.	Изглаждане прекарва затворена крива през точките; изключено ги свързва с прави отсечки.
+	Smooth passes a curve through the points; off joins them straight.	Изглаждане прекарва крива през точките; изключено ги свързва направо.
+	Smooth passes a curve through the points; off joins them with straight runs.	Изглаждане прекарва крива през точките; изключено ги свързва с прави отсечки.
+	Smooth passes over the hull.	Проходи на изглаждане върху обвивката.
+	Smooth selection	Изглади селекцията
+	Smooth weight	Тежест на гладкостта
+	Snap	Прилепване
+	Snapshot check	Проверка на моментна снимка
+	Soft	Меко
+	Solid	Плътно
+	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Плътни клетки, боядисани под видимата повърхност по всеки лъч; 1 е само повърхността.
+	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Плътно запълва всичко, до което наводняване от рамката на кутията не може да стигне, така че куха мрежа или с двойни стени излиза плътна; отворена мрежа (дупки, шевове, отворено дъно) първо получава запечатани отвори по ръбовете им. Четност е по-старото гласуване по четност на лъчите по X, Y и Z. Черупка записва само клетките, които повърхността докосва.
+	Source	Източник
+	Spacing	Разстояние
+	Splinter length [min, max] in cells, 1..=64.	Дължина на треските [min, max] в клетки, 1..=64.
+	Splinter radius at its base.	Радиус на треската в основата ѝ.
+	Splinters	Трески
+	Split	Разделяне
+	Split object	Раздели обекта
+	Split parts	Раздели на части
+	Sprite Studio	Sprite Studio
+	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: рисува модела от 4, 8 или 16 посоки в спрайт лист
+	Sprite Studio…	Sprite Studio…
+	Sprites	Спрайтове
+	Square	Квадрат
+	Stack on	Подреждане върху
+	Stagger	Разместване
+	Start	Начало
+	Starter	Начален
+	Statistics	Статистика
+	Step	Стъпка
+	Steps	Стъпки
+	Stochastic Sampling GI	Стохастично семплиране GI
+	Stone width range in cells: column width, block length, or crack piece size.	Диапазон на ширината на камъните в клетки: ширина на колона, дължина на блок или размер на парче между пукнатини.
+	Stop each pixel once its noise is under the threshold	Спира всеки пиксел, щом шумът му падне под прага
+	Stops early when a pass changes nothing	Спира рано, когато проход не промени нищо
+	Store a linear COLOR_0 on each vertex instead of the palette texture.	Записва линеен COLOR_0 на всеки връх вместо текстурата на палитрата.
+	Straight	Право
+	Straight spans between the points instead of a smooth curve	Прави отсечки между точките вместо гладка крива
+	Strand	Нишка
+	Strand length range in cells.	Диапазон на дължината на нишките в клетки.
+	Strand {0}	Нишка {0}
+	Strand {0} of {1}	Нишка {0} от {1}
+	Strands	Нишки
+	Strength	Сила
+	Strength of the baked ambient light.	Сила на изпечената околна светлина.
+	Strength of the baked sun.	Сила на изпеченото слънце.
+	Stripes	Ивици
+	Stripes around the tube	Ивици около тръбата
+	Stroke	Щрих
+	Style	Стил
+	Sun	Слънце
+	Sun colour	Цвят на слънцето
+	Sun direction round up in degrees	Посока на слънцето около вертикалата в градуси
+	Sun disc size in degrees	Размер на слънчевия диск в градуси
+	Sun energy	Енергия на слънцето
+	Sun from Light	Слънце от Светлина
+	Sun height above the horizon in degrees	Височина на слънцето над хоризонта в градуси
+	Sun intensity.	Интензитет на слънцето.
+	Sun softness	Мекота на слънцето
+	Surface roughness; 0 is a mirror	Грапавост на повърхността; 0 е огледало
+	Surface stroke	Щрих по повърхността
+	Sway	Люлеене
+	Sway and bob of palette slots with motion, in the edit view only	Люлеене и поклащане на слотовете на палитрата с движение, само в изгледа за редактиране
+	Sweep	Изтегляне
+	Sweeps	Обхождания
+	Symmetric	Симетрично
+	Symmetry	Симетрия
+	System Language	Език на системата
+	TEXCOORD_0 steps for a face-by-face twinkle shader	Стъпки TEXCOORD_0 за шейдър с примигване стена по стена
+	Take	Вземи
+	Take the sun and ambient light of a lighting preset, such as old_pond.	Взема слънцето и околната светлина от пресет на осветлението, например old_pond.
+	Tap a voxel, or tap here to cancel	Докоснете воксел или докоснете тук за отказ
+	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Докосване: изкл., Бързо, Високо (качеството на Open Image Denoise); Бързо отнема около половината време
+	Taper	Стесняване
+	Target	Цел
+	Temporal smooth	Времево изглаждане
+	Texture	Текстура
+	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: текстурата на основния цвят по коефициента ѝ по цветовете на върховете, в най-близката точка на повърхността. Върхове: само цветовете на върховете.
+	That name is taken. Choose another name.	Това име е заето. Изберете друго име.
+	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Версията от Mac App Store е в пясъчник: инструментите на MCP достигат само файловете, които сте отворили или записали тук, и папките, до които дадете достъп. Достъпът до папка се запазва и след рестартиране.
+	The PNG of this view. Several views can be crops of one sheet.	PNG на този изглед. Няколко изгледа може да са изрязвания от един лист.
+	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG за боядисване: шарка или изрязване от листа с обиколни изгледи. Пикселите на фона не пипат повърхността.
+	The active palette slot	Активният слот на палитрата
+	The axis across it, the two other coordinates in x, y, z order. Off: the middle of the solid.	Оста напречно, другите две координати в ред x, y, z. Изкл.: средата на тялото.
+	The axis the bend, taper, or twist runs along.	Оста, по която вървят огъването, стесняването или усукването.
+	The axis the recesses repeat round.	Оста, около която се повтарят вдлъбнатините.
+	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Кутията x y z в клетки; 0 следва пропорциите на изгледите, така че 0 20 0 е същество с дължина 20 клетки.
+	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Кутията x y z в клетки; всеки изглед се разпъва до нея. Празно взема изгледите при Клетки / px.
+	The brush's shape	Формата на четката
+	The centre of the part to scale, in local cells. With a selection, its centre is used.	Центърът на частта за мащабиране, в локални клетки. При селекция се използва нейният център.
+	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Затвореният контур в план в локални клетки, по една точка на ред: x y. Всяка плътна клетка извън повърхността изчезва, например страните на корпус, стесняващи се към кила.
+	The concept PNG: a turnaround sheet or one view.	Концептуалният PNG: лист с обиколни изгледи или един изглед.
+	The convex outline of the selected cells in the plane, and their depth range.	Изпъкналият контур на избраните клетки в равнината и обхватът им по дълбочина.
+	The cube side in cells.	Страната на куба в клетки.
+	The end the point or crown is at	Краят, в който е върхът или короната
+	The ends of the axis left without a cap	Краищата на оста, оставени без капак
+	The face's outward direction. The face is found in the cells, so a swept, curved wall works.	Посоката навън на стената. Стената се намира в клетките, така че изтеглена, извита стена работи.
+	The fast lit raster of the viewport, from this camera angle	Бързият осветен растер на изгледа, от този ъгъл на камерата
+	The first column's yaw; −90 is face-on for a model facing −Y	Посоката на първата колона; −90 е анфас за модел, гледащ към −Y
+	The flow the rows run along	Потокът, по който вървят редовете
+	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Игровата камера: тази на frog-world, ортографска, yaw -135, pitch 32, освен ако Пресети на камерата… или camera_presets.json на потребителя не предефинира game; завъртяна с Завъртане при поставяне (MCP set_view и preview preset game)
+	The image's rectangle in pixels: x y width height. Empty is the whole image.	Правоъгълникът на изображението в пиксели: x y width height. Празно е цялото изображение.
+	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Най-големият кадър запълва своя кадър минус отстъпа; изключено — фиксиран брой пиксели на воксел
+	The leaves' slot	Слотът на листата
+	The length of a tooth along a step, in cells.	Дължината на зъбец по стъпалото, в клетки.
+	The map's range spans the box along the view.	Обхватът на картата обхваща кутията по посока на изгледа.
+	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Името на маркера, например ledge_top_4m; маркер със същото име се заменя. Възелът на glTF го приема.
+	The most the surface moves, in cells	Най-многото, с което повърхността се мести, в клетки
+	The most the surface moves, in cells.	Най-многото, с което повърхността се мести, в клетки.
+	The needles' slot	Слотът на иглите
+	The outline's plane; it is extruded along the other axis	Равнината на контура; той се екструдира по другата ос
+	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Картината за полагане върху повърхността: око, уста, белег. Пикселите на фона не пипат повърхността.
+	The plane's cell edge on this axis	Ръбът на клетката на равнината по тази ос
+	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Координатата на равнината по оста в клетки; празно е средата на границите на обекта.
+	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координатата на равнината по оста в локални клетки, кратна на 0.5; празно е средата на границите на обекта.
+	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точката от кутията на мрежата, поставена в Позиция: долният ъгъл, центърът или центърът на дъното.
+	The preview is still loading.	Прегледът още се зарежда.
+	The preview pose as it is in the editor	Позата за преглед, както е в редактора
+	The same seed gives the same voxels	Едно и също семе дава едни и същи воксели
+	The scene changed since this check. Check again.	Сцената се промени след тази проверка. Проверете отново.
+	The seam slot, or Groove to cut the seams Seam depth cells deep.	Слотът на шева или Канал, за да изреже шевовете Seam depth клетки дълбоко.
+	The selection's centre.	Центърът на селекцията.
+	The shape generated inside the box	Формата, генерирана в кутията
+	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Формата, вписана в кутията на селекцията. Активният обект пази клетките си в нея, както са, и губи останалите.
+	The shape's long axis	Дългата ос на формата
+	The share of a cube's cells that makes it solid.	Делът от клетките на куба, който го прави плътен.
+	The share of teeth flipped from the alternating pattern.	Делът на зъбците, обърнати спрямо редуващата се шарка.
+	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Страната, от която гледа изображението, за модел, гледащ към −Y: Отгоре гледа надолу с долната част на изображението към −Y; Отляво (страна) гледа от +X с предницата на модела вляво на изображението.
+	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Страната, от която гледа изгледът, за модел, гледащ към −Y: Отляво (страна) гледа от +X с предницата на модела вляво на изображението.
+	The skin's palette slot; 0 is the active slot.	Слотът на палитрата на обвивката; 0 е активният слот.
+	The skin's thickness inward from the surface, in cells.	Дебелината на обвивката навътре от повърхността, в клетки.
+	The slot foliage grows from	Слотът, от който растат листата
+	The slot's material in Render mode and the tracers	Материалът на слота в режим Рендер и в трасиращите рендери
+	The slots colours quantise into, such as 3 4 7.	Слотовете, в които се квантуват цветовете, например 3 4 7.
+	The sprite build stopped unexpectedly.	Изграждането на спрайтовете спря неочаквано.
+	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинният ъгъл на слънчевия диск в градуси; 0 е рязка сянка.
+	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допускът: никоя кутия не съдържа празен блок с тази ширина по всяка ос, така че трюм, люк или дупка поне толкова широки остават отворени. По-голямо означава по-малко кутии и повече запълнен празен обем; 1 не запълва нищо.
+	The top layer of the boards. Off: the top of the selection's box, or of the object.	Горният слой на дъските. Изкл.: горната част на кутията на селекцията или на обекта.
+	The view changed. A new frame starts once it holds still.	Изгледът се промени. Нов кадър започва, щом спре да се движи.
+	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Правоъгълникът на изгледа в концепта, в пиксели: x y width height. Празно е цялото изображение.
+	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Правоъгълникът на изгледа в изображението, в пиксели: x y width height. Празно е цялото изображение.
+	The way the boards run.	Посоката на дъските.
+	The way the cells curl, across the axis.	Посоката, в която се извиват клетките, напречно на оста.
+	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Посоката на влакната: ос през средата на дървото или точките на тръбата или изтеглянето, които са го създали, така че плочите следват огъването му.
+	The way the joining end faces.	Посоката, в която гледа свързващият край.
+	The way the wedge's slope climbs	Посоката, в която се изкачва наклонът на клина
+	The window's active tool	Активният инструмент на прозореца
+	The wood's path in local cells, one point per line: x y z (a tube's radius or a sweep's twist and scale after them are ignored).	Пътят на дървото в локални клетки, по една точка на ред: x y z (радиусът на тръба или усукването и мащабът на изтегляне след тях се пренебрегват).
+	Thicken (above 0) or thin (below 0) the whole blended form, in cells.	Удебелява (над 0) или изтънява (под 0) цялата смесена форма, в клетки.
+	Thickness	Дебелина
+	Thickness over width; 1 is round	Дебелина към ширина; 1 е кръгло
+	Thin	Тънко
+	Thinner parts keep their cells	По-тънките части пазят клетките си
+	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Този froxel е изграден без функцията clip (cargo build --release --features clip-metal).
+	This model has no parameters.	Този модел няма параметри.
+	This model has no script.	Този модел няма скрипт.
+	This object carries a script. It runs when you regenerate.	Този обект носи скрипт. Той се изпълнява, когато генерирате отново.
+	Threshold	Праг
+	Through the solid	През тялото
+	Tiers	Етажи
+	Tiers of needles	Етажи от игли
+	Tilt	Наклон
+	Time	Време
+	Tip slot	Слот на върха
+	To	До
+	To bones	Към кости
+	Tolerance	Допуск
+	Tolerance: RGB distance from the key colour that still counts as background.	Допуск: RGB разстояние от ключовия цвят, което още се брои за фон.
+	Tolerance: cells in front of a depth surface that stay.	Допуск: клетки пред повърхността на дълбочината, които остават.
+	Tone the floor cells in the middle of each recess. Slot 0 makes a darker shade of each cell's own slot.	Оцветява клетките на дъното в средата на всяка вдлъбнатина. Слот 0 създава по-тъмен нюанс на собствения слот на всяка клетка.
+	Tone the slope cells by the ridges. Slot 0 makes a lighter shade of each cell's own slot.	Оцветява клетките на склона по ребрата. Слот 0 създава по-светъл нюанс на собствения слот на всяка клетка.
+	Tool	Инструмент
+	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Инструментите редактират позирана част там, където е нарисувана; клетките ѝ остават на собствената ѝ решетка.
+	Top	Отгоре
+	Torus	Тор
+	Touching	Допиране
+	Toward	Към
+	Trace a new frame of the view as it is now, without waiting for it to hold still	Трасира нов кадър на изгледа, както е сега, без да чака той да спре да се движи
+	Transparency	Прозрачност
+	Transparent	Прозрачно
+	Transparent pixels if the crop has any, else the commonest colour of the image border.	Прозрачните пиксели, ако изрязването има такива, иначе най-честият цвят по рамката на изображението.
+	Tree	Дърво
+	Trim	Подрязване
+	Trim object	Подрежи обекта
+	Trim selection	Подрежи селекцията
+	Trunk	Ствол
+	Trunk thickness	Дебелина на ствола
+	Tube	Тръба
+	Tube radius in cells; 0.5 is one cell thick	Радиус на тръбата в клетки; 0.5 е дебелина една клетка
+	Tube thickness as a share of the radius	Дебелина на тръбата като дял от радиуса
+	Turn	Завъртане
+	Turn 90°	Завърти на 90°
+	Turn bricks toward the surface	Обръща тухлите към повърхността
+	Turns	Обороти
+	Turns along the axis	Обороти по оста
+	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Завърта шарката, в градуси: за канелюри — дял от дължината на контура, за сегменти — ъгъл. 0 поставя ръб или ребро при 0.
+	Twist	Усукване
+	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Въведете #rrggbb или #rrggbbaa и натиснете Return: MCP set_palette color върху активния слот.
+	U	U
+	Undo	Отмяна
+	Untitled	Без име
+	Up	Нагоре
+	Up from the path.	Нагоре от пътя.
+	Upright	Изправено
+	Use active palette slot	Използвай активния слот на палитрата
+	Use color	Използвай цвета
+	Use crops	Използвай изрязванията
+	Use the top colour for the whole background	Използва горния цвят за целия фон
+	Use this view. Carve needs 2 or 3, or 1 with a depth map.	Използва този изглед. Изрязване изисква 2 или 3, или 1 с карта на дълбочината.
+	Used	Използвани
+	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Използвани: слотовете, които обектът вече използва. Нови: до N нови цвята, групирани от тези на листа, в свободни слотове, като очите и устата пазят своите. Слотове: изброените слотове.
+	Uses the views, crops, and background of Carve from views.	Използва изгледите, изрязванията и фона от Изрязване от изгледи.
+	V	V
+	Variation	Вариант
+	Vertex	Върхове
+	Vertex colors	Цветове по върхове
+	View	Изглед
+	Viewport	Изглед
+	Viewport is the window's camera now; Game is the gameplay preset, with the Camera section's Camera presets… and Placement turn; Front, Left, and Top are orthographic views like a turnaround sheet.	Изглед сега е камерата на прозореца; Game е игровият пресет, с Пресети на камерата… и Завъртане при поставяне от раздел Камера; Отпред, Отляво и Отгоре са ортографски изгледи като лист с обиколни изгледи.
+	Viewport light	Светлина на изгледа
+	Views	Изгледи
+	Vine slots from the anchor to the tip; give them rising sway in Material. Empty is the active slot.	Слотове за лиани от котвата до върха; дайте им нарастващо люлеене в Материал. Празно е активният слот.
+	Vines	Лиани
+	Volume	Обем
+	Voronoi	Voronoi
+	Voxel	Воксел
+	Voxel size	Размер на воксела
+	Voxels	Воксели
+	Wait for the sheet to finish	Изчакайте листът да завърши
+	Wall	Стена
+	Weather	Изветряне
+	Weather object	Изветри обекта
+	Weather selection	Изветри селекцията
+	Wedge	Клин
+	Weight and superellipse exponent of the rounding prior. Three axis views cannot see a round head's diagonal corners; cells outside the superellipse inscribed in each cross-section (or outside the Reference) go wherever no silhouette needs them. Weight 0 keeps the box-like hull; exponent 2 is an ellipse, larger is squarer.	Тежест и степен на суперелипсата на заоблящото априори. Три изгледа по осите не виждат диагоналните ъгли на кръгла глава; клетките извън суперелипсата, вписана във всяко сечение (или извън Еталон), отиват там, където никой силует не се нуждае от тях. Тежест 0 пази ъгловатата обвивка; степен 2 е елипса, по-голямо е по-квадратно.
+	Weight of the neighbours against the views' vote: higher merges colour patches more and drops specks.	Тежест на съседите спрямо гласа на изгледите: по-висока слива цветните петна повече и премахва петънцата.
+	Weights	Тежести
+	What the camera sees where it hits no cell; the sky still lights the model	Какво вижда камерата там, където не уцелва клетка; небето пак осветява модела
+	Where along the axis it starts, in local cells. Off: the cells' lowest.	Откъде по оста започва, в локални клетки. Изкл.: най-ниската на клетките.
+	Where aoStrength goes.	Къде отива aoStrength.
+	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Къде попада котвата, в клетките на активния обект; с Нов обект — световната позиция на новия обект.
+	Where the pixelated views are written, side by side, 8 pixels a cell.	Къде се записват пикселизираните изгледи, един до друг, по 8 пиксела на клетка.
+	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Върху кои стени расте. Отдолу взема долните страни, например тъмната долна страна на корона на дърво.
+	Which neighbours join cells into one part: faces (6), faces and edges (18), or faces, edges, and corners (26).	Кои съседи свързват клетките в една част: стени (6), стени и ръбове (18) или стени, ръбове и ъгли (26).
+	Which pixels of every view are background.	Кои пиксели на всеки изглед са фон.
+	Which pixels of the concept are background.	Кои пиксели на концепта са фон.
+	Which pixels of the image are background.	Кои пиксели на изображението са фон.
+	Which pixels of the image are background. Alpha on an opaque image paints every pixel.	Кои пиксели на изображението са фон. Алфа върху непрозрачно изображение боядисва всеки пиксел.
+	Which pixels of the sheet are background.	Кои пиксели на листа са фон.
+	Which views of Carve from views (in their row order) recolour cells; a view turned off here still shapes the object. Turn the side view off when its features would land beside the front view's (a face's eyes).	Кои изгледи от Изрязване от изгледи (по реда на редовете им) преоцветяват клетки; изглед, изключен тук, пак оформя обекта. Изключете страничния изглед, когато чертите му биха попаднали до тези на предния (очите на лице).
+	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Кои изгледи от Изрязване от изгледи (по реда на редовете им) гласуват за цветовете; изглед, изключен тук, пак оформя обекта.
+	Whole multiplier of the emission	Общ множител на излъчването
+	Whole object	Целият обект
+	Width	Ширина
+	Width across the surface in cells; 1 is a one-cell line.	Ширина по повърхността в клетки; 1 е линия от една клетка.
+	Width in cells and depth into the solid.	Ширина в клетки и дълбочина навътре в тялото.
+	Wildness	Дивост
+	Wind the helix clockwise	Навива спиралата по часовника
+	Wire thickness as a share of the box	Дебелина на жицата като дял от кутията
+	With	С
+	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	С Най-близко: разсейва границата между два слота в толкова клетки; 0 я държи рязка.
+	With masses: how many cells deeper the grooves between lobes go.	С маси: с колко клетки по-дълбоко стигат каналите между дяловете.
+	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без двойки: по-тъмният и по-светлият нюанс като коефициенти на цвета на слота.
+	World	Свят
+	World cells	Световни клетки
+	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Записва всяка клетка на щриха отново през равнина, така че един щрих редактира двете страни (MCP mirror при set_voxels и запълванията). Равнината е центърът на активния обект, освен ако При не я задава.
+	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Изписва два броя триъгълници в ъгъла на Запис на преглед и всяка плочка от контактния лист: несливаната мрежа, която прегледът рисува, и това, което Файл > Експорт записва с опциите на панела Експорт (сливане, цветови атлас). Редът на състоянието също дава и двата (MCP preview countsLabel и export)
+	Written with Vertex colors only	Записва се само с Цветове по върхове
+	X	X
+	Xy	Xy
+	Xz	Xz
+	Y	Y
+	Your files	Вашите файлове
+	Yz	Yz
+	Z	Z
+	Z bands	Ивици по Z
+	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Равнини по Z за хоризонталните разрези вместо Слой, във възходящ ред, например 0 3 8 12. Сложете по една на всяка палуба и ниво за ходене.
+	Z up	Z нагоре
+	active slot	активен слот
+	all slots	всички слотове
+	amount	количество
+	and {0} more	и още {0}
+	at	при
+	auto	авто
+	band	ивица
+	bone	кост
+	bones	кости
+	both	и двете
+	box	кутия
+	box {0}..{1} {2}..{3} {4}..{5}	кутия {0}..{1} {2}..{3} {4}..{5}
+	bridge {0}	мост {0}
+	central	централна
+	centre	център
+	concept.png	concept.png
+	connector	съединител
+	connector {0} {1} {2} → {3} {4} {5}	съединител {0} {1} {2} → {3} {4} {5}
+	count	брой
+	crop x y w h	изрязване x y w h
+	depth.png (optional)	depth.png (незадължително)
+	detail.png (optional)	detail.png (незадължително)
+	direction	посока
+	e.g. 11, 12	напр. 11, 12
+	edge filter	филтър по ръбове
+	edge filter: Open Image Denoise was not found	филтър по ръбове: Open Image Denoise не е намерен
+	empty	празно
+	every slot	всеки слот
+	eye.png	eye.png
+	fill at	запълване при
+	first yaw	първа посока
+	flat	плоско
+	flutes	канелюри
+	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	канелюри: канали по колона, ваза или страна на бъчва, разположени по контура ѝ. сегменти: сегментите на купол, вдлъбнати между изпъкнали меридианни ребра.
+	from	от
+	from the cells	от клетките
+	gamma auto: the exponent whose calibration meets the silhouette contour best.	гама авто: степента, чиято калибровка най-добре съвпада с контура на силуета.
+	gores	сегменти
+	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	key	ключ
+	keys	ключове
+	leaf slots	слотове за листа
+	make shades	създай нюанси
+	mask.png	mask.png
+	mesh.glb	mesh.glb
+	no noise	без шум
+	no reference	без еталон
+	none	няма
+	object's slots	слотовете на обекта
+	object_collider	object_collider
+	off	изкл.
+	origin	начало
+	padding	отстъп
+	passes	проходи
+	pattern.png	pattern.png
+	pitch	стъпка
+	pixelated.png	pixelated.png
+	point	точка
+	point {0} {1} {2}	точка {0} {1} {2}
+	quantize	квантуване
+	remove at	премахване при
+	rim	ръб
+	ring: active	пръстен: активен
+	round	заоблено
+	sRGB distance under which a colour reuses an existing slot.	sRGB разстояние, под което цветът преизползва съществуващ слот.
+	scale	мащаб
+	script	скрипт
+	seed	семе
+	seed 	семе 
+	size	размер
+	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot darker [lighter] за всеки слот, разделени с точка и запетая; слотовете без двойка остават. Празно създава нюанси на собствения цвят на всеки слот в свободни слотове на палитрата.
+	square	квадрат
+	taper	стесняване
+	texture	текстура
+	to	до
+	u v pairs separated by semicolons.	двойки u v, разделени с точка и запетая.
+	use Layer	използвай Слой
+	vertex	върхове
+	view colours	цветове на изгледите
+	view.png	view.png
+	views.png	views.png
+	whole rectangle	целият правоъгълник
+	x takes the values 0, 1/steps .. 1	x взема стойностите 0, 1/steps .. 1
+	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z близо до повърхността, в локалните клетки на активния обект (или световни клетки със Свят): стикерът се центрира върху най-близката повърхностна клетка.
+	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: посоката нагоре на картината, положена върху повърхността в точката. 0 0 1 държи лицето изправено.
+	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по една кутия на ред
+	yz	yz
+	{0} bricks	{0} тухли
+	{0} points placed	Поставени точки: {0}
+	{0} strands, {1} boxes	{0} нишки, {1} кутии
+	{0} voxels	{0} воксела
+	{0} voxels · {1} objects	{0} воксела · {1} обекта
+	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} кадъра · {3} px/воксел · опорна точка {4}, {5}
+	{0} · frame {1} · {2} s · yaw {3}°	{0} · кадър {1} · {2} s · посока {3}°
+	{0} · {1} min ago	{0} · преди {1} мин
+	{0} · {1} selected	{0} · {1} избрани
+	{0} · {1} triangles	{0} · {1} триъгълника
+	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} клетки, в равнината на стената)
+	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} клетки)
+	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, върху {1}{2}. Локални единици на мрежата: клетка (x, y, z) обхваща x..x+1.
+	⌘-drag moves it. Paste lands on the hovered face.	⌘-влачене я мести. Поставянето попада върху стената под курсора.

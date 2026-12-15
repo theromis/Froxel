@@ -260,7 +260,7 @@ impl SpriteStudio {
                 }
                 Ok(Err(e)) if e == CANCELLED => {}
                 Ok(Err(e)) => self.message = e,
-                Err(_) => self.message = "The sprite build stopped unexpectedly.".into(),
+                Err(_) => self.message = tr!("The sprite build stopped unexpectedly.").into(),
             }
         }
         if self.busy() {
@@ -291,17 +291,17 @@ impl SpriteStudio {
             });
         egui::CentralPanel::default().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                if ui.button("Back to editor").clicked() {
+                if ui.button(tr!("Back to editor")).clicked() {
                     self.close(session);
                 }
-                ui.label("Metadata");
-                ui.selectable_value(&mut self.metadata, MetadataFormat::Json, "JSON");
-                ui.selectable_value(&mut self.metadata, MetadataFormat::Off, "None");
+                ui.label(tr!("Metadata"));
+                ui.selectable_value(&mut self.metadata, MetadataFormat::Json, tr!("JSON"));
+                ui.selectable_value(&mut self.metadata, MetadataFormat::Off, tr!("None"));
                 let ready = self.built.is_some() && !self.busy();
                 if ui
-                    .add_enabled(ready, egui::Button::new("Export PNG…"))
-                    .on_hover_text("Save the sheet with the selected metadata format")
-                    .on_disabled_hover_text("Wait for the sheet to finish")
+                    .add_enabled(ready, egui::Button::new(tr!("Export PNG…")))
+                    .on_hover_text(tr!("Save the sheet with the selected metadata format"))
+                    .on_disabled_hover_text(tr!("Wait for the sheet to finish"))
                     .clicked()
                 {
                     self.export_dialog(session);
@@ -313,9 +313,9 @@ impl SpriteStudio {
                             .desired_width(140.0)
                             .text(format!("{done} / {}", job.total)),
                     );
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(tr!("Cancel")).clicked() {
                         self.cancel();
-                        self.message = "Cancelled: the last finished sheet is shown.".into();
+                        self.message = tr!("Cancelled: the last finished sheet is shown.").into();
                     }
                 }
             });
@@ -337,8 +337,8 @@ impl SpriteStudio {
 
     fn settings_ui(&mut self, ui: &mut Ui, session: &Session) {
         let s = &mut self.settings;
-        ui.heading("Sprite Studio");
-        ui.label(RichText::new("Directions").strong());
+        ui.heading(tr!("Sprite Studio"));
+        ui.label(RichText::new(tr!("Directions")).strong());
         ui.horizontal_wrapped(|ui| {
             for n in DIRECTION_CHOICES {
                 ui.selectable_value(&mut s.directions, n, n.to_string());
@@ -349,24 +349,26 @@ impl SpriteStudio {
                 DragValue::new(&mut s.yaw)
                     .range(-180.0..=180.0)
                     .suffix("°")
-                    .prefix("first yaw "),
+                    .prefix(format!("{} ", tr!("first yaw"))),
             )
-            .on_hover_text("The first column's yaw; −90 is face-on for a model facing −Y");
+            .on_hover_text(tr!(
+                "The first column's yaw; −90 is face-on for a model facing −Y"
+            ));
             ui.add(
                 DragValue::new(&mut s.pitch)
                     .range(0.0..=90.0)
                     .suffix("°")
-                    .prefix("pitch "),
+                    .prefix(format!("{} ", tr!("pitch"))),
             )
-            .on_hover_text("Degrees above level; 90 looks straight down");
+            .on_hover_text(tr!("Degrees above level; 90 looks straight down"));
         });
         ui.separator();
-        ui.label(RichText::new("Rows").strong());
-        ui.checkbox(&mut s.current, "Current pose")
-            .on_hover_text("The preview pose as it is in the editor");
-        ui.checkbox(&mut s.rest, "Rest pose");
+        ui.label(RichText::new(tr!("Rows")).strong());
+        ui.checkbox(&mut s.current, tr!("Current pose"))
+            .on_hover_text(tr!("The preview pose as it is in the editor"));
+        ui.checkbox(&mut s.rest, tr!("Rest pose"));
         if s.clips.is_empty() {
-            ui.label(RichText::new("No animation clips in this document.").small());
+            ui.label(RichText::new(tr!("No animation clips in this document.")).small());
         }
         for clip in &mut s.clips {
             ui.push_id(&clip.name, |ui| {
@@ -377,30 +379,30 @@ impl SpriteStudio {
                             .range(1.0..=60.0)
                             .suffix(" fps"),
                     )
-                    .on_hover_text("Frames a second, sampled from 0 to the last key");
-                    ui.checkbox(&mut clip.looped, "Loop")
-                        .on_hover_text("Leave the last key out: the first frame follows it");
+                    .on_hover_text(tr!("Frames a second, sampled from 0 to the last key"));
+                    ui.checkbox(&mut clip.looped, tr!("Loop"))
+                        .on_hover_text(tr!("Leave the last key out: the first frame follows it"));
                 });
             });
         }
         ui.separator();
-        ui.label(RichText::new("Frame").strong());
+        ui.label(RichText::new(tr!("Frame")).strong());
         ui.horizontal_wrapped(|ui| {
             ui.add(DragValue::new(&mut s.cell[0]).range(8..=1024).prefix("w "))
-                .on_hover_text("One frame's width in pixels");
+                .on_hover_text(tr!("One frame's width in pixels"));
             ui.add(DragValue::new(&mut s.cell[1]).range(8..=1024).prefix("h "))
-                .on_hover_text("One frame's height in pixels");
+                .on_hover_text(tr!("One frame's height in pixels"));
             ui.add(
                 DragValue::new(&mut s.padding)
                     .range(0..=64)
-                    .prefix("padding "),
+                    .prefix(format!("{} ", tr!("padding"))),
             )
-            .on_hover_text("Pixels kept clear inside each frame's edge");
+            .on_hover_text(tr!("Pixels kept clear inside each frame's edge"));
         });
         ui.horizontal_wrapped(|ui| {
-            ui.checkbox(&mut s.fit, "Fit scale").on_hover_text(
-                "The largest frame fills its frame less the padding; off, a fixed pixels per voxel",
-            );
+            ui.checkbox(&mut s.fit, tr!("Fit scale")).on_hover_text(tr!(
+                "The largest frame fills its frame less the padding; off, a fixed pixels per voxel"
+            ));
             if !s.fit {
                 ui.add(
                     DragValue::new(&mut s.pixels_per_voxel)
@@ -410,21 +412,21 @@ impl SpriteStudio {
                 );
             }
         });
-        ui.checkbox(&mut s.antialias, "Smooth edges")
-            .on_hover_text("2x2 supersampling; off keeps hard pixel edges");
-        ui.checkbox(&mut s.only_active, "Active object only");
+        ui.checkbox(&mut s.antialias, tr!("Smooth edges"))
+            .on_hover_text(tr!("2x2 supersampling; off keeps hard pixel edges"));
+        ui.checkbox(&mut s.only_active, tr!("Active object only"));
         ui.separator();
-        ui.label(RichText::new("Light and background").strong());
+        ui.label(RichText::new(tr!("Light and background")).strong());
         egui::ComboBox::from_id_salt("sprite-light")
-            .selected_text(s.lighting.as_deref().unwrap_or("Viewport light"))
+            .selected_text(s.lighting.as_deref().unwrap_or(tr!("Viewport light")))
             .show_ui(ui, |ui| {
-                ui.selectable_value(&mut s.lighting, None, "Viewport light");
+                ui.selectable_value(&mut s.lighting, None, tr!("Viewport light"));
                 for name in self.presets.iter().flatten() {
                     ui.selectable_value(&mut s.lighting, Some(name.clone()), name);
                 }
             });
         ui.horizontal_wrapped(|ui| {
-            ui.checkbox(&mut s.transparent, "Transparent");
+            ui.checkbox(&mut s.transparent, tr!("Transparent"));
             if !s.transparent {
                 let mut colour = Color32::from_rgba_unmultiplied(
                     s.background[0],
@@ -441,12 +443,12 @@ impl SpriteStudio {
             ui.separator();
             let sheet = &built.sheet;
             ui.label(
-                RichText::new(format!(
-                    "{} x {} px · {} frames · {:.2} px/voxel · pivot {}, {}",
+                RichText::new(trf!(
+                    "{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}",
                     sheet.width,
                     sheet.height,
                     sheet.frames.len(),
-                    sheet.pixels_per_voxel,
+                    format!("{:.2}", sheet.pixels_per_voxel),
                     sheet.pivot[0],
                     sheet.pivot[1]
                 ))
@@ -459,7 +461,7 @@ impl SpriteStudio {
     fn sheet_ui(&mut self, ui: &mut Ui, ctx: &egui::Context) {
         let Some(built) = &self.built else {
             if self.message.is_empty() {
-                ui.label("Building the sheet…");
+                ui.label(tr!("Building the sheet…"));
             }
             return;
         };
@@ -482,7 +484,8 @@ impl SpriteStudio {
                     }
                 });
             ui.add(
-                egui::Slider::new(&mut self.direction, 0..=sheet.directions - 1).text("direction"),
+                egui::Slider::new(&mut self.direction, 0..=sheet.directions - 1)
+                    .text(tr!("direction")),
             );
         });
         let playing: Vec<&crate::sprites::Frame> = sheet
@@ -560,9 +563,12 @@ impl SpriteStudio {
             egui::Stroke::new(1.0, Color32::from_rgb(255, 120, 90)),
         );
         ui.label(
-            RichText::new(format!(
-                "{} · frame {} · {:.2} s · yaw {:.1}°",
-                shown.source, shown.step, shown.time, shown.yaw
+            RichText::new(trf!(
+                "{0} · frame {1} · {2} s · yaw {3}°",
+                shown.source,
+                shown.step,
+                format!("{:.2}", shown.time),
+                format!("{:.1}", shown.yaw)
             ))
             .small(),
         );
@@ -584,9 +590,12 @@ impl SpriteStudio {
 
     fn export_dialog(&mut self, session: &mut Session) {
         let name = format!("{}-sprites.png", session.active().name);
-        let Some(path) =
-            crate::state::dialog::pick_save(Some("Export sprite sheet"), "PNG", &["png"], &name)
-        else {
+        let Some(path) = crate::state::dialog::pick_save(
+            Some(tr!("Export sprite sheet")),
+            "PNG",
+            &["png"],
+            &name,
+        ) else {
             return;
         };
         let path = if path

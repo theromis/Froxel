@@ -9,7 +9,7 @@ use std::thread::JoinHandle;
 
 /// How the check decides what is one part.
 pub const CONTACT: &str =
-    "Cells that share a face, an edge or a corner (26 neighbours) count as one part.";
+    tr_mark!("Cells that share a face, an edge or a corner (26 neighbours) count as one part.");
 
 /// A part with at least this many voxels, other than the largest, is a
 /// separate detail (an eye, a button); smaller ones are stray voxels.
@@ -172,9 +172,9 @@ pub enum Repair {
 impl Repair {
     pub fn label(self) -> &'static str {
         match self {
-            Repair::RemoveStray => "Remove stray voxels",
-            Repair::KeepLargest => "Keep largest part",
-            Repair::FillPockets => "Fill pockets",
+            Repair::RemoveStray => tr_mark!("Remove stray voxels"),
+            Repair::KeepLargest => tr_mark!("Keep largest part"),
+            Repair::FillPockets => tr_mark!("Fill pockets"),
         }
     }
 }

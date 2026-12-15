@@ -1,0 +1,1640 @@
+@id	language.name	Bahasa Indonesia
+# Indonesian (id) catalog of the Froxel window. Format: docs/localization.md.
+# Columns, separated by a TAB: context <TAB> English source <TAB> translation.
+# Escapes \n \t \\ inside a column. Lines starting with # are comments.
+# Drafted from the plain meaning of the English text; native review welcome.
+
+	#3a6ea5 #ffffff	#3a6ea5 #ffffff
+	(shape derives from bounds)	(bentuk berasal dari batas)
+	+x	+x
+	+y	+y
+	+z	+z
+	, from the script	, dari skrip
+	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 hanya penyok, 0 penyok dan menonjol, 1 hanya menonjol.
+	-x	-x
+	-y	-y
+	-z	-z
+	0 grows in smooth patches, 1 in ragged speckle.	0 tumbuh dalam petak halus, 1 dalam bintik kasar.
+	0 keeps the base radius to the tip; 1 thins it to one cell.	0 mempertahankan radius dasar hingga ujung; 1 menipiskannya menjadi satu sel.
+	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 menyebar potongan merata di kotak; 1 menumpuknya di tengah.
+	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Gembung dan kempis mendorong hingga kekuatan × radius / 2 sel per sapuan; tarik memindahkan seluruh seretan pada 1.
+	2x2 supersampling; off keeps hard pixel edges	Supersampling 2x2; mati mempertahankan tepi piksel yang tajam
+	4-side	4 sisi
+	8-side	8 sisi
+	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Sebuah .glb, .gltf, atau .obj (dengan .mtl dan teksturnya). Setiap primitive dari adegan glTF bawaan dibaca dengan transformasi node-nya.
+	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Sel x y z dari bagian yang dikenai Hapus, Pindah, dan Pisah, dalam sel lokal; menempel ke sel padat terdekat.
+	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Warna di bawah porsi piksel tampilan ini (mata, pupil, lubang hidung) mempertahankan selnya, dan tidak ada sel yang mengambilnya kecuali tampilan mewarnainya di sana.
+	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Kolom yang berakhir di bawah puncak memotong dinding di atasnya, sehingga puncaknya tidak rata. Mati: kolom hanya menambah sel.
+	A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)	PNG konsep yang ditempatkan sebagai ubin pertama lembar kontak berikutnya (MCP preview reference)
+	A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)	Lembar kontak dari file .vox terpilih dari sudut kamera ini, masing-masing diberi label namanya (MCP preview inputs)
+	A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)	Lembar kontak skrip yang di-bake sekali per set parameter dalam file JSON varian, diberi label nama dan parameter setiap set (MCP preview variants)
+	A curve through the points instead of straight segments	Kurva melalui titik-titik alih-alih segmen lurus
+	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Peta kedalaman abu-abu dari potongan yang sama, putih dekat dan hitam jauh (pass kedalaman generator gambar, atau Depth Anything V2 dengan keluaran grayscale). Sel di depan permukaannya dipahat, sehingga bentuk bulat tetap bulat. Tanpa gambar tampilan, siluet peta yang dipakai.
+	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	PNG mask: hanya piksel konsep di bawah tintanya yang tetap (transparan atau warna tepi berarti kosong, jadi putih di atas hitam bisa); Balik justru membuangnya (MCP mask).
+	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Objek baru di posisi objek aktif, atau objek yang sudah ada. Sel tetap di posisi dunianya dalam kedua kasus.
+	A pixel stops once its noise is under this; lower is cleaner	Piksel berhenti saat deraunya di bawah ini; lebih rendah lebih bersih
+	A point on the break plane, in local cells.	Titik pada bidang patahan, dalam sel lokal.
+	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	File JSON preset kamera proyek: game-nya adalah tampilan Game kamera dan Game milik Bandingkan, di atas camera_presets.json pengguna dan bawaan (MCP preview, compare_silhouette, dan preset set_view)
+	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	File JSON preset pencahayaan proyek, ditawarkan di Cahaya pratinjau di samping lighting_presets.json pengguna dan bawaan (MCP preview lightingPresets)
+	A rounded rectangle standing on the path, or a polygon of u v points (u to the left of the path, v up). A cell is in when its centre is inside the profile at the nearest point of the path.	Persegi panjang membulat yang berdiri di jalur, atau poligon titik u v (u ke kiri jalur, v ke atas). Sel masuk bila pusatnya di dalam profil pada titik jalur terdekat.
+	A second depth sheet laid out as the views: its regions give the curvature inside each part, and each row's depth map gives their order and offsets. Use the image generator's sheet here and Depth Anything's as the rows' maps.	Lembar kedalaman kedua yang ditata seperti tampilan: wilayahnya memberi kelengkungan di dalam tiap bagian, dan peta kedalaman tiap baris memberi urutan dan offset-nya. Gunakan lembar generator gambar di sini dan milik Depth Anything sebagai peta baris.
+	A surface cell keeps its slot when at least this many surface neighbours share it, so lines and patches stay.	Sel permukaan mempertahankan slotnya bila sedikitnya sebanyak ini tetangga permukaan berbagi slot itu, sehingga garis dan petak tetap ada.
+	A views sheet PNG (front, side, top, back in two rows and two columns), read as Measure sheet reads it. Empty takes the views of Carve from views.	PNG lembar tampilan (depan, samping, atas, belakang dalam dua baris dan dua kolom), dibaca seperti Ukur lembar membacanya. Kosong memakai tampilan dari Pahat dari tampilan.
+	A views sheet PNG: front, side, top, and back in two rows and two columns on a key background.	PNG lembar tampilan: depan, samping, atas, dan belakang dalam dua baris dan dua kolom di atas latar kunci.
+	A wedge: full thickness at one edge, one cell at the other	Baji: tebal penuh di satu tepi, satu sel di tepi lain
+	ACES filmic tonemap.	Tonemap ACES filmic.
+	ACES tonemap	Tonemap ACES
+	AO radius	Radius AO
+	AO target	Target AO
+	About how many lumps around the outline.	Kira-kira berapa benjolan di sekeliling garis luar.
+	Above 0 cuts the top flat (1 halves the section); below 0 the bottom, for a log on the ground.	Di atas 0 memotong rata bagian atas (1 membelah penampang); di bawah 0 bagian bawah, untuk batang kayu di tanah.
+	Absorption	Absorpsi
+	Accents	Aksen
+	Across the path, centred on it.	Melintang jalur, berpusat padanya.
+	Act only on solid cells of these palette slots, such as a deck filled to a curved outline; empty lays boards over the whole rectangle.	Hanya bekerja pada sel padat dari slot palet ini, seperti dek yang diisi ke garis luar melengkung; kosong memasang papan di seluruh persegi panjang.
+	Act only on these palette slots, the wood; empty acts on every slot.	Hanya bekerja pada slot palet ini, bagian kayu; kosong bekerja pada semua slot.
+	Act only on these palette slots; empty acts on every slot.	Hanya bekerja pada slot palet ini; kosong bekerja pada semua slot.
+	Active	Aktif
+	Active object only	Hanya objek aktif
+	Adaptive	Adaptif
+	Add	Tambah
+	Add Array	Tambah Array
+	Add Bevel	Tambah Bevel
+	Add Mirror	Tambah Cermin
+	Add Noise	Tambah Derau
+	Add Recolor	Tambah Warna Ulang
+	Add Smooth	Tambah Haluskan
+	Add an ellipsoid over the selection's box, in the active slot.	Tambahkan elipsoid di atas kotak seleksi, dengan slot aktif.
+	Add at selection	Tambah di seleksi
+	Add bone	Tambah tulang
+	Add current	Tambah saat ini
+	Add modifier stack	Tambah tumpukan modifier
+	Add selection	Tambah seleksi
+	Add the ellipsoid that fills the selection's box.	Tambahkan elipsoid yang mengisi kotak seleksi.
+	Add the selection's box, such as a walking surface.	Tambahkan kotak seleksi, seperti permukaan untuk berjalan.
+	Add the selection's centre as a new part line, named part.	Tambahkan pusat seleksi sebagai garis bagian baru, bernama part.
+	Add the selection's centre as the next outline point.	Tambahkan pusat seleksi sebagai titik garis luar berikutnya.
+	Add the selection's centre as the next point, with the default radii.	Tambahkan pusat seleksi sebagai titik berikutnya, dengan radius bawaan.
+	Add the selection's centre as the next point.	Tambahkan pusat seleksi sebagai titik berikutnya.
+	Add the strand (Enter)	Tambah untai (Enter)
+	Add this variation's visible cells beside the scene as one undoable static edit	Tambahkan sel terlihat variasi ini di samping adegan sebagai satu suntingan statis yang dapat dibatalkan
+	Add to favorites	Tambah ke favorit
+	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Tambahkan sel terlihat di samping adegan ini sebagai objek statis. Rig, skrip, dan untai tetap di pustaka.
+	Add, remove, or paint	Tambah, hapus, atau warnai
+	Added {0} to My models.	{0} ditambahkan ke Model saya.
+	Algae	Alga
+	Algae slots from the bottom of the band to its top. Empty is the active slot.	Slot alga dari dasar pita ke puncaknya. Kosong berarti slot aktif.
+	Align	Sejajarkan
+	All	Semua
+	All 24	Semua 24
+	All tries the 24 axis-aligned turns; Upright only the 4 about up, for an object already standing on its base.	Semua mencoba 24 putaran sejajar sumbu; Tegak hanya 4 putaran di sekitar atas, untuk objek yang sudah berdiri di alasnya.
+	All visible	Semua terlihat
+	Along	Sepanjang
+	Alpha	Alfa
+	Also lighten exposed ridges and corners more convex than this: 0 a flat face, 1 a lone spike.	Juga terangkan punggung dan sudut terbuka yang lebih cembung dari ini: 0 bidang datar, 1 duri tunggal.
+	Also list voxels with no mirror across the middle of this axis	Juga daftarkan voxel tanpa cermin melintasi tengah sumbu ini
+	Ambient colour	Warna ambien
+	Ambient energy	Energi ambien
+	Amount	Jumlah
+	Amplitude	Amplitudo
+	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Indeks atau nama objek, seperti mesh yang diimpor dengan import_mesh ke objek baru, yang permukaan depannya harus dicapai sinar tiap tampilan: target kedalaman. Kosong berarti tidak ada.
+	Anchor	Jangkar
+	Angle	Sudut
+	Another seed flips other teeth.	Seed lain membalik gigi lain.
+	Another seed gives every face another step	Seed lain memberi setiap sisi langkah lain
+	Another seed lays the bricks out anew	Seed lain menata ulang bata
+	Any	Apa saja
+	Aperture	Apertur
+	Apex at	Puncak di
+	Apply	Terapkan
+	Apply…	Terapkan…
+	Array	Array
+	At selection	Di seleksi
+	Atmospheric sky	Langit atmosferik
+	Auto	Otomatis
+	Auto curve	Kurva otomatis
+	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Kurva otomatis: cocokkan kurva peta (gamma) dengan kontur siluet, untuk peta yang tidak linear terhadap kedalaman seperti milik Depth Anything. Wilayah: kalibrasi tiap bagian peta (satu puncak masing-masing, terpisah di mana abu-abu melompat atau turun lebih dari Tepi) secara terpisah terhadap siluet, untuk peta yang menormalkan tiap bagian seperti bayangan, seperti yang digambar generator gambar.
+	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Otomatis: Open Image Denoise bila pustakanya termuat, selain itu filter tepi (MCP render denoiser)
+	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Sumbu yang penampangnya dibulatkan: y penampang depan, z denah, x penampang samping (melalui leher).
+	Axis	Sumbu
+	Azimuth	Azimut
+	Back	Belakang
+	Back to editor	Kembali ke editor
+	Background	Latar
+	Background at the bottom; the same as the top for a flat colour	Latar di bawah; sama dengan atas untuk warna datar
+	Background at the top of the frame	Latar di bagian atas bingkai
+	Bake	Bake
+	Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)	Bake penempatan banyak file .vox bersama dari file JSON adegan (translasi, yaw, skala, condong, dan ayun per instans), masing-masing dibayangi tetangga dan tanah, menjadi satu .glb dengan satu atlas. Nilai Cahaya bake menggantikan nilai file saat aktif (MCP bake_scene)
+	Bake ambient occlusion so crevices, joints, and undersides export darker; 0 is off.	Bake ambient occlusion sehingga celah, sambungan, dan sisi bawah diekspor lebih gelap; 0 berarti mati.
+	Bake distance	Jarak bake
+	Bake light	Cahaya bake
+	Bake occlusion	Bake oklusi
+	Bake rays	Sinar bake
+	Bake scene…	Bake adegan…
+	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Bake skrip sekali per set parameter dalam file JSON varian dan tulis satu .vox dan satu .glb dengan opsi ini per set, lalu perbarui manifest folder: set ini menggantikan entrinya menurut nama dan yang lain dipertahankan (MCP export_variants)
+	Bake with the Light section's sun direction.	Bake dengan arah matahari dari bagian Cahaya.
+	Balanced	Seimbang
+	Band	Pita
+	Band length along the tube in cells	Panjang pita sepanjang tabung dalam sel
+	Band or ring size in cells.	Ukuran pita atau cincin dalam sel.
+	Bands	Pita
+	Bands by height in the profile (strata), rings along the path, or random cells.	Pita menurut tinggi dalam profil (strata), cincin sepanjang jalur, atau sel acak.
+	Bare	Gundul
+	Bark	Kulit kayu
+	Bark slot	Slot kulit kayu
+	Bend	Tekuk
+	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Tekuk melengkungkan sel ke suatu arah; runcing menskalakannya melintang sumbu; puntir memutarnya di sekitar sumbu; geser permukaan mendorong permukaan keluar-masuk dengan derau, untuk benjolan dan bonggol; skala memperbesar bagian (kepala, mata, sirip) di sekitar titik dengan peluruhan halus, agar fitur makhluk kecil mendapat sel yang dibutuhkan.
+	Bevel	Bevel
+	Bevel mode	Mode bevel
+	Bias	Bias
+	Bind	Ikat
+	Bind each part to the bone of its name when there is one.	Ikat setiap bagian ke tulang bernama sama bila ada.
+	Black is near.	Hitam berarti dekat.
+	Blade	Bilah
+	Blend	Campur
+	Blend shapes	Campur bentuk
+	Blend the shapes again mirrored across x about the object's centre.	Campur bentuk lagi dicerminkan melintasi x di sekitar pusat objek.
+	Blocks	Blok
+	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Blok mengkuantisasi ulang bentuk menjadi kubus berukuran Ukuran sel, sehingga setiap undakan setinggi Ukuran (tampilan kubus konsep yang tebal). Selang-seling menggeser tepi undakan satu sel di permukaan atas menjadi gigi, agar tidak membentuk kontur panjang yang rata.
+	Bloom	Bloom
+	Bloom chance	Peluang mekar
+	Bloom slots beside the strands; empty grows none.	Slot bunga di samping untai; kosong tidak menumbuhkan apa pun.
+	Blooms	Bunga
+	Blur of the surface the bricks follow	Blur permukaan yang diikuti bata
+	Board length range along the axis, in cells. End joints keep clear of those of the neighbouring rows, and a row's first and last boards are sawn to fit.	Rentang panjang papan sepanjang sumbu, dalam sel. Sambungan ujung menjauh dari sambungan baris tetangga, dan papan pertama dan terakhir baris digergaji agar pas.
+	Board tones, at least two different slots; each board takes one, never that of the board before it, so the boards never read as one stripe.	Nada papan, sedikitnya dua slot berbeda; tiap papan mengambil satu, tidak pernah sama dengan papan sebelumnya, sehingga papan tidak terlihat sebagai satu garis.
+	Board width range across the axis, in cells.	Rentang lebar papan melintang sumbu, dalam sel.
+	Bob	Ayun
+	Bone	Tulang
+	Bones	Tulang
+	Bones on saved render	Tulang pada render tersimpan
+	Both	Keduanya
+	Bottom	Bawah
+	Bounces	Pantulan
+	Box	Kotak
+	Box Select	Pilih Kotak
+	Box markers over the active object's solid cells, for a game's colliders. Hollows stay open: a hold under a deck, a hatch, a hole in a hull.	Penanda kotak di atas sel padat objek aktif, untuk collider game. Rongga tetap terbuka: palka di bawah dek, pintu palka, lubang di lambung.
+	Box_select	Pilih_kotak
+	Boxes	Kotak
+	Boxes Scatter, Relief, Joints, Weather, Bark, Planks, Cavity, Radial relief, Foliage, and Growth leave alone: ledge tops, cave floors, river beds.	Kotak yang diabaikan Sebar, Relief, Sambungan, Pelapukan, Kulit kayu, Papan, Rongga, Relief radial, Dedaunan, dan Pertumbuhan: puncak tebing, lantai gua, dasar sungai.
+	Boxes are named prefix_1, prefix_2, and so on. Building again replaces this prefix's boxes on the object. Empty is the object's name plus _collider.	Kotak dinamai prefix_1, prefix_2, dan seterusnya. Membangun lagi mengganti kotak prefiks ini pada objek. Kosong berarti nama objek ditambah _collider.
+	Branching levels	Tingkat percabangan
+	Break	Patahkan
+	Bricks	Bata
+	Broken	Patah
+	Browse models and add the current document	Jelajahi model dan tambahkan dokumen saat ini
+	Brush	Kuas
+	Brush size in cells	Ukuran kuas dalam sel
+	Build collision	Bangun kolisi
+	Building the sheet…	Membangun lembar…
+	Bump size in cells	Ukuran benjolan dalam sel
+	Bump size in cells.	Ukuran benjolan dalam sel.
+	CCW (right-hand rule)	Berlawanan jarum jam (aturan tangan kanan)
+	CLIP	CLIP
+	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: bandingkan tiap tampilan dengan model per petak dan, di petak yang paling tidak mirip, biarkan tiap tampilan menunjukkan warnanya sendiri, dipertahankan hanya jika tampilan jadi lebih mirip (wajah, mata, kaki). Membutuhkan bobot CLIP ViT-B/32 di models/clip-vit-base-patch32.safetensors dalam folder dukungan Froxel. Putaran dan petak yang dicoba per putaran.
+	CW	Searah jarum jam
+	Calibrate each map against the silhouette hull.	Kalibrasi setiap peta terhadap hull siluet.
+	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrasi setiap wilayah peta kedalaman secara terpisah terhadap siluet.
+	Camera	Kamera
+	Camera presets…	Preset kamera…
+	Cancel	Batal
+	Cancelled: the last finished sheet is shown.	Dibatalkan: lembar terakhir yang selesai ditampilkan.
+	Candidates per light sample	Kandidat per sampel cahaya
+	Caps	Tudung
+	Caps: caps on tops (and undersides with Bottom) and curtains down the sides. Cushions: separate cushions where the surface faces up, or Facing, never one band, with drapes over the edges.	Tudung: tudung di puncak (dan sisi bawah dengan Bawah) dan tirai menuruni sisi. Bantalan: bantalan terpisah di mana permukaan menghadap ke atas, atau Menghadap, tidak pernah satu pita, dengan juntaian di atas tepi.
+	Carve	Pahat
+	Carve from views	Pahat dari tampilan
+	Carve from views row	Baris Pahat dari tampilan
+	Carve's views	Tampilan Pahat
+	Catalog	Katalog
+	Cavity	Rongga
+	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Sel sudut minimum kotak: lokal terhadap objek aktif, atau sel dunia dengan Dunia.
+	Cells / px	Sel / px
+	Cells a plate's slot reaches in along the normal.	Sel yang dijangkau slot pelat ke dalam sepanjang normal.
+	Cells across along the surface; the height follows the picture.	Sel melintang sepanjang permukaan; tinggi mengikuti gambar.
+	Cells along the longest axis, at most 256.	Sel sepanjang sumbu terpanjang, paling banyak 256.
+	Cells around the point scaled as one rigid piece.	Sel di sekitar titik diskalakan sebagai satu potongan kaku.
+	Cells from one copy to the next	Sel dari satu salinan ke salinan berikutnya
+	Cells from the starting surface that may be added outside or removed inside.	Sel dari permukaan awal yang boleh ditambahkan di luar atau dibuang di dalam.
+	Cells into the solid; 1 is the surface alone.	Sel ke dalam benda padat; 1 berarti hanya permukaan.
+	Cells of path per slot of the rings	Sel jalur per slot cincin
+	Cells over which a recess fades in from its ends (flutes) or the foot (gores, which also fade toward the crown). Off: the width (at least 2) for flutes, 6 for gores.	Sel tempat ceruk memudar dari ujungnya (alur) atau dari kaki (gore, yang juga memudar ke puncak). Mati: lebarnya (minimal 2) untuk alur, 6 untuk gore.
+	Cells painted into the solid along the normal; 1 is the surface alone.	Sel yang diwarnai ke dalam benda padat sepanjang normal; 1 berarti hanya permukaan.
+	Cells past the radius over which the scale eases back to none, so the part stays attached and the rest stays put.	Sel melewati radius tempat skala mereda kembali ke nol, sehingga bagian tetap menempel dan sisanya tidak bergerak.
+	Cells per file unit.	Sel per unit file.
+	Cells per image pixel, such as 0.25 for 4 pixels a cell. Used for every view when Size is empty.	Sel per piksel gambar, misalnya 0.25 untuk 4 piksel per sel. Dipakai untuk setiap tampilan bila Ukuran kosong.
+	Cells per image pixel.	Sel per piksel gambar.
+	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Sel yang berbagi sisi, tepi, atau sudut (26 tetangga) dihitung sebagai satu bagian.
+	Cells: a surface cell off a view's ink takes the nearest ink within this.	Sel: sel permukaan di luar tinta tampilan mengambil tinta terdekat dalam jarak ini.
+	Center	Tengah
+	Central	Pusat
+	Centres	Pusat-pusat
+	Chain	Rantai
+	Chance of a bloom beside each strand cell.	Peluang bunga di samping setiap sel untai.
+	Chance per cell across a board's end that it is cut back 1 or 2 cells: about 0.3 for old wood, 0 for square ends.	Peluang per sel di ujung papan dipotong mundur 1 atau 2 sel: sekitar 0.3 untuk kayu tua, 0 untuk ujung persegi.
+	Chance that a flat face cell is dented.	Peluang sel sisi datar menjadi penyok.
+	Chance that an edge cell loses a chip; corners are likelier.	Peluang sel tepi kehilangan serpihan; sudut lebih mungkin.
+	Change the model as previewed, as one undo step	Ubah model seperti pratinjau, sebagai satu langkah urungkan
+	Check current	Periksa saat ini
+	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Periksa setiap objek untuk geometri kosong, tersembunyi, atau terputus. Pilih temuan untuk memilih voxel-nya.
+	Check scene	Periksa adegan
+	Checking…	Memeriksa…
+	Chip	Serpih
+	Chip size	Ukuran serpih
+	Choose a folder of VOX files or a generated library containing library.json	Pilih folder file VOX atau pustaka hasil generate yang berisi library.json
+	Choose a mesh and import it.	Pilih mesh lalu impor.
+	Choose a model name without a path.	Pilih nama model tanpa path.
+	Choose folder…	Pilih folder…
+	Choose the PNG.	Pilih PNG.
+	Choose the concept PNG.	Pilih PNG konsep.
+	Choose the depth PNG.	Pilih PNG kedalaman.
+	Choose the detail depth PNG.	Pilih PNG kedalaman detail.
+	Choose the mask PNG.	Pilih PNG mask.
+	Choose the original catalog folder.	Pilih folder katalog asli.
+	Choose the sheet PNG.	Pilih PNG lembar.
+	Choose where to write the PNG.	Pilih tempat menulis PNG.
+	Chunk	Bongkah
+	Circle	Lingkaran
+	Clamp direct	Batasi langsung
+	Clamp indirect	Batasi tak langsung
+	Clean	Bersihkan
+	Clear	Kosongkan
+	Clear object	Kosongkan objek
+	Clear pose	Kosongkan pose
+	Click points on a surface; click a strand to edit it.	Klik titik pada permukaan; klik untai untuk menyuntingnya.
+	Clips	Klip
+	Clockwise	Searah jarum jam
+	Close	Tutup
+	Close the comparison over the viewport.	Tutup perbandingan di atas viewport.
+	Clump	Rumpun
+	Clump height over width; below 1 clumps are wider than tall.	Tinggi rumpun terhadap lebar; di bawah 1 rumpun lebih lebar daripada tinggi.
+	Clump radius range in cells.	Rentang radius rumpun dalam sel.
+	Cluster	Kluster
+	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Kluster: warna objek menjadi kluster sebanyak Warna (k-means di Oklab), dengan aksen kecil berbeda seperti mata dipertahankan. Jepret: setiap warna mengambil yang terdekat dari daftar Palet. Hilangkan bintik: hanya filter mayoritas.
+	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Kluster palet yang dibagi semua tampilan (k-means di Oklab), ditambah aksen yang dipertahankan seperti mata.
+	Coil radius as a share of the box	Radius lilitan sebagai porsi kotak
+	Collision from voxels	Kolisi dari voxel
+	Color	Warna
+	Color. Long-press, then tap a voxel to pick its color	Warna. Tekan lama, lalu ketuk voxel untuk mengambil warnanya
+	Colors	Warna
+	Colour	Warna
+	Colour atlas	Atlas warna
+	Colour from	Warna dari
+	Colour of the baked ambient light.	Warna cahaya ambien yang di-bake.
+	Colour of the baked sun.	Warna matahari yang di-bake.
+	Colour weight	Bobot warna
+	Colours	Warna
+	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Warna pikselasi yang dibagi semua tampilan (pixelate_views colors), mata dan pupil dipertahankan sebagai aksen.
+	Colours of the shared palette, plus kept accents such as eyes.	Warna palet bersama, ditambah aksen yang dipertahankan seperti mata.
+	Colours whose pixels are background too, such as water and splashes: #rrggbb separated by spaces, with their RGB tolerance (MCP excludeColors, excludeTolerance).	Warna yang pikselnya juga latar, seperti air dan cipratan: #rrggbb dipisahkan spasi, dengan toleransi RGB-nya (MCP excludeColors, excludeTolerance).
+	Column top range relative to the crown: negative ends short of it, positive rises above it.	Rentang puncak kolom relatif terhadap puncak dinding: negatif berakhir sebelumnya, positif naik di atasnya.
+	Column width range along the face, in cells.	Rentang lebar kolom sepanjang sisi, dalam sel.
+	Columns	Kolom
+	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolom: kolom vertikal dengan lebar acak dan siar datar. Lapisan: blok ikatan selang-seling. Retakan: jaringan retakan tak beraturan.
+	Compare	Bandingkan
+	Compare silhouette	Bandingkan siluet
+	Components	Komponen
+	Concept	Konsep
+	Cone	Kerucut
+	Confirm delete	Konfirmasi hapus
+	Conifer	Konifer
+	Connectivity	Konektivitas
+	Connector	Konektor
+	Constant	Konstan
+	Copies in all, the input first	Jumlah salinan total, masukan yang pertama
+	Copy	Salin
+	Copy color	Salin warna
+	Copy the Sweep panel's points and curve.	Salin titik dan kurva panel Sapuan.
+	Core	Inti
+	Corner radius in cells	Radius sudut dalam sel
+	Corner rounding.	Pembulatan sudut.
+	Corners	Sudut
+	Corners (26)	Sudut (26)
+	Could not remember folder: {0}	Tidak dapat mengingat folder: {0}
+	Could not save favorites: {0}	Tidak dapat menyimpan favorit: {0}
+	Could not write {0}: {1}	Tidak dapat menulis {0}: {1}
+	Count	Jumlah
+	Count parts	Hitung bagian
+	Count the parts sticking out of the top view's body (flippers, legs, head, tail), to catch a top view with too many.	Hitung bagian yang mencuat dari badan di tampilan atas (sirip, kaki, kepala, ekor), untuk mendeteksi tampilan atas yang terlalu banyak.
+	Counts on preview	Hitungan di pratinjau
+	Course	Lapisan
+	Course height range in cells with Courses; with Columns, the spacing of the bed joints across a column.	Rentang tinggi lapisan dalam sel dengan Lapisan; dengan Kolom, jarak siar datar di dalam kolom.
+	Courses	Lapisan bata
+	Cover only these slots. Empty is every slot.	Tutupi hanya slot ini. Kosong berarti semua slot.
+	Cover this slot again	Tutupi slot ini lagi
+	Coverage	Cakupan
+	Coverage at the bottom of the band.	Cakupan di dasar pita.
+	Coverage of the faces.	Cakupan sisi.
+	Cracks	Retakan
+	Crop	Pangkas
+	Crown	Puncak
+	Cube length along the path, in cells	Panjang kubus sepanjang jalur, dalam sel
+	Cubes	Kubus
+	Cubes whose decision would move the surface further than this many cells stay as they are, so thin parts survive.	Kubus yang keputusannya akan menggeser permukaan lebih dari sekian sel tetap seperti semula, sehingga bagian tipis bertahan.
+	Current pose	Pose saat ini
+	Curtain length range in cells with Caps, drape length with Cushions.	Rentang panjang tirai dalam sel dengan Tudung, panjang juntaian dengan Bantalan.
+	Curtains	Tirai
+	Curve	Kurva
+	Cushion radius range in cells.	Rentang radius bantalan dalam sel.
+	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Ketebalan bantalan: di puncak dengan Tudung (1 sampai 3), di tengah bantalan dengan Bantalan (1 sampai 4).
+	Cushions	Bantalan
+	Customize parameters	Sesuaikan parameter
+	Customize {0}	Sesuaikan {0}
+	Cut	Potong
+	Cut bark on object	Ukir kulit kayu pada objek
+	Cut bark on selection	Ukir kulit kayu pada seleksi
+	Cut bumps and fill pits toward the mean plane	Pangkas tonjolan dan isi lubang ke arah bidang rata-rata
+	Cut every cube's edges this many cells back	Potong tepi setiap kubus mundur sekian sel
+	Cut joints in object	Ukir sambungan pada objek
+	Cut joints in selection	Ukir sambungan pada seleksi
+	Cut only these palette slots, such as the stone; empty cuts every slot.	Potong hanya slot palet ini, seperti batu; kosong memotong semua slot.
+	Cut recesses on object	Ukir ceruk pada objek
+	Cut recesses on selection	Ukir ceruk pada seleksi
+	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Potong tabung rata di titik pertama dan terakhir alih-alih membulatkannya, untuk pipa, cakram, pelek, dan roda
+	Cylinder	Silinder
+	Dab radius in cells.	Radius sapuan dalam sel.
+	Dark	Gelap
+	De-terrace	Hilangkan teras
+	Decal	Decal
+	Decide next launch	Putuskan saat peluncuran berikutnya
+	Deepest pit in cells.	Lubang terdalam dalam sel.
+	Deepest point of a recess, in cells in from the outer surface.	Titik terdalam ceruk, dalam sel dari permukaan luar.
+	Default half-width across the path and half-height (up for a level path).	Setengah lebar bawaan melintang jalur dan setengah tinggi (ke atas untuk jalur datar).
+	Default turn of the section about the path, in degrees.	Putaran bawaan penampang di sekitar jalur, dalam derajat.
+	Deflate	Kempis
+	Deform	Deformasi
+	Deform object	Deformasi objek
+	Deform selection	Deformasi seleksi
+	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Derajat yang boleh digeser Tegak pada arah atas mesh. Sumbu tertipis ikan terbaring datar, jadi kemiringan lebih besar akan merebahkannya; melewati ini arah atas file dipertahankan.
+	Degrees about X, then Y, then Z, after the up axis.	Derajat di sekitar X, lalu Y, lalu Z, setelah sumbu atas.
+	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Derajat di sekitar atas tempat aset diputar saat ditempatkan di level, seperti rotation_degrees.y Godot. Tampilan Game, Game milik Bandingkan, dan matahari cahaya game memakainya, agar aset terlihat seperti di level (MCP placementYaw)
+	Degrees above level; 90 looks straight down	Derajat di atas datar; 90 melihat lurus ke bawah
+	Degrees between fine steps about up around the best turn, and how far they go each way. 0 turns them off. Tilt also steps about X and Y.	Derajat antara langkah halus di sekitar atas di sekeliling putaran terbaik, dan seberapa jauh ke tiap arah. 0 mematikannya. Miring juga melangkah di sekitar X dan Y.
+	Degrees from straight up a surface may face and still take the pattern; the selection's box limits it too.	Derajat dari tegak lurus ke atas yang boleh dihadap permukaan dan tetap mendapat pola; kotak seleksi juga membatasinya.
+	Degrees over the length: the bend (negative bends away from the direction), or the twist.	Derajat sepanjang panjang: tekukan (negatif menekuk menjauhi arah), atau puntiran.
+	Degrees the flat sky's horizon blends over	Derajat peralihan cakrawala langit datar
+	Degrees to turn a flat or blade cross-section about the axis	Derajat putaran penampang datar atau bilah di sekitar sumbu
+	Degrees: a surface turned further than this from the view is left alone, so steep sides get no streaks. 90 is no limit.	Derajat: permukaan yang berputar lebih dari ini dari tampilan dibiarkan, sehingga sisi curam tidak bergaris. 90 berarti tanpa batas.
+	Degrees: a view recolours only cells whose surface faces it within this angle; a seen cell no view faces takes the view facing it most. 90 is no limit.	Derajat: tampilan hanya mewarnai ulang sel yang permukaannya menghadapnya dalam sudut ini; sel terlihat yang tidak dihadapi tampilan mana pun mengambil tampilan yang paling menghadapnya. 90 berarti tanpa batas.
+	Degrees: the decal stops where the surface turns further than this from the point's normal, so it never wraps round a thin part.	Derajat: decal berhenti di mana permukaan berputar lebih dari ini dari normal titik, sehingga tidak pernah membungkus bagian tipis.
+	Delete	Hapus
+	Delete bone	Hapus tulang
+	Delete copy	Hapus salinan
+	Delete the selected point, or the strand (Delete)	Hapus titik terpilih, atau untai (Delete)
+	Denoise	Hilangkan derau
+	Denoise\n{0}	Hilangkan derau\n{0}
+	Density	Kepadatan
+	Depth	Kedalaman
+	Depth detail	Detail kedalaman
+	Depth parts	Bagian kedalaman
+	Depth weight	Bobot kedalaman
+	Deselect	Batal pilih
+	Despeckle	Hilangkan bintik
+	Despeckle passes.	Lintasan hilangkan bintik.
+	Diffuse	Difus
+	Directions	Arah
+	Dirt	Kotoran
+	Disc size	Ukuran cakram
+	Disconnect	Putuskan
+	Dismiss	Tutup
+	Displace	Geser permukaan
+	Distance	Jarak
+	Do not start over on every orbit or edit step; trace again once the view holds still	Jangan mulai ulang di setiap langkah orbit atau suntingan; telusuri lagi setelah tampilan diam
+	Document	Dokumen
+	Don't Save	Jangan Simpan
+	Don't save	Jangan simpan
+	Down	Bawah
+	Downscale	Perkecil
+	Drag a box.	Seret sebuah kotak.
+	Drag a rectangle.	Seret sebuah persegi panjang.
+	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Seret ruang kosong untuk memilih. X Y Z memutar seleksi. Shift membalik.
+	Drapes	Juntaian
+	Draw a new seed within the script's range	Ambil seed baru dalam rentang skrip
+	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Gambar kotak kolisi, titik, dan konektor beserta namanya di atas Simpan pratinjau dan lembar kontak; yang tersembunyi oleh model dipudarkan dan putus-putus (MCP preview overlay)
+	Draw the cells and strands bevelled as the Export section's Bevel writes them	Gambar sel dan untai ber-bevel seperti yang ditulis Bevel di bagian Ekspor
+	Drop the points (Esc)	Buang titik (Esc)
+	Duplicate	Duplikat
+	Each drag adds a point to one tube	Setiap seretan menambah titik ke satu tabung
+	Each visible object is nonempty, connected and has no enclosed cavity.	Setiap objek terlihat tidak kosong, tersambung, dan tanpa rongga tertutup.
+	Edge bevel of the rounded box in cells.	Bevel tepi kotak membulat dalam sel.
+	Edge filter	Filter tepi
+	Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({0}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there.	Filter sadar tepi pada bingkai yang selesai. Open Image Denoise dipakai bila pustakanya ditemukan ({0}); python3 tools/fetch_oidn.py <folder biner froxel> menaruhnya di sana.
+	Edge: the grey step (0..1) between two regions, a jump or a valley between two peaks.	Tepi: langkah abu-abu (0..1) antara dua wilayah, lompatan atau lembah antara dua puncak.
+	Edges	Tepi
+	Edges (18)	Tepi (18)
+	Edit	Sunting
+	Edit it with the Strand tool	Sunting dengan alat Untai
+	Edited by hand since the modifiers ran: bake to keep the edits, or remove to go back to the source.	Disunting manual sejak modifier berjalan: bake untuk menyimpan suntingan, atau hapus untuk kembali ke sumber.
+	Elevation	Elevasi
+	Ellipsoid	Elipsoid
+	Ellipsoid at selection	Elipsoid di seleksi
+	Ellipsoids	Elipsoid
+	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Elipsoid: bentuk tajuk, bagian tengah lebar dan beberapa lobus. Dari slot: sel tajuk yang sudah dipahat, dikluster ulang; yang tidak dipertahankan rumpun mana pun dihapus.
+	Emission	Emisi
+	Emissive	Emisif
+	Empty	Kosong
+	End	Akhir
+	Ends	Ujung
+	Erase	Hapus
+	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Hapus sel goresan alih-alih mewarnai slot aktif: kampuh yang dipotong sedalam Kedalaman sel.
+	Euclidean	Euklides
+	Even	Rata
+	Every cube rounded, grooves between them	Setiap kubus dibulatkan, alur di antaranya
+	Every cube, or only the shape's outer edges	Setiap kubus, atau hanya tepi luar bentuk
+	Examples	Contoh
+	Exclude	Kecualikan
+	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Eksponen bobot hadap tampilan: lebih tinggi membiarkan tampilan yang paling lurus menghadap sel memutuskan sendiri.
+	Export	Ekspor
+	Export .vox files on disk to .glb with these options	Ekspor file .vox di disk ke .glb dengan opsi ini
+	Export Mesh…	Ekspor Mesh…
+	Export Models…	Ekspor Model…
+	Export PNG…	Ekspor PNG…
+	Export mesh…	Ekspor mesh…
+	Export models…	Ekspor model…
+	Export sprite sheet	Ekspor sprite sheet
+	Export variants…	Ekspor varian…
+	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Ekspor varian… menulis manifest baru hanya dengan set yang diekspor alih-alih menggabungkan ke manifest di folder (MCP export_variants replace)
+	Exposure	Eksposur
+	Extra cells between neighbouring clumps; larger shows more dark core.	Sel tambahan antara rumpun bertetangga; lebih besar menampakkan lebih banyak inti gelap.
+	Extrude	Ekstrusi
+	Face	Sisi
+	Face UVs	UV sisi
+	FaceUv	FaceUv
+	Faces	Sisi
+	Faces (6)	Sisi (6)
+	Facing	Menghadap
+	Factor	Faktor
+	Fade	Pudar
+	Falloff	Peluruhan
+	Fast	Cepat
+	Favorites	Favorit
+	Features	Fitur
+	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Fitur: setiap wilayah kecil yang menonjol dari sekitarnya (mata, pupil, gigi, lubang hidung, bintik) mempertahankan sedikitnya satu sel. Tipis: sel di garis tengah bagian yang lebih tipis dari satu sel (sirip, kaki) tetap bertinta. Hilangkan bintik: lintasan filter mayoritas atas sel tunggal.
+	Fewest cells between two cushions.	Sel paling sedikit antara dua bantalan.
+	File	File
+	File is Z-up	File Z-atas
+	Fill	Isi
+	Fill an empty cell with at least this many solid neighbours; 27 never fills	Isi sel kosong yang punya sedikitnya sekian tetangga padat; 27 tidak pernah mengisi
+	Fill an empty cell with at least this many solid neighbours; 27 never fills.	Isi sel kosong yang punya sedikitnya sekian tetangga padat; 27 tidak pernah mengisi.
+	Fill at	Isi di
+	Fill holes	Isi lubang
+	Fill pockets	Isi kantong
+	Fill polygon	Isi poligon
+	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Lebar fillet dalam sel di tempat bentuk bertemu: 0 gabungan keras, 2 sampai 6 meleburkannya seperti tanah liat.
+	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Mengisi lubang dan menghapus duri, mempertahankan warna. Juga menghapus apa pun yang tebalnya satu sel.
+	Filter	Filter
+	Find empty, hidden and disconnected objects and enclosed cavities on a snapshot	Temukan objek kosong, tersembunyi, dan terputus serta rongga tertutup pada snapshot
+	Fine steps	Langkah halus
+	Finer layers, each half the size and height.	Lapisan lebih halus, masing-masing setengah ukuran dan tinggi.
+	Finish	Selesai
+	Finish ({0} points)	Selesai ({0} titik)
+	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Sel pertama dan terakhir sepanjang sumbu: ujung alur, atau kaki dan puncak kubah. Mati: jangkauan benda padat.
+	First depth along the extrusion axis	Kedalaman pertama sepanjang sumbu ekstrusi
+	Fissure depth range in cells; plate ends and cracks take the smaller.	Rentang kedalaman celah dalam sel; ujung pelat dan retakan mengambil yang lebih kecil.
+	Fit	Paskan
+	Fit box	Paskan kotak
+	Fit finds the one scale and offset with the most overlap; Height and Width match that extent. Proportions are kept.	Paskan mencari satu skala dan offset dengan tumpang tindih terbanyak; Tinggi dan Lebar mencocokkan jangkauan itu. Proporsi dipertahankan.
+	Fit scale	Skala paskan
+	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Paskan merentangkan gambar di atas kotak seperti terlihat dari tampilan; mati menempatkannya pada Sel / px, di tengah dan berdiri di dasar kotak, seperti Pahat dari tampilan.
+	Fit to views	Paskan ke tampilan
+	Flat	Datar
+	Flat ends	Ujung datar
+	Flat palette colours, no light, from this camera angle	Warna palet datar, tanpa cahaya, dari sudut kamera ini
+	Flat top	Atas datar
+	Flatten	Ratakan
+	Flip	Balik
+	Flood	Banjiri
+	Flood Select	Pilih Banjir
+	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Banjiri latar dari batas potongan, melangkah ke tetangga dalam jarak RGB ini, untuk latar mirip foto atau gradasi (MCP flood).
+	Flood_select	Pilih_banjir
+	Flutes	Alur
+	Flutes: cells across each flute. Off: 0.6 of the pitch.	Alur: sel melintang tiap alur. Mati: 0.6 dari jarak.
+	Focus	Fokus
+	Focus distance in cells, with an aperture above 0.	Jarak fokus dalam sel, dengan apertur di atas 0.
+	Folder	Folder
+	Foliage	Dedaunan
+	Foliage seed	Seed dedaunan
+	Follow	Ikuti
+	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Untuk makhluk kecil (20 sampai 60 sel): tampilan Pahat dari tampilan, dipikselkan pada kotak objek.
+	Frame	Bingkai
+	Frames a second, sampled from 0 to the last key	Bingkai per detik, disampel dari 0 hingga kunci terakhir
+	From	Dari
+	From Sweep	Dari Sapuan
+	From image	Dari gambar
+	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Dari gambar: setiap piksel dikuantisasi ke slot palet terdekat. Mati mewarnai slot aktif di tempat gambar bertinta.
+	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Dari tampilan: setiap sel mengambil piksel dari tampilan yang permukaannya terdekat, dikuantisasi ke palet. Mati mengisi slot aktif.
+	From views	Dari tampilan
+	Front	Depan
+	Game	Game
+	Game view	Tampilan game
+	Gap	Celah
+	Gap depth under the surface, in cells.	Kedalaman celah di bawah permukaan, dalam sel.
+	Gap range between boards, in cells: empty down through the boards to the dirt.	Rentang celah antar papan, dalam sel: kosong menembus papan sampai ke tanah.
+	Gap width in cells.	Lebar celah dalam sel.
+	Generator	Generator
+	Geodesic	Geodesik
+	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodesik: setiap sel ikut seed terdekat melalui benda padat, sehingga rahang tidak mengambil pipi menyeberangi mulut. Mati: jarak garis lurus.
+	Geometry	Geometri
+	Give the length	Berikan panjang
+	Give the origin	Berikan titik asal
+	Give the strand the active palette slot	Beri untai slot palet aktif
+	Glass	Kaca
+	Glow around light brighter than the threshold, on the finished frame	Pendar di sekitar cahaya yang lebih terang dari ambang, pada bingkai yang selesai
+	Go back to the source voxels and drop the stack: what the modifiers made and any hand edits since are dropped. Undo brings them back	Kembali ke voxel sumber dan buang tumpukan: hasil modifier dan suntingan manual sesudahnya dibuang. Urungkan mengembalikannya
+	Gores	Gore
+	Grab	Ambil
+	Gradient	Gradasi
+	Grant Folder Access…	Beri Akses Folder…
+	Greedy-merge coplanar faces of one palette slot.	Gabungkan secara greedy sisi koplanar dari satu slot palet.
+	Groove	Alur
+	Groove between bricks, in cells	Alur antar bata, dalam sel
+	Grow	Tumbuh
+	Grow algae on object	Tumbuhkan alga pada objek
+	Grow algae on selection	Tumbuhkan alga pada seleksi
+	Grow crown	Tumbuhkan tajuk
+	Grow crown in selection	Tumbuhkan tajuk di seleksi
+	Grow moss on object	Tumbuhkan lumut pada objek
+	Grow moss on selection	Tumbuhkan lumut pada seleksi
+	Grow only on these palette slots, such as the stone; empty grows on every slot.	Tumbuh hanya pada slot palet ini, seperti batu; kosong tumbuh di semua slot.
+	Growth	Pertumbuhan
+	Guard	Pelindung
+	Half cells	Setengah sel
+	Hang vines from object	Gantungkan sulur dari objek
+	Hang vines from selection	Gantungkan sulur dari seleksi
+	Height	Tinggi
+	Height the column tops scatter around. Off: the highest solid cell of the box.	Tinggi tempat puncak kolom tersebar. Mati: sel padat tertinggi di kotak.
+	Helix	Heliks
+	Hidden objects	Objek tersembunyi
+	Hide	Sembunyikan
+	Hide Froxel	Sembunyikan Froxel
+	Hide Others	Sembunyikan Lainnya
+	Hide overlay	Sembunyikan overlay
+	Hide the tree	Sembunyikan pohon
+	High	Tinggi
+	Hole size	Ukuran lubang
+	Horizon	Cakrawala
+	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Potongan horizontal antar kotak terletak pada bidang berjarak sekian sel, kecuali hanya ketinggian lain yang membuka rongga. 1 berarti ketinggian apa pun. Pita Z menggantikannya.
+	How a dab fades from its centre to its radius	Bagaimana sapuan memudar dari pusat ke radiusnya
+	How a recess fades out over Fade cells: round (a cupped end), taper, or square.	Bagaimana ceruk memudar sepanjang Pudar sel: bulat (ujung cekung), meruncing, atau persegi.
+	How concave a cell must be to darken: 0 a flat face, 1 a closed pocket.	Seberapa cekung sel agar menggelap: 0 bidang datar, 1 kantong tertutup.
+	How deep a brick reaches in, in cells	Seberapa dalam bata masuk, dalam sel
+	How each view's crop is placed over the object's projection, once, before the fit: Fit finds the scale and offset with the most overlap; Height and Width match that extent, bottoms and centres lined up.	Bagaimana potongan tiap tampilan ditempatkan di atas proyeksi objek, sekali, sebelum pemasangan: Paskan mencari skala dan offset dengan tumpang tindih terbanyak; Tinggi dan Lebar mencocokkan jangkauan itu, dasar dan pusat disejajarkan.
+	How far a brick stands out, in cells	Seberapa jauh bata menonjol, dalam sel
+	How far a cell must face up (or Facing) to take moss: 0 the upper half of a log, 0.7 only its crown.	Seberapa jauh sel harus menghadap ke atas (atau Menghadap) untuk ditumbuhi lumut: 0 setengah atas batang kayu, 0.7 hanya puncaknya.
+	How far a column reaches back into the face, and how deep the cut above a short column goes.	Seberapa jauh kolom masuk kembali ke sisi, dan seberapa dalam potongan di atas kolom pendek.
+	How far a column stands out of the face, in cells.	Seberapa jauh kolom menonjol dari sisi, dalam sel.
+	How far a point may be from the surface it snaps to, in cells.	Seberapa jauh titik boleh dari permukaan tempatnya menempel, dalam sel.
+	How far along the axis it runs. Off: the cells' extent.	Seberapa jauh ia membentang sepanjang sumbu. Mati: jangkauan sel.
+	How far branches bend from regular	Seberapa jauh cabang melengkung dari keteraturan
+	How far inward the surface stands at each height, one pair per line: z inset. Linear between pairs, the end value beyond them, and a negative inset is outside the outline. One number is the same at every height.	Seberapa jauh permukaan menjorok ke dalam di tiap ketinggian, satu pasang per baris: z inset. Linear antar pasangan, nilai ujung di luarnya, dan inset negatif berada di luar garis luar. Satu angka sama di setiap ketinggian.
+	How far pits and the uneven face reach into the wood, in cells.	Seberapa jauh lubang dan sisi tidak rata masuk ke kayu, dalam sel.
+	How far the glow spreads, as a share of the frame height	Seberapa jauh pendar menyebar, sebagai porsi tinggi bingkai
+	How far the point may be from the surface, in cells.	Seberapa jauh titik boleh dari permukaan, dalam sel.
+	How far, in cells, a ray still finds an occluder.	Seberapa jauh, dalam sel, sinar masih menemukan penghalang.
+	How many colours the object keeps, plus accents.	Berapa banyak warna yang dipertahankan objek, ditambah aksen.
+	How many new colours, plus kept accents.	Berapa banyak warna baru, ditambah aksen yang dipertahankan.
+	How many pieces fall.	Berapa banyak potongan yang jatuh.
+	How metallic the surface is	Seberapa metalik permukaannya
+	How much a fully blocked texel darkens, 0..1.	Seberapa gelap texel yang terhalang penuh, 0..1.
+	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Seberapa besar sepanjang x, y, dan z, 0.25..4: 1.5 1.5 1.5 membesarkan bagian setengahnya; di bawah 1 mengecilkannya.
+	How much more often and longer splinters are near the rim.	Seberapa lebih sering dan panjang serpihan di dekat tepi.
+	How much the top narrows to a crown	Seberapa banyak puncak menyempit menjadi mahkota
+	How ragged the tier edges are	Seberapa kasar tepi tingkatan
+	How strong the glow is	Seberapa kuat pendarnya
+	How strongly sunlit tops lighten toward the last palette.	Seberapa kuat puncak yang terkena matahari menerang ke arah palet terakhir.
+	How strongly undersides and seams darken toward the first palette.	Seberapa kuat sisi bawah dan kampuh menggelap ke arah palet pertama.
+	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Cara peta kedalaman dibaca. Hull menempatkan piksel terdekat tiap baris gambar di tempat siluet terdekat pada baris itu; Kotak membentangkan peta di atas kotak, untuk relief. Balik: hitam berarti dekat. Belakang: cerminkan permukaan untuk sisi jauh, bila tampilan seberang tidak punya peta. Toleransi: sel di depan permukaan yang tetap ada.
+	How the palettes are laid out along and around the tube	Cara palet ditata sepanjang dan mengelilingi tabung
+	How the slots lay out along the strand	Cara slot ditata sepanjang untai
+	Hull	Hull
+	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Abaikan detail yang tipis di dua sumbu, seperti sulur dan tali: sel membutuhkan persegi penuh selebar ini di bidang sumbu. Dek atau dinding yang tipis di satu sumbu tetap ada. 1 mempertahankan semuanya.
+	Image	Gambar
+	Import Mesh…	Impor Mesh…
+	Import into a new object, or into the active one.	Impor ke objek baru, atau ke objek aktif.
+	Import mesh	Impor mesh
+	Include hidden objects.	Sertakan objek tersembunyi.
+	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Kotak inklusif x0 y0 z0 x1 y1 z1, satu per baris, dalam sel lokal objek aktif atau, dengan Dunia, dalam sel dunia. Sel di dalam salah satunya diambil. Kosong mengambil menurut slot saja.
+	Index of refraction	Indeks bias
+	Index {0}	Indeks {0}
+	Inflate	Gembungkan
+	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Tinta ulang, dengan warna gambar sendiri, wilayah latar yang dilingkupi konsep (hingga sepersepuluh tintanya): mata dan gigi putih di lembar putih, yang dibuang oleh aturan latar (MCP fillHoles).
+	Insert voxels	Sisipkan voxel
+	Inset	Inset
+	Inspector	Inspektur
+	Intensity	Intensitas
+	Intersect	Irisan
+	Into	Ke
+	Invalid asset folder for {0}	Folder aset tidak valid untuk {0}
+	Invert	Balik
+	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Balik mengambil setiap sel yang tidak dipilih kotak dan slot. Salin juga membiarkan sel di objek aktif.
+	IoR	IoR
+	IoU {0}   missing {1}%   excess {2}%	IoU {0}   kurang {1}%   lebih {2}%
+	Isolate	Isolasi
+	JSON	JSON
+	Jitter	Jitter
+	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Jitter menggeser batas dan seed; Simetris mencerminkannya dari kiri ke kanan; Seed mengubahnya dan pilihan slot.
+	Joined by	Disambung oleh
+	Joints	Sambungan
+	Keep	Pertahankan
+	Keep accents	Pertahankan aksen
+	Keep as rest	Simpan sebagai rest
+	Keep inside	Pertahankan bagian dalam
+	Keep inside only	Hanya bagian dalam
+	Keep largest	Pertahankan terbesar
+	Keep largest leaves this many of the largest parts.	Pertahankan terbesar menyisakan sekian bagian terbesar.
+	Keep largest part	Pertahankan bagian terbesar
+	Keep only cells within this many cells of the outside. 0 is solid.	Pertahankan hanya sel dalam jarak sekian sel dari luar. 0 berarti padat.
+	Keep only the largest connected region of the concept, dropping specks and a separate splash (MCP keepLargest).	Pertahankan hanya wilayah tersambung terbesar dari konsep, membuang bintik dan cipratan terpisah (MCP keepLargest).
+	Keep the active slot bare: eyes, teeth, markings	Biarkan slot aktif polos: mata, gigi, tanda
+	Keep the current voxels as the source and add modifiers over them	Pertahankan voxel saat ini sebagai sumber dan tambahkan modifier di atasnya
+	Keep the scale, or scale to these cells on the longest axis or up.	Pertahankan skala, atau skalakan ke sel ini pada sumbu terpanjang atau atas.
+	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Pertahankan voxel yang terlihat, termasuk suntingan manual, dan buang tumpukan: modifier-nya tidak bisa diubah lagi. Urungkan mengembalikan tumpukan
+	Keep thin	Pertahankan tipis
+	Keep this variation with its script and values as a template in My models	Simpan variasi ini dengan skrip dan nilainya sebagai templat di Model saya
+	Key	Kunci
+	Key pose	Pose kunci
+	Kind	Jenis
+	Kinds	Jenis
+	Knobbly outline, as a fraction of the radius.	Garis luar bergerigi, sebagai pecahan radius.
+	Knots	Mata kayu
+	Language	Bahasa
+	Largest only	Hanya terbesar
+	Last	Terakhir
+	Last depth along the extrusion axis	Kedalaman terakhir sepanjang sumbu ekstrusi
+	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Pasang kulit baru di sepanjang permukaan tempat potongan mencapai: sel padat di sebelahnya diwarnai ulang, dan rongga yang dibuka potongan ditutup.
+	Lay decal	Pasang decal
+	Lay planks on object	Pasang papan pada objek
+	Lay planks on selection	Pasang papan pada seleksi
+	Layer	Lapisan
+	Layers of board under the top; the gaps run through them all.	Lapisan papan di bawah yang teratas; celah menembus semuanya.
+	Layout	Tata letak
+	Leaf color	Warna daun
+	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Slot daun dari tergelap ke paling terang: bayangan, tengah, terang, ujung bermatahari. Setiap rumpun dibayangi sebagai satu potongan, atas terang dan bawah gelap. Kosong berarti slot aktif.
+	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Derau garis luar berdaun tiap rumpun; 0 elipsoid mulus.
+	Least weight a new live frame gets	Bobot terkecil yang diterima bingkai langsung baru
+	Leave out	Tinggalkan
+	Leave the last key out: the first frame follows it	Tinggalkan kunci terakhir: bingkai pertama mengikutinya
+	Left	Kiri
+	Left (side)	Kiri (samping)
+	Length	Panjang
+	Lens aperture; 0 keeps everything in focus.	Apertur lensa; 0 membuat semuanya fokus.
+	Library	Pustaka
+	Light	Cahaya
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Terangi Simpan pratinjau dan lembar kontak seperti game: matahari, ambien datar, eksposur, latar, dan grade LUT, tanpa bayangan. old_pond adalah wilayah Old Pond dari frog-world; viewport adalah cahaya editor (MCP preview lighting)
+	Light and background	Cahaya dan latar
+	Light given off	Cahaya yang dipancarkan
+	Light preset	Preset cahaya
+	Light presets…	Preset cahaya…
+	Lighten	Terangkan
+	Line	Garis
+	Linear	Linear
+	Lines	Garis
+	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Garis: garis gambar yang lebih tipis dari satu sel (lingkar mata, mulut) mempertahankan barisan sel berwarna itu alih-alih kalah suara dari isian (MCP lines). Garis luar: garis luar sepanjang siluet juga dipertahankan, sebagai tepian sel (MCP outline; mati, pikselnya hanya memberi suara bila tidak ada yang lain). Gabung: warna goresan yang dekat dengan yang paling umum, seperti garis luar yang berbaur ke bayangan, menjadi satu warna garis luar (MCP mergeLines). Isi lubang: mata dan gigi putih di lembar putih, yang dibuang sebagai latar, ditinta ulang dengan warnanya sendiri (MCP fillHoles).
+	List	Daftar
+	Loading…	Memuat…
+	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobus tempat rumpun dikelompokkan, dipisah alur lebih dalam; 0 berarti tidak ada.
+	Loft	Loft
+	Long-press to redo	Tekan lama untuk ulangi
+	Longest	Terpanjang
+	Loop	Ulang
+	Lower	Lebih rendah
+	Luminance above which light glows	Luminans di atas mana cahaya berpendar
+	Lumps	Benjolan
+	MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step.	MCP bake_strands dengan kulit: tulis bata ke sel dan hapus kulit, untuk MagicaVoxel. Satu langkah urungkan.
+	MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step.	MCP bake_strands: tulis sel di dalam kotak untai dan hapus untai, untuk MagicaVoxel atau alat grid. Satu langkah urungkan.
+	MCP bark over the selection's box, or the whole object, keeping the Protect boxes. End grain is left alone. A flat plate gets boards across its surface and is never cut through; the status line says when a shape could not be cut. One undo step.	MCP bark di atas kotak seleksi, atau seluruh objek, mempertahankan kotak Lindungi. Serat ujung dibiarkan. Pelat datar mendapat papan melintang permukaannya dan tidak pernah terpotong tembus; baris status memberi tahu bila bentuk tidak dapat dipotong. Satu langkah urungkan.
+	MCP blend_shapes of the shapes. One undo step.	MCP blend_shapes dari bentuk-bentuk. Satu langkah urungkan.
+	MCP carve_from_views: fill the cells every view covers into the active object. One undo step.	MCP carve_from_views: isi sel yang dicakup setiap tampilan ke objek aktif. Satu langkah urungkan.
+	MCP cavity_tint over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP cavity_tint di atas kotak seleksi, atau seluruh objek, mempertahankan kotak Lindungi. Nuansa baru dan sel adalah satu langkah urungkan.
+	MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step.	MCP clear_object: hapus setiap sel, untai, dan kulit objek aktif, tanpa batas kotak. Nama, posisi, tulang, skrip, dan penandanya tetap. Satu langkah urungkan.
+	MCP collision_from_voxels on the active object. The status gives the box count, the solid covered, and the empty cells filled. Check with Markers on preview. One undo step.	MCP collision_from_voxels pada objek aktif. Status memberi jumlah kotak, bagian padat yang tercakup, dan sel kosong yang terisi. Periksa dengan Penanda di pratinjau. Satu langkah urungkan.
+	MCP column_relief over the selection's box, or the whole object, keeping the Protect boxes. One undo step.	MCP column_relief di atas kotak seleksi, atau seluruh objek, mempertahankan kotak Lindungi. Satu langkah urungkan.
+	MCP compare_silhouette: IoU, missing, and excess, with an overlay over the viewport: the concept's outline in cyan, what the model misses in magenta, excess in orange.	MCP compare_silhouette: IoU, kurang, dan lebih, dengan overlay di atas viewport: garis luar konsep berwarna cyan, yang kurang di model magenta, kelebihan oranye.
+	MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.	MCP components op delete: hapus bagian seed (dipotong di leher dari jangkar, bila diatur). Satu langkah urungkan.
+	MCP components op keep_largest: erase every part but the largest Keep. One undo step.	MCP components op keep_largest: hapus setiap bagian kecuali Pertahankan terbesar. Satu langkah urungkan.
+	MCP components op list: count the parts and their sizes, with no change.	MCP components op list: hitung bagian dan ukurannya, tanpa perubahan.
+	MCP components op move: shift the seed's part by Offset. One undo step.	MCP components op move: geser bagian seed sebesar Offset. Satu langkah urungkan.
+	MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.	MCP components op remove_small: hapus bagian dengan sel kurang dari Min. Satu langkah urungkan.
+	MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.	MCP components op split: pindahkan bagian seed ke objek baru, mempertahankan posisi dunianya. Satu langkah urungkan.
+	MCP coverage: keep a cell only when this share of it is solid (measured 2 to 4 times finer) instead of every cell the surface touches, so a small creature's legs and fins do not merge into lumps. Keep thin: a part thinner than a cell (a fin, an ear, a leg) keeps the one cell its midline crosses instead of vanishing.	MCP coverage: pertahankan sel hanya bila porsi ini darinya padat (diukur 2 sampai 4 kali lebih halus) alih-alih setiap sel yang disentuh permukaan, agar kaki dan sirip makhluk kecil tidak menyatu menjadi gumpalan. Pertahankan tipis: bagian yang lebih tipis dari satu sel (sirip, telinga, kaki) mempertahankan satu sel yang dilintasi garis tengahnya alih-alih lenyap.
+	MCP decal: lay the picture on the surface around the point, following the surface so it keeps its size and shape on a curved form. Never adds or removes cells. One undo step.	MCP decal: pasang gambar di permukaan sekitar titik, mengikuti permukaan agar ukuran dan bentuknya tetap pada bentuk melengkung. Tidak pernah menambah atau membuang sel. Satu langkah urungkan.
+	MCP deform over the selection's box, or the whole object. Slots are kept. One undo step.	MCP deform di atas kotak seleksi, atau seluruh objek. Slot dipertahankan. Satu langkah urungkan.
+	MCP deterrace over the selection's box, or the whole object. One undo step.	MCP deterrace di atas kotak seleksi, atau seluruh objek. Satu langkah urungkan.
+	MCP downscale: pixelate every view at the box first (Size, an axis of 0 following the views' proportions), as Pixelate views does, so a creature 20 to 60 cells long keeps its eyes, teeth, spots, and thin legs. Not with depth maps.	MCP downscale: pikselkan setiap tampilan pada kotak terlebih dulu (Ukuran, sumbu bernilai 0 mengikuti proporsi tampilan), seperti Pikselkan tampilan, agar makhluk sepanjang 20 sampai 60 sel mempertahankan mata, gigi, bintik, dan kaki tipisnya. Tidak dengan peta kedalaman.
+	MCP downscale: pixelate every view at the object's box first, as Pixelate views does, so a small creature's eyes, pupils, and spots land as whole cells instead of smears. Inset and Fit do not apply then.	MCP downscale: pikselkan setiap tampilan pada kotak objek terlebih dulu, seperti Pikselkan tampilan, agar mata, pupil, dan bintik makhluk kecil menjadi sel utuh alih-alih noda. Inset dan Paskan tidak berlaku saat itu.
+	MCP exclude: inclusive boxes in local cells. No cell inside one is cut, chipped, pitted, recoloured, or grown on, and no debris lands in one.	MCP exclude: kotak inklusif dalam sel lokal. Tidak ada sel di dalamnya yang dipotong, diserpih, dilubangi, diwarnai ulang, atau ditumbuhi, dan tidak ada puing yang jatuh ke dalamnya.
+	MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step.	MCP fill_box, fill_ellipsoid, atau fill_rounded_box dengan mode intersect di atas kotak seleksi: hull kotak dipotong menjadi kubah. Satu langkah urungkan.
+	MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.	MCP fill_polygon dari garis luar dengan slot aktif (slot 0 menghapus). Satu langkah urungkan.
+	MCP fit_to_views: refine the active object so its orthographic views match the sheet, colours from the palette. One undo step.	MCP fit_to_views: perhalus objek aktif agar tampilan ortografisnya cocok dengan lembar, warna dari palet. Satu langkah urungkan.
+	MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step.	MCP foliage: di dalam kotak seleksi, atau seluruh tajuk bila tidak ada, mempertahankan kotak Lindungi dan kayu. Slot daun mempertahankan gerakannya. Satu langkah urungkan.
+	MCP import_mesh clean: reduce the imported colours and despeckle them with the Reduce palette section's options before they are written.	MCP import_mesh clean: kurangi warna yang diimpor dan hilangkan bintiknya dengan opsi bagian Kurangi palet sebelum ditulis.
+	MCP import_mesh orient, before voxelizing. Upright: stand a tilted mesh level from its shape (thinnest principal axis up, narrowing upward, the taller end of its long axis toward −Y), tilting up at most Max tilt. Views: the axis-aligned turn and fine yaw whose silhouettes best match the views of Carve from views (with the Orient to views options). Both: upright, then the views' yaw.	MCP import_mesh orient, sebelum voxelisasi. Tegak: berdirikan mesh miring menjadi rata dari bentuknya (sumbu utama tertipis ke atas, menyempit ke atas, ujung lebih tinggi dari sumbu panjangnya ke −Y), memiringkan atas paling banyak Kemiringan maks. Tampilan: putaran sejajar sumbu dan yaw halus yang siluetnya paling cocok dengan tampilan Pahat dari tampilan (dengan opsi Orientasikan ke tampilan). Keduanya: tegak, lalu yaw tampilan.
+	MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step.	MCP import_mesh dengan opsi ini (File > Impor Mesh… memilih file). Satu langkah urungkan.
+	MCP joints over the selection's box, or the whole object. One undo step.	MCP joints di atas kotak seleksi, atau seluruh objek. Satu langkah urungkan.
+	MCP loft along the points. One undo step.	MCP loft sepanjang titik-titik. Satu langkah urungkan.
+	MCP measure_sheet: each view's crop, its cube pitch in pixels from the seams, and whether the front, side, and top agree in size. Writes no file.	MCP measure_sheet: potongan tiap tampilan, jarak kubusnya dalam piksel dari kampuh, dan apakah depan, samping, dan atas sepakat ukurannya. Tidak menulis file.
+	MCP minFeature: after the deform, report the parts thinner than this many cells (a fin, an ear, a leg too thin for the size). 0 is off.	MCP minFeature: setelah deformasi, laporkan bagian yang lebih tipis dari sekian sel (sirip, telinga, kaki yang terlalu tipis untuk ukurannya). 0 berarti mati.
+	MCP minFeature: report the imported parts thinner than this many cells. 0 is off.	MCP minFeature: laporkan bagian impor yang lebih tipis dari sekian sel. 0 berarti mati.
+	MCP mode intersect: keep only the active object's cells inside the hull, as they are, and erase the rest, instead of filling the hull.	MCP mode intersect: pertahankan hanya sel objek aktif di dalam hull, apa adanya, dan hapus sisanya, alih-alih mengisi hull.
+	MCP moss, algae, or vines over the selection's box, or the whole object. One undo step.	MCP moss, algae, atau vines di atas kotak seleksi, atau seluruh objek. Satu langkah urungkan.
+	MCP optimize_to_views: iterate the active object's shape and colours until its orthographic views match the pixel-art views; the status shows each view's agreement before and after. One undo step.	MCP optimize_to_views: iterasikan bentuk dan warna objek aktif sampai tampilan ortografisnya cocok dengan tampilan pixel art; status menunjukkan kecocokan tiap tampilan sebelum dan sesudah. Satu langkah urungkan.
+	MCP orient_to_views: turn (and scale) the active object to the turn whose silhouettes best match the views. One undo step.	MCP orient_to_views: putar (dan skalakan) objek aktif ke putaran yang siluetnya paling cocok dengan tampilan. Satu langkah urungkan.
+	MCP paint_from_views over the selection's box, or the whole object: every surface cell from the views that see it. Never adds or removes cells. One undo step.	MCP paint_from_views di atas kotak seleksi, atau seluruh objek: setiap sel permukaan dari tampilan yang melihatnya. Tidak pernah menambah atau membuang sel. Satu langkah urungkan.
+	MCP pixelate_views: the views as pixel art at the cell grid, for checking before Carve or Paint from views with Pixel art. Changes no cells.	MCP pixelate_views: tampilan sebagai pixel art pada grid sel, untuk diperiksa sebelum Pahat atau Warnai dari tampilan dengan Pixel art. Tidak mengubah sel.
+	MCP planks over the selection's rectangle, or the whole object's, keeping the Protect boxes. One undo step.	MCP planks di atas persegi panjang seleksi, atau milik seluruh objek, mempertahankan kotak Lindungi. Satu langkah urungkan.
+	MCP project_paint: recolour the cells the view sees under the image. Never adds or removes cells. One undo step.	MCP project_paint: warnai ulang sel yang dilihat tampilan di bawah gambar. Tidak pernah menambah atau membuang sel. Satu langkah urungkan.
+	MCP radial_relief over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP radial_relief di atas kotak seleksi, atau seluruh objek, mempertahankan kotak Lindungi. Nuansa baru dan sel adalah satu langkah urungkan.
+	MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step.	MCP recolor di atas kotak seleksi, atau seluruh objek: slot berubah, bentuk tidak. Satu langkah urungkan.
+	MCP reduce_palette over the selection's box, or the whole object. One undo step.	MCP reduce_palette di atas kotak seleksi, atau seluruh objek. Satu langkah urungkan.
+	MCP remove_strand	MCP remove_strand
+	MCP remove_strand with all. One undo step.	MCP remove_strand dengan all. Satu langkah urungkan.
+	MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.	MCP set_face_uv: satu langkah TEXCOORD_0 per sisi (x = k / steps, y = 1 - x), disimpan di dokumen, untuk dibaca shader game. Ditulis oleh ekspor warna verteks.
+	MCP set_marker on the active object at the selection. Saved in the .vox and exported as a glTF node.	MCP set_marker pada objek aktif di seleksi. Disimpan dalam .vox dan diekspor sebagai node glTF.
+	MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step.	MCP shell_plates di atas kotak seleksi, atau seluruh objek: pelat, kampuh, pita, dan tepian yang mengikuti permukaan. Satu langkah urungkan.
+	MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay.	MCP skin: tutupi permukaan objek aktif dengan bata tak beraturan dalam baris selang-seling sepanjang tubuhnya. Mati (MCP skin off) menghapusnya; sel tetap ada.
+	MCP space world: the boxes are world cells, and the object's position is subtracted first.	MCP space world: kotak adalah sel dunia, dan posisi objek dikurangkan terlebih dulu.
+	MCP space world: the origin is a world cell, and the object's position is subtracted first.	MCP space world: titik asal adalah sel dunia, dan posisi objek dikurangkan terlebih dulu.
+	MCP space world: the seeds and planes are world cells.	MCP space world: seed dan bidang adalah sel dunia.
+	MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step.	MCP split_object: pindahkan (atau salin) sel terpilih ke objek lain, mempertahankan posisi dunianya. Satu langkah urungkan.
+	MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step.	MCP split_parts: setiap bagian menjadi objeknya sendiri di dunia [0, 0, 0], dengan selnya dalam sel dunia, siap untuk bind_object. Satu langkah urungkan.
+	MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step.	MCP surface_stroke: warnai slot aktif (atau potong alur) sepanjang titik, pada sel permukaan terdekat. Satu langkah urungkan.
+	MCP sweep along the points; Erase is its palette 0. One undo step.	MCP sweep sepanjang titik; Hapus adalah palet 0-nya. Satu langkah urungkan.
+	MCP trim_outline, inside the selection's box or on the whole object. One undo step.	MCP trim_outline, di dalam kotak seleksi atau pada seluruh objek. Satu langkah urungkan.
+	MCP weather over the selection's box, or the whole object. One undo step.	MCP weather di atas kotak seleksi, atau seluruh objek. Satu langkah urungkan.
+	Majority filter passes; stops early when a pass changes nothing.	Lintasan filter mayoritas; berhenti lebih awal bila satu lintasan tidak mengubah apa pun.
+	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Buat tampilan kanan yang hilang dari tampilan kiri yang dicerminkan (dan sebaliknya), untuk makhluk simetris.
+	Make active	Jadikan aktif
+	Make gradient	Buat gradasi
+	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Petakan warna hanya ke indeks palet ini, tanpa mengubah palet. Kosong mengkuantisasi ke palet.
+	Markers	Penanda
+	Markers on preview	Penanda di pratinjau
+	Marquee	Seleksi area
+	Mask	Mask
+	Mask weight	Bobot mask
+	Mask: a missing or excess view pixel. Colour: the first visible cell against the sheet (up to 1 at 255 RGB apart). Depth: up to 1 at 8 cells from the reference. Smooth: each exposed cell face.	Mask: piksel tampilan yang kurang atau lebih. Warna: sel terlihat pertama terhadap lembar (hingga 1 pada selisih 255 RGB). Kedalaman: hingga 1 pada 8 sel dari referensi. Halus: setiap sisi sel yang terbuka.
+	Masses	Massa
+	Material	Material
+	Max	Maks
+	Max boxes	Kotak maks
+	Max tilt	Kemiringan maks
+	Measure	Ukur
+	Measure sheet	Ukur lembar
+	Melt bumps and pits under the drag	Lelehkan tonjolan dan lubang di bawah seretan
+	Merge	Gabung
+	Merge faces	Gabung sisi
+	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Gabungkan sisi dari setiap slot dan warnai setiap sel ke tekstur atlas warna per mesh alih-alih palet.
+	Metadata	Metadata
+	Metal	Logam
+	Metallic	Metalik
+	Metres per cell.	Meter per sel.
+	Min	Min
+	Min cells	Sel min
+	Min feature	Fitur min
+	Min same	Min sama
+	Min samples	Sampel min
+	Mirror	Cermin
+	Mirror and recolor without losing the original voxels.	Cerminkan dan warnai ulang tanpa kehilangan voxel asli.
+	Mirror bones too	Cerminkan tulang juga
+	Mirror the concept left to right.	Cerminkan konsep dari kiri ke kanan.
+	Mirror the image left to right.	Cerminkan gambar dari kiri ke kanan.
+	Mirror the near surface about the hull's middle for the far side.	Cerminkan permukaan dekat terhadap tengah hull untuk sisi jauh.
+	Mirror the picture left to right.	Cerminkan gambar dari kiri ke kanan.
+	Mirror x	Cermin x
+	Missing or linked model for {0}	Model hilang atau tertaut untuk {0}
+	Missing side	Sisi yang hilang
+	Mode	Mode
+	Model	Model
+	Model Library…	Pustaka Model…
+	Model check	Pemeriksaan model
+	Model library	Pustaka model
+	Model name	Nama model
+	Modifiers	Modifier
+	Moss	Lumut
+	Moss slots, picked in patches. Empty is the active slot.	Slot lumut, dipilih dalam petak. Kosong berarti slot aktif.
+	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Lumut: tudung di puncak dan tirai menuruni sisi, atau bantalan terpisah. Alga: pita garis air, padat di bawah dan menipis ke atas. Sulur: untai yang menggantung dari tepi atas.
+	Most boxes. Spare boxes split the emptiest further; too many merge, cheapest added volume first, and if Hole size stops that the boxes with the least solid are dropped and the status says so. 0 splits only until no box holds a hollow.	Kotak terbanyak. Kotak cadangan membelah yang paling kosong lebih lanjut; terlalu banyak digabung, dimulai dari tambahan volume termurah, dan bila Ukuran lubang menghentikannya, kotak dengan bagian padat paling sedikit dibuang dan status memberitahukannya. 0 hanya membelah sampai tidak ada kotak yang berisi rongga.
+	Most cells one chip takes.	Sel terbanyak yang diambil satu serpihan.
+	Most light bounces a path takes.	Pantulan terbanyak yang ditempuh satu jalur.
+	Most luminance a bounce's light may add per sample, against fireflies; 0 is off	Luminans terbanyak yang boleh ditambahkan cahaya pantulan per sampel, melawan firefly; 0 berarti mati
+	Most luminance the first hit's light may add per sample; 0 is off	Luminans terbanyak yang boleh ditambahkan cahaya hit pertama per sampel; 0 berarti mati
+	Most palette slots written with new colours, taken from 255 down among slots no cell uses. 0 maps to the nearest existing slots.	Slot palet terbanyak yang ditulis dengan warna baru, diambil dari 255 ke bawah di antara slot yang tidak dipakai sel mana pun. 0 memetakan ke slot terdekat yang ada.
+	Most shape passes; the solver stops sooner when a pass keeps no move. 0 only recolours.	Lintasan bentuk terbanyak; solver berhenti lebih cepat bila satu lintasan tidak mempertahankan langkah apa pun. 0 hanya mewarnai ulang.
+	Most shape sweeps; the fit stops sooner when a sweep keeps no move. 0 only recolours.	Sapuan bentuk terbanyak; pemasangan berhenti lebih cepat bila satu sapuan tidak mempertahankan langkah apa pun. 0 hanya mewarnai ulang.
+	Motion	Gerakan
+	Motion previews in the edit view only. Render traces a still scene.	Gerakan hanya dipratinjau di tampilan sunting. Render menelusuri adegan diam.
+	Motion strength	Kekuatan gerakan
+	Move	Pindah
+	Move shifts the part by these whole cells.	Pindah menggeser bagian sebanyak sel utuh ini.
+	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Pindahkan pivot ini ke tempat bagian tulang bertemu bagian induknya (MCP set_bone joint), dengan snap daftar Tulang
+	Moves	Langkah
+	Mutator	Mutator
+	My models	Model saya
+	Nails	Paku
+	Name	Nama
+	Name already in use. Choose another name.	Nama sudah dipakai. Pilih nama lain.
+	Name of the new object.	Nama objek baru.
+	Name of the object Split makes; empty is <object>_part.	Nama objek yang dibuat Pisah; kosong berarti <object>_part.
+	Nearest	Terdekat
+	Nearest: each cell takes the slot of the shape it is deepest inside. Last: the last listed shape that holds it, so eyes and spots after the body keep their colour.	Terdekat: setiap sel mengambil slot bentuk yang paling dalam melingkupinya. Terakhir: bentuk terakhir dalam daftar yang memuatnya, agar mata dan bintik setelah badan mempertahankan warnanya.
+	Nearest: each surface cell takes the view its normal faces most, blending the two best within Seam degrees of their boundary. Soft: every view that sees the cell, weighted by how much it faces it.	Terdekat: setiap sel permukaan mengambil tampilan yang paling dihadap normalnya, mencampur dua terbaik dalam Kampuh derajat dari batasnya. Lembut: setiap tampilan yang melihat sel, dibobot menurut seberapa menghadapnya.
+	Needle	Jarum
+	Needle clump size in cells	Ukuran rumpun jarum dalam sel
+	Needs review	Perlu ditinjau
+	New	Baru
+	New Object	Objek Baru
+	New clip	Klip baru
+	New object	Objek baru
+	New skin	Kulit baru
+	New slots	Slot baru
+	Nishita single-scatter sky (Rayleigh and Mie), lit by the sun's colour and direction. Off: a flat horizon gradient.	Langit Nishita hamburan tunggal (Rayleigh dan Mie), diterangi warna dan arah matahari. Mati: gradasi cakrawala datar.
+	No Recent Files	Tidak Ada File Terbaru
+	No VOX models in the selected folder.	Tidak ada model VOX di folder terpilih.
+	No animation clips in this document.	Tidak ada klip animasi di dokumen ini.
+	No face UVs	Tanpa UV sisi
+	No library folder available	Tidak ada folder pustaka
+	No markers.	Tidak ada penanda.
+	No matching models. Clear the search or filters.	Tidak ada model yang cocok. Kosongkan pencarian atau filter.
+	No presets file	Tidak ada file preset
+	No reference	Tanpa referensi
+	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Tidak ada penghapusan yang menyisakan sel lebih tipis dari sekian sel (rentang terpendeknya sepanjang x, y, atau z) kecuali memang sudah begitu. 1 berarti mati; 2 mempertahankan kaki dan sirip minimal dua sel.
+	No snap	Tanpa snap
+	Noise	Derau
+	Noise feature size in cells	Ukuran fitur derau dalam sel
+	Noise layers	Lapisan derau
+	Noise patch size in cells.	Ukuran petak derau dalam sel.
+	Noise seed.	Seed derau.
+	Noise threshold	Ambang derau
+	Noise value a cell must reach	Nilai derau yang harus dicapai sel
+	None	Tidak ada
+	Normal	Normal
+	Normal limit	Batas normal
+	Number of splinters.	Jumlah serpihan.
+	Object	Objek
+	Objects	Objek
+	Occlusion	Oklusi
+	Occlusion rays per cell face; more is smoother and slower.	Sinar oklusi per sisi sel; lebih banyak lebih halus dan lebih lambat.
+	Octaves	Oktaf
+	Off	Mati
+	Off shows the source exactly	Mati menampilkan sumber persis
+	Off turns the file's Y-up (glTF and most OBJ) to Z-up; on keeps its axes.	Mati mengubah Y-atas file (glTF dan kebanyakan OBJ) menjadi Z-atas; hidup mempertahankan sumbunya.
+	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Mati: objek terlihat lain menutupi dan menyembunyikan di tampilan tetapi tidak pernah berubah. Hidup: objek aktif dipaskan sendiri.
+	Offset	Offset
+	Offset of each row from the next	Offset tiap baris dari baris berikutnya
+	On: bounce light and sample emissive faces. Off: sun and sky only.	Hidup: cahaya pantul dan sampel sisi emisif. Mati: hanya matahari dan langit.
+	One finger draws. Two orbit and pinch. Three pan.	Satu jari menggambar. Dua untuk orbit dan cubit. Tiga untuk geser.
+	One frame	Satu bingkai
+	One frame's height in pixels	Tinggi satu bingkai dalam piksel
+	One frame's width in pixels	Lebar satu bingkai dalam piksel
+	One mesh node per object, still sharing one skin, so a game can hide a part.	Satu node mesh per objek, tetap berbagi satu skin, agar game dapat menyembunyikan bagian.
+	One mesh per object	Satu mesh per objek
+	One part per line: name x y z (a seed cell; more triples for more seeds of the part), name bone=NAME (that bone's pivot), or name marker=NAME. Add | nx ny nz ax ay az for a cutting plane the part keeps the normal's side of.	Satu bagian per baris: name x y z (sel seed; tripel tambahan untuk seed lain dari bagian itu), name bone=NAME (pivot tulang itu), atau name marker=NAME. Tambahkan | nx ny nz ax ay az untuk bidang potong yang sisi normalnya dipertahankan bagian.
+	One per line in local cells: x y z radius, or x y z rx ry rz.	Satu per baris dalam sel lokal: x y z radius, atau x y z rx ry rz.
+	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Satu per baris, berurutan: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Lalu kata opsional: sub (pahat dengan lembut) atau int (hanya pertahankan bagian dalamnya), k=N (penghalusan bentuk ini), slot=N (warnanya; bawaan slot aktif), rot=x,y,z (derajat). Bilangan bulat adalah pusat sel.
+	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Satu per baris: x y z, lalu opsional rx ry roll flatTop noise frequency. Nilai yang dilewati memakai bawaan di bawah.
+	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Satu titik x y z per baris, dalam sel lokal objek aktif (atau sel dunia dengan Dunia). Boleh melayang di atas atau tenggelam di bawah permukaan: setiap sampel menempel ke sel permukaan terdekat.
+	Only	Hanya
+	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Hanya sel dari slot ini yang mendapat pola, misalnya 2. Kosong berarti semua slot.
+	Only cells of these slots, such as 3 4. Empty is every slot.	Hanya sel dari slot ini, misalnya 3 4. Kosong berarti semua slot.
+	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Hanya sel dengan z dalam pita ini, seperti garis air. Alga menipis dari dasar ke puncaknya.
+	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Hanya sisi yang menghadap dalam 60 derajat dari arah ini. +Z menyalakan Atas dan −Z menyalakan Bawah, satu-satunya sisi yang menghadap ke sana.
+	Only the shape's outer edges rounded	Hanya tepi luar bentuk yang dibulatkan
+	Op	Op
+	Open	Buka
+	Open Image Denoise	Open Image Denoise
+	Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {0}.	Open Image Denoise pada bingkai yang selesai, dipandu albedo dan normal yang dirata-ratakan atas sampelnya (pra-filter dengan lensa, Apertur di atas 0). Viewport beralih ke sana saat Sampel tercapai. Dimuat dari {0}.
+	Open Image Denoise {0} ({1})	Open Image Denoise {0} ({1})
+	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kualitas Open Image Denoise: Cepat memakan sekitar setengah waktu Tinggi dengan detail sedikit berkurang, untuk CPU lambat seperti ponsel (MCP render denoiseQuality)
+	Open Recent	Buka Terbaru
+	Open a copy as a new document. The original file stays unchanged.	Buka salinan sebagai dokumen baru. File asli tetap tidak berubah.
+	Open copy	Buka salinan
+	Open the full model, including its rig, as an unsaved copy	Buka model lengkap, termasuk rig-nya, sebagai salinan belum tersimpan
+	Open this variation as an unsaved copy that keeps its script and parameters	Buka variasi ini sebagai salinan belum tersimpan yang mempertahankan skrip dan parameternya
+	Open…	Buka…
+	Optimize	Optimalkan
+	Optimize to views	Optimalkan ke tampilan
+	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Opsional: sel bagian yang tetap. Bagian seed lebih dulu dipotong darinya di leher tertipis di antaranya, agar penunggang yang menyentuh cangkang terlepas. Kosong: tanpa potongan.
+	Orient	Orientasi
+	Orient to views	Orientasikan ke tampilan
+	Origin	Titik asal
+	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Titik asal x y z dan ukuran x y z sel yang boleh diwarnai. Kosong berarti batas objek.
+	Orthographic	Ortografis
+	Out	Keluar
+	Out of the wood, toward the part that breaks off.	Keluar dari kayu, ke arah bagian yang patah.
+	Outline	Garis luar
+	Outline from selection	Garis luar dari seleksi
+	Outline points, one u v pair per line, in order	Titik garis luar, satu pasang u v per baris, berurutan
+	PNG	PNG
+	Paint	Warnai
+	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Warnai kedua sisi dalam satu langkah: alat berjalan lagi di sisi jauh bidang melintang sumbu, pada permukaan sisi itu sendiri, dengan gambar dicerminkan. Bidangnya adalah pusat objek kecuali Di memberi koordinatnya dalam sel (kelipatan 0.5; sel c merentang c..c+1, jadi 16 menukar sel 15 dan 16).
+	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Warnai semua objek terlihat bersama (bagian rig saling menyembunyikan dari tampilan), alih-alih yang aktif.
+	Paint from view	Warnai dari tampilan
+	Paint from views	Warnai dari tampilan
+	Paint plates	Warnai pelat
+	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Warnai oklusi ray-traced dan matahari dengan bayangan ke atlas warna, satu texel per sisi sel, untuk digambar tanpa bayangan di game. Membutuhkan Atlas warna.
+	Paint voxels with random selected colors	Warnai voxel dengan warna terpilih acak
+	Paint voxels with selected color	Warnai voxel dengan warna terpilih
+	Pairs	Pasangan
+	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Pasangan dari>ke, misalnya 3>5 4>6: setiap sel slot 3 menjadi 5. 0 sebagai target menghapus. Pasangan berlaku sekaligus, jadi 3>4 4>3 menukar.
+	Palette	Palet
+	Palette hi	Palet tinggi
+	Palette indices mixed over the new face and the splinters.	Indeks palet yang dicampur di sisi baru dan serpihan.
+	Palette indices of the pattern, base to tip	Indeks palet pola, pangkal ke ujung
+	Palette indices, one picked per piece.	Indeks palet, satu dipilih per potongan.
+	Palette lo	Palet rendah
+	Palette slot for the cell at the bottom of each gap. 0 keeps its colour.	Slot palet untuk sel di dasar setiap celah. 0 mempertahankan warnanya.
+	Palette slot for the faces a chip or pit uncovers, a slightly darker stone. 0 keeps their colour.	Slot palet untuk sisi yang terbuka oleh serpihan atau lubang, batu yang sedikit lebih gelap. 0 mempertahankan warnanya.
+	Palette slot for the outer part of each splinter, often a lighter wood. 0 uses the sapwood.	Slot palet untuk bagian luar setiap serpihan, sering kayu yang lebih terang. 0 memakai kayu gubal.
+	Palette slot for the rim of the new face and the base of rim splinters. 0 keeps the cells' colour.	Slot palet untuk tepian sisi baru dan pangkal serpihan tepian. 0 mempertahankan warna sel.
+	Palette slot of nails and knots. 0 lays neither.	Slot palet paku dan mata kayu. 0 tidak memasang keduanya.
+	Palette slot of the cell at the bottom of each fissure, a dark brown. 0 keeps its colour.	Slot palet sel di dasar setiap celah retakan, cokelat gelap. 0 mempertahankan warnanya.
+	Palette slot of the cell under each gap, a dark brown. 0 leaves that cell as it is.	Slot palet sel di bawah setiap celah, cokelat gelap. 0 membiarkan sel itu apa adanya.
+	Palette slots of the subtle colour noise; empty adds none.	Slot palet derau warna halus; kosong tidak menambah apa pun.
+	Palette slots the brush may change, such as 3, 4; empty changes every slot	Slot palet yang boleh diubah kuas, misalnya 3, 4; kosong mengubah semua slot
+	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Slot palet yang boleh diambil warna, misalnya 3 4 7. Kosong berarti slot yang sudah dimiliki objek.
+	Palette slots the cut and the skin may touch; empty is every slot.	Slot palet yang boleh disentuh potongan dan kulit; kosong berarti semua slot.
+	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Slot palet tempat warna tampilan mendarat, terdekat dulu, misalnya 3 4 7. Kosong membuat satu slot per warna tampilan.
+	Palettes	Palet
+	Parallel projection in the viewport, the tracer, and saved images.	Proyeksi paralel di viewport, tracer, dan gambar tersimpan.
+	Parametric	Parametrik
+	Parent	Induk
+	Parity	Paritas
+	Parts	Bagian
+	Passes	Lintasan
+	Passes of the majority filter: a surface cell whose slot fewer than Min same of its surface neighbours share takes the slot most of them hold. 0 is off.	Lintasan filter mayoritas: sel permukaan yang slotnya dibagi kurang dari Min sama tetangga permukaannya mengambil slot yang dimiliki kebanyakan dari mereka. 0 berarti mati.
+	Passes: each rounds the outside edges and corners off once more	Lintasan: masing-masing membulatkan tepi dan sudut luar sekali lagi
+	Paste	Tempel
+	Paste color	Tempel warna
+	Patch	Petak
+	Patches tried per round	Petak yang dicoba per putaran
+	Path	Jalur
+	Path points in local cells, one per line: x y z, then optional twist (degrees) and scale.	Titik jalur dalam sel lokal, satu per baris: x y z, lalu opsional puntir (derajat) dan skala.
+	Path tracer	Path tracer
+	Path-trace samples per pixel before the frame is done.	Sampel path-trace per piksel sebelum bingkai selesai.
+	Pattern	Pola
+	Pebble	Kerikil
+	Period	Periode
+	Perlin	Perlin
+	Phase	Fase
+	Pick a bone in the Bones tree.	Pilih tulang di pohon Tulang.
+	Pick emissive faces by power for direct light	Pilih sisi emisif menurut daya untuk cahaya langsung
+	Piece kinds to mix.	Jenis potongan yang dicampur.
+	Piece size [min, max] in cells, 1..=16, or one number.	Ukuran potongan [min, max] dalam sel, 1..=16, atau satu angka.
+	Pieces	Potongan
+	Pieces fall from the top of the box and rest on what is below.	Potongan jatuh dari atas kotak dan bertumpu pada yang di bawahnya.
+	Pit depth	Kedalaman lubang
+	Pits	Lubang
+	Pivot	Pivot
+	Pivot at joint	Pivot di sambungan
+	Pixel art	Pixel art
+	Pixelate	Pikselkan
+	Pixelate views	Pikselkan tampilan
+	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Piksel di dalam tepi tiap siluet tempat warna dibaca, agar latar anti-alias tidak mendarat di model.
+	Pixels kept clear inside each frame's edge	Piksel yang dibiarkan kosong di dalam tepi tiap bingkai
+	Pixels near the key colour are background.	Piksel yang dekat warna kunci adalah latar.
+	Pixels with alpha below 128 are background.	Piksel dengan alfa di bawah 128 adalah latar.
+	Place joints	Tempatkan sambungan
+	Placement turn	Putaran penempatan
+	Plane	Bidang
+	Planks	Papan
+	Plant	Tanaman
+	Plate length range in cells along the grain.	Rentang panjang pelat dalam sel sepanjang serat.
+	Plate slots	Slot pelat
+	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Slot pelat, beberapa nada kulit kayu; tiap pelat mengambil satu, sehingga nada berubah per pelat, bukan bergaris. Kosong berarti slot aktif.
+	Plate width range in cells around the wood, or across a flat plate such as a deck.	Rentang lebar pelat dalam sel mengelilingi kayu, atau melintang pelat datar seperti dek.
+	Plates in the band.	Pelat dalam pita.
+	Plates per ring from the centre out, such as 5 9.	Pelat per cincin dari pusat ke luar, misalnya 5 9.
+	Point	Titik
+	Point at selection	Titik di seleksi
+	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Titik: pusat atas seleksi. Kotak: kotak kolisi di atas seleksi. Konektor: ujung sambungan di pusat seleksi.
+	Points	Titik
+	Polygon	Poligon
+	Polyline	Garis poli
+	Pose	Pose
+	Position	Posisi
+	Power	Daya
+	Power-weighted NEE	NEE berbobot daya
+	Prefix	Prefiks
+	Preview failed	Pratinjau gagal
+	Preview failed.	Pratinjau gagal.
+	Preview light	Cahaya pratinjau
+	Preview the cells this changes before applying it	Pratinjau sel yang diubah ini sebelum menerapkannya
+	Preview variations before opening or inserting	Pratinjau variasi sebelum membuka atau menyisipkan
+	Prism	Prisma
+	Probabilistic	Probabilistik
+	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Kaca probabilistik membiaskan dan memantulkan menurut Fresnel; Absorpsi adalah sinar lurus berwarna.
+	Profile	Profil
+	Project	Proyeksikan
+	Protect	Lindungi
+	Pull the cells under the press along the drag, in the view plane	Tarik sel di bawah tekanan sepanjang seretan, di bidang tampilan
+	Push the surface in (dig) along the drag	Dorong permukaan ke dalam (gali) sepanjang seretan
+	Push the surface out along the drag	Dorong permukaan ke luar sepanjang seretan
+	Put every bone's pivot where its bound part meets its parent's part (MCP place_joints): the overlap, the contact faces, or the nearest band	Tempatkan pivot setiap tulang di tempat bagian terikatnya bertemu bagian induknya (MCP place_joints): tumpang tindih, sisi kontak, atau pita terdekat
+	Put the plane just past the far side, so the copy touches	Tempatkan bidang tepat melewati sisi jauh, agar salinan bersentuhan
+	Put the sheet and the measured crops into the Carve from views rows (front, left, top), which Fit to views shares.	Masukkan lembar dan potongan terukur ke baris Pahat dari tampilan (depan, kiri, atas), yang juga dipakai Paskan ke tampilan.
+	Pyramid	Piramida
+	Quality	Kualitas
+	Quit	Keluar
+	Quit Froxel	Keluar dari Froxel
+	RIS samples	Sampel RIS
+	Radial relief	Relief radial
+	Radii	Radius
+	Radius	Radius
+	Radius of the ball of neighbours counted around each cell; larger finds broader hollows.	Radius bola tetangga yang dihitung di sekitar tiap sel; lebih besar menemukan cekungan lebih lebar.
+	Ragged	Kasar
+	Raggedness	Kekasaran
+	Raise columns on object	Naikkan kolom pada objek
+	Raise columns on selection	Naikkan kolom pada seleksi
+	Random	Acak
+	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Perubahan acak kedalaman dan tempat tiap ceruk, dari Seed. 0 mempertahankannya teratur.
+	Random change of each brick's height	Perubahan acak tinggi tiap bata
+	Random seed	Seed acak
+	Random tilt of each brick, in degrees	Kemiringan acak tiap bata, dalam derajat
+	Range	Rentang
+	Reach	Jangkauan
+	Reach of the occlusion in cells beyond the four that touch a corner.	Jangkauan oklusi dalam sel di luar empat yang menyentuh sudut.
+	Recent	Terbaru
+	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Ceruk merata mengelilingi sumbu. Batang persegi bersisi s memiliki 4 (s - 1) sel permukaan sekeliling, jadi 2 (s - 1) alur berselang alur dan rusuk.
+	Recolor	Warnai ulang
+	Recolor to the active palette slot	Warnai ulang ke slot palet aktif
+	Recolour the surface instead of adding a layer on it.	Warnai ulang permukaan alih-alih menambah lapisan di atasnya.
+	Recover	Pulihkan
+	Recover unsaved work	Pulihkan pekerjaan yang belum disimpan
+	Rectangle	Persegi panjang
+	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Persegi panjang yang dibuang, seperti penunggang: x y width height per baris, dalam piksel gambar seperti Pangkas (MCP erase).
+	Redo	Ulangi
+	Reduce palette	Kurangi palet
+	Reference	Referensi
+	Reference…	Referensi…
+	Refresh	Segarkan
+	Regenerate	Buat ulang
+	Regions	Wilayah
+	Relief	Relief
+	Remove	Hapus
+	Remove a solid cell with at most this many solid neighbours; -1 never removes	Hapus sel padat dengan paling banyak sekian tetangga padat; -1 tidak pernah menghapus
+	Remove a solid cell with at most this many solid neighbours; -1 never removes.	Hapus sel padat dengan paling banyak sekian tetangga padat; -1 tidak pernah menghapus.
+	Remove all	Hapus semua
+	Remove at	Hapus di
+	Remove from favorites	Hapus dari favorit
+	Remove small	Hapus yang kecil
+	Remove small erases every part with fewer cells: floaters, foam bits.	Hapus yang kecil menghapus setiap bagian dengan sel lebih sedikit: serpihan melayang, busa.
+	Remove stack	Hapus tumpukan
+	Remove stray voxels	Hapus voxel liar
+	Remove the emptied object afterwards (a part named like it keeps it).	Hapus objek yang dikosongkan setelahnya (bagian bernama sama dengannya mempertahankannya).
+	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Hapus sel padat yang dicakup sapuan alih-alih mengisi: potongan miring sepanjang garis luar tertutup atau melengkung. Palet, Pola, Periode, Mode, dan Seed tidak berlaku.
+	Remove this marker (MCP remove_marker).	Hapus penanda ini (MCP remove_marker).
+	Render	Render
+	Render frame	Render bingkai
+	Replace	Ganti
+	Replace manifest	Ganti manifest
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Ganti menulis setiap sel; Kosong hanya menambah ke sel kosong; Warnai mewarnai ulang sel padat, untuk memproyeksikan tekstur ke bentuk.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Ganti menulis setiap sel; Kosong hanya menambah ke sel kosong; Warnai mewarnai ulang sel padat.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Ganti menulis setiap sel; Kosong hanya menambah ke sel kosong; Warnai mewarnai ulang sel padat; Irisan menghapus sel padat di luar campuran.
+	Replace, fill only empty cells, or paint solid ones	Ganti, isi hanya sel kosong, atau warnai yang padat
+	Reset	Atur ulang
+	Reset bone	Atur ulang tulang
+	Rest	Rest
+	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Rest adalah sudut tersimpan tempat bagian berada: digambar, disunting, dan diekspor dalam keadaan berputar, sel datar di grid-nya sendiri.
+	Rest pose	Pose rest
+	Restore the script's default parameters	Pulihkan parameter bawaan skrip
+	Review {0} notes	Tinjau {0} catatan
+	Ribs	Rusuk
+	Right	Kanan
+	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Seret kanan untuk mengorbit, gulir untuk zoom, seret kiri untuk menyunting dengan alat aktif. Mode Render menelusuri jalur cahaya adegan.
+	Rim	Tepian
+	Rim bias	Bias tepian
+	Rim width in cells along the surface at the dome's edge; 0 for none.	Lebar tepian dalam sel sepanjang permukaan di tepi kubah; 0 untuk tidak ada.
+	Ring length in cells.	Panjang cincin dalam sel.
+	Rings	Cincin
+	Rings along the length, stripes around it, or random cells.	Cincin sepanjang panjang, garis mengelilinginya, atau sel acak.
+	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Cincin memotong tiap cincin menjadi sektor, selang-seling antar cincin; Voronoi memberi tiap sel seed terdekat dari seed yang ditata dalam cincin, untuk pelat lebih bulat dan tak beraturan.
+	Roll	Gulir
+	Root	Akar
+	Rotate 90°	Putar 90°
+	Rotation	Rotasi
+	Roughness	Kekasaran
+	Round	Bulat
+	Round ends	Ujung bulat
+	Round joint pivots to cell corners, cell centres, or half cells	Bulatkan pivot sambungan ke sudut sel, pusat sel, atau setengah sel
+	Round weight	Bobot bulat
+	Rounded box	Kotak membulat
+	Rounded_box	Kotak_membulat
+	Rounding	Pembulatan
+	Roundness exponent	Eksponen kebulatan
+	Rounds	Putaran
+	Row spacing around the body, in cells	Jarak baris mengelilingi tubuh, dalam sel
+	Rows	Baris
+	Run	Jalankan
+	Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails.	Jalankan skrip. Semua yang ditulisnya adalah satu langkah urungkan, seperti MCP batch, dan dokumen tetap seperti semula bila skrip gagal.
+	Running {0}… {1} s	Menjalankan {0}… {1} dtk
+	Same seed, same boards.	Seed sama, papan sama.
+	Same seed, same break.	Seed sama, patahan sama.
+	Same seed, same clumps.	Seed sama, rumpun sama.
+	Same seed, same columns.	Seed sama, kolom sama.
+	Same seed, same growth.	Seed sama, pertumbuhan sama.
+	Same seed, same heap.	Seed sama, tumpukan sama.
+	Same seed, same joints.	Seed sama, sambungan sama.
+	Same seed, same plates.	Seed sama, pelat sama.
+	Same seed, same weathering.	Seed sama, pelapukan sama.
+	Samples	Sampel
+	Samples every pixel takes before it may stop	Sampel yang diambil setiap piksel sebelum boleh berhenti
+	Sampling seed: the same seed gives the same noise, frame after frame	Seed sampling: seed yang sama memberi derau yang sama, bingkai demi bingkai
+	Sapwood	Kayu gubal
+	Save	Simpan
+	Save As…	Simpan Sebagai…
+	Save Render	Simpan Render
+	Save a new model	Simpan model baru
+	Save changes to {0}?	Simpan perubahan pada {0}?
+	Save copy	Simpan salinan
+	Save model view…	Simpan tampilan model…
+	Save preview…	Simpan pratinjau…
+	Save render…	Simpan render…
+	Save the current document before recovering another copy.	Simpan dokumen saat ini sebelum memulihkan salinan lain.
+	Save the sheet with the selected metadata format	Simpan lembar dengan format metadata terpilih
+	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Simpan putaran ini sebagai Rest tulang, agar bagian mempertahankan sudutnya di file dan ekspor glTF (MCP set_bone restFromPose)
+	Save to My models	Simpan ke Model saya
+	Scale	Skala
+	Scale across the axis at the origin.	Skala melintang sumbu di titik asal.
+	Scale at the end of the length.	Skala di akhir panjang.
+	Scatter	Sebar
+	Scatter over object	Sebar di atas objek
+	Scatter over selection	Sebar di atas seleksi
+	Scene	Adegan
+	Script	Skrip
+	Sculpt	Pahat
+	Seam	Kampuh
+	Seam size	Ukuran kampuh
+	Seam: degrees around the boundary between two views where they blend; 0 is a hard seam.	Kampuh: derajat di sekitar batas antara dua tampilan tempat keduanya bercampur; 0 kampuh keras.
+	Seams	Kampuh
+	Search models or categories	Cari model atau kategori
+	Second slot	Slot kedua
+	Section across a recess: u round-bottomed, v straight sides, flat a flat floor with sloped sides.	Penampang melintang ceruk: u dasar bulat, v sisi lurus, datar lantai datar dengan sisi miring.
+	Section across the path, in cells	Penampang melintang jalur, dalam sel
+	Section up from the path, in cells	Penampang ke atas dari jalur, dalam sel
+	Sectors	Sektor
+	Seed	Seed
+	Seed at selection	Seed di seleksi
+	Seed color	Warna seed
+	Seed of the noise or branching	Seed derau atau percabangan
+	Seed of the outline noise and the random pattern.	Seed derau garis luar dan pola acak.
+	Seed of the random pattern	Seed pola acak
+	Seed of the random pattern.	Seed pola acak.
+	Select a bone to pose it.	Pilih tulang untuk mengatur pose-nya.
+	Select connected cells.	Pilih sel yang tersambung.
+	Select the object and pick the voxels this is about	Pilih objek dan pilih voxel yang dimaksud
+	Select the preview to rotate	Pilih pratinjau untuk diputar
+	Select voxels by color	Pilih voxel menurut warna
+	Selection	Seleksi
+	Semantic	Semantik
+	Set	Atur
+	Set Bevel in the Export section to preview it here, in the edit view.	Atur Bevel di bagian Ekspor untuk mempratinjaunya di sini, di tampilan sunting.
+	Shade	Bayangan
+	Shade cavities on object	Bayangi rongga pada objek
+	Shade cavities on selection	Bayangi rongga pada seleksi
+	Shades	Nuansa
+	Shape	Bentuk
+	Shape adds and removes cells along the view rays (excess rays cleared, missing ones filled, rough cells tidied); Colour gives every cell a view sees the slot nearest the sheet's colours.	Bentuk menambah dan membuang sel sepanjang sinar tampilan (sinar berlebih dikosongkan, yang kurang diisi, sel kasar dirapikan); Warna memberi setiap sel yang dilihat tampilan slot terdekat dengan warna lembar.
+	Shape at selection	Bentuk di seleksi
+	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Bentuk: kosongkan sinar berlebih dan tambah satu sel pada sinar yang kurang (menyentuh badan, di dalam setiap tampilan lain), dipertahankan hanya bila tampilan lebih sepakat. Warna: setiap sel permukaan mengambil slot yang disepakati tampilan yang melihatnya, dibobot menurut seberapa lurus menghadapnya, dihaluskan menjadi petak. Pahat: sel di tepi yang diwarnai berbeda oleh dua tampilan dibuang bila keduanya masih bertemu badan di belakangnya dan lebih sepakat.
+	Shapes	Bentuk
+	Shard	Pecahan
+	Share of boards with a knot along the middle, with Dark.	Porsi papan dengan mata kayu di tengah, dengan Gelap.
+	Share of boards with a nail near each end, with Dark.	Porsi papan dengan paku dekat tiap ujung, dengan Gelap.
+	Share of cushion edges over a drop that a drape hangs from.	Porsi tepi bantalan di atas jatuhan tempat juntaian menggantung.
+	Share of free cells that grow	Porsi sel bebas yang tumbuh
+	Share of light that passes through the glass; the rest is its diffuse surface	Porsi cahaya yang menembus kaca; sisanya permukaan difusnya
+	Share of piece boundaries that crack.	Porsi batas potongan yang retak.
+	Share of plates with a crack part way across.	Porsi pelat dengan retakan sebagian.
+	Share of the dome's radius the central plate spans; 0 for none.	Porsi radius kubah yang direntang pelat tengah; 0 untuk tidak ada.
+	Share of the exposed cells the noise recolours.	Porsi sel terbuka yang diwarnai ulang derau.
+	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Porsi radius yang direntang pita luar, dan pelatnya (0 satu pita utuh).
+	Share of top edge cells a strand starts from.	Porsi sel tepi atas tempat untai bermula.
+	Share of top edges a curtain runs down from.	Porsi tepi atas tempat tirai menjulur turun.
+	Sharpness	Ketajaman
+	Sharpness: the power of the facing weight; higher is closer to Nearest.	Ketajaman: pangkat bobot hadap; lebih tinggi lebih dekat ke Terdekat.
+	Sheet	Lembar
+	Sheet of files…	Lembar file…
+	Sheet of variants…	Lembar varian…
+	Shell	Cangkang
+	Shell plates	Pelat cangkang
+	Shell thickness in cells; 0 is solid	Ketebalan cangkang dalam sel; 0 berarti padat
+	Shortest and longest brick, in cells	Bata terpendek dan terpanjang, dalam sel
+	Show	Tampilkan
+	Show All	Tampilkan Semua
+	Show the tree	Tampilkan pohon
+	Shuffles the order rays are visited in; the same seed gives the same result.	Mengacak urutan sinar dikunjungi; seed yang sama memberi hasil yang sama.
+	Side	Samping
+	Sides	Sisi
+	Sides of the prism's polygon	Sisi poligon prisma
+	Size	Ukuran
+	Size: cells along the longest axis. Voxel: metres per cell, so the mesh keeps its real size (0.08 for 0.08 m voxels). Scale: cells per file unit.	Ukuran: sel sepanjang sumbu terpanjang. Voxel: meter per sel, agar mesh mempertahankan ukuran aslinya (0.08 untuk voxel 0.08 m). Skala: sel per unit file.
+	Skin	Kulit
+	Sky	Langit
+	Sky intensity.	Intensitas langit.
+	Slope	Kemiringan
+	Slot	Slot
+	Slot at the noise peak	Slot di puncak derau
+	Slot just above the threshold	Slot tepat di atas ambang
+	Slot of the columns, usually the stone. 0 is the active slot.	Slot kolom, biasanya batu. 0 berarti slot aktif.
+	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Slot bagian dalam gelap yang terlihat di celah antar rumpun. 0 berarti palet pertama.
+	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Slot garis antar ceruk (rusuk kubah, fillet kolom), lebarnya untuk gore, dan sel untuk menaikkannya. Slot 0 membiarkannya.
+	Slots	Slot
+	Slots both passes leave alone, such as the eyes.	Slot yang dibiarkan kedua lintasan, seperti mata.
+	Slots laid out by the pattern; empty is the active slot.	Slot yang ditata oleh pola; kosong berarti slot aktif.
+	Slots never written even if they are crown slots. Any slot outside Palettes, Core, and From (the wood) is kept already.	Slot yang tidak pernah ditulis meski slot tajuk. Slot apa pun di luar Palet, Inti, dan Dari (kayu) sudah dipertahankan.
+	Slots of the existing crown, the leaves.	Slot tajuk yang ada, daunnya.
+	Slots or #rrggbb colours to snap to, such as 3 4 #e8822a.	Slot atau warna #rrggbb untuk dijepret, misalnya 3 4 #e8822a.
+	Slots per kind, such as 3 4 5: each plate picks one by Seed. Empty ring slots paint the active slot; empty central and band take the ring's, an empty rim the band's.	Slot per jenis, misalnya 3 4 5: setiap pelat memilih satu menurut Seed. Slot cincin kosong mewarnai slot aktif; tengah dan pita kosong mengambil milik cincin, tepian kosong milik pita.
+	Slots that may be repainted, such as 3 4. Empty is every slot.	Slot yang boleh diwarnai ulang, misalnya 3 4. Kosong berarti semua slot.
+	Slots that may be repainted, such as 3 4; other cells keep theirs. Empty is every slot.	Slot yang boleh diwarnai ulang, misalnya 3 4; sel lain mempertahankan miliknya. Kosong berarti semua slot.
+	Slots that may change, such as 3 4; others keep theirs. Empty is every slot.	Slot yang boleh berubah, misalnya 3 4; yang lain mempertahankan miliknya. Kosong berarti semua slot.
+	Slots the skin never covers	Slot yang tidak pernah ditutupi kulit
+	Slots to ignore, such as moss, vines, and rope.	Slot yang diabaikan, seperti lumut, sulur, dan tali.
+	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Slot yang selnya tidak pernah dihapus atau diwarnai ulang, seperti mata yang dipasang manual 9 10.
+	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Slot yang selnya tidak pernah dihapus atau diwarnai ulang oleh pemasangan, seperti mata yang dipasang manual 9 10. Mereka tetap menutupi dan menyembunyikan.
+	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Warna kecil yang khas (mata, mulut) mendapat slot sendiri alih-alih melebur ke kluster besar.
+	Small distinct colours (eyes, a mouth) keep a slot of their own.	Warna kecil yang khas (mata, mulut) mempertahankan slot sendiri.
+	Smooth	Haluskan
+	Smooth edges	Tepi halus
+	Smooth follows a curve through the points, as a smooth tube does.	Halus mengikuti kurva melalui titik-titik, seperti tabung halus.
+	Smooth k	Halus k
+	Smooth object	Haluskan objek
+	Smooth passes a closed curve through the points; off joins them with straight runs.	Halus melewatkan kurva tertutup melalui titik-titik; mati menyambungnya dengan ruas lurus.
+	Smooth passes a curve through the points; off joins them straight.	Halus melewatkan kurva melalui titik-titik; mati menyambungnya lurus.
+	Smooth passes a curve through the points; off joins them with straight runs.	Halus melewatkan kurva melalui titik-titik; mati menyambungnya dengan ruas lurus.
+	Smooth passes over the hull.	Lintasan penghalusan atas hull.
+	Smooth selection	Haluskan seleksi
+	Smooth weight	Bobot halus
+	Snap	Jepret
+	Snapshot check	Pemeriksaan snapshot
+	Soft	Lembut
+	Solid	Padat
+	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Sel padat yang diwarnai di bawah permukaan terlihat sepanjang tiap sinar; 1 berarti hanya permukaan.
+	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Padat mengisi semua yang tidak terjangkau banjiran dari batas kotak, sehingga mesh berongga atau berdinding ganda menjadi padat; mesh terbuka (lubang, kampuh, bawah terbuka) lebih dulu ditutup bukaannya di tepiannya. Paritas adalah cara lama voting paritas sinar sepanjang X, Y, dan Z. Cangkang hanya menulis sel yang disentuh permukaan.
+	Source	Sumber
+	Spacing	Jarak
+	Splinter length [min, max] in cells, 1..=64.	Panjang serpihan [min, max] dalam sel, 1..=64.
+	Splinter radius at its base.	Radius serpihan di pangkalnya.
+	Splinters	Serpihan
+	Split	Pisah
+	Split object	Pisah objek
+	Split parts	Pisah bagian
+	Sprite Studio	Sprite Studio
+	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: gambar model dari 4, 8, atau 16 arah ke sprite sheet
+	Sprite Studio…	Sprite Studio…
+	Sprites	Sprite
+	Square	Persegi
+	Stack on	Tumpuk di
+	Stagger	Selang-seling
+	Start	Mulai
+	Starter	Pemula
+	Statistics	Statistik
+	Step	Langkah
+	Steps	Langkah
+	Stochastic Sampling GI	GI Sampling Stokastik
+	Stone width range in cells: column width, block length, or crack piece size.	Rentang lebar batu dalam sel: lebar kolom, panjang blok, atau ukuran pecahan retakan.
+	Stop each pixel once its noise is under the threshold	Hentikan tiap piksel setelah deraunya di bawah ambang
+	Stops early when a pass changes nothing	Berhenti lebih awal bila satu lintasan tidak mengubah apa pun
+	Store a linear COLOR_0 on each vertex instead of the palette texture.	Simpan COLOR_0 linear pada setiap verteks alih-alih tekstur palet.
+	Straight	Lurus
+	Straight spans between the points instead of a smooth curve	Ruas lurus antar titik alih-alih kurva halus
+	Strand	Untai
+	Strand length range in cells.	Rentang panjang untai dalam sel.
+	Strand {0}	Untai {0}
+	Strand {0} of {1}	Untai {0} dari {1}
+	Strands	Untai
+	Strength	Kekuatan
+	Strength of the baked ambient light.	Kekuatan cahaya ambien yang di-bake.
+	Strength of the baked sun.	Kekuatan matahari yang di-bake.
+	Stripes	Garis
+	Stripes around the tube	Garis mengelilingi tabung
+	Stroke	Goresan
+	Style	Gaya
+	Sun	Matahari
+	Sun colour	Warna matahari
+	Sun direction round up in degrees	Arah matahari di sekitar atas dalam derajat
+	Sun disc size in degrees	Ukuran cakram matahari dalam derajat
+	Sun energy	Energi matahari
+	Sun from Light	Matahari dari Cahaya
+	Sun height above the horizon in degrees	Tinggi matahari di atas cakrawala dalam derajat
+	Sun intensity.	Intensitas matahari.
+	Sun softness	Kelembutan matahari
+	Surface roughness; 0 is a mirror	Kekasaran permukaan; 0 berarti cermin
+	Surface stroke	Goresan permukaan
+	Sway	Ayun
+	Sway and bob of palette slots with motion, in the edit view only	Ayun dan naik-turun slot palet dengan gerakan, hanya di tampilan sunting
+	Sweep	Sapuan
+	Sweeps	Sapuan
+	Symmetric	Simetris
+	Symmetry	Simetri
+	System Language	Bahasa Sistem
+	TEXCOORD_0 steps for a face-by-face twinkle shader	Langkah TEXCOORD_0 untuk shader kerlip per sisi
+	Take	Ambil
+	Take the sun and ambient light of a lighting preset, such as old_pond.	Ambil matahari dan cahaya ambien dari preset pencahayaan, seperti old_pond.
+	Tap a voxel, or tap here to cancel	Ketuk voxel, atau ketuk di sini untuk membatalkan
+	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Ketuk: mati, Cepat, Tinggi (kualitas Open Image Denoise); Cepat memakan sekitar setengah waktu
+	Taper	Runcing
+	Target	Target
+	Temporal smooth	Penghalusan temporal
+	Texture	Tekstur
+	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstur: tekstur warna dasar dikali faktornya dikali warna verteks, pada titik permukaan terdekat. Verteks: hanya warna verteks.
+	That name is taken. Choose another name.	Nama itu sudah dipakai. Pilih nama lain.
+	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Build Mac App Store berjalan dalam sandbox: alat MCP hanya menjangkau file yang Anda buka atau simpan di sini dan folder yang Anda beri akses. Folder yang diberi akses tetap demikian setelah diluncurkan ulang.
+	The PNG of this view. Several views can be crops of one sheet.	PNG tampilan ini. Beberapa tampilan dapat berupa potongan dari satu lembar.
+	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG untuk diwarnaikan: pola, atau potongan lembar turnaround. Piksel latar membiarkan permukaan.
+	The active palette slot	Slot palet aktif
+	The axis across it, the two other coordinates in x, y, z order. Off: the middle of the solid.	Sumbu yang melintanginya, dua koordinat lain dalam urutan x, y, z. Mati: tengah benda padat.
+	The axis the bend, taper, or twist runs along.	Sumbu tempat tekukan, runcing, atau puntiran berjalan.
+	The axis the recesses repeat round.	Sumbu tempat ceruk berulang mengelilinginya.
+	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Kotak x y z dalam sel; 0 mengikuti proporsi tampilan, jadi 0 20 0 adalah makhluk sepanjang 20 sel.
+	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Kotak x y z dalam sel; setiap tampilan direntangkan ke sana. Kosong mengambil tampilan pada Sel / px.
+	The brush's shape	Bentuk kuas
+	The centre of the part to scale, in local cells. With a selection, its centre is used.	Pusat bagian yang diskalakan, dalam sel lokal. Dengan seleksi, pusatnya yang dipakai.
+	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Garis luar denah tertutup dalam sel lokal, satu titik per baris: x y. Setiap sel padat di luar permukaan dibuang, seperti sisi lambung yang menyempit ke lunasnya.
+	The concept PNG: a turnaround sheet or one view.	PNG konsep: lembar turnaround atau satu tampilan.
+	The convex outline of the selected cells in the plane, and their depth range.	Garis luar cembung sel terpilih di bidang, dan rentang kedalamannya.
+	The cube side in cells.	Sisi kubus dalam sel.
+	The end the point or crown is at	Ujung tempat titik atau mahkota berada
+	The ends of the axis left without a cap	Ujung sumbu yang dibiarkan tanpa tutup
+	The face's outward direction. The face is found in the cells, so a swept, curved wall works.	Arah luar sisi. Sisi dicari di dalam sel, jadi dinding sapuan yang melengkung pun bisa.
+	The fast lit raster of the viewport, from this camera angle	Raster cepat berpencahayaan dari viewport, dari sudut kamera ini
+	The first column's yaw; −90 is face-on for a model facing −Y	Yaw kolom pertama; −90 tampak depan untuk model yang menghadap −Y
+	The flow the rows run along	Aliran tempat baris berjalan
+	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera gameplay: milik frog-world, ortografis, yaw -135, pitch 32, kecuali Preset kamera… atau camera_presets.json pengguna mendefinisikan ulang game; diputar oleh Putaran penempatan (MCP set_view dan preview preset game)
+	The image's rectangle in pixels: x y width height. Empty is the whole image.	Persegi panjang gambar dalam piksel: x y width height. Kosong berarti seluruh gambar.
+	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Bingkai terbesar mengisi bingkainya dikurangi padding; mati, piksel per voxel tetap
+	The leaves' slot	Slot daun
+	The length of a tooth along a step, in cells.	Panjang satu gigi sepanjang undakan, dalam sel.
+	The map's range spans the box along the view.	Rentang peta membentang di kotak sepanjang tampilan.
+	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Nama penanda, misalnya ledge_top_4m; penanda bernama sama diganti. Node glTF mengambilnya.
+	The most the surface moves, in cells	Pergeseran permukaan terbesar, dalam sel
+	The most the surface moves, in cells.	Pergeseran permukaan terbesar, dalam sel.
+	The needles' slot	Slot jarum
+	The outline's plane; it is extruded along the other axis	Bidang garis luar; diekstrusi sepanjang sumbu lainnya
+	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Gambar untuk dipasang di permukaan: mata, mulut, tanda. Piksel latar membiarkan permukaan.
+	The plane's cell edge on this axis	Tepi sel bidang pada sumbu ini
+	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Koordinat bidang sepanjang sumbu dalam sel; kosong berarti tengah batas objek.
+	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Koordinat bidang sepanjang sumbu dalam sel lokal, kelipatan 0.5; kosong berarti tengah batas objek.
+	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Titik kotak mesh yang ditempatkan di Posisi: sudut bawah, pusat, atau pusat dasar.
+	The preview is still loading.	Pratinjau masih dimuat.
+	The preview pose as it is in the editor	Pose pratinjau seperti di editor
+	The same seed gives the same voxels	Seed yang sama memberi voxel yang sama
+	The scene changed since this check. Check again.	Adegan berubah sejak pemeriksaan ini. Periksa lagi.
+	The seam slot, or Groove to cut the seams Seam depth cells deep.	Slot kampuh, atau Alur untuk memotong kampuh sedalam Kedalaman kampuh sel.
+	The selection's centre.	Pusat seleksi.
+	The shape generated inside the box	Bentuk yang dibuat di dalam kotak
+	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Bentuk yang tertera di kotak seleksi. Objek aktif mempertahankan selnya di dalamnya, apa adanya, dan kehilangan sisanya.
+	The shape's long axis	Sumbu panjang bentuk
+	The share of a cube's cells that makes it solid.	Porsi sel kubus yang membuatnya padat.
+	The share of teeth flipped from the alternating pattern.	Porsi gigi yang dibalik dari pola berselang.
+	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Sisi asal gambar memandang, untuk model yang menghadap −Y: Atas melihat ke bawah dengan bawah gambar ke −Y; Kiri (samping) melihat dari +X dengan depan model di kiri gambar.
+	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Sisi asal tampilan memandang, untuk model yang menghadap −Y: Kiri (samping) melihat dari +X dengan depan model di kiri gambar.
+	The skin's palette slot; 0 is the active slot.	Slot palet kulit; 0 berarti slot aktif.
+	The skin's thickness inward from the surface, in cells.	Ketebalan kulit ke dalam dari permukaan, dalam sel.
+	The slot foliage grows from	Slot tempat dedaunan tumbuh
+	The slot's material in Render mode and the tracers	Material slot di mode Render dan tracer
+	The slots colours quantise into, such as 3 4 7.	Slot tempat warna dikuantisasi, misalnya 3 4 7.
+	The sprite build stopped unexpectedly.	Pembuatan sprite berhenti tanpa diduga.
+	The sun disc's half angle in degrees; 0 is a hard shadow.	Setengah sudut cakram matahari dalam derajat; 0 bayangan keras.
+	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleransi: tidak ada kotak yang memuat blok kosong selebar ini di setiap sumbu, sehingga palka, pintu palka, atau lubang setidaknya selebar ini tetap terbuka. Lebih besar berarti lebih sedikit kotak dan lebih banyak volume kosong yang terisi; 1 tidak mengisi apa pun.
+	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lapisan atas papan. Mati: puncak kotak seleksi, atau objek.
+	The view changed. A new frame starts once it holds still.	Tampilan berubah. Bingkai baru dimulai setelah diam.
+	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Persegi panjang tampilan dalam konsep, dalam piksel: x y width height. Kosong berarti seluruh gambar.
+	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Persegi panjang tampilan dalam gambar, dalam piksel: x y width height. Kosong berarti seluruh gambar.
+	The way the boards run.	Arah papan berjalan.
+	The way the cells curl, across the axis.	Arah sel melengkung, melintang sumbu.
+	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Arah serat: sumbu melalui tengah kayu, atau titik tabung atau sapuan yang membuatnya, agar pelat mengikuti tekukannya.
+	The way the joining end faces.	Arah hadap ujung sambungan.
+	The way the wedge's slope climbs	Arah kemiringan baji naik
+	The window's active tool	Alat aktif jendela
+	The wood's path in local cells, one point per line: x y z (a tube's radius or a sweep's twist and scale after them are ignored).	Jalur kayu dalam sel lokal, satu titik per baris: x y z (radius tabung atau puntiran dan skala sapuan setelahnya diabaikan).
+	Thicken (above 0) or thin (below 0) the whole blended form, in cells.	Pertebal (di atas 0) atau pertipis (di bawah 0) seluruh bentuk campuran, dalam sel.
+	Thickness	Ketebalan
+	Thickness over width; 1 is round	Ketebalan terhadap lebar; 1 berarti bulat
+	Thin	Tipis
+	Thinner parts keep their cells	Bagian lebih tipis mempertahankan selnya
+	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Froxel ini dibangun tanpa fitur clip (cargo build --release --features clip-metal).
+	This model has no parameters.	Model ini tidak memiliki parameter.
+	This model has no script.	Model ini tidak memiliki skrip.
+	This object carries a script. It runs when you regenerate.	Objek ini membawa skrip. Skrip berjalan saat Anda membuat ulang.
+	Threshold	Ambang
+	Through the solid	Menembus benda padat
+	Tiers	Tingkatan
+	Tiers of needles	Tingkatan jarum
+	Tilt	Miring
+	Time	Waktu
+	Tip slot	Slot ujung
+	To	Ke
+	To bones	Ke tulang
+	Tolerance	Toleransi
+	Tolerance: RGB distance from the key colour that still counts as background.	Toleransi: jarak RGB dari warna kunci yang masih dihitung sebagai latar.
+	Tolerance: cells in front of a depth surface that stay.	Toleransi: sel di depan permukaan kedalaman yang tetap ada.
+	Tone the floor cells in the middle of each recess. Slot 0 makes a darker shade of each cell's own slot.	Warnai sel lantai di tengah tiap ceruk. Slot 0 membuat nuansa lebih gelap dari slot sel itu sendiri.
+	Tone the slope cells by the ridges. Slot 0 makes a lighter shade of each cell's own slot.	Warnai sel lereng menurut rusuk. Slot 0 membuat nuansa lebih terang dari slot sel itu sendiri.
+	Tool	Alat
+	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Alat menyunting bagian yang diberi pose di tempat ia digambar; selnya tetap di grid-nya sendiri.
+	Top	Atas
+	Torus	Torus
+	Touching	Bersentuhan
+	Toward	Ke arah
+	Trace a new frame of the view as it is now, without waiting for it to hold still	Telusuri bingkai baru tampilan seperti sekarang, tanpa menunggu diam
+	Transparency	Transparansi
+	Transparent	Transparan
+	Transparent pixels if the crop has any, else the commonest colour of the image border.	Piksel transparan bila potongan memilikinya, selain itu warna paling umum di tepi gambar.
+	Tree	Pohon
+	Trim	Pangkas
+	Trim object	Pangkas objek
+	Trim selection	Pangkas seleksi
+	Trunk	Batang
+	Trunk thickness	Ketebalan batang
+	Tube	Tabung
+	Tube radius in cells; 0.5 is one cell thick	Radius tabung dalam sel; 0.5 berarti setebal satu sel
+	Tube thickness as a share of the radius	Ketebalan tabung sebagai porsi radius
+	Turn	Putar
+	Turn 90°	Putar 90°
+	Turn bricks toward the surface	Putar bata ke arah permukaan
+	Turns	Putaran
+	Turns along the axis	Putaran sepanjang sumbu
+	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Memutar pola, dalam derajat: untuk alur porsi panjang garis luar, untuk gore sebuah sudut. 0 menaruh punggung atau rusuk di 0.
+	Twist	Puntir
+	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Ketik #rrggbb atau #rrggbbaa lalu tekan Return: MCP set_palette color pada slot aktif.
+	U	U
+	Undo	Urungkan
+	Untitled	Tanpa judul
+	Up	Atas
+	Up from the path.	Ke atas dari jalur.
+	Upright	Tegak
+	Use active palette slot	Gunakan slot palet aktif
+	Use color	Gunakan warna
+	Use crops	Gunakan potongan
+	Use the top colour for the whole background	Gunakan warna atas untuk seluruh latar
+	Use this view. Carve needs 2 or 3, or 1 with a depth map.	Gunakan tampilan ini. Pahat membutuhkan 2 atau 3, atau 1 dengan peta kedalaman.
+	Used	Terpakai
+	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Terpakai: slot yang sudah dipakai objek. Baru: hingga N warna baru yang dikluster dari warna lembar, di slot bebas, dengan mata dan mulut tetap tersendiri. Slot: slot yang tercantum.
+	Uses the views, crops, and background of Carve from views.	Memakai tampilan, potongan, dan latar dari Pahat dari tampilan.
+	V	V
+	Variation	Variasi
+	Vertex	Verteks
+	Vertex colors	Warna verteks
+	View	Tampilan
+	Viewport	Viewport
+	Viewport is the window's camera now; Game is the gameplay preset, with the Camera section's Camera presets… and Placement turn; Front, Left, and Top are orthographic views like a turnaround sheet.	Viewport kini kamera jendela; Game adalah preset gameplay, dengan Preset kamera… dan Putaran penempatan dari bagian Kamera; Depan, Kiri, dan Atas adalah tampilan ortografis seperti lembar turnaround.
+	Viewport light	Cahaya viewport
+	Views	Tampilan
+	Vine slots from the anchor to the tip; give them rising sway in Material. Empty is the active slot.	Slot sulur dari jangkar ke ujung; beri ayunan yang meningkat di Material. Kosong berarti slot aktif.
+	Vines	Sulur
+	Volume	Volume
+	Voronoi	Voronoi
+	Voxel	Voxel
+	Voxel size	Ukuran voxel
+	Voxels	Voxel
+	Wait for the sheet to finish	Tunggu lembar selesai
+	Wall	Dinding
+	Weather	Pelapukan
+	Weather object	Lapukkan objek
+	Weather selection	Lapukkan seleksi
+	Wedge	Baji
+	Weight and superellipse exponent of the rounding prior. Three axis views cannot see a round head's diagonal corners; cells outside the superellipse inscribed in each cross-section (or outside the Reference) go wherever no silhouette needs them. Weight 0 keeps the box-like hull; exponent 2 is an ellipse, larger is squarer.	Bobot dan eksponen superelips dari prior pembulatan. Tiga tampilan sumbu tidak dapat melihat sudut diagonal kepala bulat; sel di luar superelips yang tertera di tiap penampang (atau di luar Referensi) dibuang di mana pun tidak dibutuhkan siluet. Bobot 0 mempertahankan hull seperti kotak; eksponen 2 adalah elips, lebih besar lebih persegi.
+	Weight of the neighbours against the views' vote: higher merges colour patches more and drops specks.	Bobot tetangga terhadap suara tampilan: lebih tinggi lebih menggabungkan petak warna dan membuang bintik.
+	Weights	Bobot
+	What the camera sees where it hits no cell; the sky still lights the model	Yang dilihat kamera di tempat tidak mengenai sel; langit tetap menerangi model
+	Where along the axis it starts, in local cells. Off: the cells' lowest.	Tempat mulai sepanjang sumbu, dalam sel lokal. Mati: sel terendah.
+	Where aoStrength goes.	Tempat aoStrength diterapkan.
+	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Tempat jangkar mendarat, dalam sel objek aktif; dengan Objek baru, posisi dunia objek baru.
+	Where the pixelated views are written, side by side, 8 pixels a cell.	Tempat tampilan yang dipikselkan ditulis, berdampingan, 8 piksel per sel.
+	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Sisi mana tempatnya tumbuh. Bawah mengambil sisi bawah, seperti sisi bawah gelap tajuk pohon.
+	Which neighbours join cells into one part: faces (6), faces and edges (18), or faces, edges, and corners (26).	Tetangga mana yang menyambung sel menjadi satu bagian: sisi (6), sisi dan tepi (18), atau sisi, tepi, dan sudut (26).
+	Which pixels of every view are background.	Piksel mana dari setiap tampilan yang merupakan latar.
+	Which pixels of the concept are background.	Piksel mana dari konsep yang merupakan latar.
+	Which pixels of the image are background.	Piksel mana dari gambar yang merupakan latar.
+	Which pixels of the image are background. Alpha on an opaque image paints every pixel.	Piksel mana dari gambar yang merupakan latar. Alfa pada gambar buram mewarnai setiap piksel.
+	Which pixels of the sheet are background.	Piksel mana dari lembar yang merupakan latar.
+	Which views of Carve from views (in their row order) recolour cells; a view turned off here still shapes the object. Turn the side view off when its features would land beside the front view's (a face's eyes).	Tampilan mana dari Pahat dari tampilan (dalam urutan barisnya) yang mewarnai ulang sel; tampilan yang dimatikan di sini tetap membentuk objek. Matikan tampilan samping bila fiturnya akan mendarat di samping fitur tampilan depan (mata di wajah).
+	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Tampilan mana dari Pahat dari tampilan (dalam urutan barisnya) yang memberi suara warna; tampilan yang dimatikan di sini tetap membentuk objek.
+	Whole multiplier of the emission	Pengali keseluruhan emisi
+	Whole object	Seluruh objek
+	Width	Lebar
+	Width across the surface in cells; 1 is a one-cell line.	Lebar melintang permukaan dalam sel; 1 berarti garis satu sel.
+	Width in cells and depth into the solid.	Lebar dalam sel dan kedalaman ke dalam benda padat.
+	Wildness	Keliaran
+	Wind the helix clockwise	Lilit heliks searah jarum jam
+	Wire thickness as a share of the box	Ketebalan kawat sebagai porsi kotak
+	With	Dengan
+	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Dengan Terdekat: dither batas antara dua slot sepanjang sekian sel; 0 mempertahankannya tajam.
+	With masses: how many cells deeper the grooves between lobes go.	Dengan massa: seberapa dalam (dalam sel) alur antar lobus.
+	Without pairs: the darker and lighter shade as factors of the slot's colour.	Tanpa pasangan: nuansa lebih gelap dan lebih terang sebagai faktor warna slot.
+	World	Dunia
+	World cells	Sel dunia
+	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Tulis lagi setiap sel goresan melintasi bidang, sehingga satu goresan menyunting kedua sisi (MCP mirror pada set_voxels dan isian). Bidangnya adalah pusat objek aktif kecuali Di memberikannya.
+	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Tulis dua jumlah segitiga di sudut Simpan pratinjau dan tiap ubin lembar kontak: mesh tak tergabung yang digambar pratinjau, dan yang ditulis File > Ekspor dengan opsi panel Ekspor (gabung, atlas warna). Baris status juga memberi keduanya (MCP preview countsLabel dan export)
+	Written with Vertex colors only	Ditulis hanya dengan Warna verteks
+	X	X
+	Xy	Xy
+	Xz	Xz
+	Y	Y
+	Your files	File Anda
+	Yz	Yz
+	Z	Z
+	Z bands	Pita Z
+	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Bidang Z untuk potongan horizontal alih-alih Lapisan, menaik, misalnya 0 3 8 12. Taruh satu di setiap dek dan lantai jalan.
+	Z up	Z atas
+	active slot	slot aktif
+	all slots	semua slot
+	amount	jumlah
+	and {0} more	dan {0} lainnya
+	at	di
+	auto	otomatis
+	band	pita
+	bone	tulang
+	bones	tulang
+	both	keduanya
+	box	kotak
+	box {0}..{1} {2}..{3} {4}..{5}	kotak {0}..{1} {2}..{3} {4}..{5}
+	bridge {0}	jembatan {0}
+	central	tengah
+	centre	pusat
+	concept.png	concept.png
+	connector	konektor
+	connector {0} {1} {2} → {3} {4} {5}	konektor {0} {1} {2} → {3} {4} {5}
+	count	jumlah
+	crop x y w h	potong x y w h
+	depth.png (optional)	depth.png (opsional)
+	detail.png (optional)	detail.png (opsional)
+	direction	arah
+	e.g. 11, 12	mis. 11, 12
+	edge filter	filter tepi
+	edge filter: Open Image Denoise was not found	filter tepi: Open Image Denoise tidak ditemukan
+	empty	kosong
+	every slot	semua slot
+	eye.png	eye.png
+	fill at	isi di
+	first yaw	yaw pertama
+	flat	datar
+	flutes	alur
+	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	alur: lekukan sepanjang sisi kolom, vas, atau tong, berjarak sepanjang garis luarnya. gore: segmen kubah yang cekung di antara rusuk meridian yang menonjol.
+	from	dari
+	from the cells	dari sel
+	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma otomatis: eksponen yang kalibrasinya paling cocok dengan kontur siluet.
+	gores	gore
+	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	key	kunci
+	keys	kunci
+	leaf slots	slot daun
+	make shades	buat nuansa
+	mask.png	mask.png
+	mesh.glb	mesh.glb
+	no noise	tanpa derau
+	no reference	tanpa referensi
+	none	tidak ada
+	object's slots	slot objek
+	object_collider	object_collider
+	off	mati
+	origin	titik asal
+	padding	padding
+	passes	lintasan
+	pattern.png	pattern.png
+	pitch	pitch
+	pixelated.png	pixelated.png
+	point	titik
+	point {0} {1} {2}	titik {0} {1} {2}
+	quantize	kuantisasi
+	remove at	hapus di
+	rim	tepian
+	ring: active	cincin: aktif
+	round	bulat
+	sRGB distance under which a colour reuses an existing slot.	Jarak sRGB yang di bawahnya suatu warna memakai ulang slot yang ada.
+	scale	skala
+	script	skrip
+	seed	seed
+	seed 	seed 
+	size	ukuran
+	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot gelap [terang] per slot, dipisahkan titik koma; slot tanpa pasangan tetap. Kosong membuat nuansa dari warna tiap slot sendiri di slot palet bebas.
+	square	persegi
+	taper	runcing
+	texture	tekstur
+	to	ke
+	u v pairs separated by semicolons.	Pasangan u v dipisahkan titik koma.
+	use Layer	pakai Lapisan
+	vertex	verteks
+	view colours	warna tampilan
+	view.png	view.png
+	views.png	views.png
+	whole rectangle	seluruh persegi panjang
+	x takes the values 0, 1/steps .. 1	x mengambil nilai 0, 1/steps .. 1
+	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z di dekat permukaan, dalam sel lokal objek aktif (atau sel dunia dengan Dunia): decal berpusat pada sel permukaan terdekat.
+	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: arah atas gambar, dipasang ke permukaan di titik. 0 0 1 membuat wajah tetap tegak.
+	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, satu kotak per baris
+	yz	yz
+	{0} bricks	{0} bata
+	{0} points placed	{0} titik ditempatkan
+	{0} strands, {1} boxes	{0} untai, {1} kotak
+	{0} voxels	{0} voxel
+	{0} voxels · {1} objects	{0} voxel · {1} objek
+	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} bingkai · {3} px/voxel · pivot {4}, {5}
+	{0} · frame {1} · {2} s · yaw {3}°	{0} · bingkai {1} · {2} dtk · yaw {3}°
+	{0} · {1} min ago	{0} · {1} mnt lalu
+	{0} · {1} selected	{0} · {1} terpilih
+	{0} · {1} triangles	{0} · {1} segitiga
+	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} sel, pada bidang sisi)
+	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} sel)
+	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pada {1}{2}. Unit mesh lokal: sel (x, y, z) merentang x..x+1.
+	⌘-drag moves it. Paste lands on the hovered face.	⌘-seret memindahkannya. Tempel mendarat di sisi yang ditunjuk.

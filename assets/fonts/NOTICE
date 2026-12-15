@@ -1,0 +1,8 @@
+Inter, regular weight
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+InterVietnamese.ttf is a subset of Inter-Regular.ttf holding the Vietnamese
+letters (U+1EA0-1EF9, U+01A0-01A1, U+01AF-01B0, U+0110-0111) and their
+combining marks, made with fontTools pyftsubset. The window falls back to it
+where neither the system UI face nor egui's own fonts have the letter. It is
+licensed under the SIL Open Font License 1.1. See LICENSE in this directory.

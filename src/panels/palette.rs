@@ -6,7 +6,7 @@ use super::*;
 
 /// The active slot and its color picker, beside the grid.
 pub(super) fn active_color(ui: &mut Ui, session: &mut Session) {
-    ui.label(RichText::new("Active").small().color(DIM));
+    ui.label(RichText::new(tr!("Active")).small().color(DIM));
     ui.horizontal(|ui| {
         ui.monospace(format!("{:>3}", session.active_slot));
         let mut rgba = session.palette[session.active_slot as usize];
@@ -31,7 +31,7 @@ pub(super) fn active_color(ui: &mut Ui, session: &mut Session) {
                     .desired_width(78.0)
                     .font(egui::TextStyle::Monospace),
             )
-            .on_hover_text("Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.");
+            .on_hover_text(tr!("Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot."));
         if field.lost_focus()
             && ui.input(|input| input.key_pressed(egui::Key::Enter))
             && !session.edit.hex.trim().is_empty()
@@ -132,26 +132,26 @@ pub(super) fn palette(ui: &mut Ui, session: &mut Session) {
     let voxels = !session.picked.is_empty();
     let count = session.palette_action_count(anchor);
     resp.context_menu(|ui| {
-        if ui.button("Copy color").clicked() {
+        if ui.button(tr!("Copy color")).clicked() {
             session.copy_palette_color(anchor);
             ui.close();
         }
         if ui
-            .add_enabled(can_paste_color, egui::Button::new("Paste color"))
+            .add_enabled(can_paste_color, egui::Button::new(tr!("Paste color")))
             .clicked()
         {
             session.paste_palette_color(anchor);
             ui.close();
         }
         ui.separator();
-        if ui.button("Select voxels by color").clicked() {
+        if ui.button(tr!("Select voxels by color")).clicked() {
             session.select_voxels_by_color(anchor);
             ui.close();
         }
         if ui
             .add_enabled(
                 voxels && count == 1,
-                egui::Button::new("Paint voxels with selected color"),
+                egui::Button::new(tr!("Paint voxels with selected color")),
             )
             .clicked()
         {
@@ -161,7 +161,7 @@ pub(super) fn palette(ui: &mut Ui, session: &mut Session) {
         if ui
             .add_enabled(
                 voxels && count >= 2,
-                egui::Button::new("Paint voxels with random selected colors"),
+                egui::Button::new(tr!("Paint voxels with random selected colors")),
             )
             .clicked()
         {
@@ -170,7 +170,7 @@ pub(super) fn palette(ui: &mut Ui, session: &mut Session) {
         }
         ui.separator();
         if ui
-            .add_enabled(count >= 3, egui::Button::new("Make gradient"))
+            .add_enabled(count >= 3, egui::Button::new(tr!("Make gradient")))
             .clicked()
         {
             session.make_palette_gradient(anchor);

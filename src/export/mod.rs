@@ -131,10 +131,10 @@ impl AoTarget {
 
     pub fn name(self) -> &'static str {
         match self {
-            AoTarget::Auto => "auto",
-            AoTarget::Vertex => "vertex",
-            AoTarget::Texture => "texture",
-            AoTarget::Both => "both",
+            AoTarget::Auto => tr_mark!("auto"),
+            AoTarget::Vertex => tr_mark!("vertex"),
+            AoTarget::Texture => tr_mark!("texture"),
+            AoTarget::Both => tr_mark!("both"),
         }
     }
 }

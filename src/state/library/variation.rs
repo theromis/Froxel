@@ -62,7 +62,7 @@ pub(super) fn generate(
                 .objects
                 .iter()
                 .position(|o| !o.script.source.is_empty())
-                .ok_or("This model has no script.")?;
+                .ok_or(tr!("This model has no script."))?;
             if let Some(params) = params {
                 doc.objects[index].script.params = params;
             }
@@ -198,7 +198,7 @@ impl Variation {
                         self.show(ctx, done);
                     }
                     Ok(Err(e)) => self.error = e,
-                    Err(_) => self.error = "Preview failed.".into(),
+                    Err(_) => self.error = tr!("Preview failed.").into(),
                 }
             } else {
                 self.job = Some(job);
@@ -224,7 +224,7 @@ impl Variation {
                 done.thumb.image,
                 egui::TextureOptions::LINEAR,
             ),
-            stats: format!("{} voxels", done.thumb.voxels),
+            stats: trf!("{0} voxels", done.thumb.voxels),
             params: done.params,
             bytes: done.bytes,
         });
@@ -262,7 +262,7 @@ impl Variation {
     /// it is current, otherwise a fresh run with the same settings.
     pub(super) fn current_bytes(&self) -> Result<Vec<u8>, String> {
         if self.defaults.is_empty() {
-            return Err("The preview is still loading.".into());
+            return Err(tr!("The preview is still loading.").into());
         }
         match &self.shown {
             Some(shown) if shown.params == self.params() => Ok(shown.bytes.to_vec()),
@@ -274,7 +274,7 @@ impl Variation {
     pub(super) fn ui(&mut self, ui: &mut Ui) -> Option<Choice> {
         let mut choice = None;
         ui.horizontal_wrapped(|ui| {
-            ui.strong(format!("Customize {}", self.name));
+            ui.strong(trf!("Customize {0}", self.name));
             if self.busy() {
                 ui.spinner();
             }
@@ -297,7 +297,7 @@ impl Variation {
                         ui.label(&shown.stats);
                     }
                     None => {
-                        ui.label("Loading…");
+                        ui.label(tr!("Loading…"));
                     }
                 }
                 if !self.error.is_empty() {
@@ -314,42 +314,42 @@ impl Variation {
                 ui.horizontal_wrapped(|ui| {
                     let ready = !self.defaults.is_empty();
                     if ui
-                        .add_enabled(ready, egui::Button::new("Reset"))
-                        .on_hover_text("Restore the script's default parameters")
+                        .add_enabled(ready, egui::Button::new(tr!("Reset")))
+                        .on_hover_text(tr!("Restore the script's default parameters"))
                         .clicked()
                     {
                         self.reset();
                     }
                     if self.has_seed()
                         && ui
-                            .button("Random seed")
-                            .on_hover_text("Draw a new seed within the script's range")
+                            .button(tr!("Random seed"))
+                            .on_hover_text(tr!("Draw a new seed within the script's range"))
                             .clicked()
                     {
                         self.randomize();
                     }
                     if ui
-                        .add_enabled(ready, egui::Button::new("Save to My models"))
-                        .on_hover_text("Keep this variation with its script and values as a template in My models")
+                        .add_enabled(ready, egui::Button::new(tr!("Save to My models")))
+                        .on_hover_text(tr!("Keep this variation with its script and values as a template in My models"))
                         .clicked()
                     {
                         self.save_name = Some(format!("{} variation", self.name));
                     }
                     if ui
-                        .add_enabled(ready, egui::Button::new("Open copy"))
-                        .on_hover_text("Open this variation as an unsaved copy that keeps its script and parameters")
+                        .add_enabled(ready, egui::Button::new(tr!("Open copy")))
+                        .on_hover_text(tr!("Open this variation as an unsaved copy that keeps its script and parameters"))
                         .clicked()
                     {
                         choice = Some(Pick::Open);
                     }
                     if ui
-                        .add_enabled(ready, egui::Button::new("Insert voxels"))
-                        .on_hover_text("Add this variation's visible cells beside the scene as one undoable static edit")
+                        .add_enabled(ready, egui::Button::new(tr!("Insert voxels")))
+                        .on_hover_text(tr!("Add this variation's visible cells beside the scene as one undoable static edit"))
                         .clicked()
                     {
                         choice = Some(Pick::Insert);
                     }
-                    if ui.button("Cancel").clicked() {
+                    if ui.button(tr!("Cancel")).clicked() {
                         choice = Some(Pick::Cancel);
                     }
                 });
@@ -357,12 +357,12 @@ impl Variation {
                     ui.horizontal_wrapped(|ui| {
                         ui.add(
                             egui::TextEdit::singleline(&mut name)
-                                .hint_text("Model name")
+                                .hint_text(tr!("Model name"))
                                 .desired_width(180.),
                         );
-                        if ui.button("Save").clicked() {
+                        if ui.button(tr!("Save")).clicked() {
                             choice = Some(Pick::Save);
-                        } else if ui.button("Don't save").clicked() {
+                        } else if ui.button(tr!("Don't save")).clicked() {
                             return;
                         }
                         self.save_name = Some(name);

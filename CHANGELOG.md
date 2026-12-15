@@ -4,6 +4,7 @@
 
 ### Added
 
+- The editor window is translated into 22 languages (Bulgarian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Indonesian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Romanian, Russian, Slovak, Spanish, Swedish, Turkish, Ukrainian, Vietnamese). It follows the system language; the Language menu (the application menu on macOS, File elsewhere) or `FROXEL_LANG` picks another. MCP, the command line, and Rhai stay English (docs/localization.md).
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
 - Open Lily Pad and Hollow Log as editable Rhai templates in the Model Library.
 - Preview Lily Pad and Hollow Log variations in the Model Library: change their parameters, reset them, then open or insert the result.

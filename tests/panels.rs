@@ -189,6 +189,54 @@ fn every_tool_option_row_fits_a_small_window() {
     }
 }
 
+/// The layout checks in every interface language: a translated label is
+/// often longer than the English one. Each language runs on this thread
+/// only (`i18n::set_for_this_thread`).
+#[test]
+fn every_language_fits_the_inspector_and_a_small_window() {
+    let mut problems = Vec::new();
+    for language in &crate::i18n::LANGUAGES[1..] {
+        crate::i18n::set_for_this_thread(language.code);
+        let start = *INSPECTOR_WIDTH.start();
+        for (name, mut session) in sessions() {
+            let ctx = themed();
+            let mut fit = InspectorFit::default();
+            for _ in 0..FRAMES {
+                frame(&ctx, 1280.0, 800.0, |ui| {
+                    let style = ui.style().clone();
+                    fit = inspector_panel(&style)
+                        .exact_size(start)
+                        .show(ui, |ui| right(ui, &mut session))
+                        .inner;
+                });
+            }
+            if fit.overflow >= 0.5 {
+                problems.push(format!(
+                    "{}: {name}: Inspector section {} is {:.1} points wider than a {start}-point \
+                     panel; shorten the translation or wrap the row",
+                    language.code, fit.section, fit.overflow
+                ));
+            }
+        }
+        if !problems.is_empty() {
+            continue;
+        }
+        for (tool, label) in tools::TOOLS {
+            let mut session = Session::new();
+            session.tool = tool;
+            let (width, height) = SMALL;
+            check_docks(
+                &format!("{}: {label} tool at {width}x{height}", language.code),
+                width,
+                height,
+                &mut session,
+            );
+        }
+    }
+    crate::i18n::set_for_this_thread("en");
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
 #[test]
 fn every_tool_has_its_own_key() {
     // The mode keys (T R G) and the Object mode turns (X Y Z).

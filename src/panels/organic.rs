@@ -21,13 +21,17 @@ fn number(ui: &mut Ui, value: &mut f32, range: std::ops::RangeInclusive<f32>, sp
 fn optional(ui: &mut Ui, value: &mut Option<f32>, fallback: f32, tip: &str) {
     ui.horizontal_wrapped(|ui| {
         let mut set = value.is_some();
-        if ui.checkbox(&mut set, "Set").on_hover_text(tip).changed() {
+        if ui
+            .checkbox(&mut set, tr!("Set"))
+            .on_hover_text(tip)
+            .changed()
+        {
             *value = set.then_some(value.unwrap_or(fallback));
         }
         if let Some(v) = value.as_mut() {
             ui.add(egui::DragValue::new(v).speed(0.2).max_decimals(1));
         } else {
-            ui.label(RichText::new("from the cells").small().color(DIM));
+            ui.label(RichText::new(tr!("from the cells")).small().color(DIM));
         }
     });
 }
@@ -36,7 +40,7 @@ fn optional(ui: &mut Ui, value: &mut Option<f32>, fallback: f32, tip: &str) {
 pub(super) fn deform(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Deform");
+        section(ui, tr!("Deform"));
         let panel = &mut session.organic.deform;
         egui::Grid::new("deform-panel")
             .num_columns(2)
@@ -44,8 +48,8 @@ pub(super) fn deform(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "deform", "op");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in DEFORM_OPS.into_iter().enumerate() {
-                        let title = format!("{}{}", name[..1].to_uppercase(), &name[1..]);
+                    let titles = [tr!("Bend"), tr!("Taper"), tr!("Twist"), tr!("Displace"), tr!("Scale")];
+                    for (index, title) in titles.into_iter().enumerate().take(DEFORM_OPS.len()) {
                         ui.selectable_value(&mut panel.op, index, title);
                     }
                 });
@@ -59,10 +63,10 @@ pub(super) fn deform(ui: &mut Ui, session: &mut Session) {
                     });
                     ui.end_row();
                     prop_label(ui, "deform", "origin");
-                    optional(ui, &mut panel.origin, 0.0, "Give the origin");
+                    optional(ui, &mut panel.origin, 0.0, tr!("Give the origin"));
                     ui.end_row();
                     prop_label(ui, "deform", "length");
-                    optional(ui, &mut panel.length, 16.0, "Give the length");
+                    optional(ui, &mut panel.length, 16.0, tr!("Give the length"));
                     ui.end_row();
                 }
                 match panel.op {
@@ -138,13 +142,13 @@ pub(super) fn deform(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
             });
         let verb = if session.picked.is_empty() {
-            "Deform object"
+            tr!("Deform object")
         } else {
-            "Deform selection"
+            tr!("Deform selection")
         };
         if ui
             .button(verb)
-            .on_hover_text("MCP deform over the selection's box, or the whole object. Slots are kept. One undo step.")
+            .on_hover_text(tr!("MCP deform over the selection's box, or the whole object. Slots are kept. One undo step."))
             .clicked()
         {
             session.deform_from_panel();
@@ -156,7 +160,7 @@ pub(super) fn deform(ui: &mut Ui, session: &mut Session) {
 pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Loft");
+        section(ui, tr!("Loft"));
         let panel = &mut session.organic.loft;
         egui::Grid::new("loft-panel")
             .num_columns(2)
@@ -171,8 +175,8 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "loft", "curve");
                 ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut panel.smooth, "Smooth");
-                    ui.checkbox(&mut panel.round_caps, "Round ends");
+                    ui.checkbox(&mut panel.smooth, tr!("Smooth"));
+                    ui.checkbox(&mut panel.round_caps, tr!("Round ends"));
                 });
                 ui.end_row();
                 prop_label(ui, "loft", "rx");
@@ -196,13 +200,16 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "loft", "palettes");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.palettes)
-                        .hint_text("active slot")
+                        .hint_text(tr!("active slot"))
                         .desired_width(120.0),
                 );
                 ui.end_row();
                 prop_label(ui, "loft", "pattern");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Rings", "Stripes", "Random"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Rings"), tr!("Stripes"), tr!("Random")]
+                        .into_iter()
+                        .enumerate()
+                    {
                         ui.selectable_value(&mut panel.pattern, index, name);
                     }
                 });
@@ -212,7 +219,10 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "loft", "mode");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Replace", "Empty", "Paint"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Replace"), tr!("Empty"), tr!("Paint")]
+                        .into_iter()
+                        .enumerate()
+                    {
                         ui.selectable_value(&mut panel.mode, index, name);
                     }
                 });
@@ -223,17 +233,17 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
             });
         ui.horizontal_wrapped(|ui| {
             if ui
-                .button("Point at selection")
-                .on_hover_text(
-                    "Add the selection's centre as the next point, with the default radii.",
-                )
+                .button(tr!("Point at selection"))
+                .on_hover_text(tr!(
+                    "Add the selection's centre as the next point, with the default radii."
+                ))
                 .clicked()
             {
                 session.loft_point_at_selection();
             }
             if ui
-                .button("Loft")
-                .on_hover_text("MCP loft along the points. One undo step.")
+                .button(tr!("Loft"))
+                .on_hover_text(tr!("MCP loft along the points. One undo step."))
                 .clicked()
             {
                 session.loft_from_panel();
@@ -246,7 +256,7 @@ pub(super) fn loft(ui: &mut Ui, session: &mut Session) {
 pub(super) fn polygon(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Fill polygon");
+        section(ui, tr!("Fill polygon"));
         let panel = &mut session.organic.polygon;
         egui::Grid::new("polygon-panel")
             .num_columns(2)
@@ -269,13 +279,13 @@ pub(super) fn polygon(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "fill_polygon", "from");
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::DragValue::new(&mut panel.from).range(-1024..=1023));
-                    ui.label(RichText::new("to").small().color(DIM));
+                    ui.label(RichText::new(tr!("to")).small().color(DIM));
                     ui.add(egui::DragValue::new(&mut panel.to).range(-1024..=1023));
                 });
                 ui.end_row();
                 prop_label(ui, "fill_polygon", "mode");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Replace", "Empty", "Paint"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Replace"), tr!("Empty"), tr!("Paint")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.mode, index, name);
                     }
                 });
@@ -283,15 +293,15 @@ pub(super) fn polygon(ui: &mut Ui, session: &mut Session) {
             });
         ui.horizontal_wrapped(|ui| {
             if ui
-                .button("Outline from selection")
-                .on_hover_text("The convex outline of the selected cells in the plane, and their depth range.")
+                .button(tr!("Outline from selection"))
+                .on_hover_text(tr!("The convex outline of the selected cells in the plane, and their depth range."))
                 .clicked()
             {
                 session.polygon_outline_from_selection();
             }
             if ui
-                .button("Fill polygon")
-                .on_hover_text("MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.")
+                .button(tr!("Fill polygon"))
+                .on_hover_text(tr!("MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step."))
                 .clicked()
             {
                 session.polygon_from_panel();
@@ -304,7 +314,7 @@ pub(super) fn polygon(ui: &mut Ui, session: &mut Session) {
 pub(super) fn blend(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Blend shapes");
+        section(ui, tr!("Blend shapes"));
         let panel = &mut session.organic.blend;
         egui::Grid::new("blend-panel")
             .num_columns(2)
@@ -325,7 +335,7 @@ pub(super) fn blend(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "blend_shapes", "colors");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Nearest", "Last"].into_iter().enumerate() {
+                    for (index, name) in [tr!("Nearest"), tr!("Last")].into_iter().enumerate() {
                         ui.selectable_value(&mut panel.colors, index, name);
                     }
                 });
@@ -335,29 +345,32 @@ pub(super) fn blend(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "blend_shapes", "mode");
                 ui.horizontal_wrapped(|ui| {
-                    for (index, name) in ["Replace", "Empty", "Paint", "Intersect"]
-                        .into_iter()
-                        .enumerate()
+                    for (index, name) in
+                        [tr!("Replace"), tr!("Empty"), tr!("Paint"), tr!("Intersect")]
+                            .into_iter()
+                            .enumerate()
                     {
                         ui.selectable_value(&mut panel.mode, index, name);
                     }
                 });
                 ui.end_row();
                 prop_label(ui, "blend_shapes", "mirror");
-                ui.checkbox(&mut panel.mirror, "Mirror x");
+                ui.checkbox(&mut panel.mirror, tr!("Mirror x"));
                 ui.end_row();
             });
         ui.horizontal_wrapped(|ui| {
             if ui
-                .button("Shape at selection")
-                .on_hover_text("Add an ellipsoid over the selection's box, in the active slot.")
+                .button(tr!("Shape at selection"))
+                .on_hover_text(tr!(
+                    "Add an ellipsoid over the selection's box, in the active slot."
+                ))
                 .clicked()
             {
                 session.blend_shape_at_selection();
             }
             if ui
-                .button("Blend")
-                .on_hover_text("MCP blend_shapes of the shapes. One undo step.")
+                .button(tr!("Blend"))
+                .on_hover_text(tr!("MCP blend_shapes of the shapes. One undo step."))
                 .clicked()
             {
                 session.blend_from_panel();

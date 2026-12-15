@@ -33,7 +33,7 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
         }
     }
 
-    section(ui, "Script");
+    section(ui, tr!("Script"));
     let index = session.selected;
     let carries = session
         .objects
@@ -41,9 +41,11 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
         .is_some_and(|object| !object.script.source.is_empty());
     if carries {
         ui.label(
-            RichText::new("This object carries a script. It runs when you regenerate.")
-                .small()
-                .color(DIM),
+            RichText::new(tr!(
+                "This object carries a script. It runs when you regenerate."
+            ))
+            .small()
+            .color(DIM),
         );
     }
 
@@ -77,7 +79,7 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
         .objects
         .get(index)
         .is_some_and(|object| object.script.auto);
-    if ui.checkbox(&mut auto, "Auto").changed() {
+    if ui.checkbox(&mut auto, tr!("Auto")).changed() {
         session.begin_edit();
         if let Some(object) = session.objects.get_mut(index) {
             object.script.auto = auto;
@@ -101,15 +103,15 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
                 .objects
                 .get(running)
                 .map(|object| object.name.as_str())
-                .unwrap_or("script");
-            ui.label(RichText::new(format!("Running {what}… {seconds:.1} s")).small());
-            if ui.button("Cancel").clicked() {
+                .unwrap_or(tr!("script"));
+            ui.label(RichText::new(trf!("Running {0}… {1} s", what, format!("{seconds:.1}"))).small());
+            if ui.button(tr!("Cancel")).clicked() {
                 session.cancel_script();
             }
         });
     } else if ui
-        .button("Regenerate")
-        .on_hover_text("Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails.")
+        .button(tr!("Regenerate"))
+        .on_hover_text(tr!("Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails."))
         .clicked()
     {
         session.script_due = None;

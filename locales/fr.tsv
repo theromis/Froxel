@@ -1,0 +1,1640 @@
+@id	language.name	Français
+# French (fr) catalog of the Froxel window. Format: docs/localization.md.
+# Columns, separated by a TAB: context <TAB> English source <TAB> translation.
+# Escapes \n \t \\ inside a column. Lines starting with # are comments.
+# Drafted from the plain meaning of the English text; native review welcome.
+
+	#3a6ea5 #ffffff	#3a6ea5 #ffffff
+	(shape derives from bounds)	(forme déduite des limites)
+	+x	+x
+	+y	+y
+	+z	+z
+	, from the script	, depuis le script
+	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 seulement des creux, 0 creux et bosses, 1 seulement des bosses.
+	-x	-x
+	-y	-y
+	-z	-z
+	0 grows in smooth patches, 1 in ragged speckle.	0 pousse en taches lisses, 1 en mouchetis irrégulier.
+	0 keeps the base radius to the tip; 1 thins it to one cell.	0 garde le rayon de base jusqu'à la pointe ; 1 l'affine jusqu'à une cellule.
+	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 répartit les pièces uniformément dans la boîte ; 1 les entasse au milieu.
+	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Gonfler et dégonfler poussent jusqu'à force × rayon / 2 cellules par touche ; saisir suit tout le glissement à 1.
+	2x2 supersampling; off keeps hard pixel edges	Suréchantillonnage 2x2 ; désactivé garde des bords de pixels nets
+	4-side	4 côtés
+	8-side	8 côtés
+	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Un .glb, .gltf ou .obj (avec son .mtl et ses textures). Chaque primitive de la scène glTF par défaut est lue avec les transformations de ses nœuds.
+	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Une cellule x y z de la partie visée par Supprimer, Déplacer et Scinder, en cellules locales ; elle s'aligne sur la cellule pleine la plus proche.
+	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Une couleur sous cette part des pixels des vues (yeux, pupilles, narines) garde ses cellules, et aucune cellule ne la prend sauf si une vue l'y peint.
+	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Une colonne finissant sous la crête coupe le mur au-dessus, rendant la crête irrégulière. Désactivé : les colonnes ne font qu'ajouter des cellules.
+	A concept PNG placed as the first tile of the next contact sheet (MCP preview reference)	Un PNG de concept placé en première vignette de la prochaine planche contact (MCP preview reference)
+	A contact sheet of picked .vox files from this camera angle, each labelled with its name (MCP preview inputs)	Une planche contact de fichiers .vox choisis vus sous cet angle de caméra, chacun étiqueté de son nom (MCP preview inputs)
+	A contact sheet of the script baked once per parameter set in a variants JSON file, labelled with each set's name and parameters (MCP preview variants)	Une planche contact du script calculé une fois par jeu de paramètres d'un fichier JSON de variantes, étiquetée du nom et des paramètres de chaque jeu (MCP preview variants)
+	A curve through the points instead of straight segments	Une courbe passant par les points au lieu de segments droits
+	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Une carte de profondeur grise du même cadrage, blanc proche et noir lointain (passe de profondeur d'un générateur d'images, ou Depth Anything V2 en niveaux de gris). Les cellules devant sa surface sont creusées, pour qu'une forme ronde sorte ronde. Sans image de vue, la silhouette de la carte est utilisée.
+	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Un PNG de masque : seuls les pixels du concept sous son encre restent (transparent ou couleur de bord = vide, donc blanc sur noir fonctionne) ; Inverser les retire à la place (MCP mask).
+	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Un nouvel objet à la position de l'objet actif, ou un objet existant. Les cellules gardent leur position dans le monde dans les deux cas.
+	A pixel stops once its noise is under this; lower is cleaner	Un pixel s'arrête quand son bruit passe sous cette valeur ; plus bas est plus propre
+	A point on the break plane, in local cells.	Un point du plan de cassure, en cellules locales.
+	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Un fichier JSON de préréglages de caméra du projet : son game est la vue caméra Jeu et le Jeu de Comparer, prioritaire sur camera_presets.json de l'utilisateur et le préréglage intégré (MCP preview, compare_silhouette et set_view presets)
+	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Un fichier JSON de préréglages d'éclairage du projet, proposé dans Lumière d'aperçu à côté de lighting_presets.json de l'utilisateur et des préréglages intégrés (MCP preview lightingPresets)
+	A rounded rectangle standing on the path, or a polygon of u v points (u to the left of the path, v up). A cell is in when its centre is inside the profile at the nearest point of the path.	Un rectangle arrondi posé sur le chemin, ou un polygone de points u v (u à gauche du chemin, v vers le haut). Une cellule est incluse quand son centre est dans le profil au point le plus proche du chemin.
+	A second depth sheet laid out as the views: its regions give the curvature inside each part, and each row's depth map gives their order and offsets. Use the image generator's sheet here and Depth Anything's as the rows' maps.	Une seconde planche de profondeur disposée comme les vues : ses régions donnent la courbure dans chaque partie, et la carte de profondeur de chaque rangée donne leur ordre et leurs décalages. Mettez ici la planche du générateur d'images et celle de Depth Anything comme cartes des rangées.
+	A surface cell keeps its slot when at least this many surface neighbours share it, so lines and patches stay.	Une cellule de surface garde son emplacement quand au moins ce nombre de voisines de surface le partagent, pour que les lignes et les taches restent.
+	A views sheet PNG (front, side, top, back in two rows and two columns), read as Measure sheet reads it. Empty takes the views of Carve from views.	Un PNG de planche de vues (face, côté, dessus, dos en deux rangées et deux colonnes), lu comme le lit Mesurer la planche. Vide prend les vues de Creuser depuis les vues.
+	A views sheet PNG: front, side, top, and back in two rows and two columns on a key background.	Un PNG de planche de vues : face, côté, dessus et dos en deux rangées et deux colonnes sur un fond uni.
+	A wedge: full thickness at one edge, one cell at the other	Un coin : pleine épaisseur sur un bord, une cellule sur l'autre
+	ACES filmic tonemap.	Mappage tonal filmique ACES.
+	ACES tonemap	Mappage tonal ACES
+	AO radius	Rayon d'AO
+	AO target	Cible d'AO
+	About how many lumps around the outline.	Nombre approximatif de bosses autour du contour.
+	Above 0 cuts the top flat (1 halves the section); below 0 the bottom, for a log on the ground.	Au-dessus de 0 coupe le haut à plat (1 coupe la section en deux) ; en dessous de 0 le bas, pour une bûche au sol.
+	Absorption	Absorption
+	Accents	Accents
+	Across the path, centred on it.	En travers du chemin, centré dessus.
+	Act only on solid cells of these palette slots, such as a deck filled to a curved outline; empty lays boards over the whole rectangle.	N'agir que sur les cellules pleines de ces emplacements de palette, comme un pont rempli selon un contour courbe ; vide pose les planches sur tout le rectangle.
+	Act only on these palette slots, the wood; empty acts on every slot.	N'agir que sur ces emplacements de palette, le bois ; vide agit sur tous les emplacements.
+	Act only on these palette slots; empty acts on every slot.	N'agir que sur ces emplacements de palette ; vide agit sur tous les emplacements.
+	Active	Actif
+	Active object only	Objet actif seul
+	Adaptive	Adaptatif
+	Add	Ajouter
+	Add Array	Ajouter Réseau
+	Add Bevel	Ajouter Biseau
+	Add Mirror	Ajouter Miroir
+	Add Noise	Ajouter Bruit
+	Add Recolor	Ajouter Recoloriage
+	Add Smooth	Ajouter Lissage
+	Add an ellipsoid over the selection's box, in the active slot.	Ajoute un ellipsoïde sur la boîte de la sélection, dans l'emplacement actif.
+	Add at selection	Ajouter à la sélection
+	Add bone	Ajouter un os
+	Add current	Ajouter l'actuel
+	Add modifier stack	Ajouter une pile de modificateurs
+	Add selection	Ajouter la sélection
+	Add the ellipsoid that fills the selection's box.	Ajoute l'ellipsoïde qui remplit la boîte de la sélection.
+	Add the selection's box, such as a walking surface.	Ajoute la boîte de la sélection, comme une surface praticable.
+	Add the selection's centre as a new part line, named part.	Ajoute le centre de la sélection comme nouvelle ligne de partie, nommée part.
+	Add the selection's centre as the next outline point.	Ajoute le centre de la sélection comme point suivant du contour.
+	Add the selection's centre as the next point, with the default radii.	Ajoute le centre de la sélection comme point suivant, avec les rayons par défaut.
+	Add the selection's centre as the next point.	Ajoute le centre de la sélection comme point suivant.
+	Add the strand (Enter)	Ajouter le brin (Entrée)
+	Add this variation's visible cells beside the scene as one undoable static edit	Ajoute les cellules visibles de cette variation à côté de la scène en une modification statique annulable
+	Add to favorites	Ajouter aux favoris
+	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Ajoute les cellules visibles à côté de cette scène comme objets statiques. Le rig, les scripts et les brins restent dans la bibliothèque.
+	Add, remove, or paint	Ajouter, retirer ou peindre
+	Added {0} to My models.	{0} ajouté à Mes modèles.
+	Algae	Algues
+	Algae slots from the bottom of the band to its top. Empty is the active slot.	Emplacements d'algues du bas de la bande à son sommet. Vide = emplacement actif.
+	Align	Aligner
+	All	Tout
+	All 24	Les 24
+	All tries the 24 axis-aligned turns; Upright only the 4 about up, for an object already standing on its base.	Tout essaie les 24 rotations alignées sur les axes ; Debout seulement les 4 autour de la verticale, pour un objet déjà posé sur sa base.
+	All visible	Tout le visible
+	Along	Le long
+	Alpha	Alpha
+	Also lighten exposed ridges and corners more convex than this: 0 a flat face, 1 a lone spike.	Éclaircir aussi les arêtes et coins exposés plus convexes que ceci : 0 une face plane, 1 une pointe isolée.
+	Also list voxels with no mirror across the middle of this axis	Lister aussi les voxels sans miroir de part et d'autre du milieu de cet axe
+	Ambient colour	Couleur ambiante
+	Ambient energy	Énergie ambiante
+	Amount	Quantité
+	Amplitude	Amplitude
+	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Un index ou nom d'objet, comme un maillage importé avec import_mesh dans un nouvel objet, dont la surface avant doit être atteinte par les rayons de chaque vue : la cible de profondeur. Vide = aucune.
+	Anchor	Ancre
+	Angle	Angle
+	Another seed flips other teeth.	Une autre graine inverse d'autres dents.
+	Another seed gives every face another step	Une autre graine donne un autre pas à chaque face
+	Another seed lays the bricks out anew	Une autre graine redispose les briques
+	Any	Quelconque
+	Aperture	Ouverture
+	Apex at	Sommet à
+	Apply	Appliquer
+	Apply…	Appliquer…
+	Array	Réseau
+	At selection	À la sélection
+	Atmospheric sky	Ciel atmosphérique
+	Auto	Auto
+	Auto curve	Courbe auto
+	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Courbe auto : ajuste la courbe de la carte (gamma) au contour de la silhouette, pour une carte non linéaire en profondeur comme celle de Depth Anything. Régions : calibre chaque partie de la carte (un pic chacune, séparées là où le gris saute ou plonge de plus que Bord) séparément sur les silhouettes, pour une carte qui normalise chaque partie comme un ombrage, telle que la dessine un générateur d'images.
+	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto : Open Image Denoise si sa bibliothèque se charge, sinon le filtre de bords (MCP render denoiser)
+	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Axes dont les sections sont arrondies : y sections de face, z le plan, x sections latérales (à travers un cou).
+	Axis	Axe
+	Azimuth	Azimut
+	Back	Dos
+	Back to editor	Retour à l'éditeur
+	Background	Arrière-plan
+	Background at the bottom; the same as the top for a flat colour	Arrière-plan en bas ; identique au haut pour une couleur unie
+	Background at the top of the frame	Arrière-plan en haut de l'image
+	Bake	Précalculer
+	Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)	Précalcule ensemble un placement de nombreux fichiers .vox depuis un fichier JSON de scène (translation, lacet, échelle, inclinaison et balancement par instance), chacun ombré par ses voisins et le sol, en un seul .glb avec un seul atlas. Les valeurs de Lumière de précalcul remplacent celles du fichier quand elle est active (MCP bake_scene)
+	Bake ambient occlusion so crevices, joints, and undersides export darker; 0 is off.	Précalcule l'occlusion ambiante pour que creux, jointures et dessous s'exportent plus sombres ; 0 = désactivé.
+	Bake distance	Distance de précalcul
+	Bake light	Lumière de précalcul
+	Bake occlusion	Précalculer l'occlusion
+	Bake rays	Rayons de précalcul
+	Bake scene…	Précalculer la scène…
+	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Calcule le script une fois par jeu de paramètres d'un fichier JSON de variantes et écrit un .vox et un .glb avec ces options par jeu, puis met à jour le manifeste du dossier : ces jeux remplacent leurs entrées par nom et les autres sont conservés (MCP export_variants)
+	Bake with the Light section's sun direction.	Précalculer avec la direction du soleil de la section Lumière.
+	Balanced	Équilibré
+	Band	Bande
+	Band length along the tube in cells	Longueur de bande le long du tube en cellules
+	Band or ring size in cells.	Taille de bande ou d'anneau en cellules.
+	Bands	Bandes
+	Bands by height in the profile (strata), rings along the path, or random cells.	Bandes selon la hauteur dans le profil (strates), anneaux le long du chemin, ou cellules aléatoires.
+	Bare	Nu
+	Bark	Écorce
+	Bark slot	Emplacement d'écorce
+	Bend	Courber
+	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Courber enroule les cellules vers une direction ; effiler les met à l'échelle en travers de l'axe ; tordre les fait tourner autour ; déplacer pousse la surface vers l'intérieur et l'extérieur avec du bruit, pour bosses et loupes ; échelle agrandit une partie (tête, œil, nageoire) autour d'un point avec une atténuation douce, pour que les traits d'une petite créature aient les cellules nécessaires.
+	Bevel	Biseau
+	Bevel mode	Mode de biseau
+	Bias	Biais
+	Bind	Lier
+	Bind each part to the bone of its name when there is one.	Lier chaque partie à l'os de son nom s'il existe.
+	Black is near.	Le noir est proche.
+	Blade	Lame
+	Blend	Mélange
+	Blend shapes	Mélanger des formes
+	Blend the shapes again mirrored across x about the object's centre.	Mélange à nouveau les formes en miroir sur x autour du centre de l'objet.
+	Blocks	Blocs
+	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Blocs requantifie la forme en cubes de Taille cellules, chaque marche faisant Taille de haut (l'aspect cubes massifs de concept). Décaler déplace en dents les bords des marches d'une cellule de la surface supérieure, pour qu'ils ne forment pas de longs contours réguliers.
+	Bloom	Flou lumineux
+	Bloom chance	Chance de floraison
+	Bloom slots beside the strands; empty grows none.	Emplacements de fleurs à côté des brins ; vide n'en fait pousser aucune.
+	Blooms	Fleurs
+	Blur of the surface the bricks follow	Flou de la surface que suivent les briques
+	Board length range along the axis, in cells. End joints keep clear of those of the neighbouring rows, and a row's first and last boards are sawn to fit.	Plage de longueur des planches le long de l'axe, en cellules. Les joints d'about restent à l'écart de ceux des rangées voisines, et la première et la dernière planche d'une rangée sont sciées à la mesure.
+	Board tones, at least two different slots; each board takes one, never that of the board before it, so the boards never read as one stripe.	Tons des planches, au moins deux emplacements différents ; chaque planche en prend un, jamais celui de la planche précédente, pour qu'elles ne se lisent jamais comme une seule bande.
+	Board width range across the axis, in cells.	Plage de largeur des planches en travers de l'axe, en cellules.
+	Bob	Oscillation
+	Bone	Os
+	Bones	Os
+	Bones on saved render	Os dans le rendu enregistré
+	Both	Les deux
+	Bottom	Bas
+	Bounces	Rebonds
+	Box	Boîte
+	Box Select	Sélection par boîte
+	Box markers over the active object's solid cells, for a game's colliders. Hollows stay open: a hold under a deck, a hatch, a hole in a hull.	Marqueurs de boîtes sur les cellules pleines de l'objet actif, pour les collisions d'un jeu. Les creux restent ouverts : une cale sous un pont, une trappe, un trou dans une coque.
+	Box_select	Sélection par boîte
+	Boxes	Boîtes
+	Boxes Scatter, Relief, Joints, Weather, Bark, Planks, Cavity, Radial relief, Foliage, and Growth leave alone: ledge tops, cave floors, river beds.	Boîtes que Disperser, Relief, Joints, Altération, Écorce, Planches, Cavité, Relief radial, Feuillage et Croissance laissent intactes : dessus de corniches, sols de grottes, lits de rivières.
+	Boxes are named prefix_1, prefix_2, and so on. Building again replaces this prefix's boxes on the object. Empty is the object's name plus _collider.	Les boîtes sont nommées prefix_1, prefix_2, etc. Reconstruire remplace les boîtes de ce préfixe sur l'objet. Vide = le nom de l'objet suivi de _collider.
+	Branching levels	Niveaux de ramification
+	Break	Casser
+	Bricks	Briques
+	Broken	Cassé
+	Browse models and add the current document	Parcourir les modèles et ajouter le document actuel
+	Brush	Pinceau
+	Brush size in cells	Taille du pinceau en cellules
+	Build collision	Créer les collisions
+	Building the sheet…	Création de la planche…
+	Bump size in cells	Taille des bosses en cellules
+	Bump size in cells.	Taille des bosses en cellules.
+	CCW (right-hand rule)	Anti-horaire (main droite)
+	CLIP	CLIP
+	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP : compare chaque vue au modèle zone par zone et, dans les zones les moins semblables, laisse chaque vue montrer ses propres couleurs, conservées seulement si les vues se ressemblent davantage (visages, yeux, pattes). Nécessite les poids CLIP ViT-B/32 dans models/clip-vit-base-patch32.safetensors du dossier de support de Froxel. Tours et zones essayées par tour.
+	CW	Horaire
+	Calibrate each map against the silhouette hull.	Calibrer chaque carte sur l'enveloppe de la silhouette.
+	Calibrate each region of the depth map on its own against the silhouettes.	Calibrer chaque région de la carte de profondeur séparément sur les silhouettes.
+	Camera	Caméra
+	Camera presets…	Préréglages de caméra…
+	Cancel	Annuler
+	Cancelled: the last finished sheet is shown.	Annulé : la dernière planche terminée est affichée.
+	Candidates per light sample	Candidats par échantillon de lumière
+	Caps	Calottes
+	Caps: caps on tops (and undersides with Bottom) and curtains down the sides. Cushions: separate cushions where the surface faces up, or Facing, never one band, with drapes over the edges.	Calottes : calottes sur les dessus (et les dessous avec Bas) et rideaux le long des côtés. Coussins : coussins séparés là où la surface regarde vers le haut, ou Orientation, jamais une seule bande, avec des drapés sur les bords.
+	Carve	Creuser
+	Carve from views	Creuser depuis les vues
+	Carve from views row	Rangée de Creuser depuis les vues
+	Carve's views	Vues de Creuser
+	Catalog	Catalogue
+	Cavity	Cavité
+	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Cellule du coin minimal de la boîte : locale à l'objet actif, ou cellule du monde avec Monde.
+	Cells / px	Cellules / px
+	Cells a plate's slot reaches in along the normal.	Cellules que l'emplacement d'une plaque atteint vers l'intérieur le long de la normale.
+	Cells across along the surface; the height follows the picture.	Cellules en largeur le long de la surface ; la hauteur suit l'image.
+	Cells along the longest axis, at most 256.	Cellules le long de l'axe le plus long, 256 au maximum.
+	Cells around the point scaled as one rigid piece.	Cellules autour du point mises à l'échelle comme une seule pièce rigide.
+	Cells from one copy to the next	Cellules d'une copie à la suivante
+	Cells from the starting surface that may be added outside or removed inside.	Cellules depuis la surface de départ qui peuvent être ajoutées à l'extérieur ou retirées à l'intérieur.
+	Cells into the solid; 1 is the surface alone.	Cellules dans le solide ; 1 = la surface seule.
+	Cells of path per slot of the rings	Cellules de chemin par emplacement des anneaux
+	Cells over which a recess fades in from its ends (flutes) or the foot (gores, which also fade toward the crown). Off: the width (at least 2) for flutes, 6 for gores.	Cellules sur lesquelles un creux apparaît depuis ses extrémités (cannelures) ou le pied (fuseaux, qui s'estompent aussi vers le sommet). Désactivé : la largeur (au moins 2) pour les cannelures, 6 pour les fuseaux.
+	Cells painted into the solid along the normal; 1 is the surface alone.	Cellules peintes dans le solide le long de la normale ; 1 = la surface seule.
+	Cells past the radius over which the scale eases back to none, so the part stays attached and the rest stays put.	Cellules au-delà du rayon sur lesquelles l'échelle revient à zéro, pour que la partie reste attachée et le reste en place.
+	Cells per file unit.	Cellules par unité du fichier.
+	Cells per image pixel, such as 0.25 for 4 pixels a cell. Used for every view when Size is empty.	Cellules par pixel d'image, par exemple 0.25 pour 4 pixels par cellule. Utilisé pour chaque vue quand Taille est vide.
+	Cells per image pixel.	Cellules par pixel d'image.
+	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Les cellules partageant une face, une arête ou un coin (26 voisines) comptent comme une seule partie.
+	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellules : une cellule de surface hors de l'encre d'une vue prend l'encre la plus proche dans cette distance.
+	Center	Centre
+	Central	Central
+	Centres	Centres
+	Chain	Chaîne
+	Chance of a bloom beside each strand cell.	Chance d'une fleur à côté de chaque cellule de brin.
+	Chance per cell across a board's end that it is cut back 1 or 2 cells: about 0.3 for old wood, 0 for square ends.	Chance par cellule en bout de planche d'être raccourcie de 1 ou 2 cellules : environ 0.3 pour du vieux bois, 0 pour des bouts droits.
+	Chance that a flat face cell is dented.	Chance qu'une cellule de face plane soit cabossée.
+	Chance that an edge cell loses a chip; corners are likelier.	Chance qu'une cellule d'arête perde un éclat ; les coins sont plus exposés.
+	Change the model as previewed, as one undo step	Modifier le modèle comme dans l'aperçu, en une étape d'annulation
+	Check current	Vérifier l'actuel
+	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Vérifie chaque objet pour une géométrie vide, masquée ou déconnectée. Sélectionnez un résultat pour choisir ses voxels.
+	Check scene	Vérifier la scène
+	Checking…	Vérification…
+	Chip	Éclat
+	Chip size	Taille des éclats
+	Choose a folder of VOX files or a generated library containing library.json	Choisissez un dossier de fichiers VOX ou une bibliothèque générée contenant library.json
+	Choose a mesh and import it.	Choisissez un maillage et importez-le.
+	Choose a model name without a path.	Choisissez un nom de modèle sans chemin.
+	Choose folder…	Choisir un dossier…
+	Choose the PNG.	Choisissez le PNG.
+	Choose the concept PNG.	Choisissez le PNG de concept.
+	Choose the depth PNG.	Choisissez le PNG de profondeur.
+	Choose the detail depth PNG.	Choisissez le PNG de profondeur de détail.
+	Choose the mask PNG.	Choisissez le PNG de masque.
+	Choose the original catalog folder.	Choisissez le dossier du catalogue d'origine.
+	Choose the sheet PNG.	Choisissez le PNG de la planche.
+	Choose where to write the PNG.	Choisissez où écrire le PNG.
+	Chunk	Bloc
+	Circle	Cercle
+	Clamp direct	Limiter le direct
+	Clamp indirect	Limiter l'indirect
+	Clean	Nettoyer
+	Clear	Effacer
+	Clear object	Vider l'objet
+	Clear pose	Effacer la pose
+	Click points on a surface; click a strand to edit it.	Cliquez des points sur une surface ; cliquez un brin pour le modifier.
+	Clips	Clips
+	Clockwise	Horaire
+	Close	Fermer
+	Close the comparison over the viewport.	Ferme la comparaison au-dessus de la vue.
+	Clump	Touffe
+	Clump height over width; below 1 clumps are wider than tall.	Hauteur des touffes sur leur largeur ; sous 1 les touffes sont plus larges que hautes.
+	Clump radius range in cells.	Plage de rayon des touffes en cellules.
+	Cluster	Grouper
+	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Grouper : les couleurs de l'objet deviennent Couleurs groupes (k-means en Oklab), en gardant les petits accents distincts comme les yeux. Aligner : chaque couleur prend la plus proche de la liste Palette. Dépoussiérer : seulement le filtre majoritaire.
+	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Groupes de la palette partagée par toutes les vues (k-means en Oklab), plus les accents conservés comme les yeux.
+	Coil radius as a share of the box	Rayon de la spirale en part de la boîte
+	Collision from voxels	Collisions depuis les voxels
+	Color	Couleur
+	Color. Long-press, then tap a voxel to pick its color	Couleur. Appui long, puis touchez un voxel pour prendre sa couleur
+	Colors	Couleurs
+	Colour	Couleur
+	Colour atlas	Atlas de couleurs
+	Colour from	Couleur depuis
+	Colour of the baked ambient light.	Couleur de la lumière ambiante précalculée.
+	Colour of the baked sun.	Couleur du soleil précalculé.
+	Colour weight	Poids de la couleur
+	Colours	Couleurs
+	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Couleurs de la pixellisation partagées par toutes les vues (pixelate_views colors), yeux et pupilles conservés comme accents.
+	Colours of the shared palette, plus kept accents such as eyes.	Couleurs de la palette partagée, plus les accents conservés comme les yeux.
+	Colours whose pixels are background too, such as water and splashes: #rrggbb separated by spaces, with their RGB tolerance (MCP excludeColors, excludeTolerance).	Couleurs dont les pixels sont aussi du fond, comme l'eau et les éclaboussures : #rrggbb séparés par des espaces, avec leur tolérance RGB (MCP excludeColors, excludeTolerance).
+	Column top range relative to the crown: negative ends short of it, positive rises above it.	Plage du sommet des colonnes par rapport à la crête : négatif s'arrête avant, positif la dépasse.
+	Column width range along the face, in cells.	Plage de largeur des colonnes le long de la face, en cellules.
+	Columns	Colonnes
+	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Colonnes : colonnes verticales de largeurs aléatoires avec joints de lit. Assises : blocs en appareil à joints décalés. Fissures : un réseau de fissures irrégulier.
+	Compare	Comparer
+	Compare silhouette	Comparer la silhouette
+	Components	Composantes
+	Concept	Concept
+	Cone	Cône
+	Confirm delete	Confirmer la suppression
+	Conifer	Conifère
+	Connectivity	Connexité
+	Connector	Connecteur
+	Constant	Constant
+	Copies in all, the input first	Copies au total, l'entrée en premier
+	Copy	Copier
+	Copy color	Copier la couleur
+	Copy the Sweep panel's points and curve.	Copie les points et la courbe du panneau Balayage.
+	Core	Noyau
+	Corner radius in cells	Rayon des coins en cellules
+	Corner rounding.	Arrondi des coins.
+	Corners	Coins
+	Corners (26)	Coins (26)
+	Could not remember folder: {0}	Impossible de mémoriser le dossier : {0}
+	Could not save favorites: {0}	Impossible d'enregistrer les favoris : {0}
+	Could not write {0}: {1}	Impossible d'écrire {0} : {1}
+	Count	Nombre
+	Count parts	Compter les parties
+	Count the parts sticking out of the top view's body (flippers, legs, head, tail), to catch a top view with too many.	Compte les parties qui dépassent du corps de la vue de dessus (nageoires, pattes, tête, queue), pour repérer une vue de dessus qui en a trop.
+	Counts on preview	Comptes sur l'aperçu
+	Course	Assise
+	Course height range in cells with Courses; with Columns, the spacing of the bed joints across a column.	Plage de hauteur des assises en cellules avec Assises ; avec Colonnes, l'espacement des joints de lit dans une colonne.
+	Courses	Assises
+	Cover only these slots. Empty is every slot.	Ne couvrir que ces emplacements. Vide = tous les emplacements.
+	Cover this slot again	Recouvrir cet emplacement
+	Coverage	Couverture
+	Coverage at the bottom of the band.	Couverture en bas de la bande.
+	Coverage of the faces.	Couverture des faces.
+	Cracks	Fissures
+	Crop	Recadrer
+	Crown	Crête
+	Cube length along the path, in cells	Longueur des cubes le long du chemin, en cellules
+	Cubes	Cubes
+	Cubes whose decision would move the surface further than this many cells stay as they are, so thin parts survive.	Les cubes dont la décision déplacerait la surface de plus que ce nombre de cellules restent tels quels, pour que les parties fines survivent.
+	Current pose	Pose actuelle
+	Curtain length range in cells with Caps, drape length with Cushions.	Plage de longueur des rideaux en cellules avec Calottes, longueur des drapés avec Coussins.
+	Curtains	Rideaux
+	Curve	Courbe
+	Cushion radius range in cells.	Plage de rayon des coussins en cellules.
+	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Épaisseur des coussins : sur les dessus avec Calottes (1 à 3), au milieu d'un coussin avec Coussins (1 à 4).
+	Cushions	Coussins
+	Customize parameters	Personnaliser les paramètres
+	Customize {0}	Personnaliser {0}
+	Cut	Couper
+	Cut bark on object	Tailler l'écorce sur l'objet
+	Cut bark on selection	Tailler l'écorce sur la sélection
+	Cut bumps and fill pits toward the mean plane	Raboter les bosses et combler les creux vers le plan moyen
+	Cut every cube's edges this many cells back	Couper les arêtes de chaque cube de ce nombre de cellules
+	Cut joints in object	Tailler les joints dans l'objet
+	Cut joints in selection	Tailler les joints dans la sélection
+	Cut only these palette slots, such as the stone; empty cuts every slot.	Ne tailler que ces emplacements de palette, comme la pierre ; vide taille tous les emplacements.
+	Cut recesses on object	Creuser des renfoncements sur l'objet
+	Cut recesses on selection	Creuser des renfoncements sur la sélection
+	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Coupe le tube droit à son premier et dernier point au lieu de les arrondir, pour tuyaux, disques, jantes et roues
+	Cylinder	Cylindre
+	Dab radius in cells.	Rayon de touche en cellules.
+	Dark	Sombre
+	De-terrace	Dé-terrasser
+	Decal	Décalque
+	Decide next launch	Décider au prochain lancement
+	Deepest pit in cells.	Creux le plus profond en cellules.
+	Deepest point of a recess, in cells in from the outer surface.	Point le plus profond d'un renfoncement, en cellules depuis la surface extérieure.
+	Default half-width across the path and half-height (up for a level path).	Demi-largeur par défaut en travers du chemin et demi-hauteur (vers le haut pour un chemin horizontal).
+	Default turn of the section about the path, in degrees.	Rotation par défaut de la section autour du chemin, en degrés.
+	Deflate	Dégonfler
+	Deform	Déformer
+	Deform object	Déformer l'objet
+	Deform selection	Déformer la sélection
+	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Degrés dont Debout peut déplacer le haut du maillage. L'axe le plus fin d'un poisson est à plat, donc une inclinaison plus forte le coucherait sur le flanc ; au-delà, le haut du fichier est conservé.
+	Degrees about X, then Y, then Z, after the up axis.	Degrés autour de X, puis Y, puis Z, après l'axe vertical.
+	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Degrés de rotation autour de la verticale de l'asset à son emplacement dans un niveau, comme rotation_degrees.y de Godot. La vue Jeu, le Jeu de Comparer et le soleil d'une lumière de jeu l'utilisent, pour que l'asset ait l'aspect qu'il a dans le niveau (MCP placementYaw)
+	Degrees above level; 90 looks straight down	Degrés au-dessus de l'horizontale ; 90 regarde droit vers le bas
+	Degrees between fine steps about up around the best turn, and how far they go each way. 0 turns them off. Tilt also steps about X and Y.	Degrés entre les pas fins autour de la verticale près de la meilleure rotation, et jusqu'où ils vont de chaque côté. 0 les désactive. Inclinaison fait aussi des pas autour de X et Y.
+	Degrees from straight up a surface may face and still take the pattern; the selection's box limits it too.	Degrés depuis la verticale qu'une surface peut regarder tout en recevant le motif ; la boîte de la sélection la limite aussi.
+	Degrees over the length: the bend (negative bends away from the direction), or the twist.	Degrés sur la longueur : la courbure (négatif courbe à l'opposé de la direction), ou la torsion.
+	Degrees the flat sky's horizon blends over	Degrés sur lesquels se fond l'horizon du ciel uni
+	Degrees to turn a flat or blade cross-section about the axis	Degrés de rotation d'une section plate ou en lame autour de l'axe
+	Degrees: a surface turned further than this from the view is left alone, so steep sides get no streaks. 90 is no limit.	Degrés : une surface tournée au-delà par rapport à la vue est laissée telle quelle, pour que les flancs raides n'aient pas de traînées. 90 = sans limite.
+	Degrees: a view recolours only cells whose surface faces it within this angle; a seen cell no view faces takes the view facing it most. 90 is no limit.	Degrés : une vue ne recolore que les cellules dont la surface lui fait face dans cet angle ; une cellule vue qu'aucune vue ne regarde prend la vue qui la regarde le plus. 90 = sans limite.
+	Degrees: the decal stops where the surface turns further than this from the point's normal, so it never wraps round a thin part.	Degrés : le décalque s'arrête là où la surface tourne au-delà de la normale du point, pour qu'il n'enveloppe jamais une partie fine.
+	Delete	Supprimer
+	Delete bone	Supprimer l'os
+	Delete copy	Supprimer la copie
+	Delete the selected point, or the strand (Delete)	Supprime le point sélectionné, ou le brin (Suppr)
+	Denoise	Débruiter
+	Denoise\n{0}	Débruiter\n{0}
+	Density	Densité
+	Depth	Profondeur
+	Depth detail	Détail de profondeur
+	Depth parts	Parties de profondeur
+	Depth weight	Poids de la profondeur
+	Deselect	Désélectionner
+	Despeckle	Dépoussiérer
+	Despeckle passes.	Passes de dépoussiérage.
+	Diffuse	Diffus
+	Directions	Directions
+	Dirt	Saleté
+	Disc size	Taille du disque
+	Disconnect	Déconnecter
+	Dismiss	Ignorer
+	Displace	Déplacer
+	Distance	Distance
+	Do not start over on every orbit or edit step; trace again once the view holds still	Ne pas recommencer à chaque pas d'orbite ou de modification ; retracer une fois la vue immobile
+	Document	Document
+	Don't Save	Ne pas enregistrer
+	Don't save	Ne pas enregistrer
+	Down	Bas
+	Downscale	Réduire
+	Drag a box.	Tracez une boîte.
+	Drag a rectangle.	Tracez un rectangle.
+	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Glissez dans le vide pour sélectionner. X Y Z font pivoter la sélection. Maj retourne.
+	Drapes	Drapés
+	Draw a new seed within the script's range	Tirer une nouvelle graine dans la plage du script
+	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Dessine les boîtes de collision, points et connecteurs avec leurs noms sur Enregistrer l'aperçu et les planches contact ; ce que le modèle cache est estompé et en pointillés (MCP preview overlay)
+	Draw the cells and strands bevelled as the Export section's Bevel writes them	Dessine les cellules et les brins biseautés comme les écrit le Biseau de la section Export
+	Drop the points (Esc)	Abandonner les points (Échap)
+	Duplicate	Dupliquer
+	Each drag adds a point to one tube	Chaque glissement ajoute un point à un même tube
+	Each visible object is nonempty, connected and has no enclosed cavity.	Chaque objet visible est non vide, connexe et sans cavité fermée.
+	Edge bevel of the rounded box in cells.	Biseau des arêtes de la boîte arrondie en cellules.
+	Edge filter	Filtre de bords
+	Edge-aware filter on the finished frame. Open Image Denoise is used when its library is found ({0}); python3 tools/fetch_oidn.py <folder of the froxel binary> puts it there.	Filtre préservant les bords sur l'image terminée. Open Image Denoise est utilisé quand sa bibliothèque est trouvée ({0}) ; python3 tools/fetch_oidn.py <dossier du binaire froxel> l'y place.
+	Edge: the grey step (0..1) between two regions, a jump or a valley between two peaks.	Bord : l'écart de gris (0..1) entre deux régions, un saut ou une vallée entre deux pics.
+	Edges	Arêtes
+	Edges (18)	Arêtes (18)
+	Edit	Édition
+	Edit it with the Strand tool	Modifiez-le avec l'outil Brin
+	Edited by hand since the modifiers ran: bake to keep the edits, or remove to go back to the source.	Modifié à la main depuis l'exécution des modificateurs : précalculez pour garder les modifications, ou retirez pour revenir à la source.
+	Elevation	Élévation
+	Ellipsoid	Ellipsoïde
+	Ellipsoid at selection	Ellipsoïde à la sélection
+	Ellipsoids	Ellipsoïdes
+	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ellipsoïdes : la forme de la couronne, un milieu large et quelques lobes. Depuis les emplacements : les cellules d'une couronne déjà sculptée, regroupées à nouveau ; celles qu'aucune touffe ne garde sont retirées.
+	Emission	Émission
+	Emissive	Émissif
+	Empty	Vide
+	End	Fin
+	Ends	Extrémités
+	Erase	Gommer
+	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Gomme les cellules du trait au lieu de peindre l'emplacement actif : une couture creusée de Profondeur cellules.
+	Euclidean	Euclidienne
+	Even	Régulier
+	Every cube rounded, grooves between them	Chaque cube arrondi, rainures entre eux
+	Every cube, or only the shape's outer edges	Chaque cube, ou seulement les arêtes extérieures de la forme
+	Examples	Exemples
+	Exclude	Exclure
+	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exposant du poids d'orientation d'une vue : plus haut laisse la vue la plus en face d'une cellule décider seule.
+	Export	Exporter
+	Export .vox files on disk to .glb with these options	Exporte des fichiers .vox du disque en .glb avec ces options
+	Export Mesh…	Exporter le maillage…
+	Export Models…	Exporter les modèles…
+	Export PNG…	Exporter en PNG…
+	Export mesh…	Exporter le maillage…
+	Export models…	Exporter les modèles…
+	Export sprite sheet	Exporter la feuille de sprites
+	Export variants…	Exporter les variantes…
+	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exporter les variantes… écrit un nouveau manifeste avec seulement les jeux exportés au lieu de fusionner avec celui du dossier (MCP export_variants replace)
+	Exposure	Exposition
+	Extra cells between neighbouring clumps; larger shows more dark core.	Cellules supplémentaires entre touffes voisines ; plus grand montre plus de cœur sombre.
+	Extrude	Extruder
+	Face	Face
+	Face UVs	UV de faces
+	FaceUv	FaceUv
+	Faces	Faces
+	Faces (6)	Faces (6)
+	Facing	Orientation
+	Factor	Facteur
+	Fade	Fondu
+	Falloff	Atténuation
+	Fast	Rapide
+	Favorites	Favoris
+	Features	Détails
+	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Détails : chaque petite région qui se détache de son entourage (yeux, pupilles, dents, narines, taches) garde au moins une cellule. Fin : une cellule sur l'axe médian d'une partie plus fine qu'une cellule (nageoire, patte) reste encrée. Dépoussiérer : passes d'un filtre majoritaire sur les cellules isolées.
+	Fewest cells between two cushions.	Nombre minimal de cellules entre deux coussins.
+	File	Fichier
+	File is Z-up	Fichier en Z vers le haut
+	Fill	Remplir
+	Fill an empty cell with at least this many solid neighbours; 27 never fills	Remplit une cellule vide ayant au moins ce nombre de voisines pleines ; 27 ne remplit jamais
+	Fill an empty cell with at least this many solid neighbours; 27 never fills.	Remplit une cellule vide ayant au moins ce nombre de voisines pleines ; 27 ne remplit jamais.
+	Fill at	Remplir à
+	Fill holes	Combler les trous
+	Fill pockets	Combler les poches
+	Fill polygon	Remplir un polygone
+	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Largeur du congé en cellules où les formes se rejoignent : 0 est une union nette, 2 à 6 les fond ensemble comme de l'argile.
+	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Comble les creux et retire les pointes en gardant les couleurs. Retire aussi tout ce qui fait une cellule d'épaisseur.
+	Filter	Filtre
+	Find empty, hidden and disconnected objects and enclosed cavities on a snapshot	Trouve les objets vides, masqués et déconnectés et les cavités fermées sur un instantané
+	Fine steps	Pas fins
+	Finer layers, each half the size and height.	Couches plus fines, chacune moitié moins large et haute.
+	Finish	Terminer
+	Finish ({0} points)	Terminer ({0} points)
+	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Première et dernière cellule le long de l'axe : les bouts des cannelures, ou le pied et le sommet du dôme. Désactivé : l'étendue du solide.
+	First depth along the extrusion axis	Première profondeur le long de l'axe d'extrusion
+	Fissure depth range in cells; plate ends and cracks take the smaller.	Plage de profondeur des fissures en cellules ; bouts de plaques et fissures prennent la plus petite.
+	Fit	Ajuster
+	Fit box	Ajuster à la boîte
+	Fit finds the one scale and offset with the most overlap; Height and Width match that extent. Proportions are kept.	Ajuster trouve l'échelle et le décalage uniques au plus grand recouvrement ; Hauteur et Largeur font correspondre cette dimension. Les proportions sont conservées.
+	Fit scale	Échelle d'ajustement
+	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Ajuster étire l'image sur la boîte vue depuis la vue ; désactivé la place à Cellules / px, centrée et posée sur le bas de la boîte, comme le fait Creuser depuis les vues.
+	Fit to views	Ajuster aux vues
+	Flat	Plat
+	Flat ends	Bouts plats
+	Flat palette colours, no light, from this camera angle	Couleurs de palette plates, sans lumière, sous cet angle de caméra
+	Flat top	Dessus plat
+	Flatten	Aplatir
+	Flip	Retourner
+	Flood	Inonder
+	Flood Select	Sélection par remplissage
+	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Inonde le fond depuis le bord du cadrage, en passant aux voisins dans cette distance RGB, pour un fond photographique ou en dégradé (MCP flood).
+	Flood_select	Sélection par remplissage
+	Flutes	Cannelures
+	Flutes: cells across each flute. Off: 0.6 of the pitch.	Cannelures : cellules en largeur par cannelure. Désactivé : 0.6 du pas.
+	Focus	Mise au point
+	Focus distance in cells, with an aperture above 0.	Distance de mise au point en cellules, avec une ouverture au-dessus de 0.
+	Folder	Dossier
+	Foliage	Feuillage
+	Foliage seed	Graine du feuillage
+	Follow	Suivre
+	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pour une petite créature (20 à 60 cellules) : les vues de Creuser depuis les vues, pixellisées à la boîte de l'objet.
+	Frame	Image
+	Frames a second, sampled from 0 to the last key	Images par seconde, échantillonnées de 0 à la dernière clé
+	From	Depuis
+	From Sweep	Depuis Balayage
+	From image	Depuis l'image
+	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Depuis l'image : chaque pixel quantifié vers l'emplacement de palette le plus proche. Désactivé peint l'emplacement actif là où l'image est encrée.
+	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Depuis les vues : chaque cellule prend le pixel de la vue dont la surface est la plus proche, quantifié vers la palette. Désactivé remplit l'emplacement actif.
+	From views	Depuis les vues
+	Front	Face
+	Game	Jeu
+	Game view	Vue Jeu
+	Gap	Écart
+	Gap depth under the surface, in cells.	Profondeur de l'écart sous la surface, en cellules.
+	Gap range between boards, in cells: empty down through the boards to the dirt.	Plage d'écart entre les planches, en cellules : vide à travers les planches jusqu'à la terre.
+	Gap width in cells.	Largeur de l'écart en cellules.
+	Generator	Générateur
+	Geodesic	Géodésique
+	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Géodésique : chaque cellule va à la graine la plus proche à travers le solide, pour qu'une mâchoire ne prenne pas la joue de l'autre côté de la bouche. Désactivé : distance en ligne droite.
+	Geometry	Géométrie
+	Give the length	Indiquez la longueur
+	Give the origin	Indiquez l'origine
+	Give the strand the active palette slot	Donner au brin l'emplacement de palette actif
+	Glass	Verre
+	Glow around light brighter than the threshold, on the finished frame	Halo autour des lumières plus vives que le seuil, sur l'image terminée
+	Go back to the source voxels and drop the stack: what the modifiers made and any hand edits since are dropped. Undo brings them back	Revenir aux voxels source et abandonner la pile : ce que les modificateurs ont produit et toute retouche manuelle depuis sont abandonnés. Annuler les restaure
+	Gores	Fuseaux
+	Grab	Saisir
+	Gradient	Dégradé
+	Grant Folder Access…	Autoriser l'accès au dossier…
+	Greedy-merge coplanar faces of one palette slot.	Fusionne les faces coplanaires d'un même emplacement de palette.
+	Groove	Rainure
+	Groove between bricks, in cells	Rainure entre les briques, en cellules
+	Grow	Faire pousser
+	Grow algae on object	Faire pousser des algues sur l'objet
+	Grow algae on selection	Faire pousser des algues sur la sélection
+	Grow crown	Faire pousser la couronne
+	Grow crown in selection	Faire pousser la couronne dans la sélection
+	Grow moss on object	Faire pousser de la mousse sur l'objet
+	Grow moss on selection	Faire pousser de la mousse sur la sélection
+	Grow only on these palette slots, such as the stone; empty grows on every slot.	Ne pousser que sur ces emplacements de palette, comme la pierre ; vide pousse sur tous les emplacements.
+	Growth	Croissance
+	Guard	Garde
+	Half cells	Demi-cellules
+	Hang vines from object	Suspendre des lianes à l'objet
+	Hang vines from selection	Suspendre des lianes à la sélection
+	Height	Hauteur
+	Height the column tops scatter around. Off: the highest solid cell of the box.	Hauteur autour de laquelle se dispersent les sommets des colonnes. Désactivé : la plus haute cellule pleine de la boîte.
+	Helix	Hélice
+	Hidden objects	Objets masqués
+	Hide	Masquer
+	Hide Froxel	Masquer Froxel
+	Hide Others	Masquer les autres
+	Hide overlay	Masquer la superposition
+	Hide the tree	Masquer l'arbre
+	High	Haut
+	Hole size	Taille des trous
+	Horizon	Horizon
+	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Les coupes horizontales entre boîtes sont sur des plans espacés de ce nombre de cellules, sauf si seule une autre hauteur ouvre un creux. 1 = toute hauteur. Les bandes Z la remplacent.
+	How a dab fades from its centre to its radius	Comment une touche s'estompe de son centre à son rayon
+	How a recess fades out over Fade cells: round (a cupped end), taper, or square.	Comment un renfoncement s'estompe sur Fondu cellules : rond (bout creusé), effilé ou carré.
+	How concave a cell must be to darken: 0 a flat face, 1 a closed pocket.	Concavité nécessaire pour qu'une cellule s'assombrisse : 0 une face plane, 1 une poche fermée.
+	How deep a brick reaches in, in cells	Profondeur d'une brique vers l'intérieur, en cellules
+	How each view's crop is placed over the object's projection, once, before the fit: Fit finds the scale and offset with the most overlap; Height and Width match that extent, bottoms and centres lined up.	Comment le cadrage de chaque vue est placé sur la projection de l'objet, une fois, avant l'ajustement : Ajuster trouve l'échelle et le décalage au plus grand recouvrement ; Hauteur et Largeur font correspondre cette dimension, bas et centres alignés.
+	How far a brick stands out, in cells	Saillie d'une brique, en cellules
+	How far a cell must face up (or Facing) to take moss: 0 the upper half of a log, 0.7 only its crown.	À quel point une cellule doit regarder vers le haut (ou Orientation) pour recevoir de la mousse : 0 la moitié supérieure d'une bûche, 0.7 seulement son sommet.
+	How far a column reaches back into the face, and how deep the cut above a short column goes.	Profondeur d'une colonne dans la face, et profondeur de la coupe au-dessus d'une colonne courte.
+	How far a column stands out of the face, in cells.	Saillie d'une colonne hors de la face, en cellules.
+	How far a point may be from the surface it snaps to, in cells.	Distance maximale d'un point à la surface sur laquelle il s'aligne, en cellules.
+	How far along the axis it runs. Off: the cells' extent.	Étendue le long de l'axe. Désactivé : l'étendue des cellules.
+	How far branches bend from regular	Écart des branches par rapport à la régularité
+	How far inward the surface stands at each height, one pair per line: z inset. Linear between pairs, the end value beyond them, and a negative inset is outside the outline. One number is the same at every height.	Retrait de la surface vers l'intérieur à chaque hauteur, une paire par ligne : z retrait. Linéaire entre les paires, la valeur extrême au-delà, et un retrait négatif est hors du contour. Un seul nombre vaut pour toutes les hauteurs.
+	How far pits and the uneven face reach into the wood, in cells.	Profondeur des trous et de la face irrégulière dans le bois, en cellules.
+	How far the glow spreads, as a share of the frame height	Étendue du halo, en part de la hauteur de l'image
+	How far the point may be from the surface, in cells.	Distance maximale du point à la surface, en cellules.
+	How far, in cells, a ray still finds an occluder.	Distance, en cellules, jusqu'à laquelle un rayon trouve encore un occultant.
+	How many colours the object keeps, plus accents.	Nombre de couleurs que garde l'objet, plus les accents.
+	How many new colours, plus kept accents.	Nombre de nouvelles couleurs, plus les accents conservés.
+	How many pieces fall.	Nombre de pièces qui tombent.
+	How metallic the surface is	Degré de métal de la surface
+	How much a fully blocked texel darkens, 0..1.	Assombrissement d'un texel entièrement bloqué, 0..1.
+	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Agrandissement selon x, y et z, 0.25..4 : 1.5 1.5 1.5 agrandit la partie de moitié ; sous 1 la réduit.
+	How much more often and longer splinters are near the rim.	Combien les échardes sont plus fréquentes et plus longues près du bord.
+	How much the top narrows to a crown	Rétrécissement du haut vers une cime
+	How ragged the tier edges are	Irrégularité des bords des étages
+	How strong the glow is	Intensité du halo
+	How strongly sunlit tops lighten toward the last palette.	Force de l'éclaircissement des dessus ensoleillés vers la dernière palette.
+	How strongly undersides and seams darken toward the first palette.	Force de l'assombrissement des dessous et des joints vers la première palette.
+	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Lecture des cartes de profondeur. Enveloppe place le pixel le plus proche de chaque rangée d'image là où les silhouettes sont les plus proches dans cette rangée ; Boîte étale la carte sur la boîte, pour un relief. Inverser : le noir est proche. Dos : miroir de la surface pour la face arrière, quand la vue opposée n'a pas de carte. Tolérance : cellules devant la surface qui restent.
+	How the palettes are laid out along and around the tube	Disposition des palettes le long et autour du tube
+	How the slots lay out along the strand	Disposition des emplacements le long du brin
+	Hull	Enveloppe
+	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorer les détails fins sur deux axes, comme lianes et cordes : une cellule a besoin d'un carré plein de cette largeur dans un plan d'axes. Un pont ou un mur fin sur un seul axe reste. 1 garde tout.
+	Image	Image
+	Import Mesh…	Importer un maillage…
+	Import into a new object, or into the active one.	Importer dans un nouvel objet, ou dans l'objet actif.
+	Import mesh	Importer un maillage
+	Include hidden objects.	Inclure les objets masqués.
+	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Boîtes inclusives x0 y0 z0 x1 y1 z1, une par ligne, en cellules locales de l'objet actif ou, avec Monde, en cellules du monde. Une cellule dans l'une d'elles est prise. Vide prend par emplacement seulement.
+	Index of refraction	Indice de réfraction
+	Index {0}	Index {0}
+	Inflate	Gonfler
+	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Réencre, dans la couleur propre de l'image, les régions de fond que le concept entoure (jusqu'à un dixième de son encre) : yeux et dents blancs sur une feuille blanche, que la règle de fond détoure (MCP fillHoles).
+	Insert voxels	Insérer des voxels
+	Inset	Retrait
+	Inspector	Inspecteur
+	Intensity	Intensité
+	Intersect	Intersection
+	Into	Vers
+	Invalid asset folder for {0}	Dossier d'asset invalide pour {0}
+	Invert	Inverser
+	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverser prend chaque cellule que les boîtes et emplacements ne sélectionnent pas. Copier laisse aussi les cellules dans l'objet actif.
+	IoR	IdR
+	IoU {0}   missing {1}%   excess {2}%	IoU {0}   manquant {1}%   excédent {2}%
+	Isolate	Isoler
+	JSON	JSON
+	Jitter	Variation
+	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Variation déplace limites et graines ; Symétrique les reflète de gauche à droite ; Graine les modifie ainsi que le choix des emplacements.
+	Joined by	Joint par
+	Joints	Joints
+	Keep	Garder
+	Keep accents	Garder les accents
+	Keep as rest	Garder comme repos
+	Keep inside	Garder l'intérieur
+	Keep inside only	Intérieur seul
+	Keep largest	Garder les plus grandes
+	Keep largest leaves this many of the largest parts.	Garder les plus grandes laisse ce nombre des plus grandes parties.
+	Keep largest part	Garder la plus grande partie
+	Keep only cells within this many cells of the outside. 0 is solid.	Ne garder que les cellules à moins de ce nombre de cellules de l'extérieur. 0 = plein.
+	Keep only the largest connected region of the concept, dropping specks and a separate splash (MCP keepLargest).	Ne garde que la plus grande région connexe du concept, en retirant les points et une éclaboussure séparée (MCP keepLargest).
+	Keep the active slot bare: eyes, teeth, markings	Garder l'emplacement actif nu : yeux, dents, marques
+	Keep the current voxels as the source and add modifiers over them	Garder les voxels actuels comme source et ajouter des modificateurs par-dessus
+	Keep the scale, or scale to these cells on the longest axis or up.	Garder l'échelle, ou mettre à l'échelle pour ce nombre de cellules sur l'axe le plus long ou vertical.
+	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Garder les voxels visibles, retouches comprises, et abandonner la pile : ses modificateurs ne peuvent plus être changés. Annuler restaure la pile
+	Keep thin	Garder le fin
+	Keep this variation with its script and values as a template in My models	Garder cette variation avec son script et ses valeurs comme modèle dans Mes modèles
+	Key	Clé
+	Key pose	Pose clé
+	Kind	Type
+	Kinds	Types
+	Knobbly outline, as a fraction of the radius.	Contour bosselé, en fraction du rayon.
+	Knots	Nœuds
+	Language	Langue
+	Largest only	Plus grande seule
+	Last	Dernier
+	Last depth along the extrusion axis	Dernière profondeur le long de l'axe d'extrusion
+	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Pose une nouvelle peau le long de la surface atteinte par la coupe : les cellules pleines voisines sont recolorées, et un creux ouvert par la coupe est refermé.
+	Lay decal	Poser le décalque
+	Lay planks on object	Poser des planches sur l'objet
+	Lay planks on selection	Poser des planches sur la sélection
+	Layer	Calque
+	Layers of board under the top; the gaps run through them all.	Couches de planches sous le dessus ; les écarts les traversent toutes.
+	Layout	Disposition
+	Leaf color	Couleur des feuilles
+	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Emplacements des feuilles du plus sombre au plus clair : ombre, milieu, clair, pointes ensoleillées. Chaque touffe est ombrée d'un bloc, dessus clair et dessous sombre. Vide = emplacement actif.
+	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Bruit du contour feuillu de chaque touffe ; 0 = un ellipsoïde lisse.
+	Least weight a new live frame gets	Poids minimal d'une nouvelle image en direct
+	Leave out	Exclure
+	Leave the last key out: the first frame follows it	Exclure la dernière clé : la première image la suit
+	Left	Gauche
+	Left (side)	Gauche (côté)
+	Length	Longueur
+	Lens aperture; 0 keeps everything in focus.	Ouverture de l'objectif ; 0 garde tout net.
+	Library	Bibliothèque
+	Light	Lumière
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Éclaire Enregistrer l'aperçu et les planches contact comme un jeu : un soleil, une ambiance uniforme, l'exposition, un fond et un étalonnage LUT, sans ombres. old_pond est la région Old Pond de frog-world ; viewport est la lumière de l'éditeur (MCP preview lighting)
+	Light and background	Lumière et arrière-plan
+	Light given off	Lumière émise
+	Light preset	Préréglage de lumière
+	Light presets…	Préréglages de lumière…
+	Lighten	Éclaircir
+	Line	Ligne
+	Linear	Linéaire
+	Lines	Lignes
+	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Lignes : une ligne dessinée plus fine qu'une cellule (cercle d'un œil, bouche) garde une ligne de cellules dans sa couleur au lieu de perdre le vote de chaque cellule au profit du remplissage (MCP lines). Contour : le contour le long de la silhouette est aussi conservé, comme un liseré de cellules (MCP outline ; désactivé, ses pixels ne votent que là où rien d'autre ne vote). Fusionner : les couleurs de trait proches de la plus courante, comme un contour fondu dans une ombre, deviennent une seule couleur de contour (MCP mergeLines). Combler les trous : yeux et dents blancs sur une feuille blanche, détourés comme fond, sont réencrés dans leur propre couleur (MCP fillHoles).
+	List	Liste
+	Loading…	Chargement…
+	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobes dans lesquels les touffes sont groupées, séparés par des rainures plus profondes ; 0 = aucun.
+	Loft	Loft
+	Long-press to redo	Appui long pour rétablir
+	Longest	Le plus long
+	Loop	Boucle
+	Lower	Inférieur
+	Luminance above which light glows	Luminance au-dessus de laquelle la lumière rayonne
+	Lumps	Bosses
+	MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step.	MCP bake_strands avec la peau : écrit les briques en cellules et retire la peau, pour MagicaVoxel. Une étape d'annulation.
+	MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step.	MCP bake_strands : écrit les cellules dans les boîtes des brins et retire les brins, pour MagicaVoxel ou les outils sur grille. Une étape d'annulation.
+	MCP bark over the selection's box, or the whole object, keeping the Protect boxes. End grain is left alone. A flat plate gets boards across its surface and is never cut through; the status line says when a shape could not be cut. One undo step.	MCP bark sur la boîte de la sélection, ou tout l'objet, en gardant les boîtes Protéger. Le bois de bout est laissé tel quel. Une plaque plate reçoit des planches en travers de sa surface et n'est jamais traversée ; la ligne d'état indique quand une forme n'a pas pu être taillée. Une étape d'annulation.
+	MCP blend_shapes of the shapes. One undo step.	MCP blend_shapes des formes. Une étape d'annulation.
+	MCP carve_from_views: fill the cells every view covers into the active object. One undo step.	MCP carve_from_views : remplit dans l'objet actif les cellules couvertes par toutes les vues. Une étape d'annulation.
+	MCP cavity_tint over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP cavity_tint sur la boîte de la sélection, ou tout l'objet, en gardant les boîtes Protéger. Les nouvelles teintes et les cellules forment une étape d'annulation.
+	MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step.	MCP clear_object : retire chaque cellule, brin et la peau de l'objet actif, sans limite de boîte. Son nom, sa position, son os, son script et ses marqueurs restent. Une étape d'annulation.
+	MCP collision_from_voxels on the active object. The status gives the box count, the solid covered, and the empty cells filled. Check with Markers on preview. One undo step.	MCP collision_from_voxels sur l'objet actif. L'état donne le nombre de boîtes, le solide couvert et les cellules vides remplies. Vérifiez avec Marqueurs sur l'aperçu. Une étape d'annulation.
+	MCP column_relief over the selection's box, or the whole object, keeping the Protect boxes. One undo step.	MCP column_relief sur la boîte de la sélection, ou tout l'objet, en gardant les boîtes Protéger. Une étape d'annulation.
+	MCP compare_silhouette: IoU, missing, and excess, with an overlay over the viewport: the concept's outline in cyan, what the model misses in magenta, excess in orange.	MCP compare_silhouette : IoU, manquant et excédent, avec une superposition sur la vue : le contour du concept en cyan, ce qui manque au modèle en magenta, l'excédent en orange.
+	MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.	MCP components op delete : efface la partie de la graine (coupée au cou depuis l'ancre, si définie). Une étape d'annulation.
+	MCP components op keep_largest: erase every part but the largest Keep. One undo step.	MCP components op keep_largest : efface toutes les parties sauf les Garder plus grandes. Une étape d'annulation.
+	MCP components op list: count the parts and their sizes, with no change.	MCP components op list : compte les parties et leurs tailles, sans modification.
+	MCP components op move: shift the seed's part by Offset. One undo step.	MCP components op move : décale la partie de la graine de Décalage. Une étape d'annulation.
+	MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.	MCP components op remove_small : efface les parties de moins de Min cellules. Une étape d'annulation.
+	MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.	MCP components op split : déplace la partie de la graine dans un nouvel objet, en gardant sa position dans le monde. Une étape d'annulation.
+	MCP coverage: keep a cell only when this share of it is solid (measured 2 to 4 times finer) instead of every cell the surface touches, so a small creature's legs and fins do not merge into lumps. Keep thin: a part thinner than a cell (a fin, an ear, a leg) keeps the one cell its midline crosses instead of vanishing.	MCP coverage : ne garde une cellule que lorsque cette part en est pleine (mesurée 2 à 4 fois plus finement) au lieu de chaque cellule touchée par la surface, pour que pattes et nageoires d'une petite créature ne fusionnent pas en bosses. Garder le fin : une partie plus fine qu'une cellule (nageoire, oreille, patte) garde la cellule que traverse son axe médian au lieu de disparaître.
+	MCP decal: lay the picture on the surface around the point, following the surface so it keeps its size and shape on a curved form. Never adds or removes cells. One undo step.	MCP decal : pose l'image sur la surface autour du point, en suivant la surface pour garder taille et forme sur une forme courbe. N'ajoute ni ne retire jamais de cellules. Une étape d'annulation.
+	MCP deform over the selection's box, or the whole object. Slots are kept. One undo step.	MCP deform sur la boîte de la sélection, ou tout l'objet. Les emplacements sont conservés. Une étape d'annulation.
+	MCP deterrace over the selection's box, or the whole object. One undo step.	MCP deterrace sur la boîte de la sélection, ou tout l'objet. Une étape d'annulation.
+	MCP downscale: pixelate every view at the box first (Size, an axis of 0 following the views' proportions), as Pixelate views does, so a creature 20 to 60 cells long keeps its eyes, teeth, spots, and thin legs. Not with depth maps.	MCP downscale : pixellise d'abord chaque vue à la boîte (Taille, un axe à 0 suivant les proportions des vues), comme Pixelliser les vues, pour qu'une créature de 20 à 60 cellules garde yeux, dents, taches et pattes fines. Pas avec les cartes de profondeur.
+	MCP downscale: pixelate every view at the object's box first, as Pixelate views does, so a small creature's eyes, pupils, and spots land as whole cells instead of smears. Inset and Fit do not apply then.	MCP downscale : pixellise d'abord chaque vue à la boîte de l'objet, comme Pixelliser les vues, pour que les yeux, pupilles et taches d'une petite créature tombent en cellules entières et non en bavures. Retrait et Ajuster ne s'appliquent alors pas.
+	MCP exclude: inclusive boxes in local cells. No cell inside one is cut, chipped, pitted, recoloured, or grown on, and no debris lands in one.	MCP exclude : boîtes inclusives en cellules locales. Aucune cellule à l'intérieur n'est taillée, écornée, piquée, recolorée ou couverte de végétation, et aucun débris n'y tombe.
+	MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step.	MCP fill_box, fill_ellipsoid ou fill_rounded_box en mode intersect sur la boîte de la sélection : une coque carrée taillée en dôme. Une étape d'annulation.
+	MCP fill_polygon of the outline in the active slot (slot 0 erases). One undo step.	MCP fill_polygon du contour dans l'emplacement actif (l'emplacement 0 efface). Une étape d'annulation.
+	MCP fit_to_views: refine the active object so its orthographic views match the sheet, colours from the palette. One undo step.	MCP fit_to_views : affine l'objet actif pour que ses vues orthographiques correspondent à la planche, couleurs prises de la palette. Une étape d'annulation.
+	MCP foliage: within the selection's box, or the whole crown with none, keeping the Protect boxes and the wood. Leaf slots keep their motion. One undo step.	MCP foliage : dans la boîte de la sélection, ou toute la couronne sans sélection, en gardant les boîtes Protéger et le bois. Les emplacements de feuilles gardent leur mouvement. Une étape d'annulation.
+	MCP import_mesh clean: reduce the imported colours and despeckle them with the Reduce palette section's options before they are written.	MCP import_mesh clean : réduit les couleurs importées et les dépoussière avec les options de la section Réduire la palette avant de les écrire.
+	MCP import_mesh orient, before voxelizing. Upright: stand a tilted mesh level from its shape (thinnest principal axis up, narrowing upward, the taller end of its long axis toward −Y), tilting up at most Max tilt. Views: the axis-aligned turn and fine yaw whose silhouettes best match the views of Carve from views (with the Orient to views options). Both: upright, then the views' yaw.	MCP import_mesh orient, avant la voxelisation. Debout : redresse un maillage incliné d'après sa forme (axe principal le plus fin vers le haut, s'affinant vers le haut, l'extrémité la plus haute de son grand axe vers −Y), en inclinant le haut d'au plus Inclinaison max. Vues : la rotation alignée sur les axes et le lacet fin dont les silhouettes correspondent le mieux aux vues de Creuser depuis les vues (avec les options d'Orienter selon les vues). Les deux : debout, puis le lacet des vues.
+	MCP import_mesh with these options (File > Import Mesh… picks the file). One undo step.	MCP import_mesh avec ces options (Fichier > Importer un maillage… choisit le fichier). Une étape d'annulation.
+	MCP joints over the selection's box, or the whole object. One undo step.	MCP joints sur la boîte de la sélection, ou tout l'objet. Une étape d'annulation.
+	MCP loft along the points. One undo step.	MCP loft le long des points. Une étape d'annulation.
+	MCP measure_sheet: each view's crop, its cube pitch in pixels from the seams, and whether the front, side, and top agree in size. Writes no file.	MCP measure_sheet : le cadrage de chaque vue, son pas de cube en pixels d'après les jointures, et si face, côté et dessus concordent en taille. N'écrit aucun fichier.
+	MCP minFeature: after the deform, report the parts thinner than this many cells (a fin, an ear, a leg too thin for the size). 0 is off.	MCP minFeature : après la déformation, signale les parties plus fines que ce nombre de cellules (nageoire, oreille, patte trop fine pour la taille). 0 = désactivé.
+	MCP minFeature: report the imported parts thinner than this many cells. 0 is off.	MCP minFeature : signale les parties importées plus fines que ce nombre de cellules. 0 = désactivé.
+	MCP mode intersect: keep only the active object's cells inside the hull, as they are, and erase the rest, instead of filling the hull.	MCP mode intersect : ne garde que les cellules de l'objet actif dans la coque, telles quelles, et efface le reste, au lieu de remplir la coque.
+	MCP moss, algae, or vines over the selection's box, or the whole object. One undo step.	MCP moss, algae ou vines sur la boîte de la sélection, ou tout l'objet. Une étape d'annulation.
+	MCP optimize_to_views: iterate the active object's shape and colours until its orthographic views match the pixel-art views; the status shows each view's agreement before and after. One undo step.	MCP optimize_to_views : itère la forme et les couleurs de l'objet actif jusqu'à ce que ses vues orthographiques correspondent aux vues en pixel art ; l'état montre la concordance de chaque vue avant et après. Une étape d'annulation.
+	MCP orient_to_views: turn (and scale) the active object to the turn whose silhouettes best match the views. One undo step.	MCP orient_to_views : tourne (et met à l'échelle) l'objet actif selon la rotation dont les silhouettes correspondent le mieux aux vues. Une étape d'annulation.
+	MCP paint_from_views over the selection's box, or the whole object: every surface cell from the views that see it. Never adds or removes cells. One undo step.	MCP paint_from_views sur la boîte de la sélection, ou tout l'objet : chaque cellule de surface d'après les vues qui la voient. N'ajoute ni ne retire jamais de cellules. Une étape d'annulation.
+	MCP pixelate_views: the views as pixel art at the cell grid, for checking before Carve or Paint from views with Pixel art. Changes no cells.	MCP pixelate_views : les vues en pixel art à la grille de cellules, pour vérifier avant Creuser ou Peindre depuis les vues avec Pixel art. Ne modifie aucune cellule.
+	MCP planks over the selection's rectangle, or the whole object's, keeping the Protect boxes. One undo step.	MCP planks sur le rectangle de la sélection, ou celui de tout l'objet, en gardant les boîtes Protéger. Une étape d'annulation.
+	MCP project_paint: recolour the cells the view sees under the image. Never adds or removes cells. One undo step.	MCP project_paint : recolore les cellules que la vue voit sous l'image. N'ajoute ni ne retire jamais de cellules. Une étape d'annulation.
+	MCP radial_relief over the selection's box, or the whole object, keeping the Protect boxes. New shades and the cells are one undo step.	MCP radial_relief sur la boîte de la sélection, ou tout l'objet, en gardant les boîtes Protéger. Les nouvelles teintes et les cellules forment une étape d'annulation.
+	MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step.	MCP recolor sur la boîte de la sélection, ou tout l'objet : les emplacements changent, pas la forme. Une étape d'annulation.
+	MCP reduce_palette over the selection's box, or the whole object. One undo step.	MCP reduce_palette sur la boîte de la sélection, ou tout l'objet. Une étape d'annulation.
+	MCP remove_strand	MCP remove_strand
+	MCP remove_strand with all. One undo step.	MCP remove_strand avec all. Une étape d'annulation.
+	MCP set_face_uv: a TEXCOORD_0 step per face (x = k / steps, y = 1 - x), saved in the document, for a game shader to read. Written by vertex-colour exports.	MCP set_face_uv : un pas TEXCOORD_0 par face (x = k / steps, y = 1 - x), enregistré dans le document, pour qu'un shader de jeu le lise. Écrit par les exports en couleurs de sommets.
+	MCP set_marker on the active object at the selection. Saved in the .vox and exported as a glTF node.	MCP set_marker sur l'objet actif à la sélection. Enregistré dans le .vox et exporté comme nœud glTF.
+	MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step.	MCP shell_plates sur la boîte de la sélection, ou tout l'objet : plaques, jointures, bande et bordure qui suivent la surface. Une étape d'annulation.
+	MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay.	MCP skin : couvre la surface de l'objet actif de briques irrégulières en rangées décalées le long de son corps. Désactivé (MCP skin off) les retire ; les cellules restent.
+	MCP space world: the boxes are world cells, and the object's position is subtracted first.	MCP space world : les boîtes sont en cellules du monde, et la position de l'objet est d'abord soustraite.
+	MCP space world: the origin is a world cell, and the object's position is subtracted first.	MCP space world : l'origine est une cellule du monde, et la position de l'objet est d'abord soustraite.
+	MCP space world: the seeds and planes are world cells.	MCP space world : les graines et les plans sont en cellules du monde.
+	MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step.	MCP split_object : déplace (ou copie) les cellules sélectionnées dans l'autre objet, en gardant leur position dans le monde. Une étape d'annulation.
+	MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step.	MCP split_parts : chaque partie devient son propre objet en [0, 0, 0] dans le monde, avec ses cellules en cellules du monde, prête pour bind_object. Une étape d'annulation.
+	MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step.	MCP surface_stroke : peint l'emplacement actif (ou creuse une rainure) le long des points, sur les cellules de surface les plus proches. Une étape d'annulation.
+	MCP sweep along the points; Erase is its palette 0. One undo step.	MCP sweep le long des points ; Gommer correspond à sa palette 0. Une étape d'annulation.
+	MCP trim_outline, inside the selection's box or on the whole object. One undo step.	MCP trim_outline, dans la boîte de la sélection ou sur tout l'objet. Une étape d'annulation.
+	MCP weather over the selection's box, or the whole object. One undo step.	MCP weather sur la boîte de la sélection, ou tout l'objet. Une étape d'annulation.
+	Majority filter passes; stops early when a pass changes nothing.	Passes du filtre majoritaire ; s'arrête tôt quand une passe ne change rien.
+	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Crée une vue droite manquante à partir de la gauche en miroir (et inversement), pour une créature symétrique.
+	Make active	Rendre actif
+	Make gradient	Créer un dégradé
+	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Associer les couleurs seulement à ces indices de palette, sans toucher la palette. Vide quantifie dans la palette.
+	Markers	Marqueurs
+	Markers on preview	Marqueurs sur l'aperçu
+	Marquee	Rectangle de sélection
+	Mask	Masque
+	Mask weight	Poids du masque
+	Mask: a missing or excess view pixel. Colour: the first visible cell against the sheet (up to 1 at 255 RGB apart). Depth: up to 1 at 8 cells from the reference. Smooth: each exposed cell face.	Masque : un pixel de vue manquant ou en excès. Couleur : la première cellule visible comparée à la planche (jusqu'à 1 à 255 d'écart RGB). Profondeur : jusqu'à 1 à 8 cellules de la référence. Lisse : chaque face de cellule exposée.
+	Masses	Masses
+	Material	Matériau
+	Max	Max
+	Max boxes	Boîtes max
+	Max tilt	Inclinaison max
+	Measure	Mesurer
+	Measure sheet	Mesurer la planche
+	Melt bumps and pits under the drag	Fondre bosses et creux sous le glissement
+	Merge	Fusionner
+	Merge faces	Fusionner les faces
+	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Fusionne les faces de tous les emplacements et peint chaque cellule dans une texture d'atlas de couleurs par maillage au lieu de la palette.
+	Metadata	Métadonnées
+	Metal	Métal
+	Metallic	Métallique
+	Metres per cell.	Mètres par cellule.
+	Min	Min
+	Min cells	Cellules min
+	Min feature	Détail min
+	Min same	Min identiques
+	Min samples	Échantillons min
+	Mirror	Miroir
+	Mirror and recolor without losing the original voxels.	Refléter et recolorer sans perdre les voxels d'origine.
+	Mirror bones too	Refléter aussi les os
+	Mirror the concept left to right.	Reflète le concept de gauche à droite.
+	Mirror the image left to right.	Reflète l'image de gauche à droite.
+	Mirror the near surface about the hull's middle for the far side.	Reflète la surface proche autour du milieu de l'enveloppe pour la face arrière.
+	Mirror the picture left to right.	Reflète l'image de gauche à droite.
+	Mirror x	Miroir x
+	Missing or linked model for {0}	Modèle manquant ou lié pour {0}
+	Missing side	Côté manquant
+	Mode	Mode
+	Model	Modèle
+	Model Library…	Bibliothèque de modèles…
+	Model check	Vérification du modèle
+	Model library	Bibliothèque de modèles
+	Model name	Nom du modèle
+	Modifiers	Modificateurs
+	Moss	Mousse
+	Moss slots, picked in patches. Empty is the active slot.	Emplacements de mousse, choisis par taches. Vide = emplacement actif.
+	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mousse : calottes sur les dessus et rideaux sur les faces, ou coussins séparés. Algues : une bande de ligne de flottaison, dense en bas et s'amincissant vers le haut. Lianes : brins pendant des bords supérieurs.
+	Most boxes. Spare boxes split the emptiest further; too many merge, cheapest added volume first, and if Hole size stops that the boxes with the least solid are dropped and the status says so. 0 splits only until no box holds a hollow.	Nombre maximal de boîtes. Les boîtes en trop subdivisent davantage les plus vides ; en excès, elles fusionnent, le moindre volume ajouté d'abord, et si Taille des trous l'empêche, les boîtes les moins pleines sont retirées et l'état l'indique. 0 subdivise seulement jusqu'à ce qu'aucune boîte ne contienne de creux.
+	Most cells one chip takes.	Nombre maximal de cellules qu'emporte un éclat.
+	Most light bounces a path takes.	Nombre maximal de rebonds de lumière par chemin.
+	Most luminance a bounce's light may add per sample, against fireflies; 0 is off	Luminance maximale que la lumière d'un rebond peut ajouter par échantillon, contre les lucioles ; 0 = désactivé
+	Most luminance the first hit's light may add per sample; 0 is off	Luminance maximale que la lumière du premier impact peut ajouter par échantillon ; 0 = désactivé
+	Most palette slots written with new colours, taken from 255 down among slots no cell uses. 0 maps to the nearest existing slots.	Nombre maximal d'emplacements de palette écrits avec de nouvelles couleurs, pris de 255 vers le bas parmi les emplacements inutilisés. 0 associe aux emplacements existants les plus proches.
+	Most shape passes; the solver stops sooner when a pass keeps no move. 0 only recolours.	Nombre maximal de passes de forme ; le solveur s'arrête plus tôt quand une passe ne garde aucun déplacement. 0 ne fait que recolorer.
+	Most shape sweeps; the fit stops sooner when a sweep keeps no move. 0 only recolours.	Nombre maximal de balayages de forme ; l'ajustement s'arrête plus tôt quand un balayage ne garde aucun déplacement. 0 ne fait que recolorer.
+	Motion	Mouvement
+	Motion previews in the edit view only. Render traces a still scene.	Le mouvement n'est prévisualisé que dans la vue d'édition. Le rendu trace une scène fixe.
+	Motion strength	Force du mouvement
+	Move	Déplacer
+	Move shifts the part by these whole cells.	Déplacer décale la partie de ce nombre de cellules entières.
+	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Place ce pivot là où la partie de l'os rejoint celle de son parent (MCP set_bone joint), avec l'aimantation de la liste Os
+	Moves	Déplacements
+	Mutator	Mutateur
+	My models	Mes modèles
+	Nails	Clous
+	Name	Nom
+	Name already in use. Choose another name.	Nom déjà utilisé. Choisissez un autre nom.
+	Name of the new object.	Nom du nouvel objet.
+	Name of the object Split makes; empty is <object>_part.	Nom de l'objet créé par Scinder ; vide = <object>_part.
+	Nearest	Le plus proche
+	Nearest: each cell takes the slot of the shape it is deepest inside. Last: the last listed shape that holds it, so eyes and spots after the body keep their colour.	Le plus proche : chaque cellule prend l'emplacement de la forme dans laquelle elle est la plus profonde. Dernier : la dernière forme listée qui la contient, pour que yeux et taches après le corps gardent leur couleur.
+	Nearest: each surface cell takes the view its normal faces most, blending the two best within Seam degrees of their boundary. Soft: every view that sees the cell, weighted by how much it faces it.	Le plus proche : chaque cellule de surface prend la vue vers laquelle sa normale pointe le plus, en mélangeant les deux meilleures à moins de Jointure degrés de leur frontière. Doux : chaque vue qui voit la cellule, pondérée selon son orientation.
+	Needle	Aiguille
+	Needle clump size in cells	Taille des touffes d'aiguilles en cellules
+	Needs review	À revoir
+	New	Nouveau
+	New Object	Nouvel objet
+	New clip	Nouveau clip
+	New object	Nouvel objet
+	New skin	Nouvelle peau
+	New slots	Nouveaux emplacements
+	Nishita single-scatter sky (Rayleigh and Mie), lit by the sun's colour and direction. Off: a flat horizon gradient.	Ciel à diffusion simple de Nishita (Rayleigh et Mie), éclairé par la couleur et la direction du soleil. Désactivé : un dégradé d'horizon uni.
+	No Recent Files	Aucun fichier récent
+	No VOX models in the selected folder.	Aucun modèle VOX dans le dossier choisi.
+	No animation clips in this document.	Aucun clip d'animation dans ce document.
+	No face UVs	Aucun UV de face
+	No library folder available	Aucun dossier de bibliothèque disponible
+	No markers.	Aucun marqueur.
+	No matching models. Clear the search or filters.	Aucun modèle correspondant. Effacez la recherche ou les filtres.
+	No presets file	Aucun fichier de préréglages
+	No reference	Aucune référence
+	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Aucun retrait ne laisse une cellule plus fine que ce nombre de cellules (sa plus courte suite selon x, y ou z) sauf si elle l'était déjà. 1 = désactivé ; 2 garde pattes et nageoires d'au moins deux cellules.
+	No snap	Sans aimantation
+	Noise	Bruit
+	Noise feature size in cells	Taille des motifs du bruit en cellules
+	Noise layers	Couches de bruit
+	Noise patch size in cells.	Taille des taches de bruit en cellules.
+	Noise seed.	Graine du bruit.
+	Noise threshold	Seuil de bruit
+	Noise value a cell must reach	Valeur de bruit qu'une cellule doit atteindre
+	None	Aucun
+	Normal	Normal
+	Normal limit	Limite de normale
+	Number of splinters.	Nombre d'échardes.
+	Object	Objet
+	Objects	Objets
+	Occlusion	Occlusion
+	Occlusion rays per cell face; more is smoother and slower.	Rayons d'occlusion par face de cellule ; plus est plus lisse et plus lent.
+	Octaves	Octaves
+	Off	Désactivé
+	Off shows the source exactly	Désactivé montre exactement la source
+	Off turns the file's Y-up (glTF and most OBJ) to Z-up; on keeps its axes.	Désactivé convertit le Y vers le haut du fichier (glTF et la plupart des OBJ) en Z vers le haut ; activé garde ses axes.
+	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Désactivé : les autres objets visibles couvrent et masquent dans les vues mais ne changent jamais. Activé : l'objet actif est ajusté seul.
+	Offset	Décalage
+	Offset of each row from the next	Décalage de chaque rangée par rapport à la suivante
+	On: bounce light and sample emissive faces. Off: sun and sky only.	Activé : lumière indirecte et échantillonnage des faces émissives. Désactivé : soleil et ciel seulement.
+	One finger draws. Two orbit and pinch. Three pan.	Un doigt dessine. Deux pour orbiter et pincer. Trois pour panoramiquer.
+	One frame	Une image
+	One frame's height in pixels	Hauteur d'une image en pixels
+	One frame's width in pixels	Largeur d'une image en pixels
+	One mesh node per object, still sharing one skin, so a game can hide a part.	Un nœud de maillage par objet, partageant toujours une seule peau, pour qu'un jeu puisse masquer une partie.
+	One mesh per object	Un maillage par objet
+	One part per line: name x y z (a seed cell; more triples for more seeds of the part), name bone=NAME (that bone's pivot), or name marker=NAME. Add | nx ny nz ax ay az for a cutting plane the part keeps the normal's side of.	Une partie par ligne : name x y z (une cellule graine ; d'autres triplets pour d'autres graines de la partie), name bone=NAME (le pivot de cet os), ou name marker=NAME. Ajoutez | nx ny nz ax ay az pour un plan de coupe dont la partie garde le côté de la normale.
+	One per line in local cells: x y z radius, or x y z rx ry rz.	Un par ligne en cellules locales : x y z radius, ou x y z rx ry rz.
+	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Une par ligne, dans l'ordre : sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Puis des mots optionnels : sub (la creuser en douceur) ou int (ne garder que l'intérieur), k=N (lissage de cette forme), slot=N (sa couleur ; l'emplacement actif par défaut), rot=x,y,z (degrés). Un nombre entier est un centre de cellule.
+	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Un par ligne : x y z, puis optionnellement rx ry roll flatTop noise frequency. Une valeur omise prend les valeurs par défaut ci-dessous.
+	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un point x y z par ligne, en cellules locales de l'objet actif (ou cellules du monde avec Monde). Ils peuvent flotter au-dessus ou s'enfoncer sous la surface : chaque échantillon s'aligne sur la cellule de surface la plus proche.
+	Only	Seulement
+	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Seules les cellules de ces emplacements reçoivent le motif, par exemple 2. Vide = tous les emplacements.
+	Only cells of these slots, such as 3 4. Empty is every slot.	Seulement les cellules de ces emplacements, par exemple 3 4. Vide = tous les emplacements.
+	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Seulement les cellules dont z est dans cette bande, comme la ligne de flottaison. Les algues s'amincissent de bas en haut.
+	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Seulement les faces orientées à moins de 60 degrés de cette direction. +Z active Haut et −Z active Bas, les seules faces orientées ainsi.
+	Only the shape's outer edges rounded	Seulement les arêtes extérieures de la forme arrondies
+	Op	Op
+	Open	Ouvrir
+	Open Image Denoise	Open Image Denoise
+	Open Image Denoise on the finished frame, guided by the albedo and normal averaged over its samples (prefiltered with a lens, Aperture above 0). The viewport switches to it when Samples is reached. Loaded from {0}.	Open Image Denoise sur l'image terminée, guidé par l'albédo et la normale moyennés sur ses échantillons (préfiltrés avec un objectif, Ouverture au-dessus de 0). La vue y passe quand Échantillons est atteint. Chargé depuis {0}.
+	Open Image Denoise {0} ({1})	Open Image Denoise {0} ({1})
+	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Qualité d'Open Image Denoise : Rapide prend environ la moitié du temps de Élevée avec un peu moins de détail, pour un processeur lent comme celui d'un téléphone (MCP render denoiseQuality)
+	Open Recent	Ouvrir un fichier récent
+	Open a copy as a new document. The original file stays unchanged.	Ouvre une copie comme nouveau document. Le fichier d'origine reste inchangé.
+	Open copy	Ouvrir une copie
+	Open the full model, including its rig, as an unsaved copy	Ouvre le modèle complet, rig compris, comme copie non enregistrée
+	Open this variation as an unsaved copy that keeps its script and parameters	Ouvre cette variation comme copie non enregistrée qui garde son script et ses paramètres
+	Open…	Ouvrir…
+	Optimize	Optimiser
+	Optimize to views	Optimiser selon les vues
+	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Optionnel : une cellule de la partie qui reste. La partie de la graine en est d'abord coupée au cou le plus fin entre elles, pour qu'un cavalier touchant une carapace s'en détache. Vide : pas de coupe.
+	Orient	Orienter
+	Orient to views	Orienter selon les vues
+	Origin	Origine
+	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Origine x y z et taille x y z des cellules pouvant être peintes. Vide = les limites de l'objet.
+	Orthographic	Orthographique
+	Out	Dehors
+	Out of the wood, toward the part that breaks off.	Hors du bois, vers la partie qui se détache.
+	Outline	Contour
+	Outline from selection	Contour depuis la sélection
+	Outline points, one u v pair per line, in order	Points du contour, une paire u v par ligne, dans l'ordre
+	PNG	PNG
+	Paint	Peindre
+	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Peint les deux côtés en une étape : l'outil s'exécute à nouveau de l'autre côté d'un plan en travers de l'axe, sur la surface de ce côté, avec l'image en miroir. Le plan est le centre de l'objet sauf si À donne sa coordonnée en cellules (multiple de 0.5 ; la cellule c couvre c..c+1, donc 16 échange les cellules 15 et 16).
+	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Peindre tous les objets visibles ensemble (les parties d'un rig se cachent mutuellement des vues), au lieu de l'objet actif.
+	Paint from view	Peindre depuis la vue
+	Paint from views	Peindre depuis les vues
+	Paint plates	Peindre des plaques
+	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Peint une occlusion tracée par rayons et un soleil avec ombres dans l'atlas de couleurs, un texel par face de cellule, pour un affichage sans ombrage dans un jeu. Nécessite Atlas de couleurs.
+	Paint voxels with random selected colors	Peindre les voxels avec des couleurs sélectionnées au hasard
+	Paint voxels with selected color	Peindre les voxels avec la couleur sélectionnée
+	Pairs	Paires
+	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Paires source>cible, par exemple 3>5 4>6 : chaque cellule de l'emplacement 3 devient 5. 0 comme cible efface. Les paires s'appliquent en même temps, donc 3>4 4>3 les échange.
+	Palette	Palette
+	Palette hi	Palette haute
+	Palette indices mixed over the new face and the splinters.	Indices de palette mélangés sur la nouvelle face et les échardes.
+	Palette indices of the pattern, base to tip	Indices de palette du motif, de la base à la pointe
+	Palette indices, one picked per piece.	Indices de palette, un choisi par pièce.
+	Palette lo	Palette basse
+	Palette slot for the cell at the bottom of each gap. 0 keeps its colour.	Emplacement de palette de la cellule au fond de chaque écart. 0 garde sa couleur.
+	Palette slot for the faces a chip or pit uncovers, a slightly darker stone. 0 keeps their colour.	Emplacement de palette des faces qu'un éclat ou un trou découvre, une pierre un peu plus sombre. 0 garde leur couleur.
+	Palette slot for the outer part of each splinter, often a lighter wood. 0 uses the sapwood.	Emplacement de palette de la partie externe de chaque écharde, souvent un bois plus clair. 0 utilise l'aubier.
+	Palette slot for the rim of the new face and the base of rim splinters. 0 keeps the cells' colour.	Emplacement de palette du bord de la nouvelle face et de la base des échardes du bord. 0 garde la couleur des cellules.
+	Palette slot of nails and knots. 0 lays neither.	Emplacement de palette des clous et des nœuds. 0 n'en pose aucun.
+	Palette slot of the cell at the bottom of each fissure, a dark brown. 0 keeps its colour.	Emplacement de palette de la cellule au fond de chaque fissure, un brun foncé. 0 garde sa couleur.
+	Palette slot of the cell under each gap, a dark brown. 0 leaves that cell as it is.	Emplacement de palette de la cellule sous chaque écart, un brun foncé. 0 laisse cette cellule telle quelle.
+	Palette slots of the subtle colour noise; empty adds none.	Emplacements de palette du léger bruit de couleur ; vide n'en ajoute pas.
+	Palette slots the brush may change, such as 3, 4; empty changes every slot	Emplacements de palette que le pinceau peut modifier, par exemple 3, 4 ; vide modifie tous les emplacements
+	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Emplacements de palette que les couleurs peuvent prendre, par exemple 3 4 7. Vide = les emplacements que l'objet contient déjà.
+	Palette slots the cut and the skin may touch; empty is every slot.	Emplacements de palette que la coupe et la peau peuvent toucher ; vide = tous les emplacements.
+	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Emplacements de palette où tombent les couleurs des vues, le plus proche d'abord, par exemple 3 4 7. Vide crée un emplacement par couleur de vue.
+	Palettes	Palettes
+	Parallel projection in the viewport, the tracer, and saved images.	Projection parallèle dans la vue, le traceur et les images enregistrées.
+	Parametric	Paramétrique
+	Parent	Parent
+	Parity	Parité
+	Parts	Parties
+	Passes	Passes
+	Passes of the majority filter: a surface cell whose slot fewer than Min same of its surface neighbours share takes the slot most of them hold. 0 is off.	Passes du filtre majoritaire : une cellule de surface dont l'emplacement est partagé par moins de Min identiques de ses voisines de surface prend l'emplacement le plus fréquent parmi elles. 0 = désactivé.
+	Passes: each rounds the outside edges and corners off once more	Passes : chacune arrondit encore une fois les arêtes et coins extérieurs
+	Paste	Coller
+	Paste color	Coller la couleur
+	Patch	Zone
+	Patches tried per round	Zones essayées par tour
+	Path	Chemin
+	Path points in local cells, one per line: x y z, then optional twist (degrees) and scale.	Points du chemin en cellules locales, un par ligne : x y z, puis optionnellement la torsion (degrés) et l'échelle.
+	Path tracer	Traceur de chemins
+	Path-trace samples per pixel before the frame is done.	Échantillons de tracé de chemins par pixel avant que l'image soit terminée.
+	Pattern	Motif
+	Pebble	Galet
+	Period	Période
+	Perlin	Perlin
+	Phase	Phase
+	Pick a bone in the Bones tree.	Choisissez un os dans l'arbre Os.
+	Pick emissive faces by power for direct light	Choisir les faces émissives selon leur puissance pour la lumière directe
+	Piece kinds to mix.	Types de pièces à mélanger.
+	Piece size [min, max] in cells, 1..=16, or one number.	Taille des pièces [min, max] en cellules, 1..=16, ou un seul nombre.
+	Pieces	Pièces
+	Pieces fall from the top of the box and rest on what is below.	Les pièces tombent du haut de la boîte et se posent sur ce qui est dessous.
+	Pit depth	Profondeur des trous
+	Pits	Trous
+	Pivot	Pivot
+	Pivot at joint	Pivot à la jointure
+	Pixel art	Pixel art
+	Pixelate	Pixelliser
+	Pixelate views	Pixelliser les vues
+	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Pixels à l'intérieur du bord de chaque silhouette d'où sont lues les couleurs, pour que le fond anticrénelé n'atterrisse jamais sur le modèle.
+	Pixels kept clear inside each frame's edge	Pixels gardés libres à l'intérieur du bord de chaque image
+	Pixels near the key colour are background.	Les pixels proches de la couleur clé sont du fond.
+	Pixels with alpha below 128 are background.	Les pixels d'alpha inférieur à 128 sont du fond.
+	Place joints	Placer les jointures
+	Placement turn	Rotation de placement
+	Plane	Plan
+	Planks	Planches
+	Plant	Plante
+	Plate length range in cells along the grain.	Plage de longueur des plaques en cellules dans le sens du fil.
+	Plate slots	Emplacements des plaques
+	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Emplacements des plaques, quelques tons d'écorce ; chaque plaque en prend un, pour que le ton change de plaque en plaque, pas en bandes. Vide = emplacement actif.
+	Plate width range in cells around the wood, or across a flat plate such as a deck.	Plage de largeur des plaques en cellules autour du bois, ou en travers d'une plaque plate comme un pont.
+	Plates in the band.	Plaques dans la bande.
+	Plates per ring from the centre out, such as 5 9.	Plaques par anneau du centre vers l'extérieur, par exemple 5 9.
+	Point	Point
+	Point at selection	Point à la sélection
+	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Point : le centre du haut de la sélection. Boîte : une boîte de collision sur la sélection. Connecteur : une extrémité de jonction au centre de la sélection.
+	Points	Points
+	Polygon	Polygone
+	Polyline	Polyligne
+	Pose	Pose
+	Position	Position
+	Power	Puissance
+	Power-weighted NEE	NEE pondéré par la puissance
+	Prefix	Préfixe
+	Preview failed	Échec de l'aperçu
+	Preview failed.	Échec de l'aperçu.
+	Preview light	Lumière d'aperçu
+	Preview the cells this changes before applying it	Prévisualiser les cellules modifiées avant d'appliquer
+	Preview variations before opening or inserting	Prévisualiser les variations avant d'ouvrir ou d'insérer
+	Prism	Prisme
+	Probabilistic	Probabiliste
+	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Le verre probabiliste réfracte et réfléchit selon Fresnel ; Absorption est un rayon droit teinté.
+	Profile	Profil
+	Project	Projeter
+	Protect	Protéger
+	Pull the cells under the press along the drag, in the view plane	Tire les cellules sous l'appui le long du glissement, dans le plan de la vue
+	Push the surface in (dig) along the drag	Enfonce la surface (creuse) le long du glissement
+	Push the surface out along the drag	Pousse la surface vers l'extérieur le long du glissement
+	Put every bone's pivot where its bound part meets its parent's part (MCP place_joints): the overlap, the contact faces, or the nearest band	Place le pivot de chaque os là où sa partie liée rejoint celle de son parent (MCP place_joints) : le chevauchement, les faces de contact ou la bande la plus proche
+	Put the plane just past the far side, so the copy touches	Place le plan juste après la face opposée, pour que la copie touche
+	Put the sheet and the measured crops into the Carve from views rows (front, left, top), which Fit to views shares.	Met la planche et les cadrages mesurés dans les rangées de Creuser depuis les vues (face, gauche, dessus), partagées avec Ajuster aux vues.
+	Pyramid	Pyramide
+	Quality	Qualité
+	Quit	Quitter
+	Quit Froxel	Quitter Froxel
+	RIS samples	Échantillons RIS
+	Radial relief	Relief radial
+	Radii	Rayons
+	Radius	Rayon
+	Radius of the ball of neighbours counted around each cell; larger finds broader hollows.	Rayon de la boule de voisines comptées autour de chaque cellule ; plus grand trouve des creux plus larges.
+	Ragged	Irrégulier
+	Raggedness	Irrégularité
+	Raise columns on object	Élever des colonnes sur l'objet
+	Raise columns on selection	Élever des colonnes sur la sélection
+	Random	Aléatoire
+	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Variation aléatoire de la profondeur et de la place de chaque renfoncement, d'après Graine. 0 le garde régulier.
+	Random change of each brick's height	Variation aléatoire de la hauteur de chaque brique
+	Random seed	Graine aléatoire
+	Random tilt of each brick, in degrees	Inclinaison aléatoire de chaque brique, en degrés
+	Range	Plage
+	Reach	Portée
+	Reach of the occlusion in cells beyond the four that touch a corner.	Portée de l'occlusion en cellules au-delà des quatre qui touchent un coin.
+	Recent	Récents
+	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Renfoncements régulièrement répartis autour de l'axe. Un fût carré de côté s a 4 (s - 1) cellules de surface autour, donc 2 (s - 1) cannelures alternent cannelure et arête.
+	Recolor	Recolorer
+	Recolor to the active palette slot	Recolorer avec l'emplacement de palette actif
+	Recolour the surface instead of adding a layer on it.	Recolore la surface au lieu d'y ajouter une couche.
+	Recover	Récupérer
+	Recover unsaved work	Récupérer le travail non enregistré
+	Rectangle	Rectangle
+	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rectangles à retirer, comme un cavalier : x y largeur hauteur par ligne, en pixels d'image comme Recadrer (MCP erase).
+	Redo	Rétablir
+	Reduce palette	Réduire la palette
+	Reference	Référence
+	Reference…	Référence…
+	Refresh	Actualiser
+	Regenerate	Régénérer
+	Regions	Régions
+	Relief	Relief
+	Remove	Retirer
+	Remove a solid cell with at most this many solid neighbours; -1 never removes	Retire une cellule pleine ayant au plus ce nombre de voisines pleines ; -1 ne retire jamais
+	Remove a solid cell with at most this many solid neighbours; -1 never removes.	Retire une cellule pleine ayant au plus ce nombre de voisines pleines ; -1 ne retire jamais.
+	Remove all	Tout retirer
+	Remove at	Retirer à
+	Remove from favorites	Retirer des favoris
+	Remove small	Retirer les petites
+	Remove small erases every part with fewer cells: floaters, foam bits.	Retirer les petites efface chaque partie ayant moins de cellules : éléments flottants, bouts d'écume.
+	Remove stack	Retirer la pile
+	Remove stray voxels	Retirer les voxels isolés
+	Remove the emptied object afterwards (a part named like it keeps it).	Retirer ensuite l'objet vidé (une partie de même nom le conserve).
+	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Retire les cellules pleines couvertes par le balayage au lieu de remplir : une coupe en biais le long d'un contour fermé ou courbe. Palettes, Motif, Période, Mode et Graine ne s'appliquent pas.
+	Remove this marker (MCP remove_marker).	Retire ce marqueur (MCP remove_marker).
+	Render	Rendu
+	Render frame	Rendre l'image
+	Replace	Remplacer
+	Replace manifest	Remplacer le manifeste
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Remplacer écrit chaque cellule ; Vide ajoute seulement dans les cellules vides ; Peindre recolore les cellules pleines, pour projeter une texture sur une forme.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Remplacer écrit chaque cellule ; Vide ajoute seulement dans les cellules vides ; Peindre recolore les cellules pleines.
+	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Remplacer écrit chaque cellule ; Vide ajoute seulement dans les cellules vides ; Peindre recolore les cellules pleines ; Intersection efface les cellules pleines hors du mélange.
+	Replace, fill only empty cells, or paint solid ones	Remplacer, remplir seulement les cellules vides, ou peindre les pleines
+	Reset	Réinitialiser
+	Reset bone	Réinitialiser l'os
+	Rest	Repos
+	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Le repos est l'angle enregistré des parties : dessinées, modifiées et exportées tournées, cellules à plat sur leur propre grille.
+	Rest pose	Pose de repos
+	Restore the script's default parameters	Restaurer les paramètres par défaut du script
+	Review {0} notes	Revoir {0} notes
+	Ribs	Nervures
+	Right	Droite
+	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Glisser avec le bouton droit pour orbiter, la molette zoome, glisser avec le gauche modifie avec l'outil actif. Le mode Rendu calcule la scène par lancer de chemins.
+	Rim	Bord
+	Rim bias	Biais du bord
+	Rim width in cells along the surface at the dome's edge; 0 for none.	Largeur du bord en cellules le long de la surface au bord du dôme ; 0 pour aucun.
+	Ring length in cells.	Longueur d'anneau en cellules.
+	Rings	Anneaux
+	Rings along the length, stripes around it, or random cells.	Anneaux sur la longueur, bandes autour, ou cellules aléatoires.
+	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Anneaux découpe chaque anneau en secteurs, décalés d'un anneau à l'autre ; Voronoï donne à chaque cellule la plus proche des graines disposées dans les anneaux, pour des plaques plus rondes et irrégulières.
+	Roll	Roulis
+	Root	Racine
+	Rotate 90°	Pivoter de 90°
+	Rotation	Rotation
+	Roughness	Rugosité
+	Round	Rond
+	Round ends	Bouts ronds
+	Round joint pivots to cell corners, cell centres, or half cells	Arrondir les pivots de jointure aux coins de cellules, centres de cellules ou demi-cellules
+	Round weight	Poids de l'arrondi
+	Rounded box	Boîte arrondie
+	Rounded_box	Boîte arrondie
+	Rounding	Arrondi
+	Roundness exponent	Exposant d'arrondi
+	Rounds	Tours
+	Row spacing around the body, in cells	Espacement des rangées autour du corps, en cellules
+	Rows	Rangées
+	Run	Exécuter
+	Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails.	Exécute le script. Tout ce qu'il écrit forme une étape d'annulation, comme MCP batch, et le document reste inchangé si le script échoue.
+	Running {0}… {1} s	Exécution de {0}… {1} s
+	Same seed, same boards.	Même graine, mêmes planches.
+	Same seed, same break.	Même graine, même cassure.
+	Same seed, same clumps.	Même graine, mêmes touffes.
+	Same seed, same columns.	Même graine, mêmes colonnes.
+	Same seed, same growth.	Même graine, même croissance.
+	Same seed, same heap.	Même graine, même tas.
+	Same seed, same joints.	Même graine, mêmes joints.
+	Same seed, same plates.	Même graine, mêmes plaques.
+	Same seed, same weathering.	Même graine, même altération.
+	Samples	Échantillons
+	Samples every pixel takes before it may stop	Échantillons de chaque pixel avant qu'il puisse s'arrêter
+	Sampling seed: the same seed gives the same noise, frame after frame	Graine d'échantillonnage : la même graine donne le même bruit, image après image
+	Sapwood	Aubier
+	Save	Enregistrer
+	Save As…	Enregistrer sous…
+	Save Render	Enregistrer le rendu
+	Save a new model	Enregistrer un nouveau modèle
+	Save changes to {0}?	Enregistrer les modifications de {0} ?
+	Save copy	Enregistrer une copie
+	Save model view…	Enregistrer la vue du modèle…
+	Save preview…	Enregistrer l'aperçu…
+	Save render…	Enregistrer le rendu…
+	Save the current document before recovering another copy.	Enregistrez le document actuel avant de récupérer une autre copie.
+	Save the sheet with the selected metadata format	Enregistre la feuille avec le format de métadonnées choisi
+	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Enregistre cette rotation comme Repos de l'os, pour que la partie garde l'angle dans le fichier et l'export glTF (MCP set_bone restFromPose)
+	Save to My models	Enregistrer dans Mes modèles
+	Scale	Échelle
+	Scale across the axis at the origin.	Échelle en travers de l'axe à l'origine.
+	Scale at the end of the length.	Échelle à la fin de la longueur.
+	Scatter	Disperser
+	Scatter over object	Disperser sur l'objet
+	Scatter over selection	Disperser sur la sélection
+	Scene	Scène
+	Script	Script
+	Sculpt	Sculpter
+	Seam	Jointure
+	Seam size	Taille des jointures
+	Seam: degrees around the boundary between two views where they blend; 0 is a hard seam.	Jointure : degrés autour de la frontière entre deux vues où elles se mélangent ; 0 = jointure nette.
+	Seams	Jointures
+	Search models or categories	Rechercher des modèles ou catégories
+	Second slot	Second emplacement
+	Section across a recess: u round-bottomed, v straight sides, flat a flat floor with sloped sides.	Section en travers d'un renfoncement : u fond arrondi, v côtés droits, flat fond plat aux côtés inclinés.
+	Section across the path, in cells	Section en travers du chemin, en cellules
+	Section up from the path, in cells	Section vers le haut depuis le chemin, en cellules
+	Sectors	Secteurs
+	Seed	Graine
+	Seed at selection	Graine à la sélection
+	Seed color	Couleur de graine
+	Seed of the noise or branching	Graine du bruit ou de la ramification
+	Seed of the outline noise and the random pattern.	Graine du bruit du contour et du motif aléatoire.
+	Seed of the random pattern	Graine du motif aléatoire
+	Seed of the random pattern.	Graine du motif aléatoire.
+	Select a bone to pose it.	Sélectionnez un os pour le poser.
+	Select connected cells.	Sélectionner les cellules connectées.
+	Select the object and pick the voxels this is about	Sélectionne l'objet et choisit les voxels concernés
+	Select the preview to rotate	Sélectionnez l'aperçu à faire pivoter
+	Select voxels by color	Sélectionner les voxels par couleur
+	Selection	Sélection
+	Semantic	Sémantique
+	Set	Définir
+	Set Bevel in the Export section to preview it here, in the edit view.	Réglez Biseau dans la section Export pour le prévisualiser ici, dans la vue d'édition.
+	Shade	Teinte
+	Shade cavities on object	Ombrer les cavités de l'objet
+	Shade cavities on selection	Ombrer les cavités de la sélection
+	Shades	Teintes
+	Shape	Forme
+	Shape adds and removes cells along the view rays (excess rays cleared, missing ones filled, rough cells tidied); Colour gives every cell a view sees the slot nearest the sheet's colours.	Forme ajoute et retire des cellules le long des rayons des vues (rayons en excès vidés, manquants remplis, cellules rugueuses nettoyées) ; Couleur donne à chaque cellule vue l'emplacement le plus proche des couleurs de la planche.
+	Shape at selection	Forme à la sélection
+	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Forme : vide les rayons en excès et ajoute une cellule sur un rayon manquant (touchant le corps, dans toutes les autres vues), conservée seulement si les vues concordent mieux. Couleur : chaque cellule de surface prend l'emplacement sur lequel s'accordent les vues qui la voient, pondéré selon leur orientation, lissé en taches. Creuser : une cellule sur une arête que deux vues peignent différemment part quand les deux rencontrent encore le corps derrière et concordent mieux.
+	Shapes	Formes
+	Shard	Éclat
+	Share of boards with a knot along the middle, with Dark.	Part des planches avec un nœud au milieu, avec Sombre.
+	Share of boards with a nail near each end, with Dark.	Part des planches avec un clou près de chaque bout, avec Sombre.
+	Share of cushion edges over a drop that a drape hangs from.	Part des bords de coussins au-dessus d'un vide d'où pend un drapé.
+	Share of free cells that grow	Part des cellules libres qui poussent
+	Share of light that passes through the glass; the rest is its diffuse surface	Part de la lumière qui traverse le verre ; le reste est sa surface diffuse
+	Share of piece boundaries that crack.	Part des limites entre pièces qui se fissurent.
+	Share of plates with a crack part way across.	Part des plaques avec une fissure sur une partie de leur largeur.
+	Share of the dome's radius the central plate spans; 0 for none.	Part du rayon du dôme couverte par la plaque centrale ; 0 pour aucune.
+	Share of the exposed cells the noise recolours.	Part des cellules exposées que le bruit recolore.
+	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Part du rayon couverte par la bande extérieure, et ses plaques (0 = une bande continue).
+	Share of top edge cells a strand starts from.	Part des cellules d'arête supérieure d'où part un brin.
+	Share of top edges a curtain runs down from.	Part des arêtes supérieures d'où descend un rideau.
+	Sharpness	Netteté
+	Sharpness: the power of the facing weight; higher is closer to Nearest.	Netteté : la puissance du poids d'orientation ; plus haut se rapproche de Le plus proche.
+	Sheet	Planche
+	Sheet of files…	Planche de fichiers…
+	Sheet of variants…	Planche de variantes…
+	Shell	Coque
+	Shell plates	Plaques de coque
+	Shell thickness in cells; 0 is solid	Épaisseur de la coque en cellules ; 0 = plein
+	Shortest and longest brick, in cells	Brique la plus courte et la plus longue, en cellules
+	Show	Afficher
+	Show All	Tout afficher
+	Show the tree	Afficher l'arbre
+	Shuffles the order rays are visited in; the same seed gives the same result.	Mélange l'ordre de parcours des rayons ; la même graine donne le même résultat.
+	Side	Côté
+	Sides	Côtés
+	Sides of the prism's polygon	Côtés du polygone du prisme
+	Size	Taille
+	Size: cells along the longest axis. Voxel: metres per cell, so the mesh keeps its real size (0.08 for 0.08 m voxels). Scale: cells per file unit.	Taille : cellules sur l'axe le plus long. Voxel : mètres par cellule, pour que le maillage garde sa taille réelle (0.08 pour des voxels de 0.08 m). Échelle : cellules par unité du fichier.
+	Skin	Peau
+	Sky	Ciel
+	Sky intensity.	Intensité du ciel.
+	Slope	Pente
+	Slot	Emplacement
+	Slot at the noise peak	Emplacement au pic du bruit
+	Slot just above the threshold	Emplacement juste au-dessus du seuil
+	Slot of the columns, usually the stone. 0 is the active slot.	Emplacement des colonnes, généralement la pierre. 0 = emplacement actif.
+	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Emplacement de l'intérieur sombre visible entre les touffes. 0 = le premier des palettes.
+	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Emplacement des lignes entre renfoncements (nervures d'un dôme, listels d'une colonne), leur largeur pour les fuseaux, et les cellules dont les relever. L'emplacement 0 les laisse tels quels.
+	Slots	Emplacements
+	Slots both passes leave alone, such as the eyes.	Emplacements que les deux passes laissent intacts, comme les yeux.
+	Slots laid out by the pattern; empty is the active slot.	Emplacements disposés par le motif ; vide = emplacement actif.
+	Slots never written even if they are crown slots. Any slot outside Palettes, Core, and From (the wood) is kept already.	Emplacements jamais écrits même s'ils font partie de la couronne. Tout emplacement hors de Palettes, Noyau et Depuis (le bois) est déjà conservé.
+	Slots of the existing crown, the leaves.	Emplacements de la couronne existante, les feuilles.
+	Slots or #rrggbb colours to snap to, such as 3 4 #e8822a.	Emplacements ou couleurs #rrggbb vers lesquels aligner, par exemple 3 4 #e8822a.
+	Slots per kind, such as 3 4 5: each plate picks one by Seed. Empty ring slots paint the active slot; empty central and band take the ring's, an empty rim the band's.	Emplacements par type, par exemple 3 4 5 : chaque plaque en choisit un selon Graine. Des emplacements d'anneau vides peignent l'emplacement actif ; central et bande vides prennent ceux de l'anneau, un bord vide ceux de la bande.
+	Slots that may be repainted, such as 3 4. Empty is every slot.	Emplacements pouvant être repeints, par exemple 3 4. Vide = tous les emplacements.
+	Slots that may be repainted, such as 3 4; other cells keep theirs. Empty is every slot.	Emplacements pouvant être repeints, par exemple 3 4 ; les autres cellules gardent le leur. Vide = tous les emplacements.
+	Slots that may change, such as 3 4; others keep theirs. Empty is every slot.	Emplacements pouvant changer, par exemple 3 4 ; les autres gardent le leur. Vide = tous les emplacements.
+	Slots the skin never covers	Emplacements que la peau ne couvre jamais
+	Slots to ignore, such as moss, vines, and rope.	Emplacements à ignorer, comme mousse, lianes et cordes.
+	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Emplacements dont les cellules ne sont jamais retirées ni recolorées, comme les yeux posés à la main 9 10.
+	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Emplacements dont l'ajustement ne retire ni ne recolore jamais les cellules, comme les yeux posés à la main 9 10. Ils couvrent et masquent toujours.
+	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Les petites couleurs distinctes (yeux, bouche) reçoivent leur propre emplacement au lieu de se fondre dans un grand groupe.
+	Small distinct colours (eyes, a mouth) keep a slot of their own.	Les petites couleurs distinctes (yeux, bouche) gardent leur propre emplacement.
+	Smooth	Lisser
+	Smooth edges	Arêtes lisses
+	Smooth follows a curve through the points, as a smooth tube does.	Lisser suit une courbe passant par les points, comme un tube lisse.
+	Smooth k	k de lissage
+	Smooth object	Lisser l'objet
+	Smooth passes a closed curve through the points; off joins them with straight runs.	Lisser fait passer une courbe fermée par les points ; désactivé les relie par des segments droits.
+	Smooth passes a curve through the points; off joins them straight.	Lisser fait passer une courbe par les points ; désactivé les relie en ligne droite.
+	Smooth passes a curve through the points; off joins them with straight runs.	Lisser fait passer une courbe par les points ; désactivé les relie par des segments droits.
+	Smooth passes over the hull.	Passes de lissage sur l'enveloppe.
+	Smooth selection	Lisser la sélection
+	Smooth weight	Poids du lissage
+	Snap	Aimanter
+	Snapshot check	Vérification de l'instantané
+	Soft	Doux
+	Solid	Plein
+	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Cellules pleines peintes sous la surface visible le long de chaque rayon ; 1 = la surface seule.
+	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Plein remplit tout ce qu'une inondation depuis le bord de la boîte ne peut atteindre, pour qu'un maillage creux ou à double paroi sorte plein ; un maillage ouvert (trous, coutures, dessous ouvert) a d'abord ses ouvertures scellées à leurs bords. Parité est l'ancien vote de parité des rayons selon X, Y et Z. Coque n'écrit que les cellules touchées par la surface.
+	Source	Source
+	Spacing	Espacement
+	Splinter length [min, max] in cells, 1..=64.	Longueur des échardes [min, max] en cellules, 1..=64.
+	Splinter radius at its base.	Rayon d'une écharde à sa base.
+	Splinters	Échardes
+	Split	Scinder
+	Split object	Scinder l'objet
+	Split parts	Scinder en parties
+	Sprite Studio	Sprite Studio
+	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio : dessine le modèle depuis 4, 8 ou 16 directions dans une feuille de sprites
+	Sprite Studio…	Sprite Studio…
+	Sprites	Sprites
+	Square	Carré
+	Stack on	Empiler sur
+	Stagger	Décaler
+	Start	Début
+	Starter	Modèle de départ
+	Statistics	Statistiques
+	Step	Pas
+	Steps	Pas
+	Stochastic Sampling GI	GI par échantillonnage stochastique
+	Stone width range in cells: column width, block length, or crack piece size.	Plage de largeur des pierres en cellules : largeur de colonne, longueur de bloc ou taille des morceaux de fissure.
+	Stop each pixel once its noise is under the threshold	Arrête chaque pixel dès que son bruit passe sous le seuil
+	Stops early when a pass changes nothing	S'arrête tôt quand une passe ne change rien
+	Store a linear COLOR_0 on each vertex instead of the palette texture.	Stocke un COLOR_0 linéaire sur chaque sommet au lieu de la texture de palette.
+	Straight	Droit
+	Straight spans between the points instead of a smooth curve	Segments droits entre les points au lieu d'une courbe lisse
+	Strand	Brin
+	Strand length range in cells.	Plage de longueur des brins en cellules.
+	Strand {0}	Brin {0}
+	Strand {0} of {1}	Brin {0} sur {1}
+	Strands	Brins
+	Strength	Force
+	Strength of the baked ambient light.	Intensité de la lumière ambiante précalculée.
+	Strength of the baked sun.	Intensité du soleil précalculé.
+	Stripes	Bandes
+	Stripes around the tube	Bandes autour du tube
+	Stroke	Trait
+	Style	Style
+	Sun	Soleil
+	Sun colour	Couleur du soleil
+	Sun direction round up in degrees	Direction du soleil autour de la verticale en degrés
+	Sun disc size in degrees	Taille du disque solaire en degrés
+	Sun energy	Énergie du soleil
+	Sun from Light	Soleil depuis Lumière
+	Sun height above the horizon in degrees	Hauteur du soleil au-dessus de l'horizon en degrés
+	Sun intensity.	Intensité du soleil.
+	Sun softness	Douceur du soleil
+	Surface roughness; 0 is a mirror	Rugosité de la surface ; 0 = miroir
+	Surface stroke	Trait de surface
+	Sway	Balancement
+	Sway and bob of palette slots with motion, in the edit view only	Balancement et oscillation des emplacements de palette avec mouvement, dans la vue d'édition seulement
+	Sweep	Balayage
+	Sweeps	Balayages
+	Symmetric	Symétrique
+	Symmetry	Symétrie
+	System Language	Langue du système
+	TEXCOORD_0 steps for a face-by-face twinkle shader	Pas TEXCOORD_0 pour un shader de scintillement face par face
+	Take	Prendre
+	Take the sun and ambient light of a lighting preset, such as old_pond.	Prend le soleil et la lumière ambiante d'un préréglage d'éclairage, comme old_pond.
+	Tap a voxel, or tap here to cancel	Touchez un voxel, ou touchez ici pour annuler
+	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Touchez : désactivé, Rapide, Élevée (qualité d'Open Image Denoise) ; Rapide prend environ la moitié du temps
+	Taper	Effiler
+	Target	Cible
+	Temporal smooth	Lissage temporel
+	Texture	Texture
+	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture : la texture de couleur de base multipliée par son facteur et par les couleurs de sommets, au point le plus proche de la surface. Sommet : couleurs de sommets seulement.
+	That name is taken. Choose another name.	Ce nom est pris. Choisissez un autre nom.
+	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	La version Mac App Store est en sandbox : les outils MCP n'atteignent que les fichiers ouverts ou enregistrés ici et les dossiers que vous autorisez. Un dossier autorisé le reste après un redémarrage.
+	The PNG of this view. Several views can be crops of one sheet.	Le PNG de cette vue. Plusieurs vues peuvent être des cadrages d'une même planche.
+	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	Le PNG à peindre : un motif, ou un cadrage de la planche de rotation. Les pixels de fond laissent la surface intacte.
+	The active palette slot	L'emplacement de palette actif
+	The axis across it, the two other coordinates in x, y, z order. Off: the middle of the solid.	L'axe en travers, les deux autres coordonnées dans l'ordre x, y, z. Désactivé : le milieu du solide.
+	The axis the bend, taper, or twist runs along.	L'axe le long duquel s'exerce la courbure, l'effilement ou la torsion.
+	The axis the recesses repeat round.	L'axe autour duquel les renfoncements se répètent.
+	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	La boîte x y z en cellules ; 0 suit les proportions des vues, donc 0 20 0 est une créature de 20 cellules de long.
+	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	La boîte x y z en cellules ; chaque vue y est étirée. Vide prend les vues à Cellules / px.
+	The brush's shape	La forme du pinceau
+	The centre of the part to scale, in local cells. With a selection, its centre is used.	Le centre de la partie à mettre à l'échelle, en cellules locales. Avec une sélection, son centre est utilisé.
+	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Le contour fermé du plan en cellules locales, un point par ligne : x y. Toute cellule pleine hors de la surface disparaît, comme les flancs d'une coque se resserrant vers sa quille.
+	The concept PNG: a turnaround sheet or one view.	Le PNG de concept : une planche de rotation ou une seule vue.
+	The convex outline of the selected cells in the plane, and their depth range.	Le contour convexe des cellules sélectionnées dans le plan, et leur plage de profondeur.
+	The cube side in cells.	Le côté du cube en cellules.
+	The end the point or crown is at	L'extrémité où se trouve la pointe ou la cime
+	The ends of the axis left without a cap	Les extrémités de l'axe laissées sans calotte
+	The face's outward direction. The face is found in the cells, so a swept, curved wall works.	La direction extérieure de la face. La face est trouvée dans les cellules, donc un mur balayé et courbe fonctionne.
+	The fast lit raster of the viewport, from this camera angle	Le rendu tramé éclairé rapide de la vue, sous cet angle de caméra
+	The first column's yaw; −90 is face-on for a model facing −Y	Le lacet de la première colonne ; −90 est de face pour un modèle tourné vers −Y
+	The flow the rows run along	Le sens d'écoulement que suivent les rangées
+	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	La caméra de jeu : celle de frog-world, orthographique, lacet -135, tangage 32, sauf si Préréglages de caméra… ou camera_presets.json de l'utilisateur redéfinit game ; tournée par Rotation de placement (MCP set_view et preview preset game)
+	The image's rectangle in pixels: x y width height. Empty is the whole image.	Le rectangle de l'image en pixels : x y largeur hauteur. Vide = toute l'image.
+	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	La plus grande image remplit son cadre moins la marge ; désactivé, un nombre fixe de pixels par voxel
+	The leaves' slot	L'emplacement des feuilles
+	The length of a tooth along a step, in cells.	La longueur d'une dent le long d'une marche, en cellules.
+	The map's range spans the box along the view.	La plage de la carte couvre la boîte le long de la vue.
+	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Le nom du marqueur, comme ledge_top_4m ; un marqueur du même nom est remplacé. Le nœud glTF le reprend.
+	The most the surface moves, in cells	Le déplacement maximal de la surface, en cellules
+	The most the surface moves, in cells.	Le déplacement maximal de la surface, en cellules.
+	The needles' slot	L'emplacement des aiguilles
+	The outline's plane; it is extruded along the other axis	Le plan du contour ; il est extrudé le long de l'autre axe
+	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	L'image à poser sur la surface : un œil, une bouche, une marque. Les pixels de fond laissent la surface intacte.
+	The plane's cell edge on this axis	Le bord de cellule du plan sur cet axe
+	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	La coordonnée du plan le long de l'axe en cellules ; vide = le milieu des limites de l'objet.
+	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	La coordonnée du plan le long de l'axe en cellules locales, multiple de 0.5 ; vide = le milieu des limites de l'objet.
+	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Le point de la boîte du maillage placé à Position : le coin bas, le centre ou le centre du dessous.
+	The preview is still loading.	L'aperçu est encore en chargement.
+	The preview pose as it is in the editor	La pose d'aperçu telle qu'elle est dans l'éditeur
+	The same seed gives the same voxels	La même graine donne les mêmes voxels
+	The scene changed since this check. Check again.	La scène a changé depuis cette vérification. Vérifiez à nouveau.
+	The seam slot, or Groove to cut the seams Seam depth cells deep.	L'emplacement des jointures, ou Rainure pour creuser les jointures de Profondeur de jointure cellules.
+	The selection's centre.	Le centre de la sélection.
+	The shape generated inside the box	La forme générée dans la boîte
+	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	La forme inscrite dans la boîte de la sélection. L'objet actif garde ses cellules à l'intérieur, telles quelles, et perd le reste.
+	The shape's long axis	Le grand axe de la forme
+	The share of a cube's cells that makes it solid.	La part des cellules d'un cube qui le rend plein.
+	The share of teeth flipped from the alternating pattern.	La part des dents inversées par rapport au motif alterné.
+	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Le côté d'où regarde l'image, pour un modèle tourné vers −Y : Dessus regarde vers le bas avec le bas de l'image vers −Y ; Gauche (côté) regarde depuis +X avec l'avant du modèle à gauche de l'image.
+	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Le côté d'où regarde la vue, pour un modèle tourné vers −Y : Gauche (côté) regarde depuis +X avec l'avant du modèle à gauche de l'image.
+	The skin's palette slot; 0 is the active slot.	L'emplacement de palette de la peau ; 0 = emplacement actif.
+	The skin's thickness inward from the surface, in cells.	L'épaisseur de la peau vers l'intérieur depuis la surface, en cellules.
+	The slot foliage grows from	L'emplacement d'où pousse le feuillage
+	The slot's material in Render mode and the tracers	Le matériau de l'emplacement en mode Rendu et dans les traceurs
+	The slots colours quantise into, such as 3 4 7.	Les emplacements dans lesquels les couleurs sont quantifiées, par exemple 3 4 7.
+	The sprite build stopped unexpectedly.	La création des sprites s'est arrêtée de façon inattendue.
+	The sun disc's half angle in degrees; 0 is a hard shadow.	Le demi-angle du disque solaire en degrés ; 0 = ombre nette.
+	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	La tolérance : aucune boîte ne contient un bloc vide de cette largeur sur chaque axe, donc une cale, une trappe ou un trou au moins aussi large reste ouvert. Plus grand donne moins de boîtes et plus de volume vide rempli ; 1 ne remplit rien.
+	The top layer of the boards. Off: the top of the selection's box, or of the object.	La couche supérieure des planches. Désactivé : le haut de la boîte de la sélection, ou de l'objet.
+	The view changed. A new frame starts once it holds still.	La vue a changé. Une nouvelle image commence dès qu'elle est immobile.
+	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Le rectangle de la vue dans le concept, en pixels : x y largeur hauteur. Vide = toute l'image.
+	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Le rectangle de la vue dans l'image, en pixels : x y largeur hauteur. Vide = toute l'image.
+	The way the boards run.	Le sens des planches.
+	The way the cells curl, across the axis.	Le sens dans lequel les cellules s'enroulent, en travers de l'axe.
+	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Le sens du fil : un axe passant au milieu du bois, ou les points du tube ou du balayage qui l'a créé, pour que les plaques suivent sa courbure.
+	The way the joining end faces.	Le sens vers lequel l'extrémité de jonction est tournée.
+	The way the wedge's slope climbs	Le sens dans lequel monte la pente du coin
+	The window's active tool	L'outil actif de la fenêtre
+	The wood's path in local cells, one point per line: x y z (a tube's radius or a sweep's twist and scale after them are ignored).	Le chemin du bois en cellules locales, un point par ligne : x y z (le rayon d'un tube ou la torsion et l'échelle d'un balayage qui suivent sont ignorés).
+	Thicken (above 0) or thin (below 0) the whole blended form, in cells.	Épaissir (au-dessus de 0) ou amincir (en dessous de 0) toute la forme mélangée, en cellules.
+	Thickness	Épaisseur
+	Thickness over width; 1 is round	Épaisseur sur largeur ; 1 = rond
+	Thin	Fin
+	Thinner parts keep their cells	Les parties plus fines gardent leurs cellules
+	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Ce froxel est compilé sans la fonction clip (cargo build --release --features clip-metal).
+	This model has no parameters.	Ce modèle n'a pas de paramètres.
+	This model has no script.	Ce modèle n'a pas de script.
+	This object carries a script. It runs when you regenerate.	Cet objet porte un script. Il s'exécute quand vous régénérez.
+	Threshold	Seuil
+	Through the solid	À travers le solide
+	Tiers	Étages
+	Tiers of needles	Étages d'aiguilles
+	Tilt	Inclinaison
+	Time	Temps
+	Tip slot	Emplacement de pointe
+	To	Vers
+	To bones	Vers les os
+	Tolerance	Tolérance
+	Tolerance: RGB distance from the key colour that still counts as background.	Tolérance : distance RGB à la couleur clé qui compte encore comme fond.
+	Tolerance: cells in front of a depth surface that stay.	Tolérance : cellules devant une surface de profondeur qui restent.
+	Tone the floor cells in the middle of each recess. Slot 0 makes a darker shade of each cell's own slot.	Teinte les cellules du fond au milieu de chaque renfoncement. L'emplacement 0 crée une teinte plus sombre de l'emplacement propre de chaque cellule.
+	Tone the slope cells by the ridges. Slot 0 makes a lighter shade of each cell's own slot.	Teinte les cellules de pente près des arêtes. L'emplacement 0 crée une teinte plus claire de l'emplacement propre de chaque cellule.
+	Tool	Outil
+	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Les outils modifient une partie posée là où elle est dessinée ; ses cellules restent sur sa propre grille.
+	Top	Dessus
+	Torus	Tore
+	Touching	En contact
+	Toward	Vers
+	Trace a new frame of the view as it is now, without waiting for it to hold still	Trace une nouvelle image de la vue telle qu'elle est, sans attendre qu'elle soit immobile
+	Transparency	Transparence
+	Transparent	Transparent
+	Transparent pixels if the crop has any, else the commonest colour of the image border.	Pixels transparents si le cadrage en contient, sinon la couleur la plus courante du bord de l'image.
+	Tree	Arbre
+	Trim	Rogner
+	Trim object	Rogner l'objet
+	Trim selection	Rogner la sélection
+	Trunk	Tronc
+	Trunk thickness	Épaisseur du tronc
+	Tube	Tube
+	Tube radius in cells; 0.5 is one cell thick	Rayon du tube en cellules ; 0.5 = une cellule d'épaisseur
+	Tube thickness as a share of the radius	Épaisseur du tube en part du rayon
+	Turn	Rotation
+	Turn 90°	Pivoter de 90°
+	Turn bricks toward the surface	Orienter les briques vers la surface
+	Turns	Tours
+	Turns along the axis	Tours le long de l'axe
+	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Fait tourner le motif, en degrés : pour les cannelures une part de la longueur du contour, pour les fuseaux un angle. 0 place une arête ou une nervure à 0.
+	Twist	Tordre
+	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Saisissez #rrggbb ou #rrggbbaa et appuyez sur Entrée : MCP set_palette color sur l'emplacement actif.
+	U	U
+	Undo	Annuler
+	Untitled	Sans titre
+	Up	Haut
+	Up from the path.	Vers le haut depuis le chemin.
+	Upright	Debout
+	Use active palette slot	Utiliser l'emplacement de palette actif
+	Use color	Utiliser la couleur
+	Use crops	Utiliser les cadrages
+	Use the top colour for the whole background	Utiliser la couleur du haut pour tout l'arrière-plan
+	Use this view. Carve needs 2 or 3, or 1 with a depth map.	Utiliser cette vue. Creuser en nécessite 2 ou 3, ou 1 avec une carte de profondeur.
+	Used	Utilisés
+	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Utilisés : les emplacements que l'objet utilise déjà. Nouveaux : jusqu'à N nouvelles couleurs groupées depuis celles de la planche, dans des emplacements libres, yeux et bouches gardant les leurs. Emplacements : les emplacements listés.
+	Uses the views, crops, and background of Carve from views.	Utilise les vues, cadrages et arrière-plan de Creuser depuis les vues.
+	V	V
+	Variation	Variation
+	Vertex	Sommet
+	Vertex colors	Couleurs de sommets
+	View	Vue
+	Viewport	Vue
+	Viewport is the window's camera now; Game is the gameplay preset, with the Camera section's Camera presets… and Placement turn; Front, Left, and Top are orthographic views like a turnaround sheet.	Vue est désormais la caméra de la fenêtre ; Jeu est le préréglage de jeu, avec les Préréglages de caméra… et la Rotation de placement de la section Caméra ; Face, Gauche et Dessus sont des vues orthographiques comme une planche de rotation.
+	Viewport light	Lumière de la vue
+	Views	Vues
+	Vine slots from the anchor to the tip; give them rising sway in Material. Empty is the active slot.	Emplacements des lianes de l'ancrage à la pointe ; donnez-leur un balancement croissant dans Matériau. Vide = emplacement actif.
+	Vines	Lianes
+	Volume	Volume
+	Voronoi	Voronoï
+	Voxel	Voxel
+	Voxel size	Taille de voxel
+	Voxels	Voxels
+	Wait for the sheet to finish	Attendez la fin de la planche
+	Wall	Mur
+	Weather	Altération
+	Weather object	Altérer l'objet
+	Weather selection	Altérer la sélection
+	Wedge	Coin
+	Weight and superellipse exponent of the rounding prior. Three axis views cannot see a round head's diagonal corners; cells outside the superellipse inscribed in each cross-section (or outside the Reference) go wherever no silhouette needs them. Weight 0 keeps the box-like hull; exponent 2 is an ellipse, larger is squarer.	Poids et exposant de superellipse de l'a priori d'arrondi. Trois vues axiales ne voient pas les coins diagonaux d'une tête ronde ; les cellules hors de la superellipse inscrite dans chaque section (ou hors de la Référence) vont là où aucune silhouette n'en a besoin. Poids 0 garde l'enveloppe carrée ; exposant 2 est une ellipse, plus grand est plus carré.
+	Weight of the neighbours against the views' vote: higher merges colour patches more and drops specks.	Poids des voisines face au vote des vues : plus haut fusionne davantage les taches de couleur et retire les points.
+	Weights	Poids
+	What the camera sees where it hits no cell; the sky still lights the model	Ce que voit la caméra là où elle ne touche aucune cellule ; le ciel éclaire toujours le modèle
+	Where along the axis it starts, in local cells. Off: the cells' lowest.	Où il commence le long de l'axe, en cellules locales. Désactivé : la plus basse des cellules.
+	Where aoStrength goes.	Où va aoStrength.
+	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Où tombe l'ancre, en cellules de l'objet actif ; avec Nouvel objet, la position du nouvel objet dans le monde.
+	Where the pixelated views are written, side by side, 8 pixels a cell.	Où sont écrites les vues pixellisées, côte à côte, 8 pixels par cellule.
+	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Les faces sur lesquelles il pousse. Bas prend les dessous, comme le dessous sombre d'une couronne d'arbre.
+	Which neighbours join cells into one part: faces (6), faces and edges (18), or faces, edges, and corners (26).	Quelles voisines joignent les cellules en une partie : faces (6), faces et arêtes (18), ou faces, arêtes et coins (26).
+	Which pixels of every view are background.	Quels pixels de chaque vue sont du fond.
+	Which pixels of the concept are background.	Quels pixels du concept sont du fond.
+	Which pixels of the image are background.	Quels pixels de l'image sont du fond.
+	Which pixels of the image are background. Alpha on an opaque image paints every pixel.	Quels pixels de l'image sont du fond. Alpha sur une image opaque peint chaque pixel.
+	Which pixels of the sheet are background.	Quels pixels de la planche sont du fond.
+	Which views of Carve from views (in their row order) recolour cells; a view turned off here still shapes the object. Turn the side view off when its features would land beside the front view's (a face's eyes).	Quelles vues de Creuser depuis les vues (dans l'ordre des rangées) recolorent les cellules ; une vue désactivée ici façonne toujours l'objet. Désactivez la vue de côté quand ses détails tomberaient à côté de ceux de la vue de face (les yeux d'un visage).
+	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Quelles vues de Creuser depuis les vues (dans l'ordre des rangées) votent sur les couleurs ; une vue désactivée ici façonne toujours l'objet.
+	Whole multiplier of the emission	Multiplicateur global de l'émission
+	Whole object	Objet entier
+	Width	Largeur
+	Width across the surface in cells; 1 is a one-cell line.	Largeur sur la surface en cellules ; 1 = une ligne d'une cellule.
+	Width in cells and depth into the solid.	Largeur en cellules et profondeur dans le solide.
+	Wildness	Fantaisie
+	Wind the helix clockwise	Enrouler l'hélice dans le sens horaire
+	Wire thickness as a share of the box	Épaisseur du fil en part de la boîte
+	With	Avec
+	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Avec Le plus proche : tramer la frontière entre deux emplacements sur ce nombre de cellules ; 0 la garde nette.
+	With masses: how many cells deeper the grooves between lobes go.	Avec masses : de combien de cellules les rainures entre lobes sont plus profondes.
+	Without pairs: the darker and lighter shade as factors of the slot's colour.	Sans paires : la teinte plus sombre et plus claire en facteurs de la couleur de l'emplacement.
+	World	Monde
+	World cells	Cellules du monde
+	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Réécrit chaque cellule d'un trait de l'autre côté d'un plan, pour qu'un trait modifie les deux côtés (MCP mirror sur set_voxels et les remplissages). Le plan est le centre de l'objet actif sauf si À le donne.
+	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Écrit deux nombres de triangles dans le coin de Enregistrer l'aperçu et de chaque vignette de planche contact : le maillage non fusionné que dessine l'aperçu, et ce qu'écrit Fichier > Exporter avec les options du panneau Export (fusion, atlas de couleurs). La ligne d'état donne aussi les deux (MCP preview countsLabel et export)
+	Written with Vertex colors only	Écrit seulement avec Couleurs de sommets
+	X	X
+	Xy	Xy
+	Xz	Xz
+	Y	Y
+	Your files	Vos fichiers
+	Yz	Yz
+	Z	Z
+	Z bands	Bandes Z
+	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Plans Z des coupes horizontales au lieu de Calque, croissants, par exemple 0 3 8 12. Placez-en un à chaque pont et niveau praticable.
+	Z up	Z vers le haut
+	active slot	emplacement actif
+	all slots	tous les emplacements
+	amount	quantité
+	and {0} more	et {0} de plus
+	at	à
+	auto	auto
+	band	bande
+	bone	os
+	bones	os
+	both	les deux
+	box	boîte
+	box {0}..{1} {2}..{3} {4}..{5}	boîte {0}..{1} {2}..{3} {4}..{5}
+	bridge {0}	bridge {0}
+	central	central
+	centre	centre
+	concept.png	concept.png
+	connector	connecteur
+	connector {0} {1} {2} → {3} {4} {5}	connecteur {0} {1} {2} → {3} {4} {5}
+	count	nombre
+	crop x y w h	cadrage x y w h
+	depth.png (optional)	depth.png (optionnel)
+	detail.png (optional)	detail.png (optionnel)
+	direction	direction
+	e.g. 11, 12	p. ex. 11, 12
+	edge filter	filtre de bords
+	edge filter: Open Image Denoise was not found	filtre de bords : Open Image Denoise introuvable
+	empty	vide
+	every slot	tous les emplacements
+	eye.png	eye.png
+	fill at	remplir à
+	first yaw	premier lacet
+	flat	plat
+	flutes	cannelures
+	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	cannelures : rainures le long d'une colonne, d'un vase ou du flanc d'un tonneau, espacées le long de son contour. fuseaux : les segments d'un dôme creusés entre des nervures méridiennes saillantes.
+	from	depuis
+	from the cells	depuis les cellules
+	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto : l'exposant dont la calibration correspond le mieux au contour de la silhouette.
+	gores	fuseaux
+	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	key	clé
+	keys	clés
+	leaf slots	emplacements des feuilles
+	make shades	créer des teintes
+	mask.png	mask.png
+	mesh.glb	mesh.glb
+	no noise	sans bruit
+	no reference	aucune référence
+	none	aucun
+	object's slots	emplacements de l'objet
+	object_collider	object_collider
+	off	désactivé
+	origin	origine
+	padding	marge
+	passes	passes
+	pattern.png	pattern.png
+	pitch	pas
+	pixelated.png	pixelated.png
+	point	point
+	point {0} {1} {2}	point {0} {1} {2}
+	quantize	quantifier
+	remove at	retirer à
+	rim	bord
+	ring: active	anneau : actif
+	round	rond
+	sRGB distance under which a colour reuses an existing slot.	Distance sRGB sous laquelle une couleur réutilise un emplacement existant.
+	scale	échelle
+	script	script
+	seed	graine
+	seed 	graine 
+	size	taille
+	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	emplacement plus sombre [plus clair] par emplacement, séparés par des points-virgules ; les emplacements sans paire restent. Vide crée des teintes de la couleur propre de chaque emplacement dans des emplacements de palette libres.
+	square	carré
+	taper	effilé
+	texture	texture
+	to	vers
+	u v pairs separated by semicolons.	paires u v séparées par des points-virgules.
+	use Layer	utiliser Calque
+	vertex	sommet
+	view colours	couleurs des vues
+	view.png	view.png
+	views.png	views.png
+	whole rectangle	rectangle entier
+	x takes the values 0, 1/steps .. 1	x prend les valeurs 0, 1/steps .. 1
+	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z près de la surface, en cellules locales de l'objet actif (ou cellules du monde avec Monde) : le décalque se centre sur la cellule de surface la plus proche.
+	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z : le haut de l'image, posé sur la surface au point. 0 0 1 garde un visage droit.
+	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, une boîte par ligne
+	yz	yz
+	{0} bricks	{0} briques
+	{0} points placed	{0} points placés
+	{0} strands, {1} boxes	{0} brins, {1} boîtes
+	{0} voxels	{0} voxels
+	{0} voxels · {1} objects	{0} voxels · {1} objets
+	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} images · {3} px/voxel · pivot {4}, {5}
+	{0} · frame {1} · {2} s · yaw {3}°	{0} · image {1} · {2} s · lacet {3}°
+	{0} · {1} min ago	{0} · il y a {1} min
+	{0} · {1} selected	{0} · {1} sélectionné(s)
+	{0} · {1} triangles	{0} · {1} triangles
+	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} cellules, sur le plan de la face)
+	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} cellules)
+	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, sur {1}{2}. Unités locales du maillage : la cellule (x, y, z) couvre x..x+1.
+	⌘-drag moves it. Paste lands on the hovered face.	⌘-glisser le déplace. Coller dépose sur la face survolée.

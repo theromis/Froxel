@@ -29,10 +29,10 @@ pub(super) fn mirror_row(ui: &mut Ui, tool: &str, id: &str, field: &mut crate::s
                 });
             ui.add(
                 egui::TextEdit::singleline(&mut field.at)
-                    .hint_text("centre")
+                    .hint_text(tr!("centre"))
                     .desired_width(55.0),
             )
-            .on_hover_text("The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.");
+            .on_hover_text(tr!("The plane's coordinate along the axis in cells; empty is the middle of the object's bounds."));
         });
     });
     ui.end_row();
@@ -48,7 +48,7 @@ pub(super) fn split(ui: &mut Ui, session: &mut Session) {
         .collect();
     let active = session.selected;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Split object");
+        section(ui, tr!("Split object"));
         let panel = &mut session.edit.split;
         if panel.into.is_some_and(|target| target >= names.len() || target == active) {
             panel.into = None;
@@ -65,33 +65,33 @@ pub(super) fn split(ui: &mut Ui, session: &mut Session) {
                             .desired_rows(2)
                             .desired_width(150.0),
                     );
-                    ui.checkbox(&mut panel.world, "World cells")
-                        .on_hover_text("MCP space world: the boxes are world cells, and the object's position is subtracted first.");
+                    ui.checkbox(&mut panel.world, tr!("World cells"))
+                        .on_hover_text(tr!("MCP space world: the boxes are world cells, and the object's position is subtracted first."));
                 });
                 ui.end_row();
                 prop_label(ui, "split_object", "slots");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.slots)
-                        .hint_text("all slots")
+                        .hint_text(tr!("all slots"))
                         .desired_width(90.0),
                 );
                 ui.end_row();
                 prop_label(ui, "split_object", "invert");
                 ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut panel.invert, "Invert");
-                    ui.checkbox(&mut panel.copy, "Copy");
+                    ui.checkbox(&mut panel.invert, tr!("Invert"));
+                    ui.checkbox(&mut panel.copy, tr!("Copy"));
                 });
                 ui.end_row();
                 prop_label(ui, "split_object", "into");
                 let selected = match panel.into {
                     Some(target) => names[target].clone(),
-                    None => "New object".into(),
+                    None => tr!("New object").into(),
                 };
                 egui::ComboBox::from_id_salt("split-into")
                     .width(120.0)
                     .selected_text(selected)
                     .show_ui(ui, |ui| {
-                        ui.selectable_value(&mut panel.into, None, "New object");
+                        ui.selectable_value(&mut panel.into, None, tr!("New object"));
                         for (index, name) in names.iter().enumerate() {
                             if index != active {
                                 ui.selectable_value(&mut panel.into, Some(index), name);
@@ -106,8 +106,8 @@ pub(super) fn split(ui: &mut Ui, session: &mut Session) {
                 }
             });
         if ui
-            .button("Split")
-            .on_hover_text("MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step.")
+            .button(tr!("Split"))
+            .on_hover_text(tr!("MCP split_object: move (or copy) the selected cells into the other object, keeping their world positions. One undo step."))
             .clicked()
         {
             session.split_from_panel();
@@ -119,7 +119,7 @@ pub(super) fn split(ui: &mut Ui, session: &mut Session) {
 pub(super) fn recolor(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Recolor");
+        section(ui, tr!("Recolor"));
         egui::Grid::new("recolor-panel")
             .num_columns(2)
             .spacing([8.0, 4.0])
@@ -134,8 +134,8 @@ pub(super) fn recolor(ui: &mut Ui, session: &mut Session) {
                 mirror_row(ui, "recolor", "recolor-mirror", &mut session.edit.recolor.mirror);
             });
         if ui
-            .button("Recolor")
-            .on_hover_text("MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step.")
+            .button(tr!("Recolor"))
+            .on_hover_text(tr!("MCP recolor over the selection's box, or the whole object: the slots change, the shape does not. One undo step."))
             .clicked()
         {
             session.recolor_from_panel();
@@ -148,10 +148,10 @@ pub(super) fn clear(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model
         && (!session.active().cells.is_empty() || session.active().has_free_boxes());
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Clear object");
+        section(ui, tr!("Clear object"));
         if ui
-            .button("Clear")
-            .on_hover_text("MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step.")
+            .button(tr!("Clear"))
+            .on_hover_text(tr!("MCP clear_object: remove every cell, strand, and the skin of the active object, with no box limit. Its name, position, bone, script, and markers stay. One undo step."))
             .clicked()
         {
             session.clear_from_panel();
@@ -168,10 +168,10 @@ pub(super) fn strands(ui: &mut Ui, session: &mut Session) {
     let count = session.active().strands.len();
     let enabled = session.editor_mode == EditorMode::Model && count > 0;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Strands");
+        section(ui, tr!("Strands"));
         let boxes: usize = session.active().strands.iter().map(|s| s.boxes().len()).sum();
         ui.label(
-            RichText::new(format!("{count} strands, {boxes} boxes"))
+            RichText::new(trf!("{0} strands, {1} boxes", count, boxes))
                 .small()
                 .color(DIM),
         );
@@ -181,20 +181,20 @@ pub(super) fn strands(ui: &mut Ui, session: &mut Session) {
             row(ui, |ui| {
                 let on = session.tool == Tool::Strand && session.strand_tool.selected == Some(index);
                 if ui
-                    .selectable_label(on, format!("Strand {}", index + 1))
-                    .on_hover_text("Edit it with the Strand tool")
+                    .selectable_label(on, trf!("Strand {0}", index + 1))
+                    .on_hover_text(tr!("Edit it with the Strand tool"))
                     .clicked()
                 {
                     select = Some(index);
                 }
-                if ui.small_button("✕").on_hover_text("MCP remove_strand").clicked() {
+                if ui.small_button("✕").on_hover_text(tr!("MCP remove_strand")).clicked() {
                     remove = Some(index);
                 }
             });
         }
         if count > LISTED_STRANDS {
             ui.label(
-                RichText::new(format!("and {} more", count - LISTED_STRANDS))
+                RichText::new(trf!("and {0} more", count - LISTED_STRANDS))
                     .small()
                     .color(DIM),
             );
@@ -203,12 +203,12 @@ pub(super) fn strands(ui: &mut Ui, session: &mut Session) {
         let mut clear = false;
         row(ui, |ui| {
             bake = ui
-                .button("Bake")
-                .on_hover_text("MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step.")
+                .button(tr!("Bake"))
+                .on_hover_text(tr!("MCP bake_strands: write the cells inside the strands' boxes and remove the strands, for MagicaVoxel or grid tools. One undo step."))
                 .clicked();
             clear = ui
-                .button("Remove all")
-                .on_hover_text("MCP remove_strand with all. One undo step.")
+                .button(tr!("Remove all"))
+                .on_hover_text(tr!("MCP remove_strand with all. One undo step."))
                 .clicked();
         });
         let object = session.selected;
@@ -240,18 +240,18 @@ pub(super) fn skin(ui: &mut Ui, session: &mut Session) {
     use crate::tools::{Skin, SkinAxis};
     let enabled = session.editor_mode == EditorMode::Model && !session.active().cells.is_empty();
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Skin");
+        section(ui, tr!("Skin"));
         let current = session.active().skin.clone();
         let mut on = current.is_some();
         let mut next = current.clone().unwrap_or_default();
         let mut started = false;
         let mut bake = false;
         row(ui, |ui| {
-            ui.checkbox(&mut on, "Bricks")
-                .on_hover_text("MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay.");
+            ui.checkbox(&mut on, tr!("Bricks"))
+                .on_hover_text(tr!("MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay."));
             if current.is_some() {
                 ui.label(
-                    RichText::new(format!("{} bricks", session.skin_boxes(session.selected).len()))
+                    RichText::new(trf!("{0} bricks", session.skin_boxes(session.selected).len()))
                         .small()
                         .color(DIM),
                 );
@@ -265,7 +265,7 @@ pub(super) fn skin(ui: &mut Ui, session: &mut Session) {
                     prop_label(ui, "skin", "axis");
                     ui.horizontal_wrapped(|ui| {
                         for axis in [SkinAxis::Auto, SkinAxis::X, SkinAxis::Y, SkinAxis::Z] {
-                            if ui.selectable_label(next.axis == axis, axis.name()).clicked() {
+                            if ui.selectable_label(next.axis == axis, crate::i18n::tr(axis.name())).clicked() {
                                 next.axis = axis;
                             }
                         }
@@ -314,7 +314,7 @@ type SkinField = (&'static str, fn(&mut Skin) -> &mut f32);
                         for (n, slot) in next.bare.iter().enumerate() {
                             if ui
                                 .small_button(format!("{slot} ✕"))
-                                .on_hover_text("Cover this slot again")
+                                .on_hover_text(tr!("Cover this slot again"))
                                 .clicked()
                             {
                                 drop = Some(n);
@@ -328,7 +328,7 @@ type SkinField = (&'static str, fn(&mut Skin) -> &mut f32);
                             && !next.bare.contains(&slot)
                             && ui
                                 .small_button(format!("+ {slot}"))
-                                .on_hover_text("Keep the active slot bare: eyes, teeth, markings")
+                                .on_hover_text(tr!("Keep the active slot bare: eyes, teeth, markings"))
                                 .clicked()
                         {
                             next.bare.push(slot);
@@ -337,8 +337,8 @@ type SkinField = (&'static str, fn(&mut Skin) -> &mut f32);
                     ui.end_row();
                 });
             bake = ui
-                .button("Bake")
-                .on_hover_text("MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step.")
+                .button(tr!("Bake"))
+                .on_hover_text(tr!("MCP bake_strands with skin: write the bricks into cells and remove the skin, for MagicaVoxel. One undo step."))
                 .clicked();
         }
         let object = session.selected;
@@ -368,7 +368,7 @@ type SkinField = (&'static str, fn(&mut Skin) -> &mut f32);
 pub(super) fn intersect(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Intersect");
+        section(ui, tr!("Intersect"));
         let panel = &mut session.edit.intersect;
         egui::Grid::new("intersect-panel")
             .num_columns(2)
@@ -377,10 +377,12 @@ pub(super) fn intersect(ui: &mut Ui, session: &mut Session) {
                 choice_label(ui, "fill_box", "intersectShape");
                 egui::ComboBox::from_id_salt("intersect-shape")
                     .width(110.0)
-                    .selected_text(INTERSECT_SHAPES[panel.shape.min(INTERSECT_SHAPES.len() - 1)].0)
+                    .selected_text(crate::i18n::tr(
+                        INTERSECT_SHAPES[panel.shape.min(INTERSECT_SHAPES.len() - 1)].0,
+                    ))
                     .show_ui(ui, |ui| {
                         for (index, (name, _)) in INTERSECT_SHAPES.iter().enumerate() {
-                            ui.selectable_value(&mut panel.shape, index, *name);
+                            ui.selectable_value(&mut panel.shape, index, crate::i18n::tr(name));
                         }
                     });
                 ui.end_row();
@@ -391,8 +393,8 @@ pub(super) fn intersect(ui: &mut Ui, session: &mut Session) {
                 }
             });
         if ui
-            .button("Keep inside")
-            .on_hover_text("MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step.")
+            .button(tr!("Keep inside"))
+            .on_hover_text(tr!("MCP fill_box, fill_ellipsoid, or fill_rounded_box with mode intersect over the selection's box: a boxy hull cut to a dome. One undo step."))
             .clicked()
         {
             session.intersect_from_panel();
@@ -404,7 +406,7 @@ pub(super) fn intersect(ui: &mut Ui, session: &mut Session) {
 pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Surface stroke");
+        section(ui, tr!("Surface stroke"));
         let mut point = false;
         let panel = &mut session.edit.stroke;
         egui::Grid::new("stroke-panel")
@@ -420,15 +422,15 @@ pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
                             .desired_width(150.0),
                     );
                     ui.horizontal_wrapped(|ui| {
-                        if ui.button("Point at selection").on_hover_text("Add the selection's centre as the next point.").clicked() {
+                        if ui.button(tr!("Point at selection")).on_hover_text(tr!("Add the selection's centre as the next point.")).clicked() {
                             point = true;
                         }
-                        ui.checkbox(&mut panel.world, "World");
+                        ui.checkbox(&mut panel.world, tr!("World"));
                     });
                 });
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "curve");
-                ui.checkbox(&mut panel.smooth, "Smooth");
+                ui.checkbox(&mut panel.smooth, tr!("Smooth"));
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "width");
                 ui.add(egui::DragValue::new(&mut panel.width).range(0.5..=crate::tools::MAX_STROKE_WIDTH as f32).speed(0.1));
@@ -442,18 +444,18 @@ pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "surface_stroke", "only");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.only)
-                        .hint_text("all slots")
+                        .hint_text(tr!("all slots"))
                         .desired_width(90.0),
                 );
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "palette");
-                ui.checkbox(&mut panel.groove, "Groove");
+                ui.checkbox(&mut panel.groove, tr!("Groove"));
                 ui.end_row();
                 mirror_row(ui, "surface_stroke", "stroke-mirror", &mut panel.mirror);
             });
         if ui
-            .button("Stroke")
-            .on_hover_text("MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step.")
+            .button(tr!("Stroke"))
+            .on_hover_text(tr!("MCP surface_stroke: paint the active slot (or cut a groove) along the points, on the nearest surface cells. One undo step."))
             .clicked()
         {
             session.stroke_from_panel();
@@ -468,7 +470,7 @@ pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
 pub(super) fn components(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model && !session.active().cells.is_empty();
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Components");
+        section(ui, tr!("Components"));
         let mut run: Option<&str> = None;
         let mut pick: Option<bool> = None;
         let panel = &mut session.edit.components;
@@ -480,14 +482,14 @@ pub(super) fn components(ui: &mut Ui, session: &mut Session) {
                 egui::ComboBox::from_id_salt("components-connectivity")
                     .width(110.0)
                     .selected_text(match panel.connectivity {
-                        6 => "Faces (6)",
-                        18 => "Edges (18)",
-                        _ => "Corners (26)",
+                        6 => tr!("Faces (6)"),
+                        18 => tr!("Edges (18)"),
+                        _ => tr!("Corners (26)"),
                     })
                     .show_ui(ui, |ui| {
-                        ui.selectable_value(&mut panel.connectivity, 6, "Faces (6)");
-                        ui.selectable_value(&mut panel.connectivity, 18, "Edges (18)");
-                        ui.selectable_value(&mut panel.connectivity, 26, "Corners (26)");
+                        ui.selectable_value(&mut panel.connectivity, 6, tr!("Faces (6)"));
+                        ui.selectable_value(&mut panel.connectivity, 18, tr!("Edges (18)"));
+                        ui.selectable_value(&mut panel.connectivity, 26, tr!("Corners (26)"));
                     });
                 ui.end_row();
                 prop_label(ui, "components", "keep");
@@ -499,15 +501,15 @@ pub(super) fn components(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "components", "seed");
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut panel.seed).hint_text("x y z").desired_width(90.0));
-                    if ui.button("At selection").on_hover_text("The selection's centre.").clicked() {
+                    if ui.button(tr!("At selection")).on_hover_text(tr!("The selection's centre.")).clicked() {
                         pick = Some(false);
                     }
                 });
                 ui.end_row();
                 prop_label(ui, "components", "anchor");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut panel.anchor).hint_text("none").desired_width(90.0));
-                    if ui.button("At selection").on_hover_text("The selection's centre.").clicked() {
+                    ui.add(egui::TextEdit::singleline(&mut panel.anchor).hint_text(tr!("none")).desired_width(90.0));
+                    if ui.button(tr!("At selection")).on_hover_text(tr!("The selection's centre.")).clicked() {
                         pick = Some(true);
                     }
                 });
@@ -524,24 +526,24 @@ pub(super) fn components(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
             });
         ui.horizontal_wrapped(|ui| {
-            if ui.button("List").on_hover_text("MCP components op list: count the parts and their sizes, with no change.").clicked() {
+            if ui.button(tr!("List")).on_hover_text(tr!("MCP components op list: count the parts and their sizes, with no change.")).clicked() {
                 run = Some("list");
             }
-            if ui.button("Keep largest").on_hover_text("MCP components op keep_largest: erase every part but the largest Keep. One undo step.").clicked() {
+            if ui.button(tr!("Keep largest")).on_hover_text(tr!("MCP components op keep_largest: erase every part but the largest Keep. One undo step.")).clicked() {
                 run = Some("keep_largest");
             }
-            if ui.button("Remove small").on_hover_text("MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.").clicked() {
+            if ui.button(tr!("Remove small")).on_hover_text(tr!("MCP components op remove_small: erase the parts with fewer than Min cells. One undo step.")).clicked() {
                 run = Some("remove_small");
             }
         });
         ui.horizontal_wrapped(|ui| {
-            if ui.button("Delete").on_hover_text("MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.").clicked() {
+            if ui.button(tr!("Delete")).on_hover_text(tr!("MCP components op delete: erase the seed's part (cut at the neck from the anchor, if set). One undo step.")).clicked() {
                 run = Some("delete");
             }
-            if ui.button("Move").on_hover_text("MCP components op move: shift the seed's part by Offset. One undo step.").clicked() {
+            if ui.button(tr!("Move")).on_hover_text(tr!("MCP components op move: shift the seed's part by Offset. One undo step.")).clicked() {
                 run = Some("move");
             }
-            if ui.button("Split").on_hover_text("MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.").clicked() {
+            if ui.button(tr!("Split")).on_hover_text(tr!("MCP components op split: move the seed's part into a new object, keeping its world position. One undo step.")).clicked() {
                 run = Some("split");
             }
         });
@@ -558,7 +560,7 @@ pub(super) fn components(ui: &mut Ui, session: &mut Session) {
 pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Shell plates");
+        section(ui, tr!("Shell plates"));
         let panel = &mut session.edit.plates;
         let slots = |ui: &mut Ui, text: &mut String, hint: &str| {
             ui.add(
@@ -573,8 +575,8 @@ pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "shell_plates", "layout");
                 ui.horizontal_wrapped(|ui| {
-                    ui.selectable_value(&mut panel.layout, 0, "Rings");
-                    ui.selectable_value(&mut panel.layout, 1, "Voronoi");
+                    ui.selectable_value(&mut panel.layout, 0, tr!("Rings"));
+                    ui.selectable_value(&mut panel.layout, 1, tr!("Voronoi"));
                 });
                 ui.end_row();
                 prop_label(ui, "shell_plates", "rings");
@@ -587,7 +589,7 @@ pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::DragValue::new(&mut panel.band).range(0.0..=0.6).speed(0.005));
                     ui.add(egui::DragValue::new(&mut panel.band_count).range(0..=crate::tools::MAX_PLATES_PER_RING as i32))
-                        .on_hover_text("Plates in the band.");
+                        .on_hover_text(tr!("Plates in the band."));
                 });
                 ui.end_row();
                 prop_label(ui, "shell_plates", "rim");
@@ -595,16 +597,16 @@ pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "shell_plates", "palettes");
                 ui.vertical(|ui| {
-                    slots(ui, &mut panel.ring_slots, "ring: active");
-                    slots(ui, &mut panel.central_slots, "central");
-                    slots(ui, &mut panel.band_slots, "band");
-                    slots(ui, &mut panel.rim_slots, "rim");
+                    slots(ui, &mut panel.ring_slots, tr!("ring: active"));
+                    slots(ui, &mut panel.central_slots, tr!("central"));
+                    slots(ui, &mut panel.band_slots, tr!("band"));
+                    slots(ui, &mut panel.rim_slots, tr!("rim"));
                 });
                 ui.end_row();
                 choice_label(ui, "shell_plates", "seams");
                 ui.horizontal_wrapped(|ui| {
                     ui.add_enabled(!panel.groove, egui::DragValue::new(&mut panel.seam).range(1..=255));
-                    ui.checkbox(&mut panel.groove, "Groove");
+                    ui.checkbox(&mut panel.groove, tr!("Groove"));
                 });
                 ui.end_row();
                 prop_label(ui, "shell_plates", "seamWidth");
@@ -620,19 +622,19 @@ pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
                 ui.add(egui::DragValue::new(&mut panel.facing).range(0.0..=180.0).speed(0.5).suffix("°"));
                 ui.end_row();
                 prop_label(ui, "shell_plates", "only");
-                slots(ui, &mut panel.only, "all slots");
+                slots(ui, &mut panel.only, tr!("all slots"));
                 ui.end_row();
                 prop_label(ui, "shell_plates", "jitter");
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::DragValue::new(&mut panel.jitter).range(0.0..=1.0).speed(0.01));
-                    ui.checkbox(&mut panel.symmetric, "Symmetric");
-                    ui.add(egui::DragValue::new(&mut panel.seed).range(0..=999_999).prefix("seed "));
+                    ui.checkbox(&mut panel.symmetric, tr!("Symmetric"));
+                    ui.add(egui::DragValue::new(&mut panel.seed).range(0..=999_999).prefix(tr!("seed ")));
                 });
                 ui.end_row();
             });
         if ui
-            .button("Paint plates")
-            .on_hover_text("MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step.")
+            .button(tr!("Paint plates"))
+            .on_hover_text(tr!("MCP shell_plates over the selection's box, or the whole object: plates, seams, band, and rim that follow the surface. One undo step."))
             .clicked()
         {
             session.plates_from_panel();
@@ -644,7 +646,7 @@ pub(super) fn plates(ui: &mut Ui, session: &mut Session) {
 pub(super) fn deterrace(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model && !session.active().cells.is_empty();
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "De-terrace");
+        section(ui, tr!("De-terrace"));
         let panel = &mut session.edit.terrace;
         egui::Grid::new("terrace-panel")
             .num_columns(2)
@@ -652,8 +654,8 @@ pub(super) fn deterrace(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "deterrace", "mode");
                 ui.horizontal_wrapped(|ui| {
-                    ui.selectable_value(&mut panel.mode, 0, "Blocks");
-                    ui.selectable_value(&mut panel.mode, 1, "Stagger");
+                    ui.selectable_value(&mut panel.mode, 0, tr!("Blocks"));
+                    ui.selectable_value(&mut panel.mode, 1, tr!("Stagger"));
                 });
                 ui.end_row();
                 if panel.mode == 0 {
@@ -679,10 +681,10 @@ pub(super) fn deterrace(ui: &mut Ui, session: &mut Session) {
                 }
             });
         if ui
-            .button("De-terrace")
-            .on_hover_text(
-                "MCP deterrace over the selection's box, or the whole object. One undo step.",
-            )
+            .button(tr!("De-terrace"))
+            .on_hover_text(tr!(
+                "MCP deterrace over the selection's box, or the whole object. One undo step."
+            ))
             .clicked()
         {
             session.deterrace_from_panel();
@@ -695,7 +697,7 @@ pub(super) fn deterrace(ui: &mut Ui, session: &mut Session) {
 pub(super) fn reduce(ui: &mut Ui, session: &mut Session) {
     let enabled = session.editor_mode == EditorMode::Model && !session.active().cells.is_empty();
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Reduce palette");
+        section(ui, tr!("Reduce palette"));
         let panel = &mut session.edit.reduce;
         egui::Grid::new("reduce-panel")
             .num_columns(2)
@@ -703,9 +705,9 @@ pub(super) fn reduce(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 choice_label(ui, "reduce_palette", "colours");
                 ui.horizontal_wrapped(|ui| {
-                    ui.selectable_value(&mut panel.mode, 0, "Cluster");
-                    ui.selectable_value(&mut panel.mode, 1, "Snap");
-                    ui.selectable_value(&mut panel.mode, 2, "Despeckle");
+                    ui.selectable_value(&mut panel.mode, 0, tr!("Cluster"));
+                    ui.selectable_value(&mut panel.mode, 1, tr!("Snap"));
+                    ui.selectable_value(&mut panel.mode, 2, tr!("Despeckle"));
                 });
                 ui.end_row();
                 if panel.mode == 0 {
@@ -733,16 +735,16 @@ pub(super) fn reduce(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "reduce_palette", "protect");
                 ui.add(
                     egui::TextEdit::singleline(&mut panel.protect)
-                        .hint_text("none")
+                        .hint_text(tr!("none"))
                         .desired_width(90.0),
                 );
                 ui.end_row();
             });
         if ui
-            .button("Reduce palette")
-            .on_hover_text(
-                "MCP reduce_palette over the selection's box, or the whole object. One undo step.",
-            )
+            .button(tr!("Reduce palette"))
+            .on_hover_text(tr!(
+                "MCP reduce_palette over the selection's box, or the whole object. One undo step."
+            ))
             .clicked()
         {
             session.reduce_from_panel();
@@ -755,7 +757,7 @@ pub(super) fn parts(ui: &mut Ui, session: &mut Session) {
     let enabled = !session.active().cells.is_empty();
     let mut seed = false;
     ui.add_enabled_ui(enabled, |ui| {
-        section(ui, "Split parts");
+        section(ui, tr!("Split parts"));
         let panel = &mut session.edit.parts;
         egui::Grid::new("parts-panel")
             .num_columns(2)
@@ -765,32 +767,32 @@ pub(super) fn parts(ui: &mut Ui, session: &mut Session) {
                 ui.vertical(|ui| {
                     ui.add(
                         egui::TextEdit::multiline(&mut panel.parts)
-                            .hint_text("head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6")
+                            .hint_text(tr!("head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6"))
                             .desired_rows(4)
                             .desired_width(170.0),
                     );
                     ui.horizontal_wrapped(|ui| {
-                        if ui.button("Seed at selection").on_hover_text("Add the selection's centre as a new part line, named part.").clicked() {
+                        if ui.button(tr!("Seed at selection")).on_hover_text(tr!("Add the selection's centre as a new part line, named part.")).clicked() {
                             seed = true;
                         }
-                        ui.checkbox(&mut panel.world, "World")
-                            .on_hover_text("MCP space world: the seeds and planes are world cells.");
+                        ui.checkbox(&mut panel.world, tr!("World"))
+                            .on_hover_text(tr!("MCP space world: the seeds and planes are world cells."));
                     });
                 });
                 ui.end_row();
                 prop_label(ui, "split_parts", "metric");
-                ui.checkbox(&mut panel.geodesic, "Through the solid");
+                ui.checkbox(&mut panel.geodesic, tr!("Through the solid"));
                 ui.end_row();
                 prop_label(ui, "split_parts", "removeSource");
-                ui.checkbox(&mut panel.remove_source, "Remove");
+                ui.checkbox(&mut panel.remove_source, tr!("Remove"));
                 ui.end_row();
                 prop_label(ui, "split_parts", "bind");
-                ui.checkbox(&mut panel.bind, "To bones");
+                ui.checkbox(&mut panel.bind, tr!("To bones"));
                 ui.end_row();
             });
         if ui
-            .button("Split parts")
-            .on_hover_text("MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step.")
+            .button(tr!("Split parts"))
+            .on_hover_text(tr!("MCP split_parts: each part becomes its own object at world [0, 0, 0], with its cells in world cells, ready for bind_object. One undo step."))
             .clicked()
         {
             session.split_parts_from_panel();

@@ -14,7 +14,10 @@ release build before implementing fixes.
 
 ## Layout
 
-`src/main.rs` is the window. `state/` is the session: `document` (palette and
+`src/main.rs` is the window. `i18n.rs` is the interface language: `tr!`, `trf!`,
+and `tr_mark!` around window text, catalogs in `locales/<code>.tsv`
+(`docs/localization.md`); a new window string goes through them and into
+every catalog (`sync_catalogs` in `tests/i18n.rs`). `state/` is the session: `document` (palette and
 camera), `files` (open and save), `objects` (bones, the preview pose, clips,
 and undo), `joints` (MCP `place_joints`, pivots at the joints between rig
 parts), `pointer`,

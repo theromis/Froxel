@@ -10,20 +10,20 @@ const STRIP_GAP: f32 = 4.0;
 
 /// The strip's tools and their names; the key is [`Tool::key`].
 pub(super) const TOOLS: [(Tool, &str); 14] = [
-    (Tool::Brush, "Brush"),
-    (Tool::Line, "Line"),
-    (Tool::Circle, "Circle"),
-    (Tool::Square, "Square"),
-    (Tool::Box, "Box"),
-    (Tool::Face, "Face"),
-    (Tool::Generator, "Generator"),
-    (Tool::Tube, "Tube"),
-    (Tool::Strand, "Strand"),
-    (Tool::Sculpt, "Sculpt"),
-    (Tool::Mutator, "Mutator"),
-    (Tool::Marquee, "Marquee"),
-    (Tool::BoxSelect, "Box Select"),
-    (Tool::FloodSelect, "Flood"),
+    (Tool::Brush, tr_mark!("Brush")),
+    (Tool::Line, tr_mark!("Line")),
+    (Tool::Circle, tr_mark!("Circle")),
+    (Tool::Square, tr_mark!("Square")),
+    (Tool::Box, tr_mark!("Box")),
+    (Tool::Face, tr_mark!("Face")),
+    (Tool::Generator, tr_mark!("Generator")),
+    (Tool::Tube, tr_mark!("Tube")),
+    (Tool::Strand, tr_mark!("Strand")),
+    (Tool::Sculpt, tr_mark!("Sculpt")),
+    (Tool::Mutator, tr_mark!("Mutator")),
+    (Tool::Marquee, tr_mark!("Marquee")),
+    (Tool::BoxSelect, tr_mark!("Box Select")),
+    (Tool::FloodSelect, tr_mark!("Flood")),
 ];
 
 /// The tool strip: one column of tool icons, then the Add, Remove, and
@@ -32,7 +32,8 @@ pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
     let size = STRIP_ICON;
     ui.spacing_mut().item_spacing = egui::vec2(STRIP_GAP, STRIP_GAP);
     for (tool, label) in TOOLS {
-        let tip = format!("{label} ({})", tool.key().name());
+        let shown = crate::i18n::tr(label);
+        let tip = format!("{shown} ({})", tool.key().name());
         let on = session.tool == tool;
         let resp = ui
             .add_sized(
@@ -46,7 +47,7 @@ pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
         let rect = resp.rect;
         let clicked = resp.clicked();
         let id = format!("tool.{}", label.to_ascii_lowercase().replace(' ', "-"));
-        session.note_ui(&id, label, rect, UiAction::Tool(tool));
+        session.note_ui(&id, shown, rect, UiAction::Tool(tool));
         if clicked {
             session.tool = tool;
         }
@@ -54,10 +55,11 @@ pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
 
     ui.separator();
     for (name, key, mode) in [
-        ("Add", "T", ToolMode::Add),
-        ("Remove", "R", ToolMode::Remove),
-        ("Paint", "G", ToolMode::Paint),
+        (tr_mark!("Add"), "T", ToolMode::Add),
+        (tr_mark!("Remove"), "R", ToolMode::Remove),
+        (tr_mark!("Paint"), "G", ToolMode::Paint),
     ] {
+        let shown = crate::i18n::tr(name);
         let on = session.tool_mode == mode;
         let resp = ui
             .add_sized(
@@ -66,13 +68,13 @@ pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
                     .min_size(egui::vec2(size, size))
                     .selected(on),
             )
-            .on_hover_text(format!("{name} ({key})"));
+            .on_hover_text(format!("{shown} ({key})"));
         crate::icons::paint(ui, &resp, crate::icons::mode(mode), on);
         let rect = resp.rect;
         let clicked = resp.clicked();
         session.note_ui(
             &format!("mode.{}", name.to_ascii_lowercase()),
-            name,
+            shown,
             rect,
             UiAction::Mode(mode),
         );
@@ -84,7 +86,7 @@ pub(super) fn strip(ui: &mut Ui, session: &mut Session) {
 
 /// Settings of the current tool, laid out in a row that wraps.
 pub(super) fn options(ui: &mut Ui, session: &mut Session) {
-    ui.label(RichText::new(session.tool.name()).strong());
+    ui.label(RichText::new(crate::i18n::tr(session.tool.name())).strong());
     ui.separator();
 
     if !matches!(
@@ -96,8 +98,8 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
             ui,
             &mut session.brush_shape,
             &[
-                ("Square", BrushShape::Square),
-                ("Circle", BrushShape::Circle),
+                (tr!("Square"), BrushShape::Square),
+                (tr!("Circle"), BrushShape::Circle),
             ],
         );
         let mut dim = session.brush_3d;
@@ -113,9 +115,9 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
         let n = session.brush_cell_count();
         let edge = session.brush_size;
         let summary = if session.brush_3d {
-            format!("{edge} × {edge} × {edge}  ({n} cells)")
+            trf!("{0} × {0} × {0}  ({1} cells)", edge, n)
         } else {
-            format!("{edge} × {edge}  ({n} cells, on face plane)")
+            trf!("{0} × {0}  ({1} cells, on face plane)", edge, n)
         };
         ui.add(
             egui::Label::new(RichText::new(summary).small().monospace().color(DIM))
@@ -135,52 +137,52 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
                 ui,
                 &mut session.line_mode,
                 &[
-                    ("Straight", LineMode::Straight),
-                    ("Project", LineMode::Project),
+                    (tr!("Straight"), LineMode::Straight),
+                    (tr!("Project"), LineMode::Project),
                 ],
             );
         }
         Tool::Circle => {
             row(ui, |ui| {
-                ui.toggle_value(&mut session.circle_fill, "Fill");
-                ui.toggle_value(&mut session.circle_even, "Even");
+                ui.toggle_value(&mut session.circle_fill, tr!("Fill"));
+                ui.toggle_value(&mut session.circle_even, tr!("Even"));
             });
         }
         Tool::Square => {
             row(ui, |ui| {
-                ui.toggle_value(&mut session.square_fill, "Fill");
-                ui.toggle_value(&mut session.square_even, "Even");
+                ui.toggle_value(&mut session.square_fill, tr!("Fill"));
+                ui.toggle_value(&mut session.square_even, tr!("Even"));
             });
         }
         Tool::Box => {
-            ui.toggle_value(&mut session.box_fill, "Fill");
+            ui.toggle_value(&mut session.box_fill, tr!("Fill"));
         }
         Tool::Face => {
-            ui.label(RichText::new("Extrude").small().color(DIM));
+            ui.label(RichText::new(tr!("Extrude")).small().color(DIM));
             segment(
                 ui,
                 &mut session.face_extrude,
                 &[
-                    ("Color", FaceExtrude::Color),
-                    ("Geometry", FaceExtrude::Geometry),
+                    (tr!("Color"), FaceExtrude::Color),
+                    (tr!("Geometry"), FaceExtrude::Geometry),
                 ],
             );
-            ui.label(RichText::new("With").small().color(DIM));
+            ui.label(RichText::new(tr!("With")).small().color(DIM));
             segment(
                 ui,
                 &mut session.face_with,
                 &[
-                    ("Geometry", FaceWith::Geometry),
-                    ("Palette", FaceWith::Palette),
+                    (tr!("Geometry"), FaceWith::Geometry),
+                    (tr!("Palette"), FaceWith::Palette),
                 ],
             );
-            ui.label(RichText::new("Connectivity").small().color(DIM));
+            ui.label(RichText::new(tr!("Connectivity")).small().color(DIM));
             let mut eight = session.face_eight;
             row(ui, |ui| {
-                if ui.selectable_label(!eight, "4-side").clicked() {
+                if ui.selectable_label(!eight, tr!("4-side")).clicked() {
                     eight = false;
                 }
-                if ui.selectable_label(eight, "8-side").clicked() {
+                if ui.selectable_label(eight, tr!("8-side")).clicked() {
                     eight = true;
                 }
             });
@@ -188,7 +190,7 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
         }
         Tool::Generator => {
             op_combo(ui, session, "generate", "kind", |kind| {
-                GeneratorKind::from_key(kind).map_or(kind, GeneratorKind::name)
+                crate::i18n::tr(GeneratorKind::from_key(kind).map_or(kind, GeneratorKind::name))
             });
             generator(ui, session);
         }
@@ -200,15 +202,15 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
                 ui.add_enabled_ui(false, |ui| {
                     let mut foliage = 0;
                     egui::ComboBox::from_id_salt("mutator")
-                        .selected_text("Foliage")
+                        .selected_text(tr!("Foliage"))
                         .show_ui(ui, |ui| {
-                            ui.selectable_value(&mut foliage, 0, "Foliage");
+                            ui.selectable_value(&mut foliage, 0, tr!("Foliage"));
                         });
                 });
             });
-            ui.label(RichText::new("Seed color").small().color(DIM));
+            ui.label(RichText::new(tr!("Seed color")).small().color(DIM));
             op_slider(ui, session, SliderTarget::FoliageSeed);
-            if ui.button("Use active palette slot").clicked() {
+            if ui.button(tr!("Use active palette slot")).clicked() {
                 session.foliage_seed = session.active_slot as i32;
             }
             op_slider(ui, session, SliderTarget::FoliageDensity);
@@ -224,8 +226,8 @@ pub(super) fn options(ui: &mut Ui, session: &mut Session) {
 /// `mirror`.
 fn viewport_mirror(ui: &mut Ui, field: &mut crate::state::MirrorField) {
     row(ui, |ui| {
-        ui.toggle_value(&mut field.on, "Mirror")
-            .on_hover_text("Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.");
+        ui.toggle_value(&mut field.on, tr!("Mirror"))
+            .on_hover_text(tr!("Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it."));
         ui.add_enabled_ui(field.on, |ui| {
             egui::ComboBox::from_id_salt("viewport-mirror")
                 .width(40.0)
@@ -237,10 +239,10 @@ fn viewport_mirror(ui: &mut Ui, field: &mut crate::state::MirrorField) {
                 });
             ui.add(
                 egui::TextEdit::singleline(&mut field.at)
-                    .hint_text("centre")
+                    .hint_text(tr!("centre"))
                     .desired_width(50.0),
             )
-            .on_hover_text("The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.");
+            .on_hover_text(tr!("The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds."));
         });
     });
 }
@@ -251,8 +253,8 @@ fn viewport_mirror(ui: &mut Ui, field: &mut crate::state::MirrorField) {
 fn tube(ui: &mut Ui, session: &mut Session) {
     // Labels, ranges, and tooltips are fill_tube's schema (ops::prop_ui).
     let tool = "fill_tube";
-    op_slider_as(ui, session, "Start", SliderTarget::TubeStart);
-    op_slider_as(ui, session, "End", SliderTarget::TubeEnd);
+    op_slider_as(ui, session, tr!("Start"), SliderTarget::TubeStart);
+    op_slider_as(ui, session, tr!("End"), SliderTarget::TubeEnd);
     op_slider(ui, session, SliderTarget::TubeAspect);
     op_slider(ui, session, SliderTarget::TubeRoll);
     row(ui, |ui| {
@@ -262,8 +264,8 @@ fn tube(ui: &mut Ui, session: &mut Session) {
     row(ui, |ui| {
         op_toggle(ui, session, tool, "curve");
         let chain = session.tube_chain;
-        ui.toggle_value(&mut session.tube_chain, "Chain")
-            .on_hover_text("Each drag adds a point to one tube");
+        ui.toggle_value(&mut session.tube_chain, tr!("Chain"))
+            .on_hover_text(tr!("Each drag adds a point to one tube"));
         if chain && !session.tube_chain {
             session.finish_tube();
         }
@@ -271,19 +273,19 @@ fn tube(ui: &mut Ui, session: &mut Session) {
     if session.tube_chain {
         let points = session.tube_points.len();
         ui.add_enabled_ui(points > 0, |ui| {
-            if ui.button(format!("Finish ({points} points)")).clicked() {
+            if ui.button(trf!("Finish ({0} points)", points)).clicked() {
                 session.finish_tube();
             }
         });
     }
     ui.separator();
-    op_choice(ui, session, tool, "pattern", Some("Solid"));
+    op_choice(ui, session, tool, "pattern", Some(tr!("Solid")));
     let pattern = session.op_arg(tool, "pattern");
     if !pattern.is_null() {
         slider_i32(
             ui,
             session,
-            "Second slot",
+            tr!("Second slot"),
             SliderTarget::TubeSecond,
             1..=255,
         );
@@ -305,27 +307,27 @@ fn strand(ui: &mut Ui, session: &mut Session) {
     op_slider(ui, session, SliderTarget::StrandThickness);
     op_slider(ui, session, SliderTarget::StrandStep);
     row(ui, |ui| op_toggle(ui, session, tool, "curve"));
-    op_choice(ui, session, tool, "pattern", Some("Solid"));
+    op_choice(ui, session, tool, "pattern", Some(tr!("Solid")));
     let pattern = session.op_arg(tool, "pattern");
     if !pattern.is_null() {
         row(ui, |ui| {
-            ui.label("Slots");
+            ui.label(tr!("Slots"));
             ui.add(
                 egui::TextEdit::singleline(&mut session.strand_tool.slots)
                     .desired_width(96.0)
                     .hint_text("2 3 4"),
             )
-            .on_hover_text("Palette indices of the pattern, base to tip");
+            .on_hover_text(tr!("Palette indices of the pattern, base to tip"));
         });
         match pattern.as_str() {
             Some("rings") => op_slider(ui, session, SliderTarget::StrandPeriod),
             Some("random") => {
                 let mut seed = session.op_arg(tool, "seed").as_i64().unwrap_or(0);
                 row(ui, |ui| {
-                    ui.label("Seed");
+                    ui.label(tr!("Seed"));
                     if ui
                         .add(egui::DragValue::new(&mut seed).range(0..=u32::MAX as i64))
-                        .on_hover_text("Seed of the random pattern")
+                        .on_hover_text(tr!("Seed of the random pattern"))
                         .changed()
                     {
                         session.set_op_arg(tool, "seed", Some(seed.into()));
@@ -339,21 +341,21 @@ fn strand(ui: &mut Ui, session: &mut Session) {
     let placing = session.strand_tool.placing.len();
     if placing > 0 {
         ui.label(
-            RichText::new(format!("{placing} points placed"))
+            RichText::new(trf!("{0} points placed", placing))
                 .small()
                 .color(DIM),
         );
         row(ui, |ui| {
             if ui
-                .add_enabled(placing >= 2, egui::Button::new("Finish"))
-                .on_hover_text("Add the strand (Enter)")
+                .add_enabled(placing >= 2, egui::Button::new(tr!("Finish")))
+                .on_hover_text(tr!("Add the strand (Enter)"))
                 .clicked()
             {
                 session.finish_strand();
             }
             if ui
-                .button("Cancel")
-                .on_hover_text("Drop the points (Esc)")
+                .button(tr!("Cancel"))
+                .on_hover_text(tr!("Drop the points (Esc)"))
                 .clicked()
             {
                 session.cancel_strand();
@@ -361,8 +363,8 @@ fn strand(ui: &mut Ui, session: &mut Session) {
         });
     } else if let Some(index) = session.strand_tool.selected {
         ui.label(
-            RichText::new(format!(
-                "Strand {} of {}",
+            RichText::new(trf!(
+                "Strand {0} of {1}",
                 index + 1,
                 session.active().strands.len()
             ))
@@ -371,15 +373,15 @@ fn strand(ui: &mut Ui, session: &mut Session) {
         );
         row(ui, |ui| {
             if ui
-                .button("Use color")
-                .on_hover_text("Give the strand the active palette slot")
+                .button(tr!("Use color"))
+                .on_hover_text(tr!("Give the strand the active palette slot"))
                 .clicked()
             {
                 session.color_strand();
             }
             if ui
-                .button("Delete")
-                .on_hover_text("Delete the selected point, or the strand (Delete)")
+                .button(tr!("Delete"))
+                .on_hover_text(tr!("Delete the selected point, or the strand (Delete)"))
                 .clicked()
             {
                 session.delete_strand_part();
@@ -387,7 +389,7 @@ fn strand(ui: &mut Ui, session: &mut Session) {
         });
     } else {
         ui.label(
-            RichText::new("Click points on a surface; click a strand to edit it.")
+            RichText::new(tr!("Click points on a surface; click a strand to edit it."))
                 .small()
                 .color(DIM),
         );
@@ -402,8 +404,8 @@ fn strand(ui: &mut Ui, session: &mut Session) {
 fn sculpt(ui: &mut Ui, session: &mut Session) {
     row(ui, |ui| {
         for (name, op, tip) in SCULPT_OPS {
-            ui.selectable_value(&mut session.sculpt.op, op, name)
-                .on_hover_text(tip);
+            ui.selectable_value(&mut session.sculpt.op, op, crate::i18n::tr(name))
+                .on_hover_text(crate::i18n::tr(tip));
         }
     });
     let brush = &mut session.sculpt;
@@ -416,20 +418,23 @@ fn sculpt(ui: &mut Ui, session: &mut Session) {
         prop_slider(ui, "brush", "strength", &mut brush.strength);
     });
     row(ui, |ui| {
-        ui.label(RichText::new("Falloff").small().color(DIM))
-            .on_hover_text("How a dab fades from its centre to its radius");
-        for (index, name) in ["Smooth", "Linear", "Constant"].into_iter().enumerate() {
+        ui.label(RichText::new(tr!("Falloff")).small().color(DIM))
+            .on_hover_text(tr!("How a dab fades from its centre to its radius"));
+        for (index, name) in [tr!("Smooth"), tr!("Linear"), tr!("Constant")]
+            .into_iter()
+            .enumerate()
+        {
             ui.selectable_value(&mut brush.falloff, index, name);
         }
     });
     row(ui, |ui| {
-        ui.label(RichText::new("Only").small().color(DIM))
-            .on_hover_text(
-                "Palette slots the brush may change, such as 3, 4; empty changes every slot",
-            );
+        ui.label(RichText::new(tr!("Only")).small().color(DIM))
+            .on_hover_text(tr!(
+                "Palette slots the brush may change, such as 3, 4; empty changes every slot"
+            ));
         ui.add(
             egui::TextEdit::singleline(&mut brush.only)
-                .hint_text("all slots")
+                .hint_text(tr!("all slots"))
                 .desired_width(80.0),
         );
     });
@@ -450,7 +455,7 @@ pub(super) fn generator(ui: &mut Ui, session: &mut Session) {
     match kind {
         GeneratorKind::Ellipsoid => {
             ui.label(
-                RichText::new("(shape derives from bounds)")
+                RichText::new(tr!("(shape derives from bounds)"))
                     .small()
                     .color(DIM),
             );
@@ -467,7 +472,7 @@ pub(super) fn generator(ui: &mut Ui, session: &mut Session) {
             prop_label(ui, "generate", "apex");
             op_choice(ui, session, "generate", "apex", None);
             prop_label(ui, "generate", "slope");
-            op_choice(ui, session, "generate", "slope", Some("Auto"));
+            op_choice(ui, session, "generate", "slope", Some(tr!("Auto")));
         }
         GeneratorKind::Prism => {
             axis(ui, session);

@@ -105,15 +105,15 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
             };
             let trailing = |ui: &mut Ui| {
                 let (icon, hint) = if open {
-                    ("⏷", "Hide the tree")
+                    ("⏷", tr!("Hide the tree"))
                 } else {
-                    ("⏶", "Show the tree")
+                    ("⏶", tr!("Show the tree"))
                 };
                 toggle = ui.small_button(icon).on_hover_text(hint).clicked();
             };
             let picked = dock(
                 ui,
-                &["Objects", "Bones"],
+                &[tr!("Objects"), tr!("Bones")],
                 selected,
                 open,
                 trailing,
@@ -139,12 +139,12 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
 
 fn object_list(ui: &mut Ui, session: &mut Session) {
     ui.horizontal(|ui| {
-        action_button(ui, session, "object.new", "New", UiAction::NewObject);
+        action_button(ui, session, "object.new", tr!("New"), UiAction::NewObject);
         action_button(
             ui,
             session,
             "object.duplicate",
-            "Duplicate",
+            tr!("Duplicate"),
             UiAction::Duplicate,
         );
         ui.add_enabled_ui(session.objects.len() > 1, |ui| {
@@ -152,7 +152,7 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
                 ui,
                 session,
                 "object.delete",
-                "Delete",
+                tr!("Delete"),
                 UiAction::DeleteObject,
             );
         });
@@ -193,7 +193,7 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
                     frame = true;
                 }
                 resp.context_menu(|ui| {
-                    if ui.button("Make active").clicked() {
+                    if ui.button(tr!("Make active")).clicked() {
                         select = Some(i);
                         ui.close();
                     }
@@ -209,13 +209,13 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
 }
 
 pub(super) fn object(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Object");
+    section(ui, tr!("Object"));
     let mut rename = None;
     let at = session.active().translation;
     let mut position = [at.0, at.1, at.2];
     let mut moved = false;
     inspector(ui, "object-inspector", |ui| {
-        prop_label(ui, "Name");
+        prop_label(ui, tr!("Name"));
         let mut text = session.active().name.clone();
         if ui
             .add(egui::TextEdit::singleline(&mut text).desired_width(WIDE_WIDTH))
@@ -225,7 +225,7 @@ pub(super) fn object(ui: &mut Ui, session: &mut Session) {
         }
         ui.end_row();
 
-        prop_label(ui, "Size");
+        prop_label(ui, tr!("Size"));
         axis_row(ui, |ui| {
             if let Some((x, y, z)) = session.size_xyz() {
                 for (axis, value) in [(0usize, x), (1, y), (2, z)] {
@@ -244,7 +244,7 @@ pub(super) fn object(ui: &mut Ui, session: &mut Session) {
         });
         ui.end_row();
 
-        prop_label(ui, "Position");
+        prop_label(ui, tr!("Position"));
         axis_row(ui, |ui| {
             for value in &mut position {
                 let response = axis_field(
@@ -259,7 +259,7 @@ pub(super) fn object(ui: &mut Ui, session: &mut Session) {
         });
         ui.end_row();
 
-        prop_label(ui, "Mirror");
+        prop_label(ui, tr!("Mirror"));
         axis_row(ui, |ui| {
             for (axis, name) in ["X", "Y", "Z"].into_iter().enumerate() {
                 axis_button(
@@ -279,13 +279,13 @@ pub(super) fn object(ui: &mut Ui, session: &mut Session) {
             ui,
             session,
             "object.mirror-bones",
-            "Mirror bones too",
+            tr!("Mirror bones too"),
             bones,
             UiAction::MirrorBones,
         );
         ui.end_row();
 
-        prop_label(ui, "Bone");
+        prop_label(ui, tr!("Bone"));
         bind_object(ui, session);
         ui.end_row();
     });
@@ -328,23 +328,30 @@ fn bone_tree(skeleton: &crate::rig::Skeleton) -> Vec<(usize, usize)> {
 
 /// The snap of Place joints and Pivot at joint.
 fn joint_snap(ui: &mut Ui, session: &mut Session) {
-    const LABELS: [&str; 4] = ["No snap", "Corners", "Centres", "Half cells"];
+    let labels: [&str; 4] = [
+        tr!("No snap"),
+        tr!("Corners"),
+        tr!("Centres"),
+        tr!("Half cells"),
+    ];
     let current = session.edit.joint_snap.min(3);
     egui::ComboBox::from_id_salt("joint-snap")
-        .selected_text(LABELS[current])
+        .selected_text(labels[current])
         .show_ui(ui, |ui| {
-            for (index, label) in LABELS.iter().enumerate() {
+            for (index, label) in labels.iter().enumerate() {
                 if ui.selectable_label(current == index, *label).clicked() {
                     session.edit.joint_snap = index;
                 }
             }
         })
         .response
-        .on_hover_text("Round joint pivots to cell corners, cell centres, or half cells");
+        .on_hover_text(tr!(
+            "Round joint pivots to cell corners, cell centres, or half cells"
+        ));
 }
 
 fn bone_list(ui: &mut Ui, session: &mut Session) {
-    if ui.button("Add bone").clicked() {
+    if ui.button(tr!("Add bone")).clicked() {
         let name = session.fresh_bone_name();
         let parent = session
             .selected_bone
@@ -357,11 +364,11 @@ fn bone_list(ui: &mut Ui, session: &mut Session) {
     }
     ui.horizontal(|ui| {
         if ui
-            .button("Place joints")
-            .on_hover_text(
+            .button(tr!("Place joints"))
+            .on_hover_text(tr!(
                 "Put every bone's pivot where its bound part meets its parent's part \
-                 (MCP place_joints): the overlap, the contact faces, or the nearest band",
-            )
+                 (MCP place_joints): the overlap, the contact faces, or the nearest band"
+            ))
             .clicked()
         {
             session.place_joints_from_panel();
@@ -397,7 +404,7 @@ pub(super) fn bone(ui: &mut Ui, session: &mut Session) {
         session.selected_bone = None;
         return;
     }
-    section(ui, "Bone");
+    section(ui, tr!("Bone"));
     match session
         .selected_bone
         .filter(|index| *index < session.skeleton.bones.len())
@@ -406,7 +413,7 @@ pub(super) fn bone(ui: &mut Ui, session: &mut Session) {
         None => {
             session.selected_bone = None;
             ui.label(
-                RichText::new("Pick a bone in the Bones tree.")
+                RichText::new(tr!("Pick a bone in the Bones tree."))
                     .small()
                     .color(DIM),
             );
@@ -433,7 +440,7 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
     let mut rested = None;
     let mut at_joint = false;
     inspector(ui, "bone-inspector", |ui| {
-        prop_label(ui, "Name");
+        prop_label(ui, tr!("Name"));
         let mut text = bone_name.clone();
         if ui
             .add(egui::TextEdit::singleline(&mut text).desired_width(WIDE_WIDTH))
@@ -444,12 +451,12 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
         }
         ui.end_row();
 
-        prop_label(ui, "Parent");
+        prop_label(ui, tr!("Parent"));
         egui::ComboBox::from_id_salt("bone-parent")
             .width(WIDE_WIDTH)
-            .selected_text(parent.as_deref().unwrap_or("Root"))
+            .selected_text(parent.as_deref().unwrap_or(tr!("Root")))
             .show_ui(ui, |ui| {
-                if ui.selectable_label(parent.is_none(), "Root").clicked() {
+                if ui.selectable_label(parent.is_none(), tr!("Root")).clicked() {
                     next_parent = None;
                     parent_changed = true;
                 }
@@ -468,7 +475,7 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
             });
         ui.end_row();
 
-        prop_label(ui, "Pivot");
+        prop_label(ui, tr!("Pivot"));
         axis_row(ui, |ui| {
             for (axis, start) in pivot.into_iter().enumerate() {
                 let mut value = start;
@@ -485,18 +492,18 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
 
         prop_label(ui, "");
         if ui
-            .button("Pivot at joint")
-            .on_hover_text(
+            .button(tr!("Pivot at joint"))
+            .on_hover_text(tr!(
                 "Move this pivot to where the bone's part meets its parent's part \
-                 (MCP set_bone joint), with the Bones list's snap",
-            )
+                 (MCP set_bone joint), with the Bones list's snap"
+            ))
             .clicked()
         {
             at_joint = true;
         }
         ui.end_row();
 
-        prop_label(ui, "Rotation");
+        prop_label(ui, tr!("Rotation"));
         let (next, started) = angle_fields(ui, rotation);
         if started {
             session.begin_gesture();
@@ -504,7 +511,7 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
         turned = next;
         ui.end_row();
 
-        prop_label(ui, "Rest");
+        prop_label(ui, tr!("Rest"));
         let (next, started) = angle_fields(ui, rest);
         if started {
             session.begin_gesture();
@@ -533,10 +540,10 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
         }
     }
     ui.label(
-        RichText::new(
+        RichText::new(tr!(
             "Rest is the saved angle the parts sit at: drawn, edited, and exported \
-             turned, cells flat on their own grid.",
-        )
+             turned, cells flat on their own grid."
+        ))
         .small()
         .color(DIM),
     );
@@ -545,7 +552,7 @@ fn bone_fields(ui: &mut Ui, session: &mut Session, index: usize) {
             session.status = err;
         }
     }
-    if ui.button("Delete bone").clicked() {
+    if ui.button(tr!("Delete bone")).clicked() {
         if let Err(err) = session.remove_bone(&bone_name) {
             session.status = err;
         }
@@ -567,9 +574,12 @@ pub(super) fn bind_object(ui: &mut Ui, session: &mut Session) {
     let mut changed = false;
     egui::ComboBox::from_id_salt("object-bone")
         .width(WIDE_WIDTH)
-        .selected_text(current.as_deref().unwrap_or("None"))
+        .selected_text(current.as_deref().unwrap_or(tr!("None")))
         .show_ui(ui, |ui| {
-            if ui.selectable_label(current.is_none(), "None").clicked() {
+            if ui
+                .selectable_label(current.is_none(), tr!("None"))
+                .clicked()
+            {
                 next = None;
                 changed = true;
             }
@@ -627,7 +637,7 @@ fn angle_fields(ui: &mut Ui, rotation: [f32; 4]) -> (Option<[f32; 4]>, bool) {
 /// Preview pose of the selected bone: a turn and a scale on top of the bind
 /// pose, the same as `set_pose`.
 pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Pose");
+    section(ui, tr!("Pose"));
     let selected = session
         .selected_bone
         .filter(|index| *index < session.skeleton.bones.len());
@@ -643,13 +653,13 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
         let mut scale = extra.scale;
         let mut scaled = false;
         inspector(ui, "pose-inspector", |ui| {
-            prop_label(ui, "Turn");
+            prop_label(ui, tr!("Turn"));
             let (next, began) = angle_fields(ui, extra.rotation);
             turned = next;
             started |= began;
             ui.end_row();
 
-            prop_label(ui, "Scale");
+            prop_label(ui, tr!("Scale"));
             axis_row(ui, |ui| {
                 for value in scale.iter_mut() {
                     let response = axis_field(
@@ -666,19 +676,19 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
             ui.end_row();
         });
         ui.label(
-            RichText::new(
-                "Tools edit a posed part where it is drawn; its cells stay on its own grid.",
-            )
+            RichText::new(tr!(
+                "Tools edit a posed part where it is drawn; its cells stay on its own grid."
+            ))
             .small()
             .color(DIM),
         );
         let turned_now = extra.rotation != crate::rig::IDENTITY_ROTATION;
         let keep = ui
-            .add_enabled(turned_now, egui::Button::new("Keep as rest"))
-            .on_hover_text(
+            .add_enabled(turned_now, egui::Button::new(tr!("Keep as rest")))
+            .on_hover_text(tr!(
                 "Save this turn as the bone's Rest, so the part keeps the angle in the \
-                 file and the glTF export (MCP set_bone restFromPose)",
-            );
+                 file and the glTF export (MCP set_bone restFromPose)"
+            ));
         if keep.clicked() {
             if let Err(err) = session.pose_to_rest(&name) {
                 session.status = err;
@@ -697,26 +707,32 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
                 session.status = err;
             }
         }
-        if ui.button("Reset bone").clicked() {
+        if ui.button(tr!("Reset bone")).clicked() {
             if let Err(err) = session.set_bone_pose(index, crate::rig::BonePose::IDENTITY) {
                 session.status = err;
             }
         }
     } else {
         ui.label(
-            RichText::new("Select a bone to pose it.")
+            RichText::new(tr!("Select a bone to pose it."))
                 .small()
                 .color(DIM),
         );
     }
     ui.add_enabled_ui(!session.pose.is_empty(), |ui| {
-        action_button(ui, session, "pose.clear", "Clear pose", UiAction::ClearPose);
+        action_button(
+            ui,
+            session,
+            "pose.clear",
+            tr!("Clear pose"),
+            UiAction::ClearPose,
+        );
     });
 }
 
 /// Animation clips: add, delete, and key the current pose at a time.
 pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
-    section(ui, "Clips");
+    section(ui, tr!("Clips"));
     let mut pick = None;
     for (index, clip) in session.clips.iter().enumerate() {
         let keys: usize = clip.tracks.iter().map(|track| track.keys.len()).sum();
@@ -724,8 +740,12 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         let label = format!(
             "{}  ·  {bones} {}, {keys} {}",
             clip.name,
-            if bones == 1 { "bone" } else { "bones" },
-            if keys == 1 { "key" } else { "keys" },
+            if bones == 1 {
+                tr!("bone")
+            } else {
+                tr!("bones")
+            },
+            if keys == 1 { tr!("key") } else { tr!("keys") },
         );
         if ui
             .selectable_label(session.selected_clip == Some(index), label)
@@ -741,9 +761,9 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         ui.add(
             egui::TextEdit::singleline(&mut session.clip_draft)
                 .desired_width(120.0)
-                .hint_text("New clip"),
+                .hint_text(tr!("New clip")),
         );
-        action_button(ui, session, "clip.add", "Add", UiAction::AddClip);
+        action_button(ui, session, "clip.add", tr!("Add"), UiAction::AddClip);
     });
     let Some(index) = session
         .selected_clip
@@ -766,7 +786,7 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         );
     }
     ui.horizontal(|ui| {
-        ui.label("Time");
+        ui.label(tr!("Time"));
         ui.add(
             egui::DragValue::new(&mut session.clip_time)
                 .range(0.0..=600.0)
@@ -774,7 +794,13 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
                 .max_decimals(2)
                 .suffix(" s"),
         );
-        action_button(ui, session, "clip.key", "Key pose", UiAction::KeyPose);
-        action_button(ui, session, "clip.delete", "Delete", UiAction::RemoveClip);
+        action_button(ui, session, "clip.key", tr!("Key pose"), UiAction::KeyPose);
+        action_button(
+            ui,
+            session,
+            "clip.delete",
+            tr!("Delete"),
+            UiAction::RemoveClip,
+        );
     });
 }
