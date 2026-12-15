@@ -12,6 +12,7 @@ pub(crate) use panel::Library;
 enum Source {
     Frog,
     Recipe(&'static str),
+    Script(&'static str, &'static str),
     File(PathBuf),
 }
 
@@ -20,6 +21,14 @@ impl Source {
         match self {
             Self::Frog => Ok(include_bytes!("../../../examples/frog.vox").to_vec()),
             Self::File(path) => fs::read(path).map_err(|e| format!("{}: {e}", path.display())),
+            Self::Script(name, text) => {
+                let mut doc = Session::new();
+                doc.replace_empty();
+                doc.objects[0].name = name.to_string();
+                doc.set_script(0, text)?;
+                doc.regenerate_script_within(0, Some(crate::script::SCRIPT_TIMEOUT))?;
+                doc.vox_bytes()
+            }
             Self::Recipe(text) => {
                 let recipe: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
                 let steps: Vec<_> = recipe["layers"].as_array().ok_or("Missing layers")?.iter()
@@ -86,7 +95,21 @@ fn starters() -> Vec<Asset> {
                 "../../../examples/library/Porcini.froxel.json"
             )),
         ),
+        scripted(
+            "Lily Pad",
+            include_str!("../../../tests/fixtures/examples/lily_pad.rhai"),
+        ),
+        scripted(
+            "Hollow Log",
+            include_str!("../../../tests/fixtures/examples/hollow_log.rhai"),
+        ),
     ]
+}
+
+fn scripted(name: &'static str, text: &'static str) -> Asset {
+    let mut asset = Asset::new(name, "Parametric", Source::Script(name, text));
+    asset.tags = "rhai script procedural".into();
+    asset
 }
 
 fn files(root: &Path, category: &str) -> Result<Vec<Asset>, String> {
@@ -318,6 +341,27 @@ impl Session {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scripted_starters_retain_parameters_in_copies() {
+        let assets = starters();
+        let templates: Vec<_> = assets
+            .iter()
+            .filter(|asset| asset.matches("rhai", false))
+            .collect();
+        assert_eq!(templates.len(), 2);
+        for asset in templates {
+            let mut doc = Session::new();
+            doc.open_library_copy(&asset.name, &asset.source.bytes().unwrap())
+                .unwrap();
+            assert!(!doc.objects[0].script.params.is_empty());
+            assert!(!doc.objects[0].cells.is_empty());
+            let before = doc.objects[0].cells.len();
+            doc.write_script_float(0, "radius", 3.0);
+            doc.regenerate_script(0).unwrap();
+            assert_ne!(before, doc.objects[0].cells.len());
+        }
+    }
 
     #[test]
     fn library_copies_are_unsaved_and_preserve_sources() {

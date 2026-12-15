@@ -10,6 +10,13 @@ Python, a catalog build or a browser.
 
 - Click a preview to turn it 90 degrees. The editor renders visible cards
   in the background. Search matches all words across names and categories.
+- Search for **Rhai** or **Parametric** to find **Lily Pad** and **Hollow Log**.
+  Choose **Open copy**, change the radius or seed in **Script** and press
+  **Regenerate**. Use **Add current** to keep the edited template in **My models**.
+- **Check current** takes a snapshot of the open scene. It checks visible
+  objects in the background and reports empty objects, disconnected parts
+  and the number of voxels outside each largest part. Face, edge and corner
+  contact all count as connected. The check leaves the scene unchanged.
 - **Add current** writes a separate VOX snapshot under **My models**.
   This keeps the original document path and its unsaved state. Existing
   names are protected. The folder is stored beside the recent-files list.
@@ -34,7 +41,8 @@ never executed by the editor.
 ## Build an optional offline catalog
 
 Build Froxel with `cargo build --release --bin froxel`. Use Python 3.9+
-with Pillow 9.1+ installed. The builder runs the local executable. Pass
+with Pillow 9.1+ installed. YAML input also requires PyYAML 6
+(`python3 -m pip install Pillow "PyYAML>=6,<7"`). The builder runs the local executable. Pass
 `--binary /path/to/froxel` to select another build.
 
 ```sh
@@ -62,13 +70,35 @@ directory, preferably outside the input tree.
 
 ## Reversible recipes
 
-The two standalone recipes in [examples/library](../examples/library)
-start from an empty model. **Edit layers** lets you enable and disable
-operations. **Save recipe** downloads settings. Run the builder on the
-resulting `.froxel.json` to see the updated model.
+Use `.froxel.json`, `.froxel.yaml` or `.froxel.yml` for standalone recipes.
+The builder also accepts `.json`, `.yaml` and `.yml` overlays with `--recipe`.
+The [YAML tree](recipes/Alpine.froxel.yaml) and [JSON tree](../examples/library/Alpine.froxel.json)
+use the same operations and produce the same geometry.
 
 ```sh
-python3 tools/asset_library.py variant.froxel.json --output target/variant
+python3 tools/asset_library.py docs/recipes/Alpine.froxel.yaml --output target/tree
+```
+
+In the offline catalog, **Edit layers** switches operations on or off.
+**Save JSON** and **Save YAML** download the current settings in either
+format. Rebuild the variant to see the changes. The catalog always includes
+`recipe.json` for existing clients. Export preserves values and layer order.
+Comments and original formatting are not retained.
+
+Use one YAML document with unique string keys. Quote hex colours such as
+`"#915637"` because a bare hash starts a comment. Use `true` or `false`
+for switches. Anchors, aliases and explicit tags are unsupported.
+
+```yaml
+# tint.yaml applies to an existing VOX
+object: 0
+layers:
+  - tool: recolor
+    arguments: {from: 1, to: 2}
+```
+
+```sh
+python3 tools/asset_library.py examples/frog.vox --recipe tint.yaml --output target/tinted-yaml
 ```
 
 For changes to an existing VOX, save a regular JSON recipe such as this

@@ -37,6 +37,43 @@ fn thumbnail(source: Source, yaw: f32) -> Result<Thumbnail, String> {
     })
 }
 
+// Cells share immutable storage until edited, so checking a snapshot does
+// not block painting or change the active object, undo history or script.
+fn check_parts(objects: Vec<(String, crate::state::Cells)>) -> Vec<String> {
+    use crate::tools::{components, ComponentOp, ComponentSpec};
+    let spec = ComponentSpec {
+        op: ComponentOp::List,
+        connectivity: 26,
+        seed: None,
+        anchor: None,
+        reach: 0.,
+        radius: None,
+    };
+    let mut notes = Vec::new();
+    if objects.is_empty() {
+        notes.push("No visible objects.".into());
+    }
+    for (name, cells) in objects {
+        if cells.is_empty() {
+            notes.push(format!("{name} is empty."));
+            continue;
+        }
+        match components(&cells, &spec) {
+            Ok(parts) if parts.components.len() > 1 => notes.push(format!(
+                "{name}: {} disconnected parts, voxels outside the largest: {}.",
+                parts.components.len(),
+                cells.len() - parts.components[0].cells
+            )),
+            Ok(_) => {}
+            Err(error) => notes.push(format!("{name} could not be checked: {error}")),
+        }
+    }
+    if notes.is_empty() {
+        notes.push("Each visible object is nonempty and connected.".into());
+    }
+    notes
+}
+
 struct Job {
     index: usize,
     generation: u64,
@@ -54,6 +91,8 @@ pub(crate) struct Library {
     angles: HashMap<usize, u8>,
     images: HashMap<usize, Result<(TextureHandle, String), String>>,
     job: Option<Job>,
+    check: Option<JoinHandle<Vec<String>>>,
+    report: Vec<String>,
     generation: u64,
 }
 
@@ -65,6 +104,12 @@ enum Action {
 }
 
 impl Library {
+    fn close(&mut self, session: &mut Session) {
+        session.library_open = false;
+        self.report.clear();
+        self.check = None;
+    }
+
     fn refresh(&mut self) {
         self.generation += 1;
         self.images.clear();
@@ -206,7 +251,9 @@ impl Library {
                     details.push_str(&format!(" · {n} triangles"));
                 }
                 ui.add(egui::Label::new(RichText::new(details).small()).truncate());
-                if asset.findings.is_empty() {
+                if matches!(asset.source, Source::Script(..)) {
+                    ui.small("Open copy to edit Script parameters");
+                } else if asset.findings.is_empty() {
                     ui.small("Select the preview to rotate");
                 } else if ui
                     .link(format!("Review {} notes", asset.findings.len()))
@@ -259,7 +306,7 @@ impl Library {
                 session.insert_voxels(&asset.name, &asset.source.bytes()?)?;
             }
         }
-        session.library_open = false;
+        self.close(session);
         Ok(())
     }
 
@@ -277,19 +324,53 @@ impl Library {
             self.refresh();
         }
         self.poll(&ctx);
+        if let Some(worker) = self.check.take() {
+            if worker.is_finished() {
+                self.report = worker
+                    .join()
+                    .unwrap_or_else(|_| vec!["Model check failed.".into()]);
+            } else {
+                self.check = Some(worker);
+                ctx.request_repaint_after(Duration::from_millis(50));
+            }
+        }
         if ctx.input(|i| i.key_pressed(egui::Key::Escape))
             || (!crate::menu::native()
                 && ctx.input_mut(|i| i.consume_shortcut(&crate::menu::Action::Library.shortcut())))
         {
-            session.library_open = false;
+            self.close(session);
             return;
         }
         egui::CentralPanel::default().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if ui.button("Back to editor").clicked() {
-                    session.library_open = false;
+                    self.close(session);
+                    return;
                 }
                 ui.heading("Model library");
+                if self.check.is_some() {
+                    ui.label("Checking…");
+                } else if ui
+                    .button("Check current")
+                    .on_hover_text("Check visible objects for empty or disconnected geometry")
+                    .clicked()
+                {
+                    let objects = session
+                        .objects
+                        .iter()
+                        .filter(|o| !o.hidden)
+                        .map(|o| (o.name.clone(), o.cells.clone()))
+                        .collect();
+                    self.report.clear();
+                    match std::thread::Builder::new()
+                        .name("model-check".into())
+                        .spawn(move || check_parts(objects))
+                    {
+                        Ok(worker) => self.check = Some(worker),
+                        Err(error) => self.message = error.to_string(),
+                    }
+                    ctx.request_repaint();
+                }
                 if ui.button("Add current").clicked() {
                     self.save_name =
                         Some(session.document_name().trim_end_matches(".vox").to_string());
@@ -353,6 +434,22 @@ impl Library {
                 );
                 ui.checkbox(&mut self.review, "Needs review");
             });
+            if !self.report.is_empty() {
+                ui.horizontal(|ui| {
+                    ui.strong("Snapshot check");
+                    if ui.small_button("Close").clicked() {
+                        self.report.clear();
+                    }
+                });
+                egui::ScrollArea::vertical()
+                    .id_salt("parts")
+                    .max_height(80.)
+                    .show(ui, |ui| {
+                        for line in &self.report {
+                            ui.label(line);
+                        }
+                    });
+            }
             if !self.message.is_empty() {
                 ui.horizontal_wrapped(|ui| {
                     if ui.button("Dismiss").clicked() {
@@ -415,6 +512,20 @@ impl Library {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn check_separates_gaps_but_keeps_diagonal_neighbors() {
+        let cells = HashMap::from([((0, 0, 0), 1), ((1, 1, 1), 1), ((4, 4, 4), 2)]);
+        let report = check_parts(vec![
+            ("Tree".into(), cells.into()),
+            ("Blank".into(), Default::default()),
+        ]);
+        assert!(
+            report[0].contains("2 disconnected parts, voxels outside the largest: 1"),
+            "{report:?}"
+        );
+        assert!(report[1].contains("empty"));
+    }
 
     #[test]
     fn library_starters_render_and_fit_phone_and_desktop() {

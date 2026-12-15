@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an offline asset catalog from VOX files using the Froxel CLI."""
+"""Build an offline asset catalog from VOX files and JSON or YAML recipes using the Froxel CLI."""
 
 import argparse
 import html
@@ -12,6 +12,35 @@ import tempfile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+RECIPE_SUFFIXES = (".froxel.json", ".froxel.yaml", ".froxel.yml")
+
+
+def standalone(path):
+    return path.name.lower().endswith(RECIPE_SUFFIXES)
+
+
+def read_recipe(path):
+    text = path.read_text(encoding="utf-8-sig")
+    try:
+        if path.suffix.lower() in (".yaml", ".yml"):
+            try:
+                if __package__:
+                    from . import recipe_yaml
+                else:
+                    import recipe_yaml
+            except ModuleNotFoundError as error:
+                raise ValueError("Install PyYAML for YAML recipes: python3 -m pip install PyYAML") from error
+            value = recipe_yaml.read(text)
+        else:
+            value = json.loads(text)
+        json.dumps(value, allow_nan=False)
+        if not isinstance(value, dict) or set(value) - {"layers", "object", "poses"}:
+            raise ValueError("Expected a recipe with optional layers, object and poses")
+        if not isinstance(value.get("layers", []), list):
+            raise ValueError("layers must be a list")
+        return value
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"{path}: {error}") from error
 
 
 def run(binary, source, tool, args=None, *, index=None, output=None):
@@ -128,9 +157,9 @@ def build(args):
         raise ValueError("Use a new output directory. Existing libraries are preserved.")
     sources = sorted({p.resolve() for src in args.inputs
                       for p in (src.rglob("*") if src.is_dir() else [src])
-                      if p.is_file() and (p.suffix.lower() == ".vox" or p.name.endswith(".froxel.json"))})
+                      if p.is_file() and (p.suffix.lower() == ".vox" or standalone(p))})
     if not sources:
-        raise ValueError("No VOX files found")
+        raise ValueError("No VOX files or standalone recipes found")
     if args.recipe and (len(sources) != 1 or sources[0].suffix.lower() != ".vox"):
         raise ValueError("A recipe applies to one source model")
 
@@ -144,11 +173,9 @@ def build(args):
             key = f"asset-{number:04d}"
             folder = stage / key
             folder.mkdir()
-            generated = source.name.endswith(".froxel.json")
+            generated = standalone(source)
             stack = source if generated else args.recipe
-            recipe = json.loads(stack.read_text(encoding="utf-8")) if stack else {}
-            if not isinstance(recipe, dict) or set(recipe) - {"layers", "object", "poses"}:
-                raise ValueError("Expected a recipe with optional layers, object and poses")
+            recipe = read_recipe(stack) if stack else {}
             model = apply_stack(args.binary, None if generated else source, folder, recipe)
             report = review(args.binary, model, args.budget)
             atlas = sprites(args.binary, model, folder, args.size, args.directions,
@@ -156,7 +183,7 @@ def build(args):
             write_json(folder / "sprites.json", atlas)
             write_json(folder / "report.json", report)
             write_json(folder / "recipe.json", recipe)
-            manifest.append({"name": source.stem.removesuffix(".froxel"), "folder": key, "category": source.parent.name,
+            manifest.append({"name": Path(source.stem).stem if generated else source.stem, "folder": key, "category": source.parent.name,
                              "triangles": report["triangles"], "findings": report["findings"]})
             cards.append(card(key, source, report, recipe, args.directions))
         write_json(stage / "library.json", manifest)
@@ -179,11 +206,12 @@ def card(key, source, report, recipe, directions):
             checked = "checked" if item.get("enabled", True) else ""
             rows.append(f'<label><input type="checkbox" {checked}> {html.escape(item["tool"])}</label>')
         encoded = html.escape(json.dumps(recipe), quote=True)
-        filename = "variant.froxel.json" if source.name.endswith(".froxel.json") else "variant.json"
+        filename = "variant.froxel.json" if standalone(source) else "variant.json"
         layers = f"""<details class="stack" data-recipe="{encoded}" data-file="{filename}">
         <summary>Edit layers</summary>{"".join(rows)}
         <p>Download your settings and rebuild to see changes.</p>
-        <button type="button">Save recipe</button></details>"""
+        <button type="button">Save JSON</button>
+        <button type="button" data-yaml>Save YAML</button></details>"""
     pose_count = len(recipe.get("poses", [{}]))
     slider = f'<label>Pose <input type="range" min="0" max="{pose_count-1}" value="0"></label>' if pose_count > 1 else ""
     viewer = f"""<details class="viewer" data-cols="{directions}" data-rows="{pose_count}">
@@ -225,13 +253,27 @@ for(const viewer of document.querySelectorAll('.viewer')){
     viewer.querySelector('div').style.backgroundPosition=x+'% '+y+'%';
   }
 }
+// JSON strings and collections are valid YAML flow values.
+function recipeYaml({layers,...settings}){
+  const lines=Object.entries(settings).map(([key,value])=>key+': '+JSON.stringify(value));
+  lines.push('layers:');
+  for(const layer of layers){
+    lines.push('  - enabled: '+layer.enabled);
+    for(const [key,value] of Object.entries(layer)){
+      if(key!=='enabled') lines.push('    '+JSON.stringify(key)+': '+JSON.stringify(value));
+    }
+  }
+  return lines.join('\\n')+'\\n';
+}
 for(const stack of document.querySelectorAll('.stack')){
-  stack.querySelector('button').onclick=()=>{
+  for(const button of stack.querySelectorAll('button')) button.onclick=()=>{
     const recipe=JSON.parse(stack.dataset.recipe);
     stack.querySelectorAll('input').forEach((box,i)=>recipe.layers[i].enabled=box.checked);
-    const file=new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'});
+    const yaml=button.hasAttribute('data-yaml');
+    const text=yaml ? recipeYaml(recipe) : JSON.stringify(recipe,null,2);
+    const file=new Blob([text],{type:yaml?'application/yaml':'application/json'});
     const link=document.createElement('a');
-    link.download=stack.dataset.file;
+    link.download=yaml ? stack.dataset.file.replace('.json','.yaml') : stack.dataset.file;
     link.href=URL.createObjectURL(file);
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),2000);
@@ -248,10 +290,10 @@ search.oninput=review.oninput=filter;filter()
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs", nargs="+", type=Path, help="VOX files, .froxel.json recipes or directories")
+    parser.add_argument("inputs", nargs="+", type=Path, help="VOX files, .froxel.json, .froxel.yaml, .froxel.yml recipes or directories")
     parser.add_argument("--output", required=True, type=Path, help="new library directory")
     parser.add_argument("--binary", type=Path, default=ROOT / "target/release/froxel")
-    parser.add_argument("--recipe", type=Path, help="JSON object with layers and optional poses")
+    parser.add_argument("--recipe", type=Path, help="JSON or YAML file with layers and optional poses")
     parser.add_argument("--size", type=int, default=256, help="tile side, 64 to 1024")
     parser.add_argument("--directions", type=int, choices=[4, 8, 16], default=8)
     parser.add_argument("--pitch", type=float, default=20)

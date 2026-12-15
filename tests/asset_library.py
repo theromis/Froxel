@@ -1,7 +1,9 @@
 """Offline end-to-end checks. Build Froxel in release mode first."""
 
+import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,6 +13,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools/asset_library.py"
+
+
+requires_yaml = unittest.skipUnless(importlib.util.find_spec("yaml"), "Install PyYAML to test YAML recipes")
 
 
 class LibraryTest(unittest.TestCase):
@@ -67,6 +72,51 @@ class LibraryTest(unittest.TestCase):
         marker.write_text("original")
         self.build(source, ok=False)
         self.assertEqual(marker.read_text(), "original")
+
+    @requires_yaml
+    def test_yaml_and_json_tree_match(self):
+        folder = self.base / "mixed"
+        folder.mkdir()
+        original = (ROOT / "examples/library/Alpine.froxel.json").read_text()
+        (folder / "A.froxel.json").write_text(original)
+        (folder / "B.froxel.yaml").write_bytes((ROOT / "docs/recipes/Alpine.froxel.yaml").read_bytes())
+        output = self.build(folder, "--directions", "4")
+        self.assertEqual([item["name"] for item in json.loads((output / "library.json").read_text())], ["A", "B"])
+        first, second = output / "asset-0001", output / "asset-0002"
+        self.assertEqual(json.loads((second / "recipe.json").read_text()), json.loads(original))
+        self.assertEqual((first / "sprites.png").read_bytes(), (second / "sprites.png").read_bytes())
+        self.assertIn("Save YAML", (output / "index.html").read_text())
+
+    @unittest.skipUnless(shutil.which("node"), "Node runs the catalog export code")
+    @requires_yaml
+    def test_save_yaml_and_rebuild(self):
+        original = ROOT / "examples/library/Alpine.froxel.json"
+        page = (self.build(original) / "index.html").read_text()
+        code = page[page.index("function recipeYaml"):page.index("for(const stack")]
+        recipe = json.loads(original.read_text())
+        for layer in recipe["layers"]:
+            layer["enabled"] = True
+        code += "process.stdout.write(recipeYaml(" + json.dumps(recipe) + "));"
+        variant = self.base / "variant.froxel.yml"
+        variant.write_bytes(subprocess.check_output(["node", "-e", code]))
+        self.base = self.base / "rebuilt"
+        rebuilt = self.build(variant) / "asset-0001"
+        self.assertEqual(json.loads((rebuilt / "recipe.json").read_text()), recipe)
+
+    @requires_yaml
+    def test_yml_overlay(self):
+        path = self.base / "tint.yml"
+        path.write_text("layers:\n  - tool: recolor\n    arguments: {from: 1, to: 2}\n")
+        folder = self.build(ROOT / "examples/frog.vox", "--recipe", path) / "asset-0001"
+        self.assertEqual(json.loads((folder / "recipe.json").read_text())["layers"][0]["arguments"]["to"], 2)
+
+    @requires_yaml
+    def test_unsafe_or_ambiguous_yaml_is_rejected(self):
+        path = self.base / "invalid.froxel.yml"
+        for text in ["layers: [", "layers: []\nlayers: []", "layers: &x [*x]", "!!python/object:os.system {}"]:
+            with self.subTest(text=text):
+                path.write_text(text)
+                self.assertFalse(self.build(path, ok=False).exists())
 
     def test_failed_layer_leaves_no_partial_library(self):
         recipe = self.base / "bad.froxel.json"
