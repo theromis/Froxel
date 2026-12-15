@@ -177,3 +177,24 @@ sync. The viewport and the benchmark now keep chunks in one structure,
 `interior_chunks_without_faces_are_not_rebuilt` checks it. The benchmark
 numbers above were measured on the corrected path and still hold (dense
 frame p50 2.5 ms).
+
+### Audit rerun, 2026-12-15
+
+Same machine (Mac16,12, Apple M4, 10 cores, 16 GiB, Darwin 27.2.0), commit
+f735371, median of 3 runs, test profile. Resync is a second chunk sync
+right after the full mesh with nothing changed, and Rebuilt the chunks it
+built again; the benchmark now fails if that is not zero. It is the check
+of the `9cb3b4e` fix: before it, the viewport built the 216 interior
+chunks of the dense scene again on every sync.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Resync | Rebuilt | Quads | Preview 512² | Frame p50 | Frame p95 | Frame max | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense | 2,097,152 | 1 | 100 | 212 | 446 | 0.03 | 0 | 98,304 | 855 | 2.51 | 3.15 | 84.62 | 0.48 | 0.47 | 522 |
+| sparse | 250,000 | 1 | 10.44 | 23.57 | 103 | 0.09 | 0 | 1,454,904 | 717 | 0.43 | 0.53 | 53.33 | 0.19 | 0.18 | 531 |
+| objects | 262,144 | 512 | 4.97 | 22.50 | 37.08 | 0.43 | 0 | 196,608 | 173 | 0.60 | 0.61 | 0.63 | 0.53 | 0.53 | 138 |
+| stroke | 65,536 | 1 | 2.28 | 5.87 | 14.38 | 0.01 | 0 | 132,096 | 77.58 | 1.33 | 2.16 | 55.23 | 6.36 | 161 | 135 |
+
+The stroke made 869,816 cells in 3,109 ms. Everything else is within the
+noise of the previous table. Input latency and GPU frame time are not
+measured by this benchmark, and no iPhone or Android device was run: none
+is attached to this machine.

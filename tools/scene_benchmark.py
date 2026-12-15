@@ -101,6 +101,7 @@ def main():
           f"median of {args.runs} runs, test profile.\n")
     columns = [("Scene", "scene"), ("Cells", "cells"), ("Objects", "objects"),
                ("Save", "saveMs"), ("Load", "loadMs"), ("Full mesh", "meshFullMs"),
+               ("Resync", "resyncMs"), ("Rebuilt", "resyncChunks"),
                ("Quads", "quads"), ("Preview 512²", "previewMs"),
                ("Frame p50", "frameP50Ms"), ("Frame p95", "frameP95Ms"),
                ("Frame max", "frameMaxMs"), ("Undo", "undoMs"), ("Redo", "redoMs"),

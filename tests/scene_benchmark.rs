@@ -125,6 +125,10 @@ fn scene_benchmark() {
 
     let mut chunks = SceneChunks::default();
     let (mesh_full, chunks_full, quads_full) = chunks.sync(&s);
+    // A second sync with nothing changed: no chunk, interior ones without
+    // faces included, may be built again.
+    let (resync, resync_chunks, _) = chunks.sync(&s);
+    assert_eq!(resync_chunks, 0, "an unchanged second sync rebuilt chunks");
 
     let started = Instant::now();
     let preview = if cells > 0 {
@@ -204,6 +208,8 @@ fn scene_benchmark() {
         "fileBytes": bytes.len(),
         "meshFullMs": ms(mesh_full),
         "meshChunks": chunks_full,
+        "resyncMs": ms(resync),
+        "resyncChunks": resync_chunks,
         "quads": quads_full,
         "previewMs": preview,
         "frames": frames.len(),
