@@ -62,7 +62,7 @@ pub const PRESETS: [(&str, Preset); 2] = [
 /// The user's camera presets file: `FROXEL_CAMERA_PRESETS`, or
 /// `camera_presets.json` in Froxel's support folder. Tests read none.
 fn user_file() -> Option<PathBuf> {
-    crate::lighting::support_file("FROXEL_CAMERA_PRESETS", "camera_presets.json")
+    crate::paths::support_file("FROXEL_CAMERA_PRESETS", "camera_presets.json")
 }
 
 /// A presets file is an object of name to preset, or one with that object

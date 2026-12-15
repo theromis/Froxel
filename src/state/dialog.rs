@@ -100,7 +100,7 @@ mod imp {
         _extensions: &[&str],
         file_name: &str,
     ) -> Option<PathBuf> {
-        Some(crate::state::documents_dir().join(file_name))
+        Some(crate::paths::documents_dir().join(file_name))
     }
 
     pub fn ask_close(_document: &str) -> CloseAnswer {

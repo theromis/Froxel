@@ -123,11 +123,7 @@ pub(crate) struct Recovery {
 
 impl Recovery {
     pub fn new(session: &Session) -> Self {
-        let root = vox::recent_store_path()
-            .and_then(|p| p.parent().map(|d| d.join("recovery")))
-            .or_else(|| {
-                std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("Froxel/recovery"))
-            });
+        let root = crate::paths::support_dir().map(|dir| dir.join("recovery"));
         Self::at(session, root)
     }
 

@@ -50,8 +50,9 @@ They come from, later over earlier and field by field:
 
 1. The built-in ones.
 2. The user's `camera_presets.json` in Froxel's support folder
-   (`~/Library/Application Support/Froxel` on macOS, else
-   `$XDG_DATA_HOME/froxel` or `~/.local/share/froxel`), or the file
+   (`~/Library/Application Support/Froxel` on macOS and iOS,
+   `%LOCALAPPDATA%\Froxel` on Windows, the app's data folder on Android,
+   else `$XDG_DATA_HOME/froxel` or `~/.local/share/froxel`), or the file
    `FROXEL_CAMERA_PRESETS` names.
 3. `presets` (MCP, an object or the path of a JSON file), `--presets
    presets.json` (command line), or the Camera presets… file in the Camera
@@ -169,8 +170,9 @@ first:
    fields, or one with it under `lighting`, or the path of such a file. A
    relative `lut` is relative to the file.
 2. The user's `lighting_presets.json` in Froxel's support folder
-   (`~/Library/Application Support/Froxel` on macOS, else
-   `$XDG_DATA_HOME/froxel` or `~/.local/share/froxel`), or the file
+   (`~/Library/Application Support/Froxel` on macOS and iOS,
+   `%LOCALAPPDATA%\Froxel` on Windows, the app's data folder on Android,
+   else `$XDG_DATA_HOME/froxel` or `~/.local/share/froxel`), or the file
    `FROXEL_LIGHTING_PRESETS` names.
 3. The built-in ones: `viewport` (the editor light, the default) and
    `old_pond`.

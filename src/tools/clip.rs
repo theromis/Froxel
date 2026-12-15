@@ -38,7 +38,7 @@ static MODEL: OnceLock<Mutex<Option<Loaded>>> = OnceLock::new();
 
 /// The default weights file.
 pub fn default_model() -> Option<PathBuf> {
-    crate::lighting::support_file(
+    crate::paths::support_file(
         "FROXEL_CLIP_MODEL",
         "models/clip-vit-base-patch32.safetensors",
     )

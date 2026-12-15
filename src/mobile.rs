@@ -1053,7 +1053,7 @@ fn vox_files(dir: &Path) -> Vec<PathBuf> {
 fn documents() -> PathBuf {
     #[cfg(any(target_os = "ios", target_os = "android"))]
     {
-        crate::state::documents_dir()
+        crate::paths::documents_dir()
     }
     #[cfg(not(any(target_os = "ios", target_os = "android")))]
     {

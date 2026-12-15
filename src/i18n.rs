@@ -353,7 +353,7 @@ pub fn choose(code: &str) {
 
 /// `settings.json` in Froxel's support folder, or `FROXEL_SETTINGS`.
 fn settings_file() -> Option<std::path::PathBuf> {
-    crate::lighting::support_file("FROXEL_SETTINGS", "settings.json")
+    crate::paths::support_file("FROXEL_SETTINGS", "settings.json")
 }
 
 /// The system's interface language, when it is one of [`LANGUAGES`].

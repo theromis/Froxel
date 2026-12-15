@@ -335,18 +335,7 @@ pub(super) fn remember(list: &mut Vec<PathBuf>, path: &Path) {
 }
 
 pub(super) fn recent_store_path() -> Option<PathBuf> {
-    if cfg!(test) {
-        return None;
-    }
-    let home = PathBuf::from(std::env::var_os("HOME")?);
-    let dir = if cfg!(target_os = "macos") {
-        home.join("Library/Application Support/Froxel")
-    } else if let Some(xdg) = std::env::var_os("XDG_DATA_HOME") {
-        PathBuf::from(xdg).join("froxel")
-    } else {
-        home.join(".local/share/froxel")
-    };
-    Some(dir.join("egui-recent.txt"))
+    Some(crate::paths::support_dir()?.join("egui-recent.txt"))
 }
 
 pub(super) fn load_recent() -> Vec<PathBuf> {

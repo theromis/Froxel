@@ -45,6 +45,7 @@ mod mobile;
 mod native_menu;
 mod ops;
 mod panels;
+mod paths;
 mod preview;
 mod remote;
 mod rig;
@@ -78,7 +79,7 @@ use viewport::ViewCache;
 #[cfg(any(target_os = "ios", target_os = "android"))]
 pub(crate) fn append_log(line: &str) {
     use std::io::Write;
-    let path = state::documents_dir().join("froxel.log");
+    let path = paths::documents_dir().join("froxel.log");
     if let Ok(mut file) = std::fs::OpenOptions::new()
         .create(true)
         .append(true)
@@ -114,6 +115,13 @@ impl log::Log for FileLog {
 #[cfg(target_os = "android")]
 static ANDROID_APP: std::sync::Mutex<Option<winit::platform::android::activity::AndroidApp>> =
     std::sync::Mutex::new(None);
+
+/// The app's internal data folder, which Android gives in place of a home
+/// folder (`paths::support_dir`, `paths::documents_dir`).
+#[cfg(target_os = "android")]
+pub(crate) fn android_data_dir() -> Option<std::path::PathBuf> {
+    ANDROID_APP.lock().ok()?.as_ref()?.internal_data_path()
+}
 
 #[cfg(target_os = "android")]
 #[unsafe(no_mangle)]

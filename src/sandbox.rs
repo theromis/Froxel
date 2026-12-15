@@ -132,7 +132,7 @@ mod imp {
     }
 
     fn store_path() -> Option<PathBuf> {
-        crate::lighting::support_file("FROXEL_BOOKMARKS", "bookmarks.json")
+        crate::paths::support_file("FROXEL_BOOKMARKS", "bookmarks.json")
     }
 
     fn hex(bytes: &[u8]) -> String {
