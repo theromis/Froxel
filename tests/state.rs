@@ -3329,3 +3329,73 @@ fn a_removed_object_leaves_the_saved_file() {
     apply(&mut loaded, "object.remove", &json!({"index": 0})).unwrap();
     assert!(loaded.vox_bytes().unwrap_err().contains("empty"));
 }
+
+/// Objects added or duplicated after a file was opened keep their place in
+/// the document's order when it is saved and reopened.
+#[test]
+fn saving_keeps_the_order_of_objects_added_after_opening() {
+    use crate::remote::apply;
+    use serde_json::json;
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    let mut doc = Session::new();
+    doc.replace_empty();
+    doc.objects[0].name = "first".into();
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [2, 2, 2], "palette": 2}),
+    )
+    .unwrap();
+    for (i, name) in ["second", "third"].iter().enumerate() {
+        let position = [(i as i32 + 1) * 10, 0, 0];
+        apply(
+            &mut doc,
+            "object.add",
+            &json!({"position": position, "name": name}),
+        )
+        .unwrap();
+        apply(
+            &mut doc,
+            fill,
+            &json!({"min": [0, 0, 0], "max": [2, 2, 2], "palette": 3}),
+        )
+        .unwrap();
+    }
+    let reopen = |doc: &Session| {
+        let mut loaded = Session::new();
+        loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+        loaded
+    };
+    let names = |doc: &Session| {
+        doc.objects
+            .iter()
+            .map(|o| o.name.clone())
+            .collect::<Vec<_>>()
+    };
+    let mut doc = reopen(&doc);
+    // A copy of the first goes in after it; a new object at the end; a
+    // copy of the copy after the copy.
+    doc.selected = 0;
+    doc.duplicate_object();
+    doc.objects[1].name = "copy".into();
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"position": [50, 0, 0], "name": "last"}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [1, 1, 1], "palette": 4}),
+    )
+    .unwrap();
+    doc.selected = 1;
+    doc.duplicate_object();
+    doc.objects[2].name = "copy 2".into();
+    let want = names(&doc);
+    assert_eq!(want, ["first", "copy", "copy 2", "second", "third", "last"]);
+    let once = reopen(&doc);
+    assert_eq!(names(&once), want);
+    assert_eq!(names(&reopen(&once)), want);
+}

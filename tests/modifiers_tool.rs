@@ -254,14 +254,6 @@ fn owners(doc: &mut Session) -> Vec<(String, Vec<((i32, i32, i32), u8)>, Value)>
         .collect()
 }
 
-/// [`owners`] in a fixed order: a graph save appends new objects after the
-/// file's own, so the order of objects may change on reopening.
-fn owner_set(doc: &mut Session) -> Vec<(String, Vec<((i32, i32, i32), u8)>, Value)> {
-    let mut all = owners(doc);
-    all.sort_by_key(|o| (o.0.clone(), o.1.clone(), o.2.to_string()));
-    all
-}
-
 fn reload(doc: &Session) -> Session {
     let mut loaded = Session::new();
     loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
@@ -315,26 +307,22 @@ fn stacks_on_objects_of_one_name_keep_their_owners() {
         &json!({"index": other, "name": "renamed"}),
     )
     .unwrap();
-    let want = owner_set(&mut twice);
+    let want = owners(&mut twice);
     assert_eq!(
         want.iter().filter(|o| o.2["modifiers"].is_object()).count(),
         3
     );
     let mut again = reload(&twice);
-    assert_eq!(
-        owner_set(&mut again),
-        want,
-        "after a rename and a duplicate"
-    );
+    assert_eq!(owners(&mut again), want, "after a rename and a duplicate");
 
     // Removing the first object shifts the rest down a place.
     apply(&mut again, "object.remove", &json!({"index": 0})).unwrap();
     again.undo();
     again.redo();
-    let want = owner_set(&mut again);
+    let want = owners(&mut again);
     assert_eq!(want.len(), 2);
-    assert_eq!(owner_set(&mut reload(&again)), want, "after a removal");
-    assert_eq!(owner_set(&mut reload(&reload(&again))), want);
+    assert_eq!(owners(&mut reload(&again)), want, "after a removal");
+    assert_eq!(owners(&mut reload(&reload(&again))), want);
 }
 
 /// A version 1 file keyed stacks by name: one owner of that name still gets

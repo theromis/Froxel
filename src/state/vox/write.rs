@@ -152,14 +152,24 @@ pub(crate) fn save_graph(
             graph.shift,
             keep_rotation,
         ));
-        added.push(trn_id);
+        added.push((index, trn_id));
         rig_saved.push((trn_id, object.name.clone(), object.bone.clone()));
         trns[index] = Some(trn_id);
     }
     if !added.is_empty() {
         let group_id = ensure_group(&mut nodes, &mut next_id);
-        if let Some(group) = nodes.iter_mut().find(|node| node.id == group_id) {
-            group.children.extend(added);
+        // A file lists objects in the order of its graph, so each new object
+        // goes right after the one before it (or the group of the top level
+        // that holds it), and reopening keeps the document's order.
+        for (index, trn_id) in added {
+            let before = trns[..index].iter().rev().flatten().next().copied();
+            let anchor = before.and_then(|trn| top_level(&nodes, group_id, trn));
+            if let Some(group) = nodes.iter_mut().find(|node| node.id == group_id) {
+                let at = anchor
+                    .and_then(|anchor| group.children.iter().position(|id| *id == anchor))
+                    .map_or(0, |position| position + 1);
+                group.children.insert(at, trn_id);
+            }
         }
     }
 
@@ -444,6 +454,21 @@ pub(crate) fn rewrite_leaf(
     );
     node.t = local_t;
     node.rot = rot_to_byte(local_r);
+}
+
+/// The child of group `group` that holds node `id`, itself or an ancestor.
+fn top_level(nodes: &[VoxNode], group: i32, id: i32) -> Option<i32> {
+    let mut id = id;
+    for _ in 0..nodes.len() {
+        let parent = nodes
+            .iter()
+            .find(|node| node.child == id || node.children.contains(&id))?;
+        if parent.id == group {
+            return Some(id);
+        }
+        id = parent.id;
+    }
+    None
 }
 
 pub(crate) fn group_space(nodes: &[VoxNode]) -> ([i32; 3], [[i32; 3]; 3], Option<i32>) {

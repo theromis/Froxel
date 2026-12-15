@@ -28,6 +28,7 @@
 
 ### Fixed
 
+- Objects added or duplicated after a file was opened moved to the end of the list when it was saved and reopened. They now keep their place.
 - A removed object's voxels stayed in a saved file, and came back on reopening when no other model was left. A save now writes only the models of the objects it keeps.
 - A modifier stack, script, strands, or skin could move to another object of the same name on reopening, and a script could shift that object's voxels. They are now saved by the object's node (`MVMD` 2, `MVSC` 3, `MVST` 2, `MVSK` 2). An older file's record opens on the one object of its name, or, when several share it, on none with a warning, keeping the voxels.
 - `froxel run --input` prints the warnings of opening the file.

@@ -297,6 +297,21 @@ fn run(steps: &[Step]) -> Result<(), String> {
                     continue;
                 }
                 let mut loaded = reopen(&doc);
+                // The order of the objects that were written is kept.
+                let order = |d: &Session| {
+                    d.objects
+                        .iter()
+                        .filter(|o| !o.cells.is_empty())
+                        .map(|o| o.name.clone())
+                        .collect::<Vec<_>>()
+                };
+                if order(&doc) != order(&loaded) {
+                    return Err(fail(format!(
+                        "order {:?} reopened as {:?}",
+                        order(&doc),
+                        order(&loaded)
+                    )));
+                }
                 let after = content(&mut loaded);
                 // A file holds one model at least, so an all-empty document
                 // reopens with one empty object.
