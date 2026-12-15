@@ -70,6 +70,7 @@ impl ChunkBenchmark {
 /// only dirty chunks of any object are rebuilt.
 #[derive(Default)]
 pub(crate) struct SceneChunks {
+    index: ChunkIndex,
     previous: HashMap<(usize, (i32, i32, i32)), u64>,
     quads: HashMap<(usize, (i32, i32, i32)), usize>,
 }
@@ -83,7 +84,7 @@ impl SceneChunks {
         let mut rebuilt = 0;
         for index in 0..session.objects.len() {
             let object = &session.objects[index];
-            let (buckets, hashes) = chunk_hashes(session, index);
+            let (buckets, hashes) = self.index.update(session, index);
             let before: HashMap<(i32, i32, i32), u64> = self
                 .previous
                 .iter()
@@ -106,7 +107,7 @@ impl SceneChunks {
                 );
                 self.quads.insert((index, key), built.indices.len() / 6);
             }
-            next.extend(hashes.into_iter().map(|(k, h)| ((index, k), h)));
+            next.extend(hashes.iter().map(|(k, h)| ((index, *k), *h)));
         }
         self.quads.retain(|(i, _), _| *i < session.objects.len());
         self.previous = next;
@@ -133,4 +134,87 @@ fn incremental_benchmark_matches_full_mesh_across_a_boundary() {
         let full = mesh::mesh_cells(cells, |_| [0; 3], |_| [0.; 2]);
         assert_eq!(cache.rebuild(&model).1, full.indices.len() / 6);
     }
+}
+
+/// After every kind of change the kept index agrees with hashing the
+/// object from nothing, and an edit rehashes only its own chunk.
+#[test]
+fn the_kept_index_matches_a_fresh_hash_after_every_change() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let mut cells = HashMap::new();
+    for x in 0..40 {
+        for y in 0..40 {
+            for z in 0..8 {
+                cells.insert((x, y, z), 1 + ((x + y) % 3) as u8);
+            }
+        }
+    }
+    session.objects[0].cells = cells.into();
+    let mut index = ChunkIndex::default();
+    let check = |index: &mut ChunkIndex, session: &Session, what: &str| {
+        let (buckets, hashes) = index.update(session, 0);
+        let (fresh_buckets, fresh) = chunk_hashes(session, 0);
+        assert_eq!(hashes, &fresh, "{what}");
+        let sorted = |b: &ChunkCells| {
+            let mut all: Vec<_> = b.values().flatten().copied().collect();
+            all.sort();
+            all
+        };
+        assert_eq!(sorted(buckets), sorted(&fresh_buckets), "{what}");
+    };
+    check(&mut index, &session, "start");
+    for bevel in [false, true] {
+        session.bevel_preview = bevel;
+        session.export.bevel = bevel.then_some(crate::bevel::Bevel {
+            size: 0.2,
+            mode: crate::bevel::BevelMode::Cubes,
+        });
+        check(&mut index, &session, "bevel");
+        session
+            .transaction(|doc| {
+                doc.objects[0].cells.insert((15, 15, 3), 4);
+                doc.objects[0].cells.insert((16, 0, 8), 2);
+                doc.objects[0].cells.remove(&(31, 31, 7));
+                Ok(())
+            })
+            .unwrap();
+        check(&mut index, &session, "edits");
+        session.undo();
+        check(&mut index, &session, "undo");
+        session.redo();
+        check(&mut index, &session, "redo");
+        session.objects[0].cells.retain(|cell, _| cell.0 != 20);
+        check(&mut index, &session, "a change through the map");
+        session.palette[2] = [9, 99, 199, 255];
+        check(&mut index, &session, "palette");
+        session.set_object(0, None, Some([3, 0, 0]), None).unwrap();
+        check(&mut index, &session, "move");
+        for i in 0..70_000 {
+            session.objects[0]
+                .cells
+                .insert((100 + i % 300, i / 300, 0), 1);
+        }
+        check(&mut index, &session, "past the log's cap");
+    }
+}
+
+#[test]
+fn an_edit_rehashes_only_its_chunk() {
+    let mut session = Session::new();
+    session.replace_empty();
+    session.objects[0].cells = (0..64 * 64)
+        .map(|i| ((i % 64, i / 64, 0), 1u8))
+        .collect::<HashMap<_, _>>()
+        .into();
+    let mut index = ChunkIndex::default();
+    let before = index.update(&session, 0).1.clone();
+    session.objects[0].cells.insert((5, 5, 0), 2);
+    let after = index.update(&session, 0).1.clone();
+    let changed: Vec<_> = after
+        .iter()
+        .filter(|(key, hash)| before.get(*key) != Some(*hash))
+        .map(|(key, _)| *key)
+        .collect();
+    assert_eq!(changed, vec![(0, 0, 0)]);
 }

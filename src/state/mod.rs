@@ -496,6 +496,7 @@ impl Default for Material {
 pub struct Cells(
     std::sync::Arc<HashMap<Cell, u8>>,
     Option<Box<history::Journal>>,
+    history::Trace,
 );
 
 impl std::ops::Deref for Cells {
@@ -509,6 +510,8 @@ impl std::ops::Deref for Cells {
 impl std::ops::DerefMut for Cells {
     fn deref_mut(&mut self) -> &mut Self::Target {
         self.1 = None;
+        // Changes through the map itself are not logged.
+        self.2.restart();
         std::sync::Arc::make_mut(&mut self.0)
     }
 }
@@ -518,6 +521,25 @@ impl Cells {
     /// cloned from the other. Cheap, and false for equal copies.
     pub fn same(&self, other: &Cells) -> bool {
         std::sync::Arc::ptr_eq(&self.0, &other.0)
+    }
+
+    /// The change log: its id and the cells changed since it began. A
+    /// reader that saw the same id earlier needs only the cells logged since
+    /// then. Id 0 is a map that has not been changed since it was made or
+    /// cloned: it is never changed in place without getting a new id.
+    pub(crate) fn trace(&self) -> (u64, &[Cell]) {
+        (self.2.id, &self.2.cells)
+    }
+
+    /// A handle that tells whether a later `Cells` holds the same storage,
+    /// without keeping the map alive or forcing a copy on its next write.
+    pub(crate) fn storage(&self) -> std::sync::Weak<HashMap<Cell, u8>> {
+        std::sync::Arc::downgrade(&self.0)
+    }
+
+    pub(crate) fn is_storage(&self, weak: &std::sync::Weak<HashMap<Cell, u8>>) -> bool {
+        weak.upgrade()
+            .is_some_and(|map| std::sync::Arc::ptr_eq(&map, &self.0))
     }
 }
 
@@ -541,7 +563,7 @@ impl PartialEq<HashMap<Cell, u8>> for Cells {
 
 impl From<HashMap<Cell, u8>> for Cells {
     fn from(cells: HashMap<Cell, u8>) -> Self {
-        Self(std::sync::Arc::new(cells), None)
+        Self(std::sync::Arc::new(cells), None, Default::default())
     }
 }
 

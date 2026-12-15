@@ -15,7 +15,36 @@ pub(super) struct Journal {
 
 impl Clone for Cells {
     fn clone(&self) -> Self {
-        Self(self.0.clone(), None)
+        Self(self.0.clone(), None, Trace::default())
+    }
+}
+
+static NEXT_TRACE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
+/// Cells logged before a log starts over with a new id.
+const TRACE_CAP: usize = 1 << 16;
+
+/// The cells changed since a log began, for the viewport's chunk index
+/// (`Cells::trace`): it rebuilds only the chunks they touch.
+#[derive(Default)]
+pub(crate) struct Trace {
+    pub(super) id: u64,
+    pub(super) cells: Vec<Cell>,
+}
+
+impl Trace {
+    /// Start a new log: readers of the old one rebuild everything once.
+    pub(super) fn restart(&mut self) {
+        self.id = NEXT_TRACE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        self.cells.clear();
+    }
+
+    fn note(&mut self, cell: Cell) {
+        if self.id == 0 || self.cells.len() >= TRACE_CAP {
+            self.restart();
+        } else {
+            self.cells.push(cell);
+        }
     }
 }
 
@@ -56,12 +85,14 @@ impl Cells {
             return Some(slot);
         }
         self.record(cell);
+        self.2.note(cell);
         Arc::make_mut(&mut self.0).insert(cell, slot)
     }
 
     pub fn remove(&mut self, cell: &Cell) -> Option<u8> {
         self.get(cell)?;
         self.record(*cell);
+        self.2.note(*cell);
         Arc::make_mut(&mut self.0).remove(cell)
     }
 }
@@ -101,11 +132,14 @@ impl Step {
             let mut cells = std::mem::take(&mut session.objects[*i].cells);
             cells.1 = None;
             let map = Arc::make_mut(&mut cells.0);
-            for (&cell, value) in changes {
+            for (&cell, value) in changes.iter_mut() {
                 *value = match *value {
                     Some(slot) => map.insert(cell, slot),
                     None => map.remove(&cell),
                 };
+            }
+            for &cell in changes.keys() {
+                cells.2.note(cell);
             }
             self.snapshot.objects[*i].cells = cells;
         }

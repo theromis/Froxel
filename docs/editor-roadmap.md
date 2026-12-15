@@ -157,13 +157,23 @@ tools/asset_library.py consistent where they measure the same property.
   [editor-benchmark](editor-benchmark.md#scene-baselines). Mobile not
   measured: no device attached. Main finding: a one-cell edit in a 2M-cell
   object costs about 55 ms of chunk sync.
-- [ ] **Start here.** Profile before changing caching, chunk updates or worker scheduling.
-  Recheck the same scenes and compare output geometry and memory use.
-  Exercise cancellation, rapid edits and low-memory recovery.
+- [x] Profiled chunk updates (2026-12-15). The baseline showed every edit
+  rehashing every chunk of its object (55 ms per frame at 2M cells).
+  `Cells` now logs the cells each in-place edit changes (`Cells::trace`,
+  a new id when changed through the map or past 65,536 cells), and
+  `gpu::ChunkIndex` keeps each object's chunk lists and hashes, rehashing
+  only logged chunks. Frame p50 fell to 11.6 ms (dense), 1.1 (sparse), 1.6
+  (512 objects), 2.9 per stroke stamp; Undo to 8.7 ms dense. Geometry and
+  hashes match a fresh build after every kind of change
+  (tests/gpu_chunks.rs); peak memory rose about 28 MiB at 2M cells.
+  Cancellation and rapid edits: the Sprite Studio's cancel tests and the
+  2,000-stamp stroke. Not done: low-memory recovery was not exercised (no
+  way to constrain memory in the test harness), and the copy of a shared
+  map on the first write after a checkpoint (11 ms at 2M cells) remains.
 
 ## 6. Architecture
 
-- [ ] Extract shared operations as features need them. Keep document
+- [ ] **Start here.** Extract shared operations as features need them. Keep document
   mutations, validation and Undo separate from rendering and GUI code.
   Remove duplicate implementations across the editor, Rhai, CLI and MCP.
 - [ ] Add regression tests for the same operation through each supported

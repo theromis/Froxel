@@ -49,6 +49,8 @@ pub struct SceneGpu {
     bind_group: wgpu::BindGroup,
     uniforms: wgpu::Buffer,
     chunks: HashMap<(usize, i32, i32, i32), GpuMesh>,
+    /// Each object's chunks and hashes, kept between syncs.
+    index: ChunkIndex,
     /// Each object's strand boxes, keyed by object index.
     strands: HashMap<usize, GpuMesh>,
     grid: Option<GpuMesh>,
@@ -130,6 +132,7 @@ impl SceneGpu {
             bind_group,
             uniforms,
             chunks: HashMap::new(),
+            index: ChunkIndex::default(),
             strands: HashMap::new(),
             handles: None,
             placing: None,
@@ -270,8 +273,12 @@ impl SceneGpu {
             }
             let delta = session.skin_delta(index);
             let bevel = session.view_bevel();
-            let (buckets, next) = chunk_hashes(session, index);
-            let base = mesh::motion_base(&object.cells);
+            let (buckets, next) = self.index.update(session, index);
+            let base = if (1..=255u8).any(|slot| session.motion_uv(slot) != [0.0, 0.0]) {
+                mesh::motion_base(&object.cells)
+            } else {
+                0
+            };
             let previous: HashMap<(i32, i32, i32), u64> = self
                 .chunks
                 .iter()
@@ -326,6 +333,7 @@ impl SceneGpu {
             }
         }
         self.chunks.retain(|key, _| live.contains(key));
+        self.index.retain(session.objects.len());
     }
 
     fn sync_strands(&mut self, device: &wgpu::Device, session: &Session) {
@@ -536,90 +544,248 @@ impl SceneGpu {
     }
 }
 
-/// Each chunk of an object with its cells, and the hash `sync_chunks`
-/// keeps its GPU mesh behind: cells, colours, motion, bevel, and the
-/// object's transform, since the chunk mesh is baked in world space.
-fn chunk_hashes(session: &Session, index: usize) -> (ChunkCells, HashMap<(i32, i32, i32), u64>) {
+/// What every chunk hash of an object shares: the palette colours and
+/// motion of the slots, the motion base, the bevel, and the object's
+/// transform, since the chunk mesh is baked in world space. A change here
+/// rehashes every chunk; a cell edit only its own.
+struct ObjectFrame {
+    hash: u64,
+    moves: bool,
+    bevel: Option<crate::bevel::Bevel>,
+}
+
+fn fold(hash: u64, value: u64) -> u64 {
+    hash.wrapping_mul(0x9E37_79B1).wrapping_add(value)
+}
+
+fn object_frame(session: &Session, index: usize) -> ObjectFrame {
     let object = &session.objects[index];
-    let delta = session.skin_delta(index);
     let bevel = session.view_bevel();
-    // One pass puts each cell in its chunk; the hashes and the remesh in
-    // `sync_chunks` read only those lists.
-    let mut buckets: ChunkCells = HashMap::new();
-    for (&cell, &slot) in &object.cells {
-        buckets
-            .entry(mesh::chunk_key(cell))
-            .or_default()
-            .push((cell, slot));
+    let mut hash = 0x5EED_u64;
+    let mut moves = false;
+    for slot in 1..=255u8 {
+        let [r, g, b] = session.color(slot);
+        hash = fold(hash, u64::from(r) | u64::from(g) << 8 | u64::from(b) << 16);
+        let uv = session.motion_uv(slot);
+        if uv != [0.0, 0.0] {
+            moves = true;
+            hash = fold(
+                hash,
+                u64::from(uv[0].to_bits()) ^ u64::from(uv[1].to_bits()) << 32,
+            );
+        }
     }
-    let base = mesh::motion_base(&object.cells);
-    let next: HashMap<(i32, i32, i32), u64> = buckets
+    // Motion heights are measured from the object's lowest cell, so a
+    // moving chunk changes when that does. Finding it reads every cell, so
+    // it is skipped when nothing moves.
+    let base = if moves {
+        mesh::motion_base(&object.cells)
+    } else {
+        0
+    };
+    hash = fold(hash, base as u32 as u64);
+    if let Some(bevel) = bevel {
+        hash = fold(
+            hash,
+            u64::from(bevel.size.to_bits()) ^ (bevel.mode as u64) << 40,
+        );
+    }
+    for value in [
+        object.translation.0,
+        object.translation.1,
+        object.translation.2,
+    ] {
+        hash = fold(hash, value as u32 as u64);
+    }
+    // The chunk mesh is baked in world space, so the object transform and
+    // its bone's pose belong in the hash.
+    for matrix in [session.object_to_world(index)]
+        .into_iter()
+        .chain(session.skin_delta(index))
+    {
+        for column in matrix.to_cols_array_2d() {
+            for value in column {
+                hash = fold(hash, value.to_bits() as u64);
+            }
+        }
+    }
+    ObjectFrame { hash, moves, bevel }
+}
+
+/// One chunk's hash: its cells and their colours (and motion), the cells
+/// one around it when bevelled, and the object's frame.
+fn chunk_hash(
+    session: &Session,
+    cells: &HashMap<crate::state::Cell, u8>,
+    frame: &ObjectFrame,
+    key: (i32, i32, i32),
+    listed: &[(crate::state::Cell, u8)],
+) -> u64 {
+    let colored: Vec<(crate::state::Cell, [u8; 3])> = listed
         .iter()
-        .map(|(key, listed)| {
-            let colored: Vec<(crate::state::Cell, [u8; 3])> = listed
-                .iter()
-                .map(|(cell, slot)| (*cell, session.color(*slot)))
-                .collect();
-            let mut hash = mesh::occupancy_hash(&colored);
-            let mut moves = false;
-            for (cell, slot) in listed {
-                let uv = session.motion_uv(*slot);
-                if uv == [0.0, 0.0] {
-                    continue;
-                }
-                moves = true;
+        .map(|(cell, slot)| (*cell, session.color(*slot)))
+        .collect();
+    let mut hash = mesh::occupancy_hash(&colored);
+    if frame.moves {
+        for (cell, slot) in listed {
+            let uv = session.motion_uv(*slot);
+            if uv != [0.0, 0.0] {
                 hash = hash.wrapping_add(
                     (cell.0 as u64).wrapping_mul(0x9E37_79B1)
                         ^ (uv[0].to_bits() as u64)
                         ^ (uv[1].to_bits() as u64).wrapping_mul(0xC2B2_AE3D),
                 );
             }
-            // Motion heights are measured from the object's lowest
-            // cell, so a moving chunk changes when that does.
-            if moves {
-                hash = hash
-                    .wrapping_mul(0x9E37_79B1)
-                    .wrapping_add(base as u32 as u64);
-            }
-            if let Some(bevel) = bevel {
-                // A bevelled chunk reads its neighbours' cells too.
-                hash = hash
-                    .wrapping_mul(0x9E37_79B1)
-                    .wrapping_add(u64::from(bevel.size.to_bits()) ^ (bevel.mode as u64) << 40)
-                    .wrapping_add(mesh::occupancy_hash(&neighbourhood(&object.cells, *key)));
-            }
-            // The mesh is placed at the object's translation, so a
-            // move rebuilds it.
-            for value in [
-                object.translation.0,
-                object.translation.1,
-                object.translation.2,
-            ] {
-                hash = hash
-                    .wrapping_mul(0x9E37_79B1)
-                    .wrapping_add(value as u32 as u64);
-            }
-            // The chunk mesh is baked in world space, so the object
-            // transform belongs in the hash. Without it a position or
-            // rotation edit left the old chunk on the GPU until
-            // something else dirtied it.
-            for matrix in [session.object_to_world(index)].into_iter().chain(delta) {
-                for column in matrix.to_cols_array_2d() {
-                    for value in column {
-                        hash = hash
-                            .wrapping_mul(0x9E37_79B1)
-                            .wrapping_add(value.to_bits() as u64);
+        }
+    }
+    if frame.bevel.is_some() {
+        // A bevelled chunk reads its neighbours' cells too.
+        hash = fold(hash, mesh::occupancy_hash(&neighbourhood(cells, key)));
+    }
+    fold(hash, frame.hash)
+}
+
+/// Every object's chunks with their cells and hashes, kept between syncs.
+/// An object whose cells were changed by logged edits (`Cells::trace`)
+/// rehashes only the chunks those cells (and, bevelled, the cells next to
+/// them) are in; an unchanged one nothing; anything else everything. The
+/// result is what hashing the object from nothing gives.
+#[derive(Default)]
+pub(crate) struct ChunkIndex {
+    objects: HashMap<usize, Indexed>,
+}
+
+struct Indexed {
+    storage: std::sync::Weak<HashMap<crate::state::Cell, u8>>,
+    trace: u64,
+    read: usize,
+    frame: u64,
+    buckets: ChunkCells,
+    hashes: HashMap<(i32, i32, i32), u64>,
+}
+
+impl ChunkIndex {
+    /// The chunks of object `index` and their hashes, brought up to date.
+    pub(crate) fn update(
+        &mut self,
+        session: &Session,
+        index: usize,
+    ) -> (&ChunkCells, &HashMap<(i32, i32, i32), u64>) {
+        let object = &session.objects[index];
+        let cells = &object.cells;
+        let frame = object_frame(session, index);
+        let (trace, log) = cells.trace();
+        let entry = self
+            .objects
+            .get_mut(&index)
+            .filter(|entry| entry.frame == frame.hash);
+        match entry {
+            Some(entry)
+                if entry.trace == trace
+                    && (trace != 0 || cells.is_storage(&entry.storage))
+                    && log.len() >= entry.read =>
+            {
+                let mut keys = std::collections::HashSet::new();
+                for &cell in &log[entry.read..] {
+                    if frame.bevel.is_some() {
+                        for dx in -1..=1 {
+                            for dy in -1..=1 {
+                                for dz in -1..=1 {
+                                    keys.insert(mesh::chunk_key((
+                                        cell.0 + dx,
+                                        cell.1 + dy,
+                                        cell.2 + dz,
+                                    )));
+                                }
+                            }
+                        }
+                    } else {
+                        keys.insert(mesh::chunk_key(cell));
                     }
                 }
+                for key in keys {
+                    let listed = chunk_cells(cells, key);
+                    if listed.is_empty() {
+                        entry.buckets.remove(&key);
+                        entry.hashes.remove(&key);
+                    } else {
+                        let hash = chunk_hash(session, cells, &frame, key, &listed);
+                        entry.hashes.insert(key, hash);
+                        entry.buckets.insert(key, listed);
+                    }
+                }
+                entry.read = log.len();
+                entry.storage = cells.storage();
             }
-            (*key, hash)
-        })
-        .collect();
-    (buckets, next)
+            _ => {
+                let mut buckets: ChunkCells = HashMap::new();
+                for (&cell, &slot) in cells.iter() {
+                    buckets
+                        .entry(mesh::chunk_key(cell))
+                        .or_default()
+                        .push((cell, slot));
+                }
+                let hashes = buckets
+                    .iter()
+                    .map(|(key, listed)| (*key, chunk_hash(session, cells, &frame, *key, listed)))
+                    .collect();
+                self.objects.insert(
+                    index,
+                    Indexed {
+                        storage: cells.storage(),
+                        trace,
+                        read: log.len(),
+                        frame: frame.hash,
+                        buckets,
+                        hashes,
+                    },
+                );
+            }
+        }
+        let entry = &self.objects[&index];
+        (&entry.buckets, &entry.hashes)
+    }
+
+    /// Forget objects past `count`.
+    pub(crate) fn retain(&mut self, count: usize) {
+        self.objects.retain(|index, _| *index < count);
+    }
+}
+
+/// The cells of one chunk, read cell by cell from the map.
+fn chunk_cells(
+    cells: &HashMap<crate::state::Cell, u8>,
+    key: (i32, i32, i32),
+) -> Vec<(crate::state::Cell, u8)> {
+    let lo = (
+        key.0 * mesh::CHUNK,
+        key.1 * mesh::CHUNK,
+        key.2 * mesh::CHUNK,
+    );
+    let mut listed = Vec::new();
+    for z in lo.2..lo.2 + mesh::CHUNK {
+        for y in lo.1..lo.1 + mesh::CHUNK {
+            for x in lo.0..lo.0 + mesh::CHUNK {
+                if let Some(&slot) = cells.get(&(x, y, z)) {
+                    listed.push(((x, y, z), slot));
+                }
+            }
+        }
+    }
+    listed
+}
+
+/// Each chunk of an object with its cells and hash, from nothing: what the
+/// index must agree with.
+#[cfg(test)]
+fn chunk_hashes(session: &Session, index: usize) -> (ChunkCells, HashMap<(i32, i32, i32), u64>) {
+    let mut fresh = ChunkIndex::default();
+    let (buckets, hashes) = fresh.update(session, index);
+    (buckets.clone(), hashes.clone())
 }
 
 /// The cells one cell around a chunk outside it, whose changes reshape its
-/// bevel.
+/// bevel, looked up cell by cell.
 fn neighbourhood(
     cells: &HashMap<crate::state::Cell, u8>,
     key: (i32, i32, i32),
@@ -634,17 +800,21 @@ fn neighbourhood(
         lo.1 + mesh::CHUNK + 1,
         lo.2 + mesh::CHUNK + 1,
     );
-    let inside = |v: i32, a: i32, b: i32| v >= a && v <= b;
-    cells
-        .iter()
-        .filter(|(cell, _)| {
-            inside(cell.0, lo.0, hi.0)
-                && inside(cell.1, lo.1, hi.1)
-                && inside(cell.2, lo.2, hi.2)
-                && mesh::chunk_key(**cell) != key
-        })
-        .map(|(cell, slot)| (*cell, [*slot, 0, 0]))
-        .collect()
+    let mut ring = Vec::new();
+    for z in lo.2..=hi.2 {
+        for y in lo.1..=hi.1 {
+            for x in lo.0..=hi.0 {
+                let cell = (x, y, z);
+                if mesh::chunk_key(cell) == key {
+                    continue;
+                }
+                if let Some(&slot) = cells.get(&cell) {
+                    ring.push((cell, [slot, 0, 0]));
+                }
+            }
+        }
+    }
+    ring
 }
 
 fn bone_key(session: &Session) -> u64 {

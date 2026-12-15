@@ -113,3 +113,29 @@ What stands out, for the profiling step:
   unmerged mesh it rasterises (1.45 million quads for the sparse cells).
 
 Mobile was not measured: no phone or tablet is attached to this machine.
+
+### With a kept chunk index, 2026-12-15
+
+Same machine and scenes, after `Cells` began logging the cells each edit
+changes (`Cells::trace`) and the viewport began keeping each object's
+chunks and hashes between syncs (`gpu::ChunkIndex`): an edit rehashes only
+the chunks its cells are in (and the ring around them when bevelled), not
+every chunk of the object.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Quads | Preview 512² | Frame p50 | Frame p95 | Frame max | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense | 2,097,152 | 1 | 103 | 245 | 442 | 98,304 | 978 | 11.55 | 13.65 | 54.44 | 8.69 | 7.80 | 522 |
+| sparse | 250,000 | 1 | 10.75 | 25.17 | 63.29 | 1,454,904 | 737 | 1.12 | 1.34 | 8.16 | 0.85 | 0.85 | 531 |
+| objects | 262,144 | 512 | 5.93 | 26.81 | 35.97 | 196,608 | 196 | 1.59 | 2.88 | 3.04 | 1.26 | 1.08 | 136 |
+| stroke | 65,536 | 1 | 2.29 | 6.03 | 9.68 | 132,096 | 77.74 | 2.87 | 4.32 | 19.09 | 1.55 | 133 | 135 |
+
+The stroke now takes 5,752 ms instead of 24,984. The frame maximum is the
+first edit of a freshly loaded map, which has no log yet and rebuilds once.
+What remains of a dense frame (about 11 ms) is the edit copying the shared
+2M-cell map on its first write after a checkpoint, not the chunk sync. The
+kept chunk lists add about 28 MiB at 2M cells. Geometry is unchanged: the
+index is checked against hashing from nothing after edits, Undo, Redo, a
+change through the map, a palette edit, a move, and a log overflow, with
+and without bevel (tests/gpu_chunks.rs), and full mesh quads match the
+earlier table. Variance between the two tables' unchanged columns (save,
+load, preview) is run-to-run noise of about 10%.
