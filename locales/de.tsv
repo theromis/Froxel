@@ -572,6 +572,7 @@
 	Hide the tree	Baum ausblenden
 	High	Hoch
 	Hole size	Lochgröße
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hohlräume: {0} geschlossene mit {1} Zellen, wohl gewollt.
 	Horizon	Horizont
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Waagerechte Schnitte zwischen Boxen liegen auf Ebenen so viele Zellen auseinander, außer nur eine andere Höhe öffnet einen Hohlraum. 1 ist jede Höhe. Z-Bänder ersetzen es.
 	How a dab fades from its centre to its radius	Wie ein Tupfer von seiner Mitte zum Radius ausläuft
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, eine Box pro Zeile
 	yz	yz
 	{0} bricks	{0} Ziegel
+	{0} could not be checked: {1}	{0} konnte nicht geprüft werden: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} eingeschlossene Lücken mit {1} leeren Zellen.
+	{0} is empty.	{0} ist leer.
+	{0} is hidden and was not checked.	{0} ist ausgeblendet und wurde nicht geprüft.
 	{0} points placed	{0} Punkte gesetzt
 	{0} strands, {1} boxes	{0} Stränge, {1} Boxen
 	{0} voxels	{0} Voxel
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} Zellen, auf Flächenebene)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} Zellen)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, auf {1}{2}. Lokale Mesh-Einheiten: Zelle (x, y, z) reicht von x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: füllt {1} Zellen.
+	{0}: removes {1} voxels, fills {2}.	{0}: entfernt {1} Voxel, füllt {2}.
+	{0}: removes {1} voxels.	{0}: entfernt {1} Voxel.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} getrennte Teile ({2} eigene Details, {3} lose Gruppen), Voxel außerhalb des größten: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} Voxel ohne Spiegelbild über {2}, {3} gespiegelte Paare mit anderer Farbe.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-Ziehen verschiebt es. Einfügen landet auf der Fläche unter dem Zeiger.

@@ -36,6 +36,8 @@ rfd = "0.15"
 # accesskit on Android requires the game-activity backend; this app uses native-activity.
 [target.'cfg(target_os = "ios")'.dependencies]
 log = "0.4"
+# The preferred languages (src/i18n.rs).
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSString", "NSUserDefaults"] }
 eframe = { version = "=0.37.0", default-features = false, features = ["wgpu", "default_fonts", "accesskit"] }
 
 [target.'cfg(target_os = "android")'.dependencies]

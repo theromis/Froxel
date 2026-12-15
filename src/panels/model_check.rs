@@ -79,7 +79,7 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
     let mut act = None;
     let preview = session.model_check.preview.clone();
     for (index, finding) in list.iter().enumerate() {
-        let text = finding.text();
+        let text = finding.shown_text();
         if stale {
             ui.add(egui::Label::new(RichText::new(text).color(DIM)).wrap());
             continue;
@@ -101,7 +101,7 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
         }
         match &preview {
             Some(shown) if shown.finding == index => {
-                ui.label(RichText::new(shown.text()).small());
+                ui.label(RichText::new(shown.shown_text()).small());
                 ui.horizontal_wrapped(|ui| {
                     if ui
                         .button(tr!("Apply"))

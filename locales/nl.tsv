@@ -572,6 +572,7 @@
 	Hide the tree	Boom verbergen
 	High	Hoog
 	Hole size	Gatgrootte
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hol: {0} gesloten binnenruimtes van {1} cellen, waarschijnlijk bedoeld.
 	Horizon	Horizon
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Horizontale sneden tussen boxen liggen op vlakken zoveel cellen uit elkaar, tenzij alleen een andere hoogte een holte opent. 1 is elke hoogte. Z-banden vervangen dit.
 	How a dab fades from its centre to its radius	Hoe een tik van het midden naar de straal afneemt
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, één box per regel
 	yz	yz
 	{0} bricks	{0} stenen
+	{0} could not be checked: {1}	{0} kon niet worden gecontroleerd: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} ingesloten holtes van {1} lege cellen.
+	{0} is empty.	{0} is leeg.
+	{0} is hidden and was not checked.	{0} is verborgen en niet gecontroleerd.
 	{0} points placed	{0} punten geplaatst
 	{0} strands, {1} boxes	{0} strengen, {1} boxen
 	{0} voxels	{0} voxels
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} cellen, op vlakvlak)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} cellen)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, op {1}{2}. Lokale mesh-eenheden: cel (x, y, z) loopt van x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: vult {1} cellen.
+	{0}: removes {1} voxels, fills {2}.	{0}: verwijdert {1} voxels, vult {2}.
+	{0}: removes {1} voxels.	{0}: verwijdert {1} voxels.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} losse delen ({2} aparte details, {3} losse groepjes), voxels buiten het grootste: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels zonder spiegelbeeld over {2}, {3} gespiegelde paren met andere kleur.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-slepen verplaatst het. Plakken landt op het vlak onder de aanwijzer.

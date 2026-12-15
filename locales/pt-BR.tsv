@@ -572,6 +572,7 @@
 	Hide the tree	Ocultar a árvore
 	High	Alta
 	Hole size	Tamanho do furo
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Oco: {0} interiores fechados de {1} células, provavelmente intencional.
 	Horizon	Horizonte
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Os cortes horizontais entre caixas ficam em planos separados por este número de células, a menos que só outra altura abra um vão. 1 é qualquer altura. As faixas Z o substituem.
 	How a dab fades from its centre to its radius	Como um toque se atenua do centro até o raio
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, uma caixa por linha
 	yz	yz
 	{0} bricks	{0} tijolos
+	{0} could not be checked: {1}	Não foi possível verificar {0}: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} bolsões fechados de {1} células vazias.
+	{0} is empty.	{0} está vazio.
+	{0} is hidden and was not checked.	{0} está oculto e não foi verificado.
 	{0} points placed	{0} pontos colocados
 	{0} strands, {1} boxes	{0} fios, {1} caixas
 	{0} voxels	{0} voxels
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} células, no plano da face)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} células)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, em {1}{2}. Unidades locais da malha: a célula (x, y, z) vai de x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: preenche {1} células.
+	{0}: removes {1} voxels, fills {2}.	{0}: remove {1} voxels, preenche {2}.
+	{0}: removes {1} voxels.	{0}: remove {1} voxels.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} partes separadas ({2} detalhes à parte, {3} grupos soltos), voxels fora da maior: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels sem espelho em {2}, {3} pares espelhados com cor diferente.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-arrastar o move. Colar cai na face sob o cursor.

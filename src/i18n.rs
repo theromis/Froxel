@@ -365,7 +365,8 @@ pub fn system() -> Option<&'static str> {
 
 fn system_locales() -> Vec<String> {
     let mut found = Vec::new();
-    #[cfg(target_os = "macos")]
+    // The languages the user ordered in Settings, on a Mac and an iPhone alike.
+    #[cfg(any(target_os = "macos", target_os = "ios"))]
     {
         use objc2_foundation::{NSString, NSUserDefaults};
         let defaults = NSUserDefaults::standardUserDefaults();
@@ -374,6 +375,10 @@ fn system_locales() -> Vec<String> {
                 found.push(name.to_string());
             }
         }
+    }
+    #[cfg(target_os = "android")]
+    if let Some(tag) = android_locale() {
+        found.push(tag);
     }
     // LANGUAGE is a colon-separated preference list (GNU gettext).
     if let Ok(list) = std::env::var("LANGUAGE") {
@@ -386,6 +391,37 @@ fn system_locales() -> Vec<String> {
     }
     found.retain(|name| !name.is_empty());
     found
+}
+
+/// Android's language, `Locale.getDefault().toLanguageTag()` (`pt-BR`,
+/// `nb-NO`): the process environment says nothing about it.
+#[cfg(target_os = "android")]
+fn android_locale() -> Option<String> {
+    use jni::objects::JString;
+    use jni::{jni_sig, jni_str, JavaVM};
+
+    let app = crate::ANDROID_APP.lock().ok()?.clone()?;
+    let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
+    vm.attach_current_thread(|env| -> jni::errors::Result<String> {
+        let locale = env
+            .call_static_method(
+                jni_str!("java/util/Locale"),
+                jni_str!("getDefault"),
+                jni_sig!(() -> java.util.Locale),
+                &[],
+            )?
+            .l()?;
+        let tag = env
+            .call_method(
+                &locale,
+                jni_str!("toLanguageTag"),
+                jni_sig!(() -> java.lang.String),
+                &[],
+            )?
+            .l()?;
+        env.cast_local::<JString>(tag)?.try_to_string(env)
+    })
+    .ok()
 }
 
 #[cfg(test)]

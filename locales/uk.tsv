@@ -572,6 +572,7 @@
 	Hide the tree	Сховати дерево
 	High	Висока
 	Hole size	Розмір отвору
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Порожнини: {0} закритих, клітинок: {1}; найімовірніше, задумано.
 	Horizon	Горизонт
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Горизонтальні розрізи між коробками лежать на площинах через стільки комірок, якщо лише інша висота не відкриває порожнину. 1 — будь-яка висота. Смуги Z замінюють це.
 	How a dab fades from its centre to its radius	Як мазок згасає від центру до радіуса
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по коробці на рядок
 	yz	yz
 	{0} bricks	{0} цеглин
+	{0} could not be checked: {1}	{0}: перевірити не вдалося: {1}
+	{0} enclosed pockets of {1} empty cells.	Замкнених пустот: {0}, порожніх клітинок: {1}.
+	{0} is empty.	{0}: порожньо.
+	{0} is hidden and was not checked.	{0}: прихований і не перевірявся.
 	{0} points placed	Поставлено точок: {0}
 	{0} strands, {1} boxes	{0} пасом, {1} коробок
 	{0} voxels	{0} вокселів
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} комірок, у площині грані)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} комірок)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, на {1}{2}. Локальні одиниці меша: комірка (x, y, z) займає x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: заповнює клітинок: {1}.
+	{0}: removes {1} voxels, fills {2}.	{0}: прибирає вокселів: {1}, заповнює: {2}.
+	{0}: removes {1} voxels.	{0}: прибирає вокселів: {1}.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: незв'язних частин: {1} (окремих деталей: {2}, дрібних уламків: {3}), вокселів поза найбільшою: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: вокселів без дзеркальної пари по {2}: {1}, пар іншого кольору: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-перетягування переміщує. Вставлення потрапляє на грань під курсором.

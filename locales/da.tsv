@@ -572,6 +572,7 @@
 	Hide the tree	Skjul træet
 	High	Høj
 	Hole size	Hulstørrelse
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hult: {0} lukkede hulrum med {1} celler, sandsynligvis tilsigtet.
 	Horizon	Horisont
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Vandrette snit mellem bokse ligger på planer så mange celler fra hinanden, medmindre kun en anden højde åbner et hulrum. 1 er enhver højde. Z-bånd erstatter det.
 	How a dab fades from its centre to its radius	Hvordan et tryk toner fra midten til radius
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, én boks pr. linje
 	yz	yz
 	{0} bricks	{0} mursten
+	{0} could not be checked: {1}	{0} kunne ikke kontrolleres: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} lukkede lommer med {1} tomme celler.
+	{0} is empty.	{0} er tom.
+	{0} is hidden and was not checked.	{0} er skjult og blev ikke kontrolleret.
 	{0} points placed	{0} punkter placeret
 	{0} strands, {1} boxes	{0} strenge, {1} bokse
 	{0} voxels	{0} voxels
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celler, på fladeplanet)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celler)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokale mesh-enheder: celle (x, y, z) spænder x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: udfylder {1} celler.
+	{0}: removes {1} voxels, fills {2}.	{0}: fjerner {1} voxels, udfylder {2}.
+	{0}: removes {1} voxels.	{0}: fjerner {1} voxels.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte dele ({2} separate detaljer, {3} løse grupper), voxels uden for den største: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels uden spejlbillede over {2}, {3} spejlede par med anden farve.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-træk flytter den. Indsæt lander på fladen under markøren.

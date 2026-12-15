@@ -572,6 +572,7 @@
 	Hide the tree	Nascondi l'albero
 	High	Alta
 	Hole size	Dimensione dei buchi
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Cavo: {0} interni chiusi di {1} celle, probabilmente voluti.
 	Horizon	Orizzonte
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	I tagli orizzontali tra i box stanno su piani distanti questo numero di celle, a meno che solo un'altra altezza apra una cavità. 1 è qualsiasi altezza. Le fasce Z lo sostituiscono.
 	How a dab fades from its centre to its radius	Come un tocco sfuma dal centro al raggio
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, un box per riga
 	yz	yz
 	{0} bricks	{0} mattoni
+	{0} could not be checked: {1}	Impossibile controllare {0}: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} sacche chiuse di {1} celle vuote.
+	{0} is empty.	{0} è vuoto.
+	{0} is hidden and was not checked.	{0} è nascosto e non è stato controllato.
 	{0} points placed	{0} punti posizionati
 	{0} strands, {1} boxes	{0} filamenti, {1} box
 	{0} voxels	{0} voxel
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celle, sul piano della faccia)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celle)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, su {1}{2}. Unità locali della mesh: la cella (x, y, z) copre x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: riempie {1} celle.
+	{0}: removes {1} voxels, fills {2}.	{0}: rimuove {1} voxel, riempie {2}.
+	{0}: removes {1} voxels.	{0}: rimuove {1} voxel.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} parti separate ({2} dettagli a sé, {3} gruppi sparsi), voxel fuori dalla più grande: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel senza speculare su {2}, {3} coppie speculari di colore diverso.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-trascina lo sposta. Incolla finisce sulla faccia sotto il puntatore.

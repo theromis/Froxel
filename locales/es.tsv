@@ -572,6 +572,7 @@
 	Hide the tree	Ocultar el árbol
 	High	Alto
 	Hole size	Tamaño del agujero
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hueco: {0} interiores cerrados de {1} celdas, probablemente intencional.
 	Horizon	Horizonte
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Los cortes horizontales entre cajas están en planos separados por este número de celdas, salvo que solo otra altura abra un hueco. 1 es cualquier altura. Las bandas Z lo sustituyen.
 	How a dab fades from its centre to its radius	Cómo se desvanece un toque desde su centro hasta su radio
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, una caja por línea
 	yz	yz
 	{0} bricks	{0} ladrillos
+	{0} could not be checked: {1}	No se pudo comprobar {0}: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} bolsas cerradas de {1} celdas vacías.
+	{0} is empty.	{0} está vacío.
+	{0} is hidden and was not checked.	{0} está oculto y no se comprobó.
 	{0} points placed	{0} puntos colocados
 	{0} strands, {1} boxes	{0} hebras, {1} cajas
 	{0} voxels	{0} vóxeles
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celdas, en el plano de la cara)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celdas)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, en {1}{2}. Unidades locales de malla: la celda (x, y, z) abarca x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: rellena {1} celdas.
+	{0}: removes {1} voxels, fills {2}.	{0}: quita {1} vóxeles, rellena {2}.
+	{0}: removes {1} voxels.	{0}: quita {1} vóxeles.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} partes separadas ({2} detalles aparte, {3} grupos sueltos), vóxeles fuera de la mayor: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} vóxeles sin reflejo en {2}, {3} pares reflejados con distinto color.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-arrastrar lo mueve. Pegar cae en la cara bajo el cursor.

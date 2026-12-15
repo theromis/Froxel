@@ -35,9 +35,9 @@ The window starts in the first of these that names a listed language:
    sheet, and elsewhere it is at the end of File. The pick is saved
    as `language` in `settings.json` in Froxel's support folder, or in the
    file `FROXEL_SETTINGS` names.
-3. The system language: the macOS language list, then `LANGUAGE`,
-   `LC_ALL`, `LC_MESSAGES`, and `LANG`. iOS and Android do not report
-   theirs yet, so a phone starts in English until a language is picked.
+3. The system language: the language list of macOS or iOS, Android's
+   `Locale.getDefault()`, then `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, and
+   `LANG`.
 
 Otherwise the window is English. System Language in the menu clears the
 saved pick. A pick takes effect at once.
@@ -54,7 +54,10 @@ and the tests:
 
 - MCP replies, tool descriptions, and the `ui_inspect` ids;
 - `froxel --help` and `froxel run`;
-- error and status messages that come back from an operation;
+- error and status messages that come back from an operation (the status
+  line's idle hint is translated, and the Model check section shows its
+  findings and repair previews translated, while the status line and MCP
+  keep them English);
 - file contents.
 
 A tooltip ends with its MCP argument (`(MCP fill_box mode)`) in English.

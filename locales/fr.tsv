@@ -572,6 +572,7 @@
 	Hide the tree	Masquer l'arbre
 	High	Haut
 	Hole size	Taille des trous
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Creux : {0} intérieurs fermés de {1} cellules, sans doute voulus.
 	Horizon	Horizon
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Les coupes horizontales entre boîtes sont sur des plans espacés de ce nombre de cellules, sauf si seule une autre hauteur ouvre un creux. 1 = toute hauteur. Les bandes Z la remplacent.
 	How a dab fades from its centre to its radius	Comment une touche s'estompe de son centre à son rayon
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, une boîte par ligne
 	yz	yz
 	{0} bricks	{0} briques
+	{0} could not be checked: {1}	{0} n'a pas pu être vérifié : {1}
+	{0} enclosed pockets of {1} empty cells.	{0} poches fermées de {1} cellules vides.
+	{0} is empty.	{0} est vide.
+	{0} is hidden and was not checked.	{0} est masqué et n'a pas été vérifié.
 	{0} points placed	{0} points placés
 	{0} strands, {1} boxes	{0} brins, {1} boîtes
 	{0} voxels	{0} voxels
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} cellules, sur le plan de la face)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} cellules)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, sur {1}{2}. Unités locales du maillage : la cellule (x, y, z) couvre x..x+1.
+	{0}:	{0} :
+	{0}: fills {1} cells.	{0} : remplit {1} cellules.
+	{0}: removes {1} voxels, fills {2}.	{0} : retire {1} voxels, remplit {2}.
+	{0}: removes {1} voxels.	{0} : retire {1} voxels.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0} : {1} parties séparées ({2} détails distincts, {3} groupes isolés), voxels hors de la plus grande : {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0} : {1} voxels sans symétrique selon {2}, {3} paires symétriques de couleur différente.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-glisser le déplace. Coller dépose sur la face survolée.

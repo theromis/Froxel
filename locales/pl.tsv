@@ -572,6 +572,7 @@
 	Hide the tree	Ukryj drzewo
 	High	Wysoki
 	Hole size	Rozmiar dziury
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Wnętrza puste: {0} zamkniętych, komórek: {1}; zapewne celowo.
 	Horizon	Horyzont
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Poziome cięcia między pudełkami leżą na płaszczyznach oddalonych o tyle komórek, chyba że tylko inna wysokość otwiera wnękę. 1 to dowolna wysokość. Pasma Z to zastępują.
 	How a dab fades from its centre to its radius	Jak pociągnięcie zanika od środka do promienia
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, jedno pudełko na wiersz
 	yz	yz
 	{0} bricks	Cegły: {0}
+	{0} could not be checked: {1}	{0}: nie udało się sprawdzić: {1}
+	{0} enclosed pockets of {1} empty cells.	Zamknięte pustki: {0}, pustych komórek: {1}.
+	{0} is empty.	{0}: pusty.
+	{0} is hidden and was not checked.	{0}: ukryty, nie sprawdzono.
 	{0} points placed	Umieszczone punkty: {0}
 	{0} strands, {1} boxes	Pasma: {0}, pudełka: {1}
 	{0} voxels	Woksele: {0}
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} komórek, w płaszczyźnie ściany)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} komórek)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokalne jednostki siatki: komórka (x, y, z) obejmuje x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: wypełnia komórek: {1}.
+	{0}: removes {1} voxels, fills {2}.	{0}: usuwa wokseli: {1}, wypełnia: {2}.
+	{0}: removes {1} voxels.	{0}: usuwa wokseli: {1}.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: rozłącznych części: {1} (osobnych detali: {2}, drobnych grup: {3}), wokseli poza największą: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: wokseli bez lustrzanej pary względem {2}: {1}, par o innym kolorze: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-przeciągnij przesuwa. Wklej trafia na wskazywaną ścianę.

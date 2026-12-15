@@ -572,6 +572,7 @@
 	Hide the tree	Sembunyikan pohon
 	High	Tinggi
 	Hole size	Ukuran lubang
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Berongga: {0} ruang dalam tertutup berisi {1} sel, kemungkinan disengaja.
 	Horizon	Cakrawala
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Potongan horizontal antar kotak terletak pada bidang berjarak sekian sel, kecuali hanya ketinggian lain yang membuka rongga. 1 berarti ketinggian apa pun. Pita Z menggantikannya.
 	How a dab fades from its centre to its radius	Bagaimana sapuan memudar dari pusat ke radiusnya
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, satu kotak per baris
 	yz	yz
 	{0} bricks	{0} bata
+	{0} could not be checked: {1}	{0} tidak dapat diperiksa: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} kantong tertutup berisi {1} sel kosong.
+	{0} is empty.	{0} kosong.
+	{0} is hidden and was not checked.	{0} tersembunyi dan tidak diperiksa.
 	{0} points placed	{0} titik ditempatkan
 	{0} strands, {1} boxes	{0} untai, {1} kotak
 	{0} voxels	{0} voxel
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} sel, pada bidang sisi)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} sel)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pada {1}{2}. Unit mesh lokal: sel (x, y, z) merentang x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: mengisi {1} sel.
+	{0}: removes {1} voxels, fills {2}.	{0}: menghapus {1} voksel, mengisi {2}.
+	{0}: removes {1} voxels.	{0}: menghapus {1} voksel.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} bagian terpisah ({2} detail tersendiri, {3} kelompok lepas), voksel di luar yang terbesar: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksel tanpa cermin pada {2}, {3} pasangan cermin berbeda warna.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-seret memindahkannya. Tempel mendarat di sisi yang ditunjuk.

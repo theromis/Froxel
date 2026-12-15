@@ -572,6 +572,7 @@
 	Hide the tree	Piilota puu
 	High	Korkea
 	Hole size	Reiän koko
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Ontto: {0} suljettua sisätilaa, {1} solua, luultavasti tarkoituksella.
 	Horizon	Horisontti
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Laatikoiden väliset vaakaleikkaukset ovat tasoilla näin monen solun välein, ellei vain toinen korkeus avaa onteloa. 1 on mikä tahansa korkeus. Z-vyöhykkeet korvaavat sen.
 	How a dab fades from its centre to its radius	Miten vedos häivyttyy keskeltä säteeseensä
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, yksi laatikko riviä kohti
 	yz	yz
 	{0} bricks	{0} tiiltä
+	{0} could not be checked: {1}	{0}: tarkistus epäonnistui: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} suljettua onkaloa, {1} tyhjää solua.
+	{0} is empty.	{0} on tyhjä.
+	{0} is hidden and was not checked.	{0} on piilotettu eikä sitä tarkistettu.
 	{0} points placed	{0} pistettä asetettu
 	{0} strands, {1} boxes	{0} säiettä, {1} laatikkoa
 	{0} voxels	{0} vokselia
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} solua, tahkon tasossa)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} solua)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, kohteessa {1}{2}. Paikalliset verkon yksiköt: solu (x, y, z) kattaa x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: täyttää {1} solua.
+	{0}: removes {1} voxels, fills {2}.	{0}: poistaa {1} vokselia, täyttää {2}.
+	{0}: removes {1} voxels.	{0}: poistaa {1} vokselia.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} erillistä osaa ({2} erillistä yksityiskohtaa, {3} irtoryhmää), vokseleita suurimman ulkopuolella: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} vokselilta puuttuu peilipari akselin {2} yli, {3} peiliparia on eriväristä.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-veto siirtää sitä. Liittäminen osuu osoittimen alla olevaan tahkoon.

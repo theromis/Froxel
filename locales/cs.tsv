@@ -572,6 +572,7 @@
 	Hide the tree	Skrýt strom
 	High	Vysoká
 	Hole size	Velikost díry
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Dutiny: {0} uzavřených, buněk: {1}; nejspíš záměr.
 	Horizon	Obzor
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Vodorovné řezy mezi kvádry leží na rovinách vzdálených o tolik buněk, pokud dutinu neotevírá jen jiná výška. 1 je libovolná výška. Pásma Z ji nahrazují.
 	How a dab fades from its centre to its radius	Jak tah slábne od středu k poloměru
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, jeden kvádr na řádek
 	yz	yz
 	{0} bricks	Cihly: {0}
+	{0} could not be checked: {1}	{0}: kontrola se nezdařila: {1}
+	{0} enclosed pockets of {1} empty cells.	Uzavřené dutiny: {0}, prázdných buněk: {1}.
+	{0} is empty.	{0}: prázdné.
+	{0} is hidden and was not checked.	{0}: skryté, nekontrolováno.
 	{0} points placed	Umístěné body: {0}
 	{0} strands, {1} boxes	Prameny: {0}, kvádry: {1}
 	{0} voxels	Voxely: {0}
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  (buněk: {1}, v rovině stěny)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  (buněk: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokální jednotky sítě: buňka (x, y, z) sahá x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: vyplní buněk: {1}.
+	{0}: removes {1} voxels, fills {2}.	{0}: odebere voxelů: {1}, vyplní: {2}.
+	{0}: removes {1} voxels.	{0}: odebere voxelů: {1}.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: nespojených částí: {1} (samostatných detailů: {2}, drobných skupin: {3}), voxelů mimo největší: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: voxelů bez zrcadlového protějšku v ose {2}: {1}, párů jiné barvy: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-tažení jej přesune. Vložení dopadne na stěnu pod kurzorem.

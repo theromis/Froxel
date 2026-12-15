@@ -65,20 +65,33 @@ pub struct Finding {
 type RepairPlan = (Vec<Cell>, Vec<(Cell, u8)>);
 
 impl Finding {
+    /// The finding in English, as the status line and MCP give it.
     pub fn text(&self) -> String {
+        self.describe(|template, args| crate::i18n::fill(template, args))
+    }
+
+    /// The finding in the interface language, as the panel shows it.
+    pub fn shown_text(&self) -> String {
+        self.describe(|template, args| crate::i18n::fill(crate::i18n::tr(template), args))
+    }
+
+    /// The finding's sentences, each an English template filled by `fill`.
+    fn describe(&self, fill: impl Fn(&'static str, &[&dyn std::fmt::Display]) -> String) -> String {
         let name = &self.name;
         match &self.kind {
-            Kind::Empty => format!("{name} is empty."),
-            Kind::Hidden => format!("{name} is hidden and was not checked."),
+            Kind::Empty => fill(tr_mark!("{0} is empty."), &[name]),
+            Kind::Hidden => fill(tr_mark!("{0} is hidden and was not checked."), &[name]),
             Kind::Disconnected {
                 parts,
                 details,
                 stray,
             } => {
                 let small = parts - 1 - details;
-                format!(
-                    "{name}: {parts} disconnected parts ({details} separate details, {small} stray groups), voxels outside the largest: {}.",
-                    stray.len()
+                fill(
+                    tr_mark!(
+                        "{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}."
+                    ),
+                    &[name, parts, details, &small, &stray.len()],
                 )
             }
             Kind::Cavities {
@@ -86,17 +99,20 @@ impl Finding {
                 hollow,
                 hollow_cells,
             } => {
-                let mut text = format!("{name}:");
+                let mut text = fill(tr_mark!("{0}:"), &[name]);
                 if !pockets.is_empty() {
                     let cells: usize = pockets.iter().map(Vec::len).sum();
-                    text.push_str(&format!(
-                        " {} enclosed pockets of {cells} empty cells.",
-                        pockets.len()
+                    text.push(' ');
+                    text.push_str(&fill(
+                        tr_mark!("{0} enclosed pockets of {1} empty cells."),
+                        &[&pockets.len(), &cells],
                     ));
                 }
                 if *hollow > 0 {
-                    text.push_str(&format!(
-                        " Hollow: {hollow} sealed interiors of {hollow_cells} cells, likely intentional."
+                    text.push(' ');
+                    text.push_str(&fill(
+                        tr_mark!("Hollow: {0} sealed interiors of {1} cells, likely intentional."),
+                        &[hollow, hollow_cells],
                     ));
                 }
                 text
@@ -105,12 +121,13 @@ impl Finding {
                 axis,
                 unmatched,
                 recolored,
-            } => format!(
-                "{name}: {} voxels have no mirror across {}, {recolored} mirrored pairs differ in colour.",
-                unmatched.len(),
-                AXES[*axis]
+            } => fill(
+                tr_mark!(
+                    "{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour."
+                ),
+                &[name, &unmatched.len(), &AXES[*axis], recolored],
             ),
-            Kind::Failed(error) => format!("{name} could not be checked: {error}"),
+            Kind::Failed(error) => fill(tr_mark!("{0} could not be checked: {1}"), &[name, error]),
         }
     }
 
@@ -189,11 +206,32 @@ pub struct Preview {
 }
 
 impl Preview {
+    /// The repair's effect in English, as the status line gives it.
     pub fn text(&self) -> String {
+        self.describe(self.repair.label(), |template, args| {
+            crate::i18n::fill(template, args)
+        })
+    }
+
+    /// The repair's effect in the interface language, as the panel shows it.
+    pub fn shown_text(&self) -> String {
+        self.describe(crate::i18n::tr(self.repair.label()), |template, args| {
+            crate::i18n::fill(crate::i18n::tr(template), args)
+        })
+    }
+
+    fn describe(
+        &self,
+        label: &str,
+        fill: impl Fn(&'static str, &[&dyn std::fmt::Display]) -> String,
+    ) -> String {
         match (self.remove.len(), self.fill.len()) {
-            (n, 0) => format!("{}: removes {n} voxels.", self.repair.label()),
-            (0, n) => format!("{}: fills {n} cells.", self.repair.label()),
-            (r, f) => format!("{}: removes {r} voxels, fills {f}.", self.repair.label()),
+            (n, 0) => fill(tr_mark!("{0}: removes {1} voxels."), &[&label, &n]),
+            (0, n) => fill(tr_mark!("{0}: fills {1} cells."), &[&label, &n]),
+            (r, f) => fill(
+                tr_mark!("{0}: removes {1} voxels, fills {2}."),
+                &[&label, &r, &f],
+            ),
         }
     }
 }

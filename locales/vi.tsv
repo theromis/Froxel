@@ -572,6 +572,7 @@
 	Hide the tree	Ẩn cây
 	High	Cao
 	Hole size	Kích thước lỗ
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Rỗng: {0} khoang kín gồm {1} ô, có lẽ là cố ý.
 	Horizon	Đường chân trời
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Các vết cắt ngang giữa các hộp nằm trên mặt phẳng cách nhau chừng này ô, trừ khi chỉ độ cao khác mới mở được khoảng rỗng. 1 là độ cao bất kỳ. Dải Z thay thế nó.
 	How a dab fades from its centre to its radius	Cách một lần chấm mờ dần từ tâm đến bán kính
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, mỗi dòng một hộp
 	yz	yz
 	{0} bricks	{0} viên gạch
+	{0} could not be checked: {1}	Không thể kiểm tra {0}: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} hốc kín gồm {1} ô trống.
+	{0} is empty.	{0} trống.
+	{0} is hidden and was not checked.	{0} đang ẩn và không được kiểm tra.
 	{0} points placed	Đã đặt {0} điểm
 	{0} strands, {1} boxes	{0} sợi, {1} hộp
 	{0} voxels	{0} voxel
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} ô, trên mặt phẳng mặt)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} ô)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, trên {1}{2}. Đơn vị lưới cục bộ: ô (x, y, z) trải từ x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: lấp {1} ô.
+	{0}: removes {1} voxels, fills {2}.	{0}: xóa {1} voxel, lấp {2}.
+	{0}: removes {1} voxels.	{0}: xóa {1} voxel.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} phần rời ({2} chi tiết riêng, {3} nhóm lạc), voxel ngoài phần lớn nhất: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel không có ảnh gương qua {2}, {3} cặp gương khác màu.
 	⌘-drag moves it. Paste lands on the hovered face.	Kéo với ⌘ để di chuyển. Dán sẽ đặt lên mặt đang trỏ chuột.

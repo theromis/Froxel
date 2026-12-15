@@ -572,6 +572,7 @@
 	Hide the tree	Dölj trädet
 	High	Hög
 	Hole size	Hålstorlek
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Ihåligt: {0} slutna hålrum med {1} celler, troligen avsiktligt.
 	Horizon	Horisont
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Vågräta snitt mellan lådor ligger på plan så många celler isär, om inte bara en annan höjd öppnar en hålighet. 1 är valfri höjd. Z-band ersätter det.
 	How a dab fades from its centre to its radius	Hur ett tryck tonas från mitten till radien
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, en låda per rad
 	yz	yz
 	{0} bricks	{0} tegel
+	{0} could not be checked: {1}	{0} kunde inte kontrolleras: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} slutna fickor med {1} tomma celler.
+	{0} is empty.	{0} är tom.
+	{0} is hidden and was not checked.	{0} är dold och kontrollerades inte.
 	{0} points placed	{0} punkter placerade
 	{0} strands, {1} boxes	{0} strängar, {1} lådor
 	{0} voxels	{0} voxlar
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celler, på ytplanet)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celler)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokala mesh-enheter: cell (x, y, z) spänner x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: fyller {1} celler.
+	{0}: removes {1} voxels, fills {2}.	{0}: tar bort {1} voxlar, fyller {2}.
+	{0}: removes {1} voxels.	{0}: tar bort {1} voxlar.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} separata delar ({2} fristående detaljer, {3} lösa grupper), voxlar utanför den största: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxlar saknar spegelbild över {2}, {3} speglade par har annan färg.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flyttar den. Klistra in hamnar på ytan under pekaren.

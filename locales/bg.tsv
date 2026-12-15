@@ -572,6 +572,7 @@
 	Hide the tree	Скрива дървото
 	High	Високо
 	Hole size	Размер на дупката
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Кухини: {0} затворени, клетки: {1}; вероятно умишлено.
 	Horizon	Хоризонт
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Хоризонталните разрези между кутиите лежат в равнини през толкова клетки, освен ако само друга височина отваря кухина. 1 е всяка височина. Ивиците по Z го заменят.
 	How a dab fades from its centre to its radius	Как мазокът затихва от центъра до радиуса си
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по една кутия на ред
 	yz	yz
 	{0} bricks	{0} тухли
+	{0} could not be checked: {1}	{0}: проверката не бе възможна: {1}
+	{0} enclosed pockets of {1} empty cells.	Затворени празнини: {0}, празни клетки: {1}.
+	{0} is empty.	{0}: празно.
+	{0} is hidden and was not checked.	{0}: скрит и не е проверен.
 	{0} points placed	Поставени точки: {0}
 	{0} strands, {1} boxes	{0} нишки, {1} кутии
 	{0} voxels	{0} воксела
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} клетки, в равнината на стената)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} клетки)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, върху {1}{2}. Локални единици на мрежата: клетка (x, y, z) обхваща x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: запълва клетки: {1}.
+	{0}: removes {1} voxels, fills {2}.	{0}: премахва воксели: {1}, запълва: {2}.
+	{0}: removes {1} voxels.	{0}: премахва воксели: {1}.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: несвързани части: {1} (отделни детайли: {2}, дребни групи: {3}), воксели извън най-голямата: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: воксели без огледална двойка по {2}: {1}, двойки в различен цвят: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-влачене я мести. Поставянето попада върху стената под курсора.

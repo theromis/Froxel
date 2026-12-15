@@ -572,6 +572,7 @@
 	Hide the tree	Ascunde arborele
 	High	Ridicat
 	Hole size	Mărime gaură
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Gol: {0} interioare închise de {1} celule, probabil intenționat.
 	Horizon	Orizont
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Tăieturile orizontale dintre cutii stau pe plane aflate la atâtea celule distanță, în afară de cazul în care doar o altă înălțime deschide un gol. 1 înseamnă orice înălțime. Benzile Z o înlocuiesc.
 	How a dab fades from its centre to its radius	Cum se estompează o tușă de la centru până la rază
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, o cutie pe linie
 	yz	yz
 	{0} bricks	{0} cărămizi
+	{0} could not be checked: {1}	{0} nu a putut fi verificat: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} goluri închise de {1} celule goale.
+	{0} is empty.	{0} este gol.
+	{0} is hidden and was not checked.	{0} este ascuns și nu a fost verificat.
 	{0} points placed	{0} puncte plasate
 	{0} strands, {1} boxes	{0} fire, {1} cutii
 	{0} voxels	{0} voxeli
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celule, pe planul feței)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celule)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pe {1}{2}. Unități locale ale mesh-ului: celula (x, y, z) acoperă x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: umple {1} celule.
+	{0}: removes {1} voxels, fills {2}.	{0}: elimină {1} voxeli, umple {2}.
+	{0}: removes {1} voxels.	{0}: elimină {1} voxeli.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} părți separate ({2} detalii distincte, {3} grupuri răzlețe), voxeli în afara celei mai mari: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxeli fără pereche în oglindă pe {2}, {3} perechi în oglindă cu altă culoare.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-tragere îl mută. Lipirea ajunge pe fața de sub cursor.

@@ -572,6 +572,7 @@
 	Hide the tree	Κρύβει το δέντρο
 	High	Υψηλό
 	Hole size	Μέγεθος οπής
+	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Κοίλο: {0} κλειστά εσωτερικά {1} κελιών, μάλλον σκόπιμα.
 	Horizon	Ορίζοντας
 	Horizontal cuts between boxes lie on planes this many cells apart, unless only another height opens a hollow. 1 is any height. Z bands replace it.	Οι οριζόντιες τομές μεταξύ κουτιών βρίσκονται σε επίπεδα ανά τόσα κελιά, εκτός αν μόνο άλλο ύψος ανοίγει κοίλωμα. 1 σημαίνει οποιοδήποτε ύψος. Οι ζώνες Z το αντικαθιστούν.
 	How a dab fades from its centre to its radius	Πώς εξασθενεί μια πινελιά από το κέντρο ως την ακτίνα της
@@ -1625,6 +1626,10 @@
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, ένα κουτί ανά γραμμή
 	yz	yz
 	{0} bricks	{0} τούβλα
+	{0} could not be checked: {1}	Το {0} δεν ελέγχθηκε: {1}
+	{0} enclosed pockets of {1} empty cells.	{0} κλειστοί θύλακες {1} κενών κελιών.
+	{0} is empty.	Το {0} είναι κενό.
+	{0} is hidden and was not checked.	Το {0} είναι κρυφό και δεν ελέγχθηκε.
 	{0} points placed	Τοποθετημένα σημεία: {0}
 	{0} strands, {1} boxes	{0} νήματα, {1} κουτιά
 	{0} voxels	{0} voxel
@@ -1637,4 +1642,10 @@
 	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} κελιά, στο επίπεδο της έδρας)
 	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} κελιά)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, στο {1}{2}. Τοπικές μονάδες πλέγματος: το κελί (x, y, z) εκτείνεται x..x+1.
+	{0}:	{0}:
+	{0}: fills {1} cells.	{0}: γεμίζει {1} κελιά.
+	{0}: removes {1} voxels, fills {2}.	{0}: αφαιρεί {1} voxel, γεμίζει {2}.
+	{0}: removes {1} voxels.	{0}: αφαιρεί {1} voxel.
+	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ασύνδετα μέρη ({2} ξεχωριστές λεπτομέρειες, {3} σκόρπιες ομάδες), voxel έξω από το μεγαλύτερο: {4}.
+	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel χωρίς κατοπτρικό ως προς {2}, {3} κατοπτρικά ζεύγη με άλλο χρώμα.
 	⌘-drag moves it. Paste lands on the hovered face.	Το ⌘-σύρσιμο το μετακινεί. Η επικόλληση πέφτει στην έδρα κάτω από τον δείκτη.
