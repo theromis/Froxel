@@ -972,6 +972,7 @@ mod stone;
 pub(crate) mod storage;
 mod strand_tool;
 mod strands;
+mod ui;
 mod vox;
 pub use strands::WorldBox;
 
