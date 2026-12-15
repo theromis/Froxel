@@ -1,0 +1,400 @@
+//! The editor's local model library. Only the bundled recipes run. External
+//! catalogs contribute VOX data and display metadata, never commands.
+use super::{dialog, storage, vox, Session};
+use serde_json::Value;
+use std::fs;
+use std::path::{Component, Path, PathBuf};
+
+mod panel;
+pub(crate) use panel::Library;
+
+#[derive(Clone)]
+enum Source {
+    Frog,
+    Recipe(&'static str),
+    File(PathBuf),
+}
+
+impl Source {
+    fn bytes(&self) -> Result<Vec<u8>, String> {
+        match self {
+            Self::Frog => Ok(include_bytes!("../../../examples/frog.vox").to_vec()),
+            Self::File(path) => fs::read(path).map_err(|e| format!("{}: {e}", path.display())),
+            Self::Recipe(text) => {
+                let recipe: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+                let steps: Vec<_> = recipe["layers"].as_array().ok_or("Missing layers")?.iter()
+                    .filter(|step| step["enabled"] != false)
+                    .map(|step| serde_json::json!({"tool":step["tool"],"arguments":step["arguments"]})).collect();
+                let mut doc = Session::new();
+                doc.replace_empty();
+                crate::remote::apply(
+                    &mut doc,
+                    "voxel.batch",
+                    &serde_json::json!({"operations":steps}),
+                )?;
+                doc.vox_bytes()
+            }
+        }
+    }
+}
+
+struct Asset {
+    name: String,
+    category: String,
+    source: Source,
+    findings: Vec<String>,
+    triangles: Option<u64>,
+    tags: String,
+}
+
+impl Asset {
+    fn new(name: &str, category: &str, source: Source) -> Self {
+        Self {
+            name: name.into(),
+            category: category.into(),
+            source,
+            findings: Vec::new(),
+            triangles: None,
+            tags: String::new(),
+        }
+    }
+
+    fn matches(&self, query: &str, review: bool) -> bool {
+        if review && self.findings.is_empty() {
+            return false;
+        }
+        let text = format!("{} {} {}", self.name, self.category, self.tags).to_lowercase();
+        query
+            .to_lowercase()
+            .split_whitespace()
+            .all(|word| text.contains(word))
+    }
+}
+
+fn starters() -> Vec<Asset> {
+    vec![
+        Asset::new("Frog", "Starter", Source::Frog),
+        Asset::new(
+            "Alpine",
+            "Starter",
+            Source::Recipe(include_str!("../../../examples/library/Alpine.froxel.json")),
+        ),
+        Asset::new(
+            "Porcini",
+            "Starter",
+            Source::Recipe(include_str!(
+                "../../../examples/library/Porcini.froxel.json"
+            )),
+        ),
+    ]
+}
+
+fn files(root: &Path, category: &str) -> Result<Vec<Asset>, String> {
+    let mut assets = Vec::new();
+    for entry in fs::read_dir(root).map_err(|e| format!("{}: {e}", root.display()))? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let path = entry.path();
+        if entry.file_type().is_ok_and(|kind| kind.is_file())
+            && path
+                .extension()
+                .is_some_and(|ext| ext.eq_ignore_ascii_case("vox"))
+        {
+            let label = path
+                .file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned();
+            assets.push(Asset::new(&label, category, Source::File(path)));
+        }
+    }
+    assets.sort_by_cached_key(|asset| asset.name.to_lowercase());
+    Ok(assets)
+}
+
+fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
+    let manifest = root.join("library.json");
+    if !manifest.exists() {
+        return files(root, "Folder");
+    }
+    if manifest.is_symlink() {
+        return Err("Choose the original catalog folder.".into());
+    }
+    let data: Value = serde_json::from_slice(&fs::read(manifest).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
+    let mut assets = Vec::new();
+    for item in data.as_array().ok_or("Expected a list in library.json")? {
+        let name = item["name"].as_str().ok_or("Missing asset name")?;
+        let folder = item["folder"].as_str().ok_or("Missing asset folder")?;
+        let mut parts = Path::new(folder).components();
+        if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() {
+            return Err(format!("Invalid asset folder for {name}"));
+        }
+        let dir = root.join(folder);
+        let path = dir.join("model.vox");
+        if dir.is_symlink() || path.is_symlink() || !path.is_file() {
+            return Err(format!("Missing or linked model for {name}"));
+        }
+        let mut asset = Asset::new(
+            name,
+            item["category"].as_str().unwrap_or("Catalog"),
+            Source::File(path),
+        );
+        asset.triangles = item["triangles"].as_u64();
+        asset.findings = item["findings"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(Value::as_str)
+            .map(String::from)
+            .collect();
+        let report = dir.join("report.json");
+        if !report.is_symlink() && report.is_file() {
+            if let Some(report) = fs::read(report)
+                .ok()
+                .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+            {
+                asset.tags = report["objects"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|o| o["name"].as_str())
+                    .collect::<Vec<_>>()
+                    .join(" ");
+            }
+        }
+        assets.push(asset);
+    }
+    Ok(assets)
+}
+
+fn home() -> Option<PathBuf> {
+    vox::recent_store_path()
+        .and_then(|p| p.parent().map(|d| d.join("models")))
+        .or_else(|| {
+            std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("Froxel/models"))
+        })
+}
+
+fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
+    let name = name.trim();
+    if name.is_empty()
+        || name.starts_with('.')
+        || name.contains(['/', '\\', ':'])
+        || name.chars().any(char::is_control)
+    {
+        return Err("Choose a model name without a path.".into());
+    }
+    let path = root.join(format!("{name}.vox"));
+    if path.exists() {
+        return Err("That name is taken. Choose another name.".into());
+    }
+    doc.write_vox_copy(&path)
+}
+
+impl Session {
+    pub(crate) fn open_library_copy(&mut self, name: &str, bytes: &[u8]) -> Result<(), String> {
+        self.import_bytes(bytes)?;
+        self.cancel_script();
+        self.script_error.clear();
+        self.script_due = None;
+        self.path = None;
+        self.name_hint = Some(format!("{} copy", name.replace(['/', '\\', ':'], "_")));
+        self.mark_unsaved();
+        self.frame_camera();
+        self.status = format!("Opened a copy of {name}. {}", self.load_warnings.join(" "));
+        Ok(())
+    }
+
+    fn insert_voxels(&mut self, name: &str, bytes: &[u8]) -> Result<(), String> {
+        let mut src = Session::new();
+        src.import_bytes(bytes)?;
+        let visible = src
+            .objects
+            .iter()
+            .filter(|o| !o.hidden && !o.cells.is_empty())
+            .collect::<Vec<_>>();
+        if visible.is_empty() {
+            return Err("No visible voxel cells to insert.".into());
+        }
+        let left = visible
+            .iter()
+            .map(|o| o.cells.keys().map(|c| c.0 as i64).min().unwrap() + o.translation.0 as i64)
+            .min()
+            .unwrap();
+        let offset = self
+            .world_bounds()
+            .map_or(0, |(_, max)| max.0 as i64 + 2 - left);
+        let mut used = crate::remote::used_slots(self);
+        for object in &self.objects {
+            for strand in &object.strands {
+                for &slot in &strand.slots {
+                    used[slot as usize] = true;
+                }
+            }
+        }
+        let mut remap = [0u8; 256];
+        let mut needed = [false; 256];
+        for object in &visible {
+            for &slot in object.cells.values() {
+                needed[slot as usize] = true;
+            }
+        }
+        let mut palette = self.palette;
+        let mut materials = self.materials;
+        for slot in 1..256 {
+            if !needed[slot] {
+                continue;
+            }
+            let dest = (1..256)
+                .find(|&i| palette[i] == src.palette[slot] && materials[i] == src.materials[slot])
+                .or_else(|| (1..256).rev().find(|&i| !used[i]))
+                .ok_or("Not enough free palette slots. Open a copy instead.")?;
+            used[dest] = true;
+            palette[dest] = src.palette[slot];
+            materials[dest] = src.materials[slot];
+            remap[slot] = dest as u8;
+        }
+        let mut additions = Vec::new();
+        for obj in &visible {
+            let x = i32::try_from(obj.translation.0 as i64 + offset)
+                .map_err(|_| "Model is too far from the origin")?;
+            let position = [x, obj.translation.1, obj.translation.2];
+            for &(a, b, c) in obj.cells.keys() {
+                if ![a, b, c]
+                    .into_iter()
+                    .zip(position)
+                    .all(|(v, t)| (-1024..1024).contains(&(v as i64 + t as i64)))
+                {
+                    return Err("Insertion would exceed the editor's world bounds.".into());
+                }
+            }
+            let cells: super::Cells = obj
+                .cells
+                .iter()
+                .map(|(&cell, &slot)| (cell, remap[slot as usize]))
+                .collect();
+            additions.push((
+                position,
+                cells,
+                if visible.len() == 1 {
+                    name.to_owned()
+                } else {
+                    format!("{name} {}", obj.name)
+                },
+            ));
+        }
+        self.transaction(|doc| {
+            doc.checkpoint();
+            doc.palette = palette;
+            doc.materials = materials;
+            for (position, cells, label) in additions {
+                let mut base = label.trim().to_owned();
+                while base.len() > 54 {
+                    base.pop();
+                }
+                if base.is_empty() {
+                    base = "Model".into();
+                }
+                let mut unique = base.clone();
+                let mut i = 2;
+                while doc.objects.iter().any(|o| o.name == unique) {
+                    unique = format!("{base} {i}");
+                    i += 1;
+                }
+                let index = doc.add_object(Some(&unique), position, None, true)?;
+                doc.objects[index].cells = cells;
+            }
+            Ok(())
+        })?;
+        self.frame_camera();
+        self.status = format!(
+            "Inserted visible voxels from {name} as {} static objects.",
+            visible.len()
+        );
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn library_copies_are_unsaved_and_preserve_sources() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut doc = Session::new();
+        let file = dir.path().join("old.vox");
+        doc.path = Some(file.clone());
+        assert!(doc.open_library_copy("bad", b"bad").is_err());
+        assert_eq!(doc.path, Some(file));
+        doc.open_library_copy("Frog", &Source::Frog.bytes().unwrap())
+            .unwrap();
+        assert_eq!(doc.objects.len(), 15);
+        assert!(doc.path.is_none() && doc.has_unsaved_changes());
+        assert!(!doc.can_undo());
+        assert!(save_copy(&doc, dir.path(), "../escape").is_err());
+        save_copy(&doc, dir.path(), "Frog").unwrap();
+        assert!(doc.path.is_none() && doc.has_unsaved_changes());
+        let original = fs::read(dir.path().join("Frog.vox")).unwrap();
+        doc.new_document();
+        assert!(save_copy(&doc, dir.path(), "Frog").is_err());
+        let list = files(dir.path(), "My models").unwrap();
+        assert_eq!(list.len(), 1);
+        assert_eq!(list[0].source.bytes().unwrap(), original);
+    }
+
+    #[test]
+    fn library_insert_is_one_reversible_palette_safe_edit() {
+        let mut doc = Session::new();
+        let before = doc.snapshot();
+        let edge = doc.world_bounds().unwrap().1 .0;
+        let data = Source::Frog.bytes().unwrap();
+        doc.insert_voxels("Frog", &data).unwrap();
+        assert!(doc.objects.len() > 2);
+        for slot in before.objects[0].cells.values() {
+            assert_eq!(doc.palette[*slot as usize], before.palette[*slot as usize]);
+        }
+        for obj in &doc.objects[1..] {
+            assert!(obj.cells.keys().all(|c| c.0 + obj.translation.0 > edge));
+            assert!(obj.bone.is_none() && obj.file.is_none());
+        }
+        let after = doc.snapshot();
+        let mut loaded = Session::new();
+        loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+        assert_eq!(loaded.objects.len(), doc.objects.len());
+        doc.undo();
+        assert!(doc.snapshot() == before);
+        doc.redo();
+        assert!(doc.snapshot() == after);
+    }
+
+    #[test]
+    fn library_rejects_palette_overflow_without_partial_changes() {
+        let mut doc = Session::new();
+        doc.objects[0].cells = (1..=255).map(|n| ((n, 0, 0), n as u8)).collect();
+        doc.palette = [[0; 4]; 256];
+        let before = doc.snapshot();
+        assert!(doc
+            .insert_voxels("Frog", &Source::Frog.bytes().unwrap())
+            .unwrap_err()
+            .contains("palette"));
+        assert!(before == doc.snapshot() && !doc.can_undo());
+    }
+
+    #[test]
+    fn library_catalog_filters_and_confines_paths() {
+        let dir = tempfile::tempdir().unwrap();
+        let model = dir.path().join("asset-0001");
+        fs::create_dir(&model).unwrap();
+        fs::write(model.join("model.vox"), Source::Frog.bytes().unwrap()).unwrap();
+        fs::write(model.join("report.json"), r#"{"objects":[{"name":"jaw"}]}"#).unwrap();
+        let manifest = dir.path().join("library.json");
+        fs::write(&manifest,r#"[{"name":"Frog","folder":"asset-0001","category":"Animals","findings":["Review the eyes"],"triangles":12}]"#).unwrap();
+        let assets = catalog(dir.path()).unwrap();
+        assert!(assets[0].matches("ANIMALS jaw", true));
+        assert!(!assets[0].matches("rock", false));
+        assert_eq!(assets[0].triangles, Some(12));
+        fs::write(manifest, r#"[{"name":"Bad","folder":".."}]"#).unwrap();
+        assert!(catalog(dir.path()).is_err());
+    }
+}

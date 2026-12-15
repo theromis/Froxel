@@ -1,5 +1,38 @@
 # Local asset library
 
+## Inside the editor
+
+Select **Library** on the status bar or choose **File → Model Library**.
+The shortcut is Cmd+Shift+L on macOS and Ctrl+Shift+L on Windows and Linux.
+On touch devices, open the file sheet and tap **Library**. Return with
+**Back to editor** or Escape. The built-in collection works offline without
+Python, a catalog build or a browser.
+
+- Click a preview to turn it 90 degrees. The editor renders visible cards
+  in the background. Search matches all words across names and categories.
+- **Add current** writes a separate VOX snapshot under **My models**.
+  This keeps the original document path and its unsaved state. Existing
+  names are protected. The folder is stored beside the recent-files list.
+- **Open copy** loads the whole model, including its skeleton and clips,
+  into a new unsaved document. Save or discard any current changes first.
+- **Insert voxels** adds the visible voxel cells as separate static objects
+  beside the scene along X. It matches colours and materials, then uses
+  free palette slots. If the scene is full, the operation fails without
+  changing it. Undo removes the insertion and restores the palette.
+  For bones, animation, procedural scripts, skin, strands, markers or hidden
+  objects, use **Open copy** instead.
+
+On desktop, **Choose folder** takes a directory containing VOX files
+directly or the directory containing a generated `library.json`. The editor
+remembers the location. **Refresh** reloads files and **Disconnect**
+forgets the folder without changing any files. Sandbox builds may require
+renewing folder access. A generated catalog adds object-name search,
+triangle counts and **Needs review** based on the last generated report.
+Rebuild the catalog to refresh its measurements. External recipes are
+never executed by the editor.
+
+## Build an optional offline catalog
+
 Build Froxel with `cargo build --release --bin froxel`. Use Python 3.9+
 with Pillow 9.1+ installed. The builder runs the local executable. Pass
 `--binary /path/to/froxel` to select another build.

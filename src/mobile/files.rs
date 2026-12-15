@@ -4,6 +4,7 @@ pub(super) enum NextDocument {
     New,
     Open(PathBuf),
     Example(PathBuf),
+    Library(String, Vec<u8>),
 }
 
 pub(super) enum FilePrompt {
@@ -23,6 +24,12 @@ pub(super) fn request(session: &mut Session, mobile: &mut MobileUi, next: NextDo
 fn switch(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
     match &next {
         NextDocument::New => session.new_document(),
+        NextDocument::Library(name, bytes) => {
+            if let Err(error) = session.open_library_copy(name, bytes) {
+                mobile.prompt = Some(FilePrompt::Error(error));
+                return;
+            }
+        }
         NextDocument::Open(path) | NextDocument::Example(path) => {
             if let Err(error) = session.open_vox(path) {
                 mobile.prompt = Some(FilePrompt::Error(error));

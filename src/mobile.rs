@@ -100,6 +100,15 @@ impl Default for MobileUi {
 }
 
 impl MobileUi {
+    pub(crate) fn open_library_copy(
+        &mut self,
+        session: &mut Session,
+        name: String,
+        bytes: Vec<u8>,
+    ) {
+        files::request(session, self, NextDocument::Library(name, bytes));
+    }
+
     /// Phone controls that `activate_ui` cannot run: the sheets, undo, and
     /// object rotate or flip. Returns false when the id belongs to a session
     /// action such as mode or editor.
@@ -921,6 +930,10 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         }
         if ui.add(touch("Save", false)).clicked() {
             files::save(session, mobile, None);
+        }
+        if ui.add(touch("Library", false)).clicked() {
+            session.library_open = true;
+            mobile.sheet = Sheet::None;
         }
     });
     scrolling(ui, |ui| {

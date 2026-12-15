@@ -13,6 +13,7 @@ const CMD_SHIFT: Modifiers = Modifiers::COMMAND.plus(Modifiers::SHIFT);
 pub enum Action {
     New,
     Open,
+    Library,
     Save,
     SaveAs,
     ImportMesh,
@@ -61,6 +62,7 @@ pub const MENUS: &[Menu] = &[
             Entry::Item(Action::New),
             Entry::Item(Action::Open),
             Entry::OpenRecent,
+            Entry::Item(Action::Library),
             Entry::GrantFolder,
             Entry::Separator,
             Entry::Item(Action::Save),
@@ -90,9 +92,10 @@ pub const MENUS: &[Menu] = &[
     },
 ];
 
-const ALL: [Action; 18] = [
+const ALL: [Action; 19] = [
     Action::New,
     Action::Open,
+    Action::Library,
     Action::Save,
     Action::SaveAs,
     Action::ImportMesh,
@@ -124,6 +127,7 @@ impl Action {
         match self {
             Action::New => "new",
             Action::Open => "open",
+            Action::Library => "library",
             Action::Save => "save",
             Action::SaveAs => "save-as",
             Action::ImportMesh => "import-mesh",
@@ -152,6 +156,7 @@ impl Action {
         match self {
             Action::New => "New",
             Action::Open => "Open…",
+            Action::Library => "Model Library…",
             Action::Save => "Save",
             Action::SaveAs => "Save As…",
             Action::ImportMesh => "Import Mesh…",
@@ -175,6 +180,7 @@ impl Action {
         let (modifiers, key) = match self {
             Action::New => (CMD, Key::N),
             Action::Open => (CMD, Key::O),
+            Action::Library => (CMD_SHIFT, Key::L),
             Action::Save => (CMD, Key::S),
             Action::SaveAs => (CMD_SHIFT, Key::S),
             Action::ImportMesh => (CMD_SHIFT, Key::I),
@@ -203,6 +209,7 @@ impl Action {
                 }
             }
             Action::Open => session.open_dialog(),
+            Action::Library => session.library_open = !session.library_open,
             Action::Save => session.save(),
             Action::SaveAs => session.save_as(),
             Action::ImportMesh => session.import_mesh_dialog(),

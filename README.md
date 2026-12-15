@@ -57,6 +57,15 @@ animation clips. An AI agent can drive all of it through the built-in
 
 ## Asset library and sprites
 
+Open **File → Model Library** (Cmd+Shift+L on Mac, Ctrl+Shift+L elsewhere)
+or select **Library** in the status bar. On a phone or tablet, use the
+folder button, then **Library**. Browse the built-in Frog, Alpine and
+Porcini models, turn previews, and save your own models with **Add current**.
+Choose **Open copy** for a complete editable document or **Insert voxels**
+to place static parts alongside your current scene in one undo step.
+On desktop, **Choose folder** connects a folder of VOX files or a catalog
+built with the optional tool below.
+
 [Build a searchable offline library](docs/asset-library.md) from VOX files
 and editable recipes. Review disconnected parts, inspect four views,
 export GLB models and make transparent sprite sheets in 4, 8 or 16 directions.

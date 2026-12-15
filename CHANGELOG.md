@@ -4,6 +4,9 @@
 
 ### Added
 
+- Model Library in the editor with built-in models, personal snapshots,
+  rotating previews, connected desktop catalogs and one-step voxel insertion.
+
 - The editor keeps three recovery copies for unsaved documents, checking
   every 45 seconds. After a crash, open a copy under a fresh name.
 - The optional asset library builder creates searchable offline catalogs,

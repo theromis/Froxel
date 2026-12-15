@@ -335,6 +335,7 @@ fn main(
             apply_theme(&cc.egui_ctx);
             Ok(Box::new(Shell {
                 recovery: state::recovery::Recovery::new(&session),
+                library: Default::default(),
                 session,
                 cache: ViewCache::new(),
                 control,
@@ -387,6 +388,7 @@ fn window_icon() -> egui::IconData {
 
 struct Shell {
     recovery: state::recovery::Recovery,
+    library: state::library::Library,
     session: Session,
     cache: ViewCache,
     control: Option<ControlServer>,
@@ -502,8 +504,15 @@ impl eframe::App for Shell {
 
         let title = format!("Froxel — {}", self.session.document_label());
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));
-        self.session.take_drops(ctx);
-        self.session.take_keys(ctx);
+        if !self.session.library_open {
+            self.session.take_drops(ctx);
+            self.session.take_keys(ctx);
+        }
+        if self.session.library_open {
+            self.library.show(ui, &mut self.session, &mut self.mobile);
+            self.issue_screenshot(ctx);
+            return;
+        }
 
         if mobile::active() {
             self.viewport_rect = mobile::show(
@@ -521,6 +530,13 @@ impl eframe::App for Shell {
 
         egui::Panel::bottom("status").show(ui, |ui| {
             ui.horizontal(|ui| {
+                if ui
+                    .button("Library")
+                    .on_hover_text("Browse models and add the current document")
+                    .clicked()
+                {
+                    self.session.library_open = true;
+                }
                 ui.label(
                     RichText::new(&self.session.status)
                         .small()

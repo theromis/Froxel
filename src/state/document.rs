@@ -165,6 +165,7 @@ impl Session {
             target: Vec3::new(0.0, 0.0, 4.0),
             mesh_epoch: 1,
             status: IDLE.into(),
+            library_open: false,
             hover: None,
             picked: HashSet::new(),
             selection_epoch: 1,
