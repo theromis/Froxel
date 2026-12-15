@@ -149,6 +149,11 @@ pub(super) const BINDINGS: &[Binding] = &[
     // steps}) with those, set_face_uv(#{off: true}) off.
     Binding::new("set_face_uv", "set_face_uv", &[]).with_options_only(),
     Binding::new("set_face_uv", "set_face_uv", &[]).without_options(),
+    // set_modifiers([#{type: "mirror"}]) on the object being written, or
+    // set_modifiers([...], #{object, enabled}).
+    Binding::new("set_modifiers", "set_modifiers", &[List("modifiers")]),
+    Binding::new("clear_modifiers", "clear_modifiers", &[]).with_options_only(),
+    Binding::new("clear_modifiers", "clear_modifiers", &[]).without_options(),
 ];
 
 /// Why a script cannot remove or clear the object it writes.
@@ -253,7 +258,7 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
     for binding in BINDINGS {
         let state = scratch.clone();
         let name = binding.name;
-        bind_in_context(engine, *binding, move |ctx, args| match name {
+        bind_in_context(engine, *binding, move |ctx, mut args| match name {
             "get_voxels" => get_voxels(&state, args),
             "set_voxels" => set_voxels(&state, args),
             "components" => components(&state, ctx, args),
@@ -270,6 +275,18 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
                     "remove_object" => check_object(&state, &args["index"], Some(REMOVE_HOST))?,
                     "clear_object" => check_object(&state, &args["index"], Some(CLEAR_HOST))?,
                     "split_parts" => check_object(&state, &args["object"], None)?,
+                    // Without an object they act on the one being written,
+                    // not on whichever is active when the run is replayed.
+                    "set_modifiers" | "clear_modifiers" => {
+                        if args.get("object").is_none_or(Value::is_null) {
+                            let BuiltKey::Index(host) = state.borrow().built[0].key else {
+                                unreachable!("the host is the first object a run writes");
+                            };
+                            args.insert("object".into(), json!(host));
+                        } else {
+                            check_object(&state, &args["object"], None)?;
+                        }
+                    }
                     "set_object" | "split_object" | "mirror_object" => {
                         check_object(&state, &args["index"], None)?
                     }

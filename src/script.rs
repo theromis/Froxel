@@ -1319,7 +1319,16 @@ impl Session {
     fn apply_outcome(&mut self, index: usize, outcome: Outcome) -> Result<(), String> {
         let applied = self.transaction(|session| {
             session.begin_edit();
+            let before: Vec<_> = session.objects.iter().map(|o| o.cells.clone()).collect();
             let ops = session.write_outcome(index, outcome);
+            // The cells a run writes into an object with modifiers are the
+            // stack's new source; the stack runs over them before the run's
+            // recorded calls (`set_modifiers` among them) are replayed.
+            for (i, old) in before.iter().enumerate() {
+                if session.objects[i].modifiers.is_some() && !session.objects[i].cells.same(old) {
+                    session.rebase_modifiers(i)?;
+                }
+            }
             for op in &ops {
                 op.run(session)?;
             }

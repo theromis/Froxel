@@ -1129,6 +1129,25 @@ fn build() -> Vec<Value> {
             "bare": ui(json!({"type": "array", "items": {"type": "integer"}, "description": "Palette indices never covered: eyes, teeth, markings to keep. Omit for none."}), "Bare", "Slots the skin never covers"),
             "seed": soft(ui(with_default(int_prop("The layout's seed. Defaults to 0."), json!(0)), "Seed", "Another seed lays the bricks out anew"), 0.0, 999.0, 0)
         }), &[]),
+        define("set_modifiers", "Give an object a non-destructive modifier stack, or replace its modifiers. The first call keeps the object's voxels as the stack's source; every call runs the enabled modifiers again from that source, in order, so enabled false shows the source exactly and reordering changes the result. mirror adds the mirror image across a plane on axis (at: the plane's cell edge; omitted, just past the far side so the copy touches), keeping voxels where the copy lands; recolor gives every voxel of slot from slot to. A script's run into an object with a stack becomes its new source. Refused, changing nothing, when the voxels were edited since the stack ran (clear_modifiers first) or a voxel would leave the world. Saved in the .vox (MVMD chunk); other readers see the result. One undo step. Replies with object, name, voxels, modifiers (enabled and modifiers, as this tool takes them), sourceVoxels, and edited.", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."},
+            "enabled": with_default(bool_prop("Run the stack; false shows the source exactly. Defaults to true."), json!(true)),
+            "modifiers": {"type": "array", "description": "The modifiers in order: {\"type\": \"mirror\", \"axis\": \"x\", \"at\": 0} or {\"type\": \"recolor\", \"from\": 1, \"to\": 4}, each with optional enabled (defaults to true). Mirror axis defaults to x.", "items": {"type": "object", "properties": {
+                "type": {"type": "string", "enum": ["mirror", "recolor"], "description": "The operation."},
+                "enabled": {"type": "boolean", "description": "Run this modifier. Defaults to true."},
+                "axis": {"type": "string", "enum": ["x", "y", "z"], "description": "mirror: the axis the plane is across. Defaults to x."},
+                "at": {"type": "integer", "minimum": -1024, "maximum": 1024, "description": "mirror: the plane's cell edge; omitted, just past the far side."},
+                "from": {"type": "integer", "minimum": 1, "maximum": 255, "description": "recolor: the slot to change."},
+                "to": {"type": "integer", "minimum": 1, "maximum": 255, "description": "recolor: the slot it becomes."}
+            }, "required": ["type"]}}
+        }), &["modifiers"]),
+        define("clear_modifiers", "Drop an object's modifier stack. keep result (the default) keeps the voxels as they are, bake; keep source puts the stack's source back. One undo step. Replies as set_modifiers.", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."},
+            "keep": with_default(json!({"type": "string", "enum": ["result", "source"], "description": "result keeps the voxels; source restores the stack's source. Defaults to result."}), json!("result"))
+        }), &[]),
+        define("get_modifiers", "An object's modifier stack as set_modifiers takes it (null without one), its voxels and sourceVoxels counts, and edited: true when its voxels were changed since the stack ran.", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."}
+        }), &[]),
         define("split_object", "Move (or copy) an object's cells in boxes, of some slots, or both, into a new or existing object at the same world positions: cut a carve_from_views blockout into rig parts (head, flippers, tail) instead of a carve per part plus complement erases. A new object takes the source's position (same local cells); an existing target (into) takes them at its own offset, replacing what it holds there. One undo step. Replies with target, name, created, cells (taken), replaced, position, sourceVoxels, targetVoxels, and bounds (target local).", json!({
             "index": {"type": ["integer", "string"], "description": "Source object index or name. Defaults to the active object."},
             "boxes": {"type": "array", "description": "One inclusive box [x0, y0, z0, x1, y1, z1] in the source's local cells, or a list of up to 64. A cell inside any of them is selected. Omit to select by slots alone."},

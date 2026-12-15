@@ -16,6 +16,7 @@ mod edit;
 mod foliage;
 mod import;
 mod markers;
+mod modifiers;
 mod organic;
 mod preview;
 pub(crate) use preview::{export_counts_json, overlay_json, MESH_OPTION_KEYS};
@@ -1265,6 +1266,9 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "strand.list" => strands::list_strands(session, &params),
         "strand.bake" => strands::bake_strands(session, &params),
         "skin.set" => skin::set_skin(session, &params),
+        "modifiers.set" => modifiers::set(session, &params),
+        "modifiers.clear" => modifiers::clear(session, &params),
+        "modifiers.get" => modifiers::get(session, &params),
         "object.mirror" => {
             let index = req_i32(&params, "index")?;
             if index < 0 {

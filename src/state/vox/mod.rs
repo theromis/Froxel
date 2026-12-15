@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use super::geom::*;
 use super::*;
 
+mod modifiers;
 mod read;
 mod skin;
 mod strands;
@@ -30,6 +31,7 @@ pub(super) struct LoadedObject {
     pub(super) script: crate::script::ObjectScript,
     pub(super) strands: Vec<crate::tools::Strand>,
     pub(super) skin: Option<crate::tools::Skin>,
+    pub(super) modifiers: Option<crate::state::modifiers::StoredStack>,
 }
 
 pub(super) struct Loaded {

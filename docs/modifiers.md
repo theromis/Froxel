@@ -26,6 +26,16 @@ sculpting them by hand is allowed and not lost, but the stack then refuses
 to run over the edit until it is baked (keeping the edit) or removed
 (discarding it for the source).
 
-The stack is an editor prototype: saving writes the result voxels, and the
-stack itself is not stored in the file yet. See the
-[roadmap](editor-roadmap.md) for persistence and more operations.
+## Files, scripts and tools
+
+The stack is saved in the `.vox` (the `MVMD` chunk) with its source, so it
+survives saving, reopening and crash recovery. MagicaVoxel and other readers
+skip the chunk and see the result voxels, and mesh export writes the result.
+A file whose voxels no longer match its stack (edited elsewhere) opens with
+the stack waiting, as after a hand edit.
+
+When a script regenerates an object with a stack, the cells the script
+writes become the new source and the stack runs over them in the same undo
+step. Scripts and recipes use the same operations as MCP: `set_modifiers`,
+`clear_modifiers` and `get_modifiers` ([MCP](mcp.md), [scripting](scripting.md)).
+A JSON or YAML recipe layer is `{"tool": "set_modifiers", "arguments": {...}}`.

@@ -14,6 +14,7 @@
 - The model check finds enclosed cavities (small pockets apart from hollow interiors), tells separate details from stray voxels, and compares mirror symmetry on a chosen axis.
 - Repair model check findings from the Inspector: remove stray voxels, keep the largest part, or fill pockets, each previewed with its cell count before it is applied as one undo step.
 - A modifier stack in the Inspector mirrors and recolors an object non-destructively: reorder, turn off, bake, or remove it to get the source back (docs/modifiers.md).
+- Modifier stacks are saved in the `.vox` (`MVMD`) and recovery copies, follow script regeneration (the run's cells are the new source), and have MCP and Rhai tools: `set_modifiers`, `clear_modifiers`, `get_modifiers`, usable as JSON and YAML recipe layers.
 
 ### Fixed
 

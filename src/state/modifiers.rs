@@ -115,6 +115,50 @@ impl Stack {
     }
 }
 
+/// A stack read from a file, before it meets the object's cells.
+pub(crate) struct StoredStack {
+    pub source: HashMap<Cell, u8>,
+    pub modifiers: Vec<Modifier>,
+    pub enabled: bool,
+}
+
+impl StoredStack {
+    /// Move the source and the mirror planes by `d` cells.
+    pub(crate) fn shift(&mut self, d: [i32; 3]) {
+        if d == [0; 3] {
+            return;
+        }
+        self.source = self
+            .source
+            .iter()
+            .map(|(c, s)| ((c.0 + d[0], c.1 + d[1], c.2 + d[2]), *s))
+            .collect();
+        for modifier in &mut self.modifiers {
+            if let Op::Mirror { axis, at: Some(at) } = &mut modifier.op {
+                *at += d[usize::from(*axis).min(2)];
+            }
+        }
+    }
+
+    /// The stack over `cells`. When they are not what it evaluates to (the
+    /// file was edited elsewhere, or by hand before saving), they count as
+    /// a hand edit and the stack waits for Bake or Remove.
+    pub(crate) fn attach(self, cells: &Cells, translation: Cell) -> Stack {
+        let mut stack = Stack {
+            source: self.source.into(),
+            modifiers: self.modifiers,
+            enabled: self.enabled,
+            result: Cells::default(),
+        };
+        stack.result = match stack.evaluate(translation) {
+            Ok(result) if result == *cells => cells.clone(),
+            Ok(result) => result,
+            Err(_) => Cells::default(),
+        };
+        stack
+    }
+}
+
 impl Session {
     /// Start a stack on object `index` from its current cells. One undo step.
     pub fn add_modifier_stack(&mut self, index: usize) -> Result<(), String> {
@@ -177,6 +221,20 @@ impl Session {
         })?;
         self.clear_picked();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+        Ok(())
+    }
+
+    /// Take the object's cells as its stack's new source and run the stack
+    /// over them. Script regeneration calls this inside its transaction.
+    pub(crate) fn rebase_modifiers(&mut self, index: usize) -> Result<(), String> {
+        let object = &mut self.objects[index];
+        let Some(stack) = object.modifiers.as_mut() else {
+            return Ok(());
+        };
+        stack.source = object.cells.clone();
+        let result = stack.evaluate(object.translation)?;
+        stack.result = result.clone();
+        object.cells = result;
         Ok(())
     }
 

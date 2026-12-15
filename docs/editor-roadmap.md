@@ -104,11 +104,19 @@ tools/asset_library.py consistent where they measure the same property.
   (tests/modifiers.rs). Hand edits are detected by shared storage and
   block the stack until Bake or Remove. Inspector section:
   src/panels/modifier_stack.rs; guide: [modifiers](modifiers.md).
-- [ ] **Start here.** Persist source and settings across save, reload and recovery. Define
-  how script regeneration, manual edits and baking interact. Preserve
-  compatibility with existing VOX readers and keep exported geometry usable.
-  Round-trip both recipe formats through the same operation schema.
-- [ ] Add Array, Bevel, Noise and Smooth incrementally. Test deterministic
+- [x] Persistence and interactions (2026-12-15). The `MVMD` chunk
+  (src/state/vox/modifiers.rs) stores each stack by object name with its
+  source and the local minimum, so the XYZI rebase shifts the source and
+  planes; save, reopen and recovery (same writer) keep it, and saving again
+  is a fixpoint. Other readers skip the chunk and export uses the result. A
+  file whose voxels differ from its stack opens with the stack waiting.
+  Script runs rebase the stack (their cells become the source) before the
+  run's recorded calls replay. Hand edits block the stack until Bake
+  (`clear_modifiers` keep result) or Remove (keep source). MCP and Rhai
+  `set_modifiers`, `clear_modifiers`, `get_modifiers` share one shape;
+  tests/asset_library.py builds the same model from a JSON and a YAML
+  recipe layer. Tests: tests/modifiers_tool.rs.
+- [ ] **Start here.** Add Array, Bevel, Noise and Smooth incrementally. Test deterministic
   seeds, bounds, material preservation, Undo and rollback on invalid input.
   Reuse the existing operation implementations and Rhai bindings.
 

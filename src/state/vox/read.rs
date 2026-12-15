@@ -32,6 +32,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     let mut scripts = None;
     let mut strands = None;
     let mut skins = None;
+    let mut stacks = None;
     let mut face_uv = None;
     let mut markers = None;
     let mut scene_shift = None;
@@ -168,6 +169,11 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                 return Err("duplicate MVST chunk".into());
             }
             strands = Some(super::strands::decode(body)?);
+        } else if &id == b"MVMD" {
+            if stacks.is_some() {
+                return Err("duplicate MVMD chunk".into());
+            }
+            stacks = Some(super::modifiers::decode(body)?);
         } else if &id == b"MVSK" {
             if skins.is_some() {
                 return Err("duplicate MVSK chunk".into());
@@ -193,6 +199,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             || markers.is_some()
             || strands.is_some()
             || skins.is_some()
+            || stacks.is_some()
             || face_uv.is_some())
     {
         scene_shift = Some([0, 0, 0]);
@@ -279,6 +286,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                     script,
                     strands: Vec::new(),
                     skin: None,
+                    modifiers: None,
                 });
             }
         }
@@ -288,6 +296,9 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     }
     if let Some(stored) = skins {
         super::skin::install(&mut objects, stored);
+    }
+    if let Some(stored) = stacks {
+        super::modifiers::install(&mut objects, stored);
     }
     let graph = if order.is_empty() && layers.is_empty() {
         None
@@ -321,13 +332,14 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
 /// The newest version of each Froxel chunk this build reads. `MVOR` is not
 /// here: without it the objects would be centred as an import and land in
 /// the wrong place, so a newer one still refuses the file.
-pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 7] = [
+pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 8] = [
     (b"MVRG", 2),
     (b"MVAN", 3),
     (b"MVSC", 2),
     (b"MVMK", 1),
     (b"MVST", super::strands::MVST_VERSION),
     (b"MVSK", super::skin::MVSK_VERSION),
+    (b"MVMD", super::modifiers::MVMD_VERSION),
     (b"MVFU", crate::export::face_uv::MVFU_VERSION),
 ];
 
@@ -565,6 +577,7 @@ pub(crate) fn place_models(
                 script: Default::default(),
                 strands: Vec::new(),
                 skin: None,
+                modifiers: None,
             }],
             [0, 0, 0],
         ));
@@ -654,6 +667,7 @@ pub(crate) fn place_models(
                     script: Default::default(),
                     strands: Vec::new(),
                     skin: None,
+                    modifiers: None,
                 })
             },
         )

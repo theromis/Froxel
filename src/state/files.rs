@@ -144,6 +144,7 @@ impl Session {
             if let Some(link) = file.as_mut() {
                 link.name = name.clone();
             }
+            let stack = object.modifiers;
             self.objects.push(Volume {
                 name,
                 cells: object.cells.into(),
@@ -161,6 +162,10 @@ impl Session {
                 skin: object.skin,
                 modifiers: None,
             });
+            if let Some(stack) = stack {
+                let volume = self.objects.last_mut().expect("pushed");
+                volume.modifiers = Some(stack.attach(&volume.cells, volume.translation));
+            }
         }
         if self.objects.is_empty() {
             self.objects.push(Volume {

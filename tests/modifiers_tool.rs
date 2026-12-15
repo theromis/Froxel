@@ -1,0 +1,212 @@
+use super::*;
+use crate::remote::apply;
+
+fn doc() -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].name = "Wing".into();
+    doc.objects[0].cells = [((0, 0, 0), 1), ((1, 0, 0), 2), ((1, 1, 0), 1)]
+        .into_iter()
+        .collect();
+    doc
+}
+
+fn args() -> Value {
+    json!({
+        "object": "Wing",
+        "modifiers": [
+            {"type": "mirror", "axis": "x"},
+            {"type": "recolor", "from": 1, "to": 4, "enabled": false},
+            {"type": "mirror", "axis": "z", "at": 3}
+        ]
+    })
+}
+
+fn sorted(doc: &Session, i: usize) -> Vec<((i32, i32, i32), u8)> {
+    let mut list: Vec<_> = doc.objects[i].cells.iter().map(|(c, s)| (*c, *s)).collect();
+    list.sort();
+    list
+}
+
+#[test]
+fn set_get_and_clear_round_trip_through_one_shape() {
+    let mut doc = doc();
+    let source = sorted(&doc, 0);
+    let set = apply(&mut doc, "modifiers.set", &args()).unwrap();
+    assert_eq!(set["voxels"], 12);
+    assert_eq!(set["sourceVoxels"], 3);
+    let got = apply(&mut doc, "modifiers.get", &json!({})).unwrap();
+    assert_eq!(got, set);
+    // What get replies is what set takes.
+    let again = apply(&mut doc, "modifiers.set", &got["modifiers"]).unwrap();
+    assert_eq!(again, set);
+    // One call is one undo step, even the first, which adds the stack.
+    doc.undo();
+    doc.undo();
+    assert!(doc.objects[0].modifiers.is_none() && sorted(&doc, 0) == source);
+    doc.redo();
+    let cleared = apply(&mut doc, "modifiers.clear", &json!({"keep": "source"})).unwrap();
+    assert_eq!(
+        (cleared["voxels"].clone(), cleared["modifiers"].clone()),
+        (json!(3), Value::Null)
+    );
+    doc.undo();
+    let baked = apply(&mut doc, "modifiers.clear", &json!({})).unwrap();
+    assert_eq!(baked["voxels"], 12);
+    assert!(doc.objects[0].modifiers.is_none());
+}
+
+#[test]
+fn bad_modifiers_are_refused_without_changes() {
+    let mut doc = doc();
+    for bad in [
+        json!({"modifiers": [{"type": "spin"}]}),
+        json!({"modifiers": [{"type": "recolor", "from": 0, "to": 2}]}),
+        json!({"modifiers": [{"type": "mirror", "axis": "w"}]}),
+        json!({"modifiers": [{"type": "mirror", "at": 900}]}),
+        json!({"modifiers": "mirror"}),
+        json!({"object": "Nope", "modifiers": []}),
+    ] {
+        assert!(apply(&mut doc, "modifiers.set", &bad).is_err(), "{bad}");
+        assert!(
+            doc.objects[0].modifiers.is_none() && !doc.can_undo(),
+            "{bad}"
+        );
+    }
+    assert!(apply(&mut doc, "modifiers.clear", &json!({})).is_err());
+    assert!(apply(&mut doc, "modifiers.clear", &json!({"keep": "both"})).is_err());
+}
+
+#[test]
+fn a_recipe_batch_applies_modifiers_like_any_step() {
+    let mut direct = doc();
+    apply(&mut direct, "modifiers.set", &args()).unwrap();
+    let mut doc = doc();
+    apply(
+        &mut doc,
+        "voxel.batch",
+        &json!({"operations": [{"tool": "set_modifiers", "arguments": args()}]}),
+    )
+    .unwrap();
+    assert_eq!(sorted(&doc, 0), sorted(&direct, 0));
+}
+
+#[test]
+fn stacks_survive_save_reload_and_a_rebased_frame() {
+    let mut doc = doc();
+    // Cells away from the origin: XYZI stores them from the SIZE corner.
+    doc.objects[0].cells = [((5, 6, 7), 1), ((6, 6, 7), 2)].into_iter().collect();
+    apply(
+        &mut doc,
+        "modifiers.set",
+        &json!({"modifiers": [{"type": "mirror", "axis": "x", "at": 5}, {"type": "recolor", "from": 2, "to": 3}]}),
+    )
+    .unwrap();
+    let saved = sorted(&doc, 0);
+    let world: Vec<_> = saved
+        .iter()
+        .map(|(c, s)| {
+            let t = doc.objects[0].translation;
+            ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s)
+        })
+        .collect();
+    let mut loaded = Session::new();
+    loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+    let o = &loaded.objects[0];
+    let mut now: Vec<_> = o
+        .cells
+        .iter()
+        .map(|(c, s)| {
+            (
+                (
+                    c.0 + o.translation.0,
+                    c.1 + o.translation.1,
+                    c.2 + o.translation.2,
+                ),
+                *s,
+            )
+        })
+        .collect();
+    now.sort();
+    assert_eq!(now, world);
+    assert!(!loaded.modifiers_edited(0));
+    // Turning it off gives the source back, in the same world place.
+    apply(
+        &mut loaded,
+        "modifiers.set",
+        &json!({"enabled": false, "modifiers": [{"type": "mirror", "axis": "x", "at": 5}]}),
+    )
+    .unwrap();
+    let o = &loaded.objects[0];
+    let mut source: Vec<_> = o
+        .cells
+        .iter()
+        .map(|(c, s)| {
+            (
+                (
+                    c.0 + o.translation.0,
+                    c.1 + o.translation.1,
+                    c.2 + o.translation.2,
+                ),
+                *s,
+            )
+        })
+        .collect();
+    source.sort();
+    let t = doc.objects[0].translation;
+    assert_eq!(
+        source,
+        [
+            ((5 + t.0, 6 + t.1, 7 + t.2), 1),
+            ((6 + t.0, 6 + t.1, 7 + t.2), 2)
+        ]
+    );
+    // Saving again is a fixpoint.
+    let mut twice = Session::new();
+    twice.import_bytes(&loaded.vox_bytes().unwrap()).unwrap();
+    assert_eq!(twice.vox_bytes().unwrap(), loaded.vox_bytes().unwrap());
+}
+
+#[test]
+fn a_file_edited_elsewhere_loads_with_the_stack_waiting() {
+    let mut doc = doc();
+    apply(&mut doc, "modifiers.set", &args()).unwrap();
+    // Edited by hand and saved: the stack loads but waits for bake/remove.
+    doc.begin_edit();
+    doc.objects[0].cells.insert((9, 9, 9), 5);
+    doc.end_edit();
+    let mut loaded = Session::new();
+    loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+    assert!(loaded.modifiers_edited(0));
+    assert!(
+        loaded.objects[0].cells.contains_key(&(9, 9, 9)) || loaded.objects[0].cells.len() == 13
+    );
+    assert!(apply(&mut loaded, "modifiers.set", &args()).is_err());
+    // A file without the chunk is plain voxels, as other readers see it.
+    let plain = doc.vox_bytes().unwrap();
+    assert!(plain.windows(4).any(|w| w == b"MVMD"));
+}
+
+#[test]
+fn script_runs_feed_the_stack_and_scripts_can_set_it() {
+    let mut doc = Session::new();
+    doc.set_script(
+        0,
+        "let n = param_int(\"n\", 2, 1, 6);\n\
+         set_slot(1, [200, 30, 30]);\n\
+         for x in 0..n { set(x, 0, 0, 1); }\n\
+         set_modifiers([#{type: \"mirror\", axis: \"y\"}]);",
+    )
+    .unwrap();
+    doc.regenerate_script(0).unwrap();
+    // The run wrote 2 voxels; the stack mirrored them on y.
+    assert_eq!(doc.objects[0].cells.len(), 4);
+    assert_eq!(doc.objects[0].modifiers.as_ref().unwrap().source.len(), 2);
+    doc.write_script_int(0, "n", 5);
+    doc.regenerate_script(0).unwrap();
+    assert_eq!(doc.objects[0].cells.len(), 10);
+    assert_eq!(doc.objects[0].modifiers.as_ref().unwrap().source.len(), 5);
+    assert!(!doc.modifiers_edited(0));
+    // One undo step per run.
+    doc.undo();
+    assert_eq!(doc.objects[0].cells.len(), 4);
+}

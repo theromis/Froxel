@@ -3514,6 +3514,7 @@ const NOT_IN_SCRIPTING: &[&str] = &[
     "set_script",
     "get_script",
     "list_params",
+    "get_modifiers",
     "export_mesh",
     "export_models",
     "bake_scene",

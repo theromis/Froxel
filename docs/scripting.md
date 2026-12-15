@@ -1470,6 +1470,20 @@ fill_ellipsoid(-24, -8, -10, 24, 8, 10, 2);
 skin(#{axis: "x", length: [2, 4], relief: 0.3, bare: [5]});
 ```
 
+## Modifiers
+
+`set_modifiers([...])` and `set_modifiers([...], #{object, enabled})` give
+the object being written (or `object`) a modifier stack, MCP
+`set_modifiers` ([Modifiers](modifiers.md)); `clear_modifiers()` and
+`clear_modifiers(#{keep: "source"})` drop it. The cells a run writes are
+the stack's source, and the stack runs over them each time the script does,
+so the modifiers never apply twice.
+
+```rhai
+fill_box(0, 0, 0, 4, 2, 6, 1);
+set_modifiers([#{type: "mirror", axis: "x"}, #{type: "recolor", from: 1, to: 3}]);
+```
+
 ## Markers
 
 ```rhai

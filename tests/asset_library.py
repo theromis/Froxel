@@ -87,6 +87,33 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual((first / "sprites.png").read_bytes(), (second / "sprites.png").read_bytes())
         self.assertIn("Save YAML", (output / "index.html").read_text())
 
+    @requires_yaml
+    def test_modifier_layers_match_in_json_and_yaml(self):
+        recipe = {"layers": [
+            {"tool": "fill_box", "arguments": {"min": [0, 0, 0], "max": [3, 1, 2], "palette": 1}},
+            {"tool": "set_modifiers", "arguments": {"modifiers": [
+                {"type": "mirror", "axis": "x"},
+                {"type": "recolor", "from": 1, "to": 2, "enabled": False}]}},
+        ]}
+        folder = self.base / "mods"
+        folder.mkdir()
+        (folder / "A.froxel.json").write_text(json.dumps(recipe))
+        (folder / "B.froxel.yaml").write_text(
+            "layers:\n"
+            "  - tool: fill_box\n"
+            "    arguments: {min: [0, 0, 0], max: [3, 1, 2], palette: 1}\n"
+            "  - tool: set_modifiers\n"
+            "    arguments:\n"
+            "      modifiers:\n"
+            "        - {type: mirror, axis: x}\n"
+            "        - {type: recolor, from: 1, to: 2, enabled: false}\n")
+        output = self.build(folder, "--directions", "4")
+        first, second = output / "asset-0001", output / "asset-0002"
+        self.assertEqual(json.loads((second / "recipe.json").read_text()), recipe)
+        model = (first / "model.vox").read_bytes()
+        self.assertEqual(model, (second / "model.vox").read_bytes())
+        self.assertIn(b"MVMD", model)
+
     @unittest.skipUnless(shutil.which("node"), "Node runs the catalog export code")
     @requires_yaml
     def test_save_yaml_and_rebuild(self):

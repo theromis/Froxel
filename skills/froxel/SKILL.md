@@ -72,6 +72,11 @@ server is still running. A server started with `--watch` reloads by itself.
   modelled. MagicaVoxel shows only cells: `bake_strands` writes a grid copy
   when one is needed. A script's `add_strand` replaces its strands on rerun
   (`tests/fixtures/examples/sedge_tuft.rhai`).
+- `set_modifiers` keeps an object's voxels as a source and runs `mirror`
+  (`axis`, `at`) and `recolor` (`from`, `to`) over them non-destructively;
+  `clear_modifiers` bakes (`keep: "result"`) or restores the source, and
+  `get_modifiers` replies in `set_modifiers`' shape. A stack refuses to run
+  over hand edits until it is cleared.
 - **Skin** for creature bodies that should read as irregular bricks, not
   grid steps (the Frog World look): after sculpting, `skin` with `axis` (the
   body's length, the same on every rig part), `length` `[2, 4]`, `relief`,
