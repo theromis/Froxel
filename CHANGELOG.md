@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- The editor keeps three recovery copies for unsaved documents, checking
+  every 45 seconds. After a crash, open a copy under a fresh name.
+- The optional asset library builder creates searchable offline catalogs,
+  geometry reports, editable recipes and directional sprite sheets.
+
+### Changed
+
+- Small cell edits on large models store reversible changes in undo history.
+  Large or untracked edits still use full snapshots.
+
 ### Fixed
 
 - New, Open, recent files and dropped files now check for unsaved changes.

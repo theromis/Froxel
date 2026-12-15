@@ -55,6 +55,12 @@ animation clips. An AI agent can drive all of it through the built-in
 
 <p align="center"><img src="docs/images/turntable.gif" width="320" alt="The frog turning on a turntable, rendered frame by frame with froxel run render"></p>
 
+## Asset library and sprites
+
+[Build a searchable offline library](docs/asset-library.md) from VOX files
+and editable recipes. Review disconnected parts, inspect four views,
+export GLB models and make transparent sprite sheets in 4, 8 or 16 directions.
+
 ## Install
 
 | System | Install |

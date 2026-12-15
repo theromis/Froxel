@@ -1,0 +1,74 @@
+# Local asset library
+
+Build Froxel with `cargo build --release --bin froxel`. Use Python 3.9+
+with Pillow 9.1+ installed. The builder runs the local executable. Pass
+`--binary /path/to/froxel` to select another build.
+
+```sh
+python3 tools/asset_library.py examples --output target/my-library
+python3 tests/asset_library.py
+```
+
+Open the generated `index.html` locally. Search by model, parent folder or
+object name. **Needs review** filters the cards. The image opens four views.
+**Inspect sprites** changes direction and pose. Links give the editable VOX,
+GLB, transparent atlas, frame metadata, review report and recipe. Keep all
+subdirectories next to the index. No network connection is needed.
+
+## Review
+
+Each visible nonempty object is checked for disconnected parts with
+26-neighbour connectivity. The report counts cells outside its largest
+part. Other findings flag empty visible objects, a world minimum Z away
+from zero, and GLB triangle counts above `--budget` (20,000 by default).
+These are prompts for visual inspection. Separate details and elevated
+models can be intentional. The checks do not measure structural strength,
+intersections or artistic quality. Models without visible voxels fail.
+A failed build leaves no partial catalog. Each build needs a new output
+directory, preferably outside the input tree.
+
+## Reversible recipes
+
+The two standalone recipes in [examples/library](../examples/library)
+start from an empty model. **Edit layers** lets you enable and disable
+operations. **Save recipe** downloads settings. Run the builder on the
+resulting `.froxel.json` to see the updated model.
+
+```sh
+python3 tools/asset_library.py variant.froxel.json --output target/variant
+```
+
+For changes to an existing VOX, save a regular JSON recipe such as this
+one in `tint.json`. The optional object index defaults to zero.
+
+```json
+{
+  "object": 0,
+  "layers": [
+    {"tool": "recolor", "arguments": {"from": 1, "to": 2}},
+    {"enabled": false, "tool": "recolor", "arguments": {"from": 3, "to": 4}}
+  ],
+  "poses": [{}, {"head": [0, 0, 0.130526, 0.991445]}]
+}
+```
+
+```sh
+python3 tools/asset_library.py examples/frog.vox --recipe tint.json --output target/tinted
+```
+
+Keep the source model alongside its recipe. To change layer order or
+parameters, edit the JSON and rebuild from the same source. Only operations
+supported by Froxel's batch tool can run. The stack lives in the recipe.
+The generated VOX holds the resulting geometry.
+
+## Sprites
+
+Choose `--directions 4`, `8` (default) or `16`, `--pitch` in degrees and
+`--size` in pixels (64 to 1024, default 256). An atlas is at most 8192
+pixels on either side. Each row represents one explicit bone pose. Columns
+start at front (yaw -90 degrees) and turn by 360 divided by the column
+count. Each frame uses a common orthographic scale within pixel rounding.
+Frames align on their bottom visible pixel. The pivot in `sprites.json`
+is measured from the upper left of the tile. Bottom alignment removes
+vertical travel, so apply jump height in the game. There is no automatic
+clip sampling. The four-view sheet shows the first pose.
