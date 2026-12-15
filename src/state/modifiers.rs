@@ -117,7 +117,10 @@ impl Op {
         }
     }
 
-    fn apply(&self, cells: &mut HashMap<Cell, u8>) -> Result<(), String> {
+    /// Apply to `cells`. `frame` is the corner of the stack's source:
+    /// Noise samples its field from there, so the same stack gives the same
+    /// voxels wherever a file rebases the object's local cells.
+    fn apply(&self, cells: &mut HashMap<Cell, u8>, frame: Cell) -> Result<(), String> {
         let smooth = |cells: &mut HashMap<Cell, u8>, passes: u8, fill: i32, remove: i32| {
             let Some((min, max)) = super::occupied_bounds(cells) else {
                 return Ok(());
@@ -221,8 +224,21 @@ impl Op {
                     length: None,
                     center: None,
                 };
-                let done = crate::tools::deform(cells, &spec)?;
-                write(cells, &done.writes);
+                let moved = |c: &Cell, by: i32| {
+                    (c.0 + by * frame.0, c.1 + by * frame.1, c.2 + by * frame.2)
+                };
+                let local: HashMap<Cell, u8> =
+                    cells.iter().map(|(c, s)| (moved(c, -1), *s)).collect();
+                let done = crate::tools::deform(&local, &spec)?;
+                let back: Vec<(i32, i32, i32, i32)> = done
+                    .writes
+                    .iter()
+                    .map(|&(x, y, z, slot)| {
+                        let c = moved(&(x, y, z), 1);
+                        (c.0, c.1, c.2, slot)
+                    })
+                    .collect();
+                write(cells, &back);
             }
         }
         Ok(())
@@ -267,10 +283,13 @@ impl Stack {
         if !self.enabled || !self.modifiers.iter().any(|m| m.enabled) {
             return Ok(self.source.clone());
         }
+        let frame = super::occupied_bounds(&self.source)
+            .map(|(min, _)| min)
+            .unwrap_or((0, 0, 0));
         let mut cells: HashMap<Cell, u8> = (*self.source).clone();
         for modifier in self.modifiers.iter().filter(|m| m.enabled) {
             modifier.op.check()?;
-            modifier.op.apply(&mut cells)?;
+            modifier.op.apply(&mut cells, frame)?;
             if cells.len() > MAX_STACK_CELLS {
                 return Err(too_many(cells.len()));
             }

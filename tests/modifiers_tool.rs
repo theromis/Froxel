@@ -218,7 +218,7 @@ fn every_kind_round_trips_through_get_and_the_file() {
         {"type": "array", "count": 2, "offset": [0, 3, 0]},
         {"type": "smooth", "iterations": 2, "fillAt": 14, "removeAt": -1},
         {"type": "bevel", "size": 1, "enabled": false},
-        {"type": "noise", "amplitude": 1.5, "scale": 6.5, "seed": 99, "enabled": false},
+        {"type": "noise", "amplitude": 1.5, "scale": 6.5, "seed": 99},
         {"type": "recolor", "from": 2, "to": 5},
         {"type": "mirror", "axis": "y"}
     ]});
@@ -518,4 +518,85 @@ fn a_stack_holds_at_most_256_modifiers_everywhere() {
         "{:?}",
         old.load_warnings
     );
+}
+
+/// World cells and slots of object `i`.
+fn world(doc: &Session, i: usize) -> Vec<((i32, i32, i32), u8)> {
+    let t = doc.objects[i].translation;
+    let mut list: Vec<_> = doc.objects[i]
+        .cells
+        .iter()
+        .map(|(c, s)| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s))
+        .collect();
+    list.sort();
+    list
+}
+
+/// Noise samples from its source's corner, so reopening, which rebases an
+/// object's local cells, gives the same voxels: four seeds, a box below
+/// and one above the origin, a mixed stack, a moved object, Undo and
+/// Redo, and two save cycles. The reopened stack can be edited, and a real
+/// hand edit is still caught.
+#[test]
+fn noise_gives_the_same_voxels_after_reopening() {
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    for (min, max) in [([-5, -5, -5], [5, 5, 5]), ([3, 7, 2], [14, 15, 9])] {
+        for seed in [1, 2, 11, 99] {
+            let mut doc = Session::new();
+            doc.replace_empty();
+            apply(
+                &mut doc,
+                fill,
+                &json!({"min": min, "max": max, "palette": 2}),
+            )
+            .unwrap();
+            let stack = json!({"modifiers": [
+                {"type": "array", "count": 2, "offset": [0, 0, 14]},
+                {"type": "noise", "amplitude": 3, "scale": 5, "seed": seed},
+                {"type": "mirror", "axis": "x"},
+                {"type": "noise", "amplitude": 1.5, "scale": 3, "seed": seed + 1},
+                {"type": "smooth"}
+            ]});
+            apply(&mut doc, "modifiers.set", &stack).unwrap();
+            let what = format!("seed {seed} from {min:?}");
+            let want = world(&doc, 0);
+            let mut once = reload(&doc);
+            assert_eq!(world(&once, 0), want, "{what}");
+            assert!(!once.modifiers_edited(0), "{what}");
+            let twice = reload(&once);
+            assert_eq!(world(&twice, 0), want, "{what}, second save");
+            assert!(!twice.modifiers_edited(0), "{what}");
+
+            // Moving the object carries its noise along.
+            apply(
+                &mut once,
+                "object.set",
+                &json!({"index": 0, "position": [40, -3, 6]}),
+            )
+            .unwrap();
+            let moved = world(&once, 0);
+            let mut back = reload(&once);
+            assert_eq!(world(&back, 0), moved, "{what}, moved");
+            assert!(!back.modifiers_edited(0), "{what}, moved");
+
+            // The reopened stack can be edited, undone, and redone.
+            apply(&mut back, "modifiers.set", &stack).unwrap();
+            assert_eq!(world(&back, 0), moved, "{what}, set again");
+            let mut less = stack.clone();
+            less["modifiers"].as_array_mut().unwrap().pop();
+            apply(&mut back, "modifiers.set", &less).unwrap();
+            back.undo();
+            assert_eq!(world(&back, 0), moved, "{what}, undo");
+            back.redo();
+            back.undo();
+            assert!(!back.modifiers_edited(0));
+
+            // A real hand edit is still caught after reopening.
+            let cell = *back.objects[0].cells.keys().next().unwrap();
+            back.objects[0].cells.remove(&cell);
+            let mut edited = reload(&back);
+            assert!(edited.modifiers_edited(0), "{what}");
+            assert!(apply(&mut edited, "modifiers.set", &stack).is_err());
+        }
+    }
 }
