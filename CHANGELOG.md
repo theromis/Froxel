@@ -4,6 +4,7 @@
 
 ### Added
 
+- `FROXEL_FRAME_STATS=1` (on Android `adb shell setprop debug.froxel.frame_stats 1`) writes the window's frame times and peak memory to the log every 240 frames, to measure the editor on a phone (docs/editor-benchmark.md).
 - The editor window is translated into 22 languages (Bulgarian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Indonesian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Romanian, Russian, Slovak, Spanish, Swedish, Turkish, Ukrainian, Vietnamese). It follows the system language; the Language menu (the application menu on macOS, File elsewhere) or `FROXEL_LANG` picks another. MCP, the command line, and Rhai stay English (docs/localization.md).
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
 - Open Lily Pad and Hollow Log as editable Rhai templates in the Model Library.

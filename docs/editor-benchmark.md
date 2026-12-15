@@ -198,3 +198,42 @@ The stroke made 869,816 cells in 3,109 ms. Everything else is within the
 noise of the previous table. Input latency and GPU frame time are not
 measured by this benchmark, and no iPhone or Android device was run: none
 is attached to this machine.
+
+### Moto g6 (Android), 2026-12-15
+
+The same `scene_benchmark` test, run on the phone itself: the test binary
+is cross-compiled for `armv7-linux-androideabi` (the moto g6 runs a 32-bit
+Android 9 on a Snapdragon 450), pushed with `adb`, and run from
+`/data/local/tmp` with `FROXEL_BENCH_SCENE` set, one scene per process.
+Same build profile and scenes as the macOS table above.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Resync | Rebuilt | Quads | Preview 512² | Frame p50 | Frame p95 | Frame max | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense | 2,097,152 | 1 | 1,365 | 5,526 | 8,327 | 0.52 | 0 | 98,304 | 12,929 | 160 | 167 | 1,701 | 15.41 | 14.96 | 326 |
+| sparse | 250,000 | 1 | 138 | 606 | 2,799 | 2.14 | 0 | 1,454,904 | 21,295 | 25.69 | 25.94 | 1,306 | 8.02 | 7.97 | 501 |
+| objects | 262,144 | 512 | 104 | 545 | 899 | 4.36 | 0 | 196,608 | 4,610 | 9.66 | 9.84 | 9.85 | 6.42 | 6.43 | 106 |
+| stroke | 65,536 | 1 | 34.49 | 149 | 367 | 0.35 | 0 | 132,096 | 2,292 | 34.81 | 54.40 | 1,129 | 161 | 3,600 | 81 |
+
+The stroke made 869,816 cells in 79,436 ms. The unchanged second sync
+rebuilt no chunk in any scene. Most figures are 10 to 30 times the Mac's,
+but a one-cell edit in the dense object is 64 times (160 ms against 2.51):
+under 7 frames a second, so that frame is the first to profile on a phone.
+Undo and Redo stay within a frame.
+
+## Frame times on a device
+
+The benchmark has no window. To time the window itself on a phone, start
+Froxel with frame reports on (`src/frame_stats.rs`): every 240 drawn
+frames it writes one line with the update's CPU time, the interval between
+frames (intervals over 0.25 s are the window idle and are only counted),
+and the peak memory.
+
+- Desktop or iOS: set `FROXEL_FRAME_STATS=1`. On an iPhone,
+  `xcrun devicectl device process launch --console --environment-variables
+  '{"FROXEL_FRAME_STATS":"1"}' --device <id> com.lonje.froxel` prints the
+  lines.
+- Android: `adb shell setprop debug.froxel.frame_stats 1`, start Froxel,
+  and read `adb logcat -s froxel`.
+
+Orbit or edit while it runs: an idle window draws no frames. Input latency
+is not measured.

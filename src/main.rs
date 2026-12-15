@@ -31,6 +31,7 @@ mod cli;
 mod control;
 mod denoise;
 mod export;
+mod frame_stats;
 mod gpu;
 mod icons;
 mod import;
@@ -341,6 +342,7 @@ fn main(
             i18n::init();
             apply_theme(&cc.egui_ctx);
             Ok(Box::new(Shell {
+                frame_stats: frame_stats::FrameStats::new(),
                 recovery: state::recovery::Recovery::new(&session),
                 library: Default::default(),
                 sprites: Default::default(),
@@ -395,6 +397,8 @@ fn window_icon() -> egui::IconData {
 }
 
 struct Shell {
+    /// `FROXEL_FRAME_STATS`: frame times written to the log.
+    frame_stats: frame_stats::FrameStats,
     recovery: state::recovery::Recovery,
     library: state::library::Library,
     sprites: panels::SpriteStudio,
@@ -463,6 +467,15 @@ impl eframe::App for Shell {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        let started = self.frame_stats.begin();
+        self.draw(ui, frame);
+        self.frame_stats.end(started);
+    }
+}
+
+impl Shell {
+    /// One frame of the window.
+    fn draw(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
         #[cfg(target_os = "android")]
         maintain_system_bars(ctx);
