@@ -241,3 +241,9 @@ window title, sent on every frame, was found to keep every idle window at
 
 Orbit or edit while it runs: an idle window draws no frames. Input latency
 is not measured.
+
+On the moto g6 (2026-12-15, release APK, the Untitled tree scene),
+one-finger strokes report an update of 1.7 ms at the median and 3.7 ms at
+p95, with frames 33 ms apart: 30 frames a second, bound by the GPU or the
+display rather than the editor's CPU work. An idle window prints no report
+in 25 s. Before the title fix it drew 30 to 60 frames a second idle.
