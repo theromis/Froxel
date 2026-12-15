@@ -1387,7 +1387,20 @@ fn graph_differences(left: Option<&VoxGraph>, right: Option<&VoxGraph>) -> Vec<S
             out.push(format!("node {index} links differ"));
         }
     }
-    if left.models != right.models {
+    // A model's voxels are a set: the order a file lists them in is not
+    // part of the model, and other writers list them in other orders.
+    let sorted = |graph: &VoxGraph| {
+        graph
+            .models
+            .iter()
+            .map(|model| {
+                let mut voxels = model.voxels.clone();
+                voxels.sort_unstable();
+                (model.dims, voxels)
+            })
+            .collect::<Vec<_>>()
+    };
+    if sorted(left) != sorted(right) {
         out.push("stored model voxels differ".into());
     }
     if left.shift != right.shift {

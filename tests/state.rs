@@ -3399,3 +3399,46 @@ fn saving_keeps_the_order_of_objects_added_after_opening() {
     assert_eq!(names(&once), want);
     assert_eq!(names(&reopen(&once)), want);
 }
+
+/// `froxel voxrt` reads a model's voxels as a set and reopens the copy
+/// under the file's name: a file from another writer, with its voxels in
+/// another order and an unnamed object that takes the file's name, passes.
+#[test]
+fn voxrt_ignores_voxel_order_and_names_the_copy_like_the_file() {
+    use crate::remote::apply;
+    use serde_json::json;
+    let mut doc = Session::new();
+    doc.replace_empty();
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [2, 1, 3], "palette": 2}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [0, 0, 0], "palette": 5}),
+    )
+    .unwrap();
+    doc.objects[0].name.clear();
+    let mut bytes = doc.vox_bytes().unwrap();
+    assert!(
+        !bytes.windows(5).any(|w| w == b"_name"),
+        "the object is unnamed"
+    );
+    // Reverse the XYZI list, as another writer might order it.
+    let at = bytes.windows(4).position(|w| w == b"XYZI").unwrap() + 12;
+    let count = u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap()) as usize;
+    let mut voxels: Vec<[u8; 4]> = bytes[at + 4..at + 4 + 4 * count]
+        .chunks(4)
+        .map(|v| v.try_into().unwrap())
+        .collect();
+    voxels.reverse();
+    bytes[at + 4..at + 4 + 4 * count].copy_from_slice(&voxels.concat());
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("house.vox");
+    std::fs::write(&path, &bytes).unwrap();
+    crate::cli::check_round_trip(&path).unwrap_or_else(|err| panic!("{err}"));
+}

@@ -83,8 +83,15 @@ pub(crate) fn check_round_trip(path: &std::path::Path) -> Result<(), String> {
     let mut first = Session::new();
     first.open_vox(path)?;
     let bytes = first.export_bytes()?;
+    // Reopen from a file of the same name, as a save over the file and an
+    // open would: an unnamed object takes the file's name.
+    let folder = tempfile::tempdir().map_err(|e| e.to_string())?;
+    let copy = folder
+        .path()
+        .join(path.file_name().unwrap_or("copy.vox".as_ref()));
+    std::fs::write(&copy, &bytes).map_err(|e| e.to_string())?;
     let mut second = Session::new();
-    second.import_bytes(&bytes)?;
+    second.open_vox(&copy)?;
     let mut failures = first.round_trip_differences(&second);
     let again = second.export_bytes()?;
     if bytes != again {
