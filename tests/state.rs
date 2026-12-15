@@ -132,6 +132,7 @@ fn object_band_selects_the_hits_and_a_click_keeps_one() {
         script: Default::default(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     });
     session.finish_object_band(
         &ObjectBand {
@@ -173,6 +174,7 @@ fn object_drag_moves_every_chosen_object() {
         script: Default::default(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     });
     session.object_selection = vec![0, 1];
     let down = (Vec3::new(0.5, 0.5, 5.0), Vec3::new(0.0, 0.0, -1.0));
@@ -207,6 +209,7 @@ fn rotate_object_turns_the_whole_selection() {
         script: Default::default(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     });
     session.object_selection = vec![0, 1];
     session.rotate_object(Axis::Z, false);
@@ -602,6 +605,7 @@ fn resize_keeps_a_loaded_rotation() {
         script: src.script.clone(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     };
     let stay = src
         .cells
@@ -1125,6 +1129,7 @@ fn scene_save_keeps_each_object_in_place() {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         },
         Volume {
             name: "B".into(),
@@ -1141,6 +1146,7 @@ fn scene_save_keeps_each_object_in_place() {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         },
     ];
     let bytes = save_scene(
@@ -1179,6 +1185,7 @@ fn volume_from(object: &LoadedObject) -> Volume {
         script: object.script.clone(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     }
 }
 
@@ -1379,6 +1386,7 @@ fn scene_rotation_is_baked_into_the_cells() {
             script: object.script.clone(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         }],
         &default_palette(),
         &[Material::default(); 256],
@@ -1561,6 +1569,7 @@ fn bare_volume(name: &str, cells: HashMap<Cell, u8>, translation: Cell) -> Volum
         script: Default::default(),
         strands: Vec::new(),
         skin: None,
+        modifiers: None,
     }
 }
 

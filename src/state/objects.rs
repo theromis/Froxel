@@ -46,6 +46,7 @@ impl Session {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         });
         let index = self.objects.len() - 1;
         if make_active {
@@ -196,6 +197,7 @@ impl Session {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         });
         self.selected = self.objects.len() - 1;
         self.focus_object();
@@ -232,6 +234,7 @@ impl Session {
             script: source.script.clone(),
             strands: source.strands.clone(),
             skin: source.skin.clone(),
+            modifiers: source.modifiers.clone(),
         };
         self.objects.insert(self.selected + 1, copy);
         self.selected += 1;
@@ -572,6 +575,7 @@ impl Session {
             script: Default::default(),
             strands,
             skin,
+            modifiers: None,
         });
         let created = self.objects.len() - 1;
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1230,6 +1234,7 @@ impl Session {
                 script: Default::default(),
                 strands: Vec::new(),
                 skin: None,
+                modifiers: None,
             });
         }
         self.selected = self.selected.min(self.objects.len() - 1);

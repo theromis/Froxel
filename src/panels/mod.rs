@@ -225,6 +225,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("outliner::pose", outliner::pose),
     ("outliner::clips", outliner::clips),
     ("script::script", script::script),
+    ("modifier_stack::modifiers", modifier_stack::modifiers),
     ("render::document", |ui, session| {
         render::document(ui, session)
     }),
@@ -689,6 +690,7 @@ mod edit;
 mod foliage;
 mod import;
 mod model_check;
+mod modifier_stack;
 mod organic;
 mod outliner;
 mod palette;

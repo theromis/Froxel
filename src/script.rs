@@ -1388,6 +1388,7 @@ impl Session {
                             script: ObjectScript::default(),
                             strands: run_strands.unwrap_or_default(),
                             skin: run_skin.flatten(),
+                            modifiers: None,
                         });
                     }
                 }

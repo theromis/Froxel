@@ -210,6 +210,7 @@ impl Session {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         });
         session.frame_camera();
         session.mark_clean();

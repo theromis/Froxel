@@ -210,6 +210,7 @@ impl Session {
                     script: Default::default(),
                     strands: Vec::new(),
                     skin: None,
+                    modifiers: None,
                 });
                 (self.objects.len() - 1, true)
             }

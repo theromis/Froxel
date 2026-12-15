@@ -624,6 +624,9 @@ pub struct Volume {
     /// Irregular bricks over the surface (`tools/skin.rs`), derived from the
     /// cells; drawn, traced, and exported with the strand boxes.
     pub skin: Option<crate::tools::Skin>,
+    /// Non-destructive modifiers (`modifiers.rs`): while there is a stack,
+    /// `cells` is its result, evaluated from the stack's own source.
+    pub modifiers: Option<modifiers::Stack>,
 }
 
 /// Where a loaded object sits in the `.vox` graph.
@@ -954,6 +957,7 @@ mod import;
 mod joints;
 pub(crate) mod library;
 mod markers;
+pub(crate) mod modifiers;
 mod objects;
 mod op_args;
 mod organic;

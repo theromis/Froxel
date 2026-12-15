@@ -96,11 +96,15 @@ tools/asset_library.py consistent where they measure the same property.
 
 ## 3. Non-destructive modifiers
 
-- [ ] **Start here.** Prototype a per-object stack with an immutable source, ordered
-  operations, enable switches and parameters. Start with Mirror and Recolor.
-  Re-evaluate from the original on each change. Verify that disabling the
-  stack restores the exact source and reordering changes the result.
-- [ ] Persist source and settings across save, reload and recovery. Define
+- [x] Prototype stack (2026-12-15). `src/state/modifiers.rs`: a
+  `Volume::modifiers` stack keeps an immutable source `Cells`, ordered
+  Mirror and Recolor modifiers with enable switches, and re-evaluates from
+  the source on each change in one transaction. Off returns the source's
+  own storage; reordering two Recolors changes the result
+  (tests/modifiers.rs). Hand edits are detected by shared storage and
+  block the stack until Bake or Remove. Inspector section:
+  src/panels/modifier_stack.rs; guide: [modifiers](modifiers.md).
+- [ ] **Start here.** Persist source and settings across save, reload and recovery. Define
   how script regeneration, manual edits and baking interact. Preserve
   compatibility with existing VOX readers and keep exported geometry usable.
   Round-trip both recipe formats through the same operation schema.

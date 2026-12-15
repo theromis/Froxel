@@ -32,6 +32,7 @@ impl Session {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         });
         self.selected = 0;
         self.focus_object();
@@ -158,6 +159,7 @@ impl Session {
                 script: object.script,
                 strands: object.strands,
                 skin: object.skin,
+                modifiers: None,
             });
         }
         if self.objects.is_empty() {
@@ -176,6 +178,7 @@ impl Session {
                 script: Default::default(),
                 strands: Vec::new(),
                 skin: None,
+                modifiers: None,
             });
         }
         self.selected = 0;
@@ -333,6 +336,7 @@ impl Session {
             script: Default::default(),
             strands: Vec::new(),
             skin: None,
+            modifiers: None,
         });
         self.selected = 0;
         self.focus_object();
