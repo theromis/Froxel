@@ -1,0 +1,132 @@
+# Froxel editor roadmap
+
+Updated 2026-12-14. The proposed focus for 0.7.0 is parametric assets,
+model checks and reversible editing. Version numbers and publication are
+separate release decisions.
+
+## How to continue
+
+When asked to continue this plan, read CLAUDE.md and this file. Check Git
+status and the implementation before starting. Take the first unchecked
+item in order, implement it, run the relevant checks, update this file and
+commit the verified step on main. Continue with subsequent items when the
+request covers the whole plan. Preserve unrelated edits. Report concrete
+blockers and continue independent work. A roadmap command does not request
+a store submission, a release or a push.
+
+## Baseline
+
+- [x] Autosave and recovery, safer writes and incremental Undo.
+- [x] Built-in Model Library with search, rotating previews, personal
+  copies, desktop catalogs and undoable static insertion.
+- [x] Offline JSON and YAML recipe import, layer toggles and export.
+  See [the catalog guide](asset-library.md) and [Alpine](recipes/Alpine.froxel.yaml).
+- [x] Parametric Lily Pad and Hollow Log starters. Open a copy to use
+  the existing Script controls and Regenerate. Add current saves a snapshot.
+- [x] Check current reports empty visible objects and disconnected parts
+  on a background snapshot. The offline catalog also reports ground offset
+  and triangle budget. These checks do not repair geometry.
+- [x] The offline builder exports direction and pose atlases. Large scenes
+  already benefit from incremental meshing and shared cell storage.
+
+## 1. Parametric library
+
+- [ ] **Start here.** Add an interactive preview to the library for the
+  two bundled Rhai models. Reuse the existing parameter declarations and
+  editor widgets. Change radius and seed, reset defaults and regenerate
+  a temporary document in the background. Debounce changes and discard
+  outdated results. Show errors without losing the last valid preview.
+  Opening the selected variation must keep its script and parameter values.
+  Inserting must use the same visible geometry as a single undoable static
+  edit. Cancel must leave the current scene, selection and Undo unchanged.
+- [ ] Add a random seed action only for scripts declaring a compatible
+  parameter. Respect its range. Make a saved variation reproducible after
+  restart. Reuse My models for user templates. Add favorites and a
+  parametric filter. Test search, duplicate names and missing files.
+- [ ] Expand the collection with editable trees, rocks and buildings.
+  Confirm deterministic geometry for fixed settings and useful differences
+  between seeds. Keep existing VOX files and starter names working.
+
+Entry points are src/state/library/mod.rs, src/state/library/panel.rs,
+src/script.rs and [the scripting guide](scripting.md). Use Rhai for logic,
+JSON and YAML for declarative operations and JSON for MCP. Preserve the
+external catalog trust boundary. Browsing a folder must never execute
+commands or scripts supplied by that folder.
+
+## 2. Model quality
+
+- [ ] Make each finding selectable. Focus the affected object and highlight
+  isolated cells without changing its palette. Explain 26-neighbour contact.
+  Invalidate results when the scene changes. Cover hidden and empty objects.
+- [ ] Detect enclosed cavities and optionally compare symmetry on a chosen
+  axis. Bound memory on sparse scenes. Distinguish intentional openings,
+  hollow models and separate details. Add compact test fixtures.
+- [ ] Offer preview and explicit application of repairs such as removing
+  tiny islands or filling a selected cavity. Show changed cell counts.
+  Preserve the original on cancellation or error and support one-step Undo.
+
+Reuse src/tools/components.rs and the edit panel. Keep the editor and
+tools/asset_library.py consistent where they measure the same property.
+
+## 3. Non-destructive modifiers
+
+- [ ] Prototype a per-object stack with an immutable source, ordered
+  operations, enable switches and parameters. Start with Mirror and Recolor.
+  Re-evaluate from the original on each change. Verify that disabling the
+  stack restores the exact source and reordering changes the result.
+- [ ] Persist source and settings across save, reload and recovery. Define
+  how script regeneration, manual edits and baking interact. Preserve
+  compatibility with existing VOX readers and keep exported geometry usable.
+  Round-trip both recipe formats through the same operation schema.
+- [ ] Add Array, Bevel, Noise and Smooth incrementally. Test deterministic
+  seeds, bounds, material preservation, Undo and rollback on invalid input.
+  Reuse the existing operation implementations and Rhai bindings.
+
+## 4. Sprite Studio
+
+- [ ] Bring the offline atlas workflow into the editor. Preview 4, 8
+  and 16 directions, selected poses and animation clips. Keep camera,
+  scale and pivot stable across frames. Expose lighting, transparency,
+  resolution and padding. Allow cancellation without partial output.
+- [ ] Export PNG sheets and frame metadata. Verify alpha, frame order,
+  timing, pivots and alignment in Godot and Unity sample imports.
+
+## 5. Large scenes
+
+- [ ] Record repeatable baselines for dense and sparse scenes, many objects
+  and long brush strokes. Track frame times, peak memory, Undo cost,
+  mesh rebuilds and preview latency. Include mobile measurements where
+  devices are available. Record machine and scene details with results.
+- [ ] Profile before changing caching, chunk updates or worker scheduling.
+  Recheck the same scenes and compare output geometry and memory use.
+  Exercise cancellation, rapid edits and low-memory recovery.
+
+## 6. Architecture
+
+- [ ] Extract shared operations as features need them. Keep document
+  mutations, validation and Undo separate from rendering and GUI code.
+  Remove duplicate implementations across the editor, Rhai, CLI and MCP.
+- [ ] Add regression tests for the same operation through each supported
+  interface. Follow the MCP parity section in CLAUDE.md, including schemas,
+  help, documentation, examples and the Froxel skill. A visual node editor
+  remains a future idea outside this plan.
+
+## Verification
+
+Run from the Froxel repository. The Python suite needs Pillow and PyYAML
+for full coverage and Node for the catalog export round trip.
+
+```sh
+cargo fmt --check
+cargo test --locked --bin froxel library
+cargo test --locked --bin froxel
+cargo build --locked --release --bin froxel
+python3 tests/asset_library.py
+git diff --check
+```
+
+Use .venv/bin/python when the packages are installed there. Run socket
+tests in an environment allowing local listeners. Record any skipped
+tests. Check narrow phone and desktop layouts, save and reopen an edited
+copy, and verify that errors leave the source untouched. Record measured
+results and remaining limitations before marking each item complete.

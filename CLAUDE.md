@@ -3,6 +3,11 @@
 The editor is the Rust crate at the repository root. `cargo run` opens it.
 The binary is `froxel`.
 
+## Editor roadmap
+
+When asked to continue the editor plan, follow [docs/editor-roadmap.md](docs/editor-roadmap.md).
+Start at its first unchecked item and update it after each verified step.
+
 ## Layout
 
 `src/main.rs` is the window. `state/` is the session: `document` (palette and
