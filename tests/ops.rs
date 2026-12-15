@@ -603,3 +603,76 @@ fn stated_range(description: &str) -> Option<(f64, f64)> {
         .collect();
     Some((number(&before)?, number(after.trim_end_matches('.'))?))
 }
+
+/// One operation through every interface: MCP (and the control port, which
+/// calls the same `remote::apply`), `froxel run`, Rhai, and the panel's
+/// `op_call`. Each builds the same cells.
+#[test]
+fn one_generate_builds_the_same_cells_through_every_interface() {
+    use std::collections::BTreeMap;
+    let corners = json!({"x0": 0, "y0": 0, "z0": 0, "x1": 15, "y1": 15, "z1": 23});
+    let mut args = corners.clone();
+    for (key, value) in [
+        ("kind", json!("tree")),
+        ("axis", json!("z")),
+        ("palette", json!(4)),
+        ("leaf", json!(8)),
+        ("depth", json!(4)),
+        ("seed", json!(7)),
+    ] {
+        args[key] = value;
+    }
+    // Cells relative to their lowest corner, so a file's rebasing on
+    // reopening does not count.
+    let normal = |cells: &std::collections::HashMap<crate::state::Cell, u8>| {
+        let min = (
+            cells.keys().map(|c| c.0).min().unwrap_or(0),
+            cells.keys().map(|c| c.1).min().unwrap_or(0),
+            cells.keys().map(|c| c.2).min().unwrap_or(0),
+        );
+        cells
+            .iter()
+            .map(|(c, s)| ((c.0 - min.0, c.1 - min.1, c.2 - min.2), *s))
+            .collect::<BTreeMap<_, _>>()
+    };
+
+    let mut mcp = crate::state::Session::new();
+    mcp.replace_empty();
+    crate::remote::apply(&mut mcp, "voxel.generate", &args).unwrap();
+    let expected = normal(&mcp.objects[0].cells);
+    assert!(expected.len() > 100, "only {} cells", expected.len());
+
+    let folder = tempfile::tempdir().unwrap();
+    let out = folder.path().join("tree.vox");
+    let code = crate::cli::run_tool(&[
+        "generate".into(),
+        "--json".into(),
+        args.to_string(),
+        "--out".into(),
+        out.display().to_string(),
+    ]);
+    assert_eq!(code, 0);
+    let mut cli = crate::state::Session::new();
+    cli.open_vox(&out).unwrap();
+    assert_eq!(normal(&cli.objects[0].cells), expected, "froxel run");
+
+    let mut rhai = crate::state::Session::new();
+    rhai.replace_empty();
+    rhai.set_script(
+        0,
+        r#"generate(0, 0, 0, 15, 15, 23, "tree", #{axis: "z", palette: 4, leaf: 8, depth: 4, seed: 7});"#,
+    )
+    .unwrap();
+    rhai.regenerate_script(0).unwrap();
+    assert_eq!(normal(&rhai.objects[0].cells), expected, "Rhai");
+
+    let mut panel = crate::state::Session::new();
+    panel.replace_empty();
+    let extra = args.as_object().unwrap().clone();
+    let cells = panel
+        .op_call("generate", extra)
+        .and_then(|args| crate::remote::generate_cells(&args))
+        .unwrap();
+    let cells: std::collections::HashMap<_, _> = cells.into_iter().collect();
+    assert_eq!(normal(&cells), expected, "the Generator panel");
+}

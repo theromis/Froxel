@@ -1418,8 +1418,8 @@ fn build() -> Vec<Value> {
             "height": with_default(json!({"type": "integer", "minimum": 8, "maximum": 1024, "description": "One frame's height in pixels, 8..=1024. Defaults to 128."}), json!(128)),
             "padding": with_default(json!({"type": "integer", "minimum": 0, "maximum": 64, "description": "Pixels kept clear inside each frame's edge, 0..=64. Defaults to 2."}), json!(2)),
             "pixelsPerVoxel": {"type": "number", "minimum": 0.05, "maximum": 256, "description": "A fixed scale; refused when a frame would not fit. Omitted, the largest frame fills its frame less the padding."},
-            "rows": {"type": "array", "description": "The rows, top to bottom: {\"pose\": \"current\"} (the preview pose), {\"pose\": \"rest\"}, or {\"clip\": name, \"fps\": 12, \"loop\": true}, a clip sampled fps times a second (1..=60, default 12) from 0 to its last key, which a looped clip leaves out. Defaults to the current pose.", "items": {"type": "object", "properties": {
-                "pose": {"type": "string", "enum": ["current", "rest"], "description": "A pose row."},
+            "rows": {"type": "array", "description": "The rows, top to bottom: {\"pose\": \"current\"} (the preview pose), {\"pose\": \"rest\"}, {\"pose\": {bone: [x, y, z, w] or {rotation, scale}}} (a pose as preview takes it), or {\"clip\": name, \"fps\": 12, \"loop\": true}, a clip sampled fps times a second (1..=60, default 12) from 0 to its last key, which a looped clip leaves out. Defaults to the current pose.", "items": {"type": "object", "properties": {
+                "pose": {"type": ["string", "object"], "description": "A pose row: current, rest, or bone name to a quaternion [x, y, z, w] or {rotation, scale}."},
                 "clip": {"type": "string", "description": "A clip's name."},
                 "fps": {"type": "number", "minimum": 1, "maximum": 60, "description": "Clip frames a second. Defaults to 12."},
                 "loop": {"type": "boolean", "description": "Leave the clip's last key out, as it loops to the first. Defaults to true."}

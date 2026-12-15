@@ -31,6 +31,8 @@ pub enum Row {
     Current,
     /// No pose: every bone at its rest.
     Rest,
+    /// This pose (bone turns and scales on top of the rest).
+    Pose(Pose),
     /// A clip sampled `fps` times a second from 0 to its last key. A looped
     /// clip leaves the last key out, since the first frame follows it.
     Clip {
@@ -214,6 +216,10 @@ pub fn plan(session: &Session, spec: &Spec) -> Result<Vec<Frame>, String> {
         match row {
             Row::Current => rows.push(("current".into(), 0, 0.0, 0, session.pose.clone())),
             Row::Rest => rows.push(("rest".into(), 0, 0.0, 0, Pose::new())),
+            Row::Pose(pose) => {
+                let pose = session.checked_pose(pose.clone())?;
+                rows.push(("pose".into(), 0, 0.0, 0, pose));
+            }
             Row::Clip { name, fps, looped } => {
                 let clip = session
                     .clips

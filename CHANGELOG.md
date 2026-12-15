@@ -18,6 +18,12 @@
 - Array, Bevel, Noise and Smooth modifiers join Mirror and Recolor in the modifier stack, the `.vox`, MCP and Rhai.
 - Sprite Studio (File > Sprite Studio): sprite sheets in 4, 8 or 16 directions of the current pose, the rest pose and animation clips, with a fixed scale and pivot, light, transparency, frame size and padding, a live preview, cancellation, and PNG plus Aseprite-style JSON export. MCP `export_sprites` and `froxel run export_sprites` write the same sheet.
 
+### Changed
+
+- Edits in large models redraw faster: the viewport rehashes only the chunks an edit touched (a one-cell edit in a 2M-cell model went from 55 ms to 12 ms per frame).
+- The offline library builder draws its sprite sheets with `export_sprites`, so they share the Sprite Studio's fixed scale and pivot and its Aseprite-style `sprites.json`.
+- `export_sprites` rows take an explicit pose map, `{"pose": {bone: [x, y, z, w]}}`.
+
 ### Fixed
 
 - A solid `import_mesh` or Rhai `voxelize` gave inside cells the same colour on every run only by chance: a cell as near to two shell colours took either. The choice now follows cell order.

@@ -103,7 +103,8 @@ server is still running. A server started with `--watch` reloads by itself.
   `overlay: "boxes"`. Call it last, once the cells are final.
 - **Sprites**: `export_sprites` writes a sheet PNG and Aseprite-style JSON:
   `directions` (8) from `yaw` (−90, face-on) at `pitch` (30), `rows` of
-  `{"pose": "current"}`, `{"pose": "rest"}`, or `{"clip": name, "fps": 12}`,
+  `{"pose": "current"}`, `{"pose": "rest"}`, a pose map
+  `{"pose": {bone: [x, y, z, w]}}`, or `{"clip": name, "fps": 12}`,
   frames `width` x `height` with `padding`, one scale and pivot for all
   frames, transparent by default. Look at it with the image tools before
   handing it on.

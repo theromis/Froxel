@@ -2100,7 +2100,7 @@ pub(crate) fn rgba_value(value: &Value, what: &str) -> Result<([u8; 4], bool), S
 
 /// A pose map: each bone is a quaternion `[x, y, z, w]`, or an object with
 /// optional `rotation` and `scale` `[x, y, z]`.
-fn render_pose(params: &Value) -> Result<Option<crate::rig::Pose>, String> {
+pub(super) fn render_pose(params: &Value) -> Result<Option<crate::rig::Pose>, String> {
     match params.get("pose") {
         None | Some(Value::Null) => Ok(None),
         Some(Value::Object(map)) => {

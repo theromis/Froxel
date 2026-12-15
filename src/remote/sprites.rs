@@ -32,12 +32,16 @@ fn row(item: &Value, at: usize) -> Result<Row, String> {
             looped,
         });
     }
+    if item.get("pose").is_some_and(Value::is_object) {
+        let pose = super::render_pose(item).map_err(fail)?.unwrap_or_default();
+        return Ok(Row::Pose(pose));
+    }
     match opt_str(item, "pose").map_err(fail)?.as_deref() {
         Some("current") => Ok(Row::Current),
         Some("rest") => Ok(Row::Rest),
         Some(other) => Err(fail(format!("pose must be current or rest, not {other}"))),
         None => Err(fail(
-            "a row is {\"pose\": \"current\"}, {\"pose\": \"rest\"}, or {\"clip\": name}".into(),
+            "a row is {\"pose\": \"current\"}, {\"pose\": \"rest\"}, {\"pose\": {bone: rotation}}, or {\"clip\": name}".into(),
         )),
     }
 }

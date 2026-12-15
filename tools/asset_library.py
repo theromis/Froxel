@@ -107,45 +107,29 @@ def review(binary, model, budget):
 
 
 def sprites(binary, model, folder, size, directions, poses, pitch):
-    """Use Froxel's orthographic scale to keep pixels per voxel consistent."""
+    """Froxel's export_sprites, the editor's Sprite Studio sheet: one fixed
+    orthographic scale and pivot for every frame, a row per pose. Writes
+    sprites.png and its Aseprite-style sprites.json, and views.png."""
     if not isinstance(poses, list) or not poses or not all(isinstance(p, dict) for p in poses):
         raise ValueError("poses must be a non-empty list of bone pose objects")
     if size * max(len(poses), directions) > 8192:
         raise ValueError("Atlas exceeds 8192 pixels per side. Reduce tile size or frame count.")
-    frames = []
-    with tempfile.TemporaryDirectory(dir=folder) as work:
-        for row, pose in enumerate(poses):
+    rows = [{"pose": pose} if pose else {"pose": "rest"} for pose in poses]
+    sheet = run(binary, model, "export_sprites", {
+        "path": str(folder / "sprites.png"), "directions": directions, "yaw": -90,
+        "pitch": pitch, "width": size, "height": size, "padding": 2, "rows": rows})
+    with Image.open(folder / "sprites.png") as atlas:
+        for row in range(len(poses)):
             for column in range(directions):
-                path = Path(work) / f"{row}-{column}.png"
-                yaw = -90 + column * 360 / directions
-                args = {"width": size, "height": size, "orthographic": True,
-                        "yaw": yaw, "pitch": pitch, "margin": 0.06,
-                        "background": "#00000000", "path": str(path)}
-                if pose:
-                    args["pose"] = pose
-                result = run(binary, model, "preview", args)
-                frames.append((path, result["pixelsPerVoxel"], yaw, column, row))
-        scale = min(frame[1] for frame in frames)
-        atlas = Image.new("RGBA", (size * directions, size * len(poses)))
-        meta = []
-        for path, ppv, yaw, column, row in frames:
-            side = max(1, round(size * scale / ppv))
-            with Image.open(path) as image:
-                tile = image.convert("RGBA").resize((side, side), Image.Resampling.LANCZOS)
-            box = tile.getchannel("A").getbbox()
-            if not box:
-                raise ValueError(f"Empty sprite at yaw {yaw}, row {row}")
-            x, y = column * size, row * size
-            atlas.paste(tile, (x + (size - side) // 2, y + size - box[3] - 2))
-            meta.append({"x": x, "y": y, "width": size, "height": size, "yaw": yaw,
-                         "pose": row, "pivot": [size // 2, size - 2]})
-        atlas.save(folder / "sprites.png")
+                box = atlas.crop((column * size, row * size, (column + 1) * size, (row + 1) * size))
+                if not box.getchannel("A").getbbox():
+                    raise ValueError(f"Empty sprite at direction {column}, row {row}")
         views = Image.new("RGBA", (size * 2, size * 2))
         for i in range(4):
             x = i * directions // 4 * size
             views.paste(atlas.crop((x, 0, x + size, size)), (i % 2 * size, i // 2 * size))
         views.save(folder / "views.png")
-    return {"image": "sprites.png", "pixelsPerVoxel": scale, "pitch": pitch, "frames": meta}
+    return sheet
 
 
 def write_json(path, value):
@@ -178,9 +162,8 @@ def build(args):
             recipe = read_recipe(stack) if stack else {}
             model = apply_stack(args.binary, None if generated else source, folder, recipe)
             report = review(args.binary, model, args.budget)
-            atlas = sprites(args.binary, model, folder, args.size, args.directions,
-                            recipe.get("poses", [{}]), args.pitch)
-            write_json(folder / "sprites.json", atlas)
+            sprites(args.binary, model, folder, args.size, args.directions,
+                    recipe.get("poses", [{}]), args.pitch)
             write_json(folder / "report.json", report)
             write_json(folder / "recipe.json", recipe)
             manifest.append({"name": Path(source.stem).stem if generated else source.stem, "folder": key, "category": source.parent.name,

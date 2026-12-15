@@ -38,14 +38,16 @@ sheet stays shown.
 **Export PNG and JSON…** writes `name.png` and `name.json` beside it. Both
 are written to temporary files first, so a failure leaves neither. MCP
 `export_sprites` (and `froxel run export_sprites`) writes the same pair from
-the same settings.
+the same settings. Its `rows` also take a pose map, `{"pose": {bone: [x, y,
+z, w]}}` as `preview` takes it, for a row in a pose the document does not
+hold; the offline library builder draws its catalogue sheets that way.
 
 The JSON follows Aseprite's array layout, which Godot and Unity sprite
 importers read:
 
 - `frames[]`: `frame` `{x, y, w, h}` in the sheet, `duration` in
   milliseconds (0 for a pose row), and Froxel's `row`, `direction`, `yaw`,
-  `source` (`current`, `rest` or the clip name), `step`, `time`, and `pivot`
+  `source` (`current`, `rest`, `pose`, or the clip name), `step`, `time`, and `pivot`
   (pixels from the frame's top-left corner).
 - `meta`: `image`, `size`, `cell`, `directions`, `rows`, `pixelsPerVoxel`,
   `pivot`, `pivotWorld`, and `frameTags`: one tag per row source and

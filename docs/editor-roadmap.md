@@ -173,13 +173,24 @@ tools/asset_library.py consistent where they measure the same property.
 
 ## 6. Architecture
 
-- [ ] **Start here.** Extract shared operations as features need them. Keep document
-  mutations, validation and Undo separate from rendering and GUI code.
-  Remove duplicate implementations across the editor, Rhai, CLI and MCP.
-- [ ] Add regression tests for the same operation through each supported
-  interface. Follow the MCP parity section in CLAUDE.md, including schemas,
-  help, documentation, examples and the Froxel skill. A visual node editor
-  remains a future idea outside this plan.
+- [x] Extracted shared operations as features needed them (2026-12-15).
+  The catalog's sprite sheets (`tools/asset_library.py`) were a second
+  implementation drawn frame by frame through `preview` and pasted in
+  Python; they now come from `export_sprites`, the Sprite Studio's code,
+  whose `rows` gained explicit pose maps (`{"pose": {bone: rotation}}`) for
+  the recipe's poses. Every tool already runs through one `remote::apply`
+  with one argument check (`ops::check_arguments`) for MCP, the control
+  port, `froxel run`, Rhai, and the panels' `op_call`; document mutation,
+  validation, and Undo (`Session::transaction`, the `Cells` journal) stay
+  in `state/` and `remote/`, apart from `panels/` and `gpu.rs`.
+- [x] Added a regression test that runs one operation through each
+  interface: `one_generate_builds_the_same_cells_through_every_interface`
+  (tests/ops.rs) builds the same tree through MCP, `froxel run`, Rhai,
+  and the Generator panel's call and compares cells. Rhai and MCP parity
+  per tool stays in tests/script.rs; the bridge in
+  tests/bridge_protocol.py and bridge_live.py; schemas, help, and docs in
+  `every_tool_is_described_wherever_the_parity_rule_asks`. A visual node
+  editor remains a future idea outside this plan.
 
 ## Verification
 

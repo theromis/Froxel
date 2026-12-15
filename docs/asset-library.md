@@ -170,8 +170,10 @@ Choose `--directions 4`, `8` (default) or `16`, `--pitch` in degrees and
 `--size` in pixels (64 to 1024, default 256). An atlas is at most 8192
 pixels on either side. Each row represents one explicit bone pose. Columns
 start at front (yaw -90 degrees) and turn by 360 divided by the column
-count. Each frame uses a common orthographic scale within pixel rounding.
-Frames align on their bottom visible pixel. The pivot in `sprites.json`
-is measured from the upper left of the tile. Bottom alignment removes
-vertical travel, so apply jump height in the game. There is no automatic
-clip sampling. The four-view sheet shows the first pose.
+count. The sheet is Froxel's `export_sprites`, the same as the editor's
+[Sprite Studio](sprites.md): every frame shares one orthographic scale and
+one pivot (the middle of the model's footprint on its lowest voxel), so
+nothing moves between frames but the model. `sprites.json` is the
+Aseprite-style frame list described there, with the pivot measured from the
+upper left of each frame. For clips, use the Sprite Studio or
+`export_sprites` `rows` with a clip. The four-view sheet shows the first pose.

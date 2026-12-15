@@ -41,13 +41,17 @@ class LibraryTest(unittest.TestCase):
             self.assertEqual((folder / "model.glb").read_bytes()[:4], b"glTF")
             info = json.loads((folder / "sprites.json").read_text())
             self.assertEqual(len(info["frames"]), 16)
+            self.assertEqual(info["meta"]["image"], "sprites.png")
             with Image.open(folder / "sprites.png") as image:
                 self.assertEqual(image.size, (16 * 96, 96))
                 for frame in info["frames"]:
-                    x = frame["x"]
+                    x = frame["frame"]["x"]
                     tile = image.crop((x, 0, x + 96, 96)).getchannel("A")
-                    self.assertEqual(tile.getbbox()[3], 94)
+                    box = tile.getbbox()
+                    # Inside the 2-pixel padding, on a clear background.
+                    self.assertTrue(box[0] >= 2 and box[1] >= 2 and box[2] <= 94 and box[3] <= 94, box)
                     self.assertEqual(tile.getpixel((0, 0)), 0)
+                    self.assertEqual(frame["pivot"], info["meta"]["pivot"])
 
     def test_source_kept_and_existing_output_refused(self):
         original = (ROOT / "examples/frog.vox").read_bytes()
