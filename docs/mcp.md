@@ -100,7 +100,7 @@ command line wins.
 froxel mcp --connect 127.0.0.1:7979
 ```
 
-`--connect` requires `HOST:PORT`. Without it, or with an unknown argument, the
+`--connect` takes `HOST:PORT`, or a bare `PORT` for `127.0.0.1:PORT`. Without it, or with an unknown argument, the
 process exits instead of falling back to a headless session. If nothing is
 listening, startup fails. The host must be a loopback address, since the
 token goes to whatever answers. On connecting, the server asks the window's

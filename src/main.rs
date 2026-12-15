@@ -837,7 +837,7 @@ fn parse_gui(args: &[String]) -> Result<GuiArgs, String> {
                     "\
 usage: froxel [--control PORT] [--bridge PORT] [file.vox]
        froxel bridge --input <file.vox> [--port PORT]
-       froxel mcp [--connect HOST:PORT] [--launch] [--watch]
+       froxel mcp [--connect HOST:PORT|PORT] [--launch] [--watch]
        froxel run <tool> [--input <file.vox>] [--object <index|name>] [--out <file.vox>]
                   [--args <args.json>] [--json '<arguments>'] [--<argument> <value> ...]
        froxel run --list

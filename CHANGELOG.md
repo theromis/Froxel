@@ -35,6 +35,7 @@
 
 ### Fixed
 
+- `froxel mcp --connect 7979` passed the argument check and then reported the window as not answering, since the probe needs a full address. A bare port now means `127.0.0.1:PORT`.
 - The library's favourite star drew as an empty box: the bundled fonts have no ☆ or ★. It is Phosphor's star now, highlighted on a favourite.
 - iPhone: the library, the Sprite Studio, and the recovery list began under the notch, so "Back to editor" sat behind it, above the clock. On a phone these full-screen pages now keep to the safe area.
 - Android: coming back to Froxel from the background closed it. The first frame back could lay the viewport out unbounded, and the editor asked the GPU for a 4294967295-pixel texture, which wgpu treats as fatal (seen on a moto g6). The viewport now skips a frame whose rect is not a finite area, and its GPU targets never exceed the device's texture limit.

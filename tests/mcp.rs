@@ -3688,3 +3688,13 @@ fn the_old_screenshot_names_still_run_screenshot() {
         assert_eq!(reply["result"]["isError"], true, "{name}: {reply}");
     }
 }
+
+#[test]
+fn connect_takes_an_address_or_a_bare_port() {
+    assert_eq!(connect_address("127.0.0.1:7979").unwrap(), "127.0.0.1:7979");
+    assert_eq!(connect_address("7979").unwrap(), "127.0.0.1:7979");
+    assert_eq!(connect_address("[::1]:7979").unwrap(), "[::1]:7979");
+    assert!(connect_address("localhost").is_err());
+    assert!(connect_address("127.0.0.1:x").is_err());
+    assert!(connect_address("99999").is_err());
+}

@@ -132,6 +132,21 @@ struct Options {
     resume: Option<std::path::PathBuf>,
 }
 
+/// The `--connect` address: `HOST:PORT`, or a bare `PORT` on this machine
+/// (`127.0.0.1:PORT`, where `froxel --control PORT` listens). A bare port
+/// used to pass the check and then fail the probe as "not answering".
+fn connect_address(arg: &str) -> Result<String, String> {
+    let addr = if arg.parse::<u16>().is_ok() {
+        format!("127.0.0.1:{arg}")
+    } else {
+        arg.to_string()
+    };
+    if addr.parse::<std::net::SocketAddr>().is_err() {
+        return Err(format!("--connect {arg} needs HOST:PORT or PORT"));
+    }
+    Ok(addr)
+}
+
 fn parse_args(args: &[String]) -> Result<Option<Options>, String> {
     let mut connect: Option<String> = None;
     let mut launch = false;
@@ -160,17 +175,8 @@ fn parse_args(args: &[String]) -> Result<Option<Options>, String> {
                 let addr = args
                     .get(i)
                     .filter(|s| !s.starts_with('-'))
-                    .cloned()
                     .ok_or_else(|| "--connect needs HOST:PORT".to_string())?;
-                if addr
-                    .rsplit(':')
-                    .next()
-                    .and_then(|p| p.parse::<u16>().ok())
-                    .is_none()
-                {
-                    return Err(format!("--connect {addr} needs HOST:PORT"));
-                }
-                connect = Some(addr);
+                connect = Some(connect_address(addr)?);
             }
             other => return Err(format!("unknown argument `{other}`")),
         }
@@ -689,7 +695,7 @@ fn num(value: &Value, key: &str) -> Result<f32, String> {
 fn print_help() {
     eprintln!(
         "\
-usage: froxel mcp [--connect HOST:PORT] [--launch] [--watch]
+usage: froxel mcp [--connect HOST:PORT|PORT] [--launch] [--watch]
 
 Model Context Protocol on stdin/stdout, one JSON-RPC message per line.
 Without --connect the session is in-process and has no window.
