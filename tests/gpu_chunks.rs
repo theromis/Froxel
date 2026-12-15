@@ -66,13 +66,13 @@ impl ChunkBenchmark {
     }
 }
 
-/// [`ChunkBenchmark`] over every object, as the viewport syncs each frame:
-/// only dirty chunks of any object are rebuilt.
+/// The viewport's chunk sync without a GPU: the same index and the same
+/// kept chunks (`KeptChunks`), holding quad counts for meshes, so the
+/// benchmark rebuilds exactly the chunks the viewport does.
 #[derive(Default)]
 pub(crate) struct SceneChunks {
     index: ChunkIndex,
-    previous: HashMap<(usize, (i32, i32, i32)), u64>,
-    quads: HashMap<(usize, (i32, i32, i32)), usize>,
+    kept: KeptChunks<usize>,
 }
 
 impl SceneChunks {
@@ -80,22 +80,15 @@ impl SceneChunks {
     /// the total quads.
     pub(crate) fn sync(&mut self, session: &Session) -> (f64, usize, usize) {
         let started = std::time::Instant::now();
-        let mut next = HashMap::new();
         let mut rebuilt = 0;
         for index in 0..session.objects.len() {
             let object = &session.objects[index];
             let (buckets, hashes) = self.index.update(session, index);
-            let before: HashMap<(i32, i32, i32), u64> = self
-                .previous
-                .iter()
-                .filter(|((i, _), _)| *i == index)
-                .map(|((_, k), h)| (*k, *h))
-                .collect();
             let base = motion_base(session, index);
-            for key in mesh::dirty_chunks(&before, &hashes) {
+            for key in self.kept.dirty(index, hashes) {
                 rebuilt += 1;
-                let Some(listed) = buckets.get(&key) else {
-                    self.quads.remove(&(index, key));
+                let (Some(listed), Some(&hash)) = (buckets.get(&key), hashes.get(&key)) else {
+                    self.kept.remove(index, key);
                     continue;
                 };
                 let built = mesh::mesh_listed(
@@ -105,18 +98,50 @@ impl SceneChunks {
                     |slot| session.color(slot),
                     |slot| session.motion_uv(slot),
                 );
-                self.quads.insert((index, key), built.indices.len() / 6);
+                let quads = built.indices.len() / 6;
+                self.kept
+                    .put(index, key, hash, (quads > 0).then_some(quads));
             }
-            next.extend(hashes.iter().map(|(k, h)| ((index, *k), *h)));
         }
-        self.quads.retain(|(i, _), _| *i < session.objects.len());
-        self.previous = next;
+        let count = session.objects.len();
+        self.kept.retain(|index| index < count);
+        self.index.retain(count);
         (
             started.elapsed().as_secs_f64(),
             rebuilt,
-            self.quads.values().sum(),
+            self.kept.meshes().sum(),
         )
     }
+
+    fn quads(&self) -> HashMap<(usize, (i32, i32, i32)), usize> {
+        self.kept
+            .built()
+            .into_iter()
+            .map(|(key, quads)| (key, quads.copied().unwrap_or(0)))
+            .collect()
+    }
+}
+
+/// A solid block's interior chunks have no faces. They are kept as built,
+/// so a sync after an edit far from them does not build them again.
+#[test]
+fn interior_chunks_without_faces_are_not_rebuilt() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let side = 4 * mesh::CHUNK;
+    session.objects[0].cells = (0..side * side * side)
+        .map(|i| ((i % side, i / side % side, i / (side * side)), 1u8))
+        .collect::<HashMap<_, _>>()
+        .into();
+    let mut kept = SceneChunks::default();
+    assert_eq!(kept.sync(&session).1, 64);
+    assert_eq!(
+        kept.sync(&session).1,
+        0,
+        "an unchanged model rebuilt chunks"
+    );
+    session.objects[0].cells.insert((0, 0, 0), 2);
+    assert_eq!(kept.sync(&session).1, 1);
 }
 
 #[test]
@@ -264,7 +289,7 @@ fn kept_chunk_meshes_match_a_fresh_build_after_edits_on_chunk_faces() {
         assert!(rebuilt <= 7, "step {step}: {rebuilt} chunks for one cell");
         let mut fresh = SceneChunks::default();
         fresh.sync(&session);
-        assert_eq!(kept.quads, fresh.quads, "step {step}, cell {cell:?}");
+        assert_eq!(kept.quads(), fresh.quads(), "step {step}, cell {cell:?}");
     }
     // One cell inside a chunk rebuilds that chunk alone.
     session.objects[0].cells.insert((c + 5, 5, 0), 3);

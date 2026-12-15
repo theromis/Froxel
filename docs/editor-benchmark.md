@@ -168,3 +168,12 @@ ms), which now also hashes each chunk's face layer. A randomised test edits
 cells on chunk faces, edges, and corners and compares the kept meshes with a
 fresh build after every edit (tests/gpu_chunks.rs); it fails when the face
 layer is left out of the hash.
+
+An audit the same day found the viewport differed from this benchmark:
+`gpu.rs` dropped a chunk whose mesh came out empty, so every interior chunk
+of a solid model (216 of the dense scene's 512) was built again on each
+sync. The viewport and the benchmark now keep chunks in one structure,
+`gpu::KeptChunks`, which holds empty meshes with their hash, and
+`interior_chunks_without_faces_are_not_rebuilt` checks it. The benchmark
+numbers above were measured on the corrected path and still hold (dense
+frame p50 2.5 ms).

@@ -48,7 +48,7 @@ pub struct SceneGpu {
     overlay_pipeline: wgpu::RenderPipeline,
     bind_group: wgpu::BindGroup,
     uniforms: wgpu::Buffer,
-    chunks: HashMap<(usize, i32, i32, i32), GpuMesh>,
+    chunks: KeptChunks<GpuMesh>,
     /// Each object's chunks and hashes, kept between syncs.
     index: ChunkIndex,
     /// Each object's strand boxes, keyed by object index.
@@ -131,7 +131,7 @@ impl SceneGpu {
             overlay_pipeline,
             bind_group,
             uniforms,
-            chunks: HashMap::new(),
+            chunks: KeptChunks::default(),
             index: ChunkIndex::default(),
             strands: HashMap::new(),
             handles: None,
@@ -275,15 +275,7 @@ impl SceneGpu {
             let bevel = session.view_bevel();
             let (buckets, next) = self.index.update(session, index);
             let base = motion_base(session, index);
-            let previous: HashMap<(i32, i32, i32), u64> = self
-                .chunks
-                .iter()
-                .filter_map(|((object_index, x, y, z), chunk)| {
-                    (*object_index == index).then_some(((*x, *y, *z), chunk.occupancy))
-                })
-                .collect();
-            for key in mesh::dirty_chunks(&previous, &next) {
-                let full = (index, key.0, key.1, key.2);
+            for key in self.chunks.dirty(index, next) {
                 match next.get(&key).copied() {
                     Some(hash) => {
                         let listed = buckets.get(&key).map(Vec::as_slice).unwrap_or(&[]);
@@ -313,22 +305,21 @@ impl SceneGpu {
                                 vert.normal = normal.normalize_or_zero().to_array();
                             }
                         }
-                        if built.is_empty() {
-                            self.chunks.remove(&full);
-                        } else if let Some(gpu) = upload(device, &built, hash) {
-                            self.chunks.insert(full, gpu);
-                        }
+                        // An empty mesh is kept as built too, so an interior
+                        // chunk is not built again on every sync.
+                        let gpu = if built.is_empty() {
+                            None
+                        } else {
+                            upload(device, &built, hash)
+                        };
+                        self.chunks.put(index, key, hash, gpu);
                     }
-                    None => {
-                        self.chunks.remove(&full);
-                    }
+                    None => self.chunks.remove(index, key),
                 }
             }
-            for key in next.keys() {
-                live.insert((index, key.0, key.1, key.2));
-            }
+            live.insert(index);
         }
-        self.chunks.retain(|key, _| live.contains(key));
+        self.chunks.retain(|index| live.contains(&index));
         self.index.retain(session.objects.len());
     }
 
@@ -339,7 +330,7 @@ impl SceneGpu {
                 continue;
             }
             let delta = session.skin_delta(index);
-            let base = mesh::motion_base(&object.cells);
+            let base = motion_base(session, index);
             let boxes = session.strand_boxes(index);
             let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
             let mut mix = |bits: u64| {
@@ -509,7 +500,7 @@ impl SceneGpu {
         });
         pass.set_pipeline(&self.pipeline);
         pass.set_bind_group(0, &self.bind_group, &[]);
-        for chunk in self.chunks.values() {
+        for chunk in self.chunks.meshes() {
             draw(&mut pass, chunk);
         }
         for strands in self.strands.values() {
@@ -537,6 +528,75 @@ impl SceneGpu {
             pass.set_pipeline(&self.overlay_pipeline);
             draw(&mut pass, handles);
         }
+    }
+}
+
+/// The chunks built for the viewport, per object, each with the hash it
+/// was built from and its mesh, `None` when it has no faces. A chunk whose
+/// hash is unchanged is not built again, empty or not.
+pub(crate) struct KeptChunks<T> {
+    objects: HashMap<usize, HashMap<ChunkKey, (u64, Option<T>)>>,
+}
+
+type ChunkKey = (i32, i32, i32);
+
+impl<T> Default for KeptChunks<T> {
+    fn default() -> Self {
+        Self {
+            objects: HashMap::new(),
+        }
+    }
+}
+
+impl<T> KeptChunks<T> {
+    /// The chunks of object `index` to build again for these hashes.
+    pub(crate) fn dirty(
+        &self,
+        index: usize,
+        next: &HashMap<(i32, i32, i32), u64>,
+    ) -> Vec<(i32, i32, i32)> {
+        let previous: HashMap<(i32, i32, i32), u64> = self
+            .objects
+            .get(&index)
+            .map(|kept| kept.iter().map(|(key, (hash, _))| (*key, *hash)).collect())
+            .unwrap_or_default();
+        mesh::dirty_chunks(&previous, next)
+    }
+
+    pub(crate) fn put(&mut self, index: usize, key: (i32, i32, i32), hash: u64, built: Option<T>) {
+        self.objects
+            .entry(index)
+            .or_default()
+            .insert(key, (hash, built));
+    }
+
+    pub(crate) fn remove(&mut self, index: usize, key: (i32, i32, i32)) {
+        if let Some(kept) = self.objects.get_mut(&index) {
+            kept.remove(&key);
+        }
+    }
+
+    /// Keep only the objects `keep` accepts.
+    pub(crate) fn retain(&mut self, keep: impl Fn(usize) -> bool) {
+        self.objects.retain(|index, _| keep(*index));
+    }
+
+    pub(crate) fn meshes(&self) -> impl Iterator<Item = &T> {
+        self.objects
+            .values()
+            .flat_map(|kept| kept.values())
+            .filter_map(|(_, built)| built.as_ref())
+    }
+
+    #[cfg(test)]
+    pub(crate) fn built(&self) -> HashMap<(usize, ChunkKey), Option<&T>> {
+        self.objects
+            .iter()
+            .flat_map(|(index, kept)| {
+                kept.iter()
+                    .map(move |(key, (_, built))| ((*index, *key), built.as_ref()))
+            })
+            .collect()
     }
 }
 

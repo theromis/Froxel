@@ -14,7 +14,9 @@ source exactly, and the order of the operations matters.
   (**Active** picks the active palette slot).
 - **Add Array** repeats the input **count** times in all, each copy
   **x y z** cells on from the one before (it starts one source width apart
-  on X). Where copies overlap, the earlier copy stays.
+  on X). Where copies overlap, the earlier copy stays. A stack that would
+  make more voxels than one full 256³ model (16,777,216) is refused, and
+  the object keeps its cells.
 - **Add Bevel** rounds outside edges and corners off: **size** passes of
   the Smooth filter that only removes (a voxel with at most 12 solid
   neighbours goes), so flat faces stay.

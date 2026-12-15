@@ -318,3 +318,37 @@ fn an_array_leaving_the_world_is_refused_and_rolled_back() {
         assert!(result.is_err(), "{op:?}");
     }
 }
+
+#[test]
+fn a_stack_past_one_full_model_of_cells_is_refused() {
+    let mut doc = Session::new();
+    let side = 128;
+    doc.objects[0].cells = (0..side * side * 8)
+        .map(|i| ((i % side, i / side % side, i / (side * side)), 1u8))
+        .collect::<HashMap<_, _>>()
+        .into();
+    let before = sorted(&doc.objects[0].cells);
+    doc.add_modifier_stack(0).unwrap();
+    // 131,072 cells, 64 copies 8 apart in z: 8.4M, under the limit.
+    let error = doc
+        .edit_modifiers(0, |stack| {
+            stack.modifiers.push(Modifier {
+                op: Op::Array {
+                    count: 64,
+                    offset: [0, 0, 8],
+                },
+                enabled: true,
+            });
+            stack.modifiers.push(Modifier {
+                op: Op::Array {
+                    count: 3,
+                    offset: [0, 0, 600],
+                },
+                enabled: true,
+            });
+            Ok(())
+        })
+        .unwrap_err();
+    assert!(error.contains("limit"), "{error}");
+    assert_eq!(sorted(&doc.objects[0].cells), before);
+}

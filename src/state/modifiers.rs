@@ -13,6 +13,17 @@ pub const AXES: [&str; 3] = ["X", "Y", "Z"];
 /// Most copies one Array makes.
 pub const MAX_ARRAY: u16 = 64;
 
+/// The most cells a stack may give: one full 256³ model. A modifier that
+/// would pass it is refused before it allocates, so an Array of a large
+/// model, or Arrays one after another, cannot exhaust memory.
+pub const MAX_STACK_CELLS: usize = 256 * 256 * 256;
+
+fn too_many(cells: usize) -> String {
+    format!(
+        "The modifiers would make {cells} voxels, over the limit of {MAX_STACK_CELLS} (one 256³ model)."
+    )
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Op {
     /// Add the mirror image across the plane perpendicular to `axis` at
@@ -122,6 +133,20 @@ impl Op {
                     return Ok(());
                 };
                 let at = at.unwrap_or(far + 1);
+                if cells.len().saturating_mul(2) > MAX_STACK_CELLS {
+                    // Copies may overlap the original; count exactly.
+                    let added = cells
+                        .keys()
+                        .filter(|c| {
+                            let mut p = [c.0, c.1, c.2];
+                            p[axis] = 2 * at - 1 - p[axis];
+                            !cells.contains_key(&(p[0], p[1], p[2]))
+                        })
+                        .count();
+                    if cells.len() + added > MAX_STACK_CELLS {
+                        return Err(too_many(cells.len() + added));
+                    }
+                }
                 let copies: Vec<(Cell, u8)> = cells
                     .iter()
                     .map(|(c, slot)| {
@@ -151,6 +176,11 @@ impl Op {
                             c.2 + offset[2] * k,
                         );
                         cells.entry(at).or_insert(slot);
+                    }
+                    // Copies may overlap, so the count is checked as it
+                    // grows: memory stays near the limit.
+                    if cells.len() > MAX_STACK_CELLS {
+                        return Err(too_many(cells.len()));
                     }
                 }
             }
@@ -229,6 +259,9 @@ impl Stack {
         for modifier in self.modifiers.iter().filter(|m| m.enabled) {
             modifier.op.check()?;
             modifier.op.apply(&mut cells)?;
+            if cells.len() > MAX_STACK_CELLS {
+                return Err(too_many(cells.len()));
+            }
         }
         let t = [translation.0, translation.1, translation.2];
         for c in cells.keys() {

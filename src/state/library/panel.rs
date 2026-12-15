@@ -282,7 +282,7 @@ impl Library {
                 let angle = self.angles.entry(i).or_default();
                 *angle = (*angle + 1) % 4;
                 self.images.remove(&i);
-                return Ok(());
+                Ok(())
             }
             Action::Customize(i) => {
                 use super::variation::{Template, Variation};
@@ -295,7 +295,7 @@ impl Library {
                     _ => return Err("This model has no parameters.".into()),
                 };
                 self.variation = Some(Variation::new(&asset.name, template));
-                return Ok(());
+                Ok(())
             }
             Action::Favorite(i) => {
                 let key = self.assets[i].key();
@@ -306,17 +306,17 @@ impl Library {
                     save_favorites(&root, &self.favorites)
                         .map_err(|e| format!("Could not save favorites: {e}"))?;
                 }
-                return Ok(());
+                Ok(())
             }
             Action::Open(i) => {
                 let asset = &self.assets[i];
                 let (name, bytes) = (asset.name.clone(), asset.source.bytes()?);
-                return self.deliver(session, mobile, name, bytes, true);
+                self.deliver(session, mobile, name, bytes, true)
             }
             Action::Insert(i) => {
                 let asset = &self.assets[i];
                 let (name, bytes) = (asset.name.clone(), asset.source.bytes()?);
-                return self.deliver(session, mobile, name, bytes, false);
+                self.deliver(session, mobile, name, bytes, false)
             }
         }
     }
@@ -634,8 +634,10 @@ mod tests {
 
     #[test]
     fn variation_view_fits_and_cancel_leaves_the_scene_alone() {
-        let mut library = Library::default();
-        library.assets = starters();
+        let mut library = Library {
+            assets: starters(),
+            ..Library::default()
+        };
         let lily = library
             .assets
             .iter()
@@ -701,8 +703,10 @@ mod tests {
 
     #[test]
     fn library_starters_render_and_fit_phone_and_desktop() {
-        let mut library = Library::default();
-        library.assets = starters();
+        let mut library = Library {
+            assets: starters(),
+            ..Library::default()
+        };
         let mut doc = Session::new();
         let before = doc.snapshot();
         let mut mobile = crate::mobile::MobileUi::default();
