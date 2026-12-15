@@ -83,16 +83,20 @@ commands or scripts supplied by that folder.
   stray. `asymmetry` mirrors across the middle of a chosen axis. Selecting
   a pocket picks its walls. Fixtures are built in tests/model_check.rs
   (hollow box, cup, bubbles, diagonal gap, sparse pair).
-- [ ] **Start here.** Offer preview and explicit application of repairs such as removing
-  tiny islands or filling a selected cavity. Show changed cell counts.
-  Preserve the original on cancellation or error and support one-step Undo.
+- [x] Repairs with preview (2026-12-15). A finding offers Remove stray
+  voxels (parts under 8 voxels, via `components` RemoveSmall), Keep largest
+  part and Fill pockets (majority wall slot). Preview picks the cells and
+  shows the count; Apply runs in `Session::transaction`, one undo step,
+  rolled back on error; Cancel and a stale scene leave the model as it was.
+  Limitation: the model check is editor-only, not an MCP or Rhai tool; the
+  same removals exist there as `components`.
 
 Reuse src/tools/components.rs and the edit panel. Keep the editor and
 tools/asset_library.py consistent where they measure the same property.
 
 ## 3. Non-destructive modifiers
 
-- [ ] Prototype a per-object stack with an immutable source, ordered
+- [ ] **Start here.** Prototype a per-object stack with an immutable source, ordered
   operations, enable switches and parameters. Start with Mirror and Recolor.
   Re-evaluate from the original on each change. Verify that disabling the
   stack restores the exact source and reordering changes the result.

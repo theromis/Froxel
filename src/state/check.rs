@@ -154,6 +154,126 @@ fn face_neighbours(c: Cell) -> [Cell; 6] {
     ]
 }
 
+/// A fix a finding offers. It is previewed first, then applied as one undo
+/// step.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Repair {
+    /// Remove parts under `DETAIL_CELLS` voxels, keeping separate details.
+    RemoveStray,
+    /// Remove every voxel outside the largest part.
+    KeepLargest,
+    /// Fill each pocket with the colour most of its walls have.
+    FillPockets,
+}
+
+impl Repair {
+    pub fn label(self) -> &'static str {
+        match self {
+            Repair::RemoveStray => "Remove stray voxels",
+            Repair::KeepLargest => "Keep largest part",
+            Repair::FillPockets => "Fill pockets",
+        }
+    }
+}
+
+/// A repair worked out but not applied: the cells it removes and fills.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Preview {
+    pub finding: usize,
+    pub repair: Repair,
+    pub remove: Vec<Cell>,
+    pub fill: Vec<(Cell, u8)>,
+}
+
+impl Preview {
+    pub fn text(&self) -> String {
+        match (self.remove.len(), self.fill.len()) {
+            (n, 0) => format!("{}: removes {n} voxels.", self.repair.label()),
+            (0, n) => format!("{}: fills {n} cells.", self.repair.label()),
+            (r, f) => format!("{}: removes {r} voxels, fills {f}.", self.repair.label()),
+        }
+    }
+}
+
+impl Finding {
+    /// The repairs this finding offers.
+    pub fn repairs(&self) -> Vec<Repair> {
+        match &self.kind {
+            Kind::Disconnected { parts, details, .. } => {
+                let mut list = Vec::new();
+                if parts - 1 > *details {
+                    list.push(Repair::RemoveStray);
+                }
+                if *details > 0 {
+                    list.push(Repair::KeepLargest);
+                }
+                list
+            }
+            Kind::Cavities { pockets, .. } if !pockets.is_empty() => vec![Repair::FillPockets],
+            _ => Vec::new(),
+        }
+    }
+
+    /// The cells `repair` would remove and fill in `cells`.
+    fn plan(
+        &self,
+        repair: Repair,
+        cells: &HashMap<Cell, u8>,
+    ) -> Result<(Vec<Cell>, Vec<(Cell, u8)>), String> {
+        use crate::tools::{components, ComponentOp, ComponentSpec};
+        if !self.repairs().contains(&repair) {
+            return Err(format!("{} does not apply here.", repair.label()));
+        }
+        match (&self.kind, repair) {
+            (Kind::Disconnected { stray, .. }, Repair::KeepLargest) => {
+                Ok((stray.clone(), Vec::new()))
+            }
+            (Kind::Disconnected { stray, .. }, Repair::RemoveStray) => {
+                let small = components(
+                    cells,
+                    &ComponentSpec {
+                        op: ComponentOp::RemoveSmall { min: DETAIL_CELLS },
+                        connectivity: 26,
+                        seed: None,
+                        anchor: None,
+                        reach: 0.,
+                        radius: None,
+                    },
+                )?;
+                // Never the largest part, even when it is small itself.
+                let outside: std::collections::HashSet<_> = stray.iter().collect();
+                let mut remove: Vec<Cell> = small
+                    .selected
+                    .into_iter()
+                    .filter(|c| outside.contains(c))
+                    .collect();
+                remove.sort_unstable();
+                Ok((remove, Vec::new()))
+            }
+            (Kind::Cavities { pockets, .. }, Repair::FillPockets) => {
+                let mut fill = Vec::new();
+                for pocket in pockets {
+                    let mut votes = [0usize; 256];
+                    for c in pocket {
+                        for n in face_neighbours(*c) {
+                            if let Some(&slot) = cells.get(&n) {
+                                votes[slot as usize] += 1;
+                            }
+                        }
+                    }
+                    let slot = (1..256)
+                        .max_by_key(|&s| (votes[s], std::cmp::Reverse(s)))
+                        .filter(|&s| votes[s] > 0)
+                        .ok_or("A pocket has no walls.")? as u8;
+                    fill.extend(pocket.iter().map(|c| (*c, slot)));
+                }
+                Ok((Vec::new(), fill))
+            }
+            _ => Err("Nothing to repair.".into()),
+        }
+    }
+}
+
 /// What the check looks for besides parts and cavities.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Options {
@@ -366,6 +486,8 @@ pub struct ModelCheck {
     pub findings: Option<Vec<Finding>>,
     /// What the next check looks for.
     pub options: Options,
+    /// A repair shown but not applied.
+    pub preview: Option<Preview>,
 }
 
 impl ModelCheck {
@@ -414,6 +536,7 @@ impl Session {
             seen,
             findings: None,
             options,
+            preview: None,
         };
         Ok(())
     }
@@ -441,6 +564,7 @@ impl Session {
         if self.model_check.stale(&self.objects) {
             return Err("The scene changed since the check. Check again.".into());
         }
+        self.model_check.preview = None;
         let finding = self
             .model_check
             .findings
@@ -484,6 +608,73 @@ impl Session {
             _ => finding.text(),
         };
         Ok(())
+    }
+}
+
+impl Session {
+    /// Work out `repair` for finding `index`, focus it and pick the cells
+    /// it removes (or the walls of the cells it fills). Nothing changes until
+    /// `apply_repair`.
+    pub fn preview_repair(&mut self, index: usize, repair: Repair) -> Result<Preview, String> {
+        self.focus_finding(index)?;
+        let finding = self.model_check.findings.as_ref().expect("focused")[index].clone();
+        let cells = &self.objects[finding.object].cells;
+        let (remove, fill) = finding.plan(repair, cells)?;
+        let preview = Preview {
+            finding: index,
+            repair,
+            remove,
+            fill,
+        };
+        if !preview.remove.is_empty() {
+            self.set_picked(preview.remove.iter().copied().collect());
+        }
+        self.status = format!("{} Apply to change the model, or Cancel.", preview.text());
+        self.model_check.preview = Some(preview.clone());
+        Ok(preview)
+    }
+
+    /// Apply the previewed repair as one undo step. Refused, and nothing
+    /// changes, once the scene differs from the check.
+    pub fn apply_repair(&mut self) -> Result<usize, String> {
+        let preview = self
+            .model_check
+            .preview
+            .take()
+            .ok_or("Preview a repair first.")?;
+        if self.model_check.stale(&self.objects) {
+            self.clear_picked();
+            return Err("The scene changed since the check. Check again.".into());
+        }
+        let object = self.model_check.findings.as_ref().expect("checked")[preview.finding].object;
+        self.transaction(|doc| {
+            let cells = &mut doc.objects[object].cells;
+            for c in &preview.remove {
+                cells.remove(c).ok_or("A cell to remove is gone.")?;
+            }
+            for (c, slot) in &preview.fill {
+                if cells.insert(*c, *slot).is_some() {
+                    return Err("A cell to fill is already solid.".into());
+                }
+            }
+            Ok(())
+        })?;
+        self.clear_picked();
+        self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+        let changed = preview.remove.len() + preview.fill.len();
+        self.status = format!(
+            "{} Done; Undo reverts it. Check again to update the findings.",
+            preview.text()
+        );
+        Ok(changed)
+    }
+
+    /// Drop the previewed repair and its highlight.
+    pub fn cancel_repair(&mut self) {
+        if self.model_check.preview.take().is_some() {
+            self.clear_picked();
+            self.status = "Repair cancelled; the model is unchanged.".into();
+        }
     }
 }
 

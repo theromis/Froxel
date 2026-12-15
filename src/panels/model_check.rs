@@ -7,7 +7,7 @@ use std::time::Duration;
 use egui::{RichText, Ui};
 
 use super::*;
-use crate::state::check::{AXES, CONTACT};
+use crate::state::check::{Repair, AXES, CONTACT};
 
 pub(super) fn check(ui: &mut Ui, session: &mut Session) {
     section(ui, "Model check");
@@ -66,12 +66,21 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
         ui.label("Each visible object is nonempty, connected and has no enclosed cavity.");
         return false;
     }
-    let mut chosen = None;
+    enum Act {
+        Focus(usize),
+        Preview(usize, Repair),
+        Apply,
+        Cancel,
+    }
+    let mut act = None;
+    let preview = session.model_check.preview.clone();
     for (index, finding) in list.iter().enumerate() {
         let text = finding.text();
         if stale {
             ui.add(egui::Label::new(RichText::new(text).color(DIM)).wrap());
-        } else if ui
+            continue;
+        }
+        if ui
             .add(
                 egui::Label::new(
                     RichText::new(text)
@@ -84,15 +93,54 @@ pub(crate) fn findings(ui: &mut Ui, session: &mut Session) -> bool {
             .on_hover_text("Select the object and pick the voxels this is about")
             .clicked()
         {
-            chosen = Some(index);
+            act = Some(Act::Focus(index));
+        }
+        match &preview {
+            Some(shown) if shown.finding == index => {
+                ui.label(RichText::new(shown.text()).small());
+                ui.horizontal_wrapped(|ui| {
+                    if ui
+                        .button("Apply")
+                        .on_hover_text("Change the model as previewed, as one undo step")
+                        .clicked()
+                    {
+                        act = Some(Act::Apply);
+                    }
+                    if ui.button("Cancel").clicked() {
+                        act = Some(Act::Cancel);
+                    }
+                });
+            }
+            _ => {
+                let repairs = finding.repairs();
+                if !repairs.is_empty() {
+                    ui.horizontal_wrapped(|ui| {
+                        for repair in repairs {
+                            if ui
+                                .small_button(repair.label())
+                                .on_hover_text("Preview the cells this changes before applying it")
+                                .clicked()
+                            {
+                                act = Some(Act::Preview(index, repair));
+                            }
+                        }
+                    });
+                }
+            }
         }
     }
-    if let Some(index) = chosen {
-        if let Err(error) = session.focus_finding(index) {
-            session.status = error;
-            return false;
+    let result = match act {
+        None => return false,
+        Some(Act::Focus(index)) => session.focus_finding(index).map(|()| true),
+        Some(Act::Preview(index, repair)) => session.preview_repair(index, repair).map(|_| true),
+        Some(Act::Apply) => session.apply_repair().map(|_| false),
+        Some(Act::Cancel) => {
+            session.cancel_repair();
+            Ok(false)
         }
-        return true;
-    }
-    false
+    };
+    result.unwrap_or_else(|error| {
+        session.status = error;
+        false
+    })
 }

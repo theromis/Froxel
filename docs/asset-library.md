@@ -49,7 +49,12 @@ Python, a catalog build or a browser.
   middle of that axis and mirrored pairs of different colours. Select a finding to select its object in Model mode,
   pick the voxels it is about (outside the largest part, around a pocket,
   without a mirror), the same highlight as **Marquee**, and frame them; Delete then removes them as one undo step.
-  The palette and the document stay unchanged. Any edit, rename, show or
+  The palette and the document stay unchanged. Under a finding,
+  **Remove stray voxels** (parts under 8 voxels), **Keep largest part** and
+  **Fill pockets** (each pocket in the colour most of its walls have)
+  preview first: the cells to remove are picked and the count is shown.
+  **Apply** changes the model as one undo step; **Cancel** leaves it as it
+  was, and a repair is refused once the scene changed since the check. Any edit, rename, show or
   hide makes the findings stale until the next check; Undo back to the
   checked state makes them current again.
 - **Add current** writes a separate VOX snapshot under **My models**.

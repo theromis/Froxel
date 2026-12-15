@@ -244,3 +244,105 @@ fn sparse_objects_are_refused_instead_of_filling_memory() {
     let line = HashMap::from([((-1000, 0, 0), 1), ((1000, 0, 0), 1)]);
     assert!(cavities(&line).is_ok());
 }
+
+fn checked(cells: HashMap<Cell, u8>) -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].cells = cells.into();
+    doc.start_model_check().unwrap();
+    wait(&mut doc);
+    doc
+}
+
+fn islands() -> HashMap<Cell, u8> {
+    let mut cells = block((0, 0, 0), 3, false);
+    cells.extend(block((10, 0, 0), 2, false));
+    cells.insert((20, 0, 0), 2);
+    cells.insert((22, 0, 0), 2);
+    cells
+}
+
+#[test]
+fn removing_stray_voxels_keeps_details_and_is_one_undo_step() {
+    let mut doc = checked(islands());
+    let finding = &doc.model_check.findings.as_ref().unwrap()[0];
+    assert_eq!(
+        finding.repairs(),
+        [Repair::RemoveStray, Repair::KeepLargest]
+    );
+    let before = doc.objects[0].cells.clone();
+    let undo = doc.can_undo();
+    let preview = doc.preview_repair(0, Repair::RemoveStray).unwrap();
+    assert_eq!(preview.remove, [(20, 0, 0), (22, 0, 0)]);
+    assert_eq!(preview.text(), "Remove stray voxels: removes 2 voxels.");
+    // A preview only picks.
+    assert!(doc.objects[0].cells == before && doc.can_undo() == undo);
+    assert_eq!(doc.picked.len(), 2);
+    assert_eq!(doc.apply_repair().unwrap(), 2);
+    assert_eq!(doc.objects[0].cells.len(), before.len() - 2);
+    assert!(doc.objects[0].cells.contains_key(&(10, 0, 0)));
+    assert!(doc.picked.is_empty() && doc.model_check.stale(&doc.objects));
+    doc.undo();
+    assert!(doc.objects[0].cells == before);
+    // Undo makes the check current again, so Keep largest previews at once.
+    let all = doc.preview_repair(0, Repair::KeepLargest).unwrap();
+    assert_eq!(all.remove.len(), 10);
+}
+
+#[test]
+fn filling_pockets_uses_the_wall_colour_and_clears_the_cavity() {
+    let mut cells = block((0, 0, 0), 5, false);
+    cells.remove(&(2, 2, 2));
+    for n in [(1, 2, 2), (3, 2, 2), (2, 1, 2), (2, 3, 2)] {
+        cells.insert(n, 7);
+    }
+    let mut doc = checked(cells.clone());
+    let index = doc
+        .model_check
+        .findings
+        .as_ref()
+        .unwrap()
+        .iter()
+        .position(|f| f.repairs() == [Repair::FillPockets])
+        .unwrap();
+    let preview = doc.preview_repair(index, Repair::FillPockets).unwrap();
+    assert_eq!(preview.fill, [((2, 2, 2), 7)]);
+    assert_eq!(preview.text(), "Fill pockets: fills 1 cells.");
+    assert!(doc.picked.len() == 6 && doc.objects[0].cells == cells);
+    doc.apply_repair().unwrap();
+    assert_eq!(doc.objects[0].cells.get(&(2, 2, 2)), Some(&7));
+    doc.start_model_check().unwrap();
+    wait(&mut doc);
+    assert_eq!(doc.model_check.findings, Some(Vec::new()));
+    doc.undo();
+    assert!(doc.objects[0].cells == cells);
+}
+
+#[test]
+fn cancel_stale_scenes_and_failures_leave_the_model_alone() {
+    let mut doc = checked(islands());
+    let original = doc.objects[0].cells.clone();
+    doc.preview_repair(0, Repair::KeepLargest).unwrap();
+    doc.cancel_repair();
+    assert!(doc.model_check.preview.is_none() && doc.picked.is_empty());
+    assert!(doc.apply_repair().is_err());
+    assert!(doc.objects[0].cells == original);
+    assert!(doc.preview_repair(0, Repair::FillPockets).is_err());
+
+    // An edit after the preview refuses the repair.
+    doc.preview_repair(0, Repair::RemoveStray).unwrap();
+    doc.begin_edit();
+    doc.objects[0].cells.insert((30, 0, 0), 1);
+    doc.end_edit();
+    let edited = doc.objects[0].cells.clone();
+    assert!(doc.apply_repair().unwrap_err().contains("Check again"));
+    assert!(doc.objects[0].cells == edited);
+
+    // A repair that fails halfway is rolled back with no undo step.
+    let mut doc = checked(islands());
+    let mut preview = doc.preview_repair(0, Repair::RemoveStray).unwrap();
+    preview.fill = vec![((0, 0, 0), 3)];
+    doc.model_check.preview = Some(preview);
+    let undo = doc.can_undo();
+    assert!(doc.apply_repair().unwrap_err().contains("already solid"));
+    assert!(doc.objects[0].cells == original && doc.can_undo() == undo);
+}
