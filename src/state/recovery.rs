@@ -39,6 +39,26 @@ impl CopyFile {
     }
 }
 
+/// Lock `file` for this editor, or fail at once if another process holds
+/// it. Android's standard library has no file locks ("try_lock() not
+/// supported"), so there `flock` is called directly: the lock std takes on
+/// the other Unix systems, released when the file closes.
+fn lock(file: &File) -> io::Result<()> {
+    #[cfg(target_os = "android")]
+    {
+        use std::os::fd::AsRawFd;
+        if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
+            Ok(())
+        } else {
+            Err(io::Error::last_os_error())
+        }
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        file.try_lock().map_err(io::Error::from)
+    }
+}
+
 fn available(root: &Path) -> Vec<CopyFile> {
     let mut files = Vec::new();
     for entry in fs::read_dir(root).into_iter().flatten().flatten() {
@@ -52,7 +72,7 @@ fn available(root: &Path) -> Vec<CopyFile> {
             continue;
         }
         if let Ok(file) = File::options().read(true).write(true).open(&path) {
-            if file.try_lock().is_ok() {
+            if lock(&file).is_ok() {
                 files.push(CopyFile { path, file });
             }
         }
@@ -81,7 +101,7 @@ fn matches_last(mut file: File, bytes: &[u8]) -> io::Result<bool> {
 fn stage(root: &Path, bytes: &[u8]) -> io::Result<NamedTempFile> {
     fs::create_dir_all(root)?;
     let mut file = NamedTempFile::new_in(root)?;
-    file.as_file().try_lock()?;
+    lock(file.as_file())?;
     file.write_all(bytes)?;
     file.as_file().sync_all()?;
     Ok(file)
