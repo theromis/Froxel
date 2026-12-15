@@ -49,9 +49,13 @@ a store submission, a release or a push.
   reopening a saved variation and the seed range. Limitation: a file is
   marked parametric by its `MVSC` chunk without parsing it; a false match
   only shows an error when customized.
-- [ ] **Start here.** Expand the collection with editable trees, rocks and buildings.
-  Confirm deterministic geometry for fixed settings and useful differences
-  between seeds. Keep existing VOX files and starter names working.
+- [x] Collection of trees, rocks and buildings (2026-12-14). The bundled
+  Clustered Tree, Faceted Boulder, Gabled Cottage and Plank Dock example
+  scripts are now parametric starters; existing starter names and VOX files
+  are unchanged. A test reruns each with fixed settings and checks that
+  another seed (width for the seedless cottage) changes over 5% of cells.
+  It found that solid `voxelize` coloured inside cells in hash order;
+  fixed in src/import/mod.rs with a regression test in tests/import.rs.
 
 Entry points are src/state/library/mod.rs, src/state/library/panel.rs,
 src/script.rs and [the scripting guide](scripting.md). Use Rhai for logic,
@@ -61,7 +65,7 @@ commands or scripts supplied by that folder.
 
 ## 2. Model quality
 
-- [ ] Make each finding selectable. Focus the affected object and highlight
+- [ ] **Start here.** Make each finding selectable. Focus the affected object and highlight
   isolated cells without changing its palette. Explain 26-neighbour contact.
   Invalidate results when the scene changes. Cover hidden and empty objects.
 - [ ] Detect enclosed cavities and optionally compare symmetry on a chosen

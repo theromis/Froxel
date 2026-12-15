@@ -9,6 +9,11 @@
 - Preview Lily Pad and Hollow Log variations in the Model Library: change their parameters, reset them, then open or insert the result.
 - Draw a random seed, save a variation to My models as a reusable template, mark favorites, and filter the Model Library by favorites or parametric models.
 - Check the current scene for empty objects and disconnected parts in the background.
+- Clustered Tree, Faceted Boulder, Gabled Cottage and Plank Dock join the Model Library as editable Rhai templates.
+
+### Fixed
+
+- A solid `import_mesh` or Rhai `voxelize` gave inside cells the same colour on every run only by chance: a cell as near to two shell colours took either. The choice now follows cell order.
 
 ## 0.6.0 – 2026-12-14
 

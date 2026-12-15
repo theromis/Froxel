@@ -547,3 +547,26 @@ fn a_gltf_accessor_with_an_enormous_count_is_refused_before_allocating() {
     std::fs::remove_file(&path).ok();
     assert!(err.contains("rows"), "{err}");
 }
+
+#[test]
+fn inside_colours_are_the_same_on_every_run() {
+    // Inside cells take the nearest shell colour; where two colours are as
+    // near, the choice must not follow hash order. The faceted boulder's
+    // shaded rings put many inside cells between two colours.
+    let script = include_str!("fixtures/examples/faceted_boulder.rhai");
+    let text = script.split("weather(").next().unwrap();
+    let run = || {
+        let mut doc = crate::state::Session::new();
+        doc.replace_empty();
+        doc.set_script(0, text).unwrap();
+        doc.regenerate_script(0).unwrap();
+        let mut cells: Vec<_> = doc.objects[0].cells.iter().map(|(c, s)| (*c, *s)).collect();
+        cells.sort();
+        cells
+    };
+    let first = run();
+    assert!(first.len() > 1000);
+    for _ in 0..4 {
+        assert!(run() == first);
+    }
+}

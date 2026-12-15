@@ -10,7 +10,9 @@ Python, a catalog build or a browser.
 
 - Click a preview to turn it 90 degrees. The editor renders visible cards
   in the background. Search matches all words across names and categories.
-- Search for **Rhai** or **Parametric** to find **Lily Pad** and **Hollow Log**.
+- Search for **Rhai** or **Parametric**, or tick **Parametric**, to find the
+  scripted starters: **Lily Pad**, **Hollow Log**, **Clustered Tree**,
+  **Faceted Boulder**, **Gabled Cottage** and **Plank Dock**.
   Choose **Customize parameters** to preview a variation before using it:
   the Script panel's sliders change the radius, seed and the other declared
   parameters, and the preview regenerates in the background once a change

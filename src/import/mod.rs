@@ -806,8 +806,12 @@ fn voxelize_within(
     let shell_count = colors.len();
     if !inside.is_empty() {
         // Inside cells take the colour of the nearest shell cell.
+        // The flood starts from the shell in cell order, so a cell as near
+        // to two shell colours takes the same one on every run.
         let pending: std::collections::HashSet<Cell> = inside.iter().copied().collect();
-        let mut queue: VecDeque<Cell> = shell.keys().copied().collect();
+        let mut start: Vec<Cell> = shell.keys().copied().collect();
+        start.sort_unstable();
+        let mut queue: VecDeque<Cell> = start.into();
         while let Some(cell) = queue.pop_front() {
             let rgb = colors[&cell];
             for (dx, dy, dz) in [
@@ -825,7 +829,10 @@ fn voxelize_within(
                 }
             }
         }
-        let fallback = colors.values().next().copied().unwrap_or([255; 3]);
+        let fallback = colors
+            .iter()
+            .min_by_key(|(cell, _)| **cell)
+            .map_or([255; 3], |(_, rgb)| *rgb);
         for cell in inside {
             colors.entry(cell).or_insert(fallback);
         }

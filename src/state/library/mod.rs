@@ -124,6 +124,22 @@ fn starters() -> Vec<Asset> {
             "Hollow Log",
             include_str!("../../../tests/fixtures/examples/hollow_log.rhai"),
         ),
+        scripted(
+            "Clustered Tree",
+            include_str!("../../../tests/fixtures/examples/clustered_tree.rhai"),
+        ),
+        scripted(
+            "Faceted Boulder",
+            include_str!("../../../tests/fixtures/examples/faceted_boulder.rhai"),
+        ),
+        scripted(
+            "Gabled Cottage",
+            include_str!("../../../tests/fixtures/examples/gabled_cottage.rhai"),
+        ),
+        scripted(
+            "Plank Dock",
+            include_str!("../../../tests/fixtures/examples/plank_dock.rhai"),
+        ),
     ]
 }
 
@@ -428,8 +444,8 @@ mod tests {
             .iter()
             .filter(|asset| asset.matches("rhai", Filter::default(), false))
             .collect();
-        assert_eq!(templates.len(), 2);
-        for asset in templates {
+        assert_eq!(templates.len(), 6);
+        for asset in templates.into_iter().take(2) {
             let mut doc = Session::new();
             doc.open_library_copy(&asset.name, &asset.source.bytes().unwrap())
                 .unwrap();
@@ -628,5 +644,78 @@ mod tests {
         .clear();
         assert_eq!(again.visible(favorites), ["Frog"]);
         assert!(again.find_opt("Gone").is_none());
+    }
+
+    /// Cells of a starter script run with its defaults and the given values.
+    fn starter_cells(name: &str, values: &[(&str, i32)]) -> Vec<((i32, i32, i32), u8)> {
+        let Source::Script(_, text) = starters()
+            .into_iter()
+            .find(|a| a.name == name)
+            .unwrap()
+            .source
+        else {
+            panic!("{name} is not scripted")
+        };
+        let mut doc = Session::new();
+        doc.replace_empty();
+        doc.set_script(0, text).unwrap();
+        for (param, value) in values {
+            assert!(
+                doc.objects[0]
+                    .script
+                    .params
+                    .iter()
+                    .any(|p| p.name == *param),
+                "{name}: {param}"
+            );
+            doc.write_script_int(0, param, *value);
+        }
+        doc.regenerate_script(0).unwrap();
+        let mut cells: Vec<_> = doc
+            .objects
+            .iter()
+            .flat_map(|o| {
+                let t = o.translation;
+                o.cells
+                    .iter()
+                    .map(move |(c, s)| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s))
+            })
+            .collect();
+        cells.sort();
+        cells
+    }
+
+    #[test]
+    fn collection_starters_are_deterministic_and_vary_usefully() {
+        // Trees, rocks and buildings: the same settings give the same cells,
+        // and another seed (or size, for the seedless cottage) changes a
+        // real share of them.
+        for (name, change) in [
+            ("Clustered Tree", ("seed", 11)),
+            ("Faceted Boulder", ("seed", 11)),
+            ("Plank Dock", ("seed", 11)),
+            ("Gabled Cottage", ("width", 23)),
+        ] {
+            let first = starter_cells(name, &[]);
+            assert!(first.len() > 100, "{name}: {} cells", first.len());
+            assert_eq!(
+                first,
+                starter_cells(name, &[]),
+                "{name} is not deterministic"
+            );
+            let other = starter_cells(name, &[change]);
+            let a: std::collections::HashSet<_> = first.iter().collect();
+            let b: std::collections::HashSet<_> = other.iter().collect();
+            let changed = a.symmetric_difference(&b).count();
+            assert!(
+                changed * 20 > first.len(),
+                "{name}: only {changed} of {} cells change",
+                first.len()
+            );
+        }
+        let names: Vec<_> = starters().into_iter().map(|a| a.name).collect();
+        for kept in ["Frog", "Alpine", "Porcini", "Lily Pad", "Hollow Log"] {
+            assert!(names.iter().any(|n| n == kept), "{kept}");
+        }
     }
 }
