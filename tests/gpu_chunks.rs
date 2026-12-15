@@ -91,7 +91,7 @@ impl SceneChunks {
                 .filter(|((i, _), _)| *i == index)
                 .map(|((_, k), h)| (*k, *h))
                 .collect();
-            let base = mesh::motion_base(&object.cells);
+            let base = motion_base(session, index);
             for key in mesh::dirty_chunks(&before, &hashes) {
                 rebuilt += 1;
                 let Some(listed) = buckets.get(&key) else {
@@ -217,4 +217,56 @@ fn an_edit_rehashes_only_its_chunk() {
         .map(|(key, _)| *key)
         .collect();
     assert_eq!(changed, vec![(0, 0, 0)]);
+}
+
+/// Edits on and next to chunk faces, edges, and corners: after each, the
+/// kept chunk meshes are the ones a sync from nothing builds, though only
+/// chunks whose hash changed were rebuilt.
+#[test]
+fn kept_chunk_meshes_match_a_fresh_build_after_edits_on_chunk_faces() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let c = mesh::CHUNK;
+    session.objects[0].cells = (0..3 * c)
+        .flat_map(|x| (0..2 * c).map(move |y| ((x, y, 0), 1u8)))
+        .collect::<HashMap<_, _>>()
+        .into();
+    let mut kept = SceneChunks::default();
+    kept.sync(&session);
+    let mut seed = 12345u64;
+    let mut next = |n: i32| {
+        seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        ((seed >> 33) % n as u64) as i32
+    };
+    let near = [c - 2, c - 1, c, c + 1, 2 * c - 1, 2 * c];
+    for step in 0..500 {
+        let cell = (
+            near[next(6) as usize],
+            near[next(6) as usize] % (2 * c),
+            next(3) - 1,
+        );
+        session
+            .transaction(|doc| {
+                if next(3) == 0 {
+                    doc.objects[0].cells.remove(&cell);
+                } else {
+                    doc.objects[0].cells.insert(cell, 1 + next(3) as u8);
+                }
+                Ok(())
+            })
+            .unwrap();
+        if step % 50 == 49 {
+            session.undo();
+        }
+        let (_, rebuilt, _) = kept.sync(&session);
+        assert!(rebuilt <= 7, "step {step}: {rebuilt} chunks for one cell");
+        let mut fresh = SceneChunks::default();
+        fresh.sync(&session);
+        assert_eq!(kept.quads, fresh.quads, "step {step}, cell {cell:?}");
+    }
+    // One cell inside a chunk rebuilds that chunk alone.
+    session.objects[0].cells.insert((c + 5, 5, 0), 3);
+    assert_eq!(kept.sync(&session).1, 1);
 }

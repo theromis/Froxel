@@ -139,3 +139,32 @@ change through the map, a palette edit, a move, and a log overflow, with
 and without bevel (tests/gpu_chunks.rs), and full mesh quads match the
 earlier table. Variance between the two tables' unchanged columns (save,
 load, preview) is run-to-run noise of about 10%.
+
+### Rebuilding only chunks whose inputs changed, 2026-12-15
+
+A split of the dense frame showed the chunk sync, not the copy on the first
+write after a checkpoint, was most of the 11.6 ms: every edit rebuilt its
+chunk and all six neighbours, and the benchmark helper also found the motion
+base by reading every cell. Each chunk hash now covers the layer of cells
+just past its six faces (bevelled, the ring with edges and corners, as
+before), so `mesh::dirty_chunks` rebuilds only chunks whose hash changed;
+an edit inside a chunk rebuilds that chunk alone. The motion base is read
+only when a palette slot moves (`gpu::motion_base`), in the viewport and the
+benchmark alike.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Quads | Preview 512² | Frame p50 | Frame p95 | Frame max | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| dense | 2,097,152 | 1 | 97.88 | 210 | 448 | 98,304 | 865 | 2.61 | 3.14 | 84.30 | 0.52 | 0.51 | 522 |
+| sparse | 250,000 | 1 | 10.35 | 23.70 | 103 | 1,454,904 | 722 | 0.52 | 0.62 | 54.24 | 0.26 | 0.26 | 531 |
+| objects | 262,144 | 512 | 5.08 | 22.36 | 37.66 | 196,608 | 174 | 0.84 | 0.85 | 0.87 | 0.75 | 0.74 | 134 |
+| stroke | 65,536 | 1 | 2.27 | 5.81 | 13.89 | 132,096 | 77.97 | 1.35 | 2.20 | 55.04 | 6.42 | 165 | 136 |
+
+The stroke takes 3,159 ms (from 5,752). Of a dense frame's 2.6 ms, about
+1.9 ms is the copy of the shared 2M-cell map on the first write after a
+checkpoint; avoiding it would mean the undo checkpoint not holding the map,
+a change to history and restore not worth 2 ms here. The price is the first
+sync of a model (frame max, and full mesh in the sparse scene, 63 to 103
+ms), which now also hashes each chunk's face layer. A randomised test edits
+cells on chunk faces, edges, and corners and compares the kept meshes with a
+fresh build after every edit (tests/gpu_chunks.rs); it fails when the face
+layer is left out of the hash.

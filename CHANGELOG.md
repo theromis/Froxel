@@ -20,7 +20,7 @@
 
 ### Changed
 
-- Edits in large models redraw faster: the viewport rehashes only the chunks an edit touched (a one-cell edit in a 2M-cell model went from 55 ms to 12 ms per frame).
+- Edits in large models redraw faster: the viewport rehashes and rebuilds only the chunks an edit changed, not their neighbours (a one-cell edit in a 2M-cell model went from 55 ms to 2.6 ms per frame).
 - The offline library builder draws its sprite sheets with `export_sprites`, so they share the Sprite Studio's fixed scale and pivot and its Aseprite-style `sprites.json`.
 - `export_sprites` rows take an explicit pose map, `{"pose": {bone: [x, y, z, w]}}`.
 

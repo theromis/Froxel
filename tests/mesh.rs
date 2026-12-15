@@ -53,16 +53,12 @@ fn negative_coordinates_stay_in_their_own_chunk() {
 }
 
 #[test]
-fn a_changed_chunk_dirties_its_neighbors() {
-    let mut prev = HashMap::new();
-    prev.insert((0, 0, 0), 1);
-    let mut next = HashMap::new();
-    next.insert((0, 0, 0), 2);
-    let dirty = dirty_chunks(&prev, &next);
-    assert!(dirty.contains(&(0, 0, 0)));
-    assert!(dirty.contains(&(1, 0, 0)));
-    assert!(dirty.contains(&(-1, 0, 0)));
-    assert_eq!(dirty.len(), 7);
+fn only_changed_appeared_and_gone_chunks_are_dirty() {
+    let prev = HashMap::from([((0, 0, 0), 1), ((1, 0, 0), 5), ((2, 0, 0), 7)]);
+    let next = HashMap::from([((0, 0, 0), 2), ((1, 0, 0), 5), ((3, 0, 0), 9)]);
+    let mut dirty = dirty_chunks(&prev, &next);
+    dirty.sort();
+    assert_eq!(dirty, vec![(0, 0, 0), (2, 0, 0), (3, 0, 0)]);
 }
 
 #[test]

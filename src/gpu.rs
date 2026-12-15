@@ -274,11 +274,7 @@ impl SceneGpu {
             let delta = session.skin_delta(index);
             let bevel = session.view_bevel();
             let (buckets, next) = self.index.update(session, index);
-            let base = if (1..=255u8).any(|slot| session.motion_uv(slot) != [0.0, 0.0]) {
-                mesh::motion_base(&object.cells)
-            } else {
-                0
-            };
+            let base = motion_base(session, index);
             let previous: HashMap<(i32, i32, i32), u64> = self
                 .chunks
                 .iter()
@@ -554,6 +550,16 @@ struct ObjectFrame {
     bevel: Option<crate::bevel::Bevel>,
 }
 
+/// The height motion is measured from: the object's lowest cell, found
+/// only when some palette slot moves, since finding it reads every cell.
+pub(crate) fn motion_base(session: &Session, index: usize) -> i32 {
+    if (1..=255u8).any(|slot| session.motion_uv(slot) != [0.0, 0.0]) {
+        mesh::motion_base(&session.objects[index].cells)
+    } else {
+        0
+    }
+}
+
 fn fold(hash: u64, value: u64) -> u64 {
     hash.wrapping_mul(0x9E37_79B1).wrapping_add(value)
 }
@@ -638,10 +644,14 @@ fn chunk_hash(
             }
         }
     }
-    if frame.bevel.is_some() {
-        // A bevelled chunk reads its neighbours' cells too.
-        hash = fold(hash, mesh::occupancy_hash(&neighbourhood(cells, key)));
-    }
+    // The mesh reads the cells past its faces too: one layer when it only
+    // hides faces, the whole ring with edges and corners when bevelled.
+    let outside = if frame.bevel.is_some() {
+        neighbourhood(cells, key)
+    } else {
+        face_layer(cells, key)
+    };
+    hash = fold(hash, mesh::occupancy_hash(&outside));
     fold(hash, frame.hash)
 }
 
@@ -700,7 +710,12 @@ impl ChunkIndex {
                             }
                         }
                     } else {
+                        // Its own chunk, and a neighbour across a face it
+                        // lies on, whose face layer it is part of.
                         keys.insert(mesh::chunk_key(cell));
+                        for (dx, dy, dz) in mesh::OFFSETS {
+                            keys.insert(mesh::chunk_key((cell.0 + dx, cell.1 + dy, cell.2 + dz)));
+                        }
                     }
                 }
                 for key in keys {
@@ -782,6 +797,39 @@ fn chunk_hashes(session: &Session, index: usize) -> (ChunkCells, HashMap<(i32, i
     let mut fresh = ChunkIndex::default();
     let (buckets, hashes) = fresh.update(session, index);
     (buckets.clone(), hashes.clone())
+}
+
+/// The cells just past a chunk's six faces, which decide whether its
+/// boundary faces are hidden. Edges and corners are not read.
+fn face_layer(
+    cells: &HashMap<crate::state::Cell, u8>,
+    key: (i32, i32, i32),
+) -> Vec<(crate::state::Cell, [u8; 3])> {
+    let lo = [
+        key.0 * mesh::CHUNK,
+        key.1 * mesh::CHUNK,
+        key.2 * mesh::CHUNK,
+    ];
+    let mut layer = Vec::new();
+    for axis in 0..3 {
+        let (u, v) = ((axis + 1) % 3, (axis + 2) % 3);
+        for side in [lo[axis] - 1, lo[axis] + mesh::CHUNK] {
+            for a in lo[u]..lo[u] + mesh::CHUNK {
+                for b in lo[v]..lo[v] + mesh::CHUNK {
+                    let mut cell = [0; 3];
+                    cell[axis] = side;
+                    cell[u] = a;
+                    cell[v] = b;
+                    let cell = (cell[0], cell[1], cell[2]);
+                    // Occupancy only: a neighbour's colour does not show.
+                    if cells.contains_key(&cell) {
+                        layer.push((cell, [0, 0, 0]));
+                    }
+                }
+            }
+        }
+    }
+    layer
 }
 
 /// The cells one cell around a chunk outside it, whose changes reshape its

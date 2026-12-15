@@ -168,8 +168,11 @@ tools/asset_library.py consistent where they measure the same property.
   (tests/gpu_chunks.rs); peak memory rose about 28 MiB at 2M cells.
   Cancellation and rapid edits: the Sprite Studio's cancel tests and the
   2,000-stamp stroke. Not done: low-memory recovery was not exercised (no
-  way to constrain memory in the test harness), and the copy of a shared
-  map on the first write after a checkpoint (11 ms at 2M cells) remains.
+  way to constrain memory in the test harness). Follow-up the same day:
+  chunk hashes cover the cells past their faces and only changed chunks
+  rebuild, so a dense frame takes 2.6 ms and Undo 0.5 ms; 1.9 ms of the
+  frame is the copy of the shared map on the first write after a
+  checkpoint, left as is (docs/editor-benchmark.md).
 
 ## 6. Architecture
 

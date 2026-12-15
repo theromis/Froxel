@@ -338,7 +338,7 @@ pub fn ground_grid(min: Cell, max: Cell) -> Mesh {
     mesh
 }
 
-const OFFSETS: [(i32, i32, i32); 6] = [
+pub(crate) const OFFSETS: [(i32, i32, i32); 6] = [
     (1, 0, 0),
     (-1, 0, 0),
     (0, 1, 0),
@@ -464,31 +464,22 @@ fn push_ribbon(mesh: &mut Mesh, a: [f32; 3], b: [f32; 3], along_y: bool, rgb: [u
         .extend([base, base + 1, base + 2, base, base + 2, base + 3]);
 }
 
-/// Chunks whose occupancy changed, plus their six neighbors so a face that
-/// used to be exposed on the other side of the boundary is rebuilt too.
+/// The chunks to rebuild: every chunk whose hash changed, appeared, or
+/// went. Each hash must cover everything its mesh reads, the cells one
+/// layer past its faces included (`gpu::chunk_hash`), so a neighbour's
+/// edit that hides or shows one of its faces changes its own hash and no
+/// chunk is rebuilt for being next to one.
 pub fn dirty_chunks(
     previous: &HashMap<(i32, i32, i32), u64>,
     next: &HashMap<(i32, i32, i32), u64>,
 ) -> Vec<(i32, i32, i32)> {
-    let mut dirty = std::collections::HashSet::new();
-    for (key, hash) in next {
-        if previous.get(key) != Some(hash) {
-            mark(&mut dirty, *key);
-        }
-    }
-    for key in previous.keys() {
-        if !next.contains_key(key) {
-            mark(&mut dirty, *key);
-        }
-    }
-    dirty.into_iter().collect()
-}
-
-fn mark(dirty: &mut std::collections::HashSet<(i32, i32, i32)>, key: (i32, i32, i32)) {
-    dirty.insert(key);
-    for (dx, dy, dz) in OFFSETS {
-        dirty.insert((key.0 + dx, key.1 + dy, key.2 + dz));
-    }
+    let mut dirty: Vec<_> = next
+        .iter()
+        .filter(|(key, hash)| previous.get(*key) != Some(*hash))
+        .map(|(key, _)| *key)
+        .collect();
+    dirty.extend(previous.keys().filter(|key| !next.contains_key(*key)));
+    dirty
 }
 
 #[cfg(test)]
