@@ -6,6 +6,7 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 mod panel;
+mod variation;
 pub(crate) use panel::Library;
 
 #[derive(Clone)]

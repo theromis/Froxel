@@ -10,15 +10,19 @@ const PICK_TIP: &str =
     "Choose a folder of VOX files or a generated library containing library.json";
 const SIDE: usize = 256;
 
-struct Thumbnail {
-    image: egui::ColorImage,
-    voxels: usize,
+pub(super) struct Thumbnail {
+    pub(super) image: egui::ColorImage,
+    pub(super) voxels: usize,
     objects: usize,
 }
 
 fn thumbnail(source: Source, yaw: f32) -> Result<Thumbnail, String> {
     let mut doc = Session::new();
     doc.import_bytes(&source.bytes()?)?;
+    render_thumbnail(&doc, yaw)
+}
+
+pub(super) fn render_thumbnail(doc: &Session, yaw: f32) -> Result<Thumbnail, String> {
     let preview = crate::preview::Preview {
         width: SIDE as u32,
         height: SIDE as u32,
@@ -29,7 +33,7 @@ fn thumbnail(source: Source, yaw: f32) -> Result<Thumbnail, String> {
         background: [0; 4],
         ..Default::default()
     };
-    let frame = crate::preview::render(&doc, &preview)?;
+    let frame = crate::preview::render(doc, &preview)?;
     Ok(Thumbnail {
         image: egui::ColorImage::from_rgba_unmultiplied([SIDE, SIDE], &frame.rgba),
         voxels: doc.objects.iter().map(|obj| obj.cells.len()).sum(),
@@ -94,6 +98,7 @@ pub(crate) struct Library {
     check: Option<JoinHandle<Vec<String>>>,
     report: Vec<String>,
     generation: u64,
+    variation: Option<super::variation::Variation>,
 }
 
 #[derive(Clone, Copy)]
@@ -101,17 +106,20 @@ enum Action {
     Open(usize),
     Insert(usize),
     Turn(usize),
+    Customize(usize),
 }
 
 impl Library {
     fn close(&mut self, session: &mut Session) {
         session.library_open = false;
+        self.variation = None;
         self.report.clear();
         self.check = None;
     }
 
     fn refresh(&mut self) {
         self.generation += 1;
+        self.variation = None;
         self.images.clear();
         self.angles.clear();
         self.assets.clear();
@@ -252,7 +260,13 @@ impl Library {
                 }
                 ui.add(egui::Label::new(RichText::new(details).small()).truncate());
                 if matches!(asset.source, Source::Script(..)) {
-                    ui.small("Open copy to edit Script parameters");
+                    if ui
+                        .link("Customize parameters")
+                        .on_hover_text("Preview variations before opening or inserting")
+                        .clicked()
+                    {
+                        action = Some(Action::Customize(i));
+                    }
                 } else if asset.findings.is_empty() {
                     ui.small("Select the preview to rotate");
                 } else if ui
@@ -290,24 +304,74 @@ impl Library {
                 self.images.remove(&i);
                 return Ok(());
             }
+            Action::Customize(i) => {
+                if let Source::Script(name, text) = self.assets[i].source {
+                    self.variation = Some(super::variation::Variation::new(name, text));
+                }
+                return Ok(());
+            }
             Action::Open(i) => {
                 let asset = &self.assets[i];
-                let bytes = asset.source.bytes()?;
-                if crate::mobile::active() {
-                    mobile.open_library_copy(session, asset.name.clone(), bytes);
-                } else if session.confirm_close() {
-                    session.open_library_copy(&asset.name, &bytes)?;
-                } else {
-                    return Ok(());
-                }
+                let (name, bytes) = (asset.name.clone(), asset.source.bytes()?);
+                return self.deliver(session, mobile, name, bytes, true);
             }
             Action::Insert(i) => {
                 let asset = &self.assets[i];
-                session.insert_voxels(&asset.name, &asset.source.bytes()?)?;
+                let (name, bytes) = (asset.name.clone(), asset.source.bytes()?);
+                return self.deliver(session, mobile, name, bytes, false);
             }
+        }
+    }
+
+    /// Open `bytes` as an unsaved copy, or insert their visible cells, and
+    /// close the library. Nothing changes when the user keeps the document.
+    fn deliver(
+        &mut self,
+        session: &mut Session,
+        mobile: &mut crate::mobile::MobileUi,
+        name: String,
+        bytes: Vec<u8>,
+        open: bool,
+    ) -> Result<(), String> {
+        if !open {
+            session.insert_voxels(&name, &bytes)?;
+        } else if crate::mobile::active() {
+            mobile.open_library_copy(session, name, bytes);
+        } else if session.confirm_close() {
+            session.open_library_copy(&name, &bytes)?;
+        } else {
+            return Ok(());
         }
         self.close(session);
         Ok(())
+    }
+
+    /// The variation editor in place of the model grid.
+    fn customize(
+        &mut self,
+        ui: &mut Ui,
+        session: &mut Session,
+        mobile: &mut crate::mobile::MobileUi,
+    ) {
+        use super::variation::Choice;
+        let Some(variation) = &mut self.variation else {
+            return;
+        };
+        let result = match variation.ui(ui) {
+            None => return,
+            Some(Choice::Cancel) => {
+                self.variation = None;
+                return;
+            }
+            Some(Choice::Open(name, bytes)) => self.deliver(session, mobile, name, bytes, true),
+            Some(Choice::Insert(name, bytes)) => self.deliver(session, mobile, name, bytes, false),
+        };
+        if let Err(e) = result {
+            if let Some(variation) = &mut self.variation {
+                variation.error = e;
+            }
+        }
+        ui.ctx().request_repaint();
     }
 
     pub(crate) fn show(
@@ -334,7 +398,12 @@ impl Library {
                 ctx.request_repaint_after(Duration::from_millis(50));
             }
         }
-        if ctx.input(|i| i.key_pressed(egui::Key::Escape))
+        if let Some(variation) = &mut self.variation {
+            variation.poll(&ctx, ctx.input(|i| i.time));
+        }
+        if self.variation.is_some() && ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+            self.variation = None;
+        } else if ctx.input(|i| i.key_pressed(egui::Key::Escape))
             || (!crate::menu::native()
                 && ctx.input_mut(|i| i.consume_shortcut(&crate::menu::Action::Library.shortcut())))
         {
@@ -458,6 +527,11 @@ impl Library {
                     ui.label(&self.message);
                 });
             }
+            if self.variation.is_some() {
+                ui.separator();
+                self.customize(ui, session, mobile);
+                return;
+            }
             let ids: Vec<_> = self
                 .assets
                 .iter()
@@ -525,6 +599,86 @@ mod tests {
             "{report:?}"
         );
         assert!(report[1].contains("empty"));
+    }
+
+    fn texts(output: &egui::FullOutput, label: &str) -> Vec<egui::Rect> {
+        output
+            .shapes
+            .iter()
+            .filter_map(|shape| match &shape.shape {
+                egui::Shape::Text(text) if text.galley.text() == label => {
+                    Some(text.visual_bounding_rect())
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn variation_view_fits_and_cancel_leaves_the_scene_alone() {
+        let mut library = Library::default();
+        library.assets = starters();
+        let lily = library
+            .assets
+            .iter()
+            .position(|a| a.name == "Lily Pad")
+            .unwrap();
+        let mut doc = Session::new();
+        doc.library_open = true;
+        let before = doc.snapshot();
+        let selected = doc.selected;
+        let mut mobile = crate::mobile::MobileUi::default();
+        library
+            .act(Action::Customize(lily), &mut doc, &mut mobile)
+            .unwrap();
+        let ctx = egui::Context::default();
+        crate::apply_theme(&ctx);
+        let mut time = 0.;
+        let mut frame = |library: &mut Library, doc: &mut Session, w: f32, events| {
+            time += 0.1;
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(w, 700.))),
+                time: Some(time),
+                events,
+                ..Default::default()
+            };
+            let mut output = ctx.run_ui(input, |ui| library.show(ui, doc, &mut mobile));
+            output.textures_delta.clear();
+            output
+        };
+        for _ in 0..400 {
+            frame(&mut library, &mut doc, 1024., vec![]);
+            if !library.variation.as_ref().unwrap().busy() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        let mut cancel = egui::Pos2::ZERO;
+        for w in [320., 1024., 1280.] {
+            for _ in 0..3 {
+                let output = frame(&mut library, &mut doc, w, vec![]);
+                let insert = texts(&output, "Insert voxels");
+                assert_eq!(insert.len(), 1, "{w} wide");
+                assert!(insert[0].right() <= w, "{w} wide: {insert:?}");
+                assert!(!texts(&output, "radius").is_empty());
+                cancel = texts(&output, "Cancel")[0].center();
+            }
+        }
+        for pressed in [true, false] {
+            let events = vec![
+                egui::Event::PointerMoved(cancel),
+                egui::Event::PointerButton {
+                    pos: cancel,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: egui::Modifiers::NONE,
+                },
+            ];
+            frame(&mut library, &mut doc, 1280., events);
+        }
+        assert!(library.variation.is_none());
+        assert!(doc.library_open);
+        assert!(doc.snapshot() == before && doc.selected == selected && !doc.can_undo());
     }
 
     #[test]

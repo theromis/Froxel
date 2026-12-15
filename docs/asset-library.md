@@ -11,8 +11,15 @@ Python, a catalog build or a browser.
 - Click a preview to turn it 90 degrees. The editor renders visible cards
   in the background. Search matches all words across names and categories.
 - Search for **Rhai** or **Parametric** to find **Lily Pad** and **Hollow Log**.
-  Choose **Open copy**, change the radius or seed in **Script** and press
-  **Regenerate**. Use **Add current** to keep the edited template in **My models**.
+  Choose **Customize parameters** to preview a variation before using it:
+  the Script panel's sliders change the radius, seed and the other declared
+  parameters, and the preview regenerates in the background once a change
+  settles. An error keeps the last valid preview; **Reset** restores the
+  defaults. **Open copy** opens the variation with its script and values, so
+  **Regenerate** in **Script** gives the same model. **Insert voxels** adds
+  its visible cells as one undoable edit. **Cancel** or Escape returns to the
+  library and leaves the scene, selection and Undo as they were. Use **Add
+  current** to keep an edited template in **My models**.
 - **Check current** takes a snapshot of the open scene. It checks visible
   objects in the background and reports empty objects, disconnected parts
   and the number of voxels outside each largest part. Face, edge and corner

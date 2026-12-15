@@ -31,15 +31,15 @@ a store submission, a release or a push.
 
 ## 1. Parametric library
 
-- [ ] **Start here.** Add an interactive preview to the library for the
-  two bundled Rhai models. Reuse the existing parameter declarations and
-  editor widgets. Change radius and seed, reset defaults and regenerate
-  a temporary document in the background. Debounce changes and discard
-  outdated results. Show errors without losing the last valid preview.
-  Opening the selected variation must keep its script and parameter values.
-  Inserting must use the same visible geometry as a single undoable static
-  edit. Cancel must leave the current scene, selection and Undo unchanged.
-- [ ] Add a random seed action only for scripts declaring a compatible
+- [x] Interactive preview for the two bundled Rhai models (2026-12-14).
+  **Customize parameters** on a parametric card draws the Script panel's
+  widgets over a temporary document; a worker regenerates and renders each
+  change after a 0.35 s pause, drops results for outdated values and keeps
+  the last valid preview on error. Open copy and Insert voxels use the
+  model for the current values (the preview's bytes, or a fresh run of the
+  same settings). Tests: `variation_*` in src/state/library. Limitation: a
+  running preview is not interrupted, it finishes and is discarded.
+- [ ] **Start here.** Add a random seed action only for scripts declaring a compatible
   parameter. Respect its range. Make a saved variation reproducible after
   restart. Reuse My models for user templates. Add favorites and a
   parametric filter. Test search, duplicate names and missing files.

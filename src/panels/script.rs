@@ -126,7 +126,9 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
     }
 }
 
-fn param_row(ui: &mut Ui, session: &mut Session, index: usize, param: &ScriptParam) {
+/// One script parameter's widget. The library's variation preview draws
+/// these over its own temporary document.
+pub(crate) fn param_row(ui: &mut Ui, session: &mut Session, index: usize, param: &ScriptParam) {
     if let ParamValue::Floats {
         values,
         width,
