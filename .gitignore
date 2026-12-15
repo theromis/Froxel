@@ -25,3 +25,8 @@ godot/**/*.uid
 .idea/
 *.swp
 *~
+
+# Local listing reports
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/metadata/*/review_information/

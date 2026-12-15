@@ -169,8 +169,13 @@ def main():
         sub = client.call("POST", f"applications/{APP_ID}/submissions")
         print(f"new submission {sub['id']}")
 
-    for package in sub.get("applicationPackages", []):
-        package["fileStatus"] = "PendingDelete"
+    # A previous, unfinished upload has no Partner Center ID. Omit it from
+    # the replacement list. Only existing packages can be marked for deletion.
+    sub["applicationPackages"] = [
+        dict(package, fileStatus="PendingDelete")
+        for package in sub.get("applicationPackages", [])
+        if package.get("id") or package.get("fileStatus") != "PendingUpload"
+    ]
     sub.setdefault("applicationPackages", []).append(
         {"fileName": args.package.name, "fileStatus": "PendingUpload", "minimumDirectXVersion": "None", "minimumSystemRam": "None"}
     )

@@ -1,0 +1,124 @@
+# Store listings as files (fastlane/README.md): the App Store's through deliver, Google Play's through supply.
+# Read only: `pull` (the stores into metadata/ and screenshots/) and `diff` (what a push would change).
+# They change a store: `push_apple` and `push_play`, each only on the user's yes.
+require "fileutils"
+require "tmpdir"
+
+opt_out_usage
+skip_docs
+
+APPLE = { "ios" => "ios", "macos" => "osx" }.freeze
+APP_INFO = %w[name.txt subtitle.txt privacy_url.txt apple_tv_privacy_policy.txt
+              primary_category.txt secondary_category.txt primary_first_sub_category.txt
+              primary_second_sub_category.txt secondary_first_sub_category.txt
+              secondary_second_sub_category.txt].freeze
+
+def here
+  File.expand_path(FastlaneCore::FastlaneFolder.path)
+end
+
+def apple_platforms(options)
+  names = options[:platform] ? options[:platform].to_s.split(",") : APPLE.keys
+  names.each { |n| UI.user_error!("unknown platform #{n}; one of #{APPLE.keys.join(', ')}") unless APPLE.key?(n) }
+  names
+end
+
+# Downloads every listing into root/metadata and root/screenshots.
+def download(root, options)
+  only = options[:only].to_s
+  UI.user_error!("only must be apple or play") unless ["", "apple", "play"].include?(only)
+  unless only == "play"
+    apple_platforms(options).each do |name|
+      meta = File.join(root, "metadata", name)
+      sh("fastlane", "deliver", "download_metadata", "--platform", APPLE[name], "--metadata_path", meta, "--force")
+      FileUtils.rm_rf(File.join(meta, "review_information"))
+      Dir.glob(File.join(meta, "**", "release_notes.txt")).each { |path| FileUtils.rm_f(path) }
+      # The app's information (name, subtitle, privacy URLs, categories) lives in Terraform
+      # (~/work/lonjegames/infra/appstore/app_info.tf), so no platform's files keep a copy for deliver to send.
+      APP_INFO.each { |file| Dir.glob(File.join(meta, "**", file)).each { |path| FileUtils.rm_f(path) } }
+      shots = File.join(root, "screenshots", name)
+      sh("fastlane", "deliver", "download_screenshots", "--platform", APPLE[name], "--screenshots_path", shots)
+      next unless Dir.glob(File.join(shots, "**", "*.{png,jpg,jpeg}")).empty?
+
+      # No version in preparation on this platform: the live one's screenshots then.
+      sh("fastlane", "deliver", "download_screenshots", "--platform", APPLE[name], "--screenshots_path", shots,
+         "--use_live_version", "true")
+    end
+  end
+  unless only == "apple"
+    meta = File.join(root, "metadata", "android")
+
+    sh("fastlane", "supply", "init", "--metadata_path", meta)
+    # Keep the numeric F-Droid filenames. supply appends the locale on download.
+    Dir.glob(File.join(meta, "*", "images", "*Screenshots", "*_*.*")).each do |path|
+      locale = path.delete_prefix("#{meta}/").split("/").first
+      File.rename(path, path.sub(/_#{Regexp.escape(locale)}(?=\.[^.]+$)/, ""))
+    end
+    Dir.glob(File.join(meta, "*", "*.txt")).each do |file|
+      text = File.read(file)
+      File.write(file, "#{text.chomp}\n") unless text.empty?
+    end
+    Dir.glob(File.join(meta, "*", "changelogs")).each { |path| FileUtils.rm_rf(path) }
+  end
+end
+
+desc "Download the stores' listings into metadata/ and screenshots/ (only:apple|play, platform:ios,macos,...)"
+lane :pull do |options|
+  Dir.mktmpdir("froxel-listings-") do |tmp|
+    download(tmp, options)
+    # Preserve release notes and F-Droid assets maintained in the repository.
+    FileUtils.cp_r(File.join(tmp, "."), here)
+  end
+end
+
+desc "Show how the files differ from the stores, i.e. what a push would send (read only)"
+lane :diff do |options|
+  Dir.mktmpdir("store-") do |tmp|
+    download(tmp, options)
+    same = true
+    Dir.glob(File.join(tmp, "{metadata,screenshots}", "*")).sort.each do |store|
+      part = store.delete_prefix("#{tmp}/")
+      # Text by its bytes; pictures by what they show (imagediff.py: the stores re-encode them on every download).
+      text = ["diff", "-ruN", "--exclude=.DS_Store", "--exclude=changelogs", "--exclude=*.png", "--exclude=*.jpg", "--exclude=*.jpeg"]
+      [text + [store, File.join(here, part)],
+       ["python3", File.join(here, "imagediff.py"), store, File.join(here, part)]].each do |command|
+        sh(*command, error_callback: ->(_) { same = false; UI.important("#{part}: the files differ from the store (above)") })
+      end
+    end
+    UI.success("The files say what the stores show") if same
+  end
+end
+
+desc "Send the App Store text (screenshots:true also replaces the screenshots) of platform:ios|macos"
+lane :push_apple do |options|
+  name = (options[:platform] || "ios").to_s
+  UI.user_error!("one platform at a time: #{APPLE.keys.join(', ')}") unless APPLE.key?(name)
+  shots = options[:screenshots] == true || options[:screenshots].to_s == "true"
+  if shots && Dir.glob(File.join(here, "screenshots", name, "**", "*.{png,jpg,jpeg}")).empty?
+    UI.user_error!("No screenshots for #{name}")
+  end
+  deliver(
+    platform: APPLE[name],
+    metadata_path: File.join(here, "metadata", name),
+    screenshots_path: File.join(here, "screenshots", name),
+    skip_screenshots: !shots,
+    overwrite_screenshots: shots,
+    force: true # no HTML preview to confirm: `fastlane diff` is the check before a push
+  )
+end
+
+desc "Send the Google Play listing text (images:true also replaces the graphics and screenshots)"
+lane :push_play do |options|
+  images = options[:images] == true || options[:images].to_s == "true"
+  if images && Dir.glob(File.join(here, "metadata/android/*/images/**/*.{png,jpg,jpeg}")).empty?
+    UI.user_error!("No Google Play images")
+  end
+  supply(
+    metadata_path: File.join(here, "metadata", "android"),
+    skip_upload_apk: true,
+    skip_upload_aab: true,
+    skip_upload_changelogs: true,
+    skip_upload_images: !images,
+    skip_upload_screenshots: !images
+  )
+end

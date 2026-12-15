@@ -1,0 +1,1 @@
+Sculpt voxel models, rig them, and path-trace them on the GPU. Opens and saves MagicaVoxel .vox files and exports glTF.

@@ -1,0 +1,11 @@
+ios = File.expand_path("../secrets/ios", FastlaneCore::FastlaneFolder.path)
+key = Dir[File.join(ios, "AuthKey_*_froxel_listing.p8")].fetch(0)
+api_key(
+  key_id: File.basename(key).split("_")[1],
+  issuer_id: File.read(File.join(ios, "issuer_id.txt")).strip,
+  filepath: key
+)
+skip_binary_upload(true)
+skip_app_version_update(true)
+submit_for_review(false)
+run_precheck_before_submit(false)

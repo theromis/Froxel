@@ -1,0 +1,3 @@
+app_identifier("com.lonje.froxel")
+package_name("com.lonje.froxel")
+# supply uses Google Application Default Credentials unless a key is specified.

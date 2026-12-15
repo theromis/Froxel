@@ -1,0 +1,1 @@
+voxel,magicavoxel,vox,3d,pixel art,editor,modeling,path tracing,render,low poly,sculpt

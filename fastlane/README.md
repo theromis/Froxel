@@ -1,0 +1,36 @@
+# Froxel store listings
+
+Use fastlane from the repository root with Ruby, fastlane and Python Pillow installed.
+The App Store Connect record is 6827318762. Both stores use `com.lonje.froxel`.
+Deliver reads the listing key and issuer from the ignored `secrets/ios/` directory.
+Supply uses Google Application Default Credentials with the androidpublisher scope
+or a service account selected by `GOOGLE_APPLICATION_CREDENTIALS`.
+
+## Read and compare
+
+    fastlane diff
+    fastlane diff only:play
+    fastlane diff only:apple platform:ios,macos
+    fastlane pull only:apple
+    fastlane pull only:play
+
+Diff downloads into a temporary directory. It reports text differences and compares
+image content because stores re-encode images. Pull overwrites matching local files
+after a successful download. Inspect Git changes and remove obsolete local screenshots
+before replacing a gallery. Play shares its numeric screenshot filenames with F-Droid.
+Apple contact details and review notes stay out of this public repository.
+
+## Update a listing
+
+Review the diff and obtain approval for each store update first.
+
+    fastlane push_apple platform:ios
+    fastlane push_apple platform:macos
+    fastlane push_play
+
+These commands send text only. Add `screenshots:true` on Apple or `images:true` on
+Play to replace the corresponding gallery. Apple needs an editable version.
+App information, categories, privacy links and permissions are managed in the
+studio Terraform configuration. Builds, release notes and review submissions
+follow [the release workflow](../docs/releasing.md). The Microsoft Store package
+and release notes go through `tools/msstore_submit.py`.
