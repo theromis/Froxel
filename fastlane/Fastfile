@@ -97,6 +97,9 @@ lane :push_apple do |options|
   name = (options[:platform] || "ios").to_s
   UI.user_error!("one platform at a time: #{APPLE.keys.join(', ')}") unless APPLE.key?(name)
   shots = options[:screenshots] == true || options[:screenshots].to_s == "true"
+  # The App Store screenshots are placed by Terraform from these files (lonjegames infra/appstore/screenshots.tf,
+  # App Asset Library, 2026-12-15); deliver would upload them again through the deprecated screenshot sets.
+  UI.user_error!("App Store screenshots go through Terraform: lonjegames infra/appstore (./tf plan)") if shots
   if shots && Dir.glob(File.join(here, "screenshots", name, "**", "*.{png,jpg,jpeg}")).empty?
     UI.user_error!("No screenshots for #{name}")
   end

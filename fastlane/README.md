@@ -44,3 +44,6 @@ App information, categories, privacy links and permissions are managed in the
 studio Terraform configuration. Builds, release notes and review submissions
 follow [the release workflow](../docs/releasing.md). The Microsoft Store package
 and release notes go through `tools/msstore_submit.py`.
+
+App Store screenshots (2026-12-15): the files in `screenshots/<platform>/en-US/` stay here, and Terraform places
+them (lonjegames `infra/appstore/screenshots.tf`, App Asset Library); `push_apple screenshots:true` refuses.
