@@ -20,11 +20,31 @@ fn sessions() -> Vec<(&'static str, Session)> {
         bare: vec![12, 140, 255],
         ..crate::tools::Skin::default()
     });
+    // The Modifiers section with every kind of row and the hand-edit
+    // notice.
+    let mut stacked = Session::new();
+    stacked.replace_empty();
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    let box_ = serde_json::json!({"min": [0, 0, 0], "max": [3, 3, 3], "palette": 2});
+    crate::remote::apply(&mut stacked, fill, &box_).unwrap();
+    // The widest values each row takes.
+    let stack = serde_json::json!({"modifiers": [
+        {"type": "noise", "amplitude": 32, "scale": 512, "seed": 4294967295u64},
+        {"type": "smooth", "iterations": 8, "fillAt": 26, "removeAt": 25},
+        {"type": "bevel", "size": 1},
+        {"type": "recolor", "from": 255, "to": 200},
+        {"type": "mirror", "axis": "x", "at": -1024},
+        {"type": "array", "count": 2, "offset": [-1024, 0, 0]}
+    ]});
+    crate::remote::apply(&mut stacked, "modifiers.set", &stack).unwrap();
+    stacked.objects[0].cells.insert((90, 90, 90), 3);
+    assert!(stacked.modifiers_edited(0));
     vec![
         ("default", plain),
         ("bake light", baked),
         ("object mode", object),
         ("skin", skinned),
+        ("modifier stack", stacked),
     ]
 }
 

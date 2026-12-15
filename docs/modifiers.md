@@ -33,12 +33,17 @@ stack opens with its voxels and without the stack, with a warning.
   so materials and emission stay with their slots.
 - Each modifier has a checkbox to turn it off, **Up** and **Down** to
   reorder it, and **Remove**. **Stack on** turns the whole stack off.
-- **Bake** keeps the voxels as they are and drops the stack. **Remove
-  stack** goes back to the source and drops it.
+- **Bake** keeps the voxels as they are, hand edits included, and drops the
+  stack, so its modifiers can no longer be changed. **Remove stack** goes
+  back to the source and drops it, with what the modifiers made and any
+  hand edits since. Undo brings either back.
 
 Every change is one undo step; a drag on a number is one step when it ends.
 A stack that is invalid or would put voxels outside the editor's world is
-refused and nothing changes.
+refused and nothing changes. Bevel, Noise, and Smooth work on the box
+around the voxels made so far, so after an Array with copies far apart that
+box can pass their limit; the refusal names the modifier, and moving it
+before Array and Mirror, or the copies closer, fixes it.
 
 While an object has a stack, its voxels are the stack's result. Painting or
 sculpting them by hand is allowed and not lost, but the stack then refuses

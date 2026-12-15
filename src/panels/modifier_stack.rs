@@ -103,14 +103,20 @@ pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
             ui.horizontal_wrapped(|ui| {
                 if ui
                     .button("Bake")
-                    .on_hover_text("Keep the voxels as they are and drop the stack")
+                    .on_hover_text(
+                        "Keep the voxels you see, hand edits included, and drop the stack: its \
+                         modifiers can no longer be changed. Undo brings the stack back",
+                    )
                     .clicked()
                 {
                     change = Some(Change::Bake);
                 }
                 if ui
                     .button("Remove stack")
-                    .on_hover_text("Go back to the source voxels and drop the stack")
+                    .on_hover_text(
+                        "Go back to the source voxels and drop the stack: what the modifiers made \
+                         and any hand edits since are dropped. Undo brings them back",
+                    )
                     .clicked()
                 {
                     change = Some(Change::Drop);

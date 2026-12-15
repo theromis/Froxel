@@ -433,3 +433,30 @@ fn the_voxel_limit_holds_at_its_edges() {
     // overflowed.
     assert!(run(&line_stack(4, vec![mirror(i32::MAX)]), 100).is_err());
 }
+
+/// A Smooth, Noise, or Bevel past its region limit names itself and says
+/// what to change, not "a smaller region".
+#[test]
+fn a_spread_stack_says_which_modifier_and_what_to_change() {
+    let stack = line_stack(
+        4,
+        vec![
+            Op::Array {
+                count: 2,
+                offset: [0, 1024, 0],
+            },
+            Op::Array {
+                count: 2,
+                offset: [0, 0, 1024],
+            },
+            Op::Smooth {
+                iterations: 1,
+                fill_at: 17,
+                remove_at: 9,
+            },
+        ],
+    );
+    let error = stack.evaluate((0, 0, 0)).unwrap_err();
+    assert!(error.starts_with("Smooth (modifier 3 of 3)"), "{error}");
+    assert!(error.contains("put Smooth before Array"), "{error}");
+}

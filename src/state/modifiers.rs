@@ -316,9 +316,25 @@ impl Stack {
             .map(|(min, _)| min)
             .unwrap_or((0, 0, 0));
         let mut cells: HashMap<Cell, u8> = (*self.source).clone();
-        for modifier in self.modifiers.iter().filter(|m| m.enabled) {
+        for (at, modifier) in self.modifiers.iter().enumerate().filter(|(_, m)| m.enabled) {
             modifier.op.check()?;
-            modifier.op.apply(&mut cells, frame, limit)?;
+            modifier
+                .op
+                .apply(&mut cells, frame, limit)
+                .map_err(|error| {
+                    let name = modifier.op.label();
+                    let place = format!("{name} (modifier {} of {})", at + 1, self.modifiers.len());
+                    match modifier.op {
+                        // Their own limits are on the box around the voxels so
+                        // far, which earlier copies spread.
+                        Op::Bevel { .. } | Op::Noise { .. } | Op::Smooth { .. } => format!(
+                        "{place} works on the box around the voxels so far, and that box is too \
+                         large ({error}). Move Array copies closer together, or put {name} before \
+                         Array and Mirror."
+                    ),
+                        _ => format!("{place}: {error}"),
+                    }
+                })?;
             if cells.len() > limit {
                 return Err(too_many(cells.len(), limit));
             }
@@ -493,7 +509,9 @@ impl Session {
         })?;
         self.clear_picked();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status = "Removed the modifier stack; the source is back.".into();
+        self.status =
+            "Removed the modifier stack; the source is back. Undo restores the modified voxels."
+                .into();
         Ok(())
     }
 }
