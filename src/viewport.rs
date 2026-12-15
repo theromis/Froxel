@@ -60,6 +60,19 @@ impl ViewCache {
     }
 }
 
+/// The viewport's size in physical pixels, at least 1×1, or None when the
+/// rect is not a finite, positive area yet.
+pub(crate) fn pixel_size(rect: egui::Rect, ppp: f32) -> Option<[u32; 2]> {
+    let size = rect.size() * ppp;
+    if !size.x.is_finite() || !size.y.is_finite() || size.x <= 0.0 || size.y <= 0.0 {
+        return None;
+    }
+    Some([
+        size.x.round().max(1.0) as u32,
+        size.y.round().max(1.0) as u32,
+    ])
+}
+
 /// `hud` draws the desktop chips. `block` is what the phone paints itself:
 /// a press there orbits nothing and edits nothing.
 pub fn show(
@@ -73,6 +86,13 @@ pub fn show(
 ) -> egui::Rect {
     let rect = ui.available_rect_before_wrap();
     ui.allocate_rect(rect, egui::Sense::click_and_drag());
+    // The first frame back from the background on Android may lay out
+    // before the screen size is known; an unbounded rect would ask the GPU
+    // for a 4294967295-pixel texture and stop the app.
+    if pixel_size(rect, ctx.pixels_per_point()).is_none() {
+        ctx.request_repaint();
+        return rect;
+    }
     session.note_ui("viewport", "Viewport", rect, UiAction::Viewport);
 
     let left =
@@ -199,9 +219,7 @@ pub fn show(
         session.trace_on_gpu = false;
         cache.ensure(rs);
         if let (Some(gpu), Some(texture)) = (&cache.gpu, cache.texture) {
-            let ppp = ctx.pixels_per_point();
-            let width = (rect.width() * ppp).round().max(1.0) as u32;
-            let height = (rect.height() * ppp).round().max(1.0) as u32;
+            let [width, height] = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
             let aspect = rect.width() / rect.height().max(1.0);
             let view_proj = gpu_view_proj(session, aspect);
             let mut scene = gpu.lock().expect("voxel viewport");
@@ -400,11 +418,7 @@ fn paint_gpu(
     let Some(rs) = render_state else {
         return false;
     };
-    let ppp = ctx.pixels_per_point();
-    let viewport = [
-        (rect.width() * ppp).round().max(1.0) as u32,
-        (rect.height() * ppp).round().max(1.0) as u32,
-    ];
+    let viewport = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
     let size = preview_pixels(viewport, true);
     if cache.trace.is_none() {
         cache.trace = Some(crate::trace_gpu::Tracer::new(&rs.device));
@@ -500,11 +514,7 @@ fn preview_pixels(viewport: [u32; 2], gpu: bool) -> [u32; 2] {
 }
 
 fn advance_trace(ctx: &egui::Context, session: &mut Session, rect: egui::Rect) {
-    let ppp = ctx.pixels_per_point();
-    let viewport = [
-        (rect.width() * ppp).round().max(1.0) as u32,
-        (rect.height() * ppp).round().max(1.0) as u32,
-    ];
+    let viewport = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
     let size = preview_pixels(viewport, false);
     let key = crate::trace::frame_key(session, size);
     let size_mismatch = session

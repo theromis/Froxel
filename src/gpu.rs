@@ -155,8 +155,9 @@ impl SceneGpu {
 
     /// Returns true when the texture egui is sampling was replaced.
     pub fn resize(&mut self, device: &wgpu::Device, width: u32, height: u32) -> bool {
-        let width = width.max(1);
-        let height = height.max(1);
+        let largest = device.limits().max_texture_dimension_2d;
+        let width = width.clamp(1, largest);
+        let height = height.clamp(1, largest);
         if self.size == [width, height] {
             return false;
         }

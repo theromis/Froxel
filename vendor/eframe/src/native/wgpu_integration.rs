@@ -546,6 +546,17 @@ impl WinitApp for WgpuWinitApp<'_> {
     ) -> crate::Result<EventResult> {
         self.initialized_all_windows(event_loop);
 
+        // Froxel patch: a phone's window loses focus when the app goes to the
+        // background. Android may not send `Suspended` then (a moto g6 on
+        // Android 9 keeps the window through Pause and Stop) and draws no
+        // more frames, so this is the last word the app gets.
+        #[cfg(any(target_os = "android", target_os = "ios"))]
+        if matches!(event, winit::event::WindowEvent::Focused(false))
+            && let Some(running) = self.running.as_mut()
+        {
+            running.app.suspended();
+        }
+
         if let Some(running) = &mut self.running {
             Ok(running.on_window_event(window_id, &event))
         } else {

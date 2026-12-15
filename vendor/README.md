@@ -11,8 +11,10 @@ uses `outer_size` on iOS in both places and changes nothing elsewhere.
 
 A second eframe change lets Froxel write a recovery copy when a phone sends
 it to the background: `epi::App::suspended`, called from the wgpu
-integration's `suspended` (winit's `Suspended`, sent on Android and iOS)
-before Android drops the window. Upstream tells the app only through
+integration's `suspended` (winit's `Suspended`) before Android drops the
+window, and on Android and iOS from its `window_event` when the window loses
+focus: a moto g6 on Android 9 keeps the window through Pause and Stop and
+sends no `Suspended`. Upstream tells the app only through
 `App::save`, and only with the `persistence` feature, which Froxel leaves
 off.
 

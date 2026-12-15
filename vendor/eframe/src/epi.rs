@@ -214,10 +214,12 @@ pub trait App {
     /// The path can be customized via [`NativeOptions::persistence_path`].
     fn save(&mut self, _storage: &mut dyn Storage) {}
 
-    /// Called when the app goes to the background: winit's `Suspended`, sent
-    /// on Android and iOS. The system may stop the app afterwards without
-    /// another frame. (Froxel patch: upstream calls only [`Self::save`], and
-    /// only with the "persistence" feature.)
+    /// Called when the app may be going to the background: winit's
+    /// `Suspended`, and on Android and iOS also the window losing focus
+    /// (Android may keep the window, and send no `Suspended`, while it stops
+    /// the app). The system may stop the app afterwards without another
+    /// frame. (Froxel patch: upstream calls only [`Self::save`], and only
+    /// with the "persistence" feature.)
     fn suspended(&mut self) {}
 
     /// Called once on shutdown, after [`Self::save`].

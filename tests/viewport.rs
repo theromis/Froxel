@@ -84,3 +84,14 @@ fn orthographic_edit_rays_are_parallel_and_frame_the_render_height() {
     let expected = 2.0 * 28.0 * (25_f32.to_radians()).tan();
     assert!((height - expected).abs() < 1e-2, "{height} vs {expected}");
 }
+
+#[test]
+fn an_unbounded_or_empty_rect_has_no_pixel_size() {
+    let at = |w: f32, h: f32| egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(w, h));
+    assert_eq!(pixel_size(at(400.0, 300.0), 2.0), Some([800, 600]));
+    assert_eq!(pixel_size(at(0.2, 0.2), 1.0), Some([1, 1]));
+    assert_eq!(pixel_size(egui::Rect::EVERYTHING, 2.0), None);
+    assert_eq!(pixel_size(egui::Rect::NOTHING, 2.0), None);
+    assert_eq!(pixel_size(at(0.0, 300.0), 2.0), None);
+    assert_eq!(pixel_size(at(f32::NAN, 300.0), 2.0), None);
+}
