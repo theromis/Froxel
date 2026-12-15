@@ -2,7 +2,7 @@
 //! light, background, frame size and padding on the left; the sheet and
 //! one direction playing on the right. A change rebuilds the sheet on a
 //! worker after a short pause; a newer change or Cancel stops the old build
-//! and nothing of it is kept. Export writes the PNG and its JSON together
+//! and nothing of it is kept. Export writes the PNG and optional metadata
 //! through `sprites::Sheet::write`, as MCP `export_sprites` does.
 
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -11,7 +11,7 @@ use std::thread::JoinHandle;
 
 use egui::{vec2, Color32, DragValue, RichText, TextureHandle, Ui};
 
-use crate::sprites::{Row, Sheet, Spec, CANCELLED, DIRECTION_CHOICES};
+use crate::sprites::{MetadataFormat, Row, Sheet, Spec, CANCELLED, DIRECTION_CHOICES};
 use crate::state::Session;
 
 /// Seconds a settings change waits before its build starts.
@@ -125,6 +125,7 @@ struct Built {
 #[derive(Default)]
 pub(crate) struct SpriteStudio {
     settings: Settings,
+    metadata: MetadataFormat,
     /// The settings and document edit the shown sheet (or the running
     /// build) was made from.
     made_from: Option<(Settings, u64)>,
@@ -293,10 +294,14 @@ impl SpriteStudio {
                 if ui.button("Back to editor").clicked() {
                     self.close(session);
                 }
+                ui.label("Metadata");
+                ui.selectable_value(&mut self.metadata, MetadataFormat::Json, "JSON");
+                ui.selectable_value(&mut self.metadata, MetadataFormat::Yaml, "YAML");
+                ui.selectable_value(&mut self.metadata, MetadataFormat::Off, "None");
                 let ready = self.built.is_some() && !self.busy();
                 if ui
-                    .add_enabled(ready, egui::Button::new("Export PNG and JSON…"))
-                    .on_hover_text("Write the sheet and its frame metadata beside it")
+                    .add_enabled(ready, egui::Button::new("Export PNG…"))
+                    .on_hover_text("Save the sheet with the selected metadata format")
                     .on_disabled_hover_text("Wait for the sheet to finish")
                     .clicked()
                 {
@@ -580,12 +585,9 @@ impl SpriteStudio {
 
     fn export_dialog(&mut self, session: &mut Session) {
         let name = format!("{}-sprites.png", session.active().name);
-        let Some(path) = crate::state::dialog::pick_save(
-            Some("Export the sprite sheet and its frame metadata"),
-            "PNG",
-            &["png"],
-            &name,
-        ) else {
+        let Some(path) =
+            crate::state::dialog::pick_save(Some("Export sprite sheet"), "PNG", &["png"], &name)
+        else {
             return;
         };
         let path = if path
@@ -608,12 +610,15 @@ impl SpriteStudio {
             return Err("Wait for the sheet to finish.".into());
         }
         let built = self.built.as_ref().ok_or("No sheet yet.")?;
-        let json = built.sheet.write(path)?;
+        let extra = built
+            .sheet
+            .write(path, self.metadata)?
+            .map(|p| format!(" and {}", p.display()))
+            .unwrap_or_default();
         Ok(format!(
-            "Exported {} frames to {} and {}.",
+            "Exported {} frames to {}{extra}.",
             built.sheet.frames.len(),
-            path.display(),
-            json.display()
+            path.display()
         ))
     }
 }

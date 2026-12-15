@@ -71,7 +71,7 @@ built with the optional tool below.
 Open **File → Sprite Studio** (Cmd+Shift+P on Mac, Ctrl+Shift+P elsewhere)
 or select **Sprites** in the status bar to draw the model, its poses and
 its animation clips from 4, 8 or 16 directions into a sprite sheet with a
-fixed scale and pivot, and export the PNG with Aseprite-style frame JSON
+fixed scale and pivot, and export the PNG with optional frame metadata in JSON or YAML
 ([Sprite Studio](docs/sprites.md)).
 
 [Build a searchable offline library](docs/asset-library.md) from VOX files

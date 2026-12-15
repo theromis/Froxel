@@ -35,10 +35,26 @@ sheet stays shown.
 
 ## Export
 
-**Export PNG and JSON…** writes `name.png` and `name.json` beside it. Both
-are written to temporary files first, so a failure leaves neither. MCP
-`export_sprites` (and `froxel run export_sprites`) writes the same pair from
-the same settings. Its `rows` also take a pose map, `{"pose": {bone: [x, y,
+Select **Metadata** and click **Export PNG…**. For `name.png`, **JSON**
+(the default) writes `name.sprites.json`, **YAML** writes `name.sprites.yaml`,
+and **None** writes only the PNG. Both formats contain the same fields.
+Existing files of the unselected formats stay untouched and may describe
+an older export. Legacy `name.json` files are never replaced. The offline
+library keeps its own `sprites.json` link.
+
+The exporter stages the files and publishes the PNG last. If the PNG
+rename fails it restores the previous metadata or removes the new sidecar.
+A crash between the two file replacements can still interrupt the pair.
+
+MCP and CLI clients can pass `metadataFormat` (`json`, `yaml`, `none`).
+Read the returned `metadata` path instead of deriving it from the image.
+With `none` the reply contains `"metadata": null`.
+
+```sh
+froxel run export_sprites --input examples/frog.vox --json '{"path":"frog.png","metadataFormat":"yaml"}'
+```
+
+`export_sprites` uses the same settings as the studio. Its `rows` also take a pose map, `{"pose": {bone: [x, y,
 z, w]}}` as `preview` takes it, for a row in a pose the document does not
 hold; the offline library builder draws its catalogue sheets that way.
 

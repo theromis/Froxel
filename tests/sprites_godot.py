@@ -28,7 +28,7 @@ BIN = pathlib.Path(os.environ.get("FROXEL_BIN", ROOT / "target" / "debug" / "fro
 CHECK = """extends SceneTree
 
 func _initialize() -> void:
-\tvar meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://sheet.json"))
+\tvar meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://sheet.sprites.json"))
 \tvar texture := load("res://sheet.png") as Texture2D
 \tvar report := {}
 \tvar image := texture.get_image()
@@ -138,7 +138,7 @@ def main() -> int:
         reply = run("export_sprites", "--input", model, "--json", json.dumps({
             "path": str(project / "sheet.png"), "directions": 4, "width": 64, "height": 64,
             "rows": [{"pose": "rest"}, {"clip": "wave", "fps": 8}]}))
-        meta = json.loads((project / "sheet.json").read_text())
+        meta = json.loads((project / "sheet.sprites.json").read_text())
         (project / "check.gd").write_text(CHECK)
         subprocess.run([godot, "--headless", "--path", str(project), "--import"],
                        capture_output=True, text=True, timeout=300)

@@ -67,7 +67,11 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
     let output = h.frame(&mut studio, &mut doc, 1024.);
     let shown = texts(&output);
     for label in [
-        "Export PNG and JSON…",
+        "Export PNG…",
+        "Metadata",
+        "JSON",
+        "YAML",
+        "None",
         "Back to editor",
         "Transparent",
         "Current pose",
@@ -93,7 +97,7 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
     let png = dir.path().join("sheet.png");
     let message = studio.export_to(&png).unwrap();
     assert!(message.contains("8 frames"), "{message}");
-    assert!(png.is_file() && dir.path().join("sheet.json").is_file());
+    assert!(png.is_file() && dir.path().join("sheet.sprites.json").is_file());
     // The document is untouched.
     assert!((doc.vox_bytes().unwrap(), doc.mesh_epoch) == before && !doc.can_undo());
     // Escape goes back to the editor.

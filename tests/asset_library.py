@@ -31,6 +31,29 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stderr)
         return output
 
+    @requires_yaml
+    def test_sprite_sidecars_match_and_preserve_recipe(self):
+        import yaml
+
+        image = self.base / "hero.froxel.png"
+        recipe = image.with_suffix(".json")
+        recipe.write_text('{"layers":[]}')
+        def export(**options):
+            command = [ROOT / "target/release/froxel", "run", "export_sprites",
+                       "--input", ROOT / "examples/frog.vox", "--json",
+                       json.dumps({"path": str(image), "directions": 4, **options})]
+            return json.loads(subprocess.check_output(command))["metadata"]
+
+        original = Path(export())
+        self.assertEqual(original, image.with_suffix(".sprites.json"))
+        alternative = Path(export(metadataFormat="yaml"))
+        self.assertEqual(alternative, image.with_suffix(".sprites.yaml"))
+        self.assertEqual(json.loads(original.read_text()), yaml.safe_load(alternative.read_text()))
+        before = [p.read_bytes() for p in (original, alternative)]
+        self.assertIsNone(export(metadataFormat="none", directions=8))
+        self.assertEqual(before, [p.read_bytes() for p in (original, alternative)])
+        self.assertEqual(recipe.read_text(), '{"layers":[]}')
+
     def test_standalone_models_and_atlas(self):
         output = self.build(ROOT / "examples/library", "--directions", "16")
         manifest = json.loads((output / "library.json").read_text())

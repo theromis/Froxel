@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- Sprite Studio exports `name.sprites.json` by default to protect same-stem recipes. Choose YAML or PNG only in the editor or with `metadataFormat` in `export_sprites`. The offline catalog keeps its existing `sprites.json` name.
+- Stage both files before export and roll back the metadata if publishing the PNG fails.
+
 ### Added
 
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.

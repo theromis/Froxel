@@ -139,7 +139,7 @@ tools/asset_library.py consistent where they measure the same property.
   writes the same sheet. Tests: tests/sprites.rs, tests/sprite_studio.rs;
   guide: [sprites](sprites.md).
 - [x] PNG sheets and frame metadata (2026-12-15). `Sheet::write` writes the
-  PNG and Aseprite-style JSON through temporary files. tests/sprites_godot.py
+  PNG and optional JSON or YAML through temporary files with rollback. tests/sprites_godot.py
   imports a rigged sheet (rest row and an 8 fps clip, 4 directions) into a
   headless Godot project and checks the imported texture's size and alpha,
   Sprite2D grid order against the metadata, the documented pivot offset,

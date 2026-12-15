@@ -1,4 +1,4 @@
-//! MCP `export_sprites`: a sprite sheet PNG and its frame metadata JSON
+//! MCP `export_sprites`: a sprite sheet PNG and its optional frame metadata
 //! (`sprites.rs`), the same sheet the Sprite Studio exports.
 
 use std::path::Path;
@@ -113,12 +113,22 @@ pub(super) fn export(session: &mut Session, params: &Value) -> Result<Value, Str
     if !path.to_ascii_lowercase().ends_with(".png") {
         return Err("path must end in .png".into());
     }
+    use crate::sprites::MetadataFormat;
+    let format = match opt_str(params, "metadataFormat")?
+        .as_deref()
+        .unwrap_or("json")
+    {
+        "json" => MetadataFormat::Json,
+        "yaml" => MetadataFormat::Yaml,
+        "none" => MetadataFormat::Off,
+        _ => return Err("metadataFormat must be json, yaml or none".into()),
+    };
     let spec = spec(session, params)?;
     let sheet = crate::sprites::build(session, &spec, &mut ())?;
-    let json_path = sheet.write(Path::new(&path))?;
+    let metadata = sheet.write(Path::new(&path), format)?;
     Ok(json!({
         "path": path,
-        "metadata": json_path.display().to_string(),
+        "metadata": metadata,
         "width": sheet.width,
         "height": sheet.height,
         "frameWidth": sheet.cell[0],

@@ -298,7 +298,10 @@ fn the_sheet_and_its_metadata_are_written_together() {
     .unwrap();
     let dir = tempfile::tempdir().unwrap();
     let png_path = dir.path().join("hero.png");
-    let json_path = sheet.write(&png_path).unwrap();
+    let json_path = sheet
+        .write(&png_path, MetadataFormat::Json)
+        .unwrap()
+        .unwrap();
     let decoder = png::Decoder::new(std::io::BufReader::new(
         std::fs::File::open(&png_path).unwrap(),
     ));
@@ -321,6 +324,57 @@ fn the_sheet_and_its_metadata_are_written_together() {
     assert_eq!(tags[5]["frames"], json!([5, 9, 13, 17]));
     // A folder that does not exist: an error, and nothing written.
     let missing = dir.path().join("nope/hero.png");
-    assert!(sheet.write(&missing).is_err());
+    assert!(sheet.write(&missing, MetadataFormat::Json).is_err());
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 2);
+}
+
+#[test]
+fn metadata_modes_keep_recipes_and_failed_exports_intact() {
+    let sheet = build(&mut figure(), &spec(vec![Row::Rest]), &mut ()).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let png = dir.path().join("hero.froxel.png");
+    let recipe = png.with_extension("json");
+    std::fs::write(&recipe, b"recipe").unwrap();
+    let json = sheet.write(&png, MetadataFormat::Json).unwrap().unwrap();
+    assert_eq!(json, png.with_extension("sprites.json"));
+    assert_eq!(std::fs::read(&recipe).unwrap(), b"recipe");
+    let yaml = sheet.write(&png, MetadataFormat::Yaml).unwrap().unwrap();
+    assert_eq!(yaml, png.with_extension("sprites.yaml"));
+    assert!(std::fs::read_to_string(yaml)
+        .unwrap()
+        .starts_with("frames:\n"));
+    std::fs::remove_file(&json).unwrap();
+    std::fs::create_dir(&json).unwrap();
+    std::fs::write(&png, b"previous").unwrap();
+    assert!(sheet.write(&png, MetadataFormat::Json).is_err());
+    assert_eq!(std::fs::read(&png).unwrap(), b"previous");
+    assert!(sheet.write(&png, MetadataFormat::Off).unwrap().is_none());
+    assert!(json.is_dir());
+}
+
+#[test]
+fn failed_png_publish_rolls_back_new_and_existing_metadata() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("hero.sprites.json");
+    for old in [false, true] {
+        if old {
+            std::fs::write(&path, b"old").unwrap();
+        }
+        let staged = tempfile::NamedTempFile::new_in(dir.path()).unwrap();
+        std::fs::write(staged.path(), b"new").unwrap();
+        let result = publish_pair(&path, staged, || {
+            assert_eq!(std::fs::read(&path).unwrap(), b"new");
+            Err("simulated failed rename".into())
+        });
+        assert!(result.is_err());
+        if old {
+            assert_eq!(std::fs::read(&path).unwrap(), b"old");
+        } else {
+            assert!(!path.exists());
+        }
+        assert_eq!(
+            std::fs::read_dir(dir.path()).unwrap().count(),
+            usize::from(old)
+        );
+    }
 }

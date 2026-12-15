@@ -118,6 +118,10 @@ def sprites(binary, model, folder, size, directions, poses, pitch):
     sheet = run(binary, model, "export_sprites", {
         "path": str(folder / "sprites.png"), "directions": directions, "yaw": -90,
         "pitch": pitch, "width": size, "height": size, "padding": 2, "rows": rows})
+    # Keep the catalogue's stable download name inside its fresh staging folder.
+    sidecar = Path(sheet["metadata"])
+    if sidecar.name != "sprites.json":
+        sidecar.rename(folder / "sprites.json")
     with Image.open(folder / "sprites.png") as atlas:
         for row in range(len(poses)):
             for column in range(directions):

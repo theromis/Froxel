@@ -563,11 +563,30 @@ impl Sheet {
         self.height / self.cell[1]
     }
 
-    /// Write the PNG at `png` and the metadata at `png` with `.json`, each
-    /// through a temporary file in the same folder, so a failure or a
-    /// refusal leaves neither half written.
-    pub fn write(&self, png: &Path) -> Result<std::path::PathBuf, String> {
-        let json_path = png.with_extension("json");
+    pub fn write(
+        &self,
+        png: &Path,
+        format: MetadataFormat,
+    ) -> Result<Option<std::path::PathBuf>, String> {
+        if !png
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("png"))
+        {
+            return Err("The sheet path must end in .png".into());
+        }
+        let sidecar = match format {
+            MetadataFormat::Json => Some(png.with_extension("sprites.json")),
+            MetadataFormat::Yaml => Some(png.with_extension("sprites.yaml")),
+            MetadataFormat::Off => None,
+        };
+        for path in std::iter::once(png).chain(sidecar.as_deref()) {
+            match path.symlink_metadata() {
+                Ok(m) if m.is_file() => {}
+                Ok(_) => return Err(format!("{} is not a regular file", path.display())),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+                Err(e) => return Err(format!("{}: {e}", path.display())),
+            }
+        }
         let folder = png
             .parent()
             .filter(|p| !p.as_os_str().is_empty())
@@ -586,22 +605,103 @@ impl Sheet {
                 .write_image_data(&self.rgba)
                 .map_err(|e| e.to_string())?;
         }
-        let text = serde_json::to_string_pretty(&self.metadata(image)).unwrap() + "\n";
+
         let stage = |data: &[u8]| -> Result<tempfile::NamedTempFile, String> {
             let mut file = tempfile::NamedTempFile::new_in(folder)
                 .map_err(|e| format!("{}: {e}", folder.display()))?;
             std::io::Write::write_all(&mut file, data).map_err(|e| e.to_string())?;
             Ok(file)
         };
-        let (png_file, json_file) = (stage(&bytes)?, stage(text.as_bytes())?);
-        png_file
-            .persist(png)
-            .map_err(|e| format!("{}: {}", png.display(), e.error))?;
-        json_file
-            .persist(&json_path)
-            .map_err(|e| format!("{}: {}", json_path.display(), e.error))?;
-        Ok(json_path)
+        let png_file = stage(&bytes)?;
+        let publish_png = || {
+            png_file
+                .persist(png)
+                .map(|_| ())
+                .map_err(|e| format!("{}: {}", png.display(), e.error))
+        };
+        if let Some(path) = &sidecar {
+            let metadata = self.metadata(image);
+            let text = match format {
+                MetadataFormat::Json => {
+                    serde_json::to_string_pretty(&metadata).map_err(|e| e.to_string())? + "\n"
+                }
+                MetadataFormat::Yaml => yaml_metadata(&metadata),
+                MetadataFormat::Off => unreachable!(),
+            };
+            publish_pair(path, stage(text.as_bytes())?, publish_png)?;
+        } else {
+            publish_png()?;
+        }
+        Ok(sidecar)
     }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Default)]
+pub enum MetadataFormat {
+    #[default]
+    Json,
+    Yaml,
+    Off,
+}
+
+// YAML block collections for the sheet and frames, JSON flow values for
+// nested structures. Quote strings including user-supplied clip names.
+fn yaml_metadata(data: &Value) -> String {
+    use std::fmt::Write;
+    let mut text = String::from("frames:\n");
+    for frame in data["frames"].as_array().unwrap() {
+        text.push_str("  -\n");
+        for (key, value) in frame.as_object().unwrap() {
+            writeln!(text, "    {key}: {value}").unwrap();
+        }
+    }
+    text.push_str("meta:\n");
+    for (key, value) in data["meta"].as_object().unwrap() {
+        writeln!(text, "  {key}: {value}").unwrap();
+    }
+    text
+}
+
+// Publish the smaller sidecar first. Keep the previous one in the same
+// directory until the final PNG rename succeeds. Two renames cannot be
+// made crash-atomic on a general filesystem.
+fn publish_pair(
+    path: &Path,
+    staged: tempfile::NamedTempFile,
+    publish_png: impl FnOnce() -> Result<(), String>,
+) -> Result<(), String> {
+    let backup = match std::fs::File::open(path) {
+        Ok(mut old) => {
+            let mut copy = tempfile::NamedTempFile::new_in(staged.path().parent().unwrap())
+                .map_err(|e| e.to_string())?;
+            std::io::copy(&mut old, &mut copy).map_err(|e| e.to_string())?;
+            Some(copy)
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+        Err(e) => return Err(format!("{}: {e}", path.display())),
+    };
+    staged
+        .persist(path)
+        .map_err(|e| format!("{}: {}", path.display(), e.error))?;
+    if let Err(error) = publish_png() {
+        if let Some(old) = backup {
+            if let Err(failure) = old.persist(path) {
+                let reason = failure.error;
+                let mut recovery = failure.file.into_temp_path();
+                let location = recovery.display().to_string();
+                recovery.disable_cleanup(true);
+                return Err(format!(
+                    "{error}. Could not restore {}: {reason}. Backup: {location}",
+                    path.display()
+                ));
+            }
+        } else {
+            std::fs::remove_file(path)
+                .map_err(|e| format!("{error}. Could not remove {}: {e}", path.display()))?;
+        }
+        return Err(error);
+    }
+    Ok(())
 }
 
 fn round2(v: f32) -> f64 {
