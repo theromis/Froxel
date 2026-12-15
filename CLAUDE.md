@@ -48,7 +48,8 @@ irregular staggered bricks over an object's surface, derived from its
 cells and drawn with the strand boxes, `remote/skin.rs`). `mesh.rs` and `gpu.rs` draw the
 edit-mode mesh. `trace/` is the CPU path tracer (`trace/boxes.rs` is the BVH of strand
 boxes it and `trace.wgsl` walk beside the grid). `trace_gpu.rs` plus
-`trace.wgsl` and `blit.wgsl` are the wgpu tracer used by Render mode.
+`trace.wgsl` and `blit.wgsl` are the wgpu tracer used by Render mode. MCP `render` and `model_view`, their framing, and the named views are
+`remote/render.rs`.
 `import/` reads `.glb`, `.gltf`, and `.obj` meshes and voxelizes them (every touched
 cell, or by `coverage` on a finer pass with `keepThin`)
 (MCP `import_mesh`, `remote/import.rs`; Rhai `voxelize`, `script/import.rs`;
