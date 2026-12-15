@@ -70,7 +70,6 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
         "Export PNG…",
         "Metadata",
         "JSON",
-        "YAML",
         "None",
         "Back to editor",
         "Transparent",

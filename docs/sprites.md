@@ -36,22 +36,23 @@ sheet stays shown.
 ## Export
 
 Select **Metadata** and click **Export PNG…**. For `name.png`, **JSON**
-(the default) writes `name.sprites.json`, **YAML** writes `name.sprites.yaml`,
-and **None** writes only the PNG. Both formats contain the same fields.
-Existing files of the unselected formats stay untouched and may describe
-an older export. Legacy `name.json` files are never replaced. The offline
+(the default) writes `name.sprites.json`, and **None** writes only the PNG.
+Froxel writes metadata as JSON only. A `name.sprites.json` left from an
+earlier export stays untouched with **None** and may describe that older
+export, as does a `name.sprites.yaml` from a build that still wrote YAML.
+Legacy `name.json` files are never replaced. The offline
 library keeps its own `sprites.json` link.
 
 The exporter stages the files and publishes the PNG last. If the PNG
 rename fails it restores the previous metadata or removes the new sidecar.
 A crash between the two file replacements can still interrupt the pair.
 
-MCP and CLI clients can pass `metadataFormat` (`json`, `yaml`, `none`).
+MCP and CLI clients can pass `metadataFormat` (`json`, `none`).
 Read the returned `metadata` path instead of deriving it from the image.
 With `none` the reply contains `"metadata": null`.
 
 ```sh
-froxel run export_sprites --input examples/frog.vox --json '{"path":"frog.png","metadataFormat":"yaml"}'
+froxel run export_sprites --input examples/frog.vox --json '{"path":"frog.png","metadataFormat":"none"}'
 ```
 
 `export_sprites` uses the same settings as the studio. Its `rows` also take a pose map, `{"pose": {bone: [x, y,

@@ -119,9 +119,8 @@ pub(super) fn export(session: &mut Session, params: &Value) -> Result<Value, Str
         .unwrap_or("json")
     {
         "json" => MetadataFormat::Json,
-        "yaml" => MetadataFormat::Yaml,
         "none" => MetadataFormat::Off,
-        _ => return Err("metadataFormat must be json, yaml or none".into()),
+        _ => return Err("metadataFormat must be json or none".into()),
     };
     let spec = spec(session, params)?;
     let sheet = crate::sprites::build(session, &spec, &mut ())?;

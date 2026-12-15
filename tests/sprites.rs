@@ -338,11 +338,8 @@ fn metadata_modes_keep_recipes_and_failed_exports_intact() {
     let json = sheet.write(&png, MetadataFormat::Json).unwrap().unwrap();
     assert_eq!(json, png.with_extension("sprites.json"));
     assert_eq!(std::fs::read(&recipe).unwrap(), b"recipe");
-    let yaml = sheet.write(&png, MetadataFormat::Yaml).unwrap().unwrap();
-    assert_eq!(yaml, png.with_extension("sprites.yaml"));
-    assert!(std::fs::read_to_string(yaml)
-        .unwrap()
-        .starts_with("frames:\n"));
+    let text = std::fs::read_to_string(&json).unwrap();
+    assert!(serde_json::from_str::<serde_json::Value>(&text).unwrap()["frames"].is_array());
     std::fs::remove_file(&json).unwrap();
     std::fs::create_dir(&json).unwrap();
     std::fs::write(&png, b"previous").unwrap();

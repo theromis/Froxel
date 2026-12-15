@@ -102,8 +102,8 @@ server is still running. A server started with `--watch` reloads by itself.
   `emptyFilledPercent`, and `dropped` in the reply, and look at `preview` with
   `overlay: "boxes"`. Call it last, once the cells are final.
 - **Sprites**: `export_sprites` writes a sheet PNG. Use the returned `metadata` path.
-  `metadataFormat` selects `json` (default, `.sprites.json`), `yaml`
-  (`.sprites.yaml`) or `none` (PNG only, null metadata). Set
+  `metadataFormat` selects `json` (default, `.sprites.json`) or `none`
+  (PNG only, null metadata). Set
   `directions` (8) from `yaw` (−90, face-on) at `pitch` (30), `rows` of
   `{"pose": "current"}`, `{"pose": "rest"}`, a pose map
   `{"pose": {bone: [x, y, z, w]}}`, or `{"clip": name, "fps": 12}`,

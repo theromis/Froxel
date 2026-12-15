@@ -296,7 +296,6 @@ impl SpriteStudio {
                 }
                 ui.label("Metadata");
                 ui.selectable_value(&mut self.metadata, MetadataFormat::Json, "JSON");
-                ui.selectable_value(&mut self.metadata, MetadataFormat::Yaml, "YAML");
                 ui.selectable_value(&mut self.metadata, MetadataFormat::Off, "None");
                 let ready = self.built.is_some() && !self.busy();
                 if ui

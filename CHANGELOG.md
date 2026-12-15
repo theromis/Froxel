@@ -20,6 +20,7 @@
 
 ### Changed
 
+- Froxel writes JSON only. `export_sprites` and the Sprite Studio drop the YAML metadata format (`metadataFormat` is `json` or `none`; `yaml` is refused), and the asset library builder drops **Save YAML** and YAML recipes: a `.froxel.yaml` or `.yml` recipe is refused with a note to save it as JSON, and PyYAML is no longer needed.
 - A refused modifier stack names the modifier and its place in the stack; a Bevel, Noise, or Smooth over too large a box says to move it before Array and Mirror. The Bake and Remove stack tooltips say what each drops and that Undo brings it back.
 - Sprite Studio and `export_sprites` write the frame metadata as `name.sprites.json` by default, so it no longer overwrites a recipe named like the sheet. `metadataFormat` (Metadata in the studio) picks YAML (`name.sprites.yaml`) or no metadata. The offline catalogue keeps its `sprites.json` name.
 - A sprite export stages both files and puts the old metadata back if writing the PNG fails.

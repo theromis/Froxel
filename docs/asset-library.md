@@ -81,8 +81,7 @@ never executed by the editor.
 ## Build an optional offline catalog
 
 Build Froxel with `cargo build --release --bin froxel`. Use Python 3.9+
-with Pillow 9.1+ installed. YAML input also requires PyYAML 6
-(`python3 -m pip install Pillow "PyYAML>=6,<7"`). The builder runs the local executable. Pass
+with Pillow 9.1+ installed (`python3 -m pip install Pillow`). The builder runs the local executable. Pass
 `--binary /path/to/froxel` to select another build.
 
 ```sh
@@ -110,36 +109,19 @@ directory, preferably outside the input tree.
 
 ## Reversible recipes
 
-Use `.froxel.json`, `.froxel.yaml` or `.froxel.yml` for standalone recipes.
-The builder also accepts `.json`, `.yaml` and `.yml` overlays with `--recipe`.
-The [YAML tree](recipes/Alpine.froxel.yaml) and [JSON tree](../examples/library/Alpine.froxel.json)
-use the same operations and produce the same geometry.
+Use `.froxel.json` for standalone recipes, and `.json` overlays with
+`--recipe`. Recipes are JSON only: a `.froxel.yaml`, `.froxel.yml`,
+`.yaml`, or `.yml` recipe is refused with a note to save it as JSON. The
+[tree](../examples/library/Alpine.froxel.json) is an example.
 
 ```sh
-python3 tools/asset_library.py docs/recipes/Alpine.froxel.yaml --output target/tree
+python3 tools/asset_library.py examples/library/Alpine.froxel.json --output target/tree
 ```
 
 In the offline catalog, **Edit layers** switches operations on or off.
-**Save JSON** and **Save YAML** download the current settings in either
-format. Rebuild the variant to see the changes. The catalog always includes
-`recipe.json` for existing clients. Export preserves values and layer order.
-Comments and original formatting are not retained.
-
-Use one YAML document with unique string keys. Quote hex colours such as
-`"#915637"` because a bare hash starts a comment. Use `true` or `false`
-for switches. Anchors, aliases and explicit tags are unsupported.
-
-```yaml
-# tint.yaml applies to an existing VOX
-object: 0
-layers:
-  - tool: recolor
-    arguments: {from: 1, to: 2}
-```
-
-```sh
-python3 tools/asset_library.py examples/frog.vox --recipe tint.yaml --output target/tinted-yaml
-```
+**Save JSON** downloads the current settings. Rebuild the variant to see
+the changes. The catalog always includes `recipe.json` for existing
+clients. Export preserves values and layer order.
 
 For changes to an existing VOX, save a regular JSON recipe such as this
 one in `tint.json`. The optional object index defaults to zero.

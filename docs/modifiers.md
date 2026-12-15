@@ -68,4 +68,4 @@ When a script regenerates an object with a stack, the cells the script
 writes become the new source and the stack runs over them in the same undo
 step. Scripts and recipes use the same operations as MCP, with the same defaults: `set_modifiers`,
 `clear_modifiers` and `get_modifiers` ([MCP](mcp.md), [scripting](scripting.md)).
-A JSON or YAML recipe layer is `{"tool": "set_modifiers", "arguments": {...}}`.
+A JSON recipe layer is `{"tool": "set_modifiers", "arguments": {...}}`.
