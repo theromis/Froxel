@@ -1,14 +1,26 @@
-//! The model check: empty, hidden and disconnected objects, found on a
-//! background snapshot. Selecting a finding selects its object and picks
-//! the cells outside its largest part, the same highlight as Marquee, so the
-//! palette never changes. Any change to the checked objects makes the
-//! findings stale until the next check.
+//! The model check: empty, hidden and disconnected objects, enclosed
+//! cavities and, on request, mirror symmetry, found on a background
+//! snapshot. Selecting a finding selects its object and picks cells, the
+//! same highlight as Marquee, so the palette never changes. Any change to the
+//! checked objects makes the findings stale until the next check.
 use super::{Cell, Cells, EditorMode, Session, Volume};
+use std::collections::HashMap;
 use std::thread::JoinHandle;
 
 /// How the check decides what is one part.
 pub const CONTACT: &str =
     "Cells that share a face, an edge or a corner (26 neighbours) count as one part.";
+
+/// A part with at least this many voxels, other than the largest, is a
+/// separate detail (an eye, a button); smaller ones are stray voxels.
+pub const DETAIL_CELLS: usize = 8;
+
+/// The largest padded box, in cells, scanned for cavities: two bits a cell,
+/// 32 MiB. A sparser object is reported as too large instead.
+pub const MAX_CAVITY_BOX: u64 = 1 << 27;
+
+/// The axis names, for `symmetry`.
+pub const AXES: [&str; 3] = ["X", "Y", "Z"];
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
@@ -16,10 +28,28 @@ pub enum Kind {
     Empty,
     /// Hidden objects are listed, not checked.
     Hidden,
-    /// More than one part; `stray` is every cell outside the largest.
+    /// More than one part; `stray` is every cell outside the largest, of
+    /// which `details` parts have at least `DETAIL_CELLS` voxels.
     Disconnected {
         parts: usize,
+        details: usize,
         stray: Vec<Cell>,
+    },
+    /// Empty cells no path from outside reaches (6 neighbours, so a hole
+    /// by an edge or a corner is still sealed). `pockets` are small ones,
+    /// likely mistakes; `hollow` counts the empty cells of interiors at
+    /// least a quarter of the solid, which are likely intentional.
+    Cavities {
+        pockets: Vec<Vec<Cell>>,
+        hollow: usize,
+        hollow_cells: usize,
+    },
+    /// Cells with no counterpart across the middle plane of `axis`, and
+    /// mirrored pairs of different colours.
+    Asymmetric {
+        axis: usize,
+        unmatched: Vec<Cell>,
+        recolored: usize,
     },
     Failed(String),
 }
@@ -37,17 +67,223 @@ impl Finding {
         match &self.kind {
             Kind::Empty => format!("{name} is empty."),
             Kind::Hidden => format!("{name} is hidden and was not checked."),
-            Kind::Disconnected { parts, stray } => format!(
-                "{name}: {parts} disconnected parts, voxels outside the largest: {}.",
-                stray.len()
+            Kind::Disconnected {
+                parts,
+                details,
+                stray,
+            } => {
+                let small = parts - 1 - details;
+                format!(
+                    "{name}: {parts} disconnected parts ({details} separate details, {small} stray groups), voxels outside the largest: {}.",
+                    stray.len()
+                )
+            }
+            Kind::Cavities {
+                pockets,
+                hollow,
+                hollow_cells,
+            } => {
+                let mut text = format!("{name}:");
+                if !pockets.is_empty() {
+                    let cells: usize = pockets.iter().map(Vec::len).sum();
+                    text.push_str(&format!(
+                        " {} enclosed pockets of {cells} empty cells.",
+                        pockets.len()
+                    ));
+                }
+                if *hollow > 0 {
+                    text.push_str(&format!(
+                        " Hollow: {hollow} sealed interiors of {hollow_cells} cells, likely intentional."
+                    ));
+                }
+                text
+            }
+            Kind::Asymmetric {
+                axis,
+                unmatched,
+                recolored,
+            } => format!(
+                "{name}: {} voxels have no mirror across {}, {recolored} mirrored pairs differ in colour.",
+                unmatched.len(),
+                AXES[*axis]
             ),
             Kind::Failed(error) => format!("{name} could not be checked: {error}"),
         }
     }
+
+    /// The cells to pick when the finding is selected.
+    fn picks(&self, cells: &HashMap<Cell, u8>) -> Vec<Cell> {
+        match &self.kind {
+            Kind::Disconnected { stray, .. } => stray.clone(),
+            Kind::Asymmetric { unmatched, .. } => unmatched.clone(),
+            // The walls around each pocket: the pocket itself is empty.
+            Kind::Cavities { pockets, .. } => {
+                let mut walls: Vec<Cell> = pockets
+                    .iter()
+                    .flatten()
+                    .flat_map(|c| face_neighbours(*c))
+                    .filter(|n| cells.contains_key(n))
+                    .collect();
+                walls.sort_unstable();
+                walls.dedup();
+                walls
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    /// Cells to frame: the picks, or the empty pockets themselves.
+    fn frames(&self, cells: &HashMap<Cell, u8>) -> Vec<Cell> {
+        match &self.kind {
+            Kind::Cavities { pockets, .. } if !pockets.is_empty() => {
+                pockets.iter().flatten().copied().collect()
+            }
+            _ => self.picks(cells),
+        }
+    }
+}
+
+fn face_neighbours(c: Cell) -> [Cell; 6] {
+    [
+        (c.0 + 1, c.1, c.2),
+        (c.0 - 1, c.1, c.2),
+        (c.0, c.1 + 1, c.2),
+        (c.0, c.1 - 1, c.2),
+        (c.0, c.1, c.2 + 1),
+        (c.0, c.1, c.2 - 1),
+    ]
+}
+
+/// What the check looks for besides parts and cavities.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Options {
+    /// Compare each object with its mirror across the middle of this axis.
+    pub symmetry: Option<usize>,
+}
+
+/// Enclosed empty regions of `cells`: `(pockets, hollow interiors, their
+/// cells)`. Memory is two bits a cell of the box one cell larger than the
+/// cells on each side, refused past `MAX_CAVITY_BOX`.
+pub fn cavities(cells: &HashMap<Cell, u8>) -> Result<(Vec<Vec<Cell>>, usize, usize), String> {
+    let Some((min, max)) = super::occupied_bounds(cells) else {
+        return Ok((Vec::new(), 0, 0));
+    };
+    let lo = [min.0 - 1, min.1 - 1, min.2 - 1];
+    let dims = [
+        (max.0 - min.0 + 3) as u64,
+        (max.1 - min.1 + 3) as u64,
+        (max.2 - min.2 + 3) as u64,
+    ];
+    let volume = dims[0] * dims[1] * dims[2];
+    if volume > MAX_CAVITY_BOX {
+        return Err(format!(
+            "its box of {volume} cells is too large to scan for cavities"
+        ));
+    }
+    let n = volume as usize;
+    let index =
+        |x: i64, y: i64, z: i64| ((z as u64 * dims[1] + y as u64) * dims[0] + x as u64) as usize;
+    // Bit 0: solid. Bit 1: reached.
+    let mut bits = vec![0u64; n.div_ceil(32)];
+    let get = |bits: &[u64], i: usize, b: usize| bits[i / 32] >> ((i % 32) * 2 + b) & 1 == 1;
+    let set = |bits: &mut [u64], i: usize, b: usize| bits[i / 32] |= 1 << ((i % 32) * 2 + b);
+    for c in cells.keys() {
+        let i = index(
+            i64::from(c.0 - lo[0]),
+            i64::from(c.1 - lo[1]),
+            i64::from(c.2 - lo[2]),
+        );
+        set(&mut bits, i, 0);
+    }
+    let dims_i = dims.map(|d| d as i64);
+    let unpack = |i: usize| {
+        let i = i as i64;
+        [
+            i % dims_i[0],
+            i / dims_i[0] % dims_i[1],
+            i / (dims_i[0] * dims_i[1]),
+        ]
+    };
+    // Flood one region of empty cells from `start`, marking it reached.
+    // Returns its size and, while it stays under `keep`, its cells.
+    let flood = |bits: &mut Vec<u64>, start: usize, keep: usize| {
+        let mut stack = vec![start];
+        set(bits, start, 1);
+        let (mut size, mut kept) = (0usize, Vec::new());
+        while let Some(i) = stack.pop() {
+            size += 1;
+            let p = unpack(i);
+            if kept.len() <= keep {
+                kept.push((
+                    p[0] as i32 + lo[0],
+                    p[1] as i32 + lo[1],
+                    p[2] as i32 + lo[2],
+                ));
+            }
+            for axis in 0..3 {
+                for step in [-1i64, 1] {
+                    let mut q = p;
+                    q[axis] += step;
+                    if q[axis] < 0 || q[axis] >= dims_i[axis] {
+                        continue;
+                    }
+                    let j = index(q[0], q[1], q[2]);
+                    if !get(bits, j, 0) && !get(bits, j, 1) {
+                        set(bits, j, 1);
+                        stack.push(j);
+                    }
+                }
+            }
+        }
+        (size, kept)
+    };
+    // The padding makes the corner cell outside.
+    flood(&mut bits, 0, 0);
+    let limit = cells.len() / 4;
+    let (mut pockets, mut hollow, mut hollow_cells) = (Vec::new(), 0, 0);
+    for i in 0..n {
+        if !get(&bits, i, 0) && !get(&bits, i, 1) {
+            let (size, mut kept) = flood(&mut bits, i, limit);
+            if size > limit {
+                hollow += 1;
+                hollow_cells += size;
+            } else {
+                kept.sort_unstable();
+                pockets.push(kept);
+            }
+        }
+    }
+    Ok((pockets, hollow, hollow_cells))
+}
+
+/// Cells without a mirror across the middle plane of `axis`, and the
+/// number of mirrored pairs (counted once) whose colours differ.
+pub fn asymmetry(cells: &HashMap<Cell, u8>, axis: usize) -> (Vec<Cell>, usize) {
+    let Some((min, max)) = super::occupied_bounds(cells) else {
+        return (Vec::new(), 0);
+    };
+    let sum = [min.0 + max.0, min.1 + max.1, min.2 + max.2][axis];
+    let mirror = |c: Cell| match axis {
+        0 => (sum - c.0, c.1, c.2),
+        1 => (c.0, sum - c.1, c.2),
+        _ => (c.0, c.1, sum - c.2),
+    };
+    let mut unmatched = Vec::new();
+    let mut recolored = 0;
+    for (&c, &slot) in cells {
+        let m = mirror(c);
+        match cells.get(&m) {
+            None => unmatched.push(c),
+            Some(&other) if other != slot && c < m => recolored += 1,
+            Some(_) => {}
+        }
+    }
+    unmatched.sort_unstable();
+    (unmatched, recolored)
 }
 
 /// Find the problems of `objects`: (index, name, hidden, cells).
-pub fn check(objects: Vec<(usize, String, bool, Cells)>) -> Vec<Finding> {
+pub fn check(objects: Vec<(usize, String, bool, Cells)>, options: Options) -> Vec<Finding> {
     use crate::tools::{components, ComponentOp, ComponentSpec};
     let spec = ComponentSpec {
         op: ComponentOp::KeepLargest { keep: 1 },
@@ -59,25 +295,58 @@ pub fn check(objects: Vec<(usize, String, bool, Cells)>) -> Vec<Finding> {
     };
     let mut findings = Vec::new();
     for (object, name, hidden, cells) in objects {
-        let kind = if hidden {
-            Kind::Hidden
-        } else if cells.is_empty() {
-            Kind::Empty
-        } else {
-            match components(&cells, &spec) {
-                Ok(parts) if parts.components.len() > 1 => {
-                    let mut stray = parts.selected;
-                    stray.sort_unstable();
-                    Kind::Disconnected {
-                        parts: parts.components.len(),
-                        stray,
-                    }
-                }
-                Ok(_) => continue,
-                Err(error) => Kind::Failed(error),
-            }
+        let mut push = |kind| {
+            findings.push(Finding {
+                object,
+                name: name.clone(),
+                kind,
+            })
         };
-        findings.push(Finding { object, name, kind });
+        if hidden {
+            push(Kind::Hidden);
+            continue;
+        }
+        if cells.is_empty() {
+            push(Kind::Empty);
+            continue;
+        }
+        match components(&cells, &spec) {
+            Ok(parts) if parts.components.len() > 1 => {
+                let mut stray = parts.selected;
+                stray.sort_unstable();
+                push(Kind::Disconnected {
+                    parts: parts.components.len(),
+                    details: parts.components[1..]
+                        .iter()
+                        .filter(|part| part.cells >= DETAIL_CELLS)
+                        .count(),
+                    stray,
+                });
+            }
+            Ok(_) => {}
+            Err(error) => push(Kind::Failed(error)),
+        }
+        match cavities(&cells) {
+            Ok((pockets, hollow, hollow_cells)) if !pockets.is_empty() || hollow > 0 => {
+                push(Kind::Cavities {
+                    pockets,
+                    hollow,
+                    hollow_cells,
+                })
+            }
+            Ok(_) => {}
+            Err(error) => push(Kind::Failed(error)),
+        }
+        if let Some(axis) = options.symmetry {
+            let (unmatched, recolored) = asymmetry(&cells, axis);
+            if !unmatched.is_empty() || recolored > 0 {
+                push(Kind::Asymmetric {
+                    axis,
+                    unmatched,
+                    recolored,
+                });
+            }
+        }
     }
     findings
 }
@@ -95,6 +364,8 @@ pub struct ModelCheck {
     seen: Vec<Seen>,
     /// `None` until a check finishes.
     pub findings: Option<Vec<Finding>>,
+    /// What the next check looks for.
+    pub options: Options,
 }
 
 impl ModelCheck {
@@ -133,14 +404,16 @@ impl Session {
             .enumerate()
             .map(|(i, s)| (i, s.name.clone(), s.hidden, s.cells.clone()))
             .collect();
+        let options = self.model_check.options;
         let job = std::thread::Builder::new()
             .name("model-check".into())
-            .spawn(move || check(input))
+            .spawn(move || check(input, options))
             .map_err(|e| e.to_string())?;
         self.model_check = ModelCheck {
             job: Some(job),
             seen,
             findings: None,
+            options,
         };
         Ok(())
     }
@@ -177,14 +450,13 @@ impl Session {
             .ok_or("No such finding.")?;
         self.select_object(finding.object);
         self.editor_mode = EditorMode::Model;
-        let stray = match &finding.kind {
-            Kind::Disconnected { stray, .. } => stray.clone(),
-            _ => Vec::new(),
-        };
-        self.set_picked(stray.iter().copied().collect());
+        let cells = &self.objects[finding.object].cells;
+        let picks = finding.picks(cells);
+        let frames = finding.frames(cells);
+        self.set_picked(picks.iter().copied().collect());
         let t = self.objects[finding.object].translation;
         if let Some((min, max)) = super::occupied_bounds(
-            &stray
+            &frames
                 .iter()
                 .map(|c| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), 1u8))
                 .collect(),
@@ -201,8 +473,13 @@ impl Session {
             Kind::Disconnected { .. } => format!(
                 "{} Picked {} voxels outside the largest part of {}. {CONTACT}",
                 finding.text(),
-                stray.len(),
+                picks.len(),
                 finding.name
+            ),
+            Kind::Cavities { .. } if !picks.is_empty() => format!(
+                "{} Picked the {} voxels walling them in; a hole through a face opens a pocket.",
+                finding.text(),
+                picks.len()
             ),
             _ => finding.text(),
         };

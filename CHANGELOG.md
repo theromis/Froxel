@@ -11,6 +11,7 @@
 - Check the current scene for empty objects and disconnected parts in the background.
 - Clustered Tree, Faceted Boulder, Gabled Cottage and Plank Dock join the Model Library as editable Rhai templates.
 - Select a model check finding to pick the voxels outside the object's largest part; the Inspector's Model check section runs the same check, lists hidden objects, and marks findings stale after an edit.
+- The model check finds enclosed cavities (small pockets apart from hollow interiors), tells separate details from stray voxels, and compares mirror symmetry on a chosen axis.
 
 ### Fixed
 

@@ -38,9 +38,17 @@ Python, a catalog build or a browser.
   objects in the background and reports empty objects, disconnected parts
   and the number of voxels outside each largest part; hidden objects are
   listed as not checked. Face, edge and corner contact (26 neighbours) all
-  count as connected. Select a finding to select its object in Model mode,
-  pick the voxels outside its largest part, the same highlight as
-  **Marquee**, and frame them; Delete then removes them as one undo step.
+  count as connected. A part of at least 8 voxels other than the largest
+  is a separate detail (an eye, a button); smaller ones are stray voxels.
+  Enclosed cavities are empty cells no path through faces reaches from
+  outside: an opening keeps a cup from being one, small sealed pockets are
+  listed as likely mistakes, and an interior of a quarter of the solid or
+  more is a hollow model, likely intentional. Objects whose box exceeds
+  134 million cells are reported as too large to scan instead. Choose an
+  axis under **Symmetry** to also list voxels with no mirror across the
+  middle of that axis and mirrored pairs of different colours. Select a finding to select its object in Model mode,
+  pick the voxels it is about (outside the largest part, around a pocket,
+  without a mirror), the same highlight as **Marquee**, and frame them; Delete then removes them as one undo step.
   The palette and the document stay unchanged. Any edit, rename, show or
   hide makes the findings stale until the next check; Undo back to the
   checked state makes them current again.

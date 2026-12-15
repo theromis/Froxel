@@ -39,7 +39,7 @@ fn check_finds_disconnected_empty_and_hidden_objects() {
     assert_eq!(
         texts,
         [
-            "Tree: 2 disconnected parts, voxels outside the largest: 1.",
+            "Tree: 2 disconnected parts (0 separate details, 1 stray groups), voxels outside the largest: 1.",
             "Blank is empty.",
             "Ghost is hidden and was not checked.",
         ]
@@ -48,6 +48,7 @@ fn check_finds_disconnected_empty_and_hidden_objects() {
         findings[0].kind,
         Kind::Disconnected {
             parts: 2,
+            details: 0,
             stray: vec![(4, 4, 4)]
         }
     );
@@ -114,4 +115,132 @@ fn a_clean_scene_has_no_findings() {
     doc.start_model_check().unwrap();
     wait(&mut doc);
     assert_eq!(doc.model_check.findings, Some(Vec::new()));
+}
+
+/// A box of `n` cells a side from `at`, or only its shell.
+fn block(at: Cell, n: i32, shell: bool) -> HashMap<Cell, u8> {
+    let mut cells = HashMap::new();
+    for x in 0..n {
+        for y in 0..n {
+            for z in 0..n {
+                let edge = [x, y, z].iter().any(|&v| v == 0 || v == n - 1);
+                if edge || !shell {
+                    cells.insert((at.0 + x, at.1 + y, at.2 + z), 1);
+                }
+            }
+        }
+    }
+    cells
+}
+
+fn findings_of(cells: HashMap<Cell, u8>, options: Options) -> Vec<Finding> {
+    check(vec![(0, "Model".into(), false, cells.into())], options)
+}
+
+#[test]
+fn cavities_tell_pockets_from_hollow_models_and_openings() {
+    // A sealed hollow box: its interior is a quarter of the solid or more.
+    let hollow = findings_of(block((0, 0, 0), 6, true), Options::default());
+    assert_eq!(
+        hollow[0].kind,
+        Kind::Cavities {
+            pockets: vec![],
+            hollow: 1,
+            hollow_cells: 64
+        }
+    );
+    assert!(hollow[0].text().contains("likely intentional"));
+    // The same box open at the top is a cup: no finding.
+    let mut cup = block((0, 0, 0), 6, true);
+    for x in 1..5 {
+        for y in 1..5 {
+            cup.remove(&(x, y, 5));
+        }
+    }
+    assert!(findings_of(cup, Options::default()).is_empty());
+    // A bubble in a solid block is a pocket; a corner-only gap stays sealed.
+    let mut solid = block((0, 0, 0), 5, false);
+    solid.remove(&(2, 2, 2));
+    solid.remove(&(3, 3, 3));
+    solid.remove(&(4, 4, 4));
+    let found = findings_of(solid.clone(), Options::default());
+    let Kind::Cavities {
+        pockets, hollow, ..
+    } = &found[0].kind
+    else {
+        panic!("{found:?}")
+    };
+    assert_eq!(
+        (pockets.clone(), *hollow),
+        (vec![vec![(2, 2, 2)], vec![(3, 3, 3)]], 0)
+    );
+    // Selecting it picks the walls, not the empty cells.
+    let walls = found[0].picks(&solid);
+    assert_eq!(walls.len(), 12);
+    assert!(walls.iter().all(|c| solid.contains_key(c)));
+}
+
+#[test]
+fn disconnected_parts_separate_details_from_stray_voxels() {
+    let mut cells = block((0, 0, 0), 3, false);
+    cells.extend(block((10, 0, 0), 2, false));
+    cells.insert((20, 0, 0), 2);
+    let found = findings_of(cells, Options::default());
+    let Kind::Disconnected {
+        parts,
+        details,
+        stray,
+    } = &found[0].kind
+    else {
+        panic!("{found:?}")
+    };
+    assert_eq!((*parts, *details, stray.len()), (3, 1, 9));
+}
+
+#[test]
+fn symmetry_is_compared_only_on_request() {
+    let mut cells = block((0, 0, 0), 3, false);
+    cells.insert((3, 0, 0), 1);
+    cells.insert((1, 1, 1), 2);
+    assert!(findings_of(cells.clone(), Options::default()).is_empty());
+    let x = Options { symmetry: Some(0) };
+    let found = findings_of(cells.clone(), x);
+    let Kind::Asymmetric {
+        axis,
+        unmatched,
+        recolored,
+    } = &found[0].kind
+    else {
+        panic!("{found:?}")
+    };
+    // Across x = 1.5 the extra cell mirrors (0, 0, 0); the rest of the x = 0
+    // face has nothing at x = 3.
+    assert_eq!(*axis, 0);
+    assert!(!unmatched.contains(&(3, 0, 0)) && !unmatched.contains(&(0, 0, 0)));
+    assert!(unmatched.contains(&(0, 1, 0)));
+    assert_eq!(unmatched.len(), 8);
+    assert_eq!(*recolored, 1);
+    assert!(found[0].text().contains("across X"));
+    let sym = block((0, 0, 0), 3, false);
+    for axis in 0..3 {
+        assert!(findings_of(
+            sym.clone(),
+            Options {
+                symmetry: Some(axis)
+            }
+        )
+        .is_empty());
+    }
+}
+
+#[test]
+fn sparse_objects_are_refused_instead_of_filling_memory() {
+    let cells = HashMap::from([((0, 0, 0), 1), ((600, 600, 600), 1)]);
+    let found = findings_of(cells, Options::default());
+    assert!(found
+        .iter()
+        .any(|f| matches!(&f.kind, Kind::Failed(e) if e.contains("too large"))));
+    // Cells far apart along one axis only stay cheap and are checked.
+    let line = HashMap::from([((-1000, 0, 0), 1), ((1000, 0, 0), 1)]);
+    assert!(cavities(&line).is_ok());
 }

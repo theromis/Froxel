@@ -75,10 +75,15 @@ commands or scripts supplied by that folder.
   hidden or edited (shared cell storage, so Undo makes them current
   again). tools/asset_library.py also counts with connectivity 26.
   Tests: tests/model_check.rs.
-- [ ] **Start here.** Detect enclosed cavities and optionally compare symmetry on a chosen
-  axis. Bound memory on sparse scenes. Distinguish intentional openings,
-  hollow models and separate details. Add compact test fixtures.
-- [ ] Offer preview and explicit application of repairs such as removing
+- [x] Cavities, symmetry and classification (2026-12-15). `cavities`
+  floods empty cells from outside the padded box through faces, two bits a
+  cell, refusing boxes past 2^27 cells; sealed regions under a quarter of
+  the solid are pockets, larger ones hollow interiors. Openings make no
+  finding. Parts of 8 or more voxels are separate details, smaller ones
+  stray. `asymmetry` mirrors across the middle of a chosen axis. Selecting
+  a pocket picks its walls. Fixtures are built in tests/model_check.rs
+  (hollow box, cup, bubbles, diagonal gap, sparse pair).
+- [ ] **Start here.** Offer preview and explicit application of repairs such as removing
   tiny islands or filling a selected cavity. Show changed cell counts.
   Preserve the original on cancellation or error and support one-step Undo.
 
