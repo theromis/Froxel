@@ -497,6 +497,10 @@ impl WinitApp for WgpuWinitApp<'_> {
     }
 
     fn suspended(&mut self, _: &ActiveEventLoop) -> crate::Result<EventResult> {
+        // Froxel patch: tell the app before the window goes (`App::suspended`).
+        if let Some(running) = self.running.as_mut() {
+            running.app.suspended();
+        }
         #[cfg(target_os = "android")]
         self.drop_window()?;
         Ok(EventResult::Save)

@@ -485,6 +485,15 @@ impl eframe::App for Shell {
         self.draw(ui, frame);
         self.frame_stats.end(started);
     }
+
+    /// A phone or tablet sent the app to the background: write the recovery
+    /// copy now, since the system may stop the app without another frame.
+    fn suspended(&mut self) {
+        if let Err(e) = self.recovery.flush(&mut self.session) {
+            self.session.status = format!("Recovery copy failed: {e}");
+            eprintln!("{}", self.session.status);
+        }
+    }
 }
 
 impl Shell {

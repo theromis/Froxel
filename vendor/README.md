@@ -9,6 +9,13 @@ uses `outer_size` on iOS in both places and changes nothing elsewhere.
 - `eframe/src/native/wgpu_integration.rs`: `surface_size` for `Resized`.
 - `egui-wgpu/src/winit.rs`: the two surface creations.
 
+A second eframe change lets Froxel write a recovery copy when a phone sends
+it to the background: `epi::App::suspended`, called from the wgpu
+integration's `suspended` (winit's `Suspended`, sent on Android and iOS)
+before Android drops the window. Upstream tells the app only through
+`App::save`, and only with the `persistence` feature, which Froxel leaves
+off.
+
 `winit` 0.30.13 from crates.io, with the UIScene lifecycle added. iOS 27
 stops an app built with the iOS 26 SDK or later at launch unless it adopts
 UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
@@ -27,6 +34,6 @@ UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
   (guideline 2.5.1).
 
 `Cargo.toml` points at these copies through `[patch.crates-io]`. Drop the
-eframe and egui-wgpu copies once upstream sizes the surface the same way,
-and the winit copy once eframe moves to a winit with UIScene support and
+eframe and egui-wgpu copies once upstream sizes the surface the same way
+and gives the app a suspend hook, and the winit copy once eframe moves to a winit with UIScene support and
 without the private blur call.

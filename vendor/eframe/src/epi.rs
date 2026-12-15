@@ -214,6 +214,12 @@ pub trait App {
     /// The path can be customized via [`NativeOptions::persistence_path`].
     fn save(&mut self, _storage: &mut dyn Storage) {}
 
+    /// Called when the app goes to the background: winit's `Suspended`, sent
+    /// on Android and iOS. The system may stop the app afterwards without
+    /// another frame. (Froxel patch: upstream calls only [`Self::save`], and
+    /// only with the "persistence" feature.)
+    fn suspended(&mut self) {}
+
     /// Called once on shutdown, after [`Self::save`].
     ///
     /// If you need to abort an exit check `ctx.input(|i| i.viewport().close_requested())`

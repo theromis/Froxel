@@ -175,24 +175,8 @@ impl Recovery {
             self.clear();
             self.epoch = session.saved_epoch;
         }
-        if let Some(worker) = self.writer.take() {
-            if !worker.is_finished() {
-                self.writer = Some(worker);
-                return Ok(());
-            }
-            let Some(temp) = worker
-                .join()
-                .map_err(|_| "Background writer stopped".to_owned())??
-            else {
-                return Ok(());
-            };
-            if session.has_unsaved_changes() {
-                let copy = publish(temp, &session.document_name()).map_err(|e| e.to_string())?;
-                self.owned.push(copy);
-                if self.owned.len() > KEEP {
-                    self.owned.remove(0).discard();
-                }
-            }
+        if self.land(session, false)? {
+            return Ok(());
         }
         if Instant::now() < self.due {
             return Ok(());
@@ -229,6 +213,48 @@ impl Recovery {
                 })
                 .map_err(|e| e.to_string())?,
         );
+        Ok(())
+    }
+
+    /// Publish the copy the writer finished. With `wait`, wait for a copy
+    /// still being written; without, true means it is still being written.
+    fn land(&mut self, session: &mut Session, wait: bool) -> Result<bool, String> {
+        let Some(worker) = self.writer.take() else {
+            return Ok(false);
+        };
+        if !wait && !worker.is_finished() {
+            self.writer = Some(worker);
+            return Ok(true);
+        }
+        let Some(temp) = worker
+            .join()
+            .map_err(|_| "Background writer stopped".to_owned())??
+        else {
+            return Ok(false);
+        };
+        if session.has_unsaved_changes() {
+            let copy = publish(temp, &session.document_name()).map_err(|e| e.to_string())?;
+            self.owned.push(copy);
+            if self.owned.len() > KEEP {
+                self.owned.remove(0).discard();
+            }
+        }
+        Ok(false)
+    }
+
+    /// Write a copy of the unsaved document now and wait until it is on
+    /// disk. The window calls it when a phone or tablet sends the app to
+    /// the background (`Suspended`): the system may stop the app there
+    /// without another frame, and a copy waiting for its 45 s would lose
+    /// the last edits. Nothing happens while the recovery screen is up.
+    pub fn flush(&mut self, session: &mut Session) -> Result<(), String> {
+        if !self.pending.is_empty() {
+            return Ok(());
+        }
+        self.land(session, true)?;
+        self.due = Instant::now();
+        self.tick(session)?;
+        self.land(session, true)?;
         Ok(())
     }
 
@@ -366,6 +392,33 @@ mod tests {
             Vec::<String>::new()
         );
         assert_eq!(fs::read(source).unwrap(), b"original");
+    }
+
+    /// Going to the background writes the copy at once, not at the next
+    /// 45 s tick, and a second flush with nothing changed adds none.
+    #[test]
+    fn going_to_the_background_writes_a_copy_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = Session::new();
+        session.mark_unsaved();
+        let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+        session.objects[0].cells.insert((1, 2, 3), 5);
+        recovery.flush(&mut session).unwrap();
+        assert_eq!(recovery.owned.len(), 1);
+        assert!(recovery.writer.is_none());
+        recovery.flush(&mut session).unwrap();
+        assert_eq!(recovery.owned.len(), 1);
+        drop(recovery);
+        let files = available(dir.path());
+        assert_eq!(files.len(), 1);
+        let mut restored = Session::new();
+        files[0].restore(&mut restored).unwrap();
+        let mut normal = Session::new();
+        normal.import_bytes(&session.vox_bytes().unwrap()).unwrap();
+        assert_eq!(
+            normal.round_trip_differences(&restored),
+            Vec::<String>::new()
+        );
     }
 
     /// A document with every modifier alone and in a mix, a scripted
