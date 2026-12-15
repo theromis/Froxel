@@ -260,6 +260,40 @@ fn dismiss_on_press(ctx: &egui::Context, mobile: &mut MobileUi) {
     }
 }
 
+/// Keep a full-screen page (the library, the Sprite Studio, the recovery
+/// list) out of the notch, the status bar, and the home indicator: empty
+/// panels in the window colour cover the screen outside the safe area, and
+/// the page's own panels take what is left.
+pub(crate) fn reserve_safe_area(ui: &mut egui::Ui) {
+    let ctx = ui.ctx().clone();
+    let full = ctx.viewport_rect();
+    let safe = ctx.content_rect();
+    let fill = ui.visuals().window_fill;
+    let insets = [
+        ("safe_top", (safe.min.y - full.min.y).max(0.0)),
+        ("safe_bottom", (full.max.y - safe.max.y).max(0.0)),
+        ("safe_left", (safe.min.x - full.min.x).max(0.0)),
+        ("safe_right", (full.max.x - safe.max.x).max(0.0)),
+    ];
+    for (id, size) in insets {
+        if size <= 0.0 {
+            continue;
+        }
+        let panel = match id {
+            "safe_top" => egui::Panel::top(id),
+            "safe_bottom" => egui::Panel::bottom(id),
+            "safe_left" => egui::Panel::left(id),
+            _ => egui::Panel::right(id),
+        };
+        panel
+            .resizable(false)
+            .show_separator_line(false)
+            .exact_size(size)
+            .frame(egui::Frame::new().fill(fill))
+            .show(ui, |_| {});
+    }
+}
+
 fn fill_frame(fill: Color32, margin: egui::Margin) -> egui::Frame {
     egui::Frame::new().fill(fill).inner_margin(margin)
 }

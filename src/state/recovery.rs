@@ -258,6 +258,11 @@ impl Recovery {
         Ok(())
     }
 
+    /// The recovery list is on screen, asking what to do with old copies.
+    pub fn asking(&self) -> bool {
+        !self.pending.is_empty()
+    }
+
     pub fn update(&mut self, ui: &mut egui::Ui, session: &mut Session) -> bool {
         let ctx = ui.ctx().clone();
         if self.pending.is_empty() {

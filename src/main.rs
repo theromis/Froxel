@@ -546,6 +546,11 @@ impl Shell {
             }
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
         }
+        let full_page =
+            self.recovery.asking() || self.session.library_open || self.session.sprites_open;
+        if full_page && mobile::active() {
+            mobile::reserve_safe_area(ui);
+        }
         if self.recovery.update(ui, &mut self.session) {
             return;
         }
