@@ -73,7 +73,9 @@ server is still running. A server started with `--watch` reloads by itself.
   when one is needed. A script's `add_strand` replaces its strands on rerun
   (`tests/fixtures/examples/sedge_tuft.rhai`).
 - `set_modifiers` keeps an object's voxels as a source and runs `mirror`
-  (`axis`, `at`) and `recolor` (`from`, `to`) over them non-destructively;
+  (`axis`, `at`), `recolor` (`from`, `to`), `array` (`count`, `offset`),
+  `bevel` (`size`), `noise` (`amplitude`, `scale`, `seed`) and `smooth`
+  (`iterations`, `fillAt`, `removeAt`) over them non-destructively;
   `clear_modifiers` bakes (`keep: "result"`) or restores the source, and
   `get_modifiers` replies in `set_modifiers`' shape. A stack refuses to run
   over hand edits until it is cleared.

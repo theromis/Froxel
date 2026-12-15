@@ -4,7 +4,7 @@
 use egui::{DragValue, RichText, Ui};
 
 use super::*;
-use crate::state::modifiers::{Modifier, Op, Stack, AXES};
+use crate::state::modifiers::{Modifier, Op, Stack, AXES, MAX_ARRAY};
 
 enum Change {
     Add,
@@ -68,6 +68,35 @@ pub(super) fn modifiers(ui: &mut Ui, session: &mut Session) {
                     change = Some(Change::Push(Op::Recolor {
                         from: 1,
                         to: session.active_slot.max(1),
+                    }));
+                }
+                if ui.button("Add Array").clicked() {
+                    // Copies one cell apart along x, from the source's width.
+                    let xs = || stack.source.keys().map(|c| c.0);
+                    let step = xs()
+                        .max()
+                        .zip(xs().min())
+                        .map_or(2, |(hi, lo)| (hi - lo + 2).min(1024));
+                    change = Some(Change::Push(Op::Array {
+                        count: 3,
+                        offset: [step, 0, 0],
+                    }));
+                }
+                if ui.button("Add Bevel").clicked() {
+                    change = Some(Change::Push(Op::Bevel { size: 1 }));
+                }
+                if ui.button("Add Noise").clicked() {
+                    change = Some(Change::Push(Op::Noise {
+                        amplitude: 2.0,
+                        scale: 8.0,
+                        seed: 0,
+                    }));
+                }
+                if ui.button("Add Smooth").clicked() {
+                    change = Some(Change::Push(Op::Smooth {
+                        iterations: 1,
+                        fill_at: 17,
+                        remove_at: 9,
                     }));
                 }
             });
@@ -190,6 +219,58 @@ fn rows(ui: &mut Ui, stack: &Stack, active: u8, change: &mut Option<Change>, dra
                     {
                         *to = active.max(1);
                     }
+                }
+                Op::Array { count, offset } => {
+                    let resp = ui.add(DragValue::new(count).range(2..=MAX_ARRAY).prefix("count "));
+                    *dragging |= resp.on_hover_text("Copies in all, the input first").dragged();
+                    for (name, v) in AXES.iter().zip(offset.iter_mut()) {
+                        let resp = ui
+                            .add(DragValue::new(v).range(-1024..=1024).prefix(format!("{name} ")))
+                            .on_hover_text("Cells from one copy to the next");
+                        *dragging |= resp.dragged();
+                    }
+                }
+                Op::Bevel { size } => {
+                    let resp = ui
+                        .add(DragValue::new(size).range(1..=4).prefix("size "))
+                        .on_hover_text("Passes: each rounds the outside edges and corners off once more");
+                    *dragging |= resp.dragged();
+                }
+                Op::Noise {
+                    amplitude,
+                    scale,
+                    seed,
+                } => {
+                    let resp = ui
+                        .add(DragValue::new(amplitude).range(0.5..=32.0).speed(0.05).prefix("amount "))
+                        .on_hover_text("The most the surface moves, in cells");
+                    *dragging |= resp.dragged();
+                    let resp = ui
+                        .add(DragValue::new(scale).range(1.0..=512.0).speed(0.1).prefix("scale "))
+                        .on_hover_text("Bump size in cells");
+                    *dragging |= resp.dragged();
+                    let resp = ui
+                        .add(DragValue::new(seed).prefix("seed "))
+                        .on_hover_text("The same seed gives the same voxels");
+                    *dragging |= resp.dragged();
+                }
+                Op::Smooth {
+                    iterations,
+                    fill_at,
+                    remove_at,
+                } => {
+                    let resp = ui
+                        .add(DragValue::new(iterations).range(1..=8).prefix("passes "))
+                        .on_hover_text("Stops early when a pass changes nothing");
+                    *dragging |= resp.dragged();
+                    let resp = ui
+                        .add(DragValue::new(fill_at).range(1..=27).prefix("fill at "))
+                        .on_hover_text("Fill an empty cell with at least this many solid neighbours; 27 never fills");
+                    *dragging |= resp.dragged();
+                    let resp = ui
+                        .add(DragValue::new(remove_at).range(-1..=25).prefix("remove at "))
+                        .on_hover_text("Remove a solid cell with at most this many solid neighbours; -1 never removes");
+                    *dragging |= resp.dragged();
                 }
             });
             if edited != *modifier {

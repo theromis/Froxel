@@ -174,3 +174,147 @@ fn invalid_or_out_of_world_stacks_change_nothing() {
     assert!(doc.add_modifier_stack(0).is_err());
     assert!(doc.edit_modifiers(5, |_| Ok(())).is_err());
 }
+
+/// A solid box of slot 1 with one slot-3 cell in its top face, for the shaping
+/// modifiers.
+fn block() -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].cells = Cells::default();
+    for x in 0..8 {
+        for y in 0..8 {
+            for z in 0..8 {
+                doc.objects[0].cells.insert((x, y, z), 1);
+            }
+        }
+    }
+    doc.objects[0].cells.insert((3, 3, 7), 3);
+    doc.add_modifier_stack(0).unwrap();
+    doc
+}
+
+#[test]
+fn array_repeats_the_input_and_earlier_copies_win() {
+    let mut doc = scene();
+    push(
+        &mut doc,
+        Op::Array {
+            count: 3,
+            offset: [1, 0, 0],
+        },
+    );
+    // The copies overlap by one cell; each cell keeps the first slot it got.
+    assert_eq!(
+        sorted(&doc.objects[0].cells),
+        [
+            ((0, 0, 0), 1),
+            ((1, 0, 0), 2),
+            ((1, 1, 0), 1),
+            ((2, 0, 0), 2),
+            ((2, 1, 0), 1),
+            ((3, 0, 0), 2),
+            ((3, 1, 0), 1)
+        ]
+    );
+}
+
+#[test]
+fn bevel_rounds_corners_and_keeps_faces_and_slots() {
+    let mut doc = block();
+    push(&mut doc, Op::Bevel { size: 1 });
+    let cells = &doc.objects[0].cells;
+    assert!(!cells.contains_key(&(0, 0, 0)), "a corner goes");
+    assert!(cells.contains_key(&(4, 4, 0)), "a face stays");
+    assert!(cells.len() < 512);
+    assert!(cells.values().all(|s| *s == 1 || *s == 3));
+}
+
+#[test]
+fn noise_is_the_same_for_a_seed_and_differs_for_another() {
+    let run = |seed| {
+        let mut doc = block();
+        push(
+            &mut doc,
+            Op::Noise {
+                amplitude: 2.0,
+                scale: 4.0,
+                seed,
+            },
+        );
+        sorted(&doc.objects[0].cells)
+    };
+    let (a, b) = (run(7), run(7));
+    assert_eq!(a, b);
+    assert_ne!(a, run(8));
+    assert!(a.iter().all(|(_, s)| *s == 1 || *s == 3), "slots are kept");
+}
+
+#[test]
+fn smooth_fills_a_pit_like_the_smooth_tool() {
+    let mut doc = block();
+    // A pit in the top face, set before the stack keeps its source.
+    doc.remove_modifier_stack(0).unwrap();
+    doc.objects[0].cells.remove(&(4, 4, 7));
+    doc.add_modifier_stack(0).unwrap();
+    push(
+        &mut doc,
+        Op::Smooth {
+            iterations: 1,
+            fill_at: 17,
+            remove_at: -1,
+        },
+    );
+    assert_eq!(doc.objects[0].cells.get(&(4, 4, 7)), Some(&1));
+    doc.undo();
+    assert!(!doc.objects[0].cells.contains_key(&(4, 4, 7)));
+}
+
+#[test]
+fn an_array_leaving_the_world_is_refused_and_rolled_back() {
+    let mut doc = scene();
+    let before = sorted(&doc.objects[0].cells);
+    let refused = doc.edit_modifiers(0, |stack| {
+        stack.modifiers.push(Modifier {
+            op: Op::Array {
+                count: 64,
+                offset: [100, 0, 0],
+            },
+            enabled: true,
+        });
+        Ok(())
+    });
+    assert!(refused.is_err());
+    assert_eq!(sorted(&doc.objects[0].cells), before);
+    assert!(doc.objects[0]
+        .modifiers
+        .as_ref()
+        .unwrap()
+        .modifiers
+        .is_empty());
+    for op in [
+        Op::Array {
+            count: 1,
+            offset: [1, 0, 0],
+        },
+        Op::Array {
+            count: 3,
+            offset: [0, 0, 0],
+        },
+        Op::Bevel { size: 0 },
+        Op::Noise {
+            amplitude: 0.1,
+            scale: 8.0,
+            seed: 0,
+        },
+        Op::Smooth {
+            iterations: 9,
+            fill_at: 17,
+            remove_at: 9,
+        },
+    ] {
+        let result = doc.edit_modifiers(0, |stack| {
+            stack.modifiers.push(Modifier { op, enabled: true });
+            Ok(())
+        });
+        assert!(result.is_err(), "{op:?}");
+    }
+}

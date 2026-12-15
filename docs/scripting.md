@@ -1481,7 +1481,13 @@ so the modifiers never apply twice.
 
 ```rhai
 fill_box(0, 0, 0, 4, 2, 6, 1);
-set_modifiers([#{type: "mirror", axis: "x"}, #{type: "recolor", from: 1, to: 3}]);
+set_modifiers([
+    #{type: "mirror", axis: "x"},
+    #{type: "array", count: 3, offset: [0, 4, 0]},
+    #{type: "bevel", size: 1},
+    #{type: "noise", amplitude: 1.5, scale: 6, seed: 4},
+    #{type: "recolor", from: 1, to: 3},
+]);
 ```
 
 ## Markers

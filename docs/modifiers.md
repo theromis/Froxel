@@ -12,6 +12,19 @@ source exactly, and the order of the operations matters.
   on a voxel, the voxel stays.
 - **Add Recolor** gives every voxel of slot **from** slot **to**
   (**Active** picks the active palette slot).
+- **Add Array** repeats the input **count** times in all, each copy
+  **x y z** cells on from the one before (it starts one source width apart
+  on X). Where copies overlap, the earlier copy stays.
+- **Add Bevel** rounds outside edges and corners off: **size** passes of
+  the Smooth filter that only removes (a voxel with at most 12 solid
+  neighbours goes), so flat faces stay.
+- **Add Noise** pushes the surface in and out with fractal noise, the
+  Deform tool's displace: **amount** is the most it moves in cells, **scale**
+  the bump size, and the same **seed** always gives the same voxels.
+- **Add Smooth** runs the Smooth tool's majority filter over the whole
+  input: **passes**, **fill at** and **remove at** as in that tool.
+- No modifier makes a new colour: every voxel keeps a slot from the input,
+  so materials and emission stay with their slots.
 - Each modifier has a checkbox to turn it off, **Up** and **Down** to
   reorder it, and **Remove**. **Stack on** turns the whole stack off.
 - **Bake** keeps the voxels as they are and drops the stack. **Remove
@@ -36,6 +49,6 @@ the stack waiting, as after a hand edit.
 
 When a script regenerates an object with a stack, the cells the script
 writes become the new source and the stack runs over them in the same undo
-step. Scripts and recipes use the same operations as MCP: `set_modifiers`,
+step. Scripts and recipes use the same operations as MCP, with the same defaults: `set_modifiers`,
 `clear_modifiers` and `get_modifiers` ([MCP](mcp.md), [scripting](scripting.md)).
 A JSON or YAML recipe layer is `{"tool": "set_modifiers", "arguments": {...}}`.

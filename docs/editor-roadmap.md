@@ -116,13 +116,18 @@ tools/asset_library.py consistent where they measure the same property.
   `set_modifiers`, `clear_modifiers`, `get_modifiers` share one shape;
   tests/asset_library.py builds the same model from a JSON and a YAML
   recipe layer. Tests: tests/modifiers_tool.rs.
-- [ ] **Start here.** Add Array, Bevel, Noise and Smooth incrementally. Test deterministic
-  seeds, bounds, material preservation, Undo and rollback on invalid input.
-  Reuse the existing operation implementations and Rhai bindings.
+- [x] Array, Bevel, Noise and Smooth (2026-12-15). Bevel and Smooth call
+  the `smooth` filter (Bevel: removeAt 12, nothing filled), Noise the
+  `deform` displace with two octaves, so the tools and modifiers agree; MVMD
+  kinds 2 to 5, the `set_modifiers` item fields, the panel rows. Tests in
+  tests/modifiers.rs and tests/modifiers_tool.rs: same seed same voxels,
+  only input slots in the result, an array leaving the world refused and
+  rolled back, out-of-range settings refused, Undo, file and `get` round
+  trips of every kind.
 
 ## 4. Sprite Studio
 
-- [ ] Bring the offline atlas workflow into the editor. Preview 4, 8
+- [ ] **Start here.** Bring the offline atlas workflow into the editor. Preview 4, 8
   and 16 directions, selected poses and animation clips. Keep camera,
   scale and pivot stable across frames. Expose lighting, transparency,
   resolution and padding. Allow cancellation without partial output.

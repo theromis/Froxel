@@ -10,7 +10,10 @@ use std::collections::HashMap;
 /// The axis names, for `Op::Mirror`.
 pub const AXES: [&str; 3] = ["X", "Y", "Z"];
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Most copies one Array makes.
+pub const MAX_ARRAY: u16 = 64;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Op {
     /// Add the mirror image across the plane perpendicular to `axis` at
     /// cell edge `at`; `None` puts it just past the input's far side, so the
@@ -18,13 +21,41 @@ pub enum Op {
     Mirror { axis: u8, at: Option<i32> },
     /// Give every voxel of slot `from` slot `to`.
     Recolor { from: u8, to: u8 },
+    /// `count` copies in all (the input is the first), each `offset` cells
+    /// on from the one before. Where copies overlap, the earlier stays.
+    Array { count: u16, offset: [i32; 3] },
+    /// Round outside edges and corners off, `size` passes: MCP `smooth`
+    /// with nothing filled and a voxel with at most 12 solid neighbours
+    /// removed, so flat faces stay.
+    Bevel { size: u8 },
+    /// Push the surface in and out with fractal noise: MCP `deform`
+    /// displace with two octaves. The same seed gives the same voxels.
+    Noise {
+        amplitude: f32,
+        scale: f32,
+        seed: u32,
+    },
+    /// MCP `smooth` over the whole input: `iterations` passes of the
+    /// 26-neighbour majority filter with its `fill_at` and `remove_at`.
+    Smooth {
+        iterations: u8,
+        fill_at: u8,
+        remove_at: i8,
+    },
 }
+
+// Noise's numbers are checked finite, so equality is total.
+impl Eq for Op {}
 
 impl Op {
     pub fn label(&self) -> &'static str {
         match self {
             Op::Mirror { .. } => "Mirror",
             Op::Recolor { .. } => "Recolor",
+            Op::Array { .. } => "Array",
+            Op::Bevel { .. } => "Bevel",
+            Op::Noise { .. } => "Noise",
+            Op::Smooth { .. } => "Smooth",
         }
     }
 
@@ -36,17 +67,59 @@ impl Op {
             Op::Recolor { from, to } if from == 0 || to == 0 => {
                 Err("recolor slots are 1 to 255".into())
             }
+            Op::Array { count, offset }
+                if !(2..=MAX_ARRAY).contains(&count) || offset == [0; 3] =>
+            {
+                Err(format!(
+                    "array count is 2 to {MAX_ARRAY} and its offset is not [0, 0, 0]"
+                ))
+            }
+            Op::Array { offset, .. } if offset.iter().any(|v| v.abs() > 1024) => {
+                Err("array offset is -1024 to 1024 on each axis".into())
+            }
+            Op::Bevel { size } if !(1..=4).contains(&size) => Err("bevel size is 1 to 4".into()),
+            Op::Noise {
+                amplitude, scale, ..
+            } if !(0.5..=32.0).contains(&amplitude) || !(1.0..=512.0).contains(&scale) => {
+                Err("noise amplitude is 0.5 to 32 and scale 1 to 512".into())
+            }
+            Op::Smooth {
+                iterations,
+                fill_at,
+                remove_at,
+            } if !(1..=8).contains(&iterations)
+                || !(1..=27).contains(&fill_at)
+                || !(-1..=25).contains(&remove_at) =>
+            {
+                Err("smooth takes iterations 1 to 8, fillAt 1 to 27, removeAt -1 to 25".into())
+            }
             _ => Ok(()),
         }
     }
 
-    fn apply(&self, cells: &mut HashMap<Cell, u8>) {
+    fn apply(&self, cells: &mut HashMap<Cell, u8>) -> Result<(), String> {
+        let smooth = |cells: &mut HashMap<Cell, u8>, passes: u8, fill: i32, remove: i32| {
+            let Some((min, max)) = super::occupied_bounds(cells) else {
+                return Ok(());
+            };
+            let grow = |c: Cell, by: i32| (c.0 + by, c.1 + by, c.2 + by);
+            let done = crate::tools::smooth_checked(
+                cells,
+                grow(min, -1),
+                grow(max, 1),
+                u32::from(passes),
+                fill,
+                remove,
+            )?;
+            write(cells, &done.writes);
+            Ok::<(), String>(())
+        };
         match *self {
             Op::Mirror { axis, at } => {
                 let axis = usize::from(axis);
                 let get = |c: &Cell| [c.0, c.1, c.2][axis];
                 let Some(far) = cells.keys().map(get).max() else {
-                    return;
+                    return Ok(());
                 };
                 let at = at.unwrap_or(far + 1);
                 let copies: Vec<(Cell, u8)> = cells
@@ -68,6 +141,62 @@ impl Op {
                     }
                 }
             }
+            Op::Array { count, offset } => {
+                let input: Vec<(Cell, u8)> = cells.iter().map(|(c, s)| (*c, *s)).collect();
+                for k in 1..i32::from(count) {
+                    for &(c, slot) in &input {
+                        let at = (
+                            c.0 + offset[0] * k,
+                            c.1 + offset[1] * k,
+                            c.2 + offset[2] * k,
+                        );
+                        cells.entry(at).or_insert(slot);
+                    }
+                }
+            }
+            Op::Bevel { size } => smooth(cells, size, 27, 12)?,
+            Op::Smooth {
+                iterations,
+                fill_at,
+                remove_at,
+            } => smooth(cells, iterations, i32::from(fill_at), i32::from(remove_at))?,
+            Op::Noise {
+                amplitude,
+                scale,
+                seed,
+            } => {
+                if cells.is_empty() {
+                    return Ok(());
+                }
+                let spec = crate::tools::DeformSpec {
+                    op: crate::tools::DeformOp::Displace(crate::tools::Displace {
+                        amplitude: f64::from(amplitude),
+                        scale: f64::from(scale),
+                        octaves: 2,
+                        seed: u64::from(seed),
+                        bias: 0.0,
+                    }),
+                    region: None,
+                    axis: 2,
+                    origin: None,
+                    length: None,
+                    center: None,
+                };
+                let done = crate::tools::deform(cells, &spec)?;
+                write(cells, &done.writes);
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Apply `(x, y, z, slot)` writes; slot 0 removes.
+fn write(cells: &mut HashMap<Cell, u8>, writes: &[(i32, i32, i32, i32)]) {
+    for &(x, y, z, slot) in writes {
+        if slot == 0 {
+            cells.remove(&(x, y, z));
+        } else {
+            cells.insert((x, y, z), slot as u8);
         }
     }
 }
@@ -99,7 +228,7 @@ impl Stack {
         let mut cells: HashMap<Cell, u8> = (*self.source).clone();
         for modifier in self.modifiers.iter().filter(|m| m.enabled) {
             modifier.op.check()?;
-            modifier.op.apply(&mut cells);
+            modifier.op.apply(&mut cells)?;
         }
         let t = [translation.0, translation.1, translation.2];
         for c in cells.keys() {

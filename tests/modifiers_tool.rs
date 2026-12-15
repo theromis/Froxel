@@ -210,3 +210,35 @@ fn script_runs_feed_the_stack_and_scripts_can_set_it() {
     doc.undo();
     assert_eq!(doc.objects[0].cells.len(), 4);
 }
+
+#[test]
+fn every_kind_round_trips_through_get_and_the_file() {
+    let mut doc = doc();
+    let all = json!({"modifiers": [
+        {"type": "array", "count": 2, "offset": [0, 3, 0]},
+        {"type": "smooth", "iterations": 2, "fillAt": 14, "removeAt": -1},
+        {"type": "bevel", "size": 1, "enabled": false},
+        {"type": "noise", "amplitude": 1.5, "scale": 6.5, "seed": 99, "enabled": false},
+        {"type": "recolor", "from": 2, "to": 5},
+        {"type": "mirror", "axis": "y"}
+    ]});
+    let set = apply(&mut doc, "modifiers.set", &all).unwrap();
+    let mut loaded = Session::new();
+    loaded.import_bytes(&doc.vox_bytes().unwrap()).unwrap();
+    let got = apply(&mut loaded, "modifiers.get", &json!({})).unwrap();
+    assert_eq!(got["modifiers"], set["modifiers"]);
+    assert_eq!(got["modifiers"]["modifiers"][3]["amplitude"], 1.5);
+    assert_eq!(got["voxels"], set["voxels"]);
+    assert!(!loaded.modifiers_edited(0));
+    for bad in [
+        json!({"type": "array", "count": 3}),
+        json!({"type": "array", "count": 3, "offset": [1, 2]}),
+        json!({"type": "noise", "scale": 0.5}),
+        json!({"type": "smooth", "removeAt": 30}),
+    ] {
+        assert!(
+            apply(&mut doc, "modifiers.set", &json!({"modifiers": [bad]})).is_err(),
+            "{bad}"
+        );
+    }
+}

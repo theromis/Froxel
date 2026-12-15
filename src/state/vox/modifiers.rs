@@ -5,9 +5,12 @@
 //! it has cells and their local minimum (XYZI rebases local cells to the
 //! SIZE corner, so reopening shifts the source and planes by the same
 //! amount), whether the stack is on, the source cell count and cells
-//! (x, y, z as i32, slot), and the modifiers: kind (0 mirror, 1 recolor),
-//! enabled, then for a mirror its axis, whether it has a plane and the
-//! plane (i32), for a recolor its from and to slots.
+//! (x, y, z as i32, slot), and the modifiers: kind (0 mirror, 1 recolor,
+//! 2 array, 3 bevel, 4 noise, 5 smooth), enabled, then for a mirror its
+//! axis, whether it has a plane and the plane (i32); for a recolor its from
+//! and to slots; for an array its count (u16) and offset (3 i32); for a
+//! bevel its size; for noise its amplitude and scale (f32) and seed (u32);
+//! for smooth its iterations, fill at, and remove at (i8).
 
 use super::*;
 use crate::state::modifiers::{Modifier, Op, StoredStack};
@@ -58,6 +61,37 @@ pub(crate) fn encode(objects: &[Volume]) -> Option<Vec<u8>> {
                 Op::Recolor { from, to } => {
                     body.extend_from_slice(&[1, u8::from(modifier.enabled), from, to]);
                 }
+                Op::Array { count, offset } => {
+                    body.extend_from_slice(&[2, u8::from(modifier.enabled)]);
+                    body.extend_from_slice(&count.to_le_bytes());
+                    for v in offset {
+                        body.extend_from_slice(&v.to_le_bytes());
+                    }
+                }
+                Op::Bevel { size } => {
+                    body.extend_from_slice(&[3, u8::from(modifier.enabled), size])
+                }
+                Op::Noise {
+                    amplitude,
+                    scale,
+                    seed,
+                } => {
+                    body.extend_from_slice(&[4, u8::from(modifier.enabled)]);
+                    body.extend_from_slice(&amplitude.to_le_bytes());
+                    body.extend_from_slice(&scale.to_le_bytes());
+                    body.extend_from_slice(&seed.to_le_bytes());
+                }
+                Op::Smooth {
+                    iterations,
+                    fill_at,
+                    remove_at,
+                } => body.extend_from_slice(&[
+                    5,
+                    u8::from(modifier.enabled),
+                    iterations,
+                    fill_at,
+                    remove_at as u8,
+                ]),
             }
         }
     }
@@ -163,6 +197,37 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
                     Op::Recolor {
                         from: pair[0],
                         to: pair[1],
+                    }
+                }
+                2 => {
+                    let count = u16::from_le_bytes(take(body, &mut at, 2)?.try_into().unwrap());
+                    Op::Array {
+                        count,
+                        offset: [
+                            read_i32(body, &mut at)?,
+                            read_i32(body, &mut at)?,
+                            read_i32(body, &mut at)?,
+                        ],
+                    }
+                }
+                3 => Op::Bevel {
+                    size: take(body, &mut at, 1)?[0],
+                },
+                4 => {
+                    let amplitude = f32::from_bits(read_u32(body, &mut at)?);
+                    let scale = f32::from_bits(read_u32(body, &mut at)?);
+                    Op::Noise {
+                        amplitude,
+                        scale,
+                        seed: read_u32(body, &mut at)?,
+                    }
+                }
+                5 => {
+                    let v = take(body, &mut at, 3)?;
+                    Op::Smooth {
+                        iterations: v[0],
+                        fill_at: v[1],
+                        remove_at: v[2] as i8,
                     }
                 }
                 other => return Err(format!("MVMD modifier kind {other} is not supported")),
