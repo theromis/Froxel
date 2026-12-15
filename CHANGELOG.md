@@ -2,11 +2,6 @@
 
 ## Unreleased
 
-### Changed
-
-- Sprite Studio exports `name.sprites.json` by default to protect same-stem recipes. Choose YAML or PNG only in the editor or with `metadataFormat` in `export_sprites`. The offline catalog keeps its existing `sprites.json` name.
-- Stage both files before export and roll back the metadata if publishing the PNG fails.
-
 ### Added
 
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
@@ -25,6 +20,8 @@
 
 ### Changed
 
+- Sprite Studio and `export_sprites` write the frame metadata as `name.sprites.json` by default, so it no longer overwrites a recipe named like the sheet. `metadataFormat` (Metadata in the studio) picks YAML (`name.sprites.yaml`) or no metadata. The offline catalogue keeps its `sprites.json` name.
+- A sprite export stages both files and puts the old metadata back if writing the PNG fails.
 - Edits in large models redraw faster: the viewport rehashes and rebuilds only the chunks an edit changed, not their neighbours (a one-cell edit in a 2M-cell model went from 55 ms to 2.6 ms per frame).
 - The offline library builder draws its sprite sheets with `export_sprites`, so they share the Sprite Studio's fixed scale and pivot and its Aseprite-style `sprites.json`.
 - `export_sprites` rows take an explicit pose map, `{"pose": {bone: [x, y, z, w]}}`.

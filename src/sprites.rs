@@ -563,6 +563,11 @@ impl Sheet {
         self.height / self.cell[1]
     }
 
+    /// Write the PNG at `png` and, unless `format` is `Off`, its metadata
+    /// beside it (`.sprites.json` or `.sprites.yaml`), each staged in a
+    /// temporary file in the same folder. A failure before publishing
+    /// leaves both untouched; a failed PNG rename restores the old
+    /// metadata. Returns the metadata path.
     pub fn write(
         &self,
         png: &Path,
