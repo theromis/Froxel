@@ -27,10 +27,8 @@ fn too_long(count: usize) -> String {
 /// model, or Arrays one after another, cannot exhaust memory.
 pub const MAX_STACK_CELLS: usize = 256 * 256 * 256;
 
-fn too_many(cells: usize) -> String {
-    format!(
-        "The modifiers would make {cells} voxels, over the limit of {MAX_STACK_CELLS} (one 256³ model)."
-    )
+fn too_many(cells: usize, limit: usize) -> String {
+    format!("The modifiers would make {cells} or more voxels, over the limit of {limit}.")
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -84,6 +82,10 @@ impl Op {
             Op::Mirror { axis, .. } if axis > 2 => {
                 Err(format!("mirror axis {axis} is not 0, 1 or 2"))
             }
+            // A plane from a file is checked too: 2 * at must not overflow.
+            Op::Mirror { at: Some(at), .. } if !(-4096..=4096).contains(&at) => {
+                Err("mirror plane is a cell edge -4096 to 4096".into())
+            }
             Op::Recolor { from, to } if from == 0 || to == 0 => {
                 Err("recolor slots are 1 to 255".into())
             }
@@ -120,7 +122,12 @@ impl Op {
     /// Apply to `cells`. `frame` is the corner of the stack's source:
     /// Noise samples its field from there, so the same stack gives the same
     /// voxels wherever a file rebases the object's local cells.
-    fn apply(&self, cells: &mut HashMap<Cell, u8>, frame: Cell) -> Result<(), String> {
+    fn apply(
+        &self,
+        cells: &mut HashMap<Cell, u8>,
+        frame: Cell,
+        limit: usize,
+    ) -> Result<(), String> {
         let smooth = |cells: &mut HashMap<Cell, u8>, passes: u8, fill: i32, remove: i32| {
             let Some((min, max)) = super::occupied_bounds(cells) else {
                 return Ok(());
@@ -145,7 +152,7 @@ impl Op {
                     return Ok(());
                 };
                 let at = at.unwrap_or(far + 1);
-                if cells.len().saturating_mul(2) > MAX_STACK_CELLS {
+                if cells.len().saturating_mul(2) > limit {
                     // Copies may overlap the original; count exactly.
                     let added = cells
                         .keys()
@@ -155,8 +162,8 @@ impl Op {
                             !cells.contains_key(&(p[0], p[1], p[2]))
                         })
                         .count();
-                    if cells.len() + added > MAX_STACK_CELLS {
-                        return Err(too_many(cells.len() + added));
+                    if cells.len() + added > limit {
+                        return Err(too_many(cells.len() + added, limit));
                     }
                 }
                 let copies: Vec<(Cell, u8)> = cells
@@ -179,6 +186,21 @@ impl Op {
                 }
             }
             Op::Array { count, offset } => {
+                // Copies that clear the input's extent on some axis never
+                // overlap, so their total is known: refuse it before any
+                // allocation, or reserve it once instead of growing.
+                if let Some((min, max)) = super::occupied_bounds(cells) {
+                    let extent = [max.0 - min.0, max.1 - min.1, max.2 - min.2];
+                    let disjoint =
+                        (0..3).any(|a| i64::from(offset[a]).abs() > i64::from(extent[a]));
+                    if disjoint {
+                        let total = cells.len().saturating_mul(usize::from(count));
+                        if total > limit {
+                            return Err(too_many(total, limit));
+                        }
+                        cells.reserve(total - cells.len());
+                    }
+                }
                 let input: Vec<(Cell, u8)> = cells.iter().map(|(c, s)| (*c, *s)).collect();
                 for k in 1..i32::from(count) {
                     for &(c, slot) in &input {
@@ -188,11 +210,12 @@ impl Op {
                             c.2 + offset[2] * k,
                         );
                         cells.entry(at).or_insert(slot);
-                    }
-                    // Copies may overlap, so the count is checked as it
-                    // grows: memory stays near the limit.
-                    if cells.len() > MAX_STACK_CELLS {
-                        return Err(too_many(cells.len()));
+                        // Copies may overlap, so the count is checked as
+                        // it grows: the map never holds more than the
+                        // limit and one cell.
+                        if cells.len() > limit {
+                            return Err(too_many(cells.len(), limit));
+                        }
                     }
                 }
             }
@@ -277,6 +300,12 @@ pub struct Stack {
 impl Stack {
     /// The cells the stack gives for its source at `translation`.
     pub fn evaluate(&self, translation: Cell) -> Result<Cells, String> {
+        self.evaluate_within(translation, MAX_STACK_CELLS)
+    }
+
+    /// [`Stack::evaluate`] with a voxel limit other than one full 256³
+    /// model, so tests reach it with small stacks.
+    pub(crate) fn evaluate_within(&self, translation: Cell, limit: usize) -> Result<Cells, String> {
         if self.modifiers.len() > MAX_MODIFIERS {
             return Err(too_long(self.modifiers.len()));
         }
@@ -289,9 +318,9 @@ impl Stack {
         let mut cells: HashMap<Cell, u8> = (*self.source).clone();
         for modifier in self.modifiers.iter().filter(|m| m.enabled) {
             modifier.op.check()?;
-            modifier.op.apply(&mut cells, frame)?;
-            if cells.len() > MAX_STACK_CELLS {
-                return Err(too_many(cells.len()));
+            modifier.op.apply(&mut cells, frame, limit)?;
+            if cells.len() > limit {
+                return Err(too_many(cells.len(), limit));
             }
         }
         let t = [translation.0, translation.1, translation.2];

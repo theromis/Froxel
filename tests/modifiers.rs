@@ -352,3 +352,84 @@ fn a_stack_past_one_full_model_of_cells_is_refused() {
     assert!(error.contains("limit"), "{error}");
     assert_eq!(sorted(&doc.objects[0].cells), before);
 }
+
+fn line_stack(len: i32, ops: Vec<Op>) -> Stack {
+    Stack {
+        source: (0..len)
+            .map(|x| ((x, 0, 0), 1u8))
+            .collect::<HashMap<_, _>>()
+            .into(),
+        modifiers: ops
+            .into_iter()
+            .map(|op| Modifier { op, enabled: true })
+            .collect(),
+        enabled: true,
+        result: Cells::default(),
+    }
+}
+
+/// The voxel limit at its edges, with a small limit: disjoint copies reach
+/// it exactly and fail one past it, overlapping copies within it pass
+/// whatever their count, chains stop as they pass it, a mirror counts what
+/// it adds, and an earlier copy keeps its cells where copies overlap.
+#[test]
+fn the_voxel_limit_holds_at_its_edges() {
+    let array = |count, x| Op::Array {
+        count,
+        offset: [x, 0, 0],
+    };
+    let run = |stack: &Stack, limit| stack.evaluate_within((0, 0, 0), limit);
+    // 10 cells, 10 disjoint copies: exactly 100.
+    assert_eq!(
+        run(&line_stack(10, vec![array(10, 10)]), 100)
+            .unwrap()
+            .len(),
+        100
+    );
+    // Known disjoint, the total is refused before any copy is made.
+    let error = run(&line_stack(10, vec![array(11, 10)]), 100).unwrap_err();
+    assert!(error.contains("110"), "{error}");
+    // Overlapping copies a cell apart add one cell each.
+    assert_eq!(
+        run(&line_stack(10, vec![array(64, 1)]), 100).unwrap().len(),
+        73
+    );
+    // Overlapping copies are stopped as they pass the limit, not after.
+    let error = run(&line_stack(10, vec![array(64, 1), array(64, 1)]), 100).unwrap_err();
+    assert!(error.contains("101"), "{error}");
+    // In a chain whose second array interleaves with the first, growth
+    // stops one cell past the limit.
+    let chain = line_stack(10, vec![array(64, 100), array(64, 1000)]);
+    assert!(run(&chain, 1000).unwrap_err().contains("1001"));
+    // A mirror counts only what it adds.
+    let mirror = |at| Op::Mirror {
+        axis: 0,
+        at: Some(at),
+    };
+    assert_eq!(
+        run(&line_stack(50, vec![mirror(50)]), 100).unwrap().len(),
+        100
+    );
+    assert!(run(&line_stack(51, vec![mirror(51)]), 100).is_err());
+    assert_eq!(
+        run(&line_stack(50, vec![mirror(25)]), 50).unwrap().len(),
+        50
+    );
+    // The earlier copy keeps its colour where a later one lands on it.
+    let mut stack = line_stack(4, vec![array(3, 2)]);
+    stack.source = [
+        ((0, 0, 0), 1),
+        ((1, 0, 0), 1),
+        ((2, 0, 0), 7),
+        ((3, 0, 0), 7),
+    ]
+    .into_iter()
+    .collect::<HashMap<_, _>>()
+    .into();
+    let cells = run(&stack, 100).unwrap();
+    assert_eq!(cells[&(2, 0, 0)], 7);
+    assert_eq!(cells[&(4, 0, 0)], 7);
+    // A plane past the world, as a file might hold, is refused, not
+    // overflowed.
+    assert!(run(&line_stack(4, vec![mirror(i32::MAX)]), 100).is_err());
+}
