@@ -214,3 +214,13 @@ tests in an environment allowing local listeners. Record any skipped
 tests. Check narrow phone and desktop layouts, save and reopen an edited
 copy, and verify that errors leave the source untouched. Record measured
 results and remaining limitations before marking each item complete.
+
+Final pass, 2026-12-15, at ce9bb5b (Apple M4): `cargo fmt --check` and
+`git diff --check` clean; `cargo test --locked --bin froxel`, socket tests
+included, 949 passed and 3 ignored; release build; tests/asset_library.py
+(9), bridge_protocol.py, bridge_live.py, mcp_reload.py, and
+sprites_godot.py on Godot 4.5.1 passed. tests/panels.rs checks the narrow
+desktop layouts; no phone was attached. `froxel run fill_box --out` on a
+copy of the frog left the source byte for byte, `froxel voxrt` passed on
+the edited copy, and a refused argument wrote no output. Not covered:
+Unity, phones, and low-memory recovery.
