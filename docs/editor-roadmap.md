@@ -1,8 +1,14 @@
 # Froxel editor roadmap
 
-Updated 2026-12-14. The proposed focus for 0.7.0 is parametric assets,
+Updated 2026-12-15. The proposed focus for 0.7.0 is parametric assets,
 model checks and reversible editing. Version numbers and publication are
 separate release decisions.
+
+## Follow-up after the feature pass
+
+The completed feature checklist does not cover the persistence failures
+found in the [2026-12-15 stability audit](audit-2026-12-15.md). Continue
+with its first unchecked P0 item. Track fixes and verification there.
 
 ## How to continue
 

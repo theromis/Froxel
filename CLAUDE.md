@@ -7,6 +7,10 @@ The binary is `froxel`.
 
 When asked to continue the editor plan, follow [docs/editor-roadmap.md](docs/editor-roadmap.md).
 Start at its first unchecked item and update it after each verified step.
+For the stability audit or after completing the feature roadmap, follow
+[the 2026-12-15 audit](docs/audit-2026-12-15.md). Reproduce the open
+persistence bugs with `python3 tests/audit_modifiers.py -v` on a fresh
+release build before implementing fixes.
 
 ## Layout
 
