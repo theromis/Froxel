@@ -432,3 +432,90 @@ fn scripts_strands_and_skins_keep_their_owners_when_names_repeat() {
         assert_eq!(ghost.script.source, "// kept\n");
     }
 }
+
+fn recolors(count: usize, enabled: bool) -> Value {
+    let one = json!({"type": "recolor", "from": 1, "to": 2, "enabled": enabled});
+    json!({"modifiers": vec![one; count]})
+}
+
+/// One limit, 256 modifiers enabled or not, at every boundary: an edit past
+/// it changes nothing, a stack at it saves and reopens whole, the writer
+/// refuses a longer one however it got there, and a file written past it by
+/// an older build opens with its voxels and a warning.
+#[test]
+fn a_stack_holds_at_most_256_modifiers_everywhere() {
+    use crate::state::modifiers::MAX_MODIFIERS;
+    for count in [0, 1, 255, 256] {
+        for enabled in [false, true] {
+            let mut doc = doc();
+            apply(&mut doc, "modifiers.set", &recolors(count, enabled)).unwrap();
+            let mut loaded = reload(&doc);
+            let got = apply(&mut loaded, "modifiers.get", &json!({})).unwrap();
+            assert_eq!(
+                got["modifiers"]["modifiers"].as_array().unwrap().len(),
+                count
+            );
+            assert!(loaded.load_warnings.is_empty());
+        }
+    }
+    let mut first = doc();
+    apply(&mut first, "modifiers.set", &recolors(3, true)).unwrap();
+    // Opened from a file: clean, with nothing to undo.
+    let mut doc = reload(&first);
+    let (bytes, selected) = (doc.vox_bytes().unwrap(), doc.selected);
+    for frontend in ["mcp", "panel"] {
+        let error = if frontend == "mcp" {
+            apply(
+                &mut doc,
+                "modifiers.set",
+                &recolors(MAX_MODIFIERS + 1, false),
+            )
+            .unwrap_err()
+        } else {
+            doc.edit_modifiers(0, |stack| {
+                let one = stack.modifiers[0];
+                stack.modifiers.resize(MAX_MODIFIERS + 1, one);
+                Ok(())
+            })
+            .unwrap_err()
+        };
+        assert!(error.contains("256"), "{frontend}: {error}");
+        assert_eq!(doc.vox_bytes().unwrap(), bytes, "{frontend}");
+        assert_eq!(doc.selected, selected);
+        assert!(!doc.can_undo(), "{frontend}");
+        assert!(!doc.has_unsaved_changes(), "{frontend}");
+    }
+    // A stack past the limit that skipped the setter is not written.
+    let stack = doc.objects[0].modifiers.as_mut().unwrap();
+    let one = stack.modifiers[0];
+    stack.modifiers.resize(MAX_MODIFIERS + 1, one);
+    let error = doc.vox_bytes().unwrap_err();
+    assert!(error.contains("256"), "{error}");
+
+    // An older build wrote 257: patch a 256-entry file to what it wrote.
+    let mut doc = self::doc();
+    apply(&mut doc, "modifiers.set", &recolors(256, false)).unwrap();
+    let mut file = doc.vox_bytes().unwrap();
+    let at = file.windows(4).position(|w| w == b"MVMD").unwrap();
+    let size = u32::from_le_bytes(file[at + 4..at + 8].try_into().unwrap()) as usize;
+    let end = at + 12 + size;
+    // Recolors are four bytes each, after the stack's modifier count.
+    let count = end - 256 * 4 - 4;
+    assert_eq!(&file[count..count + 4], &256u32.to_le_bytes());
+    file[count..count + 4].copy_from_slice(&257u32.to_le_bytes());
+    file.splice(end..end, [1, 0, 1, 2]);
+    file[at + 4..at + 8].copy_from_slice(&((size + 4) as u32).to_le_bytes());
+    let main = u32::from_le_bytes(file[16..20].try_into().unwrap()) + 4;
+    file[16..20].copy_from_slice(&main.to_le_bytes());
+    let mut old = Session::new();
+    old.import_bytes(&file).unwrap();
+    assert_eq!(sorted(&old, 0), sorted(&doc, 0));
+    assert!(old.objects[0].modifiers.is_none());
+    assert!(
+        old.load_warnings
+            .iter()
+            .any(|w| w.contains("modifier stacks could not be read")),
+        "{:?}",
+        old.load_warnings
+    );
+}

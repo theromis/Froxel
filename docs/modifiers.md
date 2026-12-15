@@ -17,6 +17,10 @@ source exactly, and the order of the operations matters.
   on X). Where copies overlap, the earlier copy stays. A stack that would
   make more voxels than one full 256³ model (16,777,216) is refused, and
   the object keeps its cells.
+
+A stack holds at most 256 modifiers, enabled or not; adding past that is
+refused and nothing changes. A file an older Froxel wrote with a longer
+stack opens with its voxels and without the stack, with a warning.
 - **Add Bevel** rounds outside edges and corners off: **size** passes of
   the Smooth filter that only removes (a voxel with at most 12 solid
   neighbours goes), so flat faces stay.

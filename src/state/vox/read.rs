@@ -173,7 +173,17 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             if stacks.is_some() {
                 return Err("duplicate MVMD chunk".into());
             }
-            stacks = Some(super::modifiers::decode(body)?);
+            // Stacks the reader cannot take (written past a limit by an
+            // older build) are left out; the voxels are the stacks' result.
+            match super::modifiers::decode(body) {
+                Ok(stored) => stacks = Some(stored),
+                Err(error) => {
+                    warnings.push(format!(
+                        "The modifier stacks could not be read ({error}); they were left out and the voxels kept."
+                    ));
+                    stacks = Some(Vec::new());
+                }
+            }
         } else if &id == b"MVSK" {
             if skins.is_some() {
                 return Err("duplicate MVSK chunk".into());

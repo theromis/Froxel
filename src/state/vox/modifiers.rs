@@ -19,22 +19,46 @@
 //! for smooth its iterations, fill at, and remove at (i8).
 
 use super::*;
-use crate::state::modifiers::{Modifier, Op, StoredStack};
+use crate::state::modifiers::{Modifier, Op, StoredStack, MAX_MODIFIERS};
 
 pub(crate) const MVMD_VERSION: u32 = 2;
 const MAX_SOURCE: usize = 1 << 24;
-const MAX_MODIFIERS: usize = 256;
+const MAX_OBJECTS: usize = 65_536;
 
 /// The chunk for `objects`, each with the transform node it was written as
 /// (`trns`, `None` for an object the file leaves out).
-pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>> {
+/// Refused when a stack holds more than the reader takes, so a save never
+/// writes a file that will not open.
+pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<Vec<u8>>, String> {
     let kept: Vec<(&Volume, i32)> = objects
         .iter()
         .zip(trns)
         .filter_map(|(object, trn)| Some((object, (*trn)?)).filter(|_| object.modifiers.is_some()))
         .collect();
     if kept.is_empty() {
-        return None;
+        return Ok(None);
+    }
+    if kept.len() > MAX_OBJECTS {
+        return Err(format!(
+            "Only {MAX_OBJECTS} objects with modifier stacks can be saved."
+        ));
+    }
+    for (object, _) in &kept {
+        let stack = object.modifiers.as_ref().expect("kept");
+        if stack.modifiers.len() > MAX_MODIFIERS {
+            return Err(format!(
+                "`{}` has {} modifiers; a saved stack holds at most {MAX_MODIFIERS}.",
+                object.name,
+                stack.modifiers.len()
+            ));
+        }
+        if stack.source.len() > MAX_SOURCE {
+            return Err(format!(
+                "`{}` has a modifier source of {} voxels; a saved one holds at most {MAX_SOURCE}.",
+                object.name,
+                stack.source.len()
+            ));
+        }
     }
     let mut body = Vec::new();
     push_u32(&mut body, MVMD_VERSION);
@@ -108,7 +132,7 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Option<Vec<u8>
             }
         }
     }
-    Some(body)
+    Ok(Some(body))
 }
 
 fn push_u32(out: &mut Vec<u8>, value: u32) {
@@ -154,7 +178,7 @@ pub(crate) fn decode(body: &[u8]) -> Result<Vec<Stored>, String> {
         return Err(format!("MVMD version {version} is not supported"));
     }
     let count = read_u32(body, &mut at)? as usize;
-    if count > 65_536 {
+    if count > MAX_OBJECTS {
         return Err("MVMD has too many objects".into());
     }
     let mut out = Vec::with_capacity(count.min(1024));

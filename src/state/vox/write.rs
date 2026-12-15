@@ -258,7 +258,7 @@ pub(crate) fn save_graph(
     if let Some(body) = super::skin::encode(objects, &trns) {
         push_chunk(&mut children, b"MVSK", &body);
     }
-    if let Some(body) = super::modifiers::encode(objects, &trns) {
+    if let Some(body) = super::modifiers::encode(objects, &trns)? {
         push_chunk(&mut children, b"MVMD", &body);
     }
     Ok(wrap_vox(children))
@@ -750,7 +750,7 @@ pub(crate) fn save_scene(
     if let Some(body) = super::skin::encode(objects, &trns) {
         push_chunk(&mut children, b"MVSK", &body);
     }
-    if let Some(body) = super::modifiers::encode(objects, &trns) {
+    if let Some(body) = super::modifiers::encode(objects, &trns)? {
         push_chunk(&mut children, b"MVMD", &body);
     }
     Ok(wrap_vox(children))

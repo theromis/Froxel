@@ -13,6 +13,15 @@ pub const AXES: [&str; 3] = ["X", "Y", "Z"];
 /// Most copies one Array makes.
 pub const MAX_ARRAY: u16 = 64;
 
+/// The most modifiers one stack holds, enabled or not. Edits past it are
+/// refused before anything changes, the writer refuses a stack past it, and
+/// the reader takes no more (`vox/modifiers.rs`).
+pub const MAX_MODIFIERS: usize = 256;
+
+fn too_long(count: usize) -> String {
+    format!("A modifier stack holds at most {MAX_MODIFIERS} modifiers, not {count}.")
+}
+
 /// The most cells a stack may give: one full 256³ model. A modifier that
 /// would pass it is refused before it allocates, so an Array of a large
 /// model, or Arrays one after another, cannot exhaust memory.
@@ -252,6 +261,9 @@ pub struct Stack {
 impl Stack {
     /// The cells the stack gives for its source at `translation`.
     pub fn evaluate(&self, translation: Cell) -> Result<Cells, String> {
+        if self.modifiers.len() > MAX_MODIFIERS {
+            return Err(too_long(self.modifiers.len()));
+        }
         if !self.enabled || !self.modifiers.iter().any(|m| m.enabled) {
             return Ok(self.source.clone());
         }
@@ -373,6 +385,9 @@ impl Session {
             );
         }
         change(&mut stack)?;
+        if stack.modifiers.len() > MAX_MODIFIERS {
+            return Err(too_long(stack.modifiers.len()));
+        }
         let result = stack.evaluate(object.translation)?;
         stack.result = result.clone();
         self.transaction(|doc| {

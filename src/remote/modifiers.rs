@@ -7,7 +7,7 @@ use serde_json::{json, Value};
 
 use super::edit::object_arg;
 use super::{opt_bool, opt_str};
-use crate::state::modifiers::{Modifier, Op, Stack, MAX_ARRAY};
+use crate::state::modifiers::{Modifier, Op, Stack, MAX_ARRAY, MAX_MODIFIERS};
 use crate::state::Session;
 
 const AXES: [&str; 3] = ["x", "y", "z"];
@@ -201,10 +201,17 @@ fn reply(session: &Session, object: usize) -> Value {
 pub(super) fn set(session: &mut Session, params: &Value) -> Result<Value, String> {
     let object = object_arg(session, params, "object")?.unwrap_or(session.selected);
     let enabled = opt_bool(params, "enabled")?.unwrap_or(true);
-    let modifiers = params
+    let list = params
         .get("modifiers")
         .and_then(Value::as_array)
-        .ok_or("modifiers must be a list")?
+        .ok_or("modifiers must be a list")?;
+    if list.len() > MAX_MODIFIERS {
+        return Err(format!(
+            "modifiers holds at most {MAX_MODIFIERS} entries, not {}",
+            list.len()
+        ));
+    }
+    let modifiers = list
         .iter()
         .enumerate()
         .map(|(at, item)| modifier_arg(item, at))
