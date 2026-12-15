@@ -1,4 +1,6 @@
-//! An interactive preview of a bundled parametric model. The parameters are
+//! An interactive preview of a parametric model: a bundled Rhai starter or
+//! a scripted model the user saved in My models (never an external
+//! catalog, whose scripts are not run). The parameters are
 //! edited with the Script panel's widgets on a temporary document; a worker
 //! thread regenerates and renders each settled change. The current scene,
 //! its selection and its Undo history are only touched by Open copy or
@@ -22,29 +24,72 @@ pub(super) struct Generated {
     params: Vec<ScriptParam>,
 }
 
-/// Run `text` with `params` (or its declared defaults when `None`) in a
-/// fresh document, then render it and write it out.
+/// What a variation regenerates.
+#[derive(Clone)]
+pub(super) enum Template {
+    /// A bundled script, run in an empty document.
+    Script(Arc<str>),
+    /// A saved model: its first scripted object reruns with the new values
+    /// and every other object stays as saved.
+    File(Arc<Vec<u8>>),
+}
+
+/// Run the template with `params` (or, when `None`, its defaults: the
+/// declared values of a script, the saved values of a file) in a fresh
+/// document, then render it and write it out.
 pub(super) fn generate(
     name: &str,
-    text: &str,
+    template: &Template,
     params: Option<Vec<ScriptParam>>,
 ) -> Result<Generated, String> {
     let mut doc = Session::new();
-    doc.replace_empty();
-    doc.objects[0].name = name.to_string();
-    match params {
-        Some(params) => {
-            doc.objects[0].script.source = text.to_string();
-            doc.objects[0].script.params = params;
+    let index = match template {
+        Template::Script(text) => {
+            doc.replace_empty();
+            doc.objects[0].name = name.to_string();
+            match params {
+                Some(params) => {
+                    doc.objects[0].script.source = text.to_string();
+                    doc.objects[0].script.params = params;
+                }
+                None => doc.set_script(0, text)?,
+            }
+            0
         }
-        None => doc.set_script(0, text)?,
-    }
-    doc.regenerate_script_within(0, Some(crate::script::SCRIPT_TIMEOUT))?;
+        Template::File(bytes) => {
+            doc.import_bytes(bytes)?;
+            let index = doc
+                .objects
+                .iter()
+                .position(|o| !o.script.source.is_empty())
+                .ok_or("This model has no script.")?;
+            if let Some(params) = params {
+                doc.objects[index].script.params = params;
+            }
+            index
+        }
+    };
+    doc.regenerate_script_within(index, Some(crate::script::SCRIPT_TIMEOUT))?;
     Ok(Generated {
         thumb: render_thumbnail(&doc, YAW)?,
         bytes: Arc::new(doc.vox_bytes()?),
-        params: doc.objects[0].script.params.clone(),
+        params: doc.objects[index].script.params.clone(),
     })
+}
+
+/// A seed for `param` when it is an integer named `seed`, drawn from its
+/// range; `None` for any other parameter.
+pub(super) fn random_seed(param: &ScriptParam) -> Option<i32> {
+    let crate::script::ParamValue::Int { min, max, .. } = param.value else {
+        return None;
+    };
+    if !param.name.eq_ignore_ascii_case("seed") {
+        return None;
+    }
+    let mut raw = [0u8; 8];
+    getrandom::fill(&mut raw).ok()?;
+    let span = (i64::from(max) - i64::from(min) + 1) as u64;
+    Some((i64::from(min) + (u64::from_le_bytes(raw) % span) as i64) as i32)
 }
 
 struct Job {
@@ -64,18 +109,21 @@ struct Shown {
 enum Pick {
     Open,
     Insert,
+    Save,
     Cancel,
 }
 
 pub(super) enum Choice {
     Open(String, Vec<u8>),
     Insert(String, Vec<u8>),
+    /// Keep the variation in My models under this name.
+    Save(String, Vec<u8>),
     Cancel,
 }
 
 pub(super) struct Variation {
     name: String,
-    text: String,
+    template: Template,
     /// Holds the script object whose parameters the widgets edit.
     doc: Session,
     defaults: Vec<ScriptParam>,
@@ -85,17 +133,18 @@ pub(super) struct Variation {
     job: Option<Job>,
     shown: Option<Shown>,
     pub(super) error: String,
+    /// The name being typed for Save to My models.
+    save_name: Option<String>,
 }
 
 impl Variation {
-    pub(super) fn new(name: &str, text: &str) -> Self {
+    pub(super) fn new(name: &str, template: Template) -> Self {
         let mut doc = Session::new();
         doc.replace_empty();
         doc.objects[0].name = name.to_string();
-        doc.objects[0].script.source = text.to_string();
         let mut variation = Self {
             name: name.to_string(),
-            text: text.to_string(),
+            template,
             doc,
             defaults: Vec::new(),
             seen: Vec::new(),
@@ -103,6 +152,7 @@ impl Variation {
             job: None,
             shown: None,
             error: String::new(),
+            save_name: None,
         };
         variation.start(None);
         variation
@@ -113,11 +163,11 @@ impl Variation {
     }
 
     fn start(&mut self, params: Option<Vec<ScriptParam>>) {
-        let (name, text, run) = (self.name.clone(), self.text.clone(), params.clone());
+        let (name, template, run) = (self.name.clone(), self.template.clone(), params.clone());
         match std::thread::Builder::new()
             .name("variation-preview".into())
             .stack_size(16 << 20)
-            .spawn(move || generate(&name, &text, run))
+            .spawn(move || generate(&name, &template, run))
         {
             Ok(worker) => self.job = Some(Job { params, worker }),
             Err(e) => self.error = e.to_string(),
@@ -180,6 +230,28 @@ impl Variation {
         });
     }
 
+    /// Draw a new seed for each integer `seed` parameter, within its range.
+    /// Returns false when the script declares none.
+    pub(super) fn randomize(&mut self) -> bool {
+        let mut changed = false;
+        for param in &mut self.doc.objects[0].script.params {
+            if let (Some(seed), crate::script::ParamValue::Int { value, .. }) =
+                (random_seed(param), &mut param.value)
+            {
+                *value = seed;
+                changed = true;
+            }
+        }
+        changed
+    }
+
+    fn has_seed(&self) -> bool {
+        self.params().iter().any(|p| {
+            p.name.eq_ignore_ascii_case("seed")
+                && matches!(p.value, crate::script::ParamValue::Int { .. })
+        })
+    }
+
     pub(super) fn reset(&mut self) {
         if !self.defaults.is_empty() {
             self.doc.objects[0].script.params = self.defaults.clone();
@@ -194,7 +266,7 @@ impl Variation {
         }
         match &self.shown {
             Some(shown) if shown.params == self.params() => Ok(shown.bytes.to_vec()),
-            _ => generate(&self.name, &self.text, Some(self.params().to_vec()))
+            _ => generate(&self.name, &self.template, Some(self.params().to_vec()))
                 .map(|done| done.bytes.to_vec()),
         }
     }
@@ -248,6 +320,21 @@ impl Variation {
                     {
                         self.reset();
                     }
+                    if self.has_seed()
+                        && ui
+                            .button("Random seed")
+                            .on_hover_text("Draw a new seed within the script's range")
+                            .clicked()
+                    {
+                        self.randomize();
+                    }
+                    if ui
+                        .add_enabled(ready, egui::Button::new("Save to My models"))
+                        .on_hover_text("Keep this variation with its script and values as a template in My models")
+                        .clicked()
+                    {
+                        self.save_name = Some(format!("{} variation", self.name));
+                    }
                     if ui
                         .add_enabled(ready, egui::Button::new("Open copy"))
                         .on_hover_text("Open this variation as an unsaved copy that keeps its script and parameters")
@@ -266,10 +353,35 @@ impl Variation {
                         choice = Some(Pick::Cancel);
                     }
                 });
+                if let Some(mut name) = self.save_name.take() {
+                    ui.horizontal_wrapped(|ui| {
+                        ui.add(
+                            egui::TextEdit::singleline(&mut name)
+                                .hint_text("Model name")
+                                .desired_width(180.),
+                        );
+                        if ui.button("Save").clicked() {
+                            choice = Some(Pick::Save);
+                        } else if ui.button("Don't save").clicked() {
+                            return;
+                        }
+                        self.save_name = Some(name);
+                    });
+                }
             });
         let pick = choice?;
         if matches!(pick, Pick::Cancel) {
             return Some(Choice::Cancel);
+        }
+        if pick == Pick::Save {
+            let name = self.save_name.clone().unwrap_or_default();
+            return match self.current_bytes() {
+                Ok(bytes) => Some(Choice::Save(name, bytes)),
+                Err(e) => {
+                    self.error = e;
+                    None
+                }
+            };
         }
         self.choose(pick == Pick::Open)
     }
@@ -321,7 +433,7 @@ mod tests {
     fn variation_previews_debounce_drop_stale_runs_and_keep_last_good_image() {
         let ctx = egui::Context::default();
         let mut now = 0.;
-        let mut v = Variation::new("Bar", RADIUS);
+        let mut v = Variation::new("Bar", Template::Script(RADIUS.into()));
         settle(&mut v, &ctx, &mut now);
         assert_eq!(radius(&v.defaults), 3.0, "{}", v.error);
         assert_eq!(v.shown.as_ref().unwrap().stats, "3 voxels");
@@ -359,7 +471,7 @@ mod tests {
         let ctx = egui::Context::default();
         let mut now = 0.;
         let text = include_str!("../../../tests/fixtures/examples/lily_pad.rhai");
-        let mut v = Variation::new("Lily Pad", text);
+        let mut v = Variation::new("Lily Pad", Template::Script(text.into()));
         settle(&mut v, &ctx, &mut now);
         v.doc.write_script_float(0, "radius", 5.0);
         v.doc.write_script_int(0, "seed", 42);
@@ -389,5 +501,92 @@ mod tests {
         assert_eq!(added, cells.len());
         scene.undo();
         assert!(scene.snapshot() == before);
+    }
+    #[test]
+    fn random_seeds_only_fill_integer_seed_parameters_within_range() {
+        use crate::script::ParamValue;
+        let seed = ScriptParam {
+            name: "seed".into(),
+            value: ParamValue::Int {
+                value: 0,
+                min: 5,
+                max: 7,
+            },
+        };
+        let draws: std::collections::BTreeSet<_> =
+            (0..300).map(|_| random_seed(&seed).unwrap()).collect();
+        assert_eq!(draws.into_iter().collect::<Vec<_>>(), [5, 6, 7]);
+        let wide = ScriptParam {
+            name: "Seed".into(),
+            value: ParamValue::Int {
+                value: 0,
+                min: i32::MIN,
+                max: i32::MAX,
+            },
+        };
+        assert!(random_seed(&wide).is_some());
+        let float = ScriptParam {
+            name: "seed".into(),
+            value: ParamValue::Float {
+                value: 0.,
+                min: 0.,
+                max: 1.,
+            },
+        };
+        assert!(random_seed(&float).is_none());
+        let other = ScriptParam {
+            name: "count".into(),
+            value: seed.value.clone(),
+        };
+        assert!(random_seed(&other).is_none());
+
+        let ctx = egui::Context::default();
+        let mut now = 0.;
+        let mut bar = Variation::new("Bar", Template::Script(RADIUS.into()));
+        settle(&mut bar, &ctx, &mut now);
+        assert!(!bar.has_seed() && !bar.randomize());
+        let text = include_str!("../../../tests/fixtures/examples/hollow_log.rhai");
+        let mut log = Variation::new("Hollow Log", Template::Script(text.into()));
+        settle(&mut log, &ctx, &mut now);
+        assert!(log.has_seed() && log.randomize());
+    }
+
+    #[test]
+    fn saved_templates_rerun_with_new_values_and_keep_other_objects() {
+        let ctx = egui::Context::default();
+        let mut now = 0.;
+        let text = include_str!("../../../tests/fixtures/examples/lily_pad.rhai");
+        let mut base = Session::new();
+        base.replace_empty();
+        base.set_script(0, text).unwrap();
+        base.write_script_float(0, "radius", 5.0);
+        base.regenerate_script(0).unwrap();
+        let extra = base
+            .add_object(Some("Stone"), [40, 0, 0], None, true)
+            .unwrap();
+        base.objects[extra].cells = [((0, 0, 0), 1)].into_iter().collect();
+        let bytes = Arc::new(base.vox_bytes().unwrap());
+
+        let mut v = Variation::new("Pond", Template::File(bytes));
+        settle(&mut v, &ctx, &mut now);
+        assert_eq!(radius(&v.defaults), 5.0, "{}", v.error);
+        v.doc.write_script_float(0, "radius", 9.0);
+        settle(&mut v, &ctx, &mut now);
+        let Some(Choice::Open(_, out)) = v.choose(true) else {
+            panic!("{}", v.error)
+        };
+        let mut opened = Session::new();
+        opened.import_bytes(&out).unwrap();
+        assert_eq!(radius(&opened.objects[0].script.params), 9.0);
+        assert!(opened.objects[0].cells.len() > base.objects[0].cells.len());
+        assert!(opened
+            .objects
+            .iter()
+            .any(|o| o.name == "Stone" && o.cells.len() == 1));
+
+        let plain = Arc::new(Session::new().vox_bytes().unwrap());
+        let mut none = Variation::new("Plain", Template::File(plain));
+        settle(&mut none, &ctx, &mut now);
+        assert!(none.error.contains("no script"), "{}", none.error);
     }
 }

@@ -39,11 +39,17 @@ a store submission, a release or a push.
   model for the current values (the preview's bytes, or a fresh run of the
   same settings). Tests: `variation_*` in src/state/library. Limitation: a
   running preview is not interrupted, it finishes and is discarded.
-- [ ] **Start here.** Add a random seed action only for scripts declaring a compatible
-  parameter. Respect its range. Make a saved variation reproducible after
-  restart. Reuse My models for user templates. Add favorites and a
-  parametric filter. Test search, duplicate names and missing files.
-- [ ] Expand the collection with editable trees, rocks and buildings.
+- [x] Random seed, templates, favorites and filters (2026-12-14). **Random
+  seed** shows only for an integer `seed` parameter and draws inside its
+  range. **Save to My models** stores the variation; scripted files in My
+  models (never chosen folders or catalogs) are templates that rerun their
+  first scripted object. Favorites are stored in `favorites.json`;
+  **Favorites** and **Parametric** filter the list. Names differing only in
+  case are refused. Tests cover search, duplicate names, missing files,
+  reopening a saved variation and the seed range. Limitation: a file is
+  marked parametric by its `MVSC` chunk without parsing it; a false match
+  only shows an error when customized.
+- [ ] **Start here.** Expand the collection with editable trees, rocks and buildings.
   Confirm deterministic geometry for fixed settings and useful differences
   between seeds. Keep existing VOX files and starter names working.
 

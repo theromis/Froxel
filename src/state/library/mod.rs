@@ -1,6 +1,6 @@
 //! The editor's local model library. Only the bundled recipes run. External
 //! catalogs contribute VOX data and display metadata, never commands.
-use super::{dialog, storage, vox, Session};
+use super::{dialog, storage, Session};
 use serde_json::Value;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
@@ -55,6 +55,17 @@ struct Asset {
     findings: Vec<String>,
     triangles: Option<u64>,
     tags: String,
+    /// A bundled script or a scripted model in My models: Customize can
+    /// rerun it. External catalogs never are.
+    parametric: bool,
+}
+
+/// What the library shows besides the search text.
+#[derive(Clone, Copy, Default)]
+struct Filter {
+    review: bool,
+    favorites: bool,
+    parametric: bool,
 }
 
 impl Asset {
@@ -66,11 +77,20 @@ impl Asset {
             findings: Vec::new(),
             triangles: None,
             tags: String::new(),
+            parametric: false,
         }
     }
 
-    fn matches(&self, query: &str, review: bool) -> bool {
-        if review && self.findings.is_empty() {
+    /// The name favorites are stored under.
+    fn key(&self) -> String {
+        format!("{}/{}", self.category, self.name)
+    }
+
+    fn matches(&self, query: &str, filter: Filter, favorite: bool) -> bool {
+        if (filter.review && self.findings.is_empty())
+            || (filter.favorites && !favorite)
+            || (filter.parametric && !self.parametric)
+        {
             return false;
         }
         let text = format!("{} {} {}", self.name, self.category, self.tags).to_lowercase();
@@ -110,10 +130,13 @@ fn starters() -> Vec<Asset> {
 fn scripted(name: &'static str, text: &'static str) -> Asset {
     let mut asset = Asset::new(name, "Parametric", Source::Script(name, text));
     asset.tags = "rhai script procedural".into();
+    asset.parametric = true;
     asset
 }
 
-fn files(root: &Path, category: &str) -> Result<Vec<Asset>, String> {
+/// The models in `root`. With `scripts`, the user's own folder, a file
+/// carrying a script chunk is marked parametric; it is only read here, not run.
+fn files(root: &Path, category: &str, scripts: bool) -> Result<Vec<Asset>, String> {
     let mut assets = Vec::new();
     for entry in fs::read_dir(root).map_err(|e| format!("{}: {e}", root.display()))? {
         let entry = entry.map_err(|e| e.to_string())?;
@@ -128,7 +151,13 @@ fn files(root: &Path, category: &str) -> Result<Vec<Asset>, String> {
                 .unwrap_or_default()
                 .to_string_lossy()
                 .into_owned();
-            assets.push(Asset::new(&label, category, Source::File(path)));
+            let mut asset = Asset::new(&label, category, Source::File(path.clone()));
+            if scripts && fs::read(&path).is_ok_and(|bytes| bytes.windows(4).any(|w| w == b"MVSC"))
+            {
+                asset.parametric = true;
+                asset.tags = "rhai script procedural".into();
+            }
+            assets.push(asset);
         }
     }
     assets.sort_by_cached_key(|asset| asset.name.to_lowercase());
@@ -138,7 +167,7 @@ fn files(root: &Path, category: &str) -> Result<Vec<Asset>, String> {
 fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
     let manifest = root.join("library.json");
     if !manifest.exists() {
-        return files(root, "Folder");
+        return files(root, "Folder", false);
     }
     if manifest.is_symlink() {
         return Err("Choose the original catalog folder.".into());
@@ -191,15 +220,33 @@ fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
     Ok(assets)
 }
 
+#[cfg(test)]
+thread_local! {
+    /// Tests keep My models, favorites and the folder choice in a temporary
+    /// folder instead of the user's.
+    static TEST_HOME: std::cell::RefCell<Option<PathBuf>> = const { std::cell::RefCell::new(None) };
+}
+
 fn home() -> Option<PathBuf> {
-    vox::recent_store_path()
+    #[cfg(test)]
+    return TEST_HOME.with(|home| home.borrow().clone());
+    #[cfg(not(test))]
+    user_home()
+}
+
+#[cfg(not(test))]
+fn user_home() -> Option<PathBuf> {
+    super::vox::recent_store_path()
         .and_then(|p| p.parent().map(|d| d.join("models")))
         .or_else(|| {
             std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("Froxel/models"))
         })
 }
 
-fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
+/// Where a new model called `name` goes in `root`. A name differing from a
+/// saved one only in case is taken too, so folders on case-sensitive and
+/// case-insensitive disks agree.
+fn model_path(root: &Path, name: &str) -> Result<PathBuf, String> {
     let name = name.trim();
     if name.is_empty()
         || name.starts_with('.')
@@ -209,10 +256,41 @@ fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
         return Err("Choose a model name without a path.".into());
     }
     let path = root.join(format!("{name}.vox"));
-    if path.exists() {
+    let taken = |entry: fs::DirEntry| {
+        let path = entry.path();
+        path.extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("vox"))
+            && path
+                .file_stem()
+                .is_some_and(|stem| stem.to_string_lossy().eq_ignore_ascii_case(name))
+    };
+    if path.exists() || fs::read_dir(root).is_ok_and(|list| list.flatten().any(taken)) {
         return Err("That name is taken. Choose another name.".into());
     }
-    doc.write_vox_copy(&path)
+    Ok(path)
+}
+
+fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
+    doc.write_vox_copy(&model_path(root, name)?)
+}
+
+fn save_bytes(root: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
+    let path = model_path(root, name)?;
+    fs::create_dir_all(root).map_err(|e| e.to_string())?;
+    storage::snapshot(&path, bytes).map_err(|e| format!("Could not write {}: {e}", path.display()))
+}
+
+fn load_favorites(root: &Path) -> std::collections::BTreeSet<String> {
+    fs::read(root.join("favorites.json"))
+        .ok()
+        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+        .unwrap_or_default()
+}
+
+fn save_favorites(root: &Path, keys: &std::collections::BTreeSet<String>) -> Result<(), String> {
+    fs::create_dir_all(root).map_err(|e| e.to_string())?;
+    let bytes = serde_json::to_vec(keys).map_err(|e| e.to_string())?;
+    storage::replace(&root.join("favorites.json"), &bytes).map_err(|e| e.to_string())
 }
 
 impl Session {
@@ -348,7 +426,7 @@ mod tests {
         let assets = starters();
         let templates: Vec<_> = assets
             .iter()
-            .filter(|asset| asset.matches("rhai", false))
+            .filter(|asset| asset.matches("rhai", Filter::default(), false))
             .collect();
         assert_eq!(templates.len(), 2);
         for asset in templates {
@@ -383,7 +461,7 @@ mod tests {
         let original = fs::read(dir.path().join("Frog.vox")).unwrap();
         doc.new_document();
         assert!(save_copy(&doc, dir.path(), "Frog").is_err());
-        let list = files(dir.path(), "My models").unwrap();
+        let list = files(dir.path(), "My models", true).unwrap();
         assert_eq!(list.len(), 1);
         assert_eq!(list[0].source.bytes().unwrap(), original);
     }
@@ -436,10 +514,119 @@ mod tests {
         let manifest = dir.path().join("library.json");
         fs::write(&manifest,r#"[{"name":"Frog","folder":"asset-0001","category":"Animals","findings":["Review the eyes"],"triangles":12}]"#).unwrap();
         let assets = catalog(dir.path()).unwrap();
-        assert!(assets[0].matches("ANIMALS jaw", true));
-        assert!(!assets[0].matches("rock", false));
+        let review = Filter {
+            review: true,
+            ..Filter::default()
+        };
+        assert!(assets[0].matches("ANIMALS jaw", review, false));
+        assert!(!assets[0].matches("rock", Filter::default(), false));
         assert_eq!(assets[0].triangles, Some(12));
         fs::write(manifest, r#"[{"name":"Bad","folder":".."}]"#).unwrap();
         assert!(catalog(dir.path()).is_err());
+    }
+
+    fn with_home(dir: &Path) {
+        TEST_HOME.with(|home| *home.borrow_mut() = Some(dir.to_path_buf()));
+    }
+
+    fn variation_bytes(radius: f32, seed: i32) -> Vec<u8> {
+        let text = include_str!("../../../tests/fixtures/examples/lily_pad.rhai");
+        let mut doc = Session::new();
+        doc.replace_empty();
+        doc.objects[0].name = "Lily Pad".into();
+        doc.set_script(0, text).unwrap();
+        doc.write_script_float(0, "radius", radius);
+        doc.write_script_int(0, "seed", seed);
+        doc.regenerate_script(0).unwrap();
+        doc.vox_bytes().unwrap()
+    }
+
+    #[test]
+    fn saved_variations_are_parametric_templates_only_in_my_models() {
+        let dir = tempfile::tempdir().unwrap();
+        let bytes = variation_bytes(5.0, 42);
+        save_bytes(dir.path(), " Lily big ", &bytes).unwrap();
+        fs::write(dir.path().join("Plain.vox"), Source::Frog.bytes().unwrap()).unwrap();
+        // Duplicate names, in any case, and paths are refused; the file stays.
+        for name in ["Lily big", "LILY BIG", "../Lily", ""] {
+            assert!(save_bytes(dir.path(), name, b"other").is_err(), "{name}");
+        }
+        assert_eq!(fs::read(dir.path().join("Lily big.vox")).unwrap(), bytes);
+
+        let mine = files(dir.path(), "My models", true).unwrap();
+        let names: Vec<_> = mine
+            .iter()
+            .map(|a| (a.name.as_str(), a.parametric))
+            .collect();
+        assert_eq!(names, [("Lily big", true), ("Plain", false)]);
+        let parametric = Filter {
+            parametric: true,
+            ..Filter::default()
+        };
+        assert!(mine[0].matches("procedural lily", parametric, false));
+        assert!(!mine[1].matches("", parametric, false));
+        // An external folder is never offered as a template.
+        let folder = files(dir.path(), "Folder", false).unwrap();
+        assert!(folder.iter().all(|a| !a.parametric));
+
+        // Reopened after a restart, the template reruns to the same model.
+        let mut reopened = Session::new();
+        reopened
+            .open_library_copy("Lily big", &mine[0].source.bytes().unwrap())
+            .unwrap();
+        let cells = reopened.objects[0].cells.clone();
+        reopened.regenerate_script(0).unwrap();
+        assert_eq!(reopened.objects[0].cells, cells);
+        let mut fresh = Session::new();
+        fresh.import_bytes(&variation_bytes(5.0, 42)).unwrap();
+        assert_eq!(fresh.objects[0].cells, cells);
+    }
+
+    #[test]
+    fn favorites_persist_filter_and_survive_missing_files() {
+        let dir = tempfile::tempdir().unwrap();
+        with_home(dir.path());
+        fs::write(dir.path().join("Gone.vox"), Source::Frog.bytes().unwrap()).unwrap();
+        let mut library = Library::default();
+        let mut doc = Session::new();
+        let mut mobile = crate::mobile::MobileUi::default();
+        let ctx = egui::Context::default();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            library.show(ui, &mut doc, &mut mobile)
+        })
+        .textures_delta
+        .clear();
+        let gone = library.find("Gone");
+        let frog = library.find("Frog");
+        library.favorite(frog, &mut doc, &mut mobile);
+        library.favorite(gone, &mut doc, &mut mobile);
+        library.favorite(gone, &mut doc, &mut mobile);
+        assert_eq!(
+            load_favorites(dir.path()).into_iter().collect::<Vec<_>>(),
+            ["Starter/Frog"]
+        );
+        let favorites = Filter {
+            favorites: true,
+            ..Filter::default()
+        };
+        assert_eq!(library.visible(favorites), ["Frog"]);
+
+        // A model removed behind the library's back reports an error and
+        // leaves the scene alone.
+        fs::write(dir.path().join("Gone.vox"), b"").unwrap();
+        fs::remove_file(dir.path().join("Gone.vox")).unwrap();
+        let before = doc.snapshot();
+        assert!(library.open(gone, &mut doc, &mut mobile).is_err());
+        assert!(doc.snapshot() == before && !doc.can_undo());
+
+        // A fresh library reads the favorites back.
+        let mut again = Library::default();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            again.show(ui, &mut doc, &mut mobile)
+        })
+        .textures_delta
+        .clear();
+        assert_eq!(again.visible(favorites), ["Frog"]);
+        assert!(again.find_opt("Gone").is_none());
     }
 }

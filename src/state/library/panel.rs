@@ -89,7 +89,8 @@ pub(crate) struct Library {
     assets: Vec<Asset>,
     folder: Option<PathBuf>,
     search: String,
-    review: bool,
+    filter: Filter,
+    favorites: std::collections::BTreeSet<String>,
     save_name: Option<String>,
     message: String,
     angles: HashMap<usize, u8>,
@@ -107,6 +108,7 @@ enum Action {
     Insert(usize),
     Turn(usize),
     Customize(usize),
+    Favorite(usize),
 }
 
 impl Library {
@@ -126,7 +128,7 @@ impl Library {
         self.message.clear();
         if let Some(root) = home() {
             if root.is_dir() {
-                match files(&root, "My models") {
+                match files(&root, "My models", true) {
                     Ok(assets) => self.assets.extend(assets),
                     Err(e) => self.message = e,
                 }
@@ -146,7 +148,7 @@ impl Library {
 
     fn set_folder(&mut self, folder: Option<PathBuf>) {
         self.folder = folder;
-        self.review = false;
+        self.filter = Filter::default();
         self.search.clear();
         self.refresh();
         if let Some(root) = home() {
@@ -250,8 +252,24 @@ impl Library {
                         );
                     }
                 }
-                ui.add(egui::Label::new(RichText::new(&asset.name).strong().size(17.)).truncate())
+                ui.horizontal(|ui| {
+                    let favorite = self.favorites.contains(&asset.key());
+                    if ui
+                        .selectable_label(favorite, if favorite { "★" } else { "☆" })
+                        .on_hover_text(if favorite {
+                            "Remove from favorites"
+                        } else {
+                            "Add to favorites"
+                        })
+                        .clicked()
+                    {
+                        action = Some(Action::Favorite(i));
+                    }
+                    ui.add(
+                        egui::Label::new(RichText::new(&asset.name).strong().size(17.)).truncate(),
+                    )
                     .on_hover_text(&asset.name);
+                });
                 ui.add(egui::Label::new(summary).truncate())
                     .on_hover_text(summary);
                 let mut details = asset.category.clone();
@@ -259,7 +277,7 @@ impl Library {
                     details.push_str(&format!(" · {n} triangles"));
                 }
                 ui.add(egui::Label::new(RichText::new(details).small()).truncate());
-                if matches!(asset.source, Source::Script(..)) {
+                if asset.parametric {
                     if ui
                         .link("Customize parameters")
                         .on_hover_text("Preview variations before opening or inserting")
@@ -305,8 +323,26 @@ impl Library {
                 return Ok(());
             }
             Action::Customize(i) => {
-                if let Source::Script(name, text) = self.assets[i].source {
-                    self.variation = Some(super::variation::Variation::new(name, text));
+                use super::variation::{Template, Variation};
+                let asset = &self.assets[i];
+                let template = match &asset.source {
+                    Source::Script(_, text) => Template::Script((*text).into()),
+                    Source::File(_) if asset.parametric => {
+                        Template::File(std::sync::Arc::new(asset.source.bytes()?))
+                    }
+                    _ => return Err("This model has no parameters.".into()),
+                };
+                self.variation = Some(Variation::new(&asset.name, template));
+                return Ok(());
+            }
+            Action::Favorite(i) => {
+                let key = self.assets[i].key();
+                if !self.favorites.remove(&key) {
+                    self.favorites.insert(key);
+                }
+                if let Some(root) = home() {
+                    save_favorites(&root, &self.favorites)
+                        .map_err(|e| format!("Could not save favorites: {e}"))?;
                 }
                 return Ok(());
             }
@@ -365,6 +401,15 @@ impl Library {
             }
             Some(Choice::Open(name, bytes)) => self.deliver(session, mobile, name, bytes, true),
             Some(Choice::Insert(name, bytes)) => self.deliver(session, mobile, name, bytes, false),
+            Some(Choice::Save(name, bytes)) => home()
+                .ok_or_else(|| "No library folder available".to_string())
+                .and_then(|root| save_bytes(&root, &name, &bytes))
+                .map(|()| {
+                    self.search.clear();
+                    self.filter = Filter::default();
+                    self.refresh();
+                    self.message = format!("Added {} to My models.", name.trim());
+                }),
         };
         if let Err(e) = result {
             if let Some(variation) = &mut self.variation {
@@ -385,6 +430,7 @@ impl Library {
             self.folder = home()
                 .and_then(|p| fs::read(p.join("folder.json")).ok())
                 .and_then(|bytes| serde_json::from_slice(&bytes).ok());
+            self.favorites = home().map(|p| load_favorites(&p)).unwrap_or_default();
             self.refresh();
         }
         self.poll(&ctx);
@@ -481,7 +527,7 @@ impl Library {
                         {
                             Ok(()) => {
                                 self.search.clear();
-                                self.review = false;
+                                self.filter = Filter::default();
                                 self.refresh();
                                 self.message = format!("Added {name} to My models.");
                             }
@@ -501,7 +547,9 @@ impl Library {
                         .hint_text("Search models or categories")
                         .desired_width(220.),
                 );
-                ui.checkbox(&mut self.review, "Needs review");
+                ui.checkbox(&mut self.filter.review, "Needs review");
+                ui.checkbox(&mut self.filter.favorites, "Favorites");
+                ui.checkbox(&mut self.filter.parametric, "Parametric");
             });
             if !self.report.is_empty() {
                 ui.horizontal(|ui| {
@@ -536,12 +584,14 @@ impl Library {
                 .assets
                 .iter()
                 .enumerate()
-                .filter(|(_, a)| a.matches(&self.search, self.review))
+                .filter(|(_, a)| {
+                    a.matches(&self.search, self.filter, self.favorites.contains(&a.key()))
+                })
                 .map(|(i, _)| i)
                 .collect();
             ui.separator();
             if ids.is_empty() {
-                ui.label("No matching models. Clear the search or review filter.");
+                ui.label("No matching models. Clear the search or filters.");
                 return;
             }
             let mut action = None;
@@ -580,6 +630,43 @@ impl Library {
                 ctx.request_repaint();
             }
         });
+    }
+}
+
+#[cfg(test)]
+impl Library {
+    pub(super) fn find_opt(&self, name: &str) -> Option<usize> {
+        self.assets.iter().position(|a| a.name == name)
+    }
+
+    pub(super) fn find(&self, name: &str) -> usize {
+        self.find_opt(name).unwrap()
+    }
+
+    pub(super) fn favorite(
+        &mut self,
+        i: usize,
+        session: &mut Session,
+        mobile: &mut crate::mobile::MobileUi,
+    ) {
+        self.act(Action::Favorite(i), session, mobile).unwrap();
+    }
+
+    pub(super) fn open(
+        &mut self,
+        i: usize,
+        session: &mut Session,
+        mobile: &mut crate::mobile::MobileUi,
+    ) -> Result<(), String> {
+        self.act(Action::Open(i), session, mobile)
+    }
+
+    pub(super) fn visible(&self, filter: Filter) -> Vec<&str> {
+        self.assets
+            .iter()
+            .filter(|a| a.matches("", filter, self.favorites.contains(&a.key())))
+            .map(|a| a.name.as_str())
+            .collect()
     }
 }
 

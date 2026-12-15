@@ -7,6 +7,7 @@
 - Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
 - Open Lily Pad and Hollow Log as editable Rhai templates in the Model Library.
 - Preview Lily Pad and Hollow Log variations in the Model Library: change their parameters, reset them, then open or insert the result.
+- Draw a random seed, save a variation to My models as a reusable template, mark favorites, and filter the Model Library by favorites or parametric models.
 - Check the current scene for empty objects and disconnected parts in the background.
 
 ## 0.6.0 – 2026-12-14

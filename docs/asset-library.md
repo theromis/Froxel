@@ -18,8 +18,19 @@ Python, a catalog build or a browser.
   defaults. **Open copy** opens the variation with its script and values, so
   **Regenerate** in **Script** gives the same model. **Insert voxels** adds
   its visible cells as one undoable edit. **Cancel** or Escape returns to the
-  library and leaves the scene, selection and Undo as they were. Use **Add
-  current** to keep an edited template in **My models**.
+  library and leaves the scene, selection and Undo as they were. **Random
+  seed** appears when the script declares an integer `seed`; it draws a
+  value inside that parameter's range. **Save to My models** keeps the
+  variation with its script and values. Saved scripted models are templates
+  too: they show **Customize parameters**, rerun their first scripted object
+  with the new values and keep the other objects as saved. Models in a chosen
+  folder or catalog never run their scripts. Use **Add current** to keep an
+  edited scene in **My models**. A name that differs from a saved one only in
+  case is taken.
+- Select the star on a card to mark a favorite. **Favorites** and
+  **Parametric** narrow the list together with the search and **Needs
+  review**. Favorites are kept in `favorites.json` beside My models; a
+  favorite whose file was removed is no longer listed.
 - **Check current** takes a snapshot of the open scene. It checks visible
   objects in the background and reports empty objects, disconnected parts
   and the number of voxels outside each largest part. Face, edge and corner
