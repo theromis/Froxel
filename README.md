@@ -68,6 +68,12 @@ to place static parts alongside your current scene in one undo step.
 On desktop, **Choose folder** connects a folder of VOX files or a catalog
 built with the optional tool below.
 
+Open **File → Sprite Studio** (Cmd+Shift+P on Mac, Ctrl+Shift+P elsewhere)
+or select **Sprites** in the status bar to draw the model, its poses and
+its animation clips from 4, 8 or 16 directions into a sprite sheet with a
+fixed scale and pivot, and export the PNG with Aseprite-style frame JSON
+([Sprite Studio](docs/sprites.md)).
+
 [Build a searchable offline library](docs/asset-library.md) from VOX files
 and editable JSON or YAML recipes. Review disconnected parts, inspect four views,
 export GLB models and make transparent sprite sheets in 4, 8 or 16 directions.

@@ -945,7 +945,7 @@ impl UiRegion {
     }
 }
 pub(crate) mod check;
-mod dialog;
+pub(crate) mod dialog;
 mod document;
 mod drag;
 mod edit;
@@ -1265,6 +1265,8 @@ pub struct Session {
     pub mesh_epoch: u64,
     pub status: String,
     pub library_open: bool,
+    /// The Sprite Studio replaces the editor while true.
+    pub sprites_open: bool,
     pub hover: Option<Hit>,
     /// Occupied cells of the active object chosen by Marquee, Box Select,
     /// or Flood Select. Rotate, flip, and delete act on this set when it

@@ -226,6 +226,7 @@ pub(crate) const OPS: &[Op] = &[
     op("list_params", "script.params.list", Read, 0),
     op("regenerate", "script.regenerate", Replace, 0),
     op("export_mesh", "mesh.export", Write, 0),
+    op("export_sprites", "sprites.export", Write, 0),
     op("export_variants", "mesh.export_variants", Write, 0),
     op("export_models", "mesh.export_batch", Write, 0),
     op("bake_scene", "mesh.bake_scene", Write, 0),

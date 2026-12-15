@@ -167,6 +167,7 @@ impl Session {
             mesh_epoch: 1,
             status: IDLE.into(),
             library_open: false,
+            sprites_open: false,
             hover: None,
             picked: HashSet::new(),
             selection_epoch: 1,

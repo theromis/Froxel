@@ -19,6 +19,7 @@ pub enum Action {
     ImportMesh,
     ExportMesh,
     ExportModels,
+    SpriteStudio,
     Close,
     Quit,
     Undo,
@@ -71,6 +72,7 @@ pub const MENUS: &[Menu] = &[
             Entry::Item(Action::ImportMesh),
             Entry::Item(Action::ExportMesh),
             Entry::Item(Action::ExportModels),
+            Entry::Item(Action::SpriteStudio),
             Entry::Separator,
             Entry::Item(Action::Close),
         ],
@@ -92,7 +94,7 @@ pub const MENUS: &[Menu] = &[
     },
 ];
 
-const ALL: [Action; 19] = [
+const ALL: [Action; 20] = [
     Action::New,
     Action::Open,
     Action::Library,
@@ -101,6 +103,7 @@ const ALL: [Action; 19] = [
     Action::ImportMesh,
     Action::ExportMesh,
     Action::ExportModels,
+    Action::SpriteStudio,
     Action::Close,
     Action::Quit,
     Action::Undo,
@@ -133,6 +136,7 @@ impl Action {
             Action::ImportMesh => "import-mesh",
             Action::ExportMesh => "export",
             Action::ExportModels => "export-models",
+            Action::SpriteStudio => "sprite-studio",
             Action::Close => "close",
             Action::Quit => "quit",
             Action::Undo => "undo",
@@ -162,6 +166,7 @@ impl Action {
             Action::ImportMesh => "Import Mesh…",
             Action::ExportMesh => "Export Mesh…",
             Action::ExportModels => "Export Models…",
+            Action::SpriteStudio => "Sprite Studio…",
             Action::Close => "Close",
             Action::Quit => "Quit Froxel",
             Action::Undo => "Undo",
@@ -186,6 +191,7 @@ impl Action {
             Action::ImportMesh => (CMD_SHIFT, Key::I),
             Action::ExportMesh => (CMD_SHIFT, Key::E),
             Action::ExportModels => (CMD_SHIFT, Key::M),
+            Action::SpriteStudio => (CMD_SHIFT, Key::P),
             Action::Close => (CMD, Key::W),
             Action::Quit => (CMD, Key::Q),
             Action::Undo => (CMD, Key::Z),
@@ -215,6 +221,10 @@ impl Action {
             Action::ImportMesh => session.import_mesh_dialog(),
             Action::ExportMesh => session.export_mesh_dialog(),
             Action::ExportModels => session.export_models_dialog(),
+            Action::SpriteStudio => {
+                session.sprites_open = !session.sprites_open;
+                session.library_open = false;
+            }
             Action::Close | Action::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Action::Undo => session.undo(),
             Action::Redo => session.redo(),

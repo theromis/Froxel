@@ -56,6 +56,21 @@ pub struct Preview {
     /// A game's light instead of the viewport's: sun, ambient, exposure,
     /// and an optional grade.
     pub lighting: Option<crate::lighting::Lighting>,
+    /// An orthographic camera fixed in place instead of fitted to the
+    /// model: frames of a sprite sheet share it, so the scale and the pivot
+    /// stay put whatever the pose or the direction.
+    pub fixed: Option<Fixed>,
+}
+
+/// A fixed orthographic scale and the pixel a world point lands on.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Fixed {
+    /// Output pixels per voxel edge.
+    pub pixels_per_voxel: f32,
+    /// The world point pinned to `pixel`.
+    pub pivot: [f32; 3],
+    /// Output pixel coordinates, from the image's top-left corner.
+    pub pixel: [f32; 2],
 }
 
 /// Which markers the preview draws over the model.
@@ -104,6 +119,7 @@ impl Default for Preview {
             export: None,
             counts_label: false,
             lighting: None,
+            fixed: None,
         }
     }
 }
@@ -158,7 +174,46 @@ pub fn check(preview: &Preview) -> Result<(), String> {
     if preview.isolate && preview.object.is_none() {
         return Err("isolate needs object".into());
     }
+    if let Some(fixed) = preview.fixed {
+        if !preview.orthographic {
+            return Err("a fixed camera is orthographic".into());
+        }
+        if !(fixed.pixels_per_voxel.is_finite() && fixed.pixels_per_voxel > 0.0)
+            || !fixed
+                .pivot
+                .iter()
+                .chain(&fixed.pixel)
+                .all(|v| v.is_finite())
+        {
+            return Err("a fixed camera needs a positive scale and finite points".into());
+        }
+    }
     Ok(())
+}
+
+/// The drawn model's extent across the view, as `[left, right, bottom,
+/// top]` along the camera's right and up axes in voxels, for `preview`'s
+/// yaw and pitch and the session's pose. `None` when nothing is drawn.
+pub fn extent(session: &Session, preview: &Preview) -> Option<[f32; 4]> {
+    let (right, up, _) = basis(preview.yaw, preview.pitch);
+    let mut out = [f32::MAX, f32::MIN, f32::MAX, f32::MIN];
+    for (mesh, framed) in meshes(session, preview) {
+        if !framed {
+            continue;
+        }
+        for v in &mesh.verts {
+            let p = Vec3::from_array(v.pos);
+            let (x, y) = (p.dot(right), p.dot(up));
+            out = [out[0].min(x), out[1].max(x), out[2].min(y), out[3].max(y)];
+        }
+    }
+    (out[0] <= out[1]).then_some(out)
+}
+
+/// The view axes `right` and `up` of a yaw and pitch, in world space.
+pub fn view_axes(yaw: f32, pitch: f32) -> (Vec3, Vec3) {
+    let (right, up, _) = basis(yaw, pitch);
+    (right, up)
 }
 
 /// One face lit like the viewport shader (`gpu.rs` `fs_main`), in linear.
@@ -449,8 +504,28 @@ pub fn render(session: &Session, preview: &Preview) -> Result<Frame, String> {
         .filter(|(_, framed)| *framed)
         .flat_map(|(mesh, _)| mesh.verts.iter().map(|v| Vec3::from_array(v.pos)))
         .collect();
-    let camera = frame(&points, preview, sw as f32, sh as f32)
-        .ok_or_else(|| "nothing to frame".to_string())?;
+    let camera = match preview.fixed {
+        Some(fixed) => {
+            let (right, up, forward) = basis(preview.yaw, preview.pitch);
+            let pivot = Vec3::from_array(fixed.pivot);
+            let half = (sw as f32 * 0.5, sh as f32 * 0.5);
+            let scale = fixed.pixels_per_voxel * ss as f32;
+            let at = (fixed.pixel[0] * ss as f32, fixed.pixel[1] * ss as f32);
+            Camera::Ortho {
+                right,
+                up,
+                forward,
+                centre: (
+                    pivot.dot(right) - (at.0 - half.0) / scale,
+                    pivot.dot(up) + (at.1 - half.1) / scale,
+                ),
+                scale,
+                half,
+            }
+        }
+        None => frame(&points, preview, sw as f32, sh as f32)
+            .ok_or_else(|| "nothing to frame".to_string())?,
+    };
     let sun = preview
         .lighting
         .as_ref()

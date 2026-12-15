@@ -127,11 +127,18 @@ tools/asset_library.py consistent where they measure the same property.
 
 ## 4. Sprite Studio
 
-- [ ] **Start here.** Bring the offline atlas workflow into the editor. Preview 4, 8
-  and 16 directions, selected poses and animation clips. Keep camera,
-  scale and pivot stable across frames. Expose lighting, transparency,
-  resolution and padding. Allow cancellation without partial output.
-- [ ] Export PNG sheets and frame metadata. Verify alpha, frame order,
+- [x] Sprite Studio in the editor (2026-12-15). File > Sprite Studio
+  (src/panels/sprite_studio.rs) over src/sprites.rs: 4, 8 or 16
+  directions, the current pose, the rest pose and clips sampled at an fps
+  (`clip_pose` slerps keys into the preview pose; translation keys are not
+  drawn). One fixed orthographic camera (`preview::Fixed`) for every frame:
+  one scale (fitted or fixed) and one pivot, the footprint's middle on the
+  lowest voxel. Light (viewport or a preset), transparency, frame size,
+  padding, supersampling. A change rebuilds on a worker after 0.3 s; a newer
+  change or Cancel stops it and keeps the last sheet. MCP `export_sprites`
+  writes the same sheet. Tests: tests/sprites.rs, tests/sprite_studio.rs;
+  guide: [sprites](sprites.md).
+- [ ] **Start here.** Export PNG sheets and frame metadata. Verify alpha, frame order,
   timing, pivots and alignment in Godot and Unity sample imports.
 
 ## 5. Large scenes

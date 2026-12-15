@@ -48,7 +48,9 @@ boxes it and `trace.wgsl` walk beside the grid). `trace_gpu.rs` plus
 `import/` reads `.glb`, `.gltf`, and `.obj` meshes and voxelizes them (every touched
 cell, or by `coverage` on a finer pass with `keepThin`)
 (MCP `import_mesh`, `remote/import.rs`; Rhai `voxelize`, `script/import.rs`;
-fixtures and their generator in `tests/fixtures/mesh`). `preview.rs` is the fast lit CPU raster of the viewport mesh behind MCP
+fixtures and their generator in `tests/fixtures/mesh`). `sprites.rs` is sprite sheets (MCP `export_sprites`, `remote/sprites.rs`;
+the Sprite Studio, `panels/sprite_studio.rs`, `docs/sprites.md`).
+`preview.rs` is the fast lit CPU raster of the viewport mesh behind MCP
 `preview` and `froxel run preview` (`docs/preview.md`). `export/` writes glTF. `native_menu.rs` is the macOS menu. `skills/froxel` is the agent skill for the MCP tools. `ops/` is the
 operation registry: `OPS` in `ops/mod.rs` names every MCP tool, its
 `remote::apply` method, its annotation hints, and whether it takes `batch`,

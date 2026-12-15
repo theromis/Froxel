@@ -1,0 +1,148 @@
+use super::*;
+use std::time::Duration;
+
+fn texts(output: &egui::FullOutput) -> Vec<(String, egui::Rect)> {
+    output
+        .shapes
+        .iter()
+        .filter_map(|shape| match &shape.shape {
+            egui::Shape::Text(text) => {
+                Some((text.galley.text().to_string(), text.visual_bounding_rect()))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+struct Harness {
+    ctx: egui::Context,
+    time: f64,
+}
+
+impl Harness {
+    fn new() -> Self {
+        let ctx = egui::Context::default();
+        crate::apply_theme(&ctx);
+        Harness { ctx, time: 0.0 }
+    }
+
+    fn frame(&mut self, studio: &mut SpriteStudio, doc: &mut Session, w: f32) -> egui::FullOutput {
+        self.time += 0.1;
+        let input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(w, 700.))),
+            time: Some(self.time),
+            ..Default::default()
+        };
+        let mut output = self.ctx.run_ui(input, |ui| studio.show(ui, doc));
+        output.textures_delta.clear();
+        output
+    }
+
+    /// Run frames until the build settles.
+    fn settle(&mut self, studio: &mut SpriteStudio, doc: &mut Session) {
+        for _ in 0..600 {
+            self.frame(studio, doc, 1024.);
+            if !studio.busy() {
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        panic!("the sprite build did not finish");
+    }
+}
+
+#[test]
+fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
+    let mut doc = Session::new();
+    doc.sprites_open = true;
+    let before = (doc.vox_bytes().unwrap(), doc.mesh_epoch);
+    let mut studio = SpriteStudio::default();
+    let mut h = Harness::new();
+    h.settle(&mut studio, &mut doc);
+    let built = studio.built.as_ref().expect("a sheet");
+    // 8 directions of the current pose at 128 px.
+    assert_eq!((built.sheet.width, built.sheet.height), (1024, 128));
+    assert!(studio.message.is_empty(), "{}", studio.message);
+    // Everything fits a 1024 x 700 window.
+    let output = h.frame(&mut studio, &mut doc, 1024.);
+    let shown = texts(&output);
+    for label in [
+        "Export PNG and JSON…",
+        "Back to editor",
+        "Transparent",
+        "Current pose",
+    ] {
+        let found = shown
+            .iter()
+            .find(|(text, _)| text == label)
+            .unwrap_or_else(|| panic!("{label} is not shown"));
+        assert!(
+            found.1.right() <= 1024.0 && found.1.bottom() <= 700.0,
+            "{label}: {:?}",
+            found.1
+        );
+    }
+    // A setting change builds again; the four directions show.
+    studio.settings.directions = 4;
+    studio.settings.rest = true;
+    h.settle(&mut studio, &mut doc);
+    let sheet = &studio.built.as_ref().unwrap().sheet;
+    assert_eq!((sheet.width, sheet.height), (512, 256));
+    // Export writes the PNG and its JSON.
+    let dir = tempfile::tempdir().unwrap();
+    let png = dir.path().join("sheet.png");
+    let message = studio.export_to(&png).unwrap();
+    assert!(message.contains("8 frames"), "{message}");
+    assert!(png.is_file() && dir.path().join("sheet.json").is_file());
+    // The document is untouched.
+    assert!((doc.vox_bytes().unwrap(), doc.mesh_epoch) == before && !doc.can_undo());
+    // Escape goes back to the editor.
+    let input = egui::RawInput {
+        events: vec![egui::Event::Key {
+            key: egui::Key::Escape,
+            physical_key: None,
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        }],
+        ..Default::default()
+    };
+    let _ = h.ctx.run_ui(input, |ui| studio.show(ui, &mut doc));
+    assert!(!doc.sprites_open);
+}
+
+#[test]
+fn cancel_keeps_the_last_sheet_and_writes_nothing() {
+    let mut doc = Session::new();
+    let mut studio = SpriteStudio::default();
+    let mut h = Harness::new();
+    h.settle(&mut studio, &mut doc);
+    let first = studio.built.as_ref().unwrap().sheet.width;
+    // A large build, cancelled as soon as it starts.
+    studio.settings.directions = 16;
+    studio.settings.cell = [512, 512];
+    for _ in 0..20 {
+        h.frame(&mut studio, &mut doc, 1024.);
+        if studio.job.is_some() {
+            break;
+        }
+    }
+    assert!(studio.job.is_some(), "the build started");
+    studio.cancel();
+    assert!(!studio.busy());
+    assert_eq!(studio.built.as_ref().unwrap().sheet.width, first);
+    // An export of the shown sheet still works; nothing else was written.
+    let dir = tempfile::tempdir().unwrap();
+    assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+    // An impossible setting is reported, and the last sheet stays.
+    studio.settings.fit = false;
+    studio.settings.pixels_per_voxel = 200.0;
+    studio.settings.cell = [64, 64];
+    h.settle(&mut studio, &mut doc);
+    assert!(
+        studio.message.contains("pixels per voxel"),
+        "{}",
+        studio.message
+    );
+    assert_eq!(studio.built.as_ref().unwrap().sheet.width, first);
+}

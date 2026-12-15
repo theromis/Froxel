@@ -16,6 +16,7 @@
 - A modifier stack in the Inspector mirrors and recolors an object non-destructively: reorder, turn off, bake, or remove it to get the source back (docs/modifiers.md).
 - Modifier stacks are saved in the `.vox` (`MVMD`) and recovery copies, follow script regeneration (the run's cells are the new source), and have MCP and Rhai tools: `set_modifiers`, `clear_modifiers`, `get_modifiers`, usable as JSON and YAML recipe layers.
 - Array, Bevel, Noise and Smooth modifiers join Mirror and Recolor in the modifier stack, the `.vox`, MCP and Rhai.
+- Sprite Studio (File > Sprite Studio): sprite sheets in 4, 8 or 16 directions of the current pose, the rest pose and animation clips, with a fixed scale and pivot, light, transparency, frame size and padding, a live preview, cancellation, and PNG plus Aseprite-style JSON export. MCP `export_sprites` and `froxel run export_sprites` write the same sheet.
 
 ### Fixed
 

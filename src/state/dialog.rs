@@ -120,7 +120,7 @@ pub(super) fn pick_folder(title: &str) -> Option<PathBuf> {
     imp::pick_folder(title)
 }
 
-pub(super) fn pick_save(
+pub(crate) fn pick_save(
     title: Option<&str>,
     filter: &str,
     extensions: &[&str],

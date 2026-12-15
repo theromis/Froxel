@@ -47,6 +47,7 @@ mod sandbox;
 mod script;
 mod sheet;
 mod silhouette;
+mod sprites;
 mod state;
 mod still;
 mod tools;
@@ -336,6 +337,7 @@ fn main(
             Ok(Box::new(Shell {
                 recovery: state::recovery::Recovery::new(&session),
                 library: Default::default(),
+                sprites: Default::default(),
                 session,
                 cache: ViewCache::new(),
                 control,
@@ -389,6 +391,7 @@ fn window_icon() -> egui::IconData {
 struct Shell {
     recovery: state::recovery::Recovery,
     library: state::library::Library,
+    sprites: panels::SpriteStudio,
     session: Session,
     cache: ViewCache,
     control: Option<ControlServer>,
@@ -504,9 +507,14 @@ impl eframe::App for Shell {
 
         let title = format!("Froxel — {}", self.session.document_label());
         ctx.send_viewport_cmd(egui::ViewportCommand::Title(title));
-        if !self.session.library_open {
+        if !self.session.library_open && !self.session.sprites_open {
             self.session.take_drops(ctx);
             self.session.take_keys(ctx);
+        }
+        if self.session.sprites_open {
+            self.sprites.show(ui, &mut self.session);
+            self.issue_screenshot(ctx);
+            return;
         }
         if self.session.library_open {
             self.library.show(ui, &mut self.session, &mut self.mobile);
@@ -536,6 +544,13 @@ impl eframe::App for Shell {
                     .clicked()
                 {
                     self.session.library_open = true;
+                }
+                if ui
+                    .button("Sprites")
+                    .on_hover_text("Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet")
+                    .clicked()
+                {
+                    self.session.sprites_open = true;
                 }
                 ui.label(
                     RichText::new(&self.session.status)

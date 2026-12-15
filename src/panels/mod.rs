@@ -698,6 +698,7 @@ mod props;
 mod render;
 mod script;
 mod silhouette;
+mod sprite_studio;
 mod stone;
 mod tools;
 
@@ -707,3 +708,4 @@ use props::{
     prop_check, prop_drag, prop_label, prop_slider,
 };
 pub(crate) use script::param_row as script_param_row;
+pub(crate) use sprite_studio::SpriteStudio;

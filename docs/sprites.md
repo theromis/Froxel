@@ -1,0 +1,59 @@
+# Sprite Studio
+
+Choose **File → Sprite Studio** (Cmd+Shift+P on Mac, Ctrl+Shift+P
+elsewhere) or select **Sprites** in the status bar. The studio draws the
+open document from a ring of directions into one sprite sheet: one column
+per direction, one row per pose or animation frame. **Back to editor** or
+Escape returns.
+
+## Settings
+
+- **Directions**: 4, 8 or 16 columns, evenly spaced from **first yaw**
+  (−90 is face-on for a model that faces −Y). **Pitch** is degrees above
+  level; 90 looks straight down.
+- **Rows**: **Current pose** (the editor's preview pose), **Rest pose**, and
+  each animation clip with its **fps** and **Loop**. A clip is sampled from
+  0 to its last key; a looped clip leaves the last key out, since the first
+  frame follows it. Clip translation keys are not drawn.
+- **Frame**: each frame's width and height in pixels and the **padding**
+  kept clear inside its edge. **Fit scale** fills the frame with the largest
+  frame; off, a fixed **px/voxel** is used and refused if a frame would not
+  fit. **Smooth edges** is 2x2 supersampling; off keeps hard pixel edges.
+  **Active object only** draws one object.
+- **Light and background**: the viewport light or a game lighting preset
+  (as MCP `preview` `lighting`), and a transparent or solid background.
+
+Every frame shares one camera scale and one pivot, the middle of the
+model's footprint on its lowest voxel, so the sprite does not jump or
+breathe between directions and frames. The pivot is drawn as a ring on the
+player above the sheet, which plays one row source in one direction at the
+frame durations.
+
+A change rebuilds the sheet on a worker after a short pause. A newer change
+or **Cancel** stops a build; nothing of it is kept, and the last finished
+sheet stays shown.
+
+## Export
+
+**Export PNG and JSON…** writes `name.png` and `name.json` beside it. Both
+are written to temporary files first, so a failure leaves neither. MCP
+`export_sprites` (and `froxel run export_sprites`) writes the same pair from
+the same settings.
+
+The JSON follows Aseprite's array layout, which Godot and Unity sprite
+importers read:
+
+- `frames[]`: `frame` `{x, y, w, h}` in the sheet, `duration` in
+  milliseconds (0 for a pose row), and Froxel's `row`, `direction`, `yaw`,
+  `source` (`current`, `rest` or the clip name), `step`, `time`, and `pivot`
+  (pixels from the frame's top-left corner).
+- `meta`: `image`, `size`, `cell`, `directions`, `rows`, `pixelsPerVoxel`,
+  `pivot`, `pivotWorld`, and `frameTags`: one tag per row source and
+  direction, listing its frame indices in play order.
+
+In Godot, slice the PNG with `hframes` = directions and `vframes` = rows,
+or build `SpriteFrames` from the tags, and set the sprite's offset so the
+pivot sits on the node's origin: `offset = (w / 2 - pivot.x, h / 2 -
+pivot.y)` with `centered` on. In Unity, slice the texture as a grid of
+`cell` and set each sprite's custom pivot to `(pivot.x / w, 1 - pivot.y /
+h)`.
