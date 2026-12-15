@@ -761,8 +761,21 @@ expiring 2027-11-20 (renew it then; a copy is in `secrets/microsoft`). The
 first pull request, for 0.3.4 (microsoft/winget-pkgs#485518), was closed in
 favour of the 0.3.5 one, microsoft/winget-pkgs#485839, and that one on
 2026-11-30 in favour of 0.4.0, microsoft/winget-pkgs#489695, so the new
-package has one pull request in review. Until it is merged, close the older
-pull request when a release opens a new one.
+package has one pull request in review. On 2026-12-14 the 0.4.1 and 0.5.0
+requests (microsoft/winget-pkgs#502278, #504907) were closed by hand in
+favour of 0.6.0, microsoft/winget-pkgs#506709: winget's checklist allows one
+open pull request per manifest, and moderators leave the others waiting.
+
+The job now does that itself: after `wingetcreate submit` it searches
+`microsoft/winget-pkgs` for the token account's open pull requests titled
+`New version: Lonje.Froxel version ...`, and closes every one but the new
+request with the comment "Superseded by #<new>". If the search or a close
+fails it only warns; then close the older request by hand.
+
+All three of those requests carried `Validation-Executable-Error`: winget's
+validation launches the installed `froxel.exe`, which opens its wgpu window,
+and the validation machine has no GPU. The label asks a moderator to review;
+it does not reject the request.
 
 Rules for the fork, [theromis/winget-pkgs](https://github.com/theromis/winget-pkgs):
 

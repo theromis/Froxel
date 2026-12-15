@@ -165,11 +165,36 @@ jobs:
             Write-Output "::warning::winget: could not sync the fork of microsoft/winget-pkgs ($($_.Exception.Message)). Press Sync fork on it, or give WINGET_TOKEN the workflow scope; see docs/releasing.md, winget."
           }
           Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          $title = "New version: Lonje.Froxel version $env:VERSION"
           ./wingetcreate.exe submit --token $env:WINGET_TOKEN `
-            --prtitle "New version: Lonje.Froxel version $env:VERSION" `
-            "dist/channels/winget/manifests/l/Lonje/Froxel/$env:VERSION"
+            --prtitle $title `
+            "dist/channels/winget/manifests/l/Lonje/Froxel/$env:VERSION" | Tee-Object -Variable out
           if ($LASTEXITCODE) { throw "wingetcreate submit failed ($LASTEXITCODE)" }
-          "winget: pull request opened for Lonje.Froxel $env:VERSION" >> $env:GITHUB_STEP_SUMMARY
+          $pr = ([regex]::Match(($out -join "`n"), 'microsoft/winget-pkgs/pull/(\d+)')).Groups[1].Value
+          "winget: pull request opened for Lonje.Froxel $env:VERSION $(if ($pr) { "(microsoft/winget-pkgs#$pr)" })" >> $env:GITHUB_STEP_SUMMARY
+          # winget's checklist allows one open pull request per manifest, and an
+          # unmerged package (or a stuck update) would otherwise collect one per
+          # release. Close the token account's earlier Lonje.Froxel requests as
+          # superseded by this one; a failure here only warns.
+          try {
+            if (-not $login) { $login = (Invoke-RestMethod -Headers $headers https://api.github.com/user).login }
+            $query = [uri]::EscapeDataString("repo:microsoft/winget-pkgs is:pr is:open author:$login in:title Lonje.Froxel")
+            $found = Invoke-RestMethod -Headers $headers "https://api.github.com/search/issues?q=$query&per_page=100"
+            $newer = if ($pr) { "#$pr" } else { "Lonje.Froxel $env:VERSION" }
+            foreach ($item in $found.items) {
+              if ($item.title -eq $title -or "$($item.number)" -eq $pr) { continue }
+              if ($item.title -notmatch '^New version: Lonje\.Froxel version ') { continue }
+              Invoke-RestMethod -Method Post -Headers $headers -ContentType 'application/json' `
+                -Body (@{ body = "Superseded by $newer." } | ConvertTo-Json) `
+                "https://api.github.com/repos/microsoft/winget-pkgs/issues/$($item.number)/comments" | Out-Null
+              Invoke-RestMethod -Method Patch -Headers $headers -ContentType 'application/json' `
+                -Body '{"state":"closed"}' "https://api.github.com/repos/microsoft/winget-pkgs/pulls/$($item.number)" | Out-Null
+              Write-Output "winget: closed microsoft/winget-pkgs#$($item.number) ($($item.title)), superseded by $newer"
+              "winget: closed microsoft/winget-pkgs#$($item.number), superseded" >> $env:GITHUB_STEP_SUMMARY
+            }
+          } catch {
+            Write-Output "::warning::winget: could not close the earlier Lonje.Froxel pull requests ($($_.Exception.Message)); close them by hand, see docs/releasing.md, winget."
+          }
 
   # The bucket is this repository's bucket/ folder (`scoop bucket add froxel
   # https://github.com/theromis/Froxel`), so the new manifest is a commit on main.
