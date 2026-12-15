@@ -443,7 +443,7 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
 
 fn samples_save(ui: &mut Ui, session: &mut Session) {
     let width = ui.available_width();
-    let save = if width >= 360.0 { 120.0 } else { 72.0 };
+    let save = TOUCH;
     let denoise = 76.0;
     let label = width >= 500.0;
     let label_w = if label { 72.0 } else { 0.0 };
@@ -464,15 +464,7 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
     });
     session.max_samples = samples;
     denoise_button(ui, session, denoise);
-    let save_label = if save >= 120.0 {
-        tr!("Save Render")
-    } else {
-        tr!("Save")
-    };
-    if ui
-        .add_sized([save, TOUCH], egui::Button::new(save_label))
-        .clicked()
-    {
+    if icons::sized(ui, icons::glyph::DOWNLOAD, tr!("Save Render"), false, TOUCH).clicked() {
         session.save_render();
     }
 }
@@ -785,13 +777,13 @@ fn swatch(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, slot: u8, c
 fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h: f32) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
-        if ui.add(touch(tr!("New"), false)).clicked() {
+        if icons::sized(ui, icons::glyph::FILE_PLUS, tr!("New"), false, TOUCH).clicked() {
             files::request(session, mobile, NextDocument::New);
         }
-        if ui.add(touch(tr!("Save"), false)).clicked() {
+        if icons::sized(ui, icons::glyph::SAVE, tr!("Save"), false, TOUCH).clicked() {
             files::save(session, mobile, None);
         }
-        if ui.add(touch(tr!("Library"), false)).clicked() {
+        if icons::sized(ui, icons::glyph::LIBRARY, tr!("Library"), false, TOUCH).clicked() {
             session.library_open = true;
             mobile.sheet = Sheet::None;
         }
@@ -858,11 +850,12 @@ fn object_row(ui: &mut Ui, session: &mut Session, index: usize) {
     let selected = index == session.selected;
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = GAP;
-        let eye = if hidden { tr!("Show") } else { tr!("Hide") };
-        if ui
-            .add_sized([72.0, TOUCH], egui::Button::new(eye))
-            .clicked()
-        {
+        let (eye, eye_name) = if hidden {
+            (icons::glyph::EYE_SLASH, tr!("Show"))
+        } else {
+            (icons::glyph::EYE, tr!("Hide"))
+        };
+        if icons::sized(ui, eye, eye_name, false, TOUCH).clicked() {
             if let Err(err) = session.set_object(index, None, None, Some(!hidden)) {
                 session.status = err;
             }

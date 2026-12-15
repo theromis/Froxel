@@ -102,14 +102,28 @@ pub(crate) fn options(ui: &mut Ui, session: &mut Session) {
         Tool::Face | Tool::Generator | Tool::Tube | Tool::Sculpt | Tool::Strand
     ) {
         op_slider(ui, session, SliderTarget::BrushSize);
-        segment(
-            ui,
-            &mut session.brush_shape,
-            &[
-                (tr!("Square"), BrushShape::Square),
-                (tr!("Circle"), BrushShape::Circle),
-            ],
-        );
+        row(ui, |ui| {
+            let gap = ui.spacing().item_spacing.x;
+            ui.spacing_mut().item_spacing.x = 2.0;
+            for (glyph, name, shape) in [
+                (
+                    crate::icons::glyph::SQUARE,
+                    tr!("Square"),
+                    BrushShape::Square,
+                ),
+                (
+                    crate::icons::glyph::CIRCLE,
+                    tr!("Circle"),
+                    BrushShape::Circle,
+                ),
+            ] {
+                let on = session.brush_shape == shape;
+                if crate::icons::toggle(ui, glyph, name, on).clicked() {
+                    session.brush_shape = shape;
+                }
+            }
+            ui.spacing_mut().item_spacing.x = gap;
+        });
         let mut dim = session.brush_3d;
         row(ui, |ui| {
             if ui.selectable_label(!dim, "2D").clicked() {

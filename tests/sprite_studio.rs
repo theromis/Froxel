@@ -71,7 +71,7 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
         "Metadata",
         "JSON",
         "None",
-        "Back to editor",
+        &crate::icons::glyph::BACK.to_string(),
         "Transparent",
         "Current pose",
     ] {

@@ -1,7 +1,9 @@
-//! Phosphor glyphs for the phone strip and the desktop tool dock.
+//! Phosphor glyphs for the phone strip, the desktop tool dock, and the
+//! buttons drawn as icons ([`button`]).
 //!
 //! The family is the vendored subset in `assets/icons` (MIT), installed in
-//! `apply_theme`. Hover text stays the English name.
+//! `apply_theme` and rebuilt from the `glyph` constants below by
+//! `tools/icon_font.py`. Hover text stays the English name.
 
 use crate::state::{Tool, ToolMode};
 
@@ -29,6 +31,18 @@ pub mod glyph {
     pub const SWAP_V: char = '\u{E098}';
     pub const FLIP: char = '\u{ED6A}';
     pub const OUT: char = '\u{E092}';
+    pub const FILE_PLUS: char = '\u{E236}';
+    pub const SAVE: char = '\u{E248}';
+    pub const LIBRARY: char = '\u{E758}';
+    pub const EYE: char = '\u{E220}';
+    pub const EYE_SLASH: char = '\u{E224}';
+    pub const BACK: char = '\u{E058}';
+    pub const REFRESH: char = '\u{E036}';
+    pub const FOLDER_OPEN: char = '\u{E256}';
+    pub const CLOSE: char = '\u{E4F6}';
+    pub const DOWNLOAD: char = '\u{E20C}';
+    pub const TRASH: char = '\u{E4A6}';
+    pub const STAR: char = '\u{E46A}';
 }
 
 pub fn font() -> egui::FontId {
@@ -190,6 +204,34 @@ pub fn paint_menu(ui: &egui::Ui, response: &egui::Response, selected: bool) {
         egui::FontId::proportional(size),
         color,
     );
+}
+
+/// A button drawn as `glyph`, with `name` as its hover text and its
+/// accessible label, as tall as the text buttons beside it.
+pub fn button(ui: &mut egui::Ui, glyph: char, name: &str) -> egui::Response {
+    sized(ui, glyph, name, false, ui.spacing().interact_size.y)
+}
+
+/// [`button`] shown selected when `on`.
+pub fn toggle(ui: &mut egui::Ui, glyph: char, name: &str, on: bool) -> egui::Response {
+    sized(ui, glyph, name, on, ui.spacing().interact_size.y)
+}
+
+/// [`button`] at least `side` points square: the phone's touch targets.
+pub fn sized(ui: &mut egui::Ui, glyph: char, name: &str, on: bool, side: f32) -> egui::Response {
+    let size = (side * 0.7).clamp(16.0, 26.0);
+    let text = egui::RichText::new(glyph.to_string()).font(egui::FontId::new(
+        size,
+        egui::FontFamily::Name("Phosphor".into()),
+    ));
+    let response = ui.add(
+        egui::Button::new(text)
+            .selected(on)
+            .min_size(egui::vec2(side, side)),
+    );
+    let label = name.to_owned();
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &label));
+    response.on_hover_text(name)
 }
 
 /// Draw `glyph` in the middle of a button. Selected or hovered is white.

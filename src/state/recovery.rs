@@ -319,7 +319,13 @@ impl Recovery {
                             if ui.button(tr!("Cancel")).clicked() {
                                 self.confirm_delete = None;
                             }
-                        } else if ui.button(tr!("Delete copy")).clicked() {
+                        } else if crate::icons::button(
+                            ui,
+                            crate::icons::glyph::TRASH,
+                            tr!("Delete copy"),
+                        )
+                        .clicked()
+                        {
                             self.confirm_delete = Some(i);
                         }
                     });

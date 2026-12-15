@@ -4,8 +4,8 @@
 
 Select **Library** on the status bar or choose **File → Model Library**.
 The shortcut is Cmd+Shift+L on macOS and Ctrl+Shift+L on Windows and Linux.
-On touch devices, open the file sheet and tap **Library**. Return with
-**Back to editor** or Escape. The built-in collection works offline without
+On touch devices, open the file sheet and tap the books icon (**Library**).
+Return with the back arrow (**Back to editor**) or Escape. The built-in collection works offline without
 Python, a catalog build or a browser.
 
 - Click a preview to turn it 90 degrees. The editor renders visible cards

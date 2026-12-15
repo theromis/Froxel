@@ -216,14 +216,12 @@ impl Library {
                 }
                 ui.horizontal(|ui| {
                     let favorite = self.favorites.contains(&asset.key());
-                    if ui
-                        .selectable_label(favorite, if favorite { "★" } else { "☆" })
-                        .on_hover_text(if favorite {
-                            tr!("Remove from favorites")
-                        } else {
-                            tr!("Add to favorites")
-                        })
-                        .clicked()
+                    let name = if favorite {
+                        tr!("Remove from favorites")
+                    } else {
+                        tr!("Add to favorites")
+                    };
+                    if crate::icons::toggle(ui, crate::icons::glyph::STAR, name, favorite).clicked()
                     {
                         action = Some(Action::Favorite(i));
                     }
@@ -415,7 +413,9 @@ impl Library {
         }
         egui::CentralPanel::default().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                if ui.button(tr!("Back to editor")).clicked() {
+                if crate::icons::button(ui, crate::icons::glyph::BACK, tr!("Back to editor"))
+                    .clicked()
+                {
                     self.close(session);
                     return;
                 }
@@ -440,16 +440,19 @@ impl Library {
                         Some(session.document_name().trim_end_matches(".vox").to_string());
                 }
                 if !cfg!(any(target_os = "ios", target_os = "android"))
-                    && ui
-                        .button(tr!("Choose folder…"))
-                        .on_hover_text(crate::i18n::tr(PICK_TIP))
+                    && crate::icons::button(
+                        ui,
+                        crate::icons::glyph::FOLDER_OPEN,
+                        tr!("Choose folder…"),
+                    )
+                    .on_hover_text(crate::i18n::tr(PICK_TIP))
                         .clicked()
                 {
                     if let Some(path) = dialog::pick_folder(tr!("Model library")) {
                         self.set_folder(Some(path));
                     }
                 }
-                if ui.button(tr!("Refresh")).clicked() {
+                if crate::icons::button(ui, crate::icons::glyph::REFRESH, tr!("Refresh")).clicked() {
                     self.refresh();
                 }
             });
@@ -503,7 +506,7 @@ impl Library {
             if self.report {
                 ui.horizontal(|ui| {
                     ui.strong(tr!("Snapshot check"));
-                    if ui.small_button(tr!("Close")).clicked() {
+                    if crate::icons::button(ui, crate::icons::glyph::CLOSE, tr!("Close")).clicked() {
                         self.report = false;
                     }
                 });
@@ -519,7 +522,7 @@ impl Library {
             }
             if !self.message.is_empty() {
                 ui.horizontal_wrapped(|ui| {
-                    if ui.button(tr!("Dismiss")).clicked() {
+                    if crate::icons::button(ui, crate::icons::glyph::CLOSE, tr!("Dismiss")).clicked() {
                         self.message.clear();
                     }
                     ui.label(&self.message);

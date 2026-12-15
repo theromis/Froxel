@@ -291,7 +291,9 @@ impl SpriteStudio {
             });
         egui::CentralPanel::default().show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                if ui.button(tr!("Back to editor")).clicked() {
+                if crate::icons::button(ui, crate::icons::glyph::BACK, tr!("Back to editor"))
+                    .clicked()
+                {
                     self.close(session);
                 }
                 ui.label(tr!("Metadata"));

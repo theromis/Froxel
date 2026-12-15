@@ -3,8 +3,8 @@
 Choose **File → Sprite Studio** (Cmd+Shift+P on Mac, Ctrl+Shift+P
 elsewhere) or select **Sprites** in the status bar. The studio draws the
 open document from a ring of directions into one sprite sheet: one column
-per direction, one row per pose or animation frame. **Back to editor** or
-Escape returns.
+per direction, one row per pose or animation frame. The back arrow (**Back to
+editor**) or Escape returns.
 
 ## Settings
 
