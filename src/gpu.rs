@@ -1030,4 +1030,4 @@ pub fn paint_callback(rect: egui::Rect) -> egui::epaint::PaintCallback {
 
 #[cfg(test)]
 #[path = "../tests/gpu_chunks.rs"]
-mod tests;
+pub(crate) mod tests;

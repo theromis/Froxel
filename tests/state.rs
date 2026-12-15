@@ -1951,34 +1951,7 @@ fn a_reopened_scene_stands_on_its_lowest_voxel() {
 fn edit_speed_of_a_256_object() {
     use std::time::Instant;
 
-    fn rebuild(session: &Session) -> (u128, usize) {
-        let object = session.active();
-        type CellBuckets = HashMap<(i32, i32, i32), Vec<(Cell, [u8; 3])>>;
-        let mut buckets: CellBuckets = HashMap::new();
-        for (&cell, &slot) in &object.cells {
-            buckets
-                .entry(crate::mesh::chunk_key(cell))
-                .or_default()
-                .push((cell, session.color(slot)));
-        }
-        let next: HashMap<(i32, i32, i32), u64> = buckets
-            .iter()
-            .map(|(key, listed)| (*key, crate::mesh::occupancy_hash(listed)))
-            .collect();
-        let dirty = crate::mesh::dirty_chunks(&HashMap::new(), &next);
-        let started = Instant::now();
-        let mut quads = 0usize;
-        for key in &dirty {
-            let built = crate::mesh::mesh_chunk(
-                &object.cells,
-                *key,
-                |slot| session.color(slot),
-                |slot| session.motion_uv(slot),
-            );
-            quads += built.indices.len() / 6;
-        }
-        (started.elapsed().as_millis(), quads)
-    }
+    let mut cache = crate::gpu::tests::ChunkBenchmark::default();
 
     let mut session = Session::new();
     session.active_mut().cells.clear();
@@ -1997,14 +1970,14 @@ fn edit_speed_of_a_256_object() {
         });
     }
     let brush_ms = started.elapsed().as_millis();
-    let (brush_mesh_ms, brush_quads) = rebuild(&session);
+    let (brush_mesh_ms, brush_quads) = cache.rebuild(&session);
 
     let started = Instant::now();
     for cell in crate::tools::cube((0, 0, 0), (127, 127, 127), true) {
         session.write_cell(cell, 1);
     }
     let box_ms = started.elapsed().as_millis();
-    let (box_mesh_ms, box_quads) = rebuild(&session);
+    let (box_mesh_ms, box_quads) = cache.rebuild(&session);
 
     let seeds: Vec<Cell> = (0..128)
         .flat_map(|y| (0..128).map(move |x| (x, y, 127)))
@@ -2014,7 +1987,7 @@ fn edit_speed_of_a_256_object() {
         session.write_cell(cell, 1);
     }
     let extrude_ms = started.elapsed().as_millis();
-    let (extrude_mesh_ms, extrude_quads) = rebuild(&session);
+    let (extrude_mesh_ms, extrude_quads) = cache.rebuild(&session);
 
     println!(
         "edit 256³: brush 200×r8 {brush_ms} ms, mesh {brush_mesh_ms} ms ({brush_quads} quads); \

@@ -46,3 +46,21 @@ An untracked mutable borrow, intermediate copy or large change falls back
 to the complete snapshot. Copy-on-write still copies a shared map on the
 first change. Mesh rebuild time remains substantial. Repeat measurements
 before drawing conclusions about small differences.
+
+## Incremental chunk benchmark
+
+Run `cargo test --offline --bin froxel edit_speed_of_a_256_object -- --ignored --nocapture`
+alone. A standalone run on the same Mac measured the following CPU times.
+
+| Operation | Edit ms | Chunk synchronization ms | Total quads |
+| --- | ---: | ---: | ---: |
+| 200 brush stamps, radius 8 | 21 | 6 | 15,266 |
+| Fill a 128³ box | 310 | 467 | 109,618 |
+| Extrude a 128 × 128 face | 2 | 107 | 109,858 |
+
+The test now uses the viewport's chunk lists and hashes, retains previous
+occupancy and counts quads in unchanged chunks. It includes grouping,
+hashing and rebuilding dirty chunks without bevel or GPU upload. The old
+test rescanned all cells separately for every chunk and started with an
+empty cache on each step. Its 21.7 seconds after extrusion was a test
+artifact. The editor already used the incremental path.

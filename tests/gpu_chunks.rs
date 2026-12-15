@@ -32,3 +32,53 @@ fn an_unchanged_object_rebuilds_nothing() {
     let (_, after) = chunk_hashes(&session, 0);
     assert!(mesh::dirty_chunks(&before, &after).is_empty());
 }
+
+/// Exercise the viewport's un-bevelled CPU path, including the cost of
+/// grouping and hashing. Retain occupancy between strokes as the GPU does.
+#[derive(Default)]
+pub(crate) struct ChunkBenchmark {
+    previous: HashMap<(i32, i32, i32), u64>,
+    quads: HashMap<(i32, i32, i32), usize>,
+}
+
+impl ChunkBenchmark {
+    pub(crate) fn rebuild(&mut self, session: &Session) -> (u128, usize) {
+        let started = std::time::Instant::now();
+        let object = session.active();
+        let (buckets, next) = chunk_hashes(session, session.selected);
+        let base = mesh::motion_base(&object.cells);
+        for key in mesh::dirty_chunks(&self.previous, &next) {
+            let Some(listed) = buckets.get(&key) else {
+                self.quads.remove(&key);
+                continue;
+            };
+            let built = mesh::mesh_listed(
+                &object.cells,
+                listed,
+                base,
+                |slot| session.color(slot),
+                |slot| session.motion_uv(slot),
+            );
+            self.quads.insert(key, built.indices.len() / 6);
+        }
+        self.previous = next;
+        (started.elapsed().as_millis(), self.quads.values().sum())
+    }
+}
+
+#[test]
+fn incremental_benchmark_matches_full_mesh_across_a_boundary() {
+    let mut model = session();
+    let mut cache = ChunkBenchmark::default();
+    for slot in [Some(1), Some(2), None] {
+        let cells = &mut model.objects[0].cells;
+        let edge = (mesh::CHUNK - 1, 0, 0);
+        if let Some(value) = slot {
+            cells.insert(edge, value);
+        } else {
+            cells.remove(&edge);
+        }
+        let full = mesh::mesh_cells(cells, |_| [0; 3], |_| [0.; 2]);
+        assert_eq!(cache.rebuild(&model).1, full.indices.len() / 6);
+    }
+}
