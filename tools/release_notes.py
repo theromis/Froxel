@@ -3,6 +3,7 @@
 
     tools/release_notes.py 0.3.1
 
+A Store notes subsection takes precedence over the full section.
 Headings are dropped, list items become "• " lines with their wrapped lines
 joined, and links, backticks, and bold marks are reduced to their text. A
 version without a section prints nothing.
@@ -21,6 +22,10 @@ for line in (root / "CHANGELOG.md").read_text().splitlines():
         continue
     if keep:
         section.append(line)
+
+if "### Store notes" in section:
+    section = section[section.index("### Store notes") + 1:]
+    section = section[:next((i for i, line in enumerate(section) if line.startswith("### ")), len(section))]
 
 items = []
 for line in section:

@@ -1,0 +1,4 @@
+• Browse the new Model Library, rotate previews and save your own models. Open a copy or insert voxels into your scene in one undo step.
+• Recover unsaved work after an interruption. Froxel keeps up to three recent copies.
+• Small edits on large models use less undo memory.
+• Safer saves and exports help protect your files. Rendering is more reliable on slower devices.

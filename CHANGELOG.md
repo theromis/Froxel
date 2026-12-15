@@ -2,20 +2,57 @@
 
 ## Unreleased
 
+## 0.6.0 – 2026-12-14
+
+### Store notes
+
+- Browse the new Model Library, rotate previews and save your own models. Open a copy or insert voxels into your scene in one undo step.
+- Recover unsaved work after an interruption. Froxel keeps up to three recent copies.
+- Small edits on large models use less undo memory.
+- Safer saves and exports help protect your files. Rendering is more reliable on slower devices.
+
 ### Added
 
 - Model Library in the editor with built-in models, personal snapshots,
   rotating previews, connected desktop catalogs and one-step voxel insertion.
-
 - The editor keeps three recovery copies for unsaved documents, checking
   every 45 seconds. After a crash, open a copy under a fresh name.
 - The optional asset library builder creates searchable offline catalogs,
   geometry reports, editable recipes and directional sprite sheets.
+- Render: Open Image Denoise's quality, `high` (the default, as before),
+  `balanced`, or `fast`: the Render panel's Quality beside Denoise and MCP
+  `render` `denoiseQuality`. Fast takes about half the time with a little
+  less fine detail, for a phone (a Moto G(6) denoises 640 × 480 in 3.9 s
+  instead of 7.5 s). Changing the denoiser or its quality now denoises a
+  finished frame again.
+- Android and iOS: Render mode's strip has a Denoise button beside Samples
+  and Save; a tap steps Off, Fast, and High (Open Image Denoise), or Off and
+  the edge filter where OIDN is missing (the released apps). Where it is
+  there, it loads on a thread at start, so the window does not stop while
+  its 50 MB load.
+- Android and iOS: Render mode starts at 16 samples instead of 1024; a
+  phone GPU traces a full-screen frame at seconds a sample.
+
+- Open Image Denoise now ships in the Linux aarch64 and Windows arm64
+  builds too: the aarch64 tarball, deb, rpm, COPR, AUR, Homebrew, Gentoo,
+  Snap, and Flatpak packages, and the arm64 zip and MSIX. OIDN releases no
+  binaries for them, so `tools/build_oidn.py` builds its CPU device from
+  source (OIDN 2.5.1 with the ISPC and oneTBB versions its own build names),
+  and `tools/fetch_oidn.py --package` installs the result.
 
 ### Changed
 
 - Small cell edits on large models store reversible changes in undo history.
   Large or untracked edits still use full snapshots.
+- Android and iOS: Open Image Denoise builds for the phones, but the
+  released apps leave it out (it adds about 50 MB per architecture) and keep
+  the edge filter. `tools/build_oidn.py --platform android-arm64`,
+  `android-armv7`, `ios-arm64`, and `ios-arm64-simulator` build it with the
+  fixes sent upstream (`tools/oidn/`, RenderKit/oidn#309, #310, and #311);
+  for iOS as one `OpenImageDenoise.framework` with the CPU and Metal devices.
+  `packaging/android/apk.sh`, `bundle.sh`, and `packaging/ios/bundle.sh` put
+  it into the app when `OIDN_ANDROID` or `OIDN_IOS` is set, and the release
+  workflow's `mobile-oidn` input does so; Froxel loads it there.
 
 ### Fixed
 
@@ -55,41 +92,6 @@
 - Nix on macOS: the Render denoiser uses Open Image Denoise. The wrapper
   set the library path on Linux only, so the macOS build fell back to the
   edge filter; it now points `FROXEL_OIDN` at nixpkgs' `openimagedenoise`.
-
-### Changed
-
-- Android and iOS: Open Image Denoise builds for the phones, but the
-  released apps leave it out (it adds about 50 MB per architecture) and keep
-  the edge filter. `tools/build_oidn.py --platform android-arm64`,
-  `android-armv7`, `ios-arm64`, and `ios-arm64-simulator` build it with the
-  fixes sent upstream (`tools/oidn/`, RenderKit/oidn#309, #310, and #311);
-  for iOS as one `OpenImageDenoise.framework` with the CPU and Metal devices.
-  `packaging/android/apk.sh`, `bundle.sh`, and `packaging/ios/bundle.sh` put
-  it into the app when `OIDN_ANDROID` or `OIDN_IOS` is set, and the release
-  workflow's `mobile-oidn` input does so; Froxel loads it there.
-
-### Added
-
-- Render: Open Image Denoise's quality, `high` (the default, as before),
-  `balanced`, or `fast`: the Render panel's Quality beside Denoise and MCP
-  `render` `denoiseQuality`. Fast takes about half the time with a little
-  less fine detail, for a phone (a Moto G(6) denoises 640 × 480 in 3.9 s
-  instead of 7.5 s). Changing the denoiser or its quality now denoises a
-  finished frame again.
-- Android and iOS: Render mode's strip has a Denoise button beside Samples
-  and Save; a tap steps Off, Fast, and High (Open Image Denoise), or Off and
-  the edge filter where OIDN is missing (the released apps). Where it is
-  there, it loads on a thread at start, so the window does not stop while
-  its 50 MB load.
-- Android and iOS: Render mode starts at 16 samples instead of 1024; a
-  phone GPU traces a full-screen frame at seconds a sample.
-
-- Open Image Denoise now ships in the Linux aarch64 and Windows arm64
-  builds too: the aarch64 tarball, deb, rpm, COPR, AUR, Homebrew, Gentoo,
-  Snap, and Flatpak packages, and the arm64 zip and MSIX. OIDN releases no
-  binaries for them, so `tools/build_oidn.py` builds its CPU device from
-  source (OIDN 2.5.1 with the ISPC and oneTBB versions its own build names),
-  and `tools/fetch_oidn.py --package` installs the result.
 
 ## 0.5.0 – 2026-12-12
 
