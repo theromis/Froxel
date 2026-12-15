@@ -74,7 +74,9 @@ of the panel-struct sections, drawn by `prop_label`, `prop_slider`,
 (any tool from the command line, with `--list` and `<tool> --help`), and the argument
 check at the top of `remote::apply` (for MCP, the control port, the CLI,
 Rhai, and the panels alike) all read it. `mcp.rs`,
-`remote.rs`, and `control.rs` are the MCP server and the `--control` port;
+`remote.rs`, and `control.rs` are the MCP server and the `--control` port
+(`remote.rs` dispatches; `remote/shapes.rs` holds the fills, `generate`,
+`fill_tube`, `carve`, `break`, `scatter`, and `smooth` arguments and writes);
 `mcp/reload.rs` is MCP `reload` and `froxel mcp --watch` (the server
 re-executes a rebuilt binary in place, keeps the document, and sends
 `notifications/tools/list_changed`).
