@@ -492,8 +492,11 @@ impl Default for Material {
 /// a transaction's backup, a stroke's base) costs a pointer; the first write
 /// to a shared copy copies the map, so history only pays for the objects an
 /// edit touched. It reads and writes as the `HashMap` it holds.
-#[derive(Clone, Default)]
-pub struct Cells(std::sync::Arc<HashMap<Cell, u8>>);
+#[derive(Default)]
+pub struct Cells(
+    std::sync::Arc<HashMap<Cell, u8>>,
+    Option<Box<history::Journal>>,
+);
 
 impl std::ops::Deref for Cells {
     type Target = HashMap<Cell, u8>;
@@ -505,13 +508,18 @@ impl std::ops::Deref for Cells {
 
 impl std::ops::DerefMut for Cells {
     fn deref_mut(&mut self) -> &mut Self::Target {
+        self.1 = None;
         std::sync::Arc::make_mut(&mut self.0)
     }
 }
 
 impl PartialEq for Cells {
     fn eq(&self, other: &Self) -> bool {
-        std::sync::Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
+        std::sync::Arc::ptr_eq(&self.0, &other.0)
+            || self
+                .equals_base(other)
+                .or_else(|| other.equals_base(self))
+                .unwrap_or_else(|| self.0 == other.0)
     }
 }
 
@@ -525,7 +533,7 @@ impl PartialEq<HashMap<Cell, u8>> for Cells {
 
 impl From<HashMap<Cell, u8>> for Cells {
     fn from(cells: HashMap<Cell, u8>) -> Self {
-        Self(std::sync::Arc::new(cells))
+        Self(std::sync::Arc::new(cells), None)
     }
 }
 
@@ -932,6 +940,7 @@ mod edit;
 mod files;
 mod foliage;
 mod geom;
+mod history;
 mod import;
 mod joints;
 mod markers;
@@ -939,8 +948,8 @@ mod objects;
 mod op_args;
 mod organic;
 mod pick;
-pub(crate) mod recovery;
 mod pointer;
+pub(crate) mod recovery;
 
 /// Button transitions, motion and picking ray from one viewport update.
 pub(crate) struct PointerInput {
@@ -1268,14 +1277,14 @@ pub struct Session {
     saved_epoch: u64,
     /// A panel drag in progress: edits gather into one undo step until it ends.
     gesture: bool,
-    undo: Vec<Snapshot>,
+    undo: Vec<history::Step>,
     /// Undo steps ever pushed, so a caller can tell how many one call added
     /// even when the history is at its cap.
     undo_pushed: u64,
     /// What the last opened file left out, such as a chunk from a newer
     /// Froxel. MCP `open` replies with it as `warnings`.
     pub(crate) load_warnings: Vec<String>,
-    redo: Vec<Snapshot>,
+    redo: Vec<history::Step>,
     /// Controls drawn last frame, in paint order. A click hits the last match.
     pub ui_regions: Vec<UiRegion>,
     recent: Vec<PathBuf>,

@@ -1144,7 +1144,7 @@ impl Session {
             let Some(prev) = self.undo.pop() else {
                 break;
             };
-            self.restore(prev);
+            prev.apply(self);
             self.undo_pushed -= 1;
         }
         self.gesture = false;
@@ -1174,7 +1174,8 @@ impl Session {
                 || prev.markers != self.markers
                 || prev.face_uv != self.face_uv
             {
-                self.undo.push(prev);
+                let step = history::Step::capture(prev, self);
+                self.undo.push(step);
                 self.undo_pushed += 1;
                 self.redo.clear();
                 if self.undo.len() > 40 {
@@ -1189,9 +1190,9 @@ impl Session {
         let Some(prev) = self.undo.pop() else {
             return;
         };
-        let cur = self.restore(prev);
+        let cur = prev.apply(self);
         self.clamp_selection();
-        if cur.objects != self.objects {
+        if cur.snapshot.objects != self.objects {
             self.clear_picked();
         }
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1203,9 +1204,9 @@ impl Session {
         let Some(next) = self.redo.pop() else {
             return;
         };
-        let cur = self.restore(next);
+        let cur = next.apply(self);
         self.clamp_selection();
-        if cur.objects != self.objects {
+        if cur.snapshot.objects != self.objects {
             self.clear_picked();
         }
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);

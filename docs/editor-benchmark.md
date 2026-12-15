@@ -29,3 +29,20 @@ One run of the optimized test profile at f597d88 with the benchmark added.
 | 100,000 | 4.56 | 7.76 | 9.80 | 0.37 | 0.22 | 0.22 | 110.0 |
 | 1,000,000 | 48.31 | 103.75 | 325.32 | 8.38 | 5.60 | 5.52 | 1497.0 |
 | 5,000,000 | 241.87 | 606.95 | 2580.98 | 20.09 | 13.24 | 13.26 | 1102.1 |
+
+## With reversible cell patches, 2026-12-14
+
+| Cells | Encode | Decode | Mesh | Edit | Undo | Redo | Peak MiB |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 0.26 | 0.29 | 0.14 | 0.013 | 0.008 | 0.007 | 17.7 |
+| 10,000 | 0.46 | 0.87 | 0.93 | 0.006 | 0.002 | 0.001 | 17.0 |
+| 100,000 | 4.48 | 7.86 | 10.99 | 0.061 | 0.002 | 0.001 | 30.2 |
+| 1,000,000 | 48.39 | 103.48 | 356.52 | 0.940 | 0.002 | 0.001 | 204.7 |
+| 5,000,000 | 249.70 | 586.29 | 2765.45 | 4.496 | 0.004 | 0.001 | 828.8 |
+
+The number of retained steps stayed the same. Small insertions, removals
+and repaints on large objects record the first value at each touched cell.
+An untracked mutable borrow, intermediate copy or large change falls back
+to the complete snapshot. Copy-on-write still copies a shared map on the
+first change. Mesh rebuild time remains substantial. Repeat measurements
+before drawing conclusions about small differences.
