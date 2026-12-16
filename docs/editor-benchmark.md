@@ -278,6 +278,42 @@ The recovery writer shared the live maps for the whole write (`saveMs`,
 starts only after a second without a press or key, or one interval late at
 the most (`src/state/recovery.rs`).
 
+### 0.7.0 against main after it, 2026-12-16
+
+The stabilization step after 0.7.0: the dense and sparse scenes on the same
+hardware, the 0.7.0 release commit (`c740dd5`) against `main` at `3e575b8`
+(multi-document recovery and the VOX round-trip tests on top). Both test
+binaries were built first and copied aside, then run alternately, three
+times each, one scene per process, under the machine's build lock so no
+other build ran beside them; medians. Mac: test profile. moto g6: the
+release armv7 test binary run from `/data/local/tmp`, as above. Times in
+milliseconds. First edit is `editMaxMs` and first frame `frameMaxMs` (the
+first edit after opening and its chunk sync); Recovery hold is
+`recoveryHoldMs` (how long the recovery writer shares the live maps);
+Unsaved is the unsaved-changes check behind it.
+
+| Device | Scene | Build | Peak MiB | Save | Load | First edit | First frame | Frame p50 | Undo | Redo | Recovery hold | Unsaved |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M4 Mac | dense | 0.7.0 | 492.8 | 98.19 | 219 | 0.016 | 1.51 | 0.62 | 0.62 | 0.62 | 4.12 | 0.007 |
+| M4 Mac | dense | main | 492.8 | 100.03 | 222 | 0.011 | 1.03 | 0.51 | 0.52 | 0.53 | 4.00 | 0.009 |
+| M4 Mac | sparse | 0.7.0 | 534.5 | 10.33 | 24.23 | 0.020 | 0.41 | 0.25 | 0.25 | 0.26 | 0.53 | 0.006 |
+| M4 Mac | sparse | main | 534.5 | 10.56 | 24.33 | 0.012 | 0.31 | 0.18 | 0.18 | 0.18 | 0.55 | 0.007 |
+| moto g6 | dense | 0.7.0 | 325.1 | 1,047 | 3,899 | 0.355 | 8.92 | 8.52 | 8.62 | 8.43 | 118 | 0.034 |
+| moto g6 | dense | main | 325.1 | 1,048 | 3,841 | 0.369 | 12.25 | 10.96 | 11.52 | 10.79 | 117 | 0.035 |
+| moto g6 | sparse | 0.7.0 | 499.5 | 107 | 413 | 0.300 | 4.79 | 4.40 | 4.40 | 4.25 | 14.04 | 0.035 |
+| moto g6 | sparse | main | 499.5 | 106 | 405 | 0.303 | 4.17 | 3.60 | 3.57 | 3.70 | 14.20 | 0.036 |
+
+No regression. Peak memory is identical; save, load, and the recovery hold
+are within 3%; the first edit stays under 0.4 ms on the phone and the
+unsaved check under 0.04 ms. The commits after 0.7.0 do not touch the
+edit, mesh, or save paths. The phone's frame, undo, and redo
+are bimodal from run to run in both builds (dense frame p50 runs: 0.7.0
+8.5, 8.4, 11.3; main 8.3, 11.4, 11.0), so the medians of three differ by
+the mode a run landed in, the phone's CPU clock rather than the build. The
+Mac's sub-millisecond frames are about twice the 0.27 ms of the earlier
+table in both builds, from other load on the machine that day; compare
+rows within this table only.
+
 ## Frame times on a device
 
 The benchmark has no window. To time the window itself on a phone, start

@@ -64,9 +64,14 @@ rules. Commit verified steps on main. Push and release only on request.
     turned instances are those a file brings; the test takes one from
     `magicavoxel.vox`. Strands, skins and face UVs are covered by their own
     round-trip tests, not by this project.
-- [ ] Repeat the [editor benchmarks](editor-benchmark.md) on dense and
+- [x] Repeat the [editor benchmarks](editor-benchmark.md) on dense and
   sparse scenes. Record peak memory, first edit, undo, save and recovery
   latency against the previous build on the same hardware.
+  - Done (2026-12-16): 0.7.0 (`c740dd5`) against `main` (`3e575b8`) on the
+    M4 Mac and the moto g6, three alternating runs each under the build
+    lock ([table](editor-benchmark.md#070-against-main-after-it-2026-12-16)).
+    No regression; the phone's frame times are bimodal run to run in both
+    builds. Not run on the iPhone.
 - [ ] Test the latest build on iPhone, Android and desktop. Run catalog and
   layout checks for all 23 languages. Review long labels, missing glyphs
   and touch targets on real screens. Record untested devices and locales.

@@ -18,8 +18,10 @@ when the state below changes.
   [development plan](development-plan.md) proposes the next milestones.
   Its first two items, recovery for multiple documents and the VOX
   round-trip pass over older fixtures and a current project
-  (`tests/vox_round_trip.rs`), are done (unreleased); the next is the
-  editor benchmark repeat on dense and sparse scenes.
+  (`tests/vox_round_trip.rs`), are done (unreleased), and the benchmark
+  repeat against 0.7.0 on the Mac and the moto g6 found no regression
+  ([editor-benchmark.md](editor-benchmark.md)); the next is the device and
+  locale check of the latest build.
 - Version 0.7.0 (Android 70099) includes the changes in the
   [changelog](../CHANGELOG.md). Recovery there keeps one copy; `main` keeps
   one per document.
