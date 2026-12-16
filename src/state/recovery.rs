@@ -215,6 +215,19 @@ fn offered(root: &Path, documents: usize, bytes: u64) -> Vec<CopyFile> {
 
 /// Local wall-clock time of a copy, `2026-12-16 14:05`. Without a time
 /// zone database (Windows) it is UTC and says so.
+/// A copy's local time and age: minutes for the first hour, hours for two
+/// days, then days.
+fn age_label(time: String, age: Duration) -> String {
+    let minutes = age.as_secs() / 60;
+    if minutes < 60 {
+        trf!("{0} · {1} min ago", time, minutes)
+    } else if minutes < 48 * 60 {
+        trf!("{0} · {1} h ago", time, minutes / 60)
+    } else {
+        trf!("{0} · {1} d ago", time, minutes / (24 * 60))
+    }
+}
+
 fn clock(nanos: u128) -> String {
     let secs = (nanos / 1_000_000_000) as i64;
     #[cfg(unix)]
@@ -500,6 +513,13 @@ impl Recovery {
         let mut selected = 0;
         let mut deleting = false;
         egui::CentralPanel::default().show(ui, |ui| {
+            if crate::mobile::active() {
+                // Buttons a finger can hit, as on the phone's toolbars.
+                let spacing = ui.spacing_mut();
+                spacing.interact_size.y = crate::mobile::TOUCH;
+                spacing.button_padding.x = spacing.button_padding.x.max(12.0);
+                spacing.item_spacing.x = spacing.item_spacing.x.max(12.0);
+            }
             ui.heading(tr!("Recover unsaved work"));
             ui.label(tr!(
                 "Open a copy as a new document. The original file stays unchanged."
@@ -518,11 +538,7 @@ impl Recovery {
                     let age = written.elapsed().unwrap_or_default();
                     ui.separator();
                     ui.strong(&copy.label);
-                    ui.label(trf!(
-                        "{0} · {1} min ago",
-                        clock(copy.time),
-                        age.as_secs() / 60
-                    ));
+                    ui.label(age_label(clock(copy.time), age));
                     ui.horizontal_wrapped(|ui| {
                         if ui.button(tr!("Recover")).clicked() {
                             selected = i + 1;
@@ -1143,6 +1159,18 @@ mod tests {
         assert_eq!(launch.pending.len(), 2);
         assert_eq!(launch.pending[0].label, "Untitled");
         same_document(&session, &launch.pending[0]);
+    }
+
+    #[test]
+    fn an_old_copy_shows_its_age_in_hours_or_days() {
+        let at = |secs| age_label("t".into(), Duration::from_secs(secs));
+        assert_eq!(at(0), "t · 0 min ago");
+        assert_eq!(at(59 * 60 + 59), "t · 59 min ago");
+        assert_eq!(at(60 * 60), "t · 1 h ago");
+        assert_eq!(at(1008 * 60), "t · 16 h ago");
+        assert_eq!(at(48 * 3600 - 1), "t · 47 h ago");
+        assert_eq!(at(48 * 3600), "t · 2 d ago");
+        assert_eq!(at(10 * 86400 + 5), "t · 10 d ago");
     }
 
     #[test]

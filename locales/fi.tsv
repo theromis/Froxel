@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · kuvia: {2} · {3} px/vokseli · nivelpiste {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · kuva {1} · {2} s · yaw {3}°
 	{0} · triangles: {1}	{0} · kolmioita: {1}
+	{0} · {1} d ago	{0} · {1} pv sitten
+	{0} · {1} h ago	{0} · {1} t sitten
 	{0} · {1} min ago	{0} · {1} min sitten
 	{0} · {1} selected	{0} · {1} valittu
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (soluja: {1}, tahkon tasossa)

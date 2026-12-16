@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} kare · {3} px/voksel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · kare {1} · {2} sn · yaw {3}°
 	{0} · triangles: {1}	{0} · {1} üçgen
+	{0} · {1} d ago	{0} · {1} gün önce
+	{0} · {1} h ago	{0} · {1} sa önce
 	{0} · {1} min ago	{0} · {1} dk önce
 	{0} · {1} selected	{0} · {1} seçili
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} hücre, yüz düzleminde)

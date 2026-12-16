@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · snímky: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · snímka {1} · {2} s · natočenie {3}°
 	{0} · triangles: {1}	{0} · trojuholníky: {1}
+	{0} · {1} d ago	{0} · pred {1} d
+	{0} · {1} h ago	{0} · pred {1} h
 	{0} · {1} min ago	{0} · pred {1} min
 	{0} · {1} selected	{0} · vybrané: {1}
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (bunky: {1}, v rovine steny)

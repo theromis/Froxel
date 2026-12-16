@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · klatki: {2} · {3} px/woksel · punkt obrotu {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · klatka {1} · {2} s · odchylenie {3}°
 	{0} · triangles: {1}	{0} · trójkąty: {1}
+	{0} · {1} d ago	{0} · {1} dni temu
+	{0} · {1} h ago	{0} · {1} godz. temu
 	{0} · {1} min ago	{0} · {1} min temu
 	{0} · {1} selected	{0} · zaznaczono {1}
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (komórki: {1}, w płaszczyźnie ściany)

@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} khung hình · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · khung hình {1} · {2} s · yaw {3}°
 	{0} · triangles: {1}	{0} · {1} tam giác
+	{0} · {1} d ago	{0} · {1} ngày trước
+	{0} · {1} h ago	{0} · {1} giờ trước
 	{0} · {1} min ago	{0} · {1} phút trước
 	{0} · {1} selected	{0} · đã chọn {1}
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} ô, trên mặt phẳng mặt)

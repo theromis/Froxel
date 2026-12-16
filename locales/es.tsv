@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · fotogramas: {2} · {3} px/vóxel · pivote {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · fotograma {1} · {2} s · guiñada {3}°
 	{0} · triangles: {1}	{0} · triángulos: {1}
+	{0} · {1} d ago	{0} · hace {1} d
+	{0} · {1} h ago	{0} · hace {1} h
 	{0} · {1} min ago	{0} · hace {1} min
 	{0} · {1} selected	{0} · {1} seleccionados
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celdas: {1}, en el plano de la cara)

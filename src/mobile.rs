@@ -27,7 +27,7 @@ use crate::state::{Axis, EditorMode, RenderMode, Session, Tool, ToolMode, UiActi
 use crate::viewport::{self, ViewCache};
 
 /// Smallest comfortable touch target, in points.
-const TOUCH: f32 = 44.0;
+pub(crate) const TOUCH: f32 = 44.0;
 const GAP: f32 = 4.0;
 const UNDO_W: f32 = 56.0;
 /// Portrait phones stay on the strip. A landscape tablet is wide enough for

@@ -1638,6 +1638,8 @@
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · bildrutor: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · bildruta {1} · {2} s · gir {3}°
 	{0} · triangles: {1}	{0} · trianglar: {1}
+	{0} · {1} d ago	{0} · för {1} d sedan
+	{0} · {1} h ago	{0} · för {1} tim sedan
 	{0} · {1} min ago	{0} · för {1} min sedan
 	{0} · {1} selected	{0} · {1} markerade
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celler: {1}, på ytplanet)
