@@ -798,12 +798,6 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
                 }
             }
         }
-        caption(ui, tr!("Examples"));
-        for path in examples() {
-            if file_row(ui, &path) {
-                files::request(session, mobile, NextDocument::Example(path));
-            }
-        }
         caption(ui, tr!("Objects"));
         for index in 0..session.objects.len() {
             object_row(ui, session, index);
@@ -1086,22 +1080,6 @@ fn documents() -> PathBuf {
     {
         std::env::temp_dir().join("froxel-mobile")
     }
-}
-
-/// Example models: next to the executable in an app bundle, or the
-/// repository's `examples/` when run from a checkout.
-fn examples() -> Vec<PathBuf> {
-    let mut found = Vec::new();
-    if let Some(dir) = std::env::current_exe()
-        .ok()
-        .and_then(|exe| exe.parent().map(Path::to_path_buf))
-    {
-        found = vox_files(&dir);
-    }
-    if found.is_empty() {
-        found = vox_files(Path::new("examples"));
-    }
-    found
 }
 
 #[cfg(test)]

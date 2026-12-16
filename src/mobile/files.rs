@@ -3,7 +3,6 @@ use super::{documents, touch, MobileUi, Path, PathBuf, Session, Sheet};
 pub(super) enum NextDocument {
     New,
     Open(PathBuf),
-    Example(PathBuf),
     Library(String, Vec<u8>),
 }
 
@@ -30,14 +29,10 @@ fn switch(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
                 return;
             }
         }
-        NextDocument::Open(path) | NextDocument::Example(path) => {
+        NextDocument::Open(path) => {
             if let Err(error) = session.open_vox(path) {
                 mobile.prompt = Some(FilePrompt::Error(error));
                 return;
-            }
-            if matches!(next, NextDocument::Example(_)) {
-                session.path = None;
-                session.name_hint = path.file_stem().map(|s| s.to_string_lossy().into_owned());
             }
         }
     }
@@ -177,7 +172,7 @@ fn mobile_save_preserves_existing_files_and_dirty_state() {
 
 #[cfg(test)]
 #[test]
-fn failed_example_open_keeps_the_current_save_target() {
+fn failed_open_keeps_the_current_save_target() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("mine.vox");
     let mut session = Session::new();
@@ -187,7 +182,7 @@ fn failed_example_open_keeps_the_current_save_target() {
     switch(
         &mut session,
         &mut mobile,
-        NextDocument::Example(dir.path().join("missing.vox")),
+        NextDocument::Open(dir.path().join("missing.vox")),
     );
     assert!(matches!(mobile.prompt, Some(FilePrompt::Error(_))));
     assert_eq!(session.path, Some(path));

@@ -61,7 +61,6 @@ xcrun actool --compile "$app" --platform "$sdk" --minimum-deployment-target 16.0
   --target-device iphone --target-device ipad --app-icon AppIcon \
   --output-partial-info-plist "$icons/icons.plist" --output-format human-readable-text \
   "$icons/Assets.xcassets" >&2
-cp "$root/examples/frog.vox" "$app/"
 cp "$root/packaging/ios/PrivacyInfo.xcprivacy" "$app/"
 if [ -n "${OIDN_IOS:-}" ]; then
   case "$target" in
