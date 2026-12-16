@@ -209,7 +209,7 @@ impl Session {
     /// finger turns a one-finger stroke into a camera gesture.
     pub fn cancel_stroke(&mut self) {
         if self.grab == Grab::Paint {
-            if let Some(before) = self.pending.take() {
+            if let Some(before) = self.take_pending() {
                 self.restore(before);
                 self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
             }

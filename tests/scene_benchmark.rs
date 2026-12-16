@@ -149,6 +149,9 @@ fn scene_benchmark() {
 
     // Frames after an edit: the edit itself plus the chunk sync a frame does.
     let mut frames = Vec::new();
+    // The edit part of a one-cell frame: checkpoint, write, and commit,
+    // without the chunk sync.
+    let mut edits = Vec::new();
     let mut stroke = None;
     if name == "stroke" {
         s.brush_size = 17;
@@ -182,11 +185,13 @@ fn scene_benchmark() {
             s.checkpoint();
             s.objects[0].cells.insert(at, 3 + (i % 2) as u8);
             s.commit();
+            edits.push(started.elapsed().as_secs_f64());
             chunks.sync(&s);
             frames.push(started.elapsed().as_secs_f64());
         }
     }
     frames.sort_by(f64::total_cmp);
+    edits.sort_by(f64::total_cmp);
     let started = Instant::now();
     s.undo();
     let (undo_sync, undo_chunks, _) = chunks.sync(&s);
@@ -216,6 +221,7 @@ fn scene_benchmark() {
         "frameP50Ms": ms(percentile(&frames, 0.5)),
         "frameP95Ms": ms(percentile(&frames, 0.95)),
         "frameMaxMs": ms(*frames.last().unwrap()),
+        "editP50Ms": (!edits.is_empty()).then(|| ms(percentile(&edits, 0.5))),
         "strokeMs": stroke,
         "undoMs": ms(undo),
         "undoSyncMs": ms(undo_sync),

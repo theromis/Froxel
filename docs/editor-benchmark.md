@@ -220,6 +220,24 @@ but a one-cell edit in the dense object is 64 times (160 ms against 2.51):
 under 7 frames a second, so that frame is the first to profile on a phone.
 Undo and Redo stay within a frame.
 
+`editP50Ms` splits that frame: 135 ms was the edit itself and 14 ms the
+undo step. The edit's first write copied the whole 2M-cell map, because the
+undo checkpoint held it. The checkpoint now keeps a stand-in for a large
+object, and the live cells a log of the first value of each cell they
+change; the old map is rebuilt only when it is needed whole (a change too
+large to log, a failed edit put back, or the cells replaced outright;
+`src/state/history.rs`). After the change, on the phone and on the Mac:
+
+| Device | Edit p50 | Frame p50 | Frame p95 | Undo | Redo | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| moto g6 | 0.103 | 8.33 | 8.71 | 8.22 | 8.24 | 325 |
+| M4 Mac | 0.002 | 0.27 | 0.37 | 0.30 | 0.27 | 521 |
+
+A one-cell edit in the dense object is now 8.3 ms on the moto g6 (from
+149), the chunk sync being the rest. The first edit after opening still
+copies the map once: the document's clean copy, kept to tell unsaved
+changes, shares it (frame max 1,282 ms on the phone).
+
 ## Frame times on a device
 
 The benchmark has no window. To time the window itself on a phone, start

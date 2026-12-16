@@ -135,8 +135,9 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
-        let gone = self.objects.remove(index);
-        self.markers.retain(|marker| marker.object != gone.name);
+        // Dropped here: a deferred undo checkpoint rebuilds its cells now.
+        let gone = self.objects.remove(index).name;
+        self.markers.retain(|marker| marker.object != gone);
         self.object_selection = self
             .object_selection
             .iter()
@@ -249,8 +250,9 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
-        let gone = self.objects.remove(self.selected);
-        self.markers.retain(|marker| marker.object != gone.name);
+        // Dropped here: a deferred undo checkpoint rebuilds its cells now.
+        let gone = self.objects.remove(self.selected).name;
+        self.markers.retain(|marker| marker.object != gone);
         self.selected = self.selected.min(self.objects.len() - 1);
         self.focus_object();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -785,7 +787,7 @@ impl Session {
         };
         let result = edit(self);
         if result.is_err() {
-            if let Some(before) = before.or_else(|| self.pending.take()) {
+            if let Some(before) = before.or_else(|| self.take_pending()) {
                 self.restore(before);
             }
             self.clamp_selection();
@@ -1140,7 +1142,7 @@ impl Session {
     /// pushed, newest first. Any gesture is left, so the session is whole
     /// again.
     pub(crate) fn recover_from_panic(&mut self, mark: u64) {
-        if let Some(prev) = self.pending.take() {
+        if let Some(prev) = self.take_pending() {
             self.restore(prev);
         }
         let pushed = self.undo_pushed.saturating_sub(mark);
@@ -1159,15 +1161,27 @@ impl Session {
 
     pub(super) fn checkpoint(&mut self) {
         if self.pending.is_none() {
-            self.pending = Some(self.snapshot());
+            let mut snapshot = self.snapshot();
+            self.pending_deferred = self.defer_checkpoint(&mut snapshot);
+            self.pending = Some(snapshot);
         }
+    }
+
+    /// The pending checkpoint, whole: for putting the document back to it.
+    pub(super) fn take_pending(&mut self) -> Option<Snapshot> {
+        let mut snapshot = self.pending.take()?;
+        let deferred = std::mem::take(&mut self.pending_deferred);
+        self.resolve_deferred(&mut snapshot, deferred, true);
+        Some(snapshot)
     }
 
     pub(super) fn commit(&mut self) {
         if self.gesture {
             return;
         }
-        if let Some(prev) = self.pending.take() {
+        if let Some(mut prev) = self.pending.take() {
+            let deferred = std::mem::take(&mut self.pending_deferred);
+            self.resolve_deferred(&mut prev, deferred, false);
             if prev.objects != self.objects
                 || prev.palette != self.palette
                 || prev.materials != self.materials

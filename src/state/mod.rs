@@ -580,7 +580,7 @@ impl std::ops::Deref for Cells {
 
 impl std::ops::DerefMut for Cells {
     fn deref_mut(&mut self) -> &mut Self::Target {
-        self.1 = None;
+        self.settle();
         // Changes through the map itself are not logged.
         self.2.restart();
         std::sync::Arc::make_mut(&mut self.0)
@@ -676,8 +676,9 @@ impl std::fmt::Debug for Cells {
 
 impl Cells {
     /// The map itself, copied only when another holder shares it.
-    pub fn into_map(self) -> HashMap<Cell, u8> {
-        std::sync::Arc::unwrap_or_clone(self.0)
+    pub fn into_map(mut self) -> HashMap<Cell, u8> {
+        self.settle();
+        std::sync::Arc::unwrap_or_clone(std::mem::take(&mut self.0))
     }
 }
 
@@ -1384,6 +1385,9 @@ pub struct Session {
     palette_shift: bool,
     pub palette_anchor: u8,
     pending: Option<Snapshot>,
+    /// The pending checkpoint's large objects, held as stand-ins
+    /// (`history::Deferred`).
+    pending_deferred: Vec<history::Deferred>,
     /// Document as last opened, saved, or created. Compared only when the
     /// window asks to close, so edits are not hashed every frame.
     clean: Option<Box<Snapshot>>,

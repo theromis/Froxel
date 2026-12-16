@@ -1,16 +1,54 @@
 //! A small stroke stores the old values for its touched cells. Other
 //! operations keep the usual complete snapshot. A patch is only valid when
 //! its source map is exactly the map held by the corresponding checkpoint.
+//!
+//! The undo checkpoint does not hold a large object's map: holding it made
+//! the first write after every checkpoint copy the whole map (1.8 ms for 2M
+//! cells on an M4, 135 ms on a moto g6). The checkpoint keeps an empty
+//! stand-in, the live cells keep a journal pointing at it, and the old map
+//! is rebuilt (the live map, its journal undone) only when a patch will not
+//! do: a change too large to log, a write through the map itself, another
+//! holder of the map, the live cells dropped, or the checkpoint restored.
+//! The rebuilt map goes into the journal's [`Slot`], where the checkpoint
+//! finds it ([`Deferred`]).
 use super::{Cell, Cells, Session, Snapshot};
 use std::collections::HashMap;
-use std::sync::{Arc, Weak};
+use std::sync::{Arc, Mutex, Weak};
 
 type Map = HashMap<Cell, u8>;
 type Changes = HashMap<Cell, Option<u8>>;
 
+/// Where a deferred checkpoint's old map lands once it has to be rebuilt.
+pub(super) type Slot = Arc<Mutex<Option<Arc<Map>>>>;
+
+/// Objects smaller than this are copied into the checkpoint as before.
+const DEFER_FROM: usize = 1024;
+
 pub(super) struct Journal {
     base: Weak<Map>,
     old: Changes,
+    /// Set when the checkpoint holds a stand-in, not the old map.
+    slot: Option<Slot>,
+    /// The live map's storage at the checkpoint, and whether it is still
+    /// untouched: a write in place clears it, a copy on write leaves it. An
+    /// untouched one is the old map itself, so the checkpoint gets the very
+    /// same storage back (modifier stacks tell a hand edit by storage).
+    original: Weak<Map>,
+    pristine: bool,
+}
+
+/// A checkpoint object whose cells are a stand-in: index in the snapshot,
+/// the stand-in, and the slot its old map is rebuilt into.
+pub(super) struct Deferred {
+    index: usize,
+    stand_in: Weak<Map>,
+    slot: Slot,
+}
+
+impl Drop for Cells {
+    fn drop(&mut self) {
+        self.settle();
+    }
 }
 
 impl Clone for Cells {
@@ -49,6 +87,51 @@ impl Trace {
 }
 
 impl Cells {
+    /// End a deferred journal whose checkpoint is still waiting: rebuild the
+    /// old map (this map with the journal's first values put back) into its
+    /// slot. A journal of a checkpoint already gone is dropped for nothing.
+    pub(super) fn settle(&mut self) {
+        let Some(log) = self.1.take() else {
+            return;
+        };
+        let Some(slot) = log.slot else {
+            return;
+        };
+        if log.base.strong_count() == 0 {
+            return;
+        }
+        let untouched = if log.old.is_empty() {
+            // Nothing changed yet: the old map is this one, shared.
+            Some(self.0.clone())
+        } else if log.pristine {
+            log.original
+                .upgrade()
+                .filter(|original| !Arc::ptr_eq(original, &self.0))
+        } else {
+            None
+        };
+        if let Some(old) = untouched {
+            if let Ok(mut held) = slot.lock() {
+                held.get_or_insert(old);
+            };
+            return;
+        }
+        let mut old = (*self.0).clone();
+        for (cell, value) in log.old {
+            match value {
+                Some(slot) => old.insert(cell, slot),
+                None => old.remove(&cell),
+            };
+        }
+        if let Ok(mut held) = slot.lock() {
+            held.get_or_insert(Arc::new(old));
+        };
+    }
+
+    fn deferred(&self) -> bool {
+        self.1.as_ref().is_some_and(|log| log.slot.is_some())
+    }
+
     pub(super) fn equals_base(&self, other: &Self) -> Option<bool> {
         let journal = self.1.as_ref()?;
         let parent = journal.base.upgrade()?;
@@ -61,16 +144,33 @@ impl Cells {
     }
 
     fn record(&mut self, cell: Cell) {
-        if Arc::strong_count(&self.0) > 1 {
-            self.1 = (self.len() >= 1024).then(|| {
+        // A deferred journal is relative to its checkpoint, not to this
+        // storage, so another holder copying the map on write leaves it valid.
+        if Arc::strong_count(&self.0) > 1 && !self.deferred() {
+            self.1 = (self.len() >= DEFER_FROM).then(|| {
                 Box::new(Journal {
                     base: Arc::downgrade(&self.0),
                     old: HashMap::new(),
+                    slot: None,
+                    original: Weak::new(),
+                    pristine: false,
                 })
             });
         }
         if let Some(log) = &mut self.1 {
+            if log.pristine
+                && Arc::strong_count(&self.0) == 1
+                && log
+                    .original
+                    .upgrade()
+                    .is_some_and(|o| Arc::ptr_eq(&o, &self.0))
+            {
+                log.pristine = false;
+            }
+        }
+        if let Some(log) = &mut self.1 {
             if log.old.len() >= 4096 || log.old.len() >= self.0.len() / 8 {
+                self.settle();
                 self.1 = None;
             } else {
                 log.old
@@ -97,6 +197,92 @@ impl Cells {
     }
 }
 
+impl Session {
+    /// Take the undo checkpoint without holding the large objects' maps:
+    /// each gets a stand-in and a journal (the module comment says why).
+    pub(super) fn defer_checkpoint(&mut self, snapshot: &mut Snapshot) -> Vec<Deferred> {
+        let mut deferred = Vec::new();
+        for (index, (old, live)) in snapshot
+            .objects
+            .iter_mut()
+            .zip(&mut self.objects)
+            .enumerate()
+        {
+            if live.cells.len() < DEFER_FROM || !Arc::ptr_eq(&old.cells.0, &live.cells.0) {
+                continue;
+            }
+            let stand_in = Arc::new(Map::new());
+            let slot: Slot = Arc::default();
+            old.cells = Cells(stand_in.clone(), None, Default::default());
+            live.cells.settle();
+            live.cells.1 = Some(Box::new(Journal {
+                base: Arc::downgrade(&stand_in),
+                old: HashMap::new(),
+                slot: Some(slot.clone()),
+                original: Arc::downgrade(&live.cells.0),
+                pristine: true,
+            }));
+            deferred.push(Deferred {
+                index,
+                stand_in: Arc::downgrade(&stand_in),
+                slot,
+            });
+        }
+        deferred
+    }
+
+    /// Put the rebuilt old maps into the checkpoint. With `whole`, rebuild
+    /// those still logged on the live cells too, for a checkpoint about to be
+    /// restored; without, those stay for [`Step::capture`] to keep as patches.
+    pub(super) fn resolve_deferred(
+        &mut self,
+        snapshot: &mut Snapshot,
+        deferred: Vec<Deferred>,
+        whole: bool,
+    ) {
+        for entry in deferred {
+            let Some(old) = snapshot.objects.get_mut(entry.index) else {
+                continue;
+            };
+            let Some(stand_in) = entry.stand_in.upgrade() else {
+                continue;
+            };
+            if !Arc::ptr_eq(&stand_in, &old.cells.0) {
+                continue;
+            }
+            drop(stand_in);
+            let logged_here = self.objects.get(entry.index).is_some_and(|live| {
+                live.cells.deferred()
+                    && live.cells.1.as_ref().is_some_and(|log| {
+                        log.base
+                            .upgrade()
+                            .is_some_and(|b| Arc::ptr_eq(&b, &old.cells.0))
+                    })
+            });
+            if !whole && logged_here {
+                continue;
+            }
+            if entry.slot.lock().map(|held| held.is_none()).unwrap_or(true) {
+                for live in &mut self.objects {
+                    let mine = live.cells.1.as_ref().is_some_and(|log| {
+                        log.base
+                            .upgrade()
+                            .is_some_and(|b| Arc::ptr_eq(&b, &old.cells.0))
+                    });
+                    if mine {
+                        live.cells.settle();
+                    }
+                }
+            }
+            let map = entry.slot.lock().ok().and_then(|mut held| held.take());
+            // Every journal of a live stand-in settles into its slot when it
+            // ends; an empty slot here would be a lost map.
+            let map = map.expect("a deferred checkpoint lost its old map");
+            old.cells = Cells(map, None, Default::default());
+        }
+    }
+}
+
 pub(super) struct Step {
     pub(super) snapshot: Snapshot,
     patches: Vec<(usize, Changes)>,
@@ -119,8 +305,13 @@ impl Step {
                 .upgrade()
                 .is_some_and(|base| Arc::ptr_eq(&base, &old.cells.0))
             {
-                old.cells = Cells::default();
-                patches.push((i, log.old));
+                if log.old.is_empty() {
+                    // Untouched: the step keeps the same storage, no patch.
+                    old.cells = current.cells.clone();
+                } else {
+                    old.cells = Cells::default();
+                    patches.push((i, log.old));
+                }
             }
         }
         Self { snapshot, patches }
@@ -130,7 +321,7 @@ impl Step {
     pub(super) fn apply(mut self, session: &mut Session) -> Self {
         for (i, changes) in &mut self.patches {
             let mut cells = std::mem::take(&mut session.objects[*i].cells);
-            cells.1 = None;
+            cells.settle();
             let map = Arc::make_mut(&mut cells.0);
             for (&cell, value) in changes.iter_mut() {
                 *value = match *value {
@@ -207,7 +398,7 @@ mod tests {
     }
 
     #[test]
-    fn journal_with_an_intermediate_clone_falls_back_to_snapshot() {
+    fn an_intermediate_clone_keeps_its_value_and_the_patch_stays_right() {
         let mut s = large();
         let original = s.snapshot();
         s.checkpoint();
@@ -215,9 +406,103 @@ mod tests {
         let interim = s.snapshot();
         s.objects[0].cells.insert((1, 0, 0), 3);
         s.commit();
-        assert!(s.undo[0].patches.is_empty());
+        let after = s.snapshot();
         s.undo();
         assert!(s.snapshot() == original);
+        s.redo();
+        assert!(s.snapshot() == after);
         assert_eq!(interim.objects[0].cells[&(0, 0, 0)], 2);
+        assert_eq!(interim.objects[0].cells[&(1, 0, 0)], 1);
+    }
+
+    fn two_large() -> Session {
+        let mut s = large();
+        s.objects.push(s.objects[0].clone());
+        s.objects[1].cells = (0..4096).map(|i| ((i % 64, i / 64, 5), 2)).collect();
+        s.mark_clean();
+        s
+    }
+
+    #[test]
+    fn a_checkpoint_does_not_make_the_next_write_copy_a_large_map() {
+        let mut s = large();
+        // The first edit after opening copies once: the clean copy shares it.
+        s.checkpoint();
+        s.objects[0].cells.insert((0, 0, 0), 2);
+        s.commit();
+        // A copy of the cells, not a snapshot: one would share the map.
+        let before: Map = (*s.objects[0].cells).clone();
+        // A copy moves every value; a write in place leaves them where they
+        // are. (The Arc itself may move: make_mut detaches weak handles.)
+        let at = |s: &Session| &s.objects[0].cells[&(5, 5, 0)] as *const u8;
+        for slot in 3..8 {
+            let table = at(&s);
+            s.checkpoint();
+            s.objects[0].cells.insert((0, 0, 0), slot);
+            s.commit();
+            assert_eq!(at(&s), table, "copied at {slot}");
+        }
+        for _ in 3..8 {
+            s.undo();
+        }
+        assert!(s.objects[0].cells == before);
+    }
+
+    #[test]
+    fn a_restored_checkpoint_is_the_document_before_it() {
+        let mut s = two_large();
+        let original = s.snapshot();
+        // A failed edit puts everything back.
+        let failed: Result<(), String> = s.transaction(|s| {
+            s.objects[0].cells.insert((0, 0, 0), 9);
+            s.objects[1].cells.remove(&(0, 0, 5));
+            Err("no".into())
+        });
+        assert!(failed.is_err());
+        assert!(s.snapshot() == original);
+        // A panic cut short in the middle of a gesture.
+        let mark = s.undo_mark();
+        s.checkpoint();
+        s.objects[1].cells.insert((1, 1, 5), 7);
+        s.recover_from_panic(mark);
+        assert!(s.snapshot() == original);
+        assert!(!s.can_undo());
+    }
+
+    #[test]
+    fn large_changes_replacements_and_removals_undo_to_the_checkpoint() {
+        let mut s = two_large();
+        let original = s.snapshot();
+        // More changes than a journal keeps.
+        s.checkpoint();
+        for i in 0..1000 {
+            s.objects[0].cells.insert((i % 64, i / 64, 3), 4);
+        }
+        s.commit();
+        let big = s.snapshot();
+        // The cells replaced outright, and an object removed, mid-step.
+        s.checkpoint();
+        s.objects[1].cells.insert((0, 0, 5), 8);
+        s.objects[1].cells = (0..2000).map(|i| ((i % 50, i / 50, 9), 3)).collect();
+        s.objects[0].cells.insert((0, 0, 0), 6);
+        s.commit();
+        let replaced = s.snapshot();
+        // Removing an object is a step of its own.
+        s.checkpoint();
+        s.objects[1].cells.insert((1, 0, 9), 5);
+        s.remove_object(0).unwrap();
+        let last = s.snapshot();
+        s.undo();
+        assert!(s.snapshot() != last && s.objects.len() == 2);
+        s.undo();
+        assert!(s.snapshot() == replaced);
+        s.undo();
+        assert!(s.snapshot() == big);
+        s.undo();
+        assert!(s.snapshot() == original);
+        for _ in 0..4 {
+            s.redo();
+        }
+        assert!(s.snapshot() == last);
     }
 }
