@@ -1,6 +1,6 @@
 # Progress and hand-off
 
-State of the work as of 2026-12-15, for an agent (Codex, Claude Code) that
+State of the work as of 2026-12-16, for an agent (Codex, Claude Code) that
 picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
 formatting, release and Git rules apply to every agent. Update this file
 when the state below changes.
@@ -12,10 +12,9 @@ when the state below changes.
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. The
   [development plan](development-plan.md) proposes the next milestones,
   starting with recovery for multiple documents.
-- The crate version is 0.6.0 (`version_code` 60099). Everything below is
-  under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md); nothing has been
-  released since 0.6.0. A release follows the Releases section of CLAUDE.md
-  and [releasing.md](releasing.md), and only when the user asks for one.
+- Version 0.7.0 (Android 70099) includes the changes in the
+  [changelog](../CHANGELOG.md). Recovery keeps one copy. Multi-document
+  recovery remains planned for a later release.
 - `cargo test --offline --bin froxel` passes 998 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).

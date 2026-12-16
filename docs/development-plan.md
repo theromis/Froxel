@@ -3,7 +3,7 @@
 The [editor feature checklist](editor-roadmap.md) and the
 [stability audit](audit-2026-12-15.md) are complete. The following milestones
 are proposals. Version numbers and publication remain separate decisions.
-The current release is 0.6.0. See [progress](progress.md) for verified work
+The 0.7.0 release scope is recorded in [the changelog](../CHANGELOG.md). See [progress](progress.md) for verified work
 since that release.
 
 When asked to continue, read [CLAUDE.md](../CLAUDE.md), check the working
@@ -12,7 +12,7 @@ Reuse existing functionality. Record tests and remaining limitations beside
 each completed item. Follow the project's MCP, Rhai, CLI and editor parity
 rules. Commit verified steps on main. Push and release only on request.
 
-## 0.7.0 — Stabilize the editor
+## Stabilization follow-up after 0.7.0
 
 - [ ] Keep recovery copies for multiple documents. Give untitled documents
   distinct identities, bound disk use and expose the document name and time

@@ -1,0 +1,1 @@
+Use Froxel in 22 more languages. Customize templates in the Model Library, check models for stray voxels and cavities, and preview repairs. Try six reversible modifiers and export animation sheets with Sprite Studio. Large models respond faster on phones. Saving now preserves objects even when a modifier hides every voxel. Recovery keeps only the newest copy.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.0 – 2026-12-16
+
 ### Added
 
 - `FROXEL_FRAME_STATS=1` (on Android `adb shell setprop debug.froxel.frame_stats 1`) writes the window's frame times, peak memory, and the code that asked for the frames to the log every 240 frames, to measure the editor on a phone (docs/editor-benchmark.md).
@@ -40,6 +42,8 @@
 - `export_sprites` rows take an explicit pose map, `{"pose": {bone: [x, y, z, w]}}`.
 
 ### Fixed
+
+- New rotated objects whose modifiers hide every voxel keep their rotation, pivot and model dimensions across saves.
 
 - An object whose modifier stack left no voxel (a lone voxel under Bevel, for example) was dropped from the saved `.vox` and the recovery copy, and its stack and source with it. Such an object is now written as an empty model in its box, without an added voxel, and reopens with its stack, source, place, and name; a save that could not keep a stack stops before replacing the old file.
 - `froxel mcp --connect 7979` passed the argument check and then reported the window as not answering, since the probe needs a full address. A bare port now means `127.0.0.1:PORT`.
