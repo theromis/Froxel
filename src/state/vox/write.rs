@@ -131,7 +131,7 @@ pub(crate) fn save_graph(
         if object.file.is_some() {
             continue;
         }
-        let Some((packed, _)) = pack_model(object)? else {
+        let Some((packed, keep_rotation)) = pack_model(object)? else {
             continue;
         };
         let model = models.len() as i32;
@@ -141,7 +141,6 @@ pub(crate) fn save_graph(
         next_id += 1;
         let trn_id = next_id;
         next_id += 1;
-        let keep_rotation = stored_rotation(object) && unbake_model(object).is_some();
         nodes.push(shape_node(shape_id, model));
         nodes.push(transform_node(
             trn_id,
@@ -333,10 +332,15 @@ pub(crate) fn writes_model(object: &Volume) -> bool {
 pub(crate) fn pack_model(object: &Volume) -> Result<Option<(StoredModel, bool)>, String> {
     let empty = object.cells.values().all(|slot| *slot == 0);
     if empty {
-        if object.file.is_none() {
+        if object.file.is_none() && object.modifiers.is_none() {
+            return Ok(None);
+        }
+        // A rotated instance uses its original SIZE below, even before
+        // its first save. Its editor box already has the axes rotated.
+        if object.file.is_none() && !stored_rotation(object) {
             // A new object with an empty result is written only for its
             // stack: an empty model in its box.
-            let Some((_, dims)) = model_box(object).filter(|_| writes_model(object)) else {
+            let Some((_, dims)) = model_box(object) else {
                 return Ok(None);
             };
             return Ok(Some((
@@ -979,7 +983,7 @@ pub(crate) fn unbake_model(object: &Volume) -> Option<Vec<(i32, i32, i32, u8)>> 
         }
         voxels.push((local[0], local[1], local[2], *slot));
     }
-    if voxels.is_empty() {
+    if voxels.is_empty() && object.modifiers.is_none() {
         return None;
     }
     voxels.sort_unstable();

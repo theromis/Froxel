@@ -777,3 +777,37 @@ fn an_empty_result_keeps_its_box_and_blank_objects_stay_out() {
     apply(&mut doc, "object.add", &json!({"name": "Blank"})).unwrap();
     assert_eq!(reload(&doc).objects.len(), 1);
 }
+
+/// A new instance of a rotated model has no file link yet. Its world
+/// box swaps X and Y, but the VOX SIZE must stay in model coordinates.
+#[test]
+fn rotated_empty_instance_keeps_its_frame() {
+    let rotation = [[0, -1, 0], [1, 0, 0], [0, 0, 1]];
+    for loaded in [false, true] {
+        let mut doc = first_object();
+        if loaded {
+            doc = reload(&doc);
+        }
+        add_keep_source(&mut doc, [5, -2, 0]);
+        let i = only(&doc, "KeepSource");
+        let obj = &mut doc.objects[i];
+        assert!(obj.file.is_none());
+        obj.rot = rotation;
+        obj.model_dims = (5, 3, 1);
+        obj.pivot = (4, 0, 0);
+        obj.box_min = (-3, 0, 0);
+        obj.dims = (3, 5, 1);
+        for pass in 1..=2 {
+            doc = reload(&doc);
+            let j = only(&doc, "KeepSource");
+            let obj = &doc.objects[j];
+            assert_eq!(obj.rot, rotation);
+            assert_eq!(obj.model_dims, (5, 3, 1), "loaded={loaded}, pass={pass}");
+            assert_eq!(obj.pivot, (4, 0, 0));
+            assert_eq!(obj.dims, (3, 5, 1));
+            assert!(obj.cells.is_empty());
+            assert_eq!(source_world(&doc, j), vec![((4, 0, 0), 2)]);
+        }
+        check_keep_source(&doc, "rotated instance");
+    }
+}

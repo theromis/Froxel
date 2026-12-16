@@ -7,7 +7,7 @@ when the state below changes.
 
 ## Where things stand
 
-- The modifier save fix is local on `main`, based on `e01cdba`.
+- The modifier save fix in `2770fcf` now also covers rotated instances.
 - The [editor roadmap](editor-roadmap.md) and the
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. A new
   task starts from the user's request, not from a list.
@@ -15,7 +15,7 @@ when the state below changes.
   under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md); nothing has been
   released since 0.6.0. A release follows the Releases section of CLAUDE.md
   and [releasing.md](releasing.md), and only when the user asks for one.
-- `cargo test --offline --bin froxel` passes 997 tests (5 ignored).
+- `cargo test --offline --bin froxel` passes 998 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
@@ -81,8 +81,12 @@ details.
   82 tests each. The release build passed all four modifier audits and
   seven asset library tests. An independent MCP check saved and reopened
   both fresh and loaded scenes twice. Disabling Bevel restored the voxel
-  at world (4, 0, 0) with palette slot 2 in both. This check did not
-  cover rotation metadata for newly created empty models.
+  at world (4, 0, 0) with palette slot 2 in both.
+- Follow-up: a new rotated instance with an empty modifier result lost
+  its rotation on save. Preserve the model-space SIZE and pivot together
+  with the rotation. The regression test rotated_empty_instance_keeps_its_frame
+  checks two saves in both fresh and loaded scenes. The full Rust suite
+  passed with 998 tests and 5 ignored.
 
 ### Editing speed on phones (2026-12-15)
 
