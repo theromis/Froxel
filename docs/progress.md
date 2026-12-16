@@ -9,8 +9,9 @@ when the state below changes.
 
 - The modifier save fix in `2770fcf` now also covers rotated instances.
 - The [editor roadmap](editor-roadmap.md) and the
-  [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. A new
-  task starts from the user's request, not from a list.
+  [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. The
+  [development plan](development-plan.md) proposes the next milestones,
+  starting with recovery for multiple documents.
 - The crate version is 0.6.0 (`version_code` 60099). Everything below is
   under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md); nothing has been
   released since 0.6.0. A release follows the Releases section of CLAUDE.md

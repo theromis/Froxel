@@ -1,0 +1,118 @@
+# Froxel development plan
+
+The [editor feature checklist](editor-roadmap.md) and the
+[stability audit](audit-2026-12-15.md) are complete. The following milestones
+are proposals. Version numbers and publication remain separate decisions.
+The current release is 0.6.0. See [progress](progress.md) for verified work
+since that release.
+
+When asked to continue, read [CLAUDE.md](../CLAUDE.md), check the working
+tree and start with the first open item in the requested milestone.
+Reuse existing functionality. Record tests and remaining limitations beside
+each completed item. Follow the project's MCP, Rhai, CLI and editor parity
+rules. Commit verified steps on main. Push and release only on request.
+
+## 0.7.0 — Stabilize the editor
+
+- [ ] Keep recovery copies for multiple documents. Give untitled documents
+  distinct identities, bound disk use and expose the document name and time
+  in the recovery picker. Test two unsaved documents across restarts, a
+  deferred restore, a corrupt copy and a failed write. Verify that the
+  other document and the last valid copy remain recoverable.
+- [ ] Round-trip older VOX fixtures and current projects through save,
+  reopen and recovery. Include rotated instances with empty modifier
+  results, duplicate names, scripts, rigs and clips. Compare world geometry,
+  palettes and editable sources after disabling modifiers.
+- [ ] Repeat the [editor benchmarks](editor-benchmark.md) on dense and
+  sparse scenes. Record peak memory, first edit, undo, save and recovery
+  latency against the previous build on the same hardware.
+- [ ] Test the latest build on iPhone, Android and desktop. Run catalog and
+  layout checks for all 23 languages. Review long labels, missing glyphs
+  and touch targets on real screens. Record untested devices and locales.
+- [ ] Prepare release notes, screenshots and a platform checklist using
+  [releasing.md](releasing.md). Check packaged add-ons and upgrade paths.
+  Keep submission and publication separate from verification.
+
+## 0.8.0 — Build scenes from reusable models
+
+- [ ] Expand the [Model Library](asset-library.md) with editable vegetation,
+  buildings and props. Include preview images, reproducible seeds and
+  parameter ranges. Start with one small environment for a game.
+- [ ] Add linked instances to the editor. Define template identity, local
+  overrides, make-independent and missing-template behavior. Test editing
+  one tree across a forest, undoing the change, and reopening offline.
+  Preserve visible geometry for VOX readers without Froxel metadata.
+- [ ] Add hierarchy, grouping and snapping to grids and connectors.
+  Reparenting must preserve the world transform. Reject cyclic references.
+- [ ] Add an object brush and seeded scattering with bounds for spacing,
+  scale and rotation. Preview a stroke, undo it in one step and reproduce
+  the same placement from its seed.
+- [ ] Prototype terrain tools for islands, hills, roads and water. Measure
+  scene performance before adding levels of detail for engine export.
+  Compare silhouette, triangle count and memory at each level.
+
+Acceptance exercise: assemble a small playable location using linked assets,
+save it, reopen it and bake it into Godot. Check collisions and placement
+against the editor. Record any manual corrections the game required.
+
+## 0.9.0 — Animation Studio
+
+- [ ] Extend the existing bones, poses and clips with a timeline, keyframe
+  editing, interpolation curves and onion skinning. Test undo and playback
+  across loop boundaries.
+- [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
+  generator. Check foot placement on two characters of different sizes.
+- [ ] Extend [Sprite Studio](sprites.md) with character export presets and
+  animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
+  Compare pivots, frame timing and direction order with an imported clip.
+
+Acceptance exercise: animate a character once and use the same loop in a
+3D scene and a sprite sheet without hand-adjusting individual frames.
+
+## 1.0 — Game engine workflows
+
+[Godot and Blender](bridges.md) already ship as add-ons. Keep both working.
+Unity currently has a [sprite import workflow](sprites.md). The new deliverable
+is a Unity Editor package using the existing Froxel Bridge protocol.
+
+### Unity Froxel Bridge
+
+- [ ] Choose supported Unity editor versions and a glTF importer. Document
+  dependencies and licenses. Provide an installable Unity Package Manager
+  package, a sample scene and setup instructions.
+- [ ] Connect from an editor window using a trusted local session file.
+  Follow the [protocol](bridges.md#protocol) for authentication, framing,
+  request IDs and disconnects. Keep tokens out of logs and project files.
+  Handle a busy server, expired session and editor reload cleanly.
+- [ ] Show script parameters in the Inspector. Validate changes, debounce
+  preview updates and retain the last successful preview on errors.
+- [ ] Import meshes, palette materials, bones, clips and markers. Verify
+  handedness, scale, pivots and animation timing with shared fixtures.
+- [ ] Bake an independent prefab with optional colliders. Verify it works
+  after closing Froxel and reopening Unity. A failed bake must preserve
+  the last working prefab and its references.
+- [ ] Run Unity Edit Mode tests and a sample project on each supported
+  version. Check installation from a clean project, reconnect, parameter
+  edits, offline playback and upgrade. Keep Unity verification separate
+  from Godot tests. Add package validation to the release workflow.
+
+### Shared workflows
+
+- [ ] Add opt-in refresh on save with conflict handling for local edits.
+  Extend existing collision and batch export controls with reusable
+  engine profiles, tilesets and mobile mesh budgets.
+- [ ] Track source assets and generated files in a project view. Test moving
+  a project between computers and rebuilding outputs from relative paths.
+
+## Further experiments
+
+- [ ] Use existing MCP and Rhai tools with Claude and Codex to generate
+  model variations, repair geometry and assemble scenes. Start with a
+  preview and one undoable edit. Evaluate text, reference image and motion
+  generation separately. Preserve offline editing.
+- [ ] Explore material libraries, procedural generators, modular characters,
+  interactive lessons and extensions. Validate ideas in Pumpy Zoo or Frog
+  World with a small asset before expanding them.
+- [ ] Evaluate optional cloud sync and model sharing after local recovery
+  and portable projects are reliable. Define ownership, privacy, offline
+  behavior and conflict resolution before introducing remote storage.
