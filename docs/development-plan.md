@@ -152,8 +152,10 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 
 ## Apple Vision Pro — ship Froxel on visionOS
 
-Plan this as a separate platform milestone after 0.7.0. Choose a release
-version after the prototype has been tested on hardware.
+Run the [tabletop editing research](research/visionos-tabletop.md) in
+parallel with 0.8.0. Prioritize building a model with hands on a real desk
+in mixed reality. The iPad compatibility window remains a baseline.
+Choose a release version after the prototype has been tested on hardware.
 
 On 2026-12-16 the 0.7.0 iPad simulator build ran in a compatibility window
 on visionOS 27.2. XCTest tapped the editor directly without the control port
@@ -168,8 +170,9 @@ For this simulator's 1194 × 834 window, XCTest taps at normalized offset
 Scene was at (−0.476, 0.469). Recheck on other runtimes. Device Hub mouse
 input, hardware gaze and pinch, and the store build remain unverified.
 
-- [ ] Evaluate the existing iPad build in compatibility mode and prototype
-  a native visionOS window. Check the Rust targets, windowing, Metal renderer,
+- [ ] Prototype a mixed immersive space. Place a voxel grid on a confirmed
+  table, walk around it and edit the same object from multiple sides.
+  Check the Rust targets, windowing, Metal renderer,
   file picker, app lifecycle and signing on both simulator and device.
   Record blockers and choose the distribution path. Track native support
   separately from availability as a compatible iPad app.
@@ -180,13 +183,15 @@ input, hardware gaze and pinch, and the store build remain unverified.
   model, edit it, save and reopen VOX, export a mesh, suspend and recover.
   Measure sustained frame time, memory, heat and comfort on a dense scene.
   Verify that files round-trip with desktop and iPad.
+- [ ] Verify hands-on editing on a physical headset. Add, remove and paint
+  voxels, reposition the model without editing, interrupt tracking mid-stroke,
+  undo and reopen the resulting VOX on desktop. Record targeting errors
+  and comfort separately from simulator results.
 - [ ] Add reproducible builds, regression checks and a device test checklist.
   Prepare localized App Store metadata, screenshots, privacy disclosures
   and release notes. Validate a signed build through TestFlight, address
   feedback, then submit for review and verify installation from the App
   Store on Apple Vision Pro. Obtain approval for each delivery and submission.
-- [ ] After the windowed workflow is stable, evaluate an optional spatial
-  preview with a model that can be positioned, rotated and scaled in a room.
 
 ## Further experiments
 
