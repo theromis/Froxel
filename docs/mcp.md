@@ -94,7 +94,8 @@ froxel --control 7979 path/to/model.vox
 ```
 
 `FROXEL_CONTROL_PORT` is the port when `--control` is omitted. A port on the
-command line wins.
+command line wins. A file that cannot be opened is printed on stderr and the
+editor exits with status 1. `froxel --version` prints the version.
 
 ```sh
 froxel mcp --connect 127.0.0.1:7979

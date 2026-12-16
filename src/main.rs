@@ -286,6 +286,17 @@ fn main(
             std::process::exit(2);
         }
     };
+    if gui.version {
+        println!("{}", version_line());
+        std::process::exit(0);
+    }
+    let mut session = Session::new();
+    if let Some(path) = &gui.file {
+        if let Err(err) = open_start_file(&mut session, path) {
+            eprintln!("{err}");
+            std::process::exit(1);
+        }
+    }
     let control = match gui.control {
         Some(port) => match ControlServer::start(port) {
             Ok(server) => Some(server),
@@ -309,10 +320,6 @@ fn main(
     #[cfg(target_os = "macos")]
     if menu::native() {
         native_menu::suppress_system_edit_items();
-    }
-    let mut session = Session::new();
-    if let Some(path) = gui.file {
-        session.load_path(path.as_path());
     }
 
     // The phone strip is what `FROXEL_MOBILE_UI` is for. The desktop minimum
@@ -814,6 +821,8 @@ fn pixel_rect(
 }
 
 struct GuiArgs {
+    /// `--version` or `-V`: print the version and exit.
+    version: bool,
     control: Option<u16>,
     bridge: Option<u16>,
     file: Option<PathBuf>,
@@ -829,13 +838,16 @@ fn parse_gui(args: &[String]) -> Result<GuiArgs, String> {
         .map(|text| parse_port(&text))
         .transpose()?;
     let mut file = None;
+    let mut version = false;
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
+            "-V" | "--version" => version = true,
             "-h" | "--help" => {
                 eprintln!(
                     "\
 usage: froxel [--control PORT] [--bridge PORT] [file.vox]
+       froxel --version
        froxel bridge --input <file.vox> [--port PORT]
        froxel mcp [--connect HOST:PORT|PORT] [--launch] [--watch]
        froxel run <tool> [--input <file.vox>] [--object <index|name>] [--out <file.vox>]
@@ -855,7 +867,9 @@ bake_scene, carve_from_views, fit_to_views, import_mesh, and the rest
        froxel run deform --input in.vox --args deform.json --out out.vox
        froxel run fill_box --min 0,0,0 --max 7,7,7 --palette 5 --out box.vox
 
-A box is x0..z1 or min and max ([x, y, z], inclusive) on every tool."
+A box is x0..z1 or min and max ([x, y, z], inclusive) on every tool.
+A file named on the command line that cannot be opened is an error: froxel
+prints it and exits with status 1 instead of opening an empty scene."
                 );
                 std::process::exit(0);
             }
@@ -886,10 +900,23 @@ A box is x0..z1 or min and max ([x, y, z], inclusive) on every tool."
         i += 1;
     }
     Ok(GuiArgs {
+        version,
         control,
         bridge,
         file,
     })
+}
+
+/// What `froxel --version` prints.
+fn version_line() -> String {
+    format!("froxel {}", env!("CARGO_PKG_VERSION"))
+}
+
+/// Open the file named on the command line. Unlike File > Open, a file that
+/// cannot be read is an error for the caller to report, not a status line
+/// over the default scene.
+fn open_start_file(session: &mut Session, path: &std::path::Path) -> Result<(), String> {
+    session.open_vox(path)
 }
 
 fn parse_port(text: &str) -> Result<u16, String> {
@@ -1065,3 +1092,7 @@ fn apply_theme(ctx: &egui::Context) {
 #[cfg(test)]
 #[path = "../tests/vendor.rs"]
 mod vendor_tests;
+
+#[cfg(test)]
+#[path = "../tests/args.rs"]
+mod args_tests;
