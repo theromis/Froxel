@@ -182,6 +182,7 @@
 	Branching levels	Số cấp phân nhánh
 	Break	Bẻ
 	Bricks	Gạch
+	Bricks: {0}	{0} viên gạch
 	Broken	Gãy vỡ
 	Browse models and add the current document	Duyệt mô hình và thêm tài liệu hiện tại
 	Brush	Cọ
@@ -487,7 +488,7 @@
 	Fine steps	Bước nhỏ
 	Finer layers, each half the size and height.	Lớp mịn hơn, mỗi lớp bằng nửa kích thước và chiều cao.
 	Finish	Hoàn tất
-	Finish ({0} points)	Hoàn tất ({0} điểm)
+	Finish (points: {0})	Hoàn tất ({0} điểm)
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Ô đầu và cuối dọc trục: hai đầu rãnh, hoặc chân và đỉnh vòm. Tắt: phạm vi của khối đặc.
 	First depth along the extrusion axis	Độ sâu đầu tiên dọc trục đùn
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Khoảng độ sâu khe nứt tính bằng ô; đầu tấm và vết nứt lấy giá trị nhỏ hơn.
@@ -1008,6 +1009,7 @@
 	Point at selection	Điểm tại vùng chọn
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Điểm: tâm trên cùng của vùng chọn. Hộp: hộp va chạm trên vùng chọn. Đầu nối: đầu ghép nối tại tâm vùng chọn.
 	Points	Các điểm
+	Points placed: {0}	Đã đặt {0} điểm
 	Polygon	Đa giác
 	Polyline	Đường gấp khúc
 	Pose	Tư thế
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Nghỉ là góc đã lưu mà các phần nằm ở đó: được vẽ, chỉnh sửa và xuất ở trạng thái xoay, các ô nằm phẳng trên lưới riêng.
 	Rest pose	Tư thế nghỉ
 	Restore the script's default parameters	Khôi phục tham số mặc định của script
-	Review {0} notes	Xem lại {0} ghi chú
+	Review notes ({0})	Xem lại {0} ghi chú
 	Ribs	Gân
 	Right	Phải
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Kéo chuột phải để xoay, cuộn để thu phóng, kéo chuột trái để chỉnh sửa bằng công cụ đang chọn. Chế độ Render dò tia cảnh.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Sợi {0}
 	Strand {0} of {1}	Sợi {0} / {1}
 	Strands	Các sợi
+	Strands: {0}, boxes: {1}	{0} sợi, {1} hộp
 	Strength	Cường độ
 	Strength of the baked ambient light.	Cường độ ánh sáng môi trường được bake.
 	Strength of the baked sun.	Cường độ mặt trời được bake.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Kích thước voxel
 	Voxels	Voxel
+	Voxels: {0}	{0} voxel
+	Voxels: {0} · objects: {1}	{0} voxel · {1} đối tượng
 	Wait for the sheet to finish	Đợi bảng hoàn tất
 	Wall	Tường
 	Weather	Phong hóa
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: hướng lên của hình, đặt lên bề mặt tại điểm. 0 0 1 giữ mặt đứng thẳng.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, mỗi dòng một hộp
 	yz	yz
-	{0} bricks	{0} viên gạch
 	{0} could not be checked: {1}	Không thể kiểm tra {0}: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} hốc kín gồm {1} ô trống.
 	{0} is empty.	{0} trống.
 	{0} is hidden and was not checked.	{0} đang ẩn và không được kiểm tra.
-	{0} points placed	Đã đặt {0} điểm
-	{0} strands, {1} boxes	{0} sợi, {1} hộp
-	{0} voxels	{0} voxel
-	{0} voxels · {1} objects	{0} voxel · {1} đối tượng
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} khung hình · {3} px/voxel · pivot {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} khung hình · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · khung hình {1} · {2} s · yaw {3}°
+	{0} · triangles: {1}	{0} · {1} tam giác
 	{0} · {1} min ago	{0} · {1} phút trước
 	{0} · {1} selected	{0} · đã chọn {1}
-	{0} · {1} triangles	{0} · {1} tam giác
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} ô, trên mặt phẳng mặt)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} ô)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} ô, trên mặt phẳng mặt)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} ô)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, trên {1}{2}. Đơn vị lưới cục bộ: ô (x, y, z) trải từ x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: lấp {1} ô.

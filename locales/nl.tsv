@@ -182,6 +182,7 @@
 	Branching levels	Vertakkingsniveaus
 	Break	Breken
 	Bricks	Stenen
+	Bricks: {0}	Stenen: {0}
 	Broken	Gebroken
 	Browse models and add the current document	Modellen bladeren en het huidige document toevoegen
 	Brush	Penseel
@@ -487,7 +488,7 @@
 	Fine steps	Fijne stappen
 	Finer layers, each half the size and height.	Fijnere lagen, elk half zo groot en hoog.
 	Finish	Voltooien
-	Finish ({0} points)	Voltooien ({0} punten)
+	Finish (points: {0})	Voltooien (punten: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Eerste en laatste cel langs de as: de uiteinden van de cannelures, of voet en top van de koepel. Uit: de omvang van het volume.
 	First depth along the extrusion axis	Eerste diepte langs de extrusie-as
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Bereik van de spleetdiepte in cellen; plaatuiteinden en scheuren nemen de kleinere.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punt bij selectie
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punt: het bovenmidden van de selectie. Box: een botsingsbox over de selectie. Connector: een verbindingseinde in het midden van de selectie.
 	Points	Punten
+	Points placed: {0}	Geplaatste punten: {0}
 	Polygon	Polygoon
 	Polyline	Polylijn
 	Pose	Pose
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Rust is de opgeslagen hoek waarin de delen staan: gedraaid getekend, bewerkt en geëxporteerd, de cellen plat op hun eigen raster.
 	Rest pose	Rustpose
 	Restore the script's default parameters	De standaardparameters van het script herstellen
-	Review {0} notes	{0} opmerkingen bekijken
+	Review notes ({0})	Opmerkingen bekijken ({0})
 	Ribs	Ribben
 	Right	Rechts
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Rechts slepen draait de weergave, scrollen zoomt, links slepen bewerkt met het actieve gereedschap. De rendermodus rendert de scène met path tracing.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Streng {0}
 	Strand {0} of {1}	Streng {0} van {1}
 	Strands	Strengen
+	Strands: {0}, boxes: {1}	Strengen: {0}, boxen: {1}
 	Strength	Sterkte
 	Strength of the baked ambient light.	Sterkte van het gebakken omgevingslicht.
 	Strength of the baked sun.	Sterkte van de gebakken zon.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Voxelgrootte
 	Voxels	Voxels
+	Voxels: {0}	Voxels: {0}
+	Voxels: {0} · objects: {1}	Voxels: {0} · objecten: {1}
 	Wait for the sheet to finish	Wachten tot het blad klaar is
 	Wall	Muur
 	Weather	Verweren
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: de bovenkant van het beeld, bij het punt op het oppervlak gelegd. 0 0 1 houdt een gezicht rechtop.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, één box per regel
 	yz	yz
-	{0} bricks	{0} stenen
 	{0} could not be checked: {1}	{0} kon niet worden gecontroleerd: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} ingesloten holtes van {1} lege cellen.
 	{0} is empty.	{0} is leeg.
 	{0} is hidden and was not checked.	{0} is verborgen en niet gecontroleerd.
-	{0} points placed	{0} punten geplaatst
-	{0} strands, {1} boxes	{0} strengen, {1} boxen
-	{0} voxels	{0} voxels
-	{0} voxels · {1} objects	{0} voxels · {1} objecten
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} frames · {3} px/voxel · draaipunt {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · frames: {2} · {3} px/voxel · draaipunt {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · frame {1} · {2} s · gieren {3}°
+	{0} · triangles: {1}	{0} · driehoeken: {1}
 	{0} · {1} min ago	{0} · {1} min geleden
 	{0} · {1} selected	{0} · {1} geselecteerd
-	{0} · {1} triangles	{0} · {1} driehoeken
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} cellen, op vlakvlak)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} cellen)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (cellen: {1}, op vlakvlak)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (cellen: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, op {1}{2}. Lokale mesh-eenheden: cel (x, y, z) loopt van x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: vult {1} cellen.

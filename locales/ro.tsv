@@ -182,6 +182,7 @@
 	Branching levels	Niveluri de ramificare
 	Break	Rupere
 	Bricks	Cărămizi
+	Bricks: {0}	Cărămizi: {0}
 	Broken	Spart
 	Browse models and add the current document	Răsfoiește modelele și adaugă documentul curent
 	Brush	Pensulă
@@ -487,7 +488,7 @@
 	Fine steps	Pași fini
 	Finer layers, each half the size and height.	Straturi mai fine, fiecare la jumătate din mărime și înălțime.
 	Finish	Finalizare
-	Finish ({0} points)	Finalizare ({0} puncte)
+	Finish (points: {0})	Finalizare (puncte: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Prima și ultima celulă de-a lungul axei: capetele canelurilor sau baza și vârful domului. Oprit: întinderea solidului.
 	First depth along the extrusion axis	Prima adâncime de-a lungul axei de extrudare
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Intervalul adâncimii fisurilor, în celule; capetele plăcilor și crăpăturile o iau pe cea mai mică.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punct la selecție
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punct: centrul de sus al selecției. Cutie: o cutie de coliziune peste selecție. Conector: un capăt de îmbinare în centrul selecției.
 	Points	Puncte
+	Points placed: {0}	Puncte plasate: {0}
 	Polygon	Poligon
 	Polyline	Linie frântă
 	Pose	Poză
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Repaus este unghiul salvat la care stau părțile: desenate, editate și exportate rotite, cu celulele drepte pe propria grilă.
 	Rest pose	Poză de repaus
 	Restore the script's default parameters	Restabilește parametrii impliciți ai scriptului
-	Review {0} notes	Verifică {0} note
+	Review notes ({0})	Verifică notele ({0})
 	Ribs	Nervuri
 	Right	Dreapta
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Tragerea cu butonul drept rotește vederea, rotița face zoom, tragerea cu stângul editează cu unealta activă. Modul Randare urmărește razele în scenă.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Fir {0}
 	Strand {0} of {1}	Firul {0} din {1}
 	Strands	Fire
+	Strands: {0}, boxes: {1}	Fire: {0}, cutii: {1}
 	Strength	Putere
 	Strength of the baked ambient light.	Puterea luminii ambientale coapte.
 	Strength of the baked sun.	Puterea soarelui copt.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Mărime voxel
 	Voxels	Voxeli
+	Voxels: {0}	Voxeli: {0}
+	Voxels: {0} · objects: {1}	Voxeli: {0} · obiecte: {1}
 	Wait for the sheet to finish	Așteptați finalizarea planșei
 	Wall	Perete
 	Weather	Intemperii
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: direcția sus a imaginii, așezată pe suprafață în punct. 0 0 1 păstrează o față verticală.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, o cutie pe linie
 	yz	yz
-	{0} bricks	{0} cărămizi
 	{0} could not be checked: {1}	{0} nu a putut fi verificat: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} goluri închise de {1} celule goale.
 	{0} is empty.	{0} este gol.
 	{0} is hidden and was not checked.	{0} este ascuns și nu a fost verificat.
-	{0} points placed	{0} puncte plasate
-	{0} strands, {1} boxes	{0} fire, {1} cutii
-	{0} voxels	{0} voxeli
-	{0} voxels · {1} objects	{0} voxeli · {1} obiecte
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} cadre · {3} px/voxel · pivot {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · cadre: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · cadrul {1} · {2} s · yaw {3}°
+	{0} · triangles: {1}	{0} · triunghiuri: {1}
 	{0} · {1} min ago	{0} · acum {1} min
 	{0} · {1} selected	{0} · {1} selectate
-	{0} · {1} triangles	{0} · {1} triunghiuri
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celule, pe planul feței)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celule)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celule: {1}, pe planul feței)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celule: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pe {1}{2}. Unități locale ale mesh-ului: celula (x, y, z) acoperă x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: umple {1} celule.

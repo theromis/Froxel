@@ -148,7 +148,7 @@ impl Library {
                         thumb.image,
                         egui::TextureOptions::LINEAR,
                     ),
-                    trf!("{0} voxels · {1} objects", thumb.voxels, thumb.objects),
+                    trf!("Voxels: {0} · objects: {1}", thumb.voxels, thumb.objects),
                 )
             });
         self.images.insert(job.index, result);
@@ -234,7 +234,7 @@ impl Library {
                     .on_hover_text(summary);
                 let category = crate::i18n::tr(&asset.category);
                 let details = match asset.triangles {
-                    Some(n) => trf!("{0} · {1} triangles", category, n),
+                    Some(n) => trf!("{0} · triangles: {1}", category, n),
                     None => category.to_string(),
                 };
                 ui.add(egui::Label::new(RichText::new(details).small()).truncate());
@@ -249,7 +249,7 @@ impl Library {
                 } else if asset.findings.is_empty() {
                     ui.small(tr!("Select the preview to rotate"));
                 } else if ui
-                    .link(trf!("Review {0} notes", asset.findings.len()))
+                    .link(trf!("Review notes ({0})", asset.findings.len()))
                     .clicked()
                 {
                     self.message = asset.findings.join(" · ");

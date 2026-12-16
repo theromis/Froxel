@@ -182,6 +182,7 @@
 	Branching levels	Úrovně větvení
 	Break	Rozlomit
 	Bricks	Cihly
+	Bricks: {0}	Cihly: {0}
 	Broken	Rozbitý
 	Browse models and add the current document	Procházet modely a přidat aktuální dokument
 	Brush	Štětec
@@ -487,7 +488,7 @@
 	Fine steps	Jemné kroky
 	Finer layers, each half the size and height.	Jemnější vrstvy, každá o polovinu menší a nižší.
 	Finish	Dokončit
-	Finish ({0} points)	Dokončit ({0} b.)
+	Finish (points: {0})	Dokončit (body: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	První a poslední buňka podél osy: konce kanelur, nebo pata a vrchol kopule. Vyp.: rozsah tělesa.
 	First depth along the extrusion axis	První hloubka podél osy vysunutí
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Rozsah hloubky puklin v buňkách; konce desek a praskliny berou menší.
@@ -1008,6 +1009,7 @@
 	Point at selection	Bod u výběru
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Bod: střed vršku výběru. Kvádr: kolizní kvádr přes výběr. Konektor: spojovací konec ve středu výběru.
 	Points	Body
+	Points placed: {0}	Umístěné body: {0}
 	Polygon	Mnohoúhelník
 	Polyline	Lomená čára
 	Pose	Póza
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Klid je uložený úhel, ve kterém části sedí: kreslené, upravované a exportované natočené, buňky naplocho na vlastní mřížce.
 	Rest pose	Klidová póza
 	Restore the script's default parameters	Obnovit výchozí parametry skriptu
-	Review {0} notes	Zkontrolovat poznámky ({0})
+	Review notes ({0})	Zkontrolovat poznámky ({0})
 	Ribs	Žebra
 	Right	Vpravo
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Tažení pravým tlačítkem otáčí pohled, kolečko přibližuje, tažení levým upravuje aktivním nástrojem. Režim Render scénu vykreslí sledováním paprsků.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Pramen {0}
 	Strand {0} of {1}	Pramen {0} z {1}
 	Strands	Prameny
+	Strands: {0}, boxes: {1}	Prameny: {0}, kvádry: {1}
 	Strength	Síla
 	Strength of the baked ambient light.	Síla zapečeného okolního světla.
 	Strength of the baked sun.	Síla zapečeného slunce.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Velikost voxelu
 	Voxels	Voxely
+	Voxels: {0}	Voxely: {0}
+	Voxels: {0} · objects: {1}	Voxely: {0} · objekty: {1}
 	Wait for the sheet to finish	Počkejte na dokončení archu
 	Wall	Stěna
 	Weather	Zvětrávání
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: horní směr obrázku, položený na povrch v bodě. 0 0 1 drží obličej vzpřímeně.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, jeden kvádr na řádek
 	yz	yz
-	{0} bricks	Cihly: {0}
 	{0} could not be checked: {1}	{0}: kontrola se nezdařila: {1}
 	{0} enclosed pockets of {1} empty cells.	Uzavřené dutiny: {0}, prázdných buněk: {1}.
 	{0} is empty.	{0}: prázdné.
 	{0} is hidden and was not checked.	{0}: skryté, nekontrolováno.
-	{0} points placed	Umístěné body: {0}
-	{0} strands, {1} boxes	Prameny: {0}, kvádry: {1}
-	{0} voxels	Voxely: {0}
-	{0} voxels · {1} objects	Voxely: {0} · objekty: {1}
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · snímky: {2} · {3} px/voxel · pivot {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · snímky: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · snímek {1} · {2} s · natočení {3}°
+	{0} · triangles: {1}	{0} · trojúhelníky: {1}
 	{0} · {1} min ago	{0} · před {1} min
 	{0} · {1} selected	{0} · vybráno: {1}
-	{0} · {1} triangles	{0} · trojúhelníky: {1}
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  (buněk: {1}, v rovině stěny)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  (buněk: {1})
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (buněk: {1}, v rovině stěny)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (buněk: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokální jednotky sítě: buňka (x, y, z) sahá x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: vyplní buněk: {1}.

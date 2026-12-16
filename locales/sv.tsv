@@ -182,6 +182,7 @@
 	Branching levels	Förgreningsnivåer
 	Break	Bryt
 	Bricks	Tegel
+	Bricks: {0}	Tegel: {0}
 	Broken	Bruten
 	Browse models and add the current document	Bläddra bland modeller och lägg till aktuellt dokument
 	Brush	Pensel
@@ -487,7 +488,7 @@
 	Fine steps	Fina steg
 	Finer layers, each half the size and height.	Finare lager, vart och ett halva storleken och höjden.
 	Finish	Slutför
-	Finish ({0} points)	Slutför ({0} punkter)
+	Finish (points: {0})	Slutför (punkter: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Första och sista cellen längs axeln: räfflornas ändar, eller kupolens fot och topp. Av: det fastas utsträckning.
 	First depth along the extrusion axis	Första djup längs extruderingsaxeln
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Sprickdjupsintervall i celler; plattändar och sprickor tar det mindre.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punkt vid markering
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: markeringens toppmitt. Låda: en kollisionslåda över markeringen. Kopplare: en anslutningsände i markeringens mitt.
 	Points	Punkter
+	Points placed: {0}	Placerade punkter: {0}
 	Polygon	Polygon
 	Polyline	Polylinje
 	Pose	Pose
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Vila är den sparade vinkeln delarna sitter i: ritade, redigerade och exporterade vridna, cellerna platta på sitt eget rutnät.
 	Rest pose	Vilopose
 	Restore the script's default parameters	Återställ skriptets standardparametrar
-	Review {0} notes	Granska {0} anteckningar
+	Review notes ({0})	Granska anteckningar ({0})
 	Ribs	Revben
 	Right	Höger
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Högerdra roterar vyn, scrollhjulet zoomar, vänsterdra redigerar med det aktiva verktyget. Renderingsläget strålspårar scenen.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Sträng {0}
 	Strand {0} of {1}	Sträng {0} av {1}
 	Strands	Strängar
+	Strands: {0}, boxes: {1}	Strängar: {0}, lådor: {1}
 	Strength	Styrka
 	Strength of the baked ambient light.	Styrka på det bakade omgivningsljuset.
 	Strength of the baked sun.	Styrka på den bakade solen.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Voxelstorlek
 	Voxels	Voxlar
+	Voxels: {0}	Voxlar: {0}
+	Voxels: {0} · objects: {1}	Voxlar: {0} · objekt: {1}
 	Wait for the sheet to finish	Vänta tills arket är klart
 	Wall	Vägg
 	Weather	Vittra
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: bildens uppåt, lagd på ytan vid punkten. 0 0 1 håller en yta upprätt.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, en låda per rad
 	yz	yz
-	{0} bricks	{0} tegel
 	{0} could not be checked: {1}	{0} kunde inte kontrolleras: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} slutna fickor med {1} tomma celler.
 	{0} is empty.	{0} är tom.
 	{0} is hidden and was not checked.	{0} är dold och kontrollerades inte.
-	{0} points placed	{0} punkter placerade
-	{0} strands, {1} boxes	{0} strängar, {1} lådor
-	{0} voxels	{0} voxlar
-	{0} voxels · {1} objects	{0} voxlar · {1} objekt
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} bildrutor · {3} px/voxel · pivot {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · bildrutor: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · bildruta {1} · {2} s · gir {3}°
+	{0} · triangles: {1}	{0} · trianglar: {1}
 	{0} · {1} min ago	{0} · för {1} min sedan
 	{0} · {1} selected	{0} · {1} markerade
-	{0} · {1} triangles	{0} · {1} trianglar
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celler, på ytplanet)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celler)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celler: {1}, på ytplanet)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celler: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokala mesh-enheter: cell (x, y, z) spänner x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: fyller {1} celler.

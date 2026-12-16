@@ -182,6 +182,7 @@
 	Branching levels	Niveles de ramificación
 	Break	Romper
 	Bricks	Ladrillos
+	Bricks: {0}	Ladrillos: {0}
 	Broken	Roto
 	Browse models and add the current document	Explorar modelos y añadir el documento actual
 	Brush	Pincel
@@ -487,7 +488,7 @@
 	Fine steps	Pasos finos
 	Finer layers, each half the size and height.	Capas más finas, cada una de la mitad de tamaño y altura.
 	Finish	Terminar
-	Finish ({0} points)	Terminar ({0} puntos)
+	Finish (points: {0})	Terminar (puntos: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Primera y última celda a lo largo del eje: los extremos de las estrías, o el pie y la cima de la cúpula. Desactivado: la extensión del sólido.
 	First depth along the extrusion axis	Primera profundidad a lo largo del eje de extrusión
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Rango de profundidad de fisura en celdas; los extremos de placa y las grietas toman el menor.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punto en selección
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punto: el centro superior de la selección. Caja: una caja de colisión sobre la selección. Conector: un extremo de unión en el centro de la selección.
 	Points	Puntos
+	Points placed: {0}	Puntos colocados: {0}
 	Polygon	Polígono
 	Polyline	Polilínea
 	Pose	Pose
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Reposo es el ángulo guardado en el que se sitúan las partes: dibujadas, editadas y exportadas giradas, con las celdas planas en su propia cuadrícula.
 	Rest pose	Pose de reposo
 	Restore the script's default parameters	Restaurar los parámetros predeterminados del script
-	Review {0} notes	Revisar {0} notas
+	Review notes ({0})	Revisar notas ({0})
 	Ribs	Costillas
 	Right	Derecha
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Arrastrar con el botón derecho orbita, la rueda hace zoom, arrastrar con el izquierdo edita con la herramienta activa. El modo Render traza la escena.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Hebra {0}
 	Strand {0} of {1}	Hebra {0} de {1}
 	Strands	Hebras
+	Strands: {0}, boxes: {1}	Hebras: {0}, cajas: {1}
 	Strength	Fuerza
 	Strength of the baked ambient light.	Fuerza de la luz ambiental horneada.
 	Strength of the baked sun.	Fuerza del sol horneado.
@@ -1489,6 +1492,8 @@
 	Voxel	Vóxel
 	Voxel size	Tamaño de vóxel
 	Voxels	Vóxeles
+	Voxels: {0}	Vóxeles: {0}
+	Voxels: {0} · objects: {1}	Vóxeles: {0} · objetos: {1}
 	Wait for the sheet to finish	Espera a que termine la hoja
 	Wall	Muro
 	Weather	Erosión
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: el arriba de la imagen, colocado sobre la superficie en el punto. 0 0 1 mantiene una cara erguida.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, una caja por línea
 	yz	yz
-	{0} bricks	{0} ladrillos
 	{0} could not be checked: {1}	No se pudo comprobar {0}: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} bolsas cerradas de {1} celdas vacías.
 	{0} is empty.	{0} está vacío.
 	{0} is hidden and was not checked.	{0} está oculto y no se comprobó.
-	{0} points placed	{0} puntos colocados
-	{0} strands, {1} boxes	{0} hebras, {1} cajas
-	{0} voxels	{0} vóxeles
-	{0} voxels · {1} objects	{0} vóxeles · {1} objetos
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} fotogramas · {3} px/vóxel · pivote {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · fotogramas: {2} · {3} px/vóxel · pivote {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · fotograma {1} · {2} s · guiñada {3}°
+	{0} · triangles: {1}	{0} · triángulos: {1}
 	{0} · {1} min ago	{0} · hace {1} min
 	{0} · {1} selected	{0} · {1} seleccionados
-	{0} · {1} triangles	{0} · {1} triángulos
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} celdas, en el plano de la cara)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} celdas)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celdas: {1}, en el plano de la cara)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celdas: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, en {1}{2}. Unidades locales de malla: la celda (x, y, z) abarca x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: rellena {1} celdas.

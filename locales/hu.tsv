@@ -182,6 +182,7 @@
 	Branching levels	Elágazási szintek
 	Break	Törés
 	Bricks	Téglák
+	Bricks: {0}	{0} tégla
 	Broken	Törött
 	Browse models and add the current document	Modellek böngészése és a jelenlegi dokumentum hozzáadása
 	Brush	Ecset
@@ -487,7 +488,7 @@
 	Fine steps	Finom lépések
 	Finer layers, each half the size and height.	Finomabb rétegek, mindegyik fele akkora méretű és magasságú.
 	Finish	Befejezés
-	Finish ({0} points)	Befejezés ({0} pont)
+	Finish (points: {0})	Befejezés ({0} pont)
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Első és utolsó cella a tengely mentén: a kannelúrák végei, vagy a kupola talpa és teteje. Ki: a tömör test kiterjedése.
 	First depth along the extrusion axis	Első mélység a kihúzás tengelye mentén
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Hasadékmélység-tartomány cellákban; a lemezvégek és repedések a kisebbet kapják.
@@ -1008,6 +1009,7 @@
 	Point at selection	Pont a kijelölésnél
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Pont: a kijelölés felső közepe. Doboz: ütköződoboz a kijelölés fölött. Csatlakozó: összekötő vég a kijelölés középpontjában.
 	Points	Pontok
+	Points placed: {0}	{0} pont elhelyezve
 	Polygon	Sokszög
 	Polyline	Töröttvonal
 	Pose	Póz
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	A Nyugalom a mentett szög, amelyben a részek állnak: elforgatva rajzolódnak, szerkesztődnek és exportálódnak, a cellák laposan a saját rácsukon.
 	Rest pose	Nyugalmi póz
 	Restore the script's default parameters	A szkript alapértelmezett paramétereinek visszaállítása
-	Review {0} notes	{0} megjegyzés átnézése
+	Review notes ({0})	{0} megjegyzés átnézése
 	Ribs	Bordák
 	Right	Jobb
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Jobb gombos húzás forgat, a görgő nagyít, bal gombos húzás az aktív eszközzel szerkeszt. A renderelési mód sugárkövetéssel rajzolja a jelenetet.
@@ -1304,6 +1306,7 @@
 	Strand {0}	{0}. szál
 	Strand {0} of {1}	{0}. szál / {1}
 	Strands	Szálak
+	Strands: {0}, boxes: {1}	{0} szál, {1} doboz
 	Strength	Erősség
 	Strength of the baked ambient light.	A sütött környezeti fény erőssége.
 	Strength of the baked sun.	A sütött nap erőssége.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Voxelméret
 	Voxels	Voxelek
+	Voxels: {0}	{0} voxel
+	Voxels: {0} · objects: {1}	{0} voxel · {1} objektum
 	Wait for the sheet to finish	Várja meg, amíg a lap elkészül
 	Wall	Fal
 	Weather	Mállás
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: a kép felfelé iránya, a pontban a felületre fektetve. A 0 0 1 egy lapot függőlegesen tart.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, soronként egy doboz
 	yz	yz
-	{0} bricks	{0} tégla
 	{0} could not be checked: {1}	{0} nem ellenőrizhető: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} zárt üreg {1} üres cellával.
 	{0} is empty.	{0} üres.
 	{0} is hidden and was not checked.	{0} rejtett, nem lett ellenőrizve.
-	{0} points placed	{0} pont elhelyezve
-	{0} strands, {1} boxes	{0} szál, {1} doboz
-	{0} voxels	{0} voxel
-	{0} voxels · {1} objects	{0} voxel · {1} objektum
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} képkocka · {3} px/voxel · forgáspont {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} képkocka · {3} px/voxel · forgáspont {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · {1}. képkocka · {2} s · elfordulás {3}°
+	{0} · triangles: {1}	{0} · {1} háromszög
 	{0} · {1} min ago	{0} · {1} perce
 	{0} · {1} selected	{0} · {1} kijelölve
-	{0} · {1} triangles	{0} · {1} háromszög
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} cella, a lap síkján)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} cella)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} cella, a lap síkján)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} cella)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, ezen: {1}{2}. Helyi hálóegységek: a (x, y, z) cella x..x+1 között terjed.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: {1} cellát kitölt.

@@ -182,6 +182,7 @@
 	Branching levels	Нива на разклоняване
 	Break	Разчупване
 	Bricks	Тухли
+	Bricks: {0}	Тухли: {0}
 	Broken	Счупено
 	Browse models and add the current document	Разглеждане на модели и добавяне на текущия документ
 	Brush	Четка
@@ -487,7 +488,7 @@
 	Fine steps	Фини стъпки
 	Finer layers, each half the size and height.	По-фини слоеве, всеки с половин размер и височина.
 	Finish	Завършване
-	Finish ({0} points)	Завършване ({0} точки)
+	Finish (points: {0})	Завършване (точки: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Първа и последна клетка по оста: краищата на канелюрите или основата и върхът на купола. Изкл.: обхватът на тялото.
 	First depth along the extrusion axis	Първа дълбочина по оста на екструдиране
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Диапазон на дълбочината на пукнатините в клетки; краищата на плочите и пукнатините вземат по-малката.
@@ -1008,6 +1009,7 @@
 	Point at selection	Точка при селекцията
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: горният център на селекцията. Кутия: кутия за колизия върху селекцията. Съединител: свързващ край в центъра на селекцията.
 	Points	Точки
+	Points placed: {0}	Поставени точки: {0}
 	Polygon	Многоъгълник
 	Polyline	Начупена линия
 	Pose	Поза
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Покой е записаният ъгъл, под който стоят частите: рисувани, редактирани и експортирани завъртени, с клетки, подравнени по собствената им решетка.
 	Rest pose	Поза на покой
 	Restore the script's default parameters	Възстановява параметрите по подразбиране на скрипта
-	Review {0} notes	Преглед на {0} бележки
+	Review notes ({0})	Преглед на бележките ({0})
 	Ribs	Ребра
 	Right	Надясно
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Плъзгане с десен бутон върти изгледа, колелцето мащабира, плъзгане с ляв бутон редактира с активния инструмент. Режимът Рендер проследява лъчите на сцената.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Нишка {0}
 	Strand {0} of {1}	Нишка {0} от {1}
 	Strands	Нишки
+	Strands: {0}, boxes: {1}	Нишки: {0}, кутии: {1}
 	Strength	Сила
 	Strength of the baked ambient light.	Сила на изпечената околна светлина.
 	Strength of the baked sun.	Сила на изпеченото слънце.
@@ -1489,6 +1492,8 @@
 	Voxel	Воксел
 	Voxel size	Размер на воксела
 	Voxels	Воксели
+	Voxels: {0}	Воксели: {0}
+	Voxels: {0} · objects: {1}	Воксели: {0} · обекти: {1}
 	Wait for the sheet to finish	Изчакайте листът да завърши
 	Wall	Стена
 	Weather	Изветряне
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: посоката нагоре на картината, положена върху повърхността в точката. 0 0 1 държи лицето изправено.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по една кутия на ред
 	yz	yz
-	{0} bricks	{0} тухли
 	{0} could not be checked: {1}	{0}: проверката не бе възможна: {1}
 	{0} enclosed pockets of {1} empty cells.	Затворени празнини: {0}, празни клетки: {1}.
 	{0} is empty.	{0}: празно.
 	{0} is hidden and was not checked.	{0}: скрит и не е проверен.
-	{0} points placed	Поставени точки: {0}
-	{0} strands, {1} boxes	{0} нишки, {1} кутии
-	{0} voxels	{0} воксела
-	{0} voxels · {1} objects	{0} воксела · {1} обекта
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} кадъра · {3} px/воксел · опорна точка {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · кадри: {2} · {3} px/воксел · опорна точка {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · кадър {1} · {2} s · посока {3}°
+	{0} · triangles: {1}	{0} · триъгълници: {1}
 	{0} · {1} min ago	{0} · преди {1} мин
 	{0} · {1} selected	{0} · {1} избрани
-	{0} · {1} triangles	{0} · {1} триъгълника
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} клетки, в равнината на стената)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} клетки)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (клетки: {1}, в равнината на стената)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (клетки: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, върху {1}{2}. Локални единици на мрежата: клетка (x, y, z) обхваща x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: запълва клетки: {1}.

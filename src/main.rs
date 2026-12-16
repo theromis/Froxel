@@ -627,7 +627,7 @@ impl Shell {
                 );
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let n = self.session.voxel_count();
-                    ui.monospace(trf!("{0} voxels", n));
+                    ui.monospace(trf!("Voxels: {0}", n));
                     if let Some(path) = &bridge_path {
                         ui.monospace(
                             RichText::new(trf!("bridge {0}", path))

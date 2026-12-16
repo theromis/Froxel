@@ -182,6 +182,7 @@
 	Branching levels	Verzweigungsebenen
 	Break	Brechen
 	Bricks	Ziegel
+	Bricks: {0}	Ziegel: {0}
 	Broken	Gebrochen
 	Browse models and add the current document	Modelle durchsuchen und das aktuelle Dokument hinzufügen
 	Brush	Pinsel
@@ -487,7 +488,7 @@
 	Fine steps	Feinschritte
 	Finer layers, each half the size and height.	Feinere Schichten, jede halb so groß und hoch.
 	Finish	Fertigstellen
-	Finish ({0} points)	Fertigstellen ({0} Punkte)
+	Finish (points: {0})	Fertigstellen (Punkte: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Erste und letzte Zelle entlang der Achse: die Enden der Kanneluren oder Fuß und Scheitel der Kuppel. Aus: die Ausdehnung des Körpers.
 	First depth along the extrusion axis	Erste Tiefe entlang der Extrusionsachse
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Spaltentiefenbereich in Zellen; Plattenenden und Risse nehmen den kleineren.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punkt an Auswahl
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: die obere Mitte der Auswahl. Box: eine Kollisionsbox über der Auswahl. Verbinder: ein Verbindungsende in der Auswahlmitte.
 	Points	Punkte
+	Points placed: {0}	Gesetzte Punkte: {0}
 	Polygon	Polygon
 	Polyline	Polylinie
 	Pose	Pose
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Ruhe ist der gespeicherte Winkel, in dem die Teile sitzen: gedreht gezeichnet, bearbeitet und exportiert, die Zellen flach auf ihrem eigenen Raster.
 	Rest pose	Ruhepose
 	Restore the script's default parameters	Die Standardparameter des Skripts wiederherstellen
-	Review {0} notes	{0} Hinweise prüfen
+	Review notes ({0})	Hinweise prüfen ({0})
 	Ribs	Rippen
 	Right	Rechts
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Rechts ziehen dreht die Ansicht, Mausrad zoomt, links ziehen bearbeitet mit dem aktiven Werkzeug. Der Render-Modus berechnet die Szene per Pfadverfolgung.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Strang {0}
 	Strand {0} of {1}	Strang {0} von {1}
 	Strands	Stränge
+	Strands: {0}, boxes: {1}	Stränge: {0}, Boxen: {1}
 	Strength	Stärke
 	Strength of the baked ambient light.	Stärke des gebackenen Umgebungslichts.
 	Strength of the baked sun.	Stärke der gebackenen Sonne.
@@ -1489,6 +1492,8 @@
 	Voxel	Voxel
 	Voxel size	Voxelgröße
 	Voxels	Voxel
+	Voxels: {0}	Voxel: {0}
+	Voxels: {0} · objects: {1}	Voxel: {0} · Objekte: {1}
 	Wait for the sheet to finish	Warten, bis der Bogen fertig ist
 	Wall	Wand
 	Weather	Verwittern
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: das Oben des Bilds, am Punkt auf die Oberfläche gelegt. 0 0 1 hält eine Fläche aufrecht.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, eine Box pro Zeile
 	yz	yz
-	{0} bricks	{0} Ziegel
 	{0} could not be checked: {1}	{0} konnte nicht geprüft werden: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} eingeschlossene Lücken mit {1} leeren Zellen.
 	{0} is empty.	{0} ist leer.
 	{0} is hidden and was not checked.	{0} ist ausgeblendet und wurde nicht geprüft.
-	{0} points placed	{0} Punkte gesetzt
-	{0} strands, {1} boxes	{0} Stränge, {1} Boxen
-	{0} voxels	{0} Voxel
-	{0} voxels · {1} objects	{0} Voxel · {1} Objekte
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} Bilder · {3} px/Voxel · Drehpunkt {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · Bilder: {2} · {3} px/Voxel · Drehpunkt {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · Bild {1} · {2} s · Gierung {3}°
+	{0} · triangles: {1}	{0} · Dreiecke: {1}
 	{0} · {1} min ago	{0} · vor {1} min
 	{0} · {1} selected	{0} · {1} ausgewählt
-	{0} · {1} triangles	{0} · {1} Dreiecke
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} Zellen, auf Flächenebene)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} Zellen)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (Zellen: {1}, auf Flächenebene)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (Zellen: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, auf {1}{2}. Lokale Mesh-Einheiten: Zelle (x, y, z) reicht von x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: füllt {1} Zellen.

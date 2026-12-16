@@ -224,7 +224,7 @@ impl Variation {
                 done.thumb.image,
                 egui::TextureOptions::LINEAR,
             ),
-            stats: trf!("{0} voxels", done.thumb.voxels),
+            stats: trf!("Voxels: {0}", done.thumb.voxels),
             params: done.params,
             bytes: done.bytes,
         });
@@ -436,7 +436,7 @@ mod tests {
         let mut v = Variation::new("Bar", Template::Script(RADIUS.into()));
         settle(&mut v, &ctx, &mut now);
         assert_eq!(radius(&v.defaults), 3.0, "{}", v.error);
-        assert_eq!(v.shown.as_ref().unwrap().stats, "3 voxels");
+        assert_eq!(v.shown.as_ref().unwrap().stats, "Voxels: 3");
 
         // An edit waits for the debounce before it runs.
         v.doc.write_script_float(0, "radius", 4.0);
@@ -451,19 +451,19 @@ mod tests {
         v.doc.write_script_float(0, "radius", 5.0);
         settle(&mut v, &ctx, &mut now);
         assert_eq!(radius(&v.shown.as_ref().unwrap().params), 5.0);
-        assert_eq!(v.shown.as_ref().unwrap().stats, "5 voxels");
+        assert_eq!(v.shown.as_ref().unwrap().stats, "Voxels: 5");
 
         // A failing run reports and keeps the last valid preview.
         v.doc.write_script_float(0, "radius", 8.0);
         settle(&mut v, &ctx, &mut now);
         assert!(v.error.contains("too wide"), "{}", v.error);
-        assert_eq!(v.shown.as_ref().unwrap().stats, "5 voxels");
+        assert_eq!(v.shown.as_ref().unwrap().stats, "Voxels: 5");
         assert!(v.choose(true).is_none() && v.error.contains("too wide"));
 
         v.reset();
         settle(&mut v, &ctx, &mut now);
         assert!(v.error.is_empty());
-        assert_eq!(v.shown.as_ref().unwrap().stats, "3 voxels");
+        assert_eq!(v.shown.as_ref().unwrap().stats, "Voxels: 3");
     }
 
     #[test]

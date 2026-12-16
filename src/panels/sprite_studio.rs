@@ -446,7 +446,7 @@ impl SpriteStudio {
             let sheet = &built.sheet;
             ui.label(
                 RichText::new(trf!(
-                    "{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}",
+                    "{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}",
                     sheet.width,
                     sheet.height,
                     sheet.frames.len(),

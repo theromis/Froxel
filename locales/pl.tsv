@@ -182,6 +182,7 @@
 	Branching levels	Poziomy rozgałęzień
 	Break	Przełam
 	Bricks	Cegły
+	Bricks: {0}	Cegły: {0}
 	Broken	Uszkodzony
 	Browse models and add the current document	Przeglądaj modele i dodaj bieżący dokument
 	Brush	Pędzel
@@ -487,7 +488,7 @@
 	Fine steps	Drobne kroki
 	Finer layers, each half the size and height.	Drobniejsze warstwy, każda o połowę mniejsza i niższa.
 	Finish	Zakończ
-	Finish ({0} points)	Zakończ ({0} pkt.)
+	Finish (points: {0})	Zakończ (punkty: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Pierwsza i ostatnia komórka wzdłuż osi: końce żłobków lub stopa i szczyt kopuły. Wył.: zasięg bryły.
 	First depth along the extrusion axis	Pierwsza głębokość wzdłuż osi wyciągnięcia
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Zakres głębokości szczelin w komórkach; końce płyt i pęknięcia biorą mniejszą.
@@ -1008,6 +1009,7 @@
 	Point at selection	Punkt przy zaznaczeniu
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: środek góry zaznaczenia. Pudełko: pudełko kolizji na zaznaczeniu. Łącznik: koniec łączący w środku zaznaczenia.
 	Points	Punkty
+	Points placed: {0}	Umieszczone punkty: {0}
 	Polygon	Wielokąt
 	Polyline	Łamana
 	Pose	Poza
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Spoczynek to zapisany kąt, pod jakim leżą części: rysowane, edytowane i eksportowane obrócone, komórki płasko na własnej siatce.
 	Rest pose	Poza spoczynkowa
 	Restore the script's default parameters	Przywróć domyślne parametry skryptu
-	Review {0} notes	Przejrzyj uwagi: {0}
+	Review notes ({0})	Przejrzyj uwagi ({0})
 	Ribs	Żebra
 	Right	Prawo
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Przeciąganie prawym przyciskiem obraca widok, kółko przybliża, przeciąganie lewym edytuje aktywnym narzędziem. Tryb renderowania śledzi promienie w scenie.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Pasmo {0}
 	Strand {0} of {1}	Pasmo {0} z {1}
 	Strands	Pasma
+	Strands: {0}, boxes: {1}	Pasma: {0}, pudełka: {1}
 	Strength	Siła
 	Strength of the baked ambient light.	Siła wypiekanego światła otoczenia.
 	Strength of the baked sun.	Siła wypiekanego słońca.
@@ -1489,6 +1492,8 @@
 	Voxel	Woksel
 	Voxel size	Rozmiar woksela
 	Voxels	Woksele
+	Voxels: {0}	Woksele: {0}
+	Voxels: {0} · objects: {1}	Woksele: {0} · obiekty: {1}
 	Wait for the sheet to finish	Poczekaj na ukończenie arkusza
 	Wall	Ściana
 	Weather	Wietrzenie
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: kierunek w górę obrazu, położony na powierzchni w punkcie. 0 0 1 utrzymuje twarz pionowo.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, jedno pudełko na wiersz
 	yz	yz
-	{0} bricks	Cegły: {0}
 	{0} could not be checked: {1}	{0}: nie udało się sprawdzić: {1}
 	{0} enclosed pockets of {1} empty cells.	Zamknięte pustki: {0}, pustych komórek: {1}.
 	{0} is empty.	{0}: pusty.
 	{0} is hidden and was not checked.	{0}: ukryty, nie sprawdzono.
-	{0} points placed	Umieszczone punkty: {0}
-	{0} strands, {1} boxes	Pasma: {0}, pudełka: {1}
-	{0} voxels	Woksele: {0}
-	{0} voxels · {1} objects	Woksele: {0} · obiekty: {1}
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · klatki: {2} · {3} px/woksel · punkt obrotu {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · klatki: {2} · {3} px/woksel · punkt obrotu {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · klatka {1} · {2} s · odchylenie {3}°
+	{0} · triangles: {1}	{0} · trójkąty: {1}
 	{0} · {1} min ago	{0} · {1} min temu
 	{0} · {1} selected	{0} · zaznaczono {1}
-	{0} · {1} triangles	{0} · trójkąty: {1}
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} komórek, w płaszczyźnie ściany)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} komórek)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (komórki: {1}, w płaszczyźnie ściany)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (komórki: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokalne jednostki siatki: komórka (x, y, z) obejmuje x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: wypełnia komórek: {1}.

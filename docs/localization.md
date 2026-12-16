@@ -67,8 +67,13 @@ A tooltip ends with its MCP argument (`(MCP fill_box mode)`) in English.
 Wrap a literal that is drawn in the window:
 
 - `tr!("Fill")` is a `&'static str` in the current language.
-- `trf!("{0} cells", count)` is a `String` whose positional placeholders a
-  translation may reorder.
+- `trf!("Cells: {0}", count)` is a `String` whose positional placeholders a
+  translation may reorder. There are no plural forms: a count is written as
+  a label, `Cells: {0}` or `(points: {0})`, never `{0} cells`, which reads
+  "1 cells" in English and takes the wrong form in Russian, Polish, or
+  Czech for most numbers. Translations keep that shape (`Ячеек: {0}`);
+  languages whose noun does not change after a number (Hungarian, Turkish,
+  Indonesian, Vietnamese) may keep the number first.
 - `trc!("profile", "Smooth")` is `tr!` in a context, for a word with two
   meanings.
 - `tr_mark!("Sphere")` stays English. It marks a name that MCP or a file

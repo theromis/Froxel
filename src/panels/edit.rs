@@ -171,7 +171,7 @@ pub(super) fn strands(ui: &mut Ui, session: &mut Session) {
         section(ui, tr!("Strands"));
         let boxes: usize = session.active().strands.iter().map(|s| s.boxes().len()).sum();
         ui.label(
-            RichText::new(trf!("{0} strands, {1} boxes", count, boxes))
+            RichText::new(trf!("Strands: {0}, boxes: {1}", count, boxes))
                 .small()
                 .color(DIM),
         );
@@ -251,7 +251,7 @@ pub(super) fn skin(ui: &mut Ui, session: &mut Session) {
                 .on_hover_text(tr!("MCP skin: cover the active object's surface with irregular bricks in staggered rows along its body. Off (MCP skin off) removes them; the cells stay."));
             if current.is_some() {
                 ui.label(
-                    RichText::new(trf!("{0} bricks", session.skin_boxes(session.selected).len()))
+                    RichText::new(trf!("Bricks: {0}", session.skin_boxes(session.selected).len()))
                         .small()
                         .color(DIM),
                 );

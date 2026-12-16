@@ -137,9 +137,9 @@ pub(crate) fn options(ui: &mut Ui, session: &mut Session) {
         let n = session.brush_cell_count();
         let edge = session.brush_size;
         let summary = if session.brush_3d {
-            trf!("{0} × {0} × {0}  ({1} cells)", edge, n)
+            trf!("{0} × {0} × {0}  (cells: {1})", edge, n)
         } else {
-            trf!("{0} × {0}  ({1} cells, on face plane)", edge, n)
+            trf!("{0} × {0}  (cells: {1}, on face plane)", edge, n)
         };
         ui.add(
             egui::Label::new(RichText::new(summary).small().monospace().color(DIM))
@@ -305,7 +305,7 @@ fn tube(ui: &mut Ui, session: &mut Session) {
     if session.tube_chain {
         let points = session.tube_points.len();
         ui.add_enabled_ui(points > 0, |ui| {
-            if ui.button(trf!("Finish ({0} points)", points)).clicked() {
+            if ui.button(trf!("Finish (points: {0})", points)).clicked() {
                 session.finish_tube();
             }
         });
@@ -373,7 +373,7 @@ fn strand(ui: &mut Ui, session: &mut Session) {
     let placing = session.strand_tool.placing.len();
     if placing > 0 {
         ui.label(
-            RichText::new(trf!("{0} points placed", placing))
+            RichText::new(trf!("Points placed: {0}", placing))
                 .small()
                 .color(DIM),
         );

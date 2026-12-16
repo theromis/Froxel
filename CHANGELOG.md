@@ -12,6 +12,10 @@
 
 - Recovery keeps a copy of each unsaved document, not only the newest one: two untitled documents left in two runs are both offered on the next launch, with the document's name and the time of the copy. A launch offers up to eight documents and 256 MiB, deletes damaged and older copies, and keeps the other copies for the next launch after one is recovered. A recovered document is offered for saving as "<name> (recovered)".
 
+### Fixed
+
+- Counts in the window read "Voxels: 675", "(cells: 1)", or "Finish (points: 3)" instead of "1 cells", and take a correct form in every language: before, Russian, Ukrainian, Polish, Bulgarian, and the other translations put a single plural form after any number.
+
 ## 0.7.0 – 2026-12-16
 
 ### Added

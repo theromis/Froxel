@@ -182,6 +182,7 @@
 	Branching levels	Рівні галуження
 	Break	Розлом
 	Bricks	Цеглини
+	Bricks: {0}	Цеглин: {0}
 	Broken	Зламаний
 	Browse models and add the current document	Огляд моделей і додавання поточного документа
 	Brush	Пензель
@@ -487,7 +488,7 @@
 	Fine steps	Дрібні кроки
 	Finer layers, each half the size and height.	Дрібніші шари, кожен удвічі менший за розміром і висотою.
 	Finish	Завершити
-	Finish ({0} points)	Завершити ({0} точ.)
+	Finish (points: {0})	Завершити (точок: {0})
 	First and last cell along the axis: the flutes' ends, or the dome's foot and top. Off: the solid's extent.	Перша й остання комірки по осі: кінці канелюр або основа й верх купола. Вимк.: протяжність тіла.
 	First depth along the extrusion axis	Початкова глибина вздовж осі видавлювання
 	Fissure depth range in cells; plate ends and cracks take the smaller.	Діапазон глибини тріщин у комірках; кінці пластин і тріщини беруть менше.
@@ -1008,6 +1009,7 @@
 	Point at selection	Точка біля виділення
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхній центр виділення. Коробка: коробка колізії за виділенням. З'єднувач: стикувальний кінець у центрі виділення.
 	Points	Точки
+	Points placed: {0}	Поставлено точок: {0}
 	Polygon	Багатокутник
 	Polyline	Ламана
 	Pose	Поза
@@ -1097,7 +1099,7 @@
 	Rest is the saved angle the parts sit at: drawn, edited, and exported turned, cells flat on their own grid.	Спокій — збережений кут, під яким стоять частини: вони малюються, редагуються й експортуються поверненими, а комірки лежать на своїй сітці.
 	Rest pose	Поза спокою
 	Restore the script's default parameters	Відновити типові параметри скрипту
-	Review {0} notes	Переглянути нотатки ({0})
+	Review notes ({0})	Переглянути нотатки ({0})
 	Ribs	Ребра
 	Right	Праворуч
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Права кнопка миші обертає вигляд, коліщатко масштабує, ліва кнопка редагує активним інструментом. Режим рендера трасує сцену.
@@ -1304,6 +1306,7 @@
 	Strand {0}	Пасмо {0}
 	Strand {0} of {1}	Пасмо {0} з {1}
 	Strands	Пасма
+	Strands: {0}, boxes: {1}	Пасом: {0}, коробок: {1}
 	Strength	Сила
 	Strength of the baked ambient light.	Сила запеченого світла оточення.
 	Strength of the baked sun.	Сила запеченого сонця.
@@ -1489,6 +1492,8 @@
 	Voxel	Воксель
 	Voxel size	Розмір вокселя
 	Voxels	Вокселі
+	Voxels: {0}	Вокселів: {0}
+	Voxels: {0} · objects: {1}	Вокселів: {0} · об'єктів: {1}
 	Wait for the sheet to finish	Дочекайтеся завершення аркуша
 	Wall	Стіна
 	Weather	Вивітрювання
@@ -1626,22 +1631,17 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: верх картинки, накладений на поверхню в точці. 0 0 1 тримає обличчя вертикально.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по коробці на рядок
 	yz	yz
-	{0} bricks	{0} цеглин
 	{0} could not be checked: {1}	{0}: перевірити не вдалося: {1}
 	{0} enclosed pockets of {1} empty cells.	Замкнених пустот: {0}, порожніх клітинок: {1}.
 	{0} is empty.	{0}: порожньо.
 	{0} is hidden and was not checked.	{0}: прихований і не перевірявся.
-	{0} points placed	Поставлено точок: {0}
-	{0} strands, {1} boxes	{0} пасом, {1} коробок
-	{0} voxels	{0} вокселів
-	{0} voxels · {1} objects	{0} вокселів · {1} об'єктів
-	{0} x {1} px · {2} frames · {3} px/voxel · pivot {4}, {5}	{0} x {1} пікс. · {2} кадрів · {3} пікс./воксель · опора {4}, {5}
+	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} пікс. · кадрів: {2} · {3} пікс./воксель · опора {4}, {5}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · кадр {1} · {2} с · поворот {3}°
+	{0} · triangles: {1}	{0} · трикутників: {1}
 	{0} · {1} min ago	{0} · {1} хв тому
 	{0} · {1} selected	{0} · виділено {1}
-	{0} · {1} triangles	{0} · {1} трикутників
-	{0} × {0}  ({1} cells, on face plane)	{0} × {0}  ({1} комірок, у площині грані)
-	{0} × {0} × {0}  ({1} cells)	{0} × {0} × {0}  ({1} комірок)
+	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (комірок: {1}, у площині грані)
+	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (комірок: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, на {1}{2}. Локальні одиниці меша: комірка (x, y, z) займає x..x+1.
 	{0}:	{0}:
 	{0}: fills {1} cells.	{0}: заповнює клітинок: {1}.
