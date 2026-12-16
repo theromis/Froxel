@@ -655,7 +655,7 @@ impl Session {
         self.saved_epoch = self.saved_epoch.wrapping_add(1);
         let mut snapshot = self.snapshot();
         snapshot.pose.clear();
-        self.clean = Some(Box::new(snapshot));
+        self.clean = Some(Box::new(history::Clean::new(snapshot, &mut self.objects)));
     }
 
     /// Edits since the document was opened, saved, or created.
@@ -664,7 +664,9 @@ impl Session {
         let Some(clean) = self.clean.as_deref() else {
             return true;
         };
-        clean.objects != self.objects
+        let objects = clean.objects_differ(&self.objects);
+        let clean = &clean.snapshot;
+        objects
             || clean.palette != self.palette
             || clean.materials != self.materials
             || clean.graph != self.graph

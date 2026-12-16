@@ -602,6 +602,15 @@ impl Cells {
         (self.2.id, &self.2.cells)
     }
 
+    /// True when the change log began at `weak`'s storage while it was
+    /// unchanged at id 0 ([`Self::trace`]): its cells are every change since.
+    pub(crate) fn trace_began_at(&self, weak: &std::sync::Weak<HashMap<Cell, u8>>) -> bool {
+        self.2
+            .from
+            .as_ref()
+            .is_some_and(|from| std::sync::Weak::ptr_eq(from, weak))
+    }
+
     /// A handle that tells whether a later `Cells` holds the same storage,
     /// without keeping the map alive or forcing a copy on its next write.
     pub(crate) fn storage(&self) -> std::sync::Weak<HashMap<Cell, u8>> {
@@ -721,6 +730,43 @@ pub struct Volume {
     /// Non-destructive modifiers (`modifiers.rs`): while there is a stack,
     /// `cells` is its result, evaluated from the stack's own source.
     pub modifiers: Option<modifiers::Stack>,
+}
+
+impl Volume {
+    /// Equal in everything but the cells.
+    pub(super) fn same_but_cells(&self, other: &Self) -> bool {
+        let Volume {
+            name,
+            cells: _,
+            translation,
+            box_min,
+            dims,
+            rot,
+            pivot,
+            model_dims,
+            hidden,
+            file,
+            bone,
+            script,
+            strands,
+            skin,
+            modifiers,
+        } = self;
+        *name == other.name
+            && *translation == other.translation
+            && *box_min == other.box_min
+            && *dims == other.dims
+            && *rot == other.rot
+            && *pivot == other.pivot
+            && *model_dims == other.model_dims
+            && *hidden == other.hidden
+            && *file == other.file
+            && *bone == other.bone
+            && *script == other.script
+            && *strands == other.strands
+            && *skin == other.skin
+            && *modifiers == other.modifiers
+    }
 }
 
 /// Where a loaded object sits in the `.vox` graph.
@@ -1390,7 +1436,7 @@ pub struct Session {
     pending_deferred: Vec<history::Deferred>,
     /// Document as last opened, saved, or created. Compared only when the
     /// window asks to close, so edits are not hashed every frame.
-    clean: Option<Box<Snapshot>>,
+    clean: Option<Box<history::Clean>>,
     saved_epoch: u64,
     /// A panel drag in progress: edits gather into one undo step until it ends.
     gesture: bool,

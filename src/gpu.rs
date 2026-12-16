@@ -752,10 +752,11 @@ impl ChunkIndex {
             .filter(|entry| entry.frame == frame.hash);
         match entry {
             Some(entry)
-                if entry.trace == trace
-                    && (trace != 0 || cells.is_storage(&entry.storage))
+                if (entry.trace == trace && (trace != 0 || cells.is_storage(&entry.storage))
+                    || entry.trace == 0 && cells.trace_began_at(&entry.storage))
                     && log.len() >= entry.read =>
             {
+                entry.trace = trace;
                 let mut keys = std::collections::HashSet::new();
                 for &cell in &log[entry.read..] {
                     if frame.bevel.is_some() {

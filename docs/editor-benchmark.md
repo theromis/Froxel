@@ -234,9 +234,27 @@ large to log, a failed edit put back, or the cells replaced outright;
 | M4 Mac | 0.002 | 0.27 | 0.37 | 0.30 | 0.27 | 521 |
 
 A one-cell edit in the dense object is now 8.3 ms on the moto g6 (from
-149), the chunk sync being the rest. The first edit after opening still
-copies the map once: the document's clean copy, kept to tell unsaved
-changes, shares it (frame max 1,282 ms on the phone).
+149), the chunk sync being the rest.
+
+The first edit after opening was still 1,282 ms on the phone (54 ms on the
+Mac), and `editMaxMs` showed only 1.7 ms of it on the Mac was the edit. The
+rest was the chunk index rebuilding all 512 chunks: a freshly loaded map has
+change log id 0, and the first write began a new log the index had never
+seen. A log begun at an unchanged map now names that map, and the index
+reads on from it (`Cells::trace_began_at`). The edit's own share was the
+map copy: the clean copy, kept to tell unsaved changes, shared the live
+map. It now takes its own copy of a large object when the document is
+opened or saved, and a stamp of each live map tells cells not written since
+without comparing them (`history::Clean`).
+
+| Device | Edit max | Frame max | Load | Save | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| moto g6 | 0.35 | 8.85 | 3,764 | 1,100 | 393 |
+| M4 Mac | 0.027 | 0.47 | 163 | 83 | 559 |
+
+Opening and saving the dense scene take 60 to 90 ms longer on the phone for
+the copy, and the peak grows by the copy too: the clean copy now exists from
+opening, not from the first edit.
 
 ## Frame times on a device
 

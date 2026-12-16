@@ -295,3 +295,35 @@ fn kept_chunk_meshes_match_a_fresh_build_after_edits_on_chunk_faces() {
     session.objects[0].cells.insert((c + 5, 5, 0), 3);
     assert_eq!(kept.sync(&session).1, 1);
 }
+
+/// The first edit after opening a file starts the object's change log: the
+/// map was unchanged since it was made, and the clean copy shares it. The
+/// sync reads on from the log instead of rebuilding every chunk, and the
+/// kept meshes are the ones a sync from nothing builds.
+#[test]
+fn the_first_edit_after_opening_rebuilds_only_its_chunks() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let c = mesh::CHUNK;
+    session.objects[0].cells = (0..4 * c)
+        .flat_map(|x| (0..4 * c).map(move |y| ((x, y, 0), 1u8)))
+        .collect::<HashMap<_, _>>()
+        .into();
+    // What the clean copy holds after opening.
+    let opened = session.objects[0].cells.clone();
+    let mut kept = SceneChunks::default();
+    let (_, all, _) = kept.sync(&session);
+    assert!(all >= 16, "{all}");
+    session
+        .transaction(|doc| {
+            doc.objects[0].cells.insert((1, 1, 0), 2);
+            Ok(())
+        })
+        .unwrap();
+    let (_, rebuilt, _) = kept.sync(&session);
+    assert!(rebuilt <= 7, "{rebuilt} chunks for one cell");
+    let mut fresh = SceneChunks::default();
+    fresh.sync(&session);
+    assert_eq!(kept.quads(), fresh.quads());
+    drop(opened);
+}

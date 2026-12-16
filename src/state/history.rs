@@ -68,6 +68,11 @@ const TRACE_CAP: usize = 1 << 16;
 pub(crate) struct Trace {
     pub(super) id: u64,
     pub(super) cells: Vec<Cell>,
+    /// The storage this log began from, when it began at a map not changed
+    /// since it was made or cloned (id 0): a reader that saw that storage at
+    /// id 0 reads on from the log instead of rebuilding everything. That is
+    /// the first edit after opening a file, cloning, or an undo.
+    pub(super) from: Option<Weak<Map>>,
 }
 
 impl Trace {
@@ -75,6 +80,15 @@ impl Trace {
     pub(super) fn restart(&mut self) {
         self.id = NEXT_TRACE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         self.cells.clear();
+        self.from = None;
+    }
+
+    /// Before a write to `storage`: a map at id 0 starts a log that names it.
+    fn begin(&mut self, storage: &Arc<Map>) {
+        if self.id == 0 {
+            self.restart();
+            self.from = Some(Arc::downgrade(storage));
+        }
     }
 
     fn note(&mut self, cell: Cell) {
@@ -185,6 +199,7 @@ impl Cells {
             return Some(slot);
         }
         self.record(cell);
+        self.2.begin(&self.0);
         self.2.note(cell);
         Arc::make_mut(&mut self.0).insert(cell, slot)
     }
@@ -192,8 +207,69 @@ impl Cells {
     pub fn remove(&mut self, cell: &Cell) -> Option<u8> {
         self.get(cell)?;
         self.record(*cell);
+        self.2.begin(&self.0);
         self.2.note(*cell);
         Arc::make_mut(&mut self.0).remove(cell)
+    }
+}
+
+/// The document as last opened or saved, to tell unsaved changes. A large
+/// object's cells are its own copy, taken then: sharing the live map made
+/// the first edit after opening or saving copy it (135 ms for 2M cells on a
+/// moto g6). Each object's stamp tells cells not written since, so they are
+/// not compared cell by cell.
+pub(super) struct Clean {
+    pub(super) snapshot: Snapshot,
+    stamps: Vec<Stamp>,
+}
+
+/// A map's storage and its change log's place: the same storage at the same
+/// place has not been written since (a write in place moves the log on, and
+/// a write to a shared map copies it). Log ids are never reused and a clone
+/// starts at id 0, which a stamp never holds, so no other map matches it.
+struct Stamp {
+    storage: Weak<Map>,
+    trace: (u64, usize),
+}
+
+impl Clean {
+    pub(super) fn new(mut snapshot: Snapshot, live: &mut [super::Volume]) -> Self {
+        for old in &mut snapshot.objects {
+            if old.cells.len() >= DEFER_FROM {
+                old.cells = Cells(Arc::new((*old.cells.0).clone()), None, Trace::default());
+            }
+        }
+        let stamps = live
+            .iter_mut()
+            .map(|object| {
+                // A log of its own, which readers at id 0 read on from.
+                let cells = &mut object.cells;
+                cells.2.begin(&cells.0);
+                Stamp {
+                    storage: Arc::downgrade(&cells.0),
+                    trace: (cells.2.id, cells.2.cells.len()),
+                }
+            })
+            .collect();
+        Self { snapshot, stamps }
+    }
+
+    pub(super) fn objects_differ(&self, live: &[super::Volume]) -> bool {
+        let old = &self.snapshot.objects;
+        old.len() != live.len()
+            || old
+                .iter()
+                .zip(live)
+                .zip(&self.stamps)
+                .any(|((old, live), stamp)| {
+                    let unwritten = live.cells.is_storage(&stamp.storage)
+                        && (live.cells.2.id, live.cells.2.cells.len()) == stamp.trace;
+                    if unwritten {
+                        !old.same_but_cells(live)
+                    } else {
+                        old != live
+                    }
+                })
     }
 }
 
@@ -322,6 +398,7 @@ impl Step {
         for (i, changes) in &mut self.patches {
             let mut cells = std::mem::take(&mut session.objects[*i].cells);
             cells.settle();
+            cells.2.begin(&cells.0);
             let map = Arc::make_mut(&mut cells.0);
             for (&cell, value) in changes.iter_mut() {
                 *value = match *value {
@@ -504,5 +581,48 @@ mod tests {
             s.redo();
         }
         assert!(s.snapshot() == last);
+    }
+
+    #[test]
+    fn unsaved_changes_of_a_large_object_without_sharing_its_map() {
+        let mut s = large();
+        // Opening and saving leave the live map unshared: the first edit
+        // writes in place.
+        let at = |s: &Session| &s.objects[0].cells[&(5, 5, 0)] as *const u8;
+        let table = at(&s);
+        assert!(!s.has_unsaved_changes());
+        s.checkpoint();
+        s.objects[0].cells.insert((0, 0, 0), 2);
+        s.commit();
+        assert_eq!(at(&s), table);
+        assert!(s.has_unsaved_changes());
+        // Back to the saved value is no change, by undo or by hand.
+        s.undo();
+        assert!(!s.has_unsaved_changes());
+        s.redo();
+        s.checkpoint();
+        s.objects[0].cells.insert((0, 0, 0), 1);
+        s.commit();
+        assert!(!s.has_unsaved_changes());
+        // Equal cells from elsewhere, and a write through the map.
+        let copy: Map = (*s.objects[0].cells).clone();
+        s.objects[0].cells = copy.into();
+        assert!(!s.has_unsaved_changes());
+        s.objects[0].cells.retain(|cell, _| cell.0 != 3);
+        assert!(s.has_unsaved_changes());
+        // Saving marks the edited map clean without copying it for the next edit.
+        s.mark_clean();
+        assert!(!s.has_unsaved_changes());
+        let table = at(&s);
+        s.checkpoint();
+        s.objects[0].cells.insert((0, 0, 0), 7);
+        s.commit();
+        assert_eq!(at(&s), table);
+        assert!(s.has_unsaved_changes());
+        // Something other than the cells still counts.
+        s.undo();
+        assert!(!s.has_unsaved_changes());
+        s.objects[0].name.push('!');
+        assert!(s.has_unsaved_changes());
     }
 }

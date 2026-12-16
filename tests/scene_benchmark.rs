@@ -222,6 +222,7 @@ fn scene_benchmark() {
         "frameP95Ms": ms(percentile(&frames, 0.95)),
         "frameMaxMs": ms(*frames.last().unwrap()),
         "editP50Ms": (!edits.is_empty()).then(|| ms(percentile(&edits, 0.5))),
+        "editMaxMs": edits.last().map(|&t| ms(t)),
         "strokeMs": stroke,
         "undoMs": ms(undo),
         "undoSyncMs": ms(undo_sync),
