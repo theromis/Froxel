@@ -1,0 +1,199 @@
+# Progress and hand-off
+
+State of the work as of 2026-12-15, for an agent (Codex, Claude Code) that
+picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
+formatting, release and Git rules apply to every agent. Update this file
+when the state below changes.
+
+## Where things stand
+
+- `main` and `origin/main` are at `f21ee83`. The working tree is clean and
+  there is no stash.
+- The [editor roadmap](editor-roadmap.md) and the
+  [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. A new
+  task starts from the user's request, not from a list.
+- The crate version is 0.6.0 (`version_code` 60099). Everything below is
+  under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md); nothing has been
+  released since 0.6.0. A release follows the Releases section of CLAUDE.md
+  and [releasing.md](releasing.md), and only when the user asks for one.
+- `cargo test --offline --bin froxel` passes 992 tests (5 ignored).
+  `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
+  with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
+- The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
+
+## Rules this machine adds
+
+- One heavy build at a time on this machine, across every session and
+  agent: run each `cargo build`, `cargo test`, `cargo apk`, iOS bundle,
+  Godot export, or long render as
+  `lockf -k /Users/roman/.cache/one-build.lock <command>`.
+- Push only when the user says so, each time. Commit straight to `main`.
+- Talk to the user in Russian; everything in the repository is English.
+- Never run a plain `cargo clean`: `target/release/froxel` must survive
+  (copy it aside, or delete only other parts of `target/`).
+- Signing keys and store credentials live in `secrets/<platform>/`, which
+  Git ignores. Never commit or print them.
+
+## What changed in the last days
+
+Newest first. Each commit message says why; the docs named hold the
+details.
+
+### Editing speed on phones (2026-12-15)
+
+Measured with the dense scene (one solid 128³ object, 2,097,152 cells) of
+`tests/scene_benchmark.rs`, on an M4 Mac and on the moto g6
+([editor-benchmark.md](editor-benchmark.md) has the tables).
+
+| Commit | Problem | Fix | moto g6 before → after |
+| --- | --- | --- | ---: |
+| `5ad6c5c` | The undo checkpoint held the live map, so the first write of every stroke or tap copied the whole object. | A large object's checkpoint is a stand-in; the live cells log the first value of each changed cell, and the old map is rebuilt only when needed (`src/state/history.rs`, `Deferred`, `Slot`, `Cells::settle`). | edit frame 149 → 8.3 ms |
+| `9830ccd` | The first edit after opening rebuilt all 512 mesh chunks: a fresh map has change-log id 0, and its first write began a log the chunk index had never seen. | A log begun at an unchanged map names that map (`Trace::from`, `Cells::trace_began_at`), and the chunk index reads on from it (`src/gpu.rs`, `ChunkIndex::update`). | first edit 1,282 → 8.9 ms |
+| `8339cf1` | The unsaved-changes check behind the recovery copy (every 45 s) compared an edited object cell by cell on the window's thread, and the clean copy held a second map. | Each map keeps a running content digest (a wrapping sum of a 128-bit hash per cell, `Trace::digest`, `Cells::digest`); the clean copy (`history::Clean`) holds per-object stamps and digests, no cells. | check 535 → 0.045 ms; peak 393 → 325 MiB |
+| `f21ee83` | The recovery writer shared the live maps for the whole write (about 1 s), so an edit meanwhile copied the object. | The writer copies the maps first and lets the shared ones go; a copy starts only after a second without a press or key, at most one interval late (`src/state/recovery.rs`, `QUIET`, `wake`). | shared window 1,047 → 119 ms |
+
+`tests/scene_benchmark.rs` reports `editP50Ms`, `editMaxMs`, `unsavedMs`,
+and `recoveryHoldMs` for these. Run it with
+`FROXEL_BENCH_SCENE=dense cargo test --offline --release --bin froxel scene_benchmark -- --ignored --nocapture`
+(scenes: `dense`, `sparse`, `objects`, `stroke`). On the phone, see
+[Phones](#phones).
+
+Things to know before touching `src/state/history.rs`:
+
+- Every path that puts the pending checkpoint back must go through
+  `Session::take_pending` (transaction failure, `recover_from_panic`,
+  `cancel_stroke`); `commit` resolves the deferred objects itself.
+- A `Cells` that leaves `session.objects` while a checkpoint is deferred
+  must be dropped before the next `commit` (its `Drop` settles the old map
+  into the slot). `remove_object` and `delete_object` take only the name
+  for that reason.
+- A write through `DerefMut` ends the journal and forgets the digest; prefer
+  `insert` and `remove` on large maps.
+- The history tests (`state::history::tests`), `tests/gpu_chunks.rs`
+  `the_first_edit_after_opening_rebuilds_only_its_chunks`, and the recovery
+  tests cover these paths.
+
+### Recovery
+
+- `f21ee83`, `8339cf1`: one recovery copy (`KEEP = 1`), the newest; a
+  launch offers only the newest copy an earlier run left and deletes the
+  older ones (the user's choice, 2026-12-15). The README section "Recover
+  unsaved work" describes it.
+- `28ccc75`, `ac513e8`: the copy is written when a phone sends Froxel to
+  the background (`App::suspended`, a patch in `vendor/eframe`, also on
+  focus loss on Android and iOS). The moto g6 sends no `Suspended` on Home.
+- `28ccc75`: returning from the background crashed on Android (an infinite
+  viewport rect made a 4294967295-wide texture); `viewport::pixel_size` and
+  a texture clamp in `gpu.rs` fix it.
+- `b45f642`: recovery copies are locked with `flock` on Android, where
+  `File::try_lock` is unsupported.
+- `6641366`: `src/paths.rs` picks the support and documents folders each
+  platform allows (iOS and Android had none writable before).
+
+### Phone and desktop interface
+
+- `65cd8c2`: the phone's Examples list is gone; the Model Library covers it.
+  `examples/` stays in the repository (the library's frog, tests, docs).
+- `3405787`: buttons with a well-known symbol are Phosphor icons
+  (`src/icons.rs`, `icons::sized`), with the old label as hover text and
+  accessible name. `tools/icon_font.py` rebuilds the font subset
+  `assets/icons/Phosphor.ttf` from the glyphs `icons.rs` names (needs the
+  full Phosphor 2.1.2 TTF from the npm package `@phosphor-icons/web`).
+- `0577ebf`: full-screen pages (library, Sprite Studio, recovery) keep out
+  of the iPhone notch (`mobile::reserve_safe_area`).
+- `0cfd612`, `959388d`: the phone layout draws the desktop's own controls;
+  an idle window draws no frames.
+- `fb304f1`, `bcfd018`: the window is translated into 22 languages
+  ([localization.md](localization.md)); a new window string goes through
+  `tr!` and every `locales/*.tsv` (`sync_catalogs`, an ignored test, adds
+  and drops entries).
+
+### Tools and other
+
+- `4143583`: `froxel mcp --connect` takes `HOST:PORT` or a bare port.
+- `148b235`: clippy fixes for rustup's older clippy.
+- `1845614`: modifier stack changes evaluate on a worker thread.
+- `b55597e`: Froxel writes JSON only (no YAML sprite metadata or recipes).
+
+## Known trade-offs, not bugs
+
+- Opening a large file computes the content digest once (about 0.1 s for
+  2M cells on the moto g6).
+- With one recovery copy, two documents left unsaved in two different runs
+  keep only the later one, and a copy put off with **Decide next launch** is
+  replaced if a newer one is written before the next launch.
+- The recovery writer still shares the maps for the time of its own copy
+  (119 ms on the moto g6); an edit in that window copies the object once.
+
+## Phones
+
+Devices attached to this Mac: a moto g6 (`adb` serial `ZY323CWZR4`, armv7,
+Android 9, the slowest target) and an iPhone (`xcrun devicectl list devices`;
+it must be unlocked).
+
+Android release APK, installed on the phone:
+
+```sh
+export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/openjdk@17/bin:$PATH" \
+  JAVA_HOME=/opt/homebrew/opt/openjdk@17 \
+  ANDROID_HOME=$HOME/Library/Android/sdk \
+  ANDROID_NDK_ROOT=$HOME/Library/Android/sdk/ndk/29.0.14206865 \
+  CARGO_APK_RELEASE_KEYSTORE=$PWD/secrets/android/froxel-upload.keystore \
+  CARGO_APK_RELEASE_KEYSTORE_PASSWORD="$(cat secrets/android/froxel-upload.keystore.password)"
+CARGO_NET_OFFLINE=true lockf -k /Users/roman/.cache/one-build.lock \
+  cargo apk build --lib --features android-lib --release
+KEYSTORE=$CARGO_APK_RELEASE_KEYSTORE KEYSTORE_PASSWORD=$CARGO_APK_RELEASE_KEYSTORE_PASSWORD \
+  packaging/android/apk.sh
+adb install -r target/release/apk/froxel-store.apk
+```
+
+The release APK is not debuggable: `adb run-as` cannot reach its data, so
+recovery copies are managed from the app itself. `adb shell input tap X Y`
+and `adb exec-out screencap -p > shot.png` drive and read the screen
+(1080 x 2160). `adb shell setprop debug.froxel.frame_stats 1` and
+`adb logcat -s froxel` report window frame times
+([editor-benchmark.md](editor-benchmark.md), "Frame times on a device").
+
+The benchmark on the phone itself (a test binary, no APK):
+
+```sh
+NDK=$HOME/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin
+PATH="$HOME/.cargo/bin:$PATH" \
+CC_armv7_linux_androideabi=$NDK/armv7a-linux-androideabi24-clang \
+AR_armv7_linux_androideabi=$NDK/llvm-ar \
+CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=$NDK/armv7a-linux-androideabi24-clang \
+CARGO_PROFILE_RELEASE_DEBUG=0 lockf -k /Users/roman/.cache/one-build.lock \
+  cargo test --offline --release --target armv7-linux-androideabi --bin froxel --no-run
+adb push target/armv7-linux-androideabi/release/deps/froxel-<hash> /data/local/tmp/froxel-bench
+adb shell "cd /data/local/tmp && chmod 755 froxel-bench && \
+  FROXEL_BENCH_SCENE=dense ./froxel-bench scene_benchmark --ignored --nocapture"
+adb shell rm /data/local/tmp/froxel-bench
+```
+
+iPhone development build:
+
+```sh
+TARGET=aarch64-apple-ios PROFILE=release lockf -k /Users/roman/.cache/one-build.lock \
+  packaging/ios/bundle.sh
+IOS_SIGN_IDENTITY=<identity> IOS_PROFILE=<development .mobileprovision> \
+  IOS_DEVICE=<device id> tools/ios_device.sh
+```
+
+`tools/ios_device.sh` explains its variables. The development profile is
+under `~/Library/Developer/Xcode/UserData/Provisioning Profiles/`.
+
+Desktop: `cargo run` opens the editor; `./target/debug/froxel --control
+PORT` with `froxel mcp --connect PORT` drives it over MCP (sockets need a
+sandbox that allows them).
+
+## Pitfalls met recently
+
+- A stale `target/release` build of `vendor/eframe` once stayed "Fresh"
+  after the `suspended` hook was added, and the release build failed with
+  "method `suspended` is not a member of trait `eframe::App`". Deleting
+  `target/release/.fingerprint/eframe-*` and `target/release/deps/libeframe-*`
+  forced the rebuild.
+- `target/debug` grows past 20 GiB; when the disk fills, it can be deleted
+  (under the build lock), keeping `target/release/froxel`.
+- Editing sources while a build runs leaves it unclear which version went
+  into that build; rebuild after the change before checking on a device.
