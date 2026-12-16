@@ -20,15 +20,18 @@ when the state below changes.
   round-trip pass over older fixtures and a current project
   (`tests/vox_round_trip.rs`), are done (unreleased), and the benchmark
   repeat against 0.7.0 on the Mac and the moto g6 found no regression
-  ([editor-benchmark.md](editor-benchmark.md)); the next is the device and
-  locale check of the latest build.
+  ([editor-benchmark.md](editor-benchmark.md)). The device and locale
+  check is partly done (desktop in 23 languages, the moto g6 in English;
+  three interface fixes came of it); the iPhone was not attached, so it
+  stays open. The plan entry lists what is left.
 - Version 0.7.0 (Android 70099) includes the changes in the
   [changelog](../CHANGELOG.md). Recovery there keeps one copy; `main` keeps
   one per document.
-- `cargo test --offline --bin froxel` passes 1003 tests (5 ignored).
+- `cargo test --offline --bin froxel` passes 1009 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
-- The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
+- The moto g6 runs a release build of `9e7b3d5` (2026-12-16); the iPhone
+  last ran `f21ee83`.
 
 ## Rules this machine adds
 

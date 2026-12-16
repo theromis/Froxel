@@ -75,6 +75,25 @@ rules. Commit verified steps on main. Push and release only on request.
 - [ ] Test the latest build on iPhone, Android and desktop. Run catalog and
   layout checks for all 23 languages. Review long labels, missing glyphs
   and touch targets on real screens. Record untested devices and locales.
+  - Partly done (2026-12-16, `main` at `9e7b3d5`). Catalog and layout
+    checks: `tests/i18n.rs` (every string in every catalog, placeholders,
+    glyphs in the fallback font) and `every_language_fits_the_inspector_and_a_small_window`
+    pass for all 23 languages. Desktop (M4 Mac, 2560 x 1600): the window
+    in each of the 23 languages, started with `FROXEL_LANG` and a
+    temporary `HOME` and shot through the control port (`ui.screenshot`).
+    Android (moto g6, release APK over 0.6.0, English): upgrade, the
+    recovery list offering the 0.6.0 copy, deferring it, the main screen.
+  - Fixed from that review: counts as labels (`Cells: {0}`, not
+    "1 cells" or one plural form for every number, `60f00b2`); Greek
+    capital headings without accents (`513fb9f`); the recovery list's age
+    in hours and days and finger-sized buttons (`9e7b3d5`, checked on the
+    phone again).
+  - Not checked: the iPhone (not attached: `xcrun devicectl list devices`
+    lists none), any tablet, Windows and Linux desktops, and the 22
+    translations on a phone (the moto g6 runs in English; its system
+    language was left alone). The desktop shots cover the default screen
+    only: other tools, the Model Library, Sprite Studio, and dialogs were
+    not looked at in every language.
 - [ ] Prepare release notes, screenshots and a platform checklist using
   [releasing.md](releasing.md). Check packaged add-ons and upgrade paths.
   Keep submission and publication separate from verification.
