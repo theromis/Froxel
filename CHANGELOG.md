@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Recovery keeps a copy of each unsaved document, not only the newest one: two untitled documents left in two runs are both offered on the next launch, with the document's name and the time of the copy. A launch offers up to eight documents and 256 MiB, deletes damaged and older copies, and keeps the other copies for the next launch after one is recovered. A recovered document is offered for saving as "<name> (recovered)".
+
 ## 0.7.0 – 2026-12-16
 
 ### Added

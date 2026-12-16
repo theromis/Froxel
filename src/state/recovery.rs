@@ -1,6 +1,13 @@
+//! Recovery copies of unsaved documents.
+//!
 //! Each published snapshot stays locked while its editor owns it. An abnormal
-//! exit releases the lock without deleting the snapshot.
+//! exit releases the lock without deleting the snapshot. A copy's file name
+//! carries the time it was written, the identity of its document, and the
+//! document's name: `recovery-<nanoseconds>-<id>-<name>.vox`. A launch offers
+//! the newest intact copy of each document, within [`MAX_DOCUMENTS`] and
+//! [`MAX_BYTES`].
 use super::{vox, Session};
+use std::collections::HashSet;
 use std::fs::{self, File};
 use std::io::{self, Read, Seek, Write};
 use std::path::{Path, PathBuf};
@@ -14,20 +21,117 @@ const INTERVAL: Duration = Duration::from_secs(45);
 /// writer still shares a map copies the whole map (135 ms for 2M cells on a
 /// moto g6).
 const QUIET: Duration = Duration::from_secs(1);
-/// Copies an editor keeps: only its newest (the user, 2026-12-15).
+/// Copies an editor keeps of its document: only its newest (the user,
+/// 2026-12-15).
 const KEEP: usize = 1;
+/// Documents a launch offers; copies of older documents are deleted.
+const MAX_DOCUMENTS: usize = 8;
+/// Disk a launch lets the offered copies use. The newest copy is offered
+/// whatever its size; an older one that would pass the bound is deleted.
+const MAX_BYTES: u64 = 256 << 20;
+
+/// FNV-1a: the identity of a saved document is its path, and must be the
+/// same in every run and build.
+fn fnv(bytes: &[u8]) -> u64 {
+    bytes.iter().fold(0xcbf2_9ce4_8422_2325, |hash, byte| {
+        (hash ^ u64::from(*byte)).wrapping_mul(0x0100_0000_01b3)
+    })
+}
+
+/// The identity of the session's document: its path once it has one, and
+/// otherwise a new random number, so two untitled documents never share
+/// their copies.
+fn identity(session: &Session) -> u64 {
+    if let Some(path) = &session.path {
+        return fnv(path.to_string_lossy().as_bytes());
+    }
+    let mut bytes = [0u8; 8];
+    if getrandom::fill(&mut bytes).is_err() {
+        let time = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos() as u64;
+        bytes = (time ^ u64::from(std::process::id()).rotate_left(32)).to_le_bytes();
+    }
+    u64::from_le_bytes(bytes)
+}
+
+/// The time, document identity, and name in a copy's file name. Copies
+/// written before identities (`recovery-<nanoseconds>-<name>.vox`) each
+/// count as a document of their own.
+fn parse_name(name: &str) -> Option<(u128, u64, String)> {
+    let rest = name.strip_prefix("recovery-")?.strip_suffix(".vox")?;
+    let (time, rest) = rest.split_once('-')?;
+    let time = time.parse().ok()?;
+    let tagged = rest
+        .split_once('-')
+        .filter(|(id, _)| id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit()))
+        .and_then(|(id, label)| Some((u64::from_str_radix(id, 16).ok()?, label)));
+    Some(match tagged {
+        Some((id, label)) => (time, id, label.to_owned()),
+        None => (time, fnv(name.as_bytes()), rest.to_owned()),
+    })
+}
 
 struct CopyFile {
     path: PathBuf,
     file: File,
+    /// When it was written, in nanoseconds since 1970.
+    time: u128,
+    /// The document it is a copy of.
+    id: u64,
+    /// The document's name when it was written.
+    label: String,
 }
 
 impl CopyFile {
+    fn open(path: PathBuf, file: File) -> Option<Self> {
+        let name = path.file_name()?.to_string_lossy().into_owned();
+        let (time, id, label) = parse_name(&name)?;
+        Some(Self {
+            path,
+            file,
+            time,
+            id,
+            label,
+        })
+    }
+
     fn discard(self) {
         drop(self.file);
         if let Err(e) = fs::remove_file(&self.path) {
             eprintln!("Could not remove recovery copy: {e}");
         }
+    }
+
+    fn len(&self) -> u64 {
+        self.file.metadata().map(|m| m.len()).unwrap_or(0)
+    }
+
+    /// The file is a whole VOX file: its `MAIN` chunk ends where the file
+    /// does. A copy is written in full before it gets its name, so a copy
+    /// that fails this was damaged afterwards.
+    fn intact(&self) -> bool {
+        let mut head = [0u8; 20];
+        let mut reader = &self.file;
+        if reader.rewind().is_err() || reader.read_exact(&mut head).is_err() {
+            return false;
+        }
+        let word = |at: usize| u32::from_le_bytes(head[at..at + 4].try_into().unwrap());
+        &head[0..4] == b"VOX "
+            && &head[8..12] == b"MAIN"
+            && word(12) == 0
+            && 20 + u64::from(word(16)) == self.len()
+    }
+
+    /// The name a recovered document gets: the copy's, marked, so a save
+    /// does not offer the original file's name.
+    fn recovered_name(&self) -> String {
+        let name = self.label.strip_suffix(".vox").unwrap_or(&self.label);
+        if name.is_empty() || name == "Recovered" || name.ends_with(" (recovered)") {
+            return if name.is_empty() { "Recovered" } else { name }.to_owned();
+        }
+        format!("{name} (recovered)")
     }
 
     fn restore(&self, session: &mut Session) -> Result<(), String> {
@@ -37,7 +141,7 @@ impl CopyFile {
         reader.read_to_end(&mut bytes).map_err(|e| e.to_string())?;
         session.import_bytes(&bytes)?;
         session.path = None;
-        session.name_hint = Some("Recovered".into());
+        session.name_hint = Some(self.recovered_name());
         session.mark_unsaved();
         session.frame_camera();
         session.status = "Recovered a copy. Save it under a new name.".into();
@@ -65,26 +169,86 @@ fn lock(file: &File) -> io::Result<()> {
     }
 }
 
+/// Every copy no running editor holds, newest first, locked for this one.
 fn available(root: &Path) -> Vec<CopyFile> {
     let mut files = Vec::new();
     for entry in fs::read_dir(root).into_iter().flatten().flatten() {
-        let path = entry.path();
-        let name = entry.file_name();
-        let name = name.to_string_lossy();
-        if !name.starts_with("recovery-")
-            || !name.ends_with(".vox")
-            || !entry.file_type().is_ok_and(|t| t.is_file())
-        {
+        if !entry.file_type().is_ok_and(|t| t.is_file()) {
             continue;
         }
-        if let Ok(file) = File::options().read(true).write(true).open(&path) {
-            if lock(&file).is_ok() {
-                files.push(CopyFile { path, file });
-            }
+        let path = entry.path();
+        let Ok(file) = File::options().read(true).write(true).open(&path) else {
+            continue;
+        };
+        if lock(&file).is_ok() {
+            files.extend(CopyFile::open(path, file));
         }
     }
-    files.sort_by(|a, b| b.path.cmp(&a.path));
+    files.sort_by(|a, b| (b.time, &b.path).cmp(&(a.time, &a.path)));
     files
+}
+
+/// The copies a launch offers: the newest intact copy of each document, at
+/// most `documents` of them and `bytes` together. The rest are deleted:
+/// older and damaged copies of an offered document, and the documents past
+/// the bounds.
+fn offered(root: &Path, documents: usize, bytes: u64) -> Vec<CopyFile> {
+    let mut seen = HashSet::new();
+    let mut kept: Vec<CopyFile> = Vec::new();
+    let mut used = 0;
+    for copy in available(root) {
+        if seen.contains(&copy.id) || !copy.intact() {
+            copy.discard();
+            continue;
+        }
+        seen.insert(copy.id);
+        let size = copy.len();
+        if kept.len() >= documents || (!kept.is_empty() && used + size > bytes) {
+            copy.discard();
+            continue;
+        }
+        used += size;
+        kept.push(copy);
+    }
+    kept
+}
+
+/// Local wall-clock time of a copy, `2026-12-16 14:05`. Without a time
+/// zone database (Windows) it is UTC and says so.
+fn clock(nanos: u128) -> String {
+    let secs = (nanos / 1_000_000_000) as i64;
+    #[cfg(unix)]
+    {
+        let mut tm: libc::tm = unsafe { std::mem::zeroed() };
+        let t = secs as libc::time_t;
+        if !unsafe { libc::localtime_r(&t, &mut tm) }.is_null() {
+            return format!(
+                "{:04}-{:02}-{:02} {:02}:{:02}",
+                tm.tm_year + 1900,
+                tm.tm_mon + 1,
+                tm.tm_mday,
+                tm.tm_hour,
+                tm.tm_min
+            );
+        }
+    }
+    // Days to a civil date (Howard Hinnant's `civil_from_days`).
+    let days = secs.div_euclid(86_400);
+    let minute = secs.rem_euclid(86_400) / 60;
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    format!(
+        "{year:04}-{month:02}-{day:02} {:02}:{:02} UTC",
+        minute / 60,
+        minute % 60
+    )
 }
 
 // Compare in the worker. An unchanged idle document must not rotate
@@ -113,7 +277,7 @@ fn stage(root: &Path, bytes: &[u8]) -> io::Result<NamedTempFile> {
     Ok(file)
 }
 
-fn publish(temp: NamedTempFile, name: &str) -> io::Result<CopyFile> {
+fn publish(temp: NamedTempFile, id: u64, name: &str) -> io::Result<CopyFile> {
     let time = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .unwrap_or_default()
@@ -122,7 +286,7 @@ fn publish(temp: NamedTempFile, name: &str) -> io::Result<CopyFile> {
         .chars()
         .take(48)
         .map(|c| {
-            if c.is_alphanumeric() || " -_.".contains(c) {
+            if c.is_alphanumeric() || " -_.()".contains(c) {
                 c
             } else {
                 '_'
@@ -131,9 +295,15 @@ fn publish(temp: NamedTempFile, name: &str) -> io::Result<CopyFile> {
         .collect();
     let path = temp
         .path()
-        .with_file_name(format!("recovery-{time:020}-{label}.vox"));
+        .with_file_name(format!("recovery-{time:020}-{id:016x}-{label}.vox"));
     let file = temp.persist_noclobber(&path)?;
-    Ok(CopyFile { path, file })
+    Ok(CopyFile {
+        path,
+        file,
+        time,
+        id,
+        label,
+    })
 }
 
 pub(crate) struct Recovery {
@@ -141,6 +311,8 @@ pub(crate) struct Recovery {
     pending: Vec<CopyFile>,
     owned: Vec<CopyFile>,
     epoch: u64,
+    /// The identity of the session's document, in its copies' names.
+    id: u64,
     due: Instant,
     /// The last press or key, for [`QUIET`].
     touched: Option<Instant>,
@@ -156,17 +328,17 @@ impl Recovery {
     }
 
     fn at(session: &Session, root: Option<PathBuf>) -> Self {
-        let mut pending = root.as_deref().map(available).unwrap_or_default();
-        // Only the newest copy left by an earlier run is offered; copies a
-        // running editor holds are locked and not listed here.
-        for older in pending.split_off(pending.len().min(1)) {
-            older.discard();
-        }
+        // Copies a running editor holds are locked and not listed here.
+        let pending = root
+            .as_deref()
+            .map(|root| offered(root, MAX_DOCUMENTS, MAX_BYTES))
+            .unwrap_or_default();
         Self {
             root,
             pending,
             owned: Vec::new(),
             epoch: session.saved_epoch,
+            id: identity(session),
             due: Instant::now() + INTERVAL,
             touched: None,
             writer: None,
@@ -188,6 +360,8 @@ impl Recovery {
         if self.epoch != session.saved_epoch {
             self.clear();
             self.epoch = session.saved_epoch;
+            // Opened, saved, or new: a new document, or one with a path now.
+            self.id = identity(session);
         }
         if self.land(session, false)? {
             return Ok(());
@@ -253,7 +427,8 @@ impl Recovery {
             return Ok(false);
         };
         if session.has_unsaved_changes() {
-            let copy = publish(temp, &session.document_name()).map_err(|e| e.to_string())?;
+            let copy =
+                publish(temp, self.id, &session.document_name()).map_err(|e| e.to_string())?;
             self.owned.push(copy);
             if self.owned.len() > KEEP {
                 self.owned.remove(0).discard();
@@ -333,23 +508,19 @@ impl Recovery {
                 ui.label(e);
             }
             if ui.button(tr!("Decide next launch")).clicked() {
-                self.pending.clear();
+                self.defer();
                 return;
             }
             egui::ScrollArea::vertical().show(ui, |ui| {
                 for (i, copy) in self.pending.iter().enumerate() {
-                    let age = copy
-                        .file
-                        .metadata()
-                        .and_then(|m| m.modified())
-                        .ok()
-                        .and_then(|t| t.elapsed().ok())
-                        .unwrap_or_default();
-                    let name = copy.path.file_stem().unwrap().to_string_lossy();
+                    let written = SystemTime::UNIX_EPOCH
+                        + Duration::from_nanos(copy.time.min(u64::MAX as u128) as u64);
+                    let age = written.elapsed().unwrap_or_default();
                     ui.separator();
+                    ui.strong(&copy.label);
                     ui.label(trf!(
                         "{0} · {1} min ago",
-                        name.splitn(3, '-').nth(2).unwrap_or(&name),
+                        clock(copy.time),
                         age.as_secs() / 60
                     ));
                     ui.horizontal_wrapped(|ui| {
@@ -381,23 +552,46 @@ impl Recovery {
             let i = selected - 1;
             self.confirm_delete = None;
             if deleting {
-                self.pending.remove(i).discard();
+                self.delete(i);
             } else if session.has_unsaved_changes() {
                 self.error =
                     Some(tr!("Save the current document before recovering another copy.").into());
-            } else {
-                match self.pending[i].restore(session) {
-                    Ok(()) => {
-                        self.epoch = session.saved_epoch;
-                        self.owned.push(self.pending.remove(i));
-                        self.pending.clear();
-                    }
-                    Err(e) => self.error = Some(e),
-                }
+            } else if let Err(e) = self.recover(i, session) {
+                self.error = Some(e);
             }
         }
         ctx.request_repaint_after(Duration::from_secs(1));
         true
+    }
+
+    /// Keep every offered copy for the next launch.
+    fn defer(&mut self) {
+        self.pending.clear();
+    }
+
+    fn delete(&mut self, i: usize) {
+        self.pending.remove(i).discard();
+    }
+
+    /// Open offered copy `i` as the session's document. Its later copies
+    /// replace it; the other offered copies wait for the next launch.
+    fn recover(&mut self, i: usize, session: &mut Session) -> Result<(), String> {
+        self.pending[i].restore(session)?;
+        self.epoch = session.saved_epoch;
+        let copy = self.pending.remove(i);
+        self.id = copy.id;
+        self.owned.push(copy);
+        let others = self.pending.len();
+        if others > 0 {
+            let others = if others == 1 {
+                "1 other copy waits".to_owned()
+            } else {
+                format!("{others} other copies wait")
+            };
+            session.status = format!("{} {others} for the next launch.", session.status);
+        }
+        self.pending.clear();
+        Ok(())
     }
 }
 
@@ -550,10 +744,12 @@ mod tests {
 
     /// Recovery restores every object, stack, and owner of a busy document
     /// into an unsaved copy that edits and saves again; a failed
-    /// serialization or a failed disk write keeps the copies made before.
+    /// serialization or a failed disk write keeps the copies made before,
+    /// and another document's copy.
     #[test]
     fn recovery_restores_modifier_stacks_and_survives_failed_writes() {
         let dir = tempfile::tempdir().unwrap();
+        let other = crashed_run(dir.path(), "other", 4);
         let mut session = busy_document();
         session.mark_unsaved();
         assert!(session.modifiers_edited(5));
@@ -601,11 +797,15 @@ mod tests {
         assert_eq!(recovery.owned.len(), 1);
         assert!(good.exists());
 
+        let id = recovery.id;
         drop(recovery);
-        let files = available(dir.path());
-        assert_eq!(files.len(), 1);
+        let files = offered(dir.path(), MAX_DOCUMENTS, MAX_BYTES);
+        assert_eq!(files.len(), 2);
+        same_document(&other, files.iter().find(|c| c.id != id).unwrap());
         let mut restored = Session::new();
-        files[0].restore(&mut restored).unwrap();
+        let copy = files.iter().find(|c| c.id == id).unwrap();
+        assert_eq!(copy.path, good);
+        copy.restore(&mut restored).unwrap();
         let mut normal = Session::new();
         normal.import_bytes(&session.vox_bytes().unwrap()).unwrap();
         assert_eq!(
@@ -744,16 +944,19 @@ mod tests {
         assert!(available(dir.path()).is_empty());
     }
 
-    /// Copies left by three earlier runs: the next launch offers the newest
-    /// and deletes the others.
+    /// Copies of one saved document left by three earlier runs: the next
+    /// launch offers the newest and deletes the others.
     #[test]
-    fn a_launch_offers_only_the_newest_copy_and_deletes_the_rest() {
+    fn a_launch_offers_only_the_newest_copy_of_a_document() {
         let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("frog.vox");
         for slot in 1..=3 {
             let mut session = Session::new();
+            session.path = Some(source.clone());
             session.objects[0].name = format!("run {slot}");
             session.mark_unsaved();
             let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+            recovery.defer();
             write_now(&mut recovery, &mut session);
             assert_eq!(recovery.owned.len(), 1);
             // An abnormal exit: the copy stays, unlocked.
@@ -761,19 +964,209 @@ mod tests {
         }
         // Each launch already kept only the newest copy before it, then
         // wrote its own.
-        assert_eq!(available(dir.path()).len(), 2);
+        assert_eq!(copies(dir.path()), 2);
         let recovery = Recovery::at(&Session::new(), Some(dir.path().into()));
         assert_eq!(recovery.pending.len(), 1);
+        assert_eq!(recovery.pending[0].label, "frog.vox");
         let mut restored = Session::new();
         recovery.pending[0].restore(&mut restored).unwrap();
         assert_eq!(restored.objects[0].name, "run 3");
+        assert_eq!(restored.name_hint.as_deref(), Some("frog (recovered)"));
         drop(recovery);
-        let left = fs::read_dir(dir.path())
+        assert_eq!(copies(dir.path()), 1);
+    }
+
+    fn copies(root: &Path) -> usize {
+        fs::read_dir(root)
             .unwrap()
             .flatten()
             .filter(|e| e.file_name().to_string_lossy().starts_with("recovery-"))
-            .count();
-        assert_eq!(left, 1);
+            .count()
+    }
+
+    /// One run with an untitled document named `name`, ending abnormally
+    /// after its copy is written. Copies it is offered wait.
+    fn crashed_run(root: &Path, name: &str, slot: u8) -> Session {
+        let mut session = Session::new();
+        session.objects[0].name = name.into();
+        session.objects[0].cells.insert((0, 0, 0), slot);
+        session.mark_unsaved();
+        let mut recovery = Recovery::at(&session, Some(root.into()));
+        recovery.defer();
+        write_now(&mut recovery, &mut session);
+        assert_eq!(recovery.owned.len(), 1);
+        session
+    }
+
+    fn same_document(expected: &Session, copy: &CopyFile) {
+        let mut restored = Session::new();
+        copy.restore(&mut restored).unwrap();
+        let mut normal = Session::new();
+        normal.import_bytes(&expected.vox_bytes().unwrap()).unwrap();
+        assert_eq!(
+            normal.round_trip_differences(&restored),
+            Vec::<String>::new()
+        );
+    }
+
+    /// Two untitled documents left unsaved in two runs: the next launches
+    /// offer both, a deferred choice keeps both, and recovering one leaves
+    /// the other for the launch after.
+    #[test]
+    fn two_unsaved_documents_survive_restarts() {
+        let dir = tempfile::tempdir().unwrap();
+        let first = crashed_run(dir.path(), "first", 3);
+        let second = crashed_run(dir.path(), "second", 5);
+
+        // Both are untitled and named alike in the file, yet two documents.
+        let mut launch = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), 2);
+        assert!(launch.pending.iter().all(|c| c.label == "Untitled"));
+        assert_ne!(launch.pending[0].id, launch.pending[1].id);
+        assert!(launch.pending[0].time > launch.pending[1].time);
+        same_document(&second, &launch.pending[0]);
+        same_document(&first, &launch.pending[1]);
+        // Decide next launch.
+        launch.defer();
+        drop(launch);
+
+        let mut session = Session::new();
+        let mut launch = Recovery::at(&session, Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), 2);
+        launch.recover(1, &mut session).unwrap();
+        assert!(session.status.contains("1 other copy waits"));
+        assert_eq!(session.name_hint.as_deref(), Some("Untitled (recovered)"));
+        same_document(&first, &launch.owned[0]);
+        // The recovered document is edited; its new copy replaces its old.
+        session.objects[0].cells.insert((1, 0, 0), 7);
+        write_now(&mut launch, &mut session);
+        assert_eq!(launch.owned.len(), 1);
+        let edited = session;
+        // A crash.
+        drop(launch);
+
+        let launch = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), 2);
+        assert_eq!(copies(dir.path()), 2);
+        assert_eq!(launch.pending[0].label, "Untitled (recovered)");
+        same_document(&edited, &launch.pending[0]);
+        same_document(&second, &launch.pending[1]);
+    }
+
+    /// A damaged newest copy is deleted and the copy before it of the same
+    /// document is offered, with the other document's.
+    #[test]
+    fn a_damaged_copy_leaves_the_last_valid_one_and_other_documents() {
+        let dir = tempfile::tempdir().unwrap();
+        let source = dir.path().join("saved.vox");
+        let mut saved = Session::new();
+        saved.path = Some(source.clone());
+        saved.objects[0].cells.insert((2, 0, 0), 4);
+        saved.mark_unsaved();
+        let mut recovery = Recovery::at(&saved, Some(dir.path().into()));
+        write_now(&mut recovery, &mut saved);
+        let good = recovery.owned[0].path.clone();
+        drop(recovery);
+        let other = crashed_run(dir.path(), "other", 6);
+
+        // A later copy of the saved document, cut short on disk, and one
+        // that is not a VOX file at all.
+        let bytes = fs::read(&good).unwrap();
+        let id = fnv(source.to_string_lossy().as_bytes());
+        let later = |n: u128| {
+            dir.path()
+                .join(format!("recovery-{n:020}-{id:016x}-saved.vox.vox"))
+        };
+        let now = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        fs::write(later(now + 1), &bytes[..bytes.len() - 3]).unwrap();
+        fs::write(later(now + 2), b"not a copy").unwrap();
+        assert_eq!(copies(dir.path()), 4);
+
+        let launch = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), 2);
+        assert_eq!(copies(dir.path()), 2);
+        let saved_copy = launch.pending.iter().find(|c| c.id == id).unwrap();
+        assert_eq!(saved_copy.path, good);
+        same_document(&saved, saved_copy);
+        let other_copy = launch.pending.iter().find(|c| c.id != id).unwrap();
+        same_document(&other, other_copy);
+    }
+
+    /// A launch offers at most so many documents and bytes, newest first,
+    /// and deletes the copies of the others.
+    #[test]
+    fn a_launch_bounds_the_documents_and_disk_it_keeps() {
+        let dir = tempfile::tempdir().unwrap();
+        for slot in 1..=(MAX_DOCUMENTS as u8 + 2) {
+            crashed_run(dir.path(), "doc", slot);
+        }
+        let launch = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), MAX_DOCUMENTS);
+        assert_eq!(copies(dir.path()), MAX_DOCUMENTS);
+        let newest = launch.pending[0].path.clone();
+        let size = launch.pending[0].len();
+        drop(launch);
+        // A budget of two and a half copies keeps two.
+        let kept = offered(dir.path(), MAX_DOCUMENTS, size * 5 / 2);
+        assert_eq!(kept.len(), 2);
+        assert_eq!(kept[0].path, newest);
+        drop(kept);
+        assert_eq!(copies(dir.path()), 2);
+        // The newest copy is offered even past the budget.
+        assert_eq!(offered(dir.path(), MAX_DOCUMENTS, 1).len(), 1);
+    }
+
+    /// A copy named before identities is still offered, as a document of
+    /// its own.
+    #[test]
+    fn a_copy_from_an_earlier_version_is_still_offered() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = Session::new();
+        session.objects[0].cells.insert((0, 1, 0), 9);
+        let bytes = session.vox_bytes().unwrap();
+        fs::write(
+            dir.path()
+                .join("recovery-01781600000000000000-Untitled.vox"),
+            &bytes,
+        )
+        .unwrap();
+        fs::write(
+            dir.path()
+                .join("recovery-01781600000000000001-Untitled.vox"),
+            &bytes,
+        )
+        .unwrap();
+        let launch = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(launch.pending.len(), 2);
+        assert_eq!(launch.pending[0].label, "Untitled");
+        same_document(&session, &launch.pending[0]);
+    }
+
+    #[test]
+    fn copy_names_and_times_read_back() {
+        assert_eq!(
+            parse_name("recovery-00000000000000000042-00000000000000ff-a-b.vox"),
+            Some((42, 255, "a-b".into()))
+        );
+        assert_eq!(
+            parse_name("recovery-00000000000000000042-a-b.vox").map(|(t, _, l)| (t, l)),
+            Some((42, "a-b".into()))
+        );
+        assert_eq!(parse_name("recovery-x-y.vox"), None);
+        assert_eq!(parse_name(".tmpAbc"), None);
+        let untitled = Session::new();
+        assert_ne!(identity(&untitled), identity(&untitled));
+        let mut saved = Session::new();
+        saved.path = Some("/models/frog.vox".into());
+        assert_eq!(identity(&saved), identity(&saved));
+        // 2026-12-16 00:00 UTC; the local time differs by the zone only.
+        let day = 1_797_379_200u128 * 1_000_000_000;
+        let text = clock(day);
+        assert!(text.len() >= 16, "{text}");
+        assert!(text.starts_with("2026-12-1"), "{text}");
     }
 
     /// A copy waits for a quiet second after the last press, but not past one

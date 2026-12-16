@@ -127,14 +127,21 @@ left instead of the strip.
 While the editor runs, it checks for unsaved changes every 45 seconds,
 waiting for a second without a press or key so the copy does not slow an
 edit.
-It keeps one VOX copy, the newest, in the recovery folder next to the
-recent-files list, and on launch offers only the newest copy an earlier run
-left; older ones are deleted. A normal save, document switch or confirmed close
-retires the current copies. A running editor locks its copies.
+It keeps one VOX copy of each document, the newest, in the recovery folder
+next to the recent-files list. A saved document is known by its path; each
+untitled document gets an identity of its own, so two untitled documents
+left unsaved in two runs keep a copy each. On launch, Froxel lists the
+newest intact copy of up to eight documents, together at most 256 MiB, with
+the document's name and the time of the copy; older and damaged copies and
+documents past those bounds are deleted. A normal save, document switch or
+confirmed close retires the current copies. A running editor locks its
+copies, and another running editor does not list them.
 
 After an interruption, choose **Recover** to open a copy as an unsaved
-document, **Decide next launch** to keep it for later, or **Delete copy**
-and confirm to remove it. Save the recovered document under a new name.
+document, **Decide next launch** to keep the copies for later, or **Delete
+copy** and confirm to remove one. After recovering one copy, the others
+wait for the next launch. Save the recovered document under a new name: it
+is offered as the original name with "(recovered)".
 The original stays untouched. Recovery has the same size and content
 limits as a VOX save. It excludes undo history and preview poses.
 Changes since the last completed copy can be lost.

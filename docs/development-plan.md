@@ -14,11 +14,34 @@ rules. Commit verified steps on main. Push and release only on request.
 
 ## Stabilization follow-up after 0.7.0
 
-- [ ] Keep recovery copies for multiple documents. Give untitled documents
+- [x] Keep recovery copies for multiple documents. Give untitled documents
   distinct identities, bound disk use and expose the document name and time
   in the recovery picker. Test two unsaved documents across restarts, a
   deferred restore, a corrupt copy and a failed write. Verify that the
   other document and the last valid copy remain recoverable.
+  - Done (2026-12-16, `src/state/recovery.rs`). A copy is named
+    `recovery-<ns>-<id>-<name>.vox`: the id is an FNV-1a hash of a saved
+    document's path, or a random number per untitled document, and a
+    recovered document keeps its copy's id. A launch offers the newest
+    intact copy (`MAIN` ends at the end of the file) of each document, up to
+    `MAX_DOCUMENTS` (8) and `MAX_BYTES` (256 MiB, the newest always), and
+    deletes the rest. The picker shows the name and the local time and age
+    of each copy. After one is recovered, the others wait for the next
+    launch. Copies named by 0.7.0 are each a document of their own.
+  - Tests: `two_unsaved_documents_survive_restarts` (deferred choice,
+    recovery of one, edit, crash, both offered again),
+    `a_damaged_copy_leaves_the_last_valid_one_and_other_documents`,
+    `recovery_restores_modifier_stacks_and_survives_failed_writes` (with
+    another document's copy beside it), `a_launch_bounds_the_documents_and_disk_it_keeps`,
+    `a_launch_offers_only_the_newest_copy_of_a_document`,
+    `a_copy_from_an_earlier_version_is_still_offered`,
+    `copy_names_and_times_read_back`.
+  - Limits: a copy damaged inside its chunks passes the launch check and
+    fails on **Recover** with the reader's error; it can then be deleted.
+    The window holds one document, so the other copies are offered again
+    only at the next launch. Two runs editing the same saved file share
+    one identity and the newer copy wins. Without `localtime_r` (Windows)
+    the time is shown in UTC. Not yet checked by hand on a phone.
 - [ ] Round-trip older VOX fixtures and current projects through save,
   reopen and recovery. Include rotated instances with empty modifier
   results, duplicate names, scripts, rigs and clips. Compare world geometry,

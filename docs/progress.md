@@ -10,12 +10,13 @@ when the state below changes.
 - The modifier save fix in `2770fcf` now also covers rotated instances.
 - The [editor roadmap](editor-roadmap.md) and the
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. The
-  [development plan](development-plan.md) proposes the next milestones,
-  starting with recovery for multiple documents.
+  [development plan](development-plan.md) proposes the next milestones.
+  Its first item, recovery for multiple documents, is done (unreleased);
+  the next is the VOX round-trip pass over older fixtures.
 - Version 0.7.0 (Android 70099) includes the changes in the
-  [changelog](../CHANGELOG.md). Recovery keeps one copy. Multi-document
-  recovery remains planned for a later release.
-- `cargo test --offline --bin froxel` passes 998 tests (5 ignored).
+  [changelog](../CHANGELOG.md). Recovery there keeps one copy; `main` keeps
+  one per document.
+- `cargo test --offline --bin froxel` passes 1001 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
@@ -124,10 +125,18 @@ Things to know before touching `src/state/history.rs`:
 
 ### Recovery
 
-- `f21ee83`, `8339cf1`: one recovery copy (`KEEP = 1`), the newest; a
-  launch offers only the newest copy an earlier run left and deletes the
-  older ones (the user's choice, 2026-12-15). The README section "Recover
-  unsaved work" describes it.
+- Multi-document recovery (2026-12-16, after 0.7.0): each document keeps
+  one copy (`KEEP = 1`), named `recovery-<ns>-<id>-<name>.vox`. The id is
+  the FNV-1a hash of a saved document's path, or a random number for each
+  untitled one (`identity`, recomputed when `saved_epoch` changes; a
+  recovered document takes its copy's id). A launch (`offered`) lists the
+  newest intact copy of each document, at most 8 documents and 256 MiB,
+  and deletes the rest. The picker shows name, local time and age;
+  `Recovery::recover`, `defer`, and `delete` are what its buttons call, so
+  the tests drive them. The plan entry lists the tests and limits.
+- `f21ee83`, `8339cf1`: one recovery copy (`KEEP = 1`), the newest (the
+  user's choice, 2026-12-15). The README section "Recover unsaved work"
+  describes the current behaviour.
 - `28ccc75`, `ac513e8`: the copy is written when a phone sends Froxel to
   the background (`App::suspended`, a patch in `vendor/eframe`, also on
   focus loss on Android and iOS). The moto g6 sends no `Suspended` on Home.
@@ -168,9 +177,8 @@ Things to know before touching `src/state/history.rs`:
 
 - Opening a large file computes the content digest once (about 0.1 s for
   2M cells on the moto g6).
-- With one recovery copy, two documents left unsaved in two different runs
-  keep only the later one, and a copy put off with **Decide next launch** is
-  replaced if a newer one is written before the next launch.
+- Two runs editing the same saved file share one recovery identity; the
+  later copy replaces the earlier at the next launch.
 - The recovery writer still shares the maps for the time of its own copy
   (119 ms on the moto g6); an edit in that window copies the object once.
 
