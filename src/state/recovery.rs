@@ -1204,3 +1204,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/vox_round_trip.rs"]
+mod vox_round_trip;

@@ -42,10 +42,28 @@ rules. Commit verified steps on main. Push and release only on request.
     only at the next launch. Two runs editing the same saved file share
     one identity and the newer copy wins. Without `localtime_r` (Windows)
     the time is shown in UTC. Not yet checked by hand on a phone.
-- [ ] Round-trip older VOX fixtures and current projects through save,
+- [x] Round-trip older VOX fixtures and current projects through save,
   reopen and recovery. Include rotated instances with empty modifier
   results, duplicate names, scripts, rigs and clips. Compare world geometry,
   palettes and editable sources after disabling modifiers.
+  - Done (2026-12-16, `tests/vox_round_trip.rs`, included from
+    `src/state/recovery.rs`). Each file is saved over itself, reopened,
+    saved again (the bytes must repeat), and written as a recovery copy and
+    restored; every step is compared with `round_trip_differences` (world
+    cells, names, places, rotations, visibility, scripts, stacks, palette,
+    materials, bones, clips, markers, node graph). Then every stack is
+    cleared with its source kept, and the editable sources must agree.
+  - `older_vox_fixtures_survive_save_reopen_and_recovery`: MagicaVoxel's
+    own file, three Froxel files from before `MVOR` (`MVSC`, `MVMK`,
+    `MATL`), the frog rig before `MVOR`, and both `MVMD` v1 fixtures.
+  - `a_current_project_survives_save_reopen_and_recovery`: the frog with a
+    clip, three objects named `twin` with stacks (one hidden), a scripted
+    object with a stack, and MagicaVoxel's turned instance worn to one
+    voxel under a bevel that leaves none.
+  - Limits: a turn in Object mode is baked into the cells, so the only
+    turned instances are those a file brings; the test takes one from
+    `magicavoxel.vox`. Strands, skins and face UVs are covered by their own
+    round-trip tests, not by this project.
 - [ ] Repeat the [editor benchmarks](editor-benchmark.md) on dense and
   sparse scenes. Record peak memory, first edit, undo, save and recovery
   latency against the previous build on the same hardware.

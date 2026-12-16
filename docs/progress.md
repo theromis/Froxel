@@ -16,12 +16,14 @@ when the state below changes.
 - The [editor roadmap](editor-roadmap.md) and the
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. The
   [development plan](development-plan.md) proposes the next milestones.
-  Its first item, recovery for multiple documents, is done (unreleased);
-  the next is the VOX round-trip pass over older fixtures.
+  Its first two items, recovery for multiple documents and the VOX
+  round-trip pass over older fixtures and a current project
+  (`tests/vox_round_trip.rs`), are done (unreleased); the next is the
+  editor benchmark repeat on dense and sparse scenes.
 - Version 0.7.0 (Android 70099) includes the changes in the
   [changelog](../CHANGELOG.md). Recovery there keeps one copy; `main` keeps
   one per document.
-- `cargo test --offline --bin froxel` passes 1001 tests (5 ignored).
+- `cargo test --offline --bin froxel` passes 1003 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
