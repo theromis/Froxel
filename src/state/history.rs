@@ -53,8 +53,44 @@ impl Drop for Cells {
 
 impl Clone for Cells {
     fn clone(&self) -> Self {
-        Self(self.0.clone(), None, Trace::default())
+        let trace = Trace {
+            digest: self.2.digest,
+            ..Trace::default()
+        };
+        Self(self.0.clone(), None, trace)
     }
+}
+
+/// A content digest: the wrapping sum of a 128-bit hash of every cell and
+/// its slot, so a write adds and takes away one term. Equal digests and
+/// lengths are taken as equal maps (a false match is about 2^-128).
+pub(super) type Digest = (u64, u64);
+
+fn mix(mut x: u64) -> u64 {
+    x = (x ^ (x >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    x ^ (x >> 31)
+}
+
+fn term(cell: Cell, slot: u8) -> Digest {
+    let a = (cell.0 as u32 as u64) | (cell.1 as u32 as u64) << 32;
+    let b = (cell.2 as u32 as u64) | (slot as u64) << 32;
+    (
+        mix(mix(a ^ 0x9e37_79b9_7f4a_7c15) ^ b),
+        mix(mix(b ^ 0xd1b5_4a32_d192_ed03) ^ a.rotate_left(17)),
+    )
+}
+
+fn add(digest: &mut Digest, cell: Cell, slot: u8) {
+    let t = term(cell, slot);
+    digest.0 = digest.0.wrapping_add(t.0);
+    digest.1 = digest.1.wrapping_add(t.1);
+}
+
+fn take(digest: &mut Digest, cell: Cell, slot: u8) {
+    let t = term(cell, slot);
+    digest.0 = digest.0.wrapping_sub(t.0);
+    digest.1 = digest.1.wrapping_sub(t.1);
 }
 
 static NEXT_TRACE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
@@ -73,6 +109,9 @@ pub(crate) struct Trace {
     /// id 0 reads on from the log instead of rebuilding everything. That is
     /// the first edit after opening a file, cloning, or an undo.
     pub(super) from: Option<Weak<Map>>,
+    /// The map's content digest, kept up by every logged write; `None`
+    /// until asked for, and after a write through the map itself.
+    pub(super) digest: Option<Digest>,
 }
 
 impl Trace {
@@ -142,6 +181,19 @@ impl Cells {
         };
     }
 
+    /// The content digest, computed once when unknown and kept up after.
+    pub(super) fn digest(&mut self) -> Digest {
+        if let Some(digest) = self.2.digest {
+            return digest;
+        }
+        let mut digest = (0, 0);
+        for (&cell, &slot) in self.0.iter() {
+            add(&mut digest, cell, slot);
+        }
+        self.2.digest = Some(digest);
+        digest
+    }
+
     fn deferred(&self) -> bool {
         self.1.as_ref().is_some_and(|log| log.slot.is_some())
     }
@@ -201,6 +253,12 @@ impl Cells {
         self.record(cell);
         self.2.begin(&self.0);
         self.2.note(cell);
+        if let Some(digest) = &mut self.2.digest {
+            if let Some(&old) = self.0.get(&cell) {
+                take(digest, cell, old);
+            }
+            add(digest, cell, slot);
+        }
         Arc::make_mut(&mut self.0).insert(cell, slot)
     }
 
@@ -209,15 +267,18 @@ impl Cells {
         self.record(*cell);
         self.2.begin(&self.0);
         self.2.note(*cell);
+        if let (Some(digest), Some(&old)) = (&mut self.2.digest, self.0.get(cell)) {
+            take(digest, *cell, old);
+        }
         Arc::make_mut(&mut self.0).remove(cell)
     }
 }
 
-/// The document as last opened or saved, to tell unsaved changes. A large
-/// object's cells are its own copy, taken then: sharing the live map made
-/// the first edit after opening or saving copy it (135 ms for 2M cells on a
-/// moto g6). Each object's stamp tells cells not written since, so they are
-/// not compared cell by cell.
+/// The document as last opened or saved, to tell unsaved changes. It holds
+/// no cells: sharing the live map made the first edit after opening or
+/// saving copy it (135 ms for 2M cells on a moto g6). Each object's stamp
+/// tells cells not written since, and otherwise their digest and count
+/// stand for them, so nothing is compared cell by cell.
 pub(super) struct Clean {
     pub(super) snapshot: Snapshot,
     stamps: Vec<Stamp>,
@@ -230,14 +291,19 @@ pub(super) struct Clean {
 struct Stamp {
     storage: Weak<Map>,
     trace: (u64, usize),
+    /// The saved cells' digest and count, compared when the stamp no
+    /// longer matches: no cell-by-cell compare (535 ms for 2M cells on a
+    /// moto g6, every 45 s for the recovery copy).
+    digest: Digest,
+    len: usize,
 }
 
 impl Clean {
     pub(super) fn new(mut snapshot: Snapshot, live: &mut [super::Volume]) -> Self {
+        // The stamps stand for the cells: holding the map would make the
+        // next edit copy it.
         for old in &mut snapshot.objects {
-            if old.cells.len() >= DEFER_FROM {
-                old.cells = Cells(Arc::new((*old.cells.0).clone()), None, Trace::default());
-            }
+            old.cells = Cells::default();
         }
         let stamps = live
             .iter_mut()
@@ -248,13 +314,15 @@ impl Clean {
                 Stamp {
                     storage: Arc::downgrade(&cells.0),
                     trace: (cells.2.id, cells.2.cells.len()),
+                    digest: cells.digest(),
+                    len: cells.len(),
                 }
             })
             .collect();
         Self { snapshot, stamps }
     }
 
-    pub(super) fn objects_differ(&self, live: &[super::Volume]) -> bool {
+    pub(super) fn objects_differ(&self, live: &mut [super::Volume]) -> bool {
         let old = &self.snapshot.objects;
         old.len() != live.len()
             || old
@@ -262,13 +330,13 @@ impl Clean {
                 .zip(live)
                 .zip(&self.stamps)
                 .any(|((old, live), stamp)| {
-                    let unwritten = live.cells.is_storage(&stamp.storage)
-                        && (live.cells.2.id, live.cells.2.cells.len()) == stamp.trace;
-                    if unwritten {
-                        !old.same_but_cells(live)
-                    } else {
-                        old != live
+                    if !old.same_but_cells(live) {
+                        return true;
                     }
+                    let cells = &mut live.cells;
+                    let unwritten = cells.is_storage(&stamp.storage)
+                        && (cells.2.id, cells.2.cells.len()) == stamp.trace;
+                    !unwritten && (cells.len() != stamp.len || cells.digest() != stamp.digest)
                 })
     }
 }
@@ -401,10 +469,19 @@ impl Step {
             cells.2.begin(&cells.0);
             let map = Arc::make_mut(&mut cells.0);
             for (&cell, value) in changes.iter_mut() {
-                *value = match *value {
+                let old = match *value {
                     Some(slot) => map.insert(cell, slot),
                     None => map.remove(&cell),
                 };
+                if let Some(digest) = &mut cells.2.digest {
+                    if let Some(slot) = old {
+                        take(digest, cell, slot);
+                    }
+                    if let Some(slot) = *value {
+                        add(digest, cell, slot);
+                    }
+                }
+                *value = old;
             }
             for &cell in changes.keys() {
                 cells.2.note(cell);
@@ -624,5 +701,49 @@ mod tests {
         assert!(!s.has_unsaved_changes());
         s.objects[0].name.push('!');
         assert!(s.has_unsaved_changes());
+    }
+
+    #[test]
+    fn the_running_digest_matches_one_computed_afresh() {
+        let mut s = large();
+        let fresh = |cells: &Cells| {
+            let mut digest = (0, 0);
+            for (&cell, &slot) in cells.iter() {
+                add(&mut digest, cell, slot);
+            }
+            digest
+        };
+        s.objects[0].cells.digest();
+        let mut seed = 7u64;
+        for step in 0..300 {
+            seed = mix(seed);
+            let cell = (
+                (seed % 70) as i32,
+                (seed / 70 % 70) as i32,
+                (seed / 4900 % 2) as i32,
+            );
+            s.checkpoint();
+            if seed.is_multiple_of(3) {
+                s.objects[0].cells.remove(&cell);
+            } else {
+                s.objects[0].cells.insert(cell, 1 + (seed % 5) as u8);
+            }
+            s.commit();
+            if step % 40 == 39 {
+                s.undo();
+                s.undo();
+                s.redo();
+            }
+            let cells = &s.objects[0].cells;
+            if let Some(digest) = cells.2.digest {
+                assert_eq!(digest, fresh(cells), "step {step}");
+            }
+        }
+        assert!(s.objects[0].cells.2.digest.is_some());
+        // A write through the map forgets it until asked again.
+        s.objects[0].cells.retain(|cell, _| cell.0 != 3);
+        assert!(s.objects[0].cells.2.digest.is_none());
+        let cells = &mut s.objects[0].cells;
+        assert_eq!(cells.digest(), fresh(cells));
     }
 }

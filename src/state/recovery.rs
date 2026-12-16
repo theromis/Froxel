@@ -9,7 +9,8 @@ use std::time::{Duration, Instant, SystemTime};
 use tempfile::NamedTempFile;
 
 const INTERVAL: Duration = Duration::from_secs(45);
-const KEEP: usize = 3;
+/// Copies an editor keeps: only its newest (the user, 2026-12-15).
+const KEEP: usize = 1;
 
 struct CopyFile {
     path: PathBuf,
@@ -148,7 +149,12 @@ impl Recovery {
     }
 
     fn at(session: &Session, root: Option<PathBuf>) -> Self {
-        let pending = root.as_deref().map(available).unwrap_or_default();
+        let mut pending = root.as_deref().map(available).unwrap_or_default();
+        // Only the newest copy left by an earlier run is offered; copies a
+        // running editor holds are locked and not listed here.
+        for older in pending.split_off(pending.len().min(1)) {
+            older.discard();
+        }
         Self {
             root,
             pending,
@@ -628,5 +634,37 @@ mod tests {
         recovery.tick(&mut session).unwrap();
         assert!(recovery.writer.is_none() && recovery.owned.is_empty());
         assert!(available(dir.path()).is_empty());
+    }
+
+    /// Copies left by three earlier runs: the next launch offers the newest
+    /// and deletes the others.
+    #[test]
+    fn a_launch_offers_only_the_newest_copy_and_deletes_the_rest() {
+        let dir = tempfile::tempdir().unwrap();
+        for slot in 1..=3 {
+            let mut session = Session::new();
+            session.objects[0].name = format!("run {slot}");
+            session.mark_unsaved();
+            let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+            write_now(&mut recovery, &mut session);
+            assert_eq!(recovery.owned.len(), 1);
+            // An abnormal exit: the copy stays, unlocked.
+            drop(recovery);
+        }
+        // Each launch already kept only the newest copy before it, then
+        // wrote its own.
+        assert_eq!(available(dir.path()).len(), 2);
+        let recovery = Recovery::at(&Session::new(), Some(dir.path().into()));
+        assert_eq!(recovery.pending.len(), 1);
+        let mut restored = Session::new();
+        recovery.pending[0].restore(&mut restored).unwrap();
+        assert_eq!(restored.objects[0].name, "run 3");
+        drop(recovery);
+        let left = fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().starts_with("recovery-"))
+            .count();
+        assert_eq!(left, 1);
     }
 }

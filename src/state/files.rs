@@ -664,7 +664,7 @@ impl Session {
         let Some(clean) = self.clean.as_deref() else {
             return true;
         };
-        let objects = clean.objects_differ(&self.objects);
+        let objects = clean.objects_differ(&mut self.objects);
         let clean = &clean.snapshot;
         objects
             || clean.palette != self.palette

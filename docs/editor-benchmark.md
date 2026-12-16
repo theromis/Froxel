@@ -252,9 +252,24 @@ without comparing them (`history::Clean`).
 | moto g6 | 0.35 | 8.85 | 3,764 | 1,100 | 393 |
 | M4 Mac | 0.027 | 0.47 | 163 | 83 | 559 |
 
-Opening and saving the dense scene take 60 to 90 ms longer on the phone for
-the copy, and the peak grows by the copy too: the clean copy now exists from
-opening, not from the first edit.
+Opening and saving the dense scene took 60 to 90 ms longer on the phone for
+the copy, and the peak grew by the copy (393 MiB).
+
+The recovery copy asks every 45 s whether the document has unsaved
+changes. Once a large object was edited, that compared its cells one by
+one with the clean copy on the window's thread: `unsavedMs`, the worst case
+(an edit put back by hand, so every cell is equal), was 535 ms on the
+phone and 20 ms on the Mac. Each map now keeps a content digest, the
+wrapping sum of a 128-bit hash of every cell and slot, which a write
+updates by one term; the clean copy holds each object's digest and count
+instead of its cells, so neither the copy nor the compare is needed:
+
+| Device | Unsaved check | Load | Save | Peak MiB |
+| --- | ---: | ---: | ---: | ---: |
+| moto g6 | 0.045 | 3,854 | 1,041 | 325 |
+| M4 Mac | 0.002 | 157 | 82 | 491 |
+
+Opening computes the digest once (about the copy's former cost).
 
 ## Frame times on a device
 

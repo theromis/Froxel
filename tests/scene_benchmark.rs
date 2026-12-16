@@ -153,6 +153,7 @@ fn scene_benchmark() {
     // without the chunk sync.
     let mut edits = Vec::new();
     let mut stroke = None;
+    let mut first = ((0, 0, 0), 0);
     if name == "stroke" {
         s.brush_size = 17;
         s.brush_shape = BrushShape::Circle;
@@ -180,6 +181,7 @@ fn scene_benchmark() {
         stroke = Some(ms(begun.elapsed().as_secs_f64()));
     } else {
         let at = *s.objects[0].cells.keys().next().unwrap();
+        first = (at, s.objects[0].cells[&at]);
         for i in 0..30 {
             let started = Instant::now();
             s.checkpoint();
@@ -201,6 +203,21 @@ fn scene_benchmark() {
     chunks.sync(&s);
     let redo = started.elapsed().as_secs_f64();
     let cells_after = count(&s);
+    // The recovery copy's check, every 45 s while the document is edited.
+    // Its worst case: the edits put back by hand, so every cell is compared.
+    if name != "stroke" {
+        let (at, saved) = first;
+        s.checkpoint();
+        s.objects[0].cells.insert(at, saved);
+        s.commit();
+    }
+    let unsaved = (0..3)
+        .map(|_| {
+            let started = Instant::now();
+            std::hint::black_box(s.has_unsaved_changes());
+            started.elapsed().as_secs_f64()
+        })
+        .fold(0.0, f64::max);
 
     let report = serde_json::json!({
         "scene": name,
@@ -210,6 +227,7 @@ fn scene_benchmark() {
         "buildMs": ms(build),
         "saveMs": ms(save),
         "loadMs": ms(load),
+        "unsavedMs": ms(unsaved),
         "fileBytes": bytes.len(),
         "meshFullMs": ms(mesh_full),
         "meshChunks": chunks_full,
