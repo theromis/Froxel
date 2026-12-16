@@ -132,6 +132,19 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 Plan this as a separate platform milestone after 0.7.0. Choose a release
 version after the prototype has been tested on hardware.
 
+On 2026-12-16 the 0.7.0 iPad simulator build ran in a compatibility window
+on visionOS 27.2. XCTest tapped the editor directly without the control port
+or host pointer capture. Brush edits added three red voxels. Scene → Save
+with the suggested name wrote Tree.vox (678 voxels). After terminating and
+launching Froxel, Scene → Your files → Tree restored all three edits and
+the same count. Selecting Line and a white palette swatch also worked.
+
+For this simulator's 1194 × 834 window, XCTest taps at normalized offset
+(0, 0) landed at the center. For top-left UI fractions (u, v), use
+(u − 0.5, 0.5 − v) with the first window's coordinate(withNormalizedOffset:).
+Scene was at (−0.476, 0.469). Recheck on other runtimes. Device Hub mouse
+input, hardware gaze and pinch, and the store build remain unverified.
+
 - [ ] Evaluate the existing iPad build in compatibility mode and prototype
   a native visionOS window. Check the Rust targets, windowing, Metal renderer,
   file picker, app lifecycle and signing on both simulator and device.

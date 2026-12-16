@@ -7,6 +7,11 @@ when the state below changes.
 
 ## Where things stand
 
+- The [Vision Pro simulator check](development-plan.md#apple-vision-pro--ship-froxel-on-visionos)
+  passed for brush edits, saving and reopening via the iPad UI on visionOS 27.2.
+  Use XCTest without capturing the Mac pointer. Run the simulator alone
+  under the shared build lock and shut it down before starting a build.
+
 - The modifier save fix in `2770fcf` now also covers rotated instances.
 - The [editor roadmap](editor-roadmap.md) and the
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. The
