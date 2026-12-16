@@ -104,6 +104,31 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 - [ ] Track source assets and generated files in a project view. Test moving
   a project between computers and rebuilding outputs from relative paths.
 
+## Apple Vision Pro — ship Froxel on visionOS
+
+Plan this as a separate platform milestone after 0.7.0. Choose a release
+version after the prototype has been tested on hardware.
+
+- [ ] Evaluate the existing iPad build in compatibility mode and prototype
+  a native visionOS window. Check the Rust targets, windowing, Metal renderer,
+  file picker, app lifecycle and signing on both simulator and device.
+  Record blockers and choose the distribution path. Track native support
+  separately from availability as a compatible iPad app.
+- [ ] Test gaze targeting and pinch selection with the system input model.
+  Separate camera movement from painting. Support precise voxel selection,
+  undo, text entry, accessible controls and keyboard and pointer input.
+- [ ] Run a complete editing session on Apple Vision Pro. Open a library
+  model, edit it, save and reopen VOX, export a mesh, suspend and recover.
+  Measure sustained frame time, memory, heat and comfort on a dense scene.
+  Verify that files round-trip with desktop and iPad.
+- [ ] Add reproducible builds, regression checks and a device test checklist.
+  Prepare localized App Store metadata, screenshots, privacy disclosures
+  and release notes. Validate a signed build through TestFlight, address
+  feedback, then submit for review and verify installation from the App
+  Store on Apple Vision Pro. Obtain approval for each delivery and submission.
+- [ ] After the windowed workflow is stable, evaluate an optional spatial
+  preview with a model that can be positioned, rotated and scaled in a room.
+
 ## Further experiments
 
 - [ ] Use existing MCP and Rhai tools with Claude and Codex to generate
