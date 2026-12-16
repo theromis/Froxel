@@ -36,6 +36,13 @@ def main():
         if key not in schemas:
             schemas[key] = fetch(WINGET_SCHEMA.format(kind=key[0], v=key[1]))
         jsonschema.validate(doc, schemas[key])
+        if key[0] == "installer":
+            for installer in doc["Installers"]:
+                arch = installer["Architecture"]
+                runtime = f"Microsoft.VCRedist.2015+.{arch}"
+                deps = installer.get("Dependencies", {}).get("PackageDependencies", [])
+                if not any(dep["PackageIdentifier"] == runtime for dep in deps):
+                    sys.exit(f"{f.name}: {arch} needs {runtime}")
         print(f"winget {key[0]}: {f.name} ok")
     scoop = out / "scoop" / "froxel.json"
     jsonschema.validate(json.loads(scoop.read_text()), fetch(SCOOP_SCHEMA))

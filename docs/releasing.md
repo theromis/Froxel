@@ -797,10 +797,16 @@ The job now does that itself: after `wingetcreate submit` it searches
 request with the comment "Superseded by #<new>". If the search or a close
 fails it only warns; then close the older request by hand.
 
-All three of those requests carried `Validation-Executable-Error`: winget's
-validation launches the installed `froxel.exe`, which opens its wgpu window,
-and the validation machine has no GPU. The label asks a moderator to review;
-it does not reject the request.
+All three Windows executables in 0.7.0 import `VCRUNTIME140.dll`. Declare
+`Microsoft.VCRedist.2015+.<arch>` per installer. In [WinGet PR #508626](https://github.com/microsoft/winget-pkgs/pull/508626)
+the validator launched the alias with dependencies skipped and reported
+`0xC0000135` (DLL missing) on all three architectures. The logs do not name
+the missing DLL. Verify on clean Windows with dependencies enabled. If the
+validator still skips them, request manual review with the install logs.
+
+The x64 Defender scan failed to start because another scan was running
+(`0x8050111c`). Request a fresh scan. Check the validation artifact's
+`MpCmdRunanalysis.log` and `Log_InstallationClient` for each new failure.
 
 Rules for the fork, [theromis/winget-pkgs](https://github.com/theromis/winget-pkgs):
 
