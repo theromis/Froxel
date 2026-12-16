@@ -660,6 +660,75 @@ mod tests {
         assert!(once.load_warnings.is_empty());
     }
 
+    /// The recovery writer and reader keep an object whose stack leaves no
+    /// voxel: its stack, its one source voxel, and that voxel's place.
+    #[test]
+    fn recovery_keeps_a_stack_with_an_empty_result() {
+        use crate::remote::apply;
+        use serde_json::json;
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = Session::new();
+        session.replace_empty();
+        let fill = crate::ops::by_tool("fill_box").unwrap().method;
+        apply(
+            &mut session,
+            fill,
+            &json!({"min": [0, 0, 0], "max": [1, 1, 1], "palette": 3}),
+        )
+        .unwrap();
+        apply(
+            &mut session,
+            "object.add",
+            &json!({"name": "KeepSource", "position": [6, -2, 1]}),
+        )
+        .unwrap();
+        apply(
+            &mut session,
+            fill,
+            &json!({"min": [4, 0, 0], "max": [4, 0, 0], "palette": 2, "space": "world"}),
+        )
+        .unwrap();
+        let bevel = |enabled: bool| json!({"object": "KeepSource", "modifiers": [{"type": "bevel", "size": 1, "enabled": enabled}]});
+        apply(&mut session, "modifiers.set", &bevel(true)).unwrap();
+        assert!(session.objects[1].cells.is_empty());
+        session.mark_unsaved();
+        let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+        write_now(&mut recovery, &mut session);
+        drop(recovery);
+
+        let files = available(dir.path());
+        assert_eq!(files.len(), 1);
+        let mut restored = Session::new();
+        files[0].restore(&mut restored).unwrap();
+        assert!(restored.load_warnings.is_empty());
+        let named: Vec<usize> = (0..restored.objects.len())
+            .filter(|&i| restored.objects[i].name == "KeepSource")
+            .collect();
+        let [i] = named[..] else {
+            panic!("KeepSource objects: {named:?}");
+        };
+        let object = &restored.objects[i];
+        assert!(object.cells.is_empty());
+        let stack = object.modifiers.as_ref().expect("the stack");
+        assert!(stack == session.objects[1].modifiers.as_ref().unwrap());
+        let t = object.translation;
+        let source: Vec<_> = stack
+            .source
+            .iter()
+            .map(|(c, s)| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s))
+            .collect();
+        assert_eq!(source, vec![((4, 0, 0), 2)]);
+        apply(&mut restored, "modifiers.set", &bevel(false)).unwrap();
+        let object = &restored.objects[i];
+        let t = object.translation;
+        let cells: Vec<_> = object
+            .cells
+            .iter()
+            .map(|(c, s)| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s))
+            .collect();
+        assert_eq!(cells, vec![((4, 0, 0), 2)]);
+    }
+
     #[test]
     fn save_or_switch_retires_completed_and_inflight_copies() {
         let dir = tempfile::tempdir().unwrap();

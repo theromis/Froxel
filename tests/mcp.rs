@@ -53,8 +53,8 @@ fn headless_render_writes_a_png_and_leaves_the_camera() {
     session.replace_empty();
     session.objects[0].cells.insert((0, 0, 0), 4);
     session.yaw = 1.25;
-    let path = std::env::temp_dir().join("froxel-mcp-render.png");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("render.png");
     dispatch(
         &mut state,
         &mut session,
@@ -140,8 +140,8 @@ fn set_palette_motion_exports_texcoord_1() {
         serde_json::from_str(inspected["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(body["motion"]["4"]["kind"], "sway");
     assert_eq!(body["motion"]["4"]["amount"], 1.5);
-    let path = std::env::temp_dir().join("froxel-mcp-sway.glb");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("sway.glb");
     let exported = dispatch(
         &mut state,
         &mut session,
@@ -199,8 +199,8 @@ fn set_script_params_regenerate_and_export() {
     .unwrap();
     assert_eq!(built["result"]["isError"], false, "{built}");
     assert_eq!(session.objects[0].cells.len(), 3);
-    let path = std::env::temp_dir().join("froxel-mcp-script.glb");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("script.glb");
     let exported = dispatch(
         &mut state,
         &mut session,
@@ -439,8 +439,8 @@ fn add_object_round_trips_names_and_positions() {
     head.ok("set_voxel", json!({"x": 0, "y": 0, "z": 0, "palette": 1}));
     head.ok("add_object", json!({"name": "leg", "position": [3, 1, 0]}));
     head.ok("set_voxel", json!({"x": 0, "y": 0, "z": 0, "palette": 2}));
-    let path = std::env::temp_dir().join("froxel-mcp-objects.vox");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("objects.vox");
     head.ok("save_file", json!({"path": path.to_string_lossy()}));
     let bytes = std::fs::read(&path).unwrap();
     assert!(bytes.windows(4).any(|chunk| chunk == b"nTRN"));
@@ -475,8 +475,8 @@ fn worked_example_exports_a_glb_with_two_joints() {
     );
     head.ok("bind_object", json!({"index": 0, "bone": "root"}));
     head.ok("bind_object", json!({"index": 1, "bone": "leg"}));
-    let path = std::env::temp_dir().join("froxel-mcp-character.glb");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("character.glb");
     head.ok(
         "export_mesh",
         json!({"path": path.to_string_lossy(), "merge": true}),
@@ -504,8 +504,8 @@ fn open_file_replies_with_a_summary_unless_detail_is_full() {
         );
         head.ok("set_voxel", json!({"x": 0, "y": 0, "z": 0, "palette": 2}));
     }
-    let path = std::env::temp_dir().join("froxel-mcp-summary.vox");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("summary.vox");
     head.ok("save_file", json!({"path": path.to_string_lossy()}));
     let short = head.ok("open_file", json!({"path": path.to_string_lossy()}));
     assert_eq!(short["objectCount"], 25);
@@ -540,8 +540,8 @@ fn save_file_counts_the_scene_and_reopen_keeps_the_corner() {
         "fill_box",
         json!({"x0": 0, "y0": 0, "z0": 0, "x1": 0, "y1": 2, "z1": 0, "palette": 2}),
     );
-    let path = std::env::temp_dir().join("froxel-mcp-char.vox");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("char.vox");
     let saved = head.ok("save_file", json!({"path": path.to_string_lossy()}));
     assert_eq!(saved["voxels"], 4);
     assert_eq!(saved["objects"], 2);
@@ -592,8 +592,8 @@ fn set_pose_is_undoable_and_render_pose_does_not_stick() {
     head.session.objects[0].cells.insert((0, 0, 0), 4);
     head.session.yaw = 1.25;
     let yaw = head.session.yaw;
-    let path = std::env::temp_dir().join("froxel-pose-render.png");
-    let _ = std::fs::remove_file(&path);
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("pose-render.png");
     head.ok(
         "render",
         json!({
@@ -1040,7 +1040,8 @@ fn model_view_pixels_are_palette_entries_and_named_views_face_their_side() {
 fn model_view_refuses_a_view_with_yaw_and_a_bad_background() {
     let mut head = Headless::new();
     marked_block(&mut head);
-    let path = std::env::temp_dir().join("froxel-model-view-refused.png");
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("model-view-refused.png");
     let reply = head.call(
         "model_view",
         json!({"path": path, "view": "top", "yaw": 10.0}),
@@ -1881,7 +1882,8 @@ fn markers_save_export_and_follow_their_object() {
     );
     assert_eq!(moved["markers"][0]["object"], "shelf");
     // Saved and reopened.
-    let path = std::env::temp_dir().join("froxel-mcp-markers.vox");
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("markers.vox");
     head.ok("save_file", json!({"path": path.to_string_lossy()}));
     head.ok("open_file", json!({"path": path.to_string_lossy()}));
     // A load may move an object's local origin; the world stays.
@@ -1897,7 +1899,7 @@ fn markers_save_export_and_follow_their_object() {
     assert_eq!(placed(&reopened), placed(&moved));
     let _ = std::fs::remove_file(&path);
     // Exported as nodes with extras, and listed in the reply.
-    let glb = std::env::temp_dir().join("froxel-mcp-markers.glb");
+    let glb = scratch.path().join("markers.glb");
     let reply = head.ok("export_mesh", json!({"path": glb.to_string_lossy()}));
     let counted: u64 = reply["markers"]
         .as_object()
@@ -1962,8 +1964,9 @@ fn export_variants_writes_each_set_and_leaves_the_document() {
     head.ok("regenerate", json!({}));
     let before = head.session.active().cells.clone();
     let undo = head.session.can_undo();
-    let dir = std::env::temp_dir().join("froxel-mcp-variants");
-    let _ = std::fs::remove_dir_all(&dir);
+    // A folder of this test's own, kept until the end of the test.
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path().join("variants");
     let reply = head.ok(
         "export_variants",
         json!({"dir": dir.to_string_lossy(), "merge": true, "colorAtlas": true, "aoStrength": 0.5,
@@ -2053,7 +2056,6 @@ fn export_variants_writes_each_set_and_leaves_the_document() {
         json!({"dir": dir.to_string_lossy(), "variants": [{"params": {"width": 2}}]}),
     ));
     assert!(unknown.contains("unknown parameter"), "{unknown}");
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -2070,8 +2072,8 @@ fn a_manifests_params_pass_back_unchanged() {
     }
     head.ok("regenerate", json!({"object": 1}));
     head.ok("regenerate", json!({"object": 2}));
-    let dir = std::env::temp_dir().join("froxel-mcp-variants-roundtrip");
-    let _ = std::fs::remove_dir_all(&dir);
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path().join("variants");
     let first = head.ok(
         "export_variants",
         json!({"dir": dir.to_string_lossy(), "reply": "full", "variants": [
@@ -2121,7 +2123,6 @@ fn a_manifests_params_pass_back_unchanged() {
     let values = json!({"tint": manifest["variants"][0]["params"]["wall/tint"]});
     let set = head.ok("set_params", json!({"object": 1, "values": values}));
     assert_eq!(set["params"][0]["value"], json!([219, 168, 117]));
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -2760,7 +2761,8 @@ fn manual_negative_cells_and_markers_keep_world_origin_across_saves() {
     };
     let before = world(&head.session);
     let markers = placed(head.ok("list_markers", json!({})));
-    let path = std::env::temp_dir().join("froxel-manual-origin-roundtrip.vox");
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("manual-origin-roundtrip.vox");
     for _ in 0..3 {
         head.ok("save_file", json!({"path": path.to_string_lossy()}));
         head.ok("open_file", json!({"path": path.to_string_lossy()}));
@@ -2968,9 +2970,9 @@ fn a_failing_batch_item_is_named_and_leaves_the_document_as_it_was() {
 fn batch_refuses_what_cannot_run_before_anything_changes() {
     let mut head = Headless::new();
     let fill = json!({"tool": "fill_box", "arguments": {"x0": 0, "y0": 0, "z0": 0, "x1": 1, "y1": 1, "z1": 1, "palette": 2}});
-    let path = std::env::temp_dir().join("froxel-batch-refused.glb");
+    let scratch = tempfile::tempdir().unwrap();
+    let path = scratch.path().join("batch-refused.glb");
     let path = path.to_string_lossy().to_string();
-    let _ = std::fs::remove_file(&path);
     for (bad, expected) in [
         (
             json!({"tool": "export_mesh", "arguments": {"path": path}}),
@@ -3141,8 +3143,8 @@ fn off_centre_scripted_document() -> Headless {
 
 #[test]
 fn a_document_reopened_exports_the_frame_it_exported_before() {
-    let dir = std::env::temp_dir().join("froxel-mcp-frame-round-trip");
-    let _ = std::fs::remove_dir_all(&dir);
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path().join("frame");
     let mut head = off_centre_scripted_document();
     let first = exported_frame(&mut head, &dir.join("first.glb"));
     let vox = dir.join("saved.vox");
@@ -3163,13 +3165,12 @@ fn a_document_reopened_exports_the_frame_it_exported_before() {
     head.ok("save_file", json!({"path": vox.to_string_lossy()}));
     head.ok("open_file", json!({"path": vox.to_string_lossy()}));
     assert_eq!(exported_frame(&mut head, &dir.join("again.glb")), moved);
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
 fn an_exported_variant_reopens_in_the_frame_of_its_glb_and_manifest() {
-    let dir = std::env::temp_dir().join("froxel-mcp-frame-variants");
-    let _ = std::fs::remove_dir_all(&dir);
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path().join("variants");
     let mut head = off_centre_scripted_document();
     let reply = head.ok(
         "export_variants",
@@ -3196,14 +3197,12 @@ fn an_exported_variant_reopens_in_the_frame_of_its_glb_and_manifest() {
     let (bounds, markers) = exported_frame(&mut head, &dir.join("again.glb"));
     assert_eq!(bounds, written);
     assert_eq!(markers, entry["markers"]);
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
 fn a_froxel_file_older_than_the_origin_chunk_keeps_its_frame() {
-    let dir = std::env::temp_dir().join("froxel-mcp-frame-legacy");
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
     let mut head = off_centre_scripted_document();
     let first = exported_frame(&mut head, &dir.join("first.glb"));
     let legacy = dir.join("legacy.vox");
@@ -3227,14 +3226,12 @@ fn a_froxel_file_older_than_the_origin_chunk_keeps_its_frame() {
         json!({"path": dir.join("out/same.vox").to_string_lossy()}),
     );
     assert_eq!(exported_frame(&mut head, &dir.join("reopen.glb")), first);
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
 fn a_foreign_import_states_its_shift_and_keeps_it_through_a_save() {
-    let dir = std::env::temp_dir().join("froxel-mcp-frame-foreign");
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
     let mut head = Headless::new();
     head.ok(
         "fill_box",
@@ -3276,7 +3273,6 @@ fn a_foreign_import_states_its_shift_and_keeps_it_through_a_save() {
     object.translation.2 -= offset[2];
     let (restored, _) = exported_frame(&mut head, &dir.join("c.glb"));
     assert_eq!(restored["min"], json!([10.0, 5.0, -14.0]));
-    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

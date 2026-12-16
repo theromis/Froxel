@@ -59,7 +59,9 @@ to run over the edit until it is baked (keeping the edit) or removed
 ## Files, scripts and tools
 
 The stack is saved in the `.vox` (the `MVMD` chunk) with its source, so it
-survives saving, reopening and crash recovery. MagicaVoxel and other readers
+survives saving, reopening and crash recovery. An object whose result is
+empty (a lone voxel under Bevel) is still written, as an empty model in its
+box, so its stack and source come back; no voxel is added for it. MagicaVoxel and other readers
 skip the chunk and see the result voxels, and mesh export writes the result.
 A file whose voxels no longer match its stack (edited elsewhere) opens with
 the stack waiting, as after a hand edit.

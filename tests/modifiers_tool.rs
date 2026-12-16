@@ -591,3 +591,189 @@ fn noise_gives_the_same_voxels_after_reopening() {
         }
     }
 }
+
+/// The index of the one object named `name`; a second one fails the test,
+/// so a stack found under it is that object's own.
+fn only(doc: &Session, name: &str) -> usize {
+    let hits: Vec<usize> = (0..doc.objects.len())
+        .filter(|&i| doc.objects[i].name == name)
+        .collect();
+    assert_eq!(hits.len(), 1, "objects named `{name}`: {hits:?}");
+    hits[0]
+}
+
+/// The world cells of an object's modifier source.
+fn source_world(doc: &Session, i: usize) -> Vec<((i32, i32, i32), u8)> {
+    let t = doc.objects[i].translation;
+    let stack = doc.objects[i].modifiers.as_ref().expect("a stack");
+    let mut list: Vec<_> = stack
+        .source
+        .iter()
+        .map(|(c, s)| ((c.0 + t.0, c.1 + t.1, c.2 + t.2), *s))
+        .collect();
+    list.sort();
+    list
+}
+
+fn fill_one(doc: &mut Session, at: [i32; 3], slot: u8) {
+    let fill = crate::ops::by_tool("fill_box").unwrap().method;
+    let cell = json!({"min": at, "max": at, "palette": slot, "space": "world"});
+    apply(doc, fill, &cell).unwrap();
+}
+
+fn bevel(doc: &mut Session, object: usize, enabled: bool) -> Value {
+    apply(
+        doc,
+        "modifiers.set",
+        &json!({"object": object, "modifiers": [{"type": "bevel", "size": 1, "enabled": enabled}]}),
+    )
+    .unwrap()
+}
+
+/// `KeepSource`: one voxel at world (4, 0, 0) of slot 2 under an enabled
+/// Bevel of size 1, which leaves no voxel. `at` is where it is added.
+fn add_keep_source(doc: &mut Session, at: [i32; 3]) {
+    apply(
+        doc,
+        "object.add",
+        &json!({"name": "KeepSource", "position": at}),
+    )
+    .unwrap();
+    let i = only(doc, "KeepSource");
+    doc.selected = i;
+    fill_one(doc, [4, 0, 0], 2);
+    assert_eq!(world(doc, i), vec![((4, 0, 0), 2)]);
+    let set = bevel(doc, i, true);
+    assert_eq!(
+        (set["sourceVoxels"].clone(), set["voxels"].clone()),
+        (json!(1), json!(0))
+    );
+    assert!(doc.objects[i].cells.is_empty());
+}
+
+/// After a reopen, `KeepSource` still has its Bevel and its one source
+/// voxel, shows nothing, and gives the voxel back when Bevel is off.
+fn check_keep_source(doc: &Session, what: &str) {
+    let mut doc = reload(doc);
+    assert!(
+        doc.load_warnings.is_empty(),
+        "{what}: {:?}",
+        doc.load_warnings
+    );
+    let i = only(&doc, "KeepSource");
+    let got = apply(&mut doc, "modifiers.get", &json!({"object": i})).unwrap();
+    let list = &got["modifiers"]["modifiers"];
+    assert_eq!(list.as_array().map(Vec::len), Some(1), "{what}: {got}");
+    assert_eq!(
+        (list[0]["type"].clone(), list[0]["size"].clone()),
+        (json!("bevel"), json!(1)),
+        "{what}"
+    );
+    assert_ne!(list[0]["enabled"], json!(false), "{what}");
+    assert_eq!(
+        (got["sourceVoxels"].clone(), got["voxels"].clone()),
+        (json!(1), json!(0)),
+        "{what}"
+    );
+    assert_eq!(got["edited"], json!(false), "{what}");
+    assert_eq!(source_world(&doc, i), vec![((4, 0, 0), 2)], "{what}");
+    assert!(
+        doc.objects[i].cells.is_empty(),
+        "{what}: no voxel is invented"
+    );
+    bevel(&mut doc, i, false);
+    assert_eq!(world(&doc, i), vec![((4, 0, 0), 2)], "{what}");
+}
+
+fn first_object() -> Session {
+    let mut doc = Session::new();
+    doc.replace_empty();
+    fill_one(&mut doc, [0, 0, 0], 3);
+    fill_one(&mut doc, [1, 1, 0], 3);
+    doc.objects[0].name = "First".into();
+    doc
+}
+
+/// A stack whose result is empty keeps its object, source, and transform
+/// through saves: in a fresh scene, in a loaded graph, and on a second
+/// save after reopening (the data-loss bug of docs/claude-save-review.md).
+#[test]
+fn a_stack_with_an_empty_result_survives_saving() {
+    for (what, reopen_first, at) in [
+        ("fresh scene", false, [0, 0, 0]),
+        ("fresh scene, moved", false, [7, -3, 2]),
+        ("loaded graph", true, [0, 0, 0]),
+        ("loaded graph, moved", true, [-5, 9, 1]),
+    ] {
+        let mut doc = first_object();
+        if reopen_first {
+            doc = reload(&doc);
+        }
+        let first_world = world(&doc, 0);
+        add_keep_source(&mut doc, at);
+        check_keep_source(&doc, what);
+
+        // The neighbour and the names survive, and a second save of the
+        // reopened document keeps all of it.
+        let once = reload(&doc);
+        assert_eq!(world(&once, only(&once, "First")), first_world, "{what}");
+        assert_eq!(
+            once.objects
+                .iter()
+                .map(|o| o.name.as_str())
+                .collect::<Vec<_>>(),
+            ["First", "KeepSource"],
+            "{what}"
+        );
+        let twice = reload(&once);
+        assert_eq!(
+            once.round_trip_differences(&twice),
+            Vec::<String>::new(),
+            "{what}"
+        );
+        check_keep_source(&once, &format!("{what}, second save"));
+    }
+}
+
+/// The only object of a document, its result empty, is still saved.
+#[test]
+fn a_sole_object_with_an_empty_result_survives_saving() {
+    let mut doc = Session::new();
+    doc.replace_empty();
+    doc.objects[0].name = "KeepSource".into();
+    fill_one(&mut doc, [4, 0, 0], 2);
+    bevel(&mut doc, 0, true);
+    assert!(doc.objects[0].cells.is_empty());
+    check_keep_source(&doc, "sole object");
+    check_keep_source(&reload(&doc), "sole object, second save");
+}
+
+/// An object with a box of its own keeps the box with an empty result, and
+/// ordinary empty objects are still left out of a save.
+#[test]
+fn an_empty_result_keeps_its_box_and_blank_objects_stay_out() {
+    let mut doc = first_object();
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"name": "Boxed", "position": [3, 3, 0], "size": [5, 4, 3]}),
+    )
+    .unwrap();
+    let i = only(&doc, "Boxed");
+    doc.selected = i;
+    fill_one(&mut doc, [5, 4, 1], 2);
+    bevel(&mut doc, i, true);
+    let want = source_world(&doc, i);
+    assert_eq!(want.len(), 1);
+    let once = reload(&doc);
+    for (what, again) in [("boxed", reload(&doc)), ("boxed, loaded", reload(&once))] {
+        let j = only(&again, "Boxed");
+        assert_eq!(source_world(&again, j), want, "{what}");
+        assert_eq!(again.objects[j].dims, (5, 4, 3), "{what}");
+        assert!(again.objects[j].cells.is_empty(), "{what}");
+    }
+
+    let mut doc = first_object();
+    apply(&mut doc, "object.add", &json!({"name": "Blank"})).unwrap();
+    assert_eq!(reload(&doc).objects.len(), 1);
+}

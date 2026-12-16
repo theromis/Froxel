@@ -8,9 +8,10 @@
 //! to neither, with a warning, since either could be the owner.
 //!
 //! Version 1 record, after version and object count: its name, whether
-//! it has cells and their local minimum (XYZI rebases local cells to the
+//! it has a local minimum and that minimum (XYZI rebases local cells to the
 //! SIZE corner, so reopening shifts the source and planes by the same
-//! amount), whether the stack is on, the source cell count and cells
+//! amount; an object whose result is empty is written as its empty box and
+//! records the box's minimum), whether the stack is on, the source cell count and cells
 //! (x, y, z as i32, slot), and the modifiers: kind (0 mirror, 1 recolor,
 //! 2 array, 3 bevel, 4 noise, 5 smooth), enabled, then for a mirror its
 //! axis, whether it has a plane and the plane (i32); for a recolor its from
@@ -28,14 +29,22 @@ const MAX_OBJECTS: usize = 65_536;
 /// The chunk for `objects`, each with the transform node it was written as
 /// (`trns`, `None` for an object the file leaves out).
 /// Refused when a stack holds more than the reader takes, so a save never
-/// writes a file that will not open.
+/// writes a file that will not open, and when an object with a stack was
+/// not written as a transform node: its stack and source would be lost.
 pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<Vec<u8>>, String> {
-    let kept: Vec<(&Volume, i32)> = objects
-        .iter()
-        .zip(trns)
-        .filter(|(object, _)| object.modifiers.is_some())
-        .filter_map(|(object, trn)| Some((object, (*trn)?)))
-        .collect();
+    let mut kept: Vec<(&Volume, i32)> = Vec::new();
+    for (index, object) in objects.iter().enumerate() {
+        if object.modifiers.is_none() {
+            continue;
+        }
+        let Some(trn) = trns.get(index).copied().flatten() else {
+            return Err(format!(
+                "`{}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.",
+                object.name
+            ));
+        };
+        kept.push((object, trn));
+    }
     if kept.is_empty() {
         return Ok(None);
     }
@@ -69,8 +78,13 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
         body.extend_from_slice(&trn.to_le_bytes());
         push_u32(&mut body, object.name.len() as u32);
         body.extend_from_slice(object.name.as_bytes());
-        match occupied_bounds(&object.cells) {
-            Some((min, _)) => {
+        // An object with an empty result is written as its empty box: the
+        // box's minimum is what reopening rebases.
+        let local_min = occupied_bounds(&object.cells)
+            .map(|(min, _)| min)
+            .or_else(|| model_box(object).map(|(min, _)| min));
+        match local_min {
+            Some(min) => {
                 body.push(1);
                 for v in [min.0, min.1, min.2] {
                     body.extend_from_slice(&v.to_le_bytes());
@@ -329,11 +343,36 @@ pub(super) fn install(
             ));
             continue;
         }
-        let now = occupied_bounds(&object.cells).map(|(min, _)| min);
+        // An empty result was written as its box, which reopens with the
+        // box's minimum where the saved one was.
+        let now = occupied_bounds(&object.cells)
+            .map(|(min, _)| min)
+            .or(Some(object.box_min));
         let mut stack = entry.stack;
         if let (Some(saved), Some(now)) = (entry.local_min, now) {
             stack.shift([now.0 - saved.0, now.1 - saved.1, now.2 - saved.2]);
         }
         object.modifiers = Some(stack);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::remote::apply;
+    use crate::state::Session;
+    use serde_json::json;
+
+    /// A stack whose object has no transform node in the file stops the
+    /// save rather than leaving the stack out of it.
+    #[test]
+    fn a_stack_without_a_transform_node_stops_the_save() {
+        let mut doc = Session::new();
+        doc.objects[0].name = "Wing".into();
+        doc.objects[0].cells = [((0, 0, 0), 1)].into_iter().collect();
+        let stack = json!({"modifiers": [{"type": "mirror", "axis": "x"}]});
+        apply(&mut doc, "modifiers.set", &stack).unwrap();
+        let error = super::encode(&doc.objects, &[None]).unwrap_err();
+        assert!(error.contains("`Wing`"), "{error}");
+        assert!(super::encode(&doc.objects, &[Some(2)]).unwrap().is_some());
     }
 }

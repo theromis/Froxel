@@ -25,8 +25,10 @@ a store submission, a release or a push.
 - [x] Autosave and recovery, safer writes and incremental Undo.
 - [x] Built-in Model Library with search, rotating previews, personal
   copies, desktop catalogs and undoable static insertion.
-- [x] Offline JSON and YAML recipe import, layer toggles and export.
-  See [the catalog guide](asset-library.md) and [Alpine](recipes/Alpine.froxel.yaml).
+- [x] Offline JSON recipe import, layer toggles and export. Recipes are
+  JSON only; a YAML recipe is refused with a note to save it as JSON.
+  See [the catalog guide](asset-library.md) and
+  [Alpine](../examples/library/Alpine.froxel.json).
 - [x] Parametric Lily Pad and Hollow Log starters. Open a copy to use
   the existing Script controls and Regenerate. Add current saves a snapshot.
 - [x] Check current reports empty visible objects and disconnected parts
@@ -145,7 +147,8 @@ tools/asset_library.py consistent where they measure the same property.
   writes the same sheet. Tests: tests/sprites.rs, tests/sprite_studio.rs;
   guide: [sprites](sprites.md).
 - [x] PNG sheets and frame metadata (2026-12-15). `Sheet::write` writes the
-  PNG and optional JSON or YAML through temporary files with rollback. tests/sprites_godot.py
+  PNG and its metadata, JSON or none (`metadataFormat`), through
+  temporary files with rollback. tests/sprites_godot.py
   imports a rigged sheet (rest row and an 8 fps clip, 4 directions) into a
   headless Godot project and checks the imported texture's size and alpha,
   Sprite2D grid order against the metadata, the documented pivot offset,
@@ -203,8 +206,8 @@ tools/asset_library.py consistent where they measure the same property.
 
 ## Verification
 
-Run from the Froxel repository. The Python suite needs Pillow and PyYAML
-for full coverage and Node for the catalog export round trip.
+Run from the Froxel repository. The Python suite needs Pillow for full
+coverage and Node for the catalog export round trip.
 
 ```sh
 cargo fmt --check

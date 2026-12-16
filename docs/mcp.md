@@ -326,7 +326,11 @@ Every tool that writes a file (`save_file`, `render`, `model_view`,
 `export_variants`, `bake_scene`, and the screenshots) creates the missing folders of its
 path before writing, so a save into a fresh folder does not fail.
 
-`save_file` writes every non-empty object. A new object is a normal model:
+`save_file` writes every non-empty object, and every object with a modifier
+stack even when its result is empty: that object is an empty model in its
+box, so its stack and source reopen with it (no voxel is added). A save
+that could not keep a stack stops with an error and leaves the old file.
+A new object is a normal model:
 its own `SIZE`/`XYZI`, an `nTRN`/`nSHP` pair under the scene group, `_name`
 on the transform, and the model centre in that transform, so MagicaVoxel
 opens the parts in place. The reply is `path`, `voxels` (solid cells in the
@@ -348,7 +352,7 @@ tracer. A file with no scene graph still loads its first model.
 |---|---|---|
 | `new_document` | — | Empty document, default palette, cleared path and undo stack |
 | `open_file` | `path` | Open a `.vox`, replacing the session. The reply is short: `path`, `objectCount`, `voxels`, `bounds`, `activeObject`, `canUndo`, `canRedo`, `bones` (a count), `paletteSlots` (used slots), `motionSlots`, the first 20 `objectNames`, `moreObjects`, and `warnings` (what the file left out, such as an `MVRG`, `MVAN`, `MVSC`, or `MVMK` chunk from a newer Froxel, which is skipped so the voxels still open and is dropped by a save), plus `sceneShift` and `sceneShiftNote` when world positions differ from the file's (see Saved scene coordinates). `detail` `full` replies with the `inspect_document` result instead (optional `fullPalette`) |
-| `save_file` | — | Write every non-empty object. `path` overwrites the open file when omitted; its folder is created. Replies with `voxels` and `objects` |
+| `save_file` | — | Write every non-empty object, and every object with a modifier stack (an empty result too). `path` overwrites the open file when omitted; its folder is created. Replies with `voxels` and `objects` |
 | `inspect_document` | — | Path, counts, world bounds, objects (name, world position, and any `skin` with its `bricks`), the used palette slots, and the slots with motion. `fullPalette` lists all 256 slots |
 | `get_voxel` | `x`, `y`, `z` | Palette index of one **local** cell of the active object. `0` is empty |
 | `batch` | `operations` | Apply a list of editing tools in order as one undo step. Stops at the first error, names the item, and leaves the document as it was. Replies with `items`, `changed`, `voxels`, and each item's result in short form. Tools that write files are refused. See [Batch](#batch) |

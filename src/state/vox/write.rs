@@ -315,11 +315,37 @@ pub(crate) fn save_graph(
     Ok(wrap_vox(children))
 }
 
+/// The box an object is written in: its resolved box, or, for an object
+/// with no cells and no box that holds a modifier stack, one cell at its
+/// local origin. The stack's source lives in the object's local frame, so
+/// the object reaches the file even when its result is empty; only `SIZE`
+/// marks that box, and no voxel is invented for it.
+pub(crate) fn model_box(object: &Volume) -> Option<(Cell, [i32; 3])> {
+    resolved_box(object).or_else(|| object.modifiers.is_some().then_some(((0, 0, 0), [1, 1, 1])))
+}
+
+/// Whether a save writes `object` as a model of its own: it has voxels, or
+/// it holds a modifier stack (whose result may be empty).
+pub(crate) fn writes_model(object: &Volume) -> bool {
+    object.modifiers.is_some() || object.cells.values().any(|slot| *slot != 0)
+}
+
 pub(crate) fn pack_model(object: &Volume) -> Result<Option<(StoredModel, bool)>, String> {
     let empty = object.cells.values().all(|slot| *slot == 0);
     if empty {
         if object.file.is_none() {
-            return Ok(None);
+            // A new object with an empty result is written only for its
+            // stack: an empty model in its box.
+            let Some((_, dims)) = model_box(object).filter(|_| writes_model(object)) else {
+                return Ok(None);
+            };
+            return Ok(Some((
+                StoredModel {
+                    dims,
+                    voxels: Vec::new(),
+                },
+                false,
+            )));
         }
         let dims = if object.model_dims != (0, 0, 0) {
             [
@@ -376,7 +402,7 @@ pub(crate) fn editor_center(object: &Volume, keep_rotation: bool) -> Option<[i32
     if keep_rotation {
         return Some([object.pivot.0, object.pivot.1, object.pivot.2]);
     }
-    let (min, dims) = resolved_box(object)?;
+    let (min, dims) = model_box(object)?;
     let half = [dims[0] / 2, dims[1] / 2, dims[2] / 2];
     Some([
         object.translation.0 + min.0 + half[0],
@@ -668,7 +694,8 @@ pub(crate) fn layer_body(layer: &VoxLayer) -> Vec<u8> {
     body
 }
 
-/// Every non-empty object, each as its own model. Local cells are shifted
+/// Every non-empty object, and every object with a modifier stack even when
+/// its result is empty, each as its own model. Local cells are shifted
 /// so the SIZE box origin is zero. That box keeps an empty margin when the
 /// editor grew the object. The leaf translation is the model centre
 /// (`SIZE / 2`, integer division), which is what MagicaVoxel stores in
@@ -701,7 +728,7 @@ pub(crate) fn save_scene(
             .filter(|(_, index)| **index != 0)
             .map(|(cell, index)| (cell.0, cell.1, cell.2, *index))
             .collect();
-        if voxels.is_empty() {
+        if !writes_model(object) {
             continue;
         }
         if let Some(file_voxels) = unbake_model(object) {
@@ -723,7 +750,7 @@ pub(crate) fn save_scene(
             });
             continue;
         }
-        let Some((min, dims)) = resolved_box(object) else {
+        let Some((min, dims)) = model_box(object) else {
             continue;
         };
         if dims[0] > 256 || dims[1] > 256 || dims[2] > 256 {

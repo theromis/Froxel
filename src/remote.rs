@@ -385,10 +385,14 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                 .iter()
                 .map(|object| object.cells.values().filter(|slot| **slot != 0).count())
                 .sum();
+            // Models written: an object with a modifier stack is one even
+            // when its result is empty.
             let objects = session
                 .objects
                 .iter()
-                .filter(|object| object.cells.values().any(|slot| *slot != 0))
+                .filter(|object| {
+                    object.modifiers.is_some() || object.cells.values().any(|slot| *slot != 0)
+                })
                 .count();
             Ok(json!({"path": path, "voxels": voxels, "objects": objects}))
         }

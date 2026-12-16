@@ -763,7 +763,7 @@ impl Session {
         let saved = self
             .objects
             .iter()
-            .filter(|object| !object.cells.is_empty())
+            .filter(|object| !object.cells.is_empty() || object.modifiers.is_some())
             .count();
         let bytes = match self.vox_bytes() {
             Ok(bytes) => bytes,

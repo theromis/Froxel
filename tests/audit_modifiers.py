@@ -54,6 +54,25 @@ class ModifierAudit(unittest.TestCase):
         self.assertEqual(objects[1]["sourceVoxels"], before["sourceVoxels"])
         self.assertFalse(objects[1]["edited"])
 
+    def test_empty_result_keeps_its_stack(self):
+        # One voxel under Bevel 1 leaves no voxel; the save must keep the
+        # object, its stack, and its source (docs/claude-save-review.md).
+        self.call("fill_box", {"min": [4, 0, 0], "max": [4, 0, 0], "palette": 2}, dest="lone")
+        bevel = {"type": "bevel", "size": 1}
+        made = self.call("set_modifiers", {"modifiers": [bevel]}, "lone", "kept")
+        self.assertEqual((made["sourceVoxels"], made["voxels"]), (1, 0))
+        for name in ["kept", "again"]:
+            state = self.call("get_modifiers", {}, name)
+            self.assertEqual((state["sourceVoxels"], state["voxels"]), (1, 0), name)
+            self.assertEqual([m["type"] for m in state["modifiers"]["modifiers"]], ["bevel"])
+            self.assertFalse(state["edited"])
+            if name == "kept":
+                # A second save of the reopened file keeps it too.
+                self.call("set_modifiers", {"modifiers": [bevel]}, "kept", "again")
+        off = dict(bevel, enabled=False)
+        back = self.call("set_modifiers", {"modifiers": [off]}, "again", "off")
+        self.assertEqual(back["voxels"], 1)
+
     def test_stack_limit(self):
         layer = {"type": "recolor", "from": 1, "to": 2, "enabled": False}
         for count in [256, 257]:

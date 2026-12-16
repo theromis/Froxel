@@ -7,8 +7,7 @@ when the state below changes.
 
 ## Where things stand
 
-- `main` and `origin/main` are at `f21ee83`. The working tree is clean and
-  there is no stash.
+- The modifier save fix is local on `main`, based on `e01cdba`.
 - The [editor roadmap](editor-roadmap.md) and the
   [2026-12-15 audit](audit-2026-12-15.md) have no unchecked item. A new
   task starts from the user's request, not from a list.
@@ -16,7 +15,7 @@ when the state below changes.
   under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md); nothing has been
   released since 0.6.0. A release follows the Releases section of CLAUDE.md
   and [releasing.md](releasing.md), and only when the user asks for one.
-- `cargo test --offline --bin froxel` passes 992 tests (5 ignored).
+- `cargo test --offline --bin froxel` passes 997 tests (5 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 and the iPhone run builds of `f21ee83`, checked by hand.
@@ -38,6 +37,52 @@ when the state below changes.
 
 Newest first. Each commit message says why; the docs named hold the
 details.
+
+### Modifier sources kept on save (2026-12-15, docs/claude-save-review.md)
+
+- **Bug (release blocker).** An object whose modifier stack left no voxel
+  (one voxel under Bevel 1) was not written: `save_scene` skipped objects
+  without voxels, `pack_model` skipped new empty objects, and
+  `modifiers::encode` silently dropped a stack without a transform id. The
+  stack and its source were lost on save and in recovery copies; a sole
+  such object made the save fail with "cannot save an empty grid".
+- **Fix.** `write::writes_model` (voxels or a stack) decides which objects
+  become models; `write::model_box` gives an empty object with a stack its
+  resolved box, or one cell at its local origin. The model is empty (no
+  dummy voxel), its transform is the box centre, so name, place, and box
+  size survive. `MVMD` records the box minimum as the local minimum of an
+  empty object, and `install` rebases the source against the loaded box
+  minimum. `encode` now refuses a stack whose object has no transform node,
+  so such a save fails before the old file is replaced. Ordinary empty
+  objects are still left out.
+- **Tests.** `tests/modifiers_tool.rs`:
+  `a_stack_with_an_empty_result_survives_saving` (fresh scene and loaded
+  graph, moved or not, second save), `a_sole_object_with_an_empty_result_survives_saving`,
+  `an_empty_result_keeps_its_box_and_blank_objects_stay_out`;
+  `src/state/recovery.rs` `recovery_keeps_a_stack_with_an_empty_result`
+  (the real writer and reader); `src/state/vox/modifiers.rs`
+  `a_stack_without_a_transform_node_stops_the_save`;
+  `tests/audit_modifiers.py` `test_empty_result_keeps_its_stack` (CLI).
+  `tests/stateful.rs` now drops only objects with no voxels *and* no stack
+  before comparing a reopened document, so a lost stack fails it.
+- `tests/mcp.rs` writes into a `tempfile::tempdir()` per test instead of
+  fixed names under the temp folder (`froxel-mcp-variants`,
+  `froxel-mcp-variants-roundtrip`, `froxel-mcp-frame-*`, and the fixed
+  single-file paths), so parallel runs of the test binary do not collide.
+  Other test files (`tests/edit.rs`, `export.rs`, `script.rs`, `state.rs`,
+  `skin.rs`, `strand_tools.rs`, `trace.rs`, `face_uv.rs`, `remote.rs`) still
+  use fixed temp file names.
+- Docs: the roadmap's recipe line links the real
+  `examples/library/Alpine.froxel.json`, sprite metadata is JSON or none,
+  PyYAML is gone from its verification setup; `CHANGELOG.md` Unreleased no
+  longer promises YAML recipes or metadata.
+- Verified after fixing a test assertion that required Debug on Stack.
+  997 Rust tests passed, 5 ignored. Two concurrent MCP test runs passed
+  82 tests each. The release build passed all four modifier audits and
+  seven asset library tests. An independent MCP check saved and reopened
+  both fresh and loaded scenes twice. Disabling Bevel restored the voxel
+  at world (4, 0, 0) with palette slot 2 in both. This check did not
+  cover rotation metadata for newly created empty models.
 
 ### Editing speed on phones (2026-12-15)
 

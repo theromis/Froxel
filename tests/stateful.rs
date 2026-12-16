@@ -281,16 +281,18 @@ fn run(steps: &[Step]) -> Result<(), String> {
                 at += 1;
             }
             Step::Reopen => {
-                // A save writes every non-empty object (docs/mcp.md).
+                // A save writes every non-empty object and every object
+                // with a modifier stack, whose result may be empty
+                // (docs/mcp.md); only a blank object may be left out.
                 let mut before = content(&mut doc);
-                before.retain(|o| !o.0.contains("\"cells\":[]"));
+                before.retain(|o| !blank(&o.0));
                 if let Err(error) = doc.vox_bytes() {
                     // Only a document with nothing to write is refused, as
                     // a new one is; loaded objects keep their empty models.
                     let empty = doc
                         .objects
                         .iter()
-                        .all(|o| o.cells.is_empty() && o.file.is_none());
+                        .all(|o| o.cells.is_empty() && o.file.is_none() && o.modifiers.is_none());
                     if !empty || !error.contains("empty") {
                         return Err(fail(format!("the save failed: {error}")));
                     }
@@ -301,7 +303,7 @@ fn run(steps: &[Step]) -> Result<(), String> {
                 let order = |d: &Session| {
                     d.objects
                         .iter()
-                        .filter(|o| !o.cells.is_empty())
+                        .filter(|o| !o.cells.is_empty() || o.modifiers.is_some())
                         .map(|o| o.name.clone())
                         .collect::<Vec<_>>()
                 };
@@ -318,7 +320,7 @@ fn run(steps: &[Step]) -> Result<(), String> {
                 let text = |c: &Content| {
                     c.iter()
                         .map(|o| o.0.clone())
-                        .filter(|o| !o.contains("\"cells\":[]"))
+                        .filter(|o| !blank(o))
                         .collect::<Vec<_>>()
                 };
                 if text(&before) != text(&after) {
@@ -380,6 +382,13 @@ fn run(steps: &[Step]) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// An object a save may leave out: no voxels and no modifier stack (the
+/// content of [`content`], whose `sourceVoxels` is null without a stack).
+/// An empty object with a stack is not blank: losing it loses its source.
+fn blank(text: &str) -> bool {
+    text.contains("\"cells\":[]") && text.contains("\"sourceVoxels\":null")
 }
 
 fn first_difference(want: &[String], got: &[String]) -> String {

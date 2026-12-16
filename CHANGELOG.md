@@ -6,7 +6,7 @@
 
 - `FROXEL_FRAME_STATS=1` (on Android `adb shell setprop debug.froxel.frame_stats 1`) writes the window's frame times, peak memory, and the code that asked for the frames to the log every 240 frames, to measure the editor on a phone (docs/editor-benchmark.md).
 - The editor window is translated into 22 languages (Bulgarian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Indonesian, Italian, Norwegian Bokmål, Polish, Portuguese (Brazil), Romanian, Russian, Slovak, Spanish, Swedish, Turkish, Ukrainian, Vietnamese). It follows the system language; the Language menu (the application menu on macOS, File elsewhere) or `FROXEL_LANG` picks another. MCP, the command line, and Rhai stay English (docs/localization.md).
-- Read JSON and YAML recipes in the offline library builder and save edited layers in either format.
+- Read JSON recipes in the offline library builder and save edited layers as JSON.
 - Open Lily Pad and Hollow Log as editable Rhai templates in the Model Library.
 - Preview Lily Pad and Hollow Log variations in the Model Library: change their parameters, reset them, then open or insert the result.
 - Draw a random seed, save a variation to My models as a reusable template, mark favorites, and filter the Model Library by favorites or parametric models.
@@ -16,7 +16,7 @@
 - The model check finds enclosed cavities (small pockets apart from hollow interiors), tells separate details from stray voxels, and compares mirror symmetry on a chosen axis.
 - Repair model check findings from the Inspector: remove stray voxels, keep the largest part, or fill pockets, each previewed with its cell count before it is applied as one undo step.
 - A modifier stack in the Inspector mirrors and recolors an object non-destructively: reorder, turn off, bake, or remove it to get the source back (docs/modifiers.md).
-- Modifier stacks are saved in the `.vox` (`MVMD`) and recovery copies, follow script regeneration (the run's cells are the new source), and have MCP and Rhai tools: `set_modifiers`, `clear_modifiers`, `get_modifiers`, usable as JSON and YAML recipe layers.
+- Modifier stacks are saved in the `.vox` (`MVMD`) and recovery copies, follow script regeneration (the run's cells are the new source), and have MCP and Rhai tools: `set_modifiers`, `clear_modifiers`, `get_modifiers`, usable as JSON recipe layers.
 - Array, Bevel, Noise and Smooth modifiers join Mirror and Recolor in the modifier stack, the `.vox`, MCP and Rhai.
 - Sprite Studio (File > Sprite Studio): sprite sheets in 4, 8 or 16 directions of the current pose, the rest pose and animation clips, with a fixed scale and pivot, light, transparency, frame size and padding, a live preview, cancellation, and PNG plus Aseprite-style JSON export. MCP `export_sprites` and `froxel run export_sprites` write the same sheet.
 
@@ -33,7 +33,7 @@
 - The window evaluates a modifier stack change on a worker thread, with progress and **Cancel**, so a large stack no longer freezes the editor (64 overlapping Array copies of a 2M-voxel model held it about 5.5 s).
 - Froxel writes JSON only. `export_sprites` and the Sprite Studio drop the YAML metadata format (`metadataFormat` is `json` or `none`; `yaml` is refused), and the asset library builder drops **Save YAML** and YAML recipes: a `.froxel.yaml` or `.yml` recipe is refused with a note to save it as JSON, and PyYAML is no longer needed.
 - A refused modifier stack names the modifier and its place in the stack; a Bevel, Noise, or Smooth over too large a box says to move it before Array and Mirror. The Bake and Remove stack tooltips say what each drops and that Undo brings it back.
-- Sprite Studio and `export_sprites` write the frame metadata as `name.sprites.json` by default, so it no longer overwrites a recipe named like the sheet. `metadataFormat` (Metadata in the studio) picks YAML (`name.sprites.yaml`) or no metadata. The offline catalogue keeps its `sprites.json` name.
+- Sprite Studio and `export_sprites` write the frame metadata as `name.sprites.json` by default, so it no longer overwrites a recipe named like the sheet. `metadataFormat` (Metadata in the studio) picks JSON or no metadata (`none`). The offline catalogue keeps its `sprites.json` name.
 - A sprite export stages both files and puts the old metadata back if writing the PNG fails.
 - Edits in large models redraw faster: the viewport rehashes and rebuilds only the chunks an edit changed, not their neighbours (a one-cell edit in a 2M-cell model went from 55 ms to 2.6 ms per frame).
 - The offline library builder draws its sprite sheets with `export_sprites`, so they share the Sprite Studio's fixed scale and pivot and its Aseprite-style `sprites.json`.
@@ -41,6 +41,7 @@
 
 ### Fixed
 
+- An object whose modifier stack left no voxel (a lone voxel under Bevel, for example) was dropped from the saved `.vox` and the recovery copy, and its stack and source with it. Such an object is now written as an empty model in its box, without an added voxel, and reopens with its stack, source, place, and name; a save that could not keep a stack stops before replacing the old file.
 - `froxel mcp --connect 7979` passed the argument check and then reported the window as not answering, since the probe needs a full address. A bare port now means `127.0.0.1:PORT`.
 - The library's favourite star drew as an empty box: the bundled fonts have no ☆ or ★. It is Phosphor's star now, highlighted on a favourite.
 - iPhone: the library, the Sprite Studio, and the recovery list began under the notch, so "Back to editor" sat behind it, above the clock. On a phone these full-screen pages now keep to the safe area.
