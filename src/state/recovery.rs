@@ -9,6 +9,11 @@ use std::time::{Duration, Instant, SystemTime};
 use tempfile::NamedTempFile;
 
 const INTERVAL: Duration = Duration::from_secs(45);
+/// A copy starts once the user has not pressed or typed for this long, or
+/// at the latest one more interval after it was due: an edit while the
+/// writer still shares a map copies the whole map (135 ms for 2M cells on a
+/// moto g6).
+const QUIET: Duration = Duration::from_secs(1);
 /// Copies an editor keeps: only its newest (the user, 2026-12-15).
 const KEEP: usize = 1;
 
@@ -137,6 +142,8 @@ pub(crate) struct Recovery {
     owned: Vec<CopyFile>,
     epoch: u64,
     due: Instant,
+    /// The last press or key, for [`QUIET`].
+    touched: Option<Instant>,
     writer: Option<JoinHandle<Result<Option<NamedTempFile>, String>>>,
     error: Option<String>,
     confirm_delete: Option<usize>,
@@ -161,6 +168,7 @@ impl Recovery {
             owned: Vec::new(),
             epoch: session.saved_epoch,
             due: Instant::now() + INTERVAL,
+            touched: None,
             writer: None,
             error: None,
             confirm_delete: None,
@@ -184,7 +192,7 @@ impl Recovery {
         if self.land(session, false)? {
             return Ok(());
         }
-        if Instant::now() < self.due {
+        if Instant::now() < self.wake() {
             return Ok(());
         }
         self.due = Instant::now() + INTERVAL;
@@ -197,12 +205,18 @@ impl Recovery {
             .owned
             .last()
             .and_then(|copy| copy.file.try_clone().ok());
-        let snap = session.snapshot();
+        let mut snap = session.snapshot();
         let markers = session.encode_markers();
         self.writer = Some(
             std::thread::Builder::new()
                 .name("recovery".into())
                 .spawn(move || {
+                    // Copy the maps and let go of the shared ones before
+                    // writing: an edit meanwhile then writes in place. The
+                    // copy takes about a tenth of the write.
+                    for object in &mut snap.objects {
+                        object.cells = (*object.cells).clone().into();
+                    }
                     let bytes = vox::save_document(
                         &snap.objects,
                         &snap.palette,
@@ -259,6 +273,8 @@ impl Recovery {
         }
         self.land(session, true)?;
         self.due = Instant::now();
+        // Going to the background: no edit can follow.
+        self.touched = None;
         self.tick(session)?;
         self.land(session, true)?;
         Ok(())
@@ -269,8 +285,31 @@ impl Recovery {
         !self.pending.is_empty()
     }
 
+    /// When the next copy may start: when it is due and the user is quiet.
+    fn wake(&self) -> Instant {
+        match self.touched {
+            Some(touched) => (touched + QUIET).max(self.due).min(self.due + INTERVAL),
+            None => self.due,
+        }
+    }
+
     pub fn update(&mut self, ui: &mut egui::Ui, session: &mut Session) -> bool {
         let ctx = ui.ctx().clone();
+        let pressed = ctx.input(|i| {
+            i.pointer.any_down()
+                || i.events.iter().any(|event| {
+                    matches!(
+                        event,
+                        egui::Event::Key { .. }
+                            | egui::Event::Text(_)
+                            | egui::Event::PointerButton { .. }
+                            | egui::Event::Touch { .. }
+                    )
+                })
+        });
+        if pressed {
+            self.touched = Some(Instant::now());
+        }
         if self.pending.is_empty() {
             if let Err(e) = self.tick(session) {
                 session.status = format!("Recovery copy failed: {e}");
@@ -279,7 +318,7 @@ impl Recovery {
             ctx.request_repaint_after(if self.writer.is_some() {
                 Duration::from_millis(250)
             } else {
-                self.due.saturating_duration_since(Instant::now())
+                self.wake().saturating_duration_since(Instant::now())
             });
             return false;
         }
@@ -666,5 +705,40 @@ mod tests {
             .filter(|e| e.file_name().to_string_lossy().starts_with("recovery-"))
             .count();
         assert_eq!(left, 1);
+    }
+
+    /// A copy waits for a quiet second after the last press, but not past one
+    /// more interval.
+    #[test]
+    fn a_copy_waits_for_the_user_to_pause() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = Session::new();
+        session.objects[0].cells = (0..4096).map(|i| ((i % 64, i / 64, 0), 1)).collect();
+        session.mark_unsaved();
+        let mut recovery = Recovery::at(&session, Some(dir.path().into()));
+        let now = Instant::now();
+        recovery.due = now;
+        recovery.touched = Some(now);
+        recovery.tick(&mut session).unwrap();
+        assert!(
+            recovery.writer.is_none(),
+            "started while the user was pressing"
+        );
+        recovery.due = now - INTERVAL - QUIET;
+        recovery.tick(&mut session).unwrap();
+        assert!(recovery.writer.is_some(), "not started one interval late");
+        while !recovery.writer.as_ref().unwrap().is_finished() {
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        session.objects[0].cells.insert((0, 0, 0), 2);
+        recovery.tick(&mut session).unwrap();
+        assert_eq!(recovery.owned.len(), 1);
+        recovery.touched = Some(Instant::now() - QUIET - Duration::from_millis(10));
+        recovery.due = Instant::now();
+        recovery.tick(&mut session).unwrap();
+        assert!(
+            recovery.writer.is_some(),
+            "not started after a quiet second"
+        );
     }
 }

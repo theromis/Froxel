@@ -124,7 +124,9 @@ left instead of the strip.
 
 ## Recover unsaved work
 
-While the editor runs, it checks for unsaved changes every 45 seconds.
+While the editor runs, it checks for unsaved changes every 45 seconds,
+waiting for a second without a press or key so the copy does not slow an
+edit.
 It keeps one VOX copy, the newest, in the recovery folder next to the
 recent-files list, and on launch offers only the newest copy an earlier run
 left; older ones are deleted. A normal save, document switch or confirmed close

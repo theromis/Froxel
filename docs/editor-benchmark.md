@@ -271,6 +271,13 @@ instead of its cells, so neither the copy nor the compare is needed:
 
 Opening computes the digest once (about the copy's former cost).
 
+The recovery writer shared the live maps for the whole write (`saveMs`,
+1,047 ms on the phone), so an edit in that second copied a large object
+(135 ms). The writer now copies the maps first and lets the shared ones go
+(`recoveryHoldMs`: 119 ms on the phone, 4.1 ms on the Mac), and a copy
+starts only after a second without a press or key, or one interval late at
+the most (`src/state/recovery.rs`).
+
 ## Frame times on a device
 
 The benchmark has no window. To time the window itself on a phone, start

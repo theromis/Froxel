@@ -116,6 +116,12 @@ fn scene_benchmark() {
     let started = Instant::now();
     let bytes = s.vox_bytes().unwrap();
     let save = started.elapsed().as_secs_f64();
+    // How long the recovery writer shares the maps: its own copy of them
+    // (it used to share them for the whole write, `saveMs`).
+    let started = Instant::now();
+    let held: Vec<HashMap<Cell, u8>> = s.objects.iter().map(|o| (*o.cells).clone()).collect();
+    let recovery_hold = started.elapsed().as_secs_f64();
+    drop(held);
     let started = Instant::now();
     let mut copy = Session::new();
     copy.import_bytes(&bytes).unwrap();
@@ -226,6 +232,7 @@ fn scene_benchmark() {
         "objects": objects,
         "buildMs": ms(build),
         "saveMs": ms(save),
+        "recoveryHoldMs": ms(recovery_hold),
         "loadMs": ms(load),
         "unsavedMs": ms(unsaved),
         "fileBytes": bytes.len(),
