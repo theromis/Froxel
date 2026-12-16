@@ -268,6 +268,12 @@ until all of these exist. (User decision, 2026-11-02.)
 
 ## Releases
 
+Before changing any version number or building a new release or prerelease,
+follow the [GitHub check](docs/releasing.md#github-check). Review and resolve
+every open issue and pull request in `theromis/Froxel`, including drafts.
+Verify fixes and confirm both lists are empty. Repeat the check before
+dispatch and publication. If GitHub cannot be checked, stop the release.
+
 Before dispatching `release.yml`, set `version` in `Cargo.toml` (and the
 `froxel` entry in `Cargo.lock`) to the release version, sync the winget fork
 (`docs/releasing.md`, winget), move the `Unreleased`

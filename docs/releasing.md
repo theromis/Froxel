@@ -1,5 +1,28 @@
 # Releasing
 
+## GitHub check
+
+Before changing version files or generating any release or prerelease build,
+check all open issues and pull requests on GitHub, including drafts, across
+all branches and milestones. Run both commands and check their exit status.
+
+```sh
+gh api --paginate 'repos/theromis/Froxel/issues?state=open&per_page=100' --jq '.[] | select(has("pull_request") | not) | [.number, .title, .html_url] | @tsv'
+gh api --paginate 'repos/theromis/Froxel/pulls?state=open&per_page=100' --jq '.[] | [.number, .title, .html_url] | @tsv'
+```
+
+Review each item, including comments, review threads and failing checks.
+Fix the reported problems, test the fixes and resolve each PR on its merits.
+Never close an item just to empty the list. Obtain any required approvals
+for GitHub actions. If a decision or permission is missing, keep the release
+blocked and report the affected links.
+
+Proceed only when both commands succeed and return no rows. Repeat both
+checks immediately before dispatching the release workflow and before
+publishing. If new work appears, resolve it and rebuild with the fixes.
+
+## Prepare the version
+
 Before a release, move the `Unreleased` entries in `CHANGELOG.md` under the
 new version and set `version` in `Cargo.toml`. Then run
 
