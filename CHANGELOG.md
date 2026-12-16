@@ -15,6 +15,7 @@
 ### Fixed
 
 - Counts in the window read "Voxels: 675", "(cells: 1)", or "Finish (points: 3)" instead of "1 cells", and take a correct form in every language: before, Russian, Ukrainian, Polish, Bulgarian, and the other translations put a single plural form after any number.
+- Inspector section headings in Greek are written in capitals without accents (ΑΝΤΙΚΕΙΜΕΝΟ, ΣΕΝΑΡΙΟ), as Greek capitals are.
 
 ## 0.7.0 – 2026-12-16
 

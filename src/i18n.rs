@@ -424,6 +424,28 @@ fn android_locale() -> Option<String> {
     .ok()
 }
 
+/// `text` in capitals for a heading. Greek drops its accents in capitals
+/// (`Αντικείμενο` is `ΑΝΤΙΚΕΙΜΕΝΟ`, not `ΑΝΤΙΚΕΊΜΕΝΟ`); the diaeresis stays.
+pub fn upper(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.to_uppercase().chars() {
+        let c = match c {
+            '\u{0386}' => 'Α',
+            '\u{0388}' => 'Ε',
+            '\u{0389}' => 'Η',
+            '\u{038A}' => 'Ι',
+            '\u{038C}' => 'Ο',
+            '\u{038E}' => 'Υ',
+            '\u{038F}' => 'Ω',
+            // ΐ and ΰ come out as a capital, a diaeresis, and an acute.
+            '\u{0301}' if out.ends_with('\u{0308}') => continue,
+            c => c,
+        };
+        out.push(c);
+    }
+    out
+}
+
 #[cfg(test)]
 #[path = "../tests/i18n.rs"]
 mod tests;

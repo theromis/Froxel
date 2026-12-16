@@ -397,7 +397,7 @@ fn dock_tab(ui: &mut Ui, name: &str, selected: bool) -> egui::Response {
 
 pub(super) fn section(ui: &mut Ui, title: &str) {
     ui.add_space(4.0);
-    ui.label(RichText::new(title.to_uppercase()).small().strong());
+    ui.label(RichText::new(crate::i18n::upper(title)).small().strong());
 }
 
 /// A button `ui_click` can press. Both run [`Session::activate_ui`].

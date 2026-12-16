@@ -175,6 +175,18 @@ fn fill_puts_arguments_where_the_template_says() {
 }
 
 #[test]
+fn headings_in_capitals_drop_greek_accents() {
+    assert_eq!(upper("Αντικείμενο"), "ΑΝΤΙΚΕΙΜΕΝΟ");
+    assert_eq!(upper("Σενάριο"), "ΣΕΝΑΡΙΟ");
+    assert_eq!(upper("Πόζα"), "ΠΟΖΑ");
+    assert_eq!(upper("ΰ ΐ ϊ"), "\u{03A5}\u{0308} \u{0399}\u{0308} Ϊ");
+    assert_eq!(upper("Clips"), "CLIPS");
+    assert_eq!(upper("Скрипт"), "СКРИПТ");
+    assert_eq!(upper("Đối tượng"), "ĐỐI TƯỢNG");
+    assert_eq!(upper("Größe"), "GRÖSSE");
+}
+
+#[test]
 fn locales_match_by_code_and_language() {
     assert_eq!(match_locale("pt_BR.UTF-8"), Some("pt-BR"));
     assert_eq!(match_locale("pt-PT"), Some("pt-BR"));
