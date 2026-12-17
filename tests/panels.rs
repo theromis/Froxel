@@ -494,3 +494,71 @@ fn the_scatter_copies_section_previews_and_places_copies_in_one_undo_step() {
     click_button(&ctx, &mut session, "Brush");
     assert!(session.instance_scatter.brush);
 }
+
+#[test]
+fn the_clips_timeline_moves_the_playhead_and_play_starts_the_clip() {
+    let mut session = Session::new();
+    crate::remote::apply(
+        &mut session,
+        "rig.add",
+        &serde_json::json!({"name": "arm", "pivot": [0, 0, 0]}),
+    )
+    .unwrap();
+    session.add_clip("wave").unwrap();
+    let key = |time: f32, z: f32| crate::rig::ClipKey {
+        time,
+        rotation: Some(glam::Quat::from_rotation_z(z).to_array()),
+        translation: None,
+        scale: [1.0, 1.0, 1.0],
+    };
+    session
+        .set_clip_keys("wave", "arm", vec![key(0.0, 0.0), key(2.0, 1.0)])
+        .unwrap();
+    session.selected_clip = Some(0);
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    let strip = session
+        .ui_regions
+        .iter()
+        .find(|region| region.id == "clip.timeline")
+        .expect("the timeline is drawn")
+        .clone();
+    // Press near the start and drag to the middle of the strip: about 1 s
+    // of the 2 s clip, with the arm half turned.
+    let y = strip.y + strip.h / 2.0;
+    let from = egui::pos2(strip.x + 10.0, y);
+    let to = egui::pos2(strip.x + strip.w / 2.0, y);
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    window_frame(
+        &ctx,
+        &mut session,
+        TALL,
+        vec![egui::Event::PointerMoved(from)],
+    );
+    window_frame(&ctx, &mut session, TALL, vec![button(from, true)]);
+    for step in 1..=6 {
+        let at = from + (to - from) * (step as f32 / 6.0);
+        window_frame(
+            &ctx,
+            &mut session,
+            TALL,
+            vec![egui::Event::PointerMoved(at)],
+        );
+    }
+    window_frame(&ctx, &mut session, TALL, vec![button(to, false)]);
+    assert!(
+        (session.clip_time - 1.0).abs() < 0.1,
+        "playhead at {}",
+        session.clip_time
+    );
+    assert!(session.pose.contains_key("arm"));
+    click_button(&ctx, &mut session, "Play");
+    assert!(session.playback.playing);
+    click_button(&ctx, &mut session, "Pause");
+    assert!(!session.playback.playing);
+}

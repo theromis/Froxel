@@ -834,15 +834,39 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
                 .color(DIM),
         );
     }
-    ui.horizontal(|ui| {
+    timeline(ui, session, index);
+    ui.horizontal_wrapped(|ui| {
+        let playing = session.playback.playing;
+        let play = if playing { tr!("Pause") } else { tr!("Play") };
+        if ui
+            .button(play)
+            .on_hover_text(tr!("Play the clip in the viewport from the playhead"))
+            .clicked()
+        {
+            session.toggle_playback();
+        }
+        ui.toggle_value(&mut session.playback.looping, tr!("Loop"))
+            .on_hover_text(tr!("Start the clip over at its end instead of stopping"));
         ui.label(tr!("Time"));
-        ui.add(
-            egui::DragValue::new(&mut session.clip_time)
-                .range(0.0..=600.0)
-                .speed(0.05)
-                .max_decimals(2)
-                .suffix(" s"),
-        );
+        let mut time = session.clip_time;
+        if ui
+            .add(
+                egui::DragValue::new(&mut time)
+                    .range(0.0..=600.0)
+                    .speed(0.05)
+                    .max_decimals(2)
+                    .suffix(" s"),
+            )
+            .on_hover_text(tr!(
+                "The playhead; the viewport shows the clip's pose there"
+            ))
+            .changed()
+        {
+            session.playback.playing = false;
+            session.show_clip_time(time);
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
         action_button(ui, session, "clip.key", tr!("Key pose"), UiAction::KeyPose);
         action_button(
             ui,
@@ -852,4 +876,82 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
             UiAction::RemoveClip,
         );
     });
+}
+
+/// The selected clip's timeline: a mark for every key time, the playhead,
+/// and seconds along the bottom. A click or drag moves the playhead and
+/// stops playback.
+fn timeline(ui: &mut Ui, session: &mut Session, index: usize) {
+    let clip = &session.clips[index];
+    let length = crate::sprites::clip_length(clip);
+    // An empty or one-key clip still gets a second to scrub over.
+    let span = length.max(1.0);
+    let mut times: Vec<f32> = clip
+        .tracks
+        .iter()
+        .flat_map(|track| track.keys.iter().map(|key| key.time))
+        .collect();
+    times.sort_by(f32::total_cmp);
+    times.dedup_by(|a, b| (*a - *b).abs() < 1.0e-4);
+    let width = ui.available_width().max(60.0);
+    let (rect, response) =
+        ui.allocate_exact_size(egui::vec2(width, 34.0), egui::Sense::click_and_drag());
+    let response = response.on_hover_text(tr!(
+        "Click or drag to move the playhead; marks are the clip's keys"
+    ));
+    session.note_ui("clip.timeline", "Timeline", rect, UiAction::None);
+    let inner = rect.shrink2(egui::vec2(6.0, 4.0));
+    let x_of = |time: f32| inner.left() + inner.width() * (time / span).clamp(0.0, 1.0);
+    let painter = ui.painter_at(rect);
+    let visuals = ui.visuals();
+    painter.rect_filled(rect, 3.0, visuals.extreme_bg_color);
+    let track_y = inner.top() + 9.0;
+    painter.line_segment(
+        [
+            egui::pos2(inner.left(), track_y),
+            egui::pos2(x_of(length), track_y),
+        ],
+        egui::Stroke::new(2.0, visuals.widgets.inactive.bg_stroke.color),
+    );
+    for time in &times {
+        let center = egui::pos2(x_of(*time), track_y);
+        let r = 4.0;
+        painter.add(egui::Shape::convex_polygon(
+            vec![
+                center + egui::vec2(0.0, -r),
+                center + egui::vec2(r, 0.0),
+                center + egui::vec2(0.0, r),
+                center + egui::vec2(-r, 0.0),
+            ],
+            visuals.text_color(),
+            egui::Stroke::NONE,
+        ));
+    }
+    // Whole seconds along the bottom.
+    let font = egui::FontId::proportional(9.0);
+    for second in 0..=(span.floor() as i32).min(60) {
+        let x = x_of(second as f32);
+        painter.text(
+            egui::pos2(x, inner.bottom()),
+            egui::Align2::CENTER_BOTTOM,
+            format!("{second}"),
+            font.clone(),
+            DIM,
+        );
+    }
+    let head = session.clip_time.min(span);
+    painter.line_segment(
+        [
+            egui::pos2(x_of(head), rect.top()),
+            egui::pos2(x_of(head), rect.bottom()),
+        ],
+        egui::Stroke::new(2.0, visuals.selection.stroke.color),
+    );
+    if let Some(pos) = response.interact_pointer_pos() {
+        if response.clicked() || response.dragged() {
+            let time = ((pos.x - inner.left()) / inner.width()).clamp(0.0, 1.0) * span;
+            session.playback.playing = false;
+            session.show_clip_time(time);
+        }
+    }
 }

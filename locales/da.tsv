@@ -269,6 +269,7 @@
 	Clear	Ryd
 	Clear object	Ryd objekt
 	Clear pose	Nulstil positur
+	Click or drag to move the playhead; marks are the clip's keys	Klik eller træk for at flytte afspilningshovedet; mærkerne er klippets nøgler
 	Click points on a surface; click a strand to edit it.	Klik punkter på en overflade; klik på en streng for at redigere den.
 	Clips	Klip
 	Clockwise	Med uret
@@ -1027,6 +1028,7 @@
 	Path tracer	Stisporer
 	Path-trace samples per pixel before the frame is done.	Stisporingsprøver pr. pixel, før billedet er færdigt.
 	Pattern	Mønster
+	Pause	Pause
 	Pebble	Sten
 	Period	Periode
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Pladebredde-interval i celler rundt om træet, eller på tværs af en flad plade som et dæk.
 	Plates in the band.	Plader i båndet.
 	Plates per ring from the centre out, such as 5 9.	Plader pr. ring fra midten og ud, f.eks. 5 9.
+	Play	Afspil
+	Play the clip in the viewport from the playhead	Afspil klippet i visningen fra afspilningshovedet
 	Point	Punkt
 	Point at selection	Punkt ved markering
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Peg med pegefingerspidsen; knib tommel og pegefinger for at bygge. Knib med blikket bruges ikke.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Frø for det tilfældige mønster
 	Seed of the random pattern.	Frø for det tilfældige mønster.
 	Select a bone to pose it.	Vælg en knogle for at give den positur.
+	Select a clip to play.	Vælg et klip at afspille.
 	Select connected cells.	Markér sammenhængende celler.
 	Select every instance of this template	Vælg alle instanser af denne skabelon
 	Select instances	Vælg instanser
@@ -1366,6 +1371,7 @@
 	Stagger	Forskyd
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Stil kopierne oven på et andet objekt, såsom et terræn, i stedet for et plan ved dette objekts base
 	Start	Start
+	Start the clip over at its end instead of stopping	Start klippet forfra ved slutningen i stedet for at stoppe
 	Starter	Startskabelon
 	Statistics	Statistik
 	Steep tops and sides	Stejle toppe og sider
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Planets cellekant på denne akse
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Planets koordinat langs aksen i celler; tom er midten af objektets grænser.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Planets koordinat langs aksen i lokale celler, et multiplum af 0.5; tom er midten af objektets grænser.
+	The playhead; the viewport shows the clip's pose there	Afspilningshovedet; visningen viser klippets positur der
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Det punkt i meshets boks, der placeres ved Position: det lave hjørne, midten eller bundens midte.
 	The preview is still loading.	Forhåndsvisningen indlæses stadig.
 	The preview pose as it is in the editor	Forhåndsposituren, som den er i editoren

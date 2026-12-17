@@ -4,6 +4,10 @@
 
 ### Added
 
+- Clips timeline: the Clips section draws the selected clip's keys on a
+  timeline with a playhead (click or drag), Play and Pause, and Loop; the
+  viewport shows the clip's pose at the playhead, looping across the end
+  without a hold. MCP and Rhai `pose_at_clip` pose the preview at a time.
 - View > Frame Selected (**.**) and Frame All (**Home**, Fn+← on a Mac
   laptop) aim the camera at the selection or at every shown object and keep
   the angle; a double click on an Objects row frames that object; MCP

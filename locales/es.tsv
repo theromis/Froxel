@@ -269,6 +269,7 @@
 	Clear	Borrar
 	Clear object	Vaciar objeto
 	Clear pose	Borrar pose
+	Click or drag to move the playhead; marks are the clip's keys	Haga clic o arrastre para mover el cabezal; las marcas son las claves del clip
 	Click points on a surface; click a strand to edit it.	Haz clic en puntos de una superficie; haz clic en una hebra para editarla.
 	Clips	Clips
 	Clockwise	Horario
@@ -1027,6 +1028,7 @@
 	Path tracer	Trazador de trayectos
 	Path-trace samples per pixel before the frame is done.	Muestras de trazado de trayectos por píxel antes de terminar el fotograma.
 	Pattern	Patrón
+	Pause	Pausa
 	Pebble	Guijarro
 	Period	Período
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Rango de anchura de placa en celdas alrededor de la madera, o a lo ancho de una placa plana como una cubierta.
 	Plates in the band.	Placas en la banda.
 	Plates per ring from the centre out, such as 5 9.	Placas por anillo desde el centro hacia fuera, como 5 9.
+	Play	Reproducir
+	Play the clip in the viewport from the playhead	Reproducir el clip en la vista desde el cabezal
 	Point	Punto
 	Point at selection	Punto en selección
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Apunta con la punta del índice; junta pulgar e índice para construir. Los pellizcos con la mirada no se usan.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Semilla del patrón aleatorio
 	Seed of the random pattern.	Semilla del patrón aleatorio.
 	Select a bone to pose it.	Selecciona un hueso para posarlo.
+	Select a clip to play.	Seleccione un clip para reproducir.
 	Select connected cells.	Seleccionar celdas conectadas.
 	Select every instance of this template	Seleccionar todas las instancias de esta plantilla
 	Select instances	Seleccionar instancias
@@ -1366,6 +1371,7 @@
 	Stagger	Escalonar
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Coloca las copias sobre otro objeto, como un terreno, en lugar de un plano en la base de este objeto
 	Start	Inicio
+	Start the clip over at its end instead of stopping	Volver a empezar el clip al final en lugar de detenerse
 	Starter	Inicial
 	Statistics	Estadísticas
 	Steep tops and sides	Cimas y laderas empinadas
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	El borde de celda del plano en este eje
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	La coordenada del plano a lo largo del eje en celdas; vacío es el centro de los límites del objeto.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	La coordenada del plano a lo largo del eje en celdas locales, un múltiplo de 0.5; vacío es el centro de los límites del objeto.
+	The playhead; the viewport shows the clip's pose there	El cabezal; la vista muestra ahí la pose del clip
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	El punto de la caja de la malla colocado en Posición: la esquina inferior, el centro o el centro de la base.
 	The preview is still loading.	La vista previa aún se está cargando.
 	The preview pose as it is in the editor	La pose de vista previa tal como está en el editor

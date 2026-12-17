@@ -1270,6 +1270,11 @@ fn build() -> Vec<Value> {
             "pose": {"type": "object", "description": "Bone name to a quaternion [x, y, z, w] or {rotation, scale}; scale is local per axis, 0 to 16, inherited by children. Replaces the preview.", "additionalProperties": {"anyOf": [{"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, {"type": "object", "properties": {"rotation": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "scale": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}, "additionalProperties": false}]}}
         }), &["pose"]),
         define("clear_pose", "Remove the preview pose. The bind pose stays. One undo step.", json!({}), &[]),
+        define("pose_at_clip", "Pose the preview as a clip has it at a time, as the timeline's playhead does in the Clips section: each bone's keys interpolated (rotation by slerp, scale linearly), held before the first key and after the last. Selects the clip and moves the playhead there. Translation keys are not drawn. One undo step, as set_pose is. Replies with the clip, the time shown, the clip's length, and how many bones it posed.", json!({
+            "name": str_prop("Clip name"),
+            "time": with_default(num_prop("Seconds from the clip's start. Defaults to 0."), json!(0)),
+            "loop": with_default(bool_prop("Wrap time into the clip's length, as Loop does, so a time past the end shows the start again; off holds the last pose. Defaults to false."), json!(false))
+        }), &["name"]),
         define("add_clip", "Add an empty named clip. Keys are local TRS in voxel space: translation is the full offset from the parent, not a delta. One undo step. Saved in the .vox MVAN chunk and written to glTF as an animation.", json!({
             "name": str_prop("Unique clip name")
         }), &["name"]),

@@ -140,6 +140,12 @@ pub(super) const BINDINGS: &[Binding] = &[
     Binding::new("bind_object", "bind_object", &[Any("index"), Any("bone")]).without_options(),
     Binding::new("set_pose", "set_pose", &[Any("pose")]).without_options(),
     Binding::new("clear_pose", "clear_pose", &[]).without_options(),
+    // pose_at_clip("walk", 0.5) or pose_at_clip("walk", 1.3, #{loop: true}).
+    Binding::new(
+        "pose_at_clip",
+        "pose_at_clip",
+        &[Str("name"), Number("time")],
+    ),
     Binding::new("add_clip", "add_clip", &[Str("name")]).without_options(),
     Binding::new(
         "set_clip_keys",

@@ -269,6 +269,7 @@
 	Clear	Golire
 	Clear object	Golește obiectul
 	Clear pose	Golește poza
+	Click or drag to move the playhead; marks are the clip's keys	Faceți clic sau trageți pentru a muta cursorul de timp; marcajele sunt cheile clipului
 	Click points on a surface; click a strand to edit it.	Faceți clic pe puncte de pe o suprafață; faceți clic pe un fir pentru a-l edita.
 	Clips	Clipuri
 	Clockwise	Orar
@@ -1027,6 +1028,7 @@
 	Path tracer	Trasor de căi
 	Path-trace samples per pixel before the frame is done.	Eșantioane de trasare a căilor per pixel până la finalizarea cadrului.
 	Pattern	Model
+	Pause	Pauză
 	Pebble	Pietricică
 	Period	Perioadă
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Intervalul lățimii plăcilor, în celule, în jurul lemnului sau de-a curmezișul unei plăci plate precum o punte.
 	Plates in the band.	Plăci în bandă.
 	Plates per ring from the centre out, such as 5 9.	Plăci per inel, din centru spre exterior, de exemplu 5 9.
+	Play	Redă
+	Play the clip in the viewport from the playhead	Redă clipul în vizualizare de la cursorul de timp
 	Point	Punct
 	Point at selection	Punct la selecție
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Arătați cu vârful arătătorului; ciupiți degetul mare și arătătorul pentru a construi. Ciupiturile cu privirea nu sunt folosite.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Sămânța modelului aleatoriu
 	Seed of the random pattern.	Sămânța modelului aleatoriu.
 	Select a bone to pose it.	Selectați un os pentru a-l poza.
+	Select a clip to play.	Selectați un clip de redat.
 	Select connected cells.	Selectează celulele conectate.
 	Select every instance of this template	Selectează toate instanțele acestui șablon
 	Select instances	Selectează instanțele
@@ -1366,6 +1371,7 @@
 	Stagger	Decalare
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Așază copiile pe alt obiect, cum ar fi un teren, în loc de un plan la baza acestui obiect
 	Start	Început
+	Start the clip over at its end instead of stopping	Reia clipul de la început la final în loc să se oprească
 	Starter	De bază
 	Statistics	Statistici
 	Steep tops and sides	Vârfuri și pante abrupte
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Marginea de celulă a planului pe această axă
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Coordonata planului de-a lungul axei, în celule; gol înseamnă mijlocul limitelor obiectului.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Coordonata planului de-a lungul axei, în celule locale, un multiplu de 0.5; gol înseamnă mijlocul limitelor obiectului.
+	The playhead; the viewport shows the clip's pose there	Cursorul de timp; vizualizarea arată acolo poza clipului
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punctul cutiei mesh-ului plasat la Poziție: colțul de jos, centrul sau centrul bazei.
 	The preview is still loading.	Previzualizarea încă se încarcă.
 	The preview pose as it is in the editor	Poza de previzualizare așa cum este în editor

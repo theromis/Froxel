@@ -269,6 +269,7 @@
 	Clear	Svuota
 	Clear object	Svuota oggetto
 	Clear pose	Cancella posa
+	Click or drag to move the playhead; marks are the clip's keys	Fai clic o trascina per spostare la testina; i segni sono le chiavi della clip
 	Click points on a surface; click a strand to edit it.	Clicca punti su una superficie; clicca un filamento per modificarlo.
 	Clips	Clip
 	Clockwise	Orario
@@ -1027,6 +1028,7 @@
 	Path tracer	Path tracer
 	Path-trace samples per pixel before the frame is done.	Campioni di path tracing per pixel prima che il fotogramma sia finito.
 	Pattern	Motivo
+	Pause	Pausa
 	Pebble	Ciottolo
 	Period	Periodo
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Intervallo di larghezza delle placche in celle attorno al legno, o trasversalmente a una placca piatta come un ponte.
 	Plates in the band.	Placche nella fascia.
 	Plates per ring from the centre out, such as 5 9.	Placche per anello dal centro verso l'esterno, ad esempio 5 9.
+	Play	Riproduci
+	Play the clip in the viewport from the playhead	Riproduci la clip nella vista dalla testina
 	Point	Punto
 	Point at selection	Punto alla selezione
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Punta con la punta dell’indice; unisci pollice e indice per costruire. I pizzichi con lo sguardo non sono usati.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Seme del motivo casuale
 	Seed of the random pattern.	Seme del motivo casuale.
 	Select a bone to pose it.	Seleziona un osso per metterlo in posa.
+	Select a clip to play.	Seleziona una clip da riprodurre.
 	Select connected cells.	Seleziona le celle connesse.
 	Select every instance of this template	Seleziona tutte le istanze di questo modello
 	Select instances	Seleziona istanze
@@ -1366,6 +1371,7 @@
 	Stagger	Sfalsa
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Posa le copie su un altro oggetto, come un terreno, invece che su un piano alla base di questo oggetto
 	Start	Inizio
+	Start the clip over at its end instead of stopping	Ricomincia la clip alla fine invece di fermarsi
 	Starter	Modello iniziale
 	Statistics	Statistiche
 	Steep tops and sides	Cime e fianchi ripidi
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Il bordo di cella del piano su questo asse
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	La coordinata del piano lungo l'asse in celle; vuoto è il centro dei limiti dell'oggetto.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	La coordinata del piano lungo l'asse in celle locali, multiplo di 0.5; vuoto è il centro dei limiti dell'oggetto.
+	The playhead; the viewport shows the clip's pose there	La testina; la vista mostra lì la posa della clip
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Il punto del box della mesh posto in Posizione: l'angolo basso, il centro o il centro della base.
 	The preview is still loading.	L'anteprima è ancora in caricamento.
 	The preview pose as it is in the editor	La posa di anteprima com'è nell'editor

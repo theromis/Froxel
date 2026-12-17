@@ -269,6 +269,7 @@
 	Clear	Töm
 	Clear object	Töm objekt
 	Clear pose	Nollställ pose
+	Click or drag to move the playhead; marks are the clip's keys	Klicka eller dra för att flytta uppspelningshuvudet; markeringarna är klippets nycklar
 	Click points on a surface; click a strand to edit it.	Klicka punkter på en yta; klicka på en sträng för att redigera den.
 	Clips	Klipp
 	Clockwise	Medurs
@@ -1027,6 +1028,7 @@
 	Path tracer	Banspårare
 	Path-trace samples per pixel before the frame is done.	Banspårningssampel per pixel innan bilden är klar.
 	Pattern	Mönster
+	Pause	Paus
 	Pebble	Sten
 	Period	Period
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Plattbreddsintervall i celler runt träet, eller tvärs en platt platta som ett däck.
 	Plates in the band.	Plattor i bandet.
 	Plates per ring from the centre out, such as 5 9.	Plattor per ring från mitten och utåt, som 5 9.
+	Play	Spela upp
+	Play the clip in the viewport from the playhead	Spela upp klippet i vyn från uppspelningshuvudet
 	Point	Punkt
 	Point at selection	Punkt vid markering
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Peka med pekfingertoppen; nyp tumme och pekfinger för att bygga. Nyp med blicken används inte.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Frö för det slumpmässiga mönstret
 	Seed of the random pattern.	Frö för det slumpmässiga mönstret.
 	Select a bone to pose it.	Välj ett ben för att posera det.
+	Select a clip to play.	Välj ett klipp att spela upp.
 	Select connected cells.	Markera sammanhängande celler.
 	Select every instance of this template	Välj alla instanser av denna mall
 	Select instances	Välj instanser
@@ -1366,6 +1371,7 @@
 	Stagger	Förskjut
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ställ kopiorna ovanpå ett annat objekt, som en terräng, i stället för ett plan vid objektets bas
 	Start	Start
+	Start the clip over at its end instead of stopping	Börja om klippet vid slutet i stället för att stanna
 	Starter	Startmall
 	Statistics	Statistik
 	Steep tops and sides	Branta toppar och sidor
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Planets cellkant på denna axel
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Planets koordinat längs axeln i celler; tomt är mitten av objektets gränser.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Planets koordinat längs axeln i lokala celler, en multipel av 0.5; tomt är mitten av objektets gränser.
+	The playhead; the viewport shows the clip's pose there	Uppspelningshuvudet; vyn visar klippets pose där
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punkten i meshens låda som placeras vid Position: det låga hörnet, mitten eller bottens mitt.
 	The preview is still loading.	Förhandsvisningen laddas fortfarande.
 	The preview pose as it is in the editor	Förhandsposen som den är i redigeraren

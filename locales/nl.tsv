@@ -269,6 +269,7 @@
 	Clear	Wissen
 	Clear object	Object wissen
 	Clear pose	Pose wissen
+	Click or drag to move the playhead; marks are the clip's keys	Klik of sleep om de afspeelkop te verplaatsen; de markeringen zijn de sleutels van de clip
 	Click points on a surface; click a strand to edit it.	Klik punten op een oppervlak; klik een streng om hem te bewerken.
 	Clips	Clips
 	Clockwise	Rechtsom
@@ -1027,6 +1028,7 @@
 	Path tracer	Pathtracer
 	Path-trace samples per pixel before the frame is done.	Pathtrace-samples per pixel voordat het beeld klaar is.
 	Pattern	Patroon
+	Pause	Pauze
 	Pebble	Kiezel
 	Period	Periode
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Bereik van de plaatbreedte in cellen rond het hout, of over een platte plaat zoals een dek.
 	Plates in the band.	Platen in de band.
 	Plates per ring from the centre out, such as 5 9.	Platen per ring van het midden naar buiten, zoals 5 9.
+	Play	Afspelen
+	Play the clip in the viewport from the playhead	Speel de clip in de weergave af vanaf de afspeelkop
 	Point	Punt
 	Point at selection	Punt bij selectie
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Wijs met de top van je wijsvinger; knijp duim en wijsvinger om te bouwen. Knijpen met je blik wordt niet gebruikt.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Seed van het willekeurige patroon
 	Seed of the random pattern.	Seed van het willekeurige patroon.
 	Select a bone to pose it.	Selecteer een bot om het te poseren.
+	Select a clip to play.	Kies een clip om af te spelen.
 	Select connected cells.	Verbonden cellen selecteren.
 	Select every instance of this template	Alle instanties van dit sjabloon selecteren
 	Select instances	Instanties selecteren
@@ -1366,6 +1371,7 @@
 	Stagger	Verspringen
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Zet de kopieën op een ander object, zoals een terrein, in plaats van op een vlak bij de basis van dit object
 	Start	Start
+	Start the clip over at its end instead of stopping	Begin de clip aan het eind opnieuw in plaats van te stoppen
 	Starter	Starter
 	Statistics	Statistieken
 	Steep tops and sides	Steile toppen en hellingen
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	De celrand van het vlak op deze as
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	De coördinaat van het vlak langs de as in cellen; leeg is het midden van de objectgrenzen.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	De coördinaat van het vlak langs de as in lokale cellen, een veelvoud van 0.5; leeg is het midden van de objectgrenzen.
+	The playhead; the viewport shows the clip's pose there	De afspeelkop; de weergave toont daar de pose van de clip
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Het punt van de meshbox dat op Positie komt: de lage hoek, het midden of het midden van de onderkant.
 	The preview is still loading.	Het voorbeeld laadt nog.
 	The preview pose as it is in the editor	De voorbeeldpose zoals in de editor

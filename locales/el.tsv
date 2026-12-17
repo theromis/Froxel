@@ -269,6 +269,7 @@
 	Clear	Εκκαθάριση
 	Clear object	Εκκαθάριση αντικειμένου
 	Clear pose	Εκκαθάριση πόζας
+	Click or drag to move the playhead; marks are the clip's keys	Κάντε κλικ ή σύρετε για να μετακινήσετε τον δείκτη χρόνου· τα σημάδια είναι τα κλειδιά του κλιπ
 	Click points on a surface; click a strand to edit it.	Κάντε κλικ σε σημεία μιας επιφάνειας· κάντε κλικ σε νήμα για να το επεξεργαστείτε.
 	Clips	Κλιπ
 	Clockwise	Δεξιόστροφα
@@ -1027,6 +1028,7 @@
 	Path tracer	Ιχνηλάτηση διαδρομών
 	Path-trace samples per pixel before the frame is done.	Δείγματα ιχνηλάτησης διαδρομών ανά pixel πριν ολοκληρωθεί το καρέ.
 	Pattern	Μοτίβο
+	Pause	Παύση
 	Pebble	Βότσαλο
 	Period	Περίοδος
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Εύρος πλάτους πλακών σε κελιά γύρω από το ξύλο ή εγκάρσια σε επίπεδη πλάκα όπως ένα κατάστρωμα.
 	Plates in the band.	Πλάκες στη ζώνη.
 	Plates per ring from the centre out, such as 5 9.	Πλάκες ανά δακτύλιο από το κέντρο προς τα έξω, όπως 5 9.
+	Play	Αναπαραγωγή
+	Play the clip in the viewport from the playhead	Αναπαραγωγή του κλιπ στην προβολή από τον δείκτη χρόνου
 	Point	Σημείο
 	Point at selection	Σημείο στην επιλογή
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Δείξτε με την άκρη του δείκτη· ενώστε αντίχειρα και δείκτη για να χτίσετε. Τα τσιμπήματα με το βλέμμα δεν χρησιμοποιούνται.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Σπόρος του τυχαίου μοτίβου
 	Seed of the random pattern.	Σπόρος του τυχαίου μοτίβου.
 	Select a bone to pose it.	Επιλέξτε ένα οστό για να το ποζάρετε.
+	Select a clip to play.	Επιλέξτε ένα κλιπ για αναπαραγωγή.
 	Select connected cells.	Επιλέγει τα συνδεδεμένα κελιά.
 	Select every instance of this template	Επιλογή όλων των αντιγράφων του προτύπου
 	Select instances	Επιλογή αντιγράφων
@@ -1366,6 +1371,7 @@
 	Stagger	Κλιμάκωση
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Τοποθέτηση των αντιγράφων πάνω σε άλλο αντικείμενο, όπως ένα έδαφος, αντί για επίπεδο στη βάση αυτού του αντικειμένου
 	Start	Αρχή
+	Start the clip over at its end instead of stopping	Ξεκινά το κλιπ από την αρχή στο τέλος του αντί να σταματά
 	Starter	Αρχικό
 	Statistics	Στατιστικά
 	Steep tops and sides	Απότομες κορυφές και πλαγιές
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Η ακμή κελιού του επιπέδου σε αυτόν τον άξονα
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Η συντεταγμένη του επιπέδου κατά τον άξονα σε κελιά· κενό είναι η μέση των ορίων του αντικειμένου.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Η συντεταγμένη του επιπέδου κατά τον άξονα σε τοπικά κελιά, πολλαπλάσιο του 0.5· κενό είναι η μέση των ορίων του αντικειμένου.
+	The playhead; the viewport shows the clip's pose there	Ο δείκτης χρόνου· η προβολή δείχνει εκεί τη στάση του κλιπ
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Το σημείο του κουτιού του πλέγματος που τοποθετείται στην Τοποθεσία: η κάτω γωνία, το κέντρο ή το κέντρο της βάσης.
 	The preview is still loading.	Η προεπισκόπηση φορτώνει ακόμα.
 	The preview pose as it is in the editor	Η πόζα προεπισκόπησης όπως είναι στον επεξεργαστή

@@ -269,6 +269,7 @@
 	Clear	Kosongkan
 	Clear object	Kosongkan objek
 	Clear pose	Kosongkan pose
+	Click or drag to move the playhead; marks are the clip's keys	Klik atau seret untuk memindahkan penunjuk waktu; tanda adalah kunci klip
 	Click points on a surface; click a strand to edit it.	Klik titik pada permukaan; klik untai untuk menyuntingnya.
 	Clips	Klip
 	Clockwise	Searah jarum jam
@@ -1027,6 +1028,7 @@
 	Path tracer	Path tracer
 	Path-trace samples per pixel before the frame is done.	Sampel path-trace per piksel sebelum bingkai selesai.
 	Pattern	Pola
+	Pause	Jeda
 	Pebble	Kerikil
 	Period	Periode
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Rentang lebar pelat dalam sel mengelilingi kayu, atau melintang pelat datar seperti dek.
 	Plates in the band.	Pelat dalam pita.
 	Plates per ring from the centre out, such as 5 9.	Pelat per cincin dari pusat ke luar, misalnya 5 9.
+	Play	Putar
+	Play the clip in the viewport from the playhead	Putar klip di viewport dari penunjuk waktu
 	Point	Titik
 	Point at selection	Titik di seleksi
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Tunjuk dengan ujung jari telunjuk; cubit ibu jari dan telunjuk untuk membangun. Cubitan dengan pandangan tidak digunakan.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Seed pola acak
 	Seed of the random pattern.	Seed pola acak.
 	Select a bone to pose it.	Pilih tulang untuk mengatur pose-nya.
+	Select a clip to play.	Pilih klip untuk diputar.
 	Select connected cells.	Pilih sel yang tersambung.
 	Select every instance of this template	Pilih semua instans templat ini
 	Select instances	Pilih instans
@@ -1366,6 +1371,7 @@
 	Stagger	Selang-seling
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Letakkan salinan di atas objek lain, seperti medan, alih-alih bidang di dasar objek ini
 	Start	Mulai
+	Start the clip over at its end instead of stopping	Mulai ulang klip di akhirnya alih-alih berhenti
 	Starter	Pemula
 	Statistics	Statistik
 	Steep tops and sides	Puncak dan sisi curam
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Tepi sel bidang pada sumbu ini
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Koordinat bidang sepanjang sumbu dalam sel; kosong berarti tengah batas objek.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Koordinat bidang sepanjang sumbu dalam sel lokal, kelipatan 0.5; kosong berarti tengah batas objek.
+	The playhead; the viewport shows the clip's pose there	Penunjuk waktu; viewport menampilkan pose klip di sana
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Titik kotak mesh yang ditempatkan di Posisi: sudut bawah, pusat, atau pusat dasar.
 	The preview is still loading.	Pratinjau masih dimuat.
 	The preview pose as it is in the editor	Pose pratinjau seperti di editor

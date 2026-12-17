@@ -269,6 +269,7 @@
 	Clear	Xóa
 	Clear object	Xóa đối tượng
 	Clear pose	Xóa tư thế
+	Click or drag to move the playhead; marks are the clip's keys	Nhấp hoặc kéo để di chuyển đầu phát; các dấu là khóa của clip
 	Click points on a surface; click a strand to edit it.	Nhấp các điểm trên bề mặt; nhấp vào sợi để sửa nó.
 	Clips	Clip
 	Clockwise	Chiều kim đồng hồ
@@ -1027,6 +1028,7 @@
 	Path tracer	Dò đường tia
 	Path-trace samples per pixel before the frame is done.	Số mẫu dò tia mỗi pixel trước khi khung hình hoàn tất.
 	Pattern	Họa tiết
+	Pause	Tạm dừng
 	Pebble	Sỏi
 	Period	Chu kỳ
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Khoảng chiều rộng tấm tính bằng ô quanh gỗ, hoặc ngang tấm phẳng như sàn tàu.
 	Plates in the band.	Số tấm trong dải.
 	Plates per ring from the centre out, such as 5 9.	Số tấm mỗi vòng từ tâm ra, như 5 9.
+	Play	Phát
+	Play the clip in the viewport from the playhead	Phát clip trong khung nhìn từ đầu phát
 	Point	Điểm
 	Point at selection	Điểm tại vùng chọn
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Chỉ bằng đầu ngón trỏ; chụm ngón cái và ngón trỏ để xây. Các cú chụm bằng ánh nhìn không được dùng.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Seed của họa tiết ngẫu nhiên
 	Seed of the random pattern.	Seed của họa tiết ngẫu nhiên.
 	Select a bone to pose it.	Chọn một xương để tạo tư thế.
+	Select a clip to play.	Chọn một clip để phát.
 	Select connected cells.	Chọn các ô liền kề.
 	Select every instance of this template	Chọn mọi bản thể của mẫu này
 	Select instances	Chọn các bản thể
@@ -1366,6 +1371,7 @@
 	Stagger	So le
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Đặt các bản sao lên trên một đối tượng khác, như địa hình, thay vì một mặt phẳng ở đáy đối tượng này
 	Start	Bắt đầu
+	Start the clip over at its end instead of stopping	Bắt đầu lại clip ở cuối thay vì dừng
 	Starter	Mẫu khởi đầu
 	Statistics	Thống kê
 	Steep tops and sides	Đỉnh và sườn dốc
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Mép ô của mặt phẳng trên trục này
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Tọa độ mặt phẳng dọc trục tính bằng ô; để trống là giữa giới hạn đối tượng.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Tọa độ mặt phẳng dọc trục theo ô cục bộ, bội số của 0.5; để trống là giữa giới hạn đối tượng.
+	The playhead; the viewport shows the clip's pose there	Đầu phát; khung nhìn hiển thị tư thế của clip tại đó
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Điểm của hộp lưới đặt tại Vị trí: góc thấp, tâm, hoặc tâm đáy.
 	The preview is still loading.	Xem trước vẫn đang tải.
 	The preview pose as it is in the editor	Tư thế xem trước như trong trình chỉnh sửa

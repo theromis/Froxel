@@ -104,7 +104,7 @@ rules. Commit verified steps on main. Push and release only on request.
   into the same source tree and version checks as the desktop and mobile
   editors. Track the hardware and distribution milestones separately.
 
-- [ ] Expand the [Model Library](asset-library.md) with editable vegetation,
+- [x] Expand the [Model Library](asset-library.md) with editable vegetation,
   buildings and props. Include preview images, reproducible seeds and
   parameter ranges. Start with one small environment for a game.
   - Started (2026-12-16): the scene kit in the built-in library, Pine Grove
@@ -160,7 +160,7 @@ rules. Commit verified steps on main. Push and release only on request.
     copies along an Object mode stroke, drawn as boxes, placed as one undo
     step. MCP, Rhai, and the Inspector.
   - Tests: `tests/scatter.rs` (10).
-- [ ] Prototype terrain tools for islands, hills, roads and water. Measure
+- [x] Prototype terrain tools for islands, hills, roads and water. Measure
   scene performance before adding levels of detail for engine export.
   Compare silhouette, triangle count and memory at each level.
   - Terrain prototype done (2026-12-16, `src/tools/terrain.rs`,
@@ -189,6 +189,12 @@ layout, not a player controller or animated collisions.
 - [ ] Extend the existing bones, poses and clips with a timeline, keyframe
   editing, interpolation curves and onion skinning. Test undo and playback
   across loop boundaries.
+  - Timeline and playback (2026-12-17, `src/state/timeline.rs`): the Clips
+    section draws the selected clip's key times with a playhead (click or
+    drag), Play, Pause, and Loop; the viewport poses the clip at the
+    playhead, wrapping at the end when looping. MCP and Rhai
+    `pose_at_clip`. Tests: `tests/timeline.rs` (7). Open: moving and
+    deleting keys, interpolation curves, onion skinning.
 - [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and

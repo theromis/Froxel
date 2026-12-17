@@ -269,6 +269,7 @@
 	Clear	Wyczyść
 	Clear object	Wyczyść obiekt
 	Clear pose	Wyczyść pozę
+	Click or drag to move the playhead; marks are the clip's keys	Kliknij lub przeciągnij, aby przesunąć znacznik czasu; znaczki to klucze klipu
 	Click points on a surface; click a strand to edit it.	Klikaj punkty na powierzchni; kliknij pasmo, aby je edytować.
 	Clips	Klipy
 	Clockwise	Zgodnie z ruchem wskazówek
@@ -1027,6 +1028,7 @@
 	Path tracer	Path tracer
 	Path-trace samples per pixel before the frame is done.	Próbki śledzenia ścieżek na piksel, zanim klatka będzie gotowa.
 	Pattern	Wzór
+	Pause	Pauza
 	Pebble	Kamyk
 	Period	Okres
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Zakres szerokości płyt w komórkach wokół drewna lub w poprzek płaskiej płyty, np. pokładu.
 	Plates in the band.	Płyty w paśmie.
 	Plates per ring from the centre out, such as 5 9.	Płyty na pierścień od środka na zewnątrz, np. 5 9.
+	Play	Odtwórz
+	Play the clip in the viewport from the playhead	Odtwórz klip w widoku od znacznika czasu
 	Point	Punkt
 	Point at selection	Punkt przy zaznaczeniu
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Wskazuj czubkiem palca wskazującego; złącz kciuk i palec wskazujący, aby budować. Uszczypnięcia wzrokiem nie są używane.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Ziarno losowego wzoru
 	Seed of the random pattern.	Ziarno losowego wzoru.
 	Select a bone to pose it.	Wybierz kość, aby ustawić jej pozę.
+	Select a clip to play.	Wybierz klip do odtworzenia.
 	Select connected cells.	Zaznacz połączone komórki.
 	Select every instance of this template	Zaznacz wszystkie instancje tego szablonu
 	Select instances	Zaznacz instancje
@@ -1366,6 +1371,7 @@
 	Stagger	Przesunięcie
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Stawiaj kopie na innym obiekcie, np. terenie, zamiast na płaszczyźnie przy podstawie tego obiektu
 	Start	Początek
+	Start the clip over at its end instead of stopping	Na końcu zacznij klip od nowa zamiast się zatrzymać
 	Starter	Startowy
 	Statistics	Statystyki
 	Steep tops and sides	Strome szczyty i zbocza
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Krawędź komórki płaszczyzny na tej osi
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Współrzędna płaszczyzny wzdłuż osi w komórkach; puste to środek granic obiektu.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Współrzędna płaszczyzny wzdłuż osi w komórkach lokalnych, wielokrotność 0.5; puste to środek granic obiektu.
+	The playhead; the viewport shows the clip's pose there	Znacznik czasu; widok pokazuje w tym miejscu pozę klipu
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punkt pudełka siatki umieszczany w Pozycji: dolny narożnik, środek lub środek spodu.
 	The preview is still loading.	Podgląd nadal się wczytuje.
 	The preview pose as it is in the editor	Poza podglądu taka jak w edytorze

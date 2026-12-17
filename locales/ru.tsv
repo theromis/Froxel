@@ -269,6 +269,7 @@
 	Clear	Очистить
 	Clear object	Очистить объект
 	Clear pose	Сбросить позу
+	Click or drag to move the playhead; marks are the clip's keys	Щёлкните или потяните, чтобы сдвинуть указатель времени; метки — ключи клипа
 	Click points on a surface; click a strand to edit it.	Щёлкайте точки на поверхности; щёлкните прядь, чтобы править её.
 	Clips	Клипы
 	Clockwise	По часовой
@@ -1027,6 +1028,7 @@
 	Path tracer	Трассировщик путей
 	Path-trace samples per pixel before the frame is done.	Сэмплов трассировки путей на пиксель до готовности кадра.
 	Pattern	Узор
+	Pause	Пауза
 	Pebble	Галька
 	Period	Период
 	Perlin	Перлин
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Диапазон ширины пластины в ячейках вокруг древесины или поперёк плоской пластины, например палубы.
 	Plates in the band.	Пластин в полосе.
 	Plates per ring from the centre out, such as 5 9.	Пластин на кольцо от центра наружу, например 5 9.
+	Play	Пуск
+	Play the clip in the viewport from the playhead	Проиграть клип во вьюпорте от указателя времени
 	Point	Точка
 	Point at selection	Точка у выделения
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Указывайте кончиком указательного пальца; сведите большой и указательный, чтобы строить. Сведения пальцев по взгляду не используются.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Сид случайного узора
 	Seed of the random pattern.	Сид случайного узора.
 	Select a bone to pose it.	Выберите кость, чтобы задать позу.
+	Select a clip to play.	Выберите клип для проигрывания.
 	Select connected cells.	Выделить связанные ячейки.
 	Select every instance of this template	Выбрать все экземпляры этого шаблона
 	Select instances	Выбрать экземпляры
@@ -1366,6 +1371,7 @@
 	Stagger	Шахматка
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ставить копии на другой объект, например рельеф, а не на плоскость у основания этого объекта
 	Start	Начало
+	Start the clip over at its end instead of stopping	В конце начинать клип заново вместо остановки
 	Starter	Заготовка
 	Statistics	Статистика
 	Steep tops and sides	Крутые вершины и склоны
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Край ячейки плоскости по этой оси
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Координата плоскости по оси в ячейках; пусто — середина границ объекта.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координата плоскости по оси в локальных ячейках, кратно 0.5; пусто — середина границ объекта.
+	The playhead; the viewport shows the clip's pose there	Указатель времени; вьюпорт показывает позу клипа в этот момент
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точка коробки меша, ставящаяся в Позицию: нижний угол, центр или центр низа.
 	The preview is still loading.	Предпросмотр ещё загружается.
 	The preview pose as it is in the editor	Поза предпросмотра, как в редакторе

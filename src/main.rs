@@ -591,6 +591,13 @@ impl Shell {
         if self.session.poll_modifier_job() {
             ctx.request_repaint_after(std::time::Duration::from_millis(30));
         }
+        // A playing clip poses the preview at its new time every frame.
+        if self.session.playback.playing {
+            let dt = ctx.input(|input| input.stable_dt).min(0.1);
+            if self.session.advance_playback(dt) {
+                ctx.request_repaint();
+            }
+        }
 
         // Only a change is sent: every viewport command asks egui for another
         // frame, so sending the title each frame kept an idle window drawing.

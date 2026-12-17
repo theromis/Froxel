@@ -269,6 +269,7 @@
 	Clear	Boşalt
 	Clear object	Nesneyi boşalt
 	Clear pose	Pozu temizle
+	Click or drag to move the playhead; marks are the clip's keys	Oynatma imlecini taşımak için tıklayın veya sürükleyin; işaretler klibin anahtarlarıdır
 	Click points on a surface; click a strand to edit it.	Bir yüzey üzerinde noktalara tıklayın; düzenlemek için bir tele tıklayın.
 	Clips	Klipler
 	Clockwise	Saat yönü
@@ -1027,6 +1028,7 @@
 	Path tracer	Yol izleyici
 	Path-trace samples per pixel before the frame is done.	Kare tamamlanmadan önce piksel başına yol izleme örnekleri.
 	Pattern	Desen
+	Pause	Duraklat
 	Pebble	Çakıl
 	Period	Periyot
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Ahşabın çevresinde veya güverte gibi düz bir plakanın karşısında plaka genişliği aralığı, hücre cinsinden.
 	Plates in the band.	Banttaki plakalar.
 	Plates per ring from the centre out, such as 5 9.	Merkezden dışa doğru halka başına plakalar, örneğin 5 9.
+	Play	Oynat
+	Play the clip in the viewport from the playhead	Klibi görünümde oynatma imlecinden oynat
 	Point	Nokta
 	Point at selection	Seçimde nokta
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	İşaret parmağının ucuyla gösterin; inşa etmek için başparmak ile işaret parmağını birleştirin. Bakışla yapılan çimdikler kullanılmaz.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Rastgele desenin tohumu
 	Seed of the random pattern.	Rastgele desenin tohumu.
 	Select a bone to pose it.	Poz vermek için bir kemik seçin.
+	Select a clip to play.	Oynatmak için bir klip seçin.
 	Select connected cells.	Bağlı hücreleri seçer.
 	Select every instance of this template	Bu şablonun tüm örneklerini seç
 	Select instances	Örnekleri seç
@@ -1366,6 +1371,7 @@
 	Stagger	Şaşırt
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Kopyaları bu nesnenin tabanındaki bir düzlem yerine arazi gibi başka bir nesnenin üstüne koy
 	Start	Başlangıç
+	Start the clip over at its end instead of stopping	Durmak yerine klibi sonunda baştan başlat
 	Starter	Temel
 	Statistics	İstatistikler
 	Steep tops and sides	Dik tepeler ve yamaçlar
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Düzlemin bu eksendeki hücre kenarı
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Düzlemin eksen boyunca koordinatı, hücre cinsinden; boş, nesnenin sınırlarının ortasıdır.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Düzlemin eksen boyunca koordinatı, yerel hücrelerde, 0.5'in katı; boş, nesnenin sınırlarının ortasıdır.
+	The playhead; the viewport shows the clip's pose there	Oynatma imleci; görünüm klibin oradaki pozunu gösterir
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Mesh kutusunun Konum'a yerleştirilen noktası: alt köşe, merkez veya tabanın merkezi.
 	The preview is still loading.	Önizleme hâlâ yükleniyor.
 	The preview pose as it is in the editor	Düzenleyicideki haliyle önizleme pozu

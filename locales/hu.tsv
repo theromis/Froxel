@@ -269,6 +269,7 @@
 	Clear	Ürítés
 	Clear object	Objektum ürítése
 	Clear pose	Póz törlése
+	Click or drag to move the playhead; marks are the clip's keys	Kattintson vagy húzza a lejátszófej mozgatásához; a jelek a klip kulcsai
 	Click points on a surface; click a strand to edit it.	Kattintson pontokra egy felületen; egy szálra kattintva szerkesztheti.
 	Clips	Klipek
 	Clockwise	Óramutató járása szerint
@@ -1027,6 +1028,7 @@
 	Path tracer	Útvonalkövető
 	Path-trace samples per pixel before the frame is done.	Útvonalkövetési minták pixelenként, mielőtt a képkocka elkészül.
 	Pattern	Minta
+	Pause	Szünet
 	Pebble	Kavics
 	Period	Periódus
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Lemezszélesség-tartomány cellákban a fa körül, vagy egy lapos lemezen, például fedélzeten keresztben.
 	Plates in the band.	Lemezek a sávban.
 	Plates per ring from the centre out, such as 5 9.	Lemezek gyűrűnként a középponttól kifelé, például 5 9.
+	Play	Lejátszás
+	Play the clip in the viewport from the playhead	A klip lejátszása a nézetben a lejátszófejtől
 	Point	Pont
 	Point at selection	Pont a kijelölésnél
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Mutasson a mutatóujja hegyével; csippentse össze a hüvelyk- és mutatóujját az építéshez. A tekintettel tett csippentések nem számítanak.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	A véletlen minta magja
 	Seed of the random pattern.	A véletlen minta magja.
 	Select a bone to pose it.	Válasszon csontot a pózoláshoz.
+	Select a clip to play.	Válasszon lejátszandó klipet.
 	Select connected cells.	Összefüggő cellák kijelölése.
 	Select every instance of this template	A sablon összes példányának kijelölése
 	Select instances	Példányok kijelölése
@@ -1366,6 +1371,7 @@
 	Stagger	Lépcsőzés
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	A másolatok egy másik objektumra, például terepre kerülnek, nem az objektum alapjánál lévő síkra
 	Start	Kezdet
+	Start the clip over at its end instead of stopping	A klip a végén elölről kezdődik megállás helyett
 	Starter	Kezdő
 	Statistics	Statisztika
 	Steep tops and sides	Meredek csúcsok és oldalak
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	A sík cellaéle ezen a tengelyen
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	A sík koordinátája a tengely mentén cellákban; üresen az objektum határainak közepe.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	A sík koordinátája a tengely mentén helyi cellákban, 0.5 többszöröse; üresen az objektum határainak közepe.
+	The playhead; the viewport shows the clip's pose there	A lejátszófej; a nézet ott a klip pózát mutatja
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	A háló dobozának a Pozícióra helyezett pontja: az alsó sarok, a középpont vagy az alj közepe.
 	The preview is still loading.	Az előnézet még töltődik.
 	The preview pose as it is in the editor	Az előnézeti póz, ahogy a szerkesztőben van

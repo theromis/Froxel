@@ -689,6 +689,18 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
             session.set_pose(pose)?;
             Ok(json!({"bones": session.pose.len()}))
         }
+        "pose.clip" => {
+            let name = req_str(&params, "name")?;
+            let time = opt_f64(&params, "time")?.unwrap_or(0.0) as f32;
+            let looping = opt_bool(&params, "loop")?.unwrap_or(false);
+            let (shown, length) = session.pose_at_clip(&name, time, looping)?;
+            Ok(json!({
+                "name": name,
+                "time": shown,
+                "length": length,
+                "bones": session.pose.len(),
+            }))
+        }
         "pose.clear" => {
             session.clear_pose();
             Ok(json!({"bones": 0}))

@@ -215,6 +215,7 @@ pub(crate) const OPS: &[Op] = &[
     op("list_bones", "rig.list", Read, 0),
     op("set_pose", "pose.set", Write, 0),
     op("clear_pose", "pose.clear", Write, 0),
+    op("pose_at_clip", "pose.clip", Write, 0),
     op("add_clip", "clip.add", Add, 0),
     op("set_clip_keys", "clip.keys", Write, 0),
     op("list_clips", "clip.list", Read, 0),

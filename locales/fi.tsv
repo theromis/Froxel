@@ -269,6 +269,7 @@
 	Clear	Tyhjennä
 	Clear object	Tyhjennä objekti
 	Clear pose	Tyhjennä asento
+	Click or drag to move the playhead; marks are the clip's keys	Napsauta tai vedä siirtääksesi toistopäätä; merkit ovat leikkeen avaimet
 	Click points on a surface; click a strand to edit it.	Napsauta pisteitä pinnalla; napsauta säiettä muokataksesi sitä.
 	Clips	Leikkeet
 	Clockwise	Myötäpäivään
@@ -1027,6 +1028,7 @@
 	Path tracer	Polunjäljitin
 	Path-trace samples per pixel before the frame is done.	Polunjäljityksen näytteet pikseliä kohti ennen kuvan valmistumista.
 	Pattern	Kuvio
+	Pause	Tauko
 	Pebble	Pikkukivi
 	Period	Jakso
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Levyn leveysväli soluina puun ympäri tai litteän levyn, kuten kannen, poikki.
 	Plates in the band.	Levyt vyöhykkeellä.
 	Plates per ring from the centre out, such as 5 9.	Levyjä rengasta kohti keskeltä ulospäin, esim. 5 9.
+	Play	Toista
+	Play the clip in the viewport from the playhead	Toista leike näkymässä toistopäästä alkaen
 	Point	Piste
 	Point at selection	Piste valintaan
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Osoita etusormen kärjellä; nipistä peukalo ja etusormi yhteen rakentaaksesi. Katseella tehtyjä nipistyksiä ei käytetä.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Satunnaisen kuvion siemen
 	Seed of the random pattern.	Satunnaisen kuvion siemen.
 	Select a bone to pose it.	Valitse luu asettaaksesi sen asennon.
+	Select a clip to play.	Valitse toistettava leike.
 	Select connected cells.	Valitse yhtenäiset solut.
 	Select every instance of this template	Valitse tämän mallin kaikki ilmentymät
 	Select instances	Valitse ilmentymät
@@ -1366,6 +1371,7 @@
 	Stagger	Porrasta
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Aseta kopiot toisen objektin, kuten maaston, päälle tämän objektin pohjan tason sijaan
 	Start	Alku
+	Start the clip over at its end instead of stopping	Aloita leike alusta sen lopussa pysähtymisen sijaan
 	Starter	Aloituspohja
 	Statistics	Tilastot
 	Steep tops and sides	Jyrkät huiput ja rinteet
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Tason solureuna tällä akselilla
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Tason koordinaatti akselia pitkin soluina; tyhjä on objektin rajojen keskikohta.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Tason koordinaatti akselia pitkin paikallisina soluina, 0.5:n monikerta; tyhjä on objektin rajojen keskikohta.
+	The playhead; the viewport shows the clip's pose there	Toistopää; näkymä näyttää leikkeen asennon siinä
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Verkon laatikon piste, joka sijoitetaan Sijaintiin: alakulma, keskipiste tai pohjan keskipiste.
 	The preview is still loading.	Esikatselu latautuu vielä.
 	The preview pose as it is in the editor	Esikatseluasento sellaisena kuin se on editorissa

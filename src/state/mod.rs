@@ -1145,6 +1145,7 @@ mod strand_tool;
 mod strands;
 #[cfg(any(test, feature = "tabletop"))]
 pub(crate) mod tabletop;
+pub(crate) mod timeline;
 mod ui;
 mod vox;
 pub use strands::WorldBox;
@@ -1327,6 +1328,8 @@ pub struct Session {
     pub clip_draft: String,
     /// Time in seconds that Key pose writes.
     pub clip_time: f32,
+    /// The timeline's Play and Loop (`state/timeline.rs`). Not part of undo.
+    pub playback: timeline::Playback,
     /// Mirror copies the bound bone subtree too.
     pub mirror_bones: bool,
     /// Options for File > Export Mesh.

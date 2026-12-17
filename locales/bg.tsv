@@ -269,6 +269,7 @@
 	Clear	Изчистване
 	Clear object	Изчисти обекта
 	Clear pose	Изчисти позата
+	Click or drag to move the playhead; marks are the clip's keys	Щракнете или плъзнете, за да преместите курсора за време; маркерите са ключовете на клипа
 	Click points on a surface; click a strand to edit it.	Щракнете точки върху повърхност; щракнете нишка, за да я редактирате.
 	Clips	Клипове
 	Clockwise	По часовника
@@ -1027,6 +1028,7 @@
 	Path tracer	Трасиране на пътища
 	Path-trace samples per pixel before the frame is done.	Проби за трасиране на пътища на пиксел, преди кадърът да е готов.
 	Pattern	Шарка
+	Pause	Пауза
 	Pebble	Камъче
 	Period	Период
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Диапазон на ширината на плочите в клетки около дървото или напречно на плоска плоча като палуба.
 	Plates in the band.	Плочи в ивицата.
 	Plates per ring from the centre out, such as 5 9.	Плочи на пръстен от центъра навън, например 5 9.
+	Play	Пусни
+	Play the clip in the viewport from the playhead	Пусни клипа във визуализацията от курсора за време
 	Point	Точка
 	Point at selection	Точка при селекцията
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Сочете с върха на показалеца; съберете палеца и показалеца, за да строите. Щипванията с поглед не се използват.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Семе на случайната шарка
 	Seed of the random pattern.	Семе на случайната шарка.
 	Select a bone to pose it.	Изберете кост, за да я позирате.
+	Select a clip to play.	Изберете клип за пускане.
 	Select connected cells.	Избира свързаните клетки.
 	Select every instance of this template	Избор на всички екземпляри на шаблона
 	Select instances	Избор на екземплярите
@@ -1366,6 +1371,7 @@
 	Stagger	Разместване
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Постави копията върху друг обект, например терен, вместо върху равнина при основата на този обект
 	Start	Начало
+	Start the clip over at its end instead of stopping	Започни клипа отначало в края му, вместо да спира
 	Starter	Начален
 	Statistics	Статистика
 	Steep tops and sides	Стръмни върхове и склонове
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Ръбът на клетката на равнината по тази ос
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Координатата на равнината по оста в клетки; празно е средата на границите на обекта.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координатата на равнината по оста в локални клетки, кратна на 0.5; празно е средата на границите на обекта.
+	The playhead; the viewport shows the clip's pose there	Курсорът за време; визуализацията показва позата на клипа там
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точката от кутията на мрежата, поставена в Позиция: долният ъгъл, центърът или центърът на дъното.
 	The preview is still loading.	Прегледът още се зарежда.
 	The preview pose as it is in the editor	Позата за преглед, както е в редактора

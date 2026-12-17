@@ -269,6 +269,7 @@
 	Clear	Очистити
 	Clear object	Очистити об'єкт
 	Clear pose	Скинути позу
+	Click or drag to move the playhead; marks are the clip's keys	Клацніть або потягніть, щоб пересунути вказівник часу; мітки — ключі кліпу
 	Click points on a surface; click a strand to edit it.	Клацайте точки на поверхні; клацніть пасмо, щоб редагувати його.
 	Clips	Кліпи
 	Clockwise	За годинниковою
@@ -1027,6 +1028,7 @@
 	Path tracer	Трасувальник шляхів
 	Path-trace samples per pixel before the frame is done.	Семплів трасування шляхів на піксель до готовності кадру.
 	Pattern	Візерунок
+	Pause	Пауза
 	Pebble	Галька
 	Period	Період
 	Perlin	Перлін
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Діапазон ширини пластини в комірках навколо деревини або поперек пласкої пластини, наприклад палуби.
 	Plates in the band.	Пластин у смузі.
 	Plates per ring from the centre out, such as 5 9.	Пластин на кільце від центру назовні, наприклад 5 9.
+	Play	Пуск
+	Play the clip in the viewport from the playhead	Програти кліп у в'юпорті від вказівника часу
 	Point	Точка
 	Point at selection	Точка біля виділення
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Вказуйте кінчиком вказівного пальця; зведіть великий і вказівний, щоб будувати. Зведення пальців за поглядом не використовуються.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Сід випадкового візерунка
 	Seed of the random pattern.	Сід випадкового візерунка.
 	Select a bone to pose it.	Виберіть кістку, щоб задати позу.
+	Select a clip to play.	Виберіть кліп для програвання.
 	Select connected cells.	Виділити зв'язані комірки.
 	Select every instance of this template	Вибрати всі екземпляри цього шаблону
 	Select instances	Вибрати екземпляри
@@ -1366,6 +1371,7 @@
 	Stagger	Шахівка
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ставити копії на інший об’єкт, наприклад рельєф, а не на площину біля основи цього об’єкта
 	Start	Початок
+	Start the clip over at its end instead of stopping	Наприкінці починати кліп знову замість зупинки
 	Starter	Заготовка
 	Statistics	Статистика
 	Steep tops and sides	Круті вершини й схили
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Край комірки площини по цій осі
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Координата площини по осі в комірках; порожньо — середина меж об'єкта.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координата площини по осі в локальних комірках, кратно 0.5; порожньо — середина меж об'єкта.
+	The playhead; the viewport shows the clip's pose there	Вказівник часу; в'юпорт показує позу кліпу в цей момент
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точка коробки меша, що ставиться в Позицію: нижній кут, центр або центр низу.
 	The preview is still loading.	Перегляд ще завантажується.
 	The preview pose as it is in the editor	Поза перегляду, як у редакторі

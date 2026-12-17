@@ -1663,6 +1663,8 @@ set_clip_keys(name, bone, [#{time: 0.0, rotation: [0.0, 0.0, 0.0, 1.0]},
                            #{time: 0.5, translation: [0.0, 0.0, 1.0], scale: [1.0, 1.0, 1.0]}]);
 let clips = list_clips();                    // [#{name, bones: [#{bone, keys}]}, …]
 remove_clip(name);
+pose_at_clip(name, 0.25);                    // the clip's pose at 0.25 s
+pose_at_clip(name, 1.25, #{loop: true});     // wrapped: the pose at 0.25 s of a 1 s clip
 
 has_bone(name); has_clip(name); has_object(name);   // true or false
 ```

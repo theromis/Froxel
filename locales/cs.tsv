@@ -269,6 +269,7 @@
 	Clear	Vymazat
 	Clear object	Vyprázdnit objekt
 	Clear pose	Vymazat pózu
+	Click or drag to move the playhead; marks are the clip's keys	Kliknutím nebo tažením posunete ukazatel času; značky jsou klíče klipu
 	Click points on a surface; click a strand to edit it.	Klikejte body na povrchu; klikněte na pramen pro jeho úpravu.
 	Clips	Klipy
 	Clockwise	Po směru hodin
@@ -1027,6 +1028,7 @@
 	Path tracer	Path tracer
 	Path-trace samples per pixel before the frame is done.	Vzorky sledování cest na pixel, než je snímek hotový.
 	Pattern	Vzor
+	Pause	Pozastavit
 	Pebble	Oblázek
 	Period	Perioda
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Rozsah šířky desek v buňkách kolem dřeva nebo napříč plochou deskou, např. palubou.
 	Plates in the band.	Desky v pásu.
 	Plates per ring from the centre out, such as 5 9.	Desky na prstenec od středu ven, např. 5 9.
+	Play	Přehrát
+	Play the clip in the viewport from the playhead	Přehrát klip ve výřezu od ukazatele času
 	Point	Bod
 	Point at selection	Bod u výběru
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Ukazujte špičkou ukazováčku; spojte palec a ukazováček a stavějte. Štípnutí pohledem se nepoužívají.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Semínko náhodného vzoru
 	Seed of the random pattern.	Semínko náhodného vzoru.
 	Select a bone to pose it.	Vyberte kost pro nastavení její pózy.
+	Select a clip to play.	Vyberte klip k přehrání.
 	Select connected cells.	Vybrat souvislé buňky.
 	Select every instance of this template	Vybrat všechny instance této šablony
 	Select instances	Vybrat instance
@@ -1366,6 +1371,7 @@
 	Stagger	Prostřídání
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Postavit kopie na jiný objekt, například terén, místo na rovinu u základny tohoto objektu
 	Start	Začátek
+	Start the clip over at its end instead of stopping	Na konci začít klip znovu místo zastavení
 	Starter	Startovní
 	Statistics	Statistiky
 	Steep tops and sides	Strmé vrcholy a svahy
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Hrana buňky roviny na této ose
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Souřadnice roviny podél osy v buňkách; prázdné je střed hranic objektu.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Souřadnice roviny podél osy v lokálních buňkách, násobek 0.5; prázdné je střed hranic objektu.
+	The playhead; the viewport shows the clip's pose there	Ukazatel času; výřez ukazuje pózu klipu v tomto čase
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Bod kvádru sítě umístěný na Pozici: dolní roh, střed, nebo střed spodku.
 	The preview is still loading.	Náhled se stále načítá.
 	The preview pose as it is in the editor	Náhledová póza, jak je v editoru

@@ -497,7 +497,9 @@ straight and symmetrical; show poses with bones instead of sculpting them.
    `restFromPose: true` after `set_pose`); poses and clips turn on top of it.
 4. `add_clip`, then `set_clip_keys` per bone. Keys are local TRS in voxel
    space; `translation` is the full offset from the parent, not a delta.
-   Times are increasing and start at 0 or later.
+   Times are increasing and start at 0 or later. Check a clip with
+   `pose_at_clip` at a few times (`loop: true` across its end) and a
+   `screenshot` or `preview` of each.
 
 Clips are saved in the `.vox` and exported as glTF animations.
 

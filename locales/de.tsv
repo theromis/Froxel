@@ -269,6 +269,7 @@
 	Clear	Leeren
 	Clear object	Objekt leeren
 	Clear pose	Pose löschen
+	Click or drag to move the playhead; marks are the clip's keys	Klicken oder ziehen, um den Abspielkopf zu bewegen; die Marken sind die Schlüssel des Clips
 	Click points on a surface; click a strand to edit it.	Punkte auf einer Oberfläche klicken; einen Strang klicken, um ihn zu bearbeiten.
 	Clips	Clips
 	Clockwise	Im Uhrzeigersinn
@@ -1027,6 +1028,7 @@
 	Path tracer	Pathtracer
 	Path-trace samples per pixel before the frame is done.	Pathtracing-Samples pro Pixel, bis das Bild fertig ist.
 	Pattern	Muster
+	Pause	Pause
 	Pebble	Kiesel
 	Period	Periode
 	Perlin	Perlin
@@ -1063,6 +1065,8 @@
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Plattenbreitenbereich in Zellen um das Holz oder quer über eine flache Platte wie ein Deck.
 	Plates in the band.	Platten im Band.
 	Plates per ring from the centre out, such as 5 9.	Platten pro Ring von der Mitte nach außen, etwa 5 9.
+	Play	Abspielen
+	Play the clip in the viewport from the playhead	Den Clip im Ansichtsfenster ab dem Abspielkopf abspielen
 	Point	Punkt
 	Point at selection	Punkt an Auswahl
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Mit der Zeigefingerspitze zeigen; Daumen und Zeigefinger zusammenführen, um zu bauen. Tippen per Blick wird nicht verwendet.
@@ -1253,6 +1257,7 @@
 	Seed of the random pattern	Seed des Zufallsmusters
 	Seed of the random pattern.	Seed des Zufallsmusters.
 	Select a bone to pose it.	Einen Knochen wählen, um ihn zu posieren.
+	Select a clip to play.	Wählen Sie einen Clip zum Abspielen.
 	Select connected cells.	Verbundene Zellen auswählen.
 	Select every instance of this template	Alle Instanzen dieser Vorlage auswählen
 	Select instances	Instanzen auswählen
@@ -1366,6 +1371,7 @@
 	Stagger	Versetzen
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Die Kopien auf ein anderes Objekt stellen, etwa ein Gelände, statt auf eine Ebene an der Basis dieses Objekts
 	Start	Start
+	Start the clip over at its end instead of stopping	Den Clip am Ende von vorn beginnen statt anzuhalten
 	Starter	Starter
 	Statistics	Statistik
 	Steep tops and sides	Steile Kuppen und Hänge
@@ -1459,6 +1465,7 @@
 	The plane's cell edge on this axis	Die Zellkante der Ebene auf dieser Achse
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Die Koordinate der Ebene entlang der Achse in Zellen; leer ist die Mitte der Objektgrenzen.
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Die Koordinate der Ebene entlang der Achse in lokalen Zellen, ein Vielfaches von 0.5; leer ist die Mitte der Objektgrenzen.
+	The playhead; the viewport shows the clip's pose there	Der Abspielkopf; das Ansichtsfenster zeigt dort die Pose des Clips
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Der Punkt der Mesh-Box, der bei Position liegt: die untere Ecke, die Mitte oder die Mitte der Unterseite.
 	The preview is still loading.	Die Vorschau lädt noch.
 	The preview pose as it is in the editor	Die Vorschaupose wie im Editor
