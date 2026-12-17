@@ -94,6 +94,7 @@ impl Session {
             clip_time: 0.0,
             playback: super::timeline::Playback::default(),
             selected_key: None,
+            onion: super::timeline::Onion::default(),
             mirror_bones: false,
             export: crate::export::MeshExport {
                 vertex_colors: false,

@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Добавя видимите клетки до тази сцена като статични обекти. Ригът, скриптовете и нишките остават в библиотеката.
 	Add, remove, or paint	Добавяне, премахване или боядисване
 	Added {0} to My models.	{0} е добавен в Моите модели.
+	After	След
 	Algae	Водорасли
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слотове за водорасли от дъното на ивицата до върха ѝ. Празно е активният слот.
 	Align	Подравняване
@@ -146,6 +147,7 @@
 	Bare	Голо
 	Bark	Кора
 	Bark slot	Слот за кора
+	Before	Преди
 	Bend	Огъване
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Огъването извива клетките към посока; стесняването ги мащабира напречно на оста; усукването ги върти около нея; изместването бута повърхността навътре и навън с шум, за буци и израстъци; мащабът уголемява част (глава, око, перка) около точка с плавно затихване, така че чертите на малко същество получават нужните им клетки.
 	Bevel	Скосяване
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По един на ред: x y z, после незадължителни rx ry roll flatTop noise frequency. Пропусната стойност взема стойностите по подразбиране по-долу.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	По една точка x y z на ред, в локалните клетки на активния обект (или световни клетки със Свят). Може да висят над или да потъват под повърхността: всяка проба прилепва към най-близката повърхностна клетка.
 	One road per line: x y, x y, …	По един път на ред: x y, x y, …
+	Onion skin	Луковична кожа
 	Only	Само
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Шарката получават само клетки от тези слотове, например 2. Празно е всеки слот.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Само клетки от тези слотове, например 3 4. Празно е всеки слот.
@@ -979,6 +982,7 @@
 	Outline	Контур
 	Outline from selection	Контур от селекцията
 	Outline points, one u v pair per line, in order	Точки на контура, по една двойка u v на ред, по ред
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Очертай частите и скелета при ключовете около курсора за време: червено преди, зелено след
 	Outside the build area.	Извън зоната за строене.
 	PNG	PNG
 	Paint	Боядисване

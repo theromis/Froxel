@@ -320,6 +320,124 @@ impl Session {
     }
 }
 
+/// Onion skinning: the clip's poses at the keys around the playhead, drawn
+/// in the viewport as outlines of the posed parts and the skeleton.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Onion {
+    pub on: bool,
+    /// How many keys before the playhead to show, 0..=MAX_ONION.
+    pub before: u8,
+    /// How many keys after it.
+    pub after: u8,
+}
+
+/// The most keys onion skinning shows on either side.
+pub const MAX_ONION: u8 = 4;
+
+impl Default for Onion {
+    fn default() -> Self {
+        Self {
+            on: false,
+            before: 1,
+            after: 1,
+        }
+    }
+}
+
+/// One onion skin: a pose of the clip at a key, `step` keys from the
+/// playhead (negative before it, positive after).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Ghost {
+    pub step: i32,
+    pub time: f32,
+    pub pose: crate::rig::Pose,
+}
+
+/// The eight corners of the inclusive cell box `min..=max`.
+fn box_corners(min: Cell, max: Cell) -> [glam::Vec3; 8] {
+    let lo = glam::Vec3::new(min.0 as f32, min.1 as f32, min.2 as f32);
+    let hi = glam::Vec3::new(max.0 as f32 + 1.0, max.1 as f32 + 1.0, max.2 as f32 + 1.0);
+    std::array::from_fn(|i| {
+        glam::Vec3::new(
+            if i & 1 == 0 { lo.x } else { hi.x },
+            if i & 2 == 0 { lo.y } else { hi.y },
+            if i & 4 == 0 { lo.z } else { hi.z },
+        )
+    })
+}
+
+impl Session {
+    /// The onion skins to draw: the selected clip's poses at up to
+    /// `before` keys before the playhead and `after` keys after it, nearest
+    /// first. Empty when onion skinning is off, without a clip, or while it
+    /// plays.
+    pub fn onion_ghosts(&self) -> Vec<Ghost> {
+        if !self.onion.on || self.playback.playing {
+            return Vec::new();
+        }
+        let Some(clip) = self.timeline_clip() else {
+            return Vec::new();
+        };
+        let mut times: Vec<f32> = clip
+            .tracks
+            .iter()
+            .flat_map(|track| track.keys.iter().map(|key| key.time))
+            .collect();
+        times.sort_by(f32::total_cmp);
+        times.dedup_by(|a, b| (*a - *b).abs() < SAME_TIME);
+        let now = self.clip_time;
+        let earlier = times
+            .iter()
+            .rev()
+            .filter(|time| **time < now - SAME_TIME)
+            .take(self.onion.before.min(MAX_ONION) as usize)
+            .enumerate()
+            .map(|(i, time)| (-(i as i32) - 1, *time));
+        let later = times
+            .iter()
+            .filter(|time| **time > now + SAME_TIME)
+            .take(self.onion.after.min(MAX_ONION) as usize)
+            .enumerate()
+            .map(|(i, time)| (i as i32 + 1, *time));
+        earlier
+            .chain(later)
+            .map(|(step, time)| Ghost {
+                step,
+                time,
+                pose: crate::sprites::clip_pose(&self.skeleton, clip, time),
+            })
+            .collect()
+    }
+
+    /// The world corners of every shown object as `pose` places it, one box
+    /// of eight corners per object, for the onion skin outlines. Objects
+    /// `pose` leaves where the preview has them are left out: their outline
+    /// would only cover the part itself.
+    pub fn ghost_boxes(&self, pose: &crate::rig::Pose) -> Vec<[glam::Vec3; 8]> {
+        let (Ok(deltas), Ok(now)) = (
+            crate::rig::skin_deltas(&self.skeleton, pose),
+            crate::rig::skin_deltas(&self.skeleton, &self.pose),
+        ) else {
+            return Vec::new();
+        };
+        self.objects
+            .iter()
+            .filter(|object| !object.hidden)
+            .filter_map(|object| {
+                let joint = self.skeleton.joint_or_root(object.bone.as_deref()).ok()? as usize;
+                let delta = *deltas.get(joint)?;
+                if delta.abs_diff_eq(*now.get(joint)?, 1.0e-4) {
+                    return None;
+                }
+                let (min, max) = super::geom::cell_bounds(object.cells.keys().copied())?;
+                let t = object.translation;
+                let shift = glam::Vec3::new(t.0 as f32, t.1 as f32, t.2 as f32);
+                Some(box_corners(min, max).map(|corner| delta.transform_point3(corner + shift)))
+            })
+            .collect()
+    }
+}
+
 #[cfg(test)]
 #[path = "../../tests/timeline.rs"]
 mod tests;

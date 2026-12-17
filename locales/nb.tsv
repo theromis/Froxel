@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Legg synlige celler ved siden av denne scenen som statiske objekter. Rigg, skript og tråder blir i biblioteket.
 	Add, remove, or paint	Legg til, fjern eller mal
 	Added {0} to My models.	La til {0} i Mine modeller.
+	After	Etter
 	Algae	Alger
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algeplasser fra bunnen av båndet til toppen. Tom er den aktive plassen.
 	Align	Juster
@@ -146,6 +147,7 @@
 	Bare	Bar
 	Bark	Bark
 	Bark slot	Barkplass
+	Before	Før
 	Bend	Bøy
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Bøy krøller cellene mot en retning; avsmalning skalerer dem på tvers av aksen; vri dreier dem om den; forskyv skyver overflaten inn og ut med støy, for klumper og knaster; skaler forstørrer en del (et hode, et øye, en finne) om et punkt med jevn avtagning, så et lite vesens trekk får cellene de trenger.
 	Bevel	Avfasing
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Én per linje: x y z, så valgfritt rx ry roll flatTop noise frequency. En utelatt verdi tar standardene nedenfor.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Ett punkt x y z per linje, i det aktive objektets lokale celler (eller verdensceller med Verden). De kan sveve over eller synke under overflaten: hver prøve festes til nærmeste overflatecelle.
 	One road per line: x y, x y, …	Én vei per linje: x y, x y, …
+	Onion skin	Løkskall
 	Only	Bare
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Bare celler i disse plassene får mønsteret, som 2. Tom er alle plasser.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Bare celler i disse plassene, som 3 4. Tom er alle plasser.
@@ -979,6 +982,7 @@
 	Outline	Omriss
 	Outline from selection	Omriss fra utvalg
 	Outline points, one u v pair per line, in order	Omrisspunkter, ett u v-par per linje, i rekkefølge
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Omriss av deler og skjelett ved nøklene rundt avspillingshodet: rødt før, grønt etter
 	Outside the build area.	Utenfor byggeområdet.
 	PNG	PNG
 	Paint	Mal

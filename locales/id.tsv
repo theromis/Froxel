@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Tambahkan sel terlihat di samping adegan ini sebagai objek statis. Rig, skrip, dan untai tetap di pustaka.
 	Add, remove, or paint	Tambah, hapus, atau warnai
 	Added {0} to My models.	{0} ditambahkan ke Model saya.
+	After	Sesudah
 	Algae	Alga
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Slot alga dari dasar pita ke puncaknya. Kosong berarti slot aktif.
 	Align	Sejajarkan
@@ -146,6 +147,7 @@
 	Bare	Gundul
 	Bark	Kulit kayu
 	Bark slot	Slot kulit kayu
+	Before	Sebelum
 	Bend	Tekuk
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Tekuk melengkungkan sel ke suatu arah; runcing menskalakannya melintang sumbu; puntir memutarnya di sekitar sumbu; geser permukaan mendorong permukaan keluar-masuk dengan derau, untuk benjolan dan bonggol; skala memperbesar bagian (kepala, mata, sirip) di sekitar titik dengan peluruhan halus, agar fitur makhluk kecil mendapat sel yang dibutuhkan.
 	Bevel	Bevel
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Satu per baris: x y z, lalu opsional rx ry roll flatTop noise frequency. Nilai yang dilewati memakai bawaan di bawah.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Satu titik x y z per baris, dalam sel lokal objek aktif (atau sel dunia dengan Dunia). Boleh melayang di atas atau tenggelam di bawah permukaan: setiap sampel menempel ke sel permukaan terdekat.
 	One road per line: x y, x y, …	Satu jalan per baris: x y, x y, …
+	Onion skin	Kulit bawang
 	Only	Hanya
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Hanya sel dari slot ini yang mendapat pola, misalnya 2. Kosong berarti semua slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Hanya sel dari slot ini, misalnya 3 4. Kosong berarti semua slot.
@@ -979,6 +982,7 @@
 	Outline	Garis luar
 	Outline from selection	Garis luar dari seleksi
 	Outline points, one u v pair per line, in order	Titik garis luar, satu pasang u v per baris, berurutan
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Garis bagian dan kerangka pada kunci di sekitar penunjuk waktu: merah sebelum, hijau sesudah
 	Outside the build area.	Di luar area bangun.
 	PNG	PNG
 	Paint	Warnai

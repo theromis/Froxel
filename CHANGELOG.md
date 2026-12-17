@@ -16,6 +16,9 @@
   row in the Clips section or with MCP and Rhai `set_clip_interpolation`;
   the glTF export writes `LINEAR`, `STEP`, and `CUBICSPLINE` samplers that
   play as the viewport shows. `MVAN` version 4 stores it.
+- Onion skinning: the Clips section's Onion skin outlines the parts and the
+  skeleton at the clip's keys before (red) and after (green) the playhead,
+  1 to 4 each way; MCP `set_view` `onionSkin`, `onionBefore`, `onionAfter`.
 - View > Frame Selected (**.**) and Frame All (**Home**, Fn+← on a Mac
   laptop) aim the camera at the selection or at every shown object and keep
   the angle; a double click on an Objects row frames that object; MCP

@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Aggiunge le celle visibili accanto a questa scena come oggetti statici. Rig, script e filamenti restano nella libreria.
 	Add, remove, or paint	Aggiungi, rimuovi o dipingi
 	Added {0} to My models.	{0} aggiunto a I miei modelli.
+	After	Dopo
 	Algae	Alghe
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Slot delle alghe dal fondo della fascia alla cima. Vuoto è lo slot attivo.
 	Align	Allinea
@@ -146,6 +147,7 @@
 	Bare	Nudo
 	Bark	Corteccia
 	Bark slot	Slot corteccia
+	Before	Prima
 	Bend	Piega
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Piega curva le celle verso una direzione; rastrema le scala trasversalmente all'asse; torci le ruota attorno a esso; disloca spinge la superficie dentro e fuori con il rumore, per bozzi e nodosità; scala ingrandisce una parte (testa, occhio, pinna) attorno a un punto con un decadimento morbido, così i tratti di una piccola creatura hanno le celle necessarie.
 	Bevel	Smusso
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Uno per riga: x y z, poi opzionali rx ry roll flatTop noise frequency. Un valore omesso prende i predefiniti qui sotto.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un punto x y z per riga, in celle locali dell'oggetto attivo (o celle del mondo con Mondo). Possono galleggiare sopra o affondare sotto la superficie: ogni campione si aggancia alla cella di superficie più vicina.
 	One road per line: x y, x y, …	Una strada per riga: x y, x y, …
+	Onion skin	Buccia di cipolla
 	Only	Solo
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Solo le celle di questi slot ricevono il motivo, ad esempio 2. Vuoto è ogni slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Solo le celle di questi slot, ad esempio 3 4. Vuoto è ogni slot.
@@ -979,6 +982,7 @@
 	Outline	Contorno
 	Outline from selection	Contorno dalla selezione
 	Outline points, one u v pair per line, in order	Punti del contorno, una coppia u v per riga, in ordine
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Contorni delle parti e dello scheletro alle chiavi attorno alla testina: rosso prima, verde dopo
 	Outside the build area.	Fuori dall’area di costruzione.
 	PNG	PNG
 	Paint	Dipingi

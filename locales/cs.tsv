@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Přidat viditelné buňky vedle této scény jako statické objekty. Rig, skripty a prameny zůstanou v knihovně.
 	Add, remove, or paint	Přidat, odebrat nebo malovat
 	Added {0} to My models.	{0} přidáno do Mých modelů.
+	After	Po
 	Algae	Řasy
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty řas od spodku pásu po vršek. Prázdné je aktivní slot.
 	Align	Zarovnat
@@ -146,6 +147,7 @@
 	Bare	Holý
 	Bark	Kůra
 	Bark slot	Slot kůry
+	Before	Před
 	Bend	Ohyb
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Ohyb zakřiví buňky ke směru; zúžení je škáluje napříč osou; zkroucení je otáčí kolem ní; posun vytlačí povrch šumem dovnitř a ven, pro hrboly a nádory; měřítko zvětší část (hlavu, oko, ploutev) kolem bodu s plynulým útlumem, aby rysy malého tvora dostaly potřebné buňky.
 	Bevel	Zkosení
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Jeden na řádek: x y z, pak volitelně rx ry roll flatTop noise frequency. Vynechaná hodnota vezme výchozí hodnoty níže.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Jeden bod x y z na řádek, v lokálních buňkách aktivního objektu (nebo světových buňkách se Světem). Mohou se vznášet nad povrchem nebo klesat pod něj: každý vzorek se přichytí k nejbližší povrchové buňce.
 	One road per line: x y, x y, …	Jedna cesta na řádek: x y, x y, …
+	Onion skin	Cibulová slupka
 	Only	Jen
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Vzor dostanou jen buňky těchto slotů, např. 2. Prázdné je každý slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Jen buňky těchto slotů, např. 3 4. Prázdné je každý slot.
@@ -979,6 +982,7 @@
 	Outline	Obrys
 	Outline from selection	Obrys z výběru
 	Outline points, one u v pair per line, in order	Body obrysu, jedna dvojice u v na řádek, v pořadí
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Obrysy částí a kostry v klíčích kolem ukazatele času: červeně před ním, zeleně po něm
 	Outside the build area.	Mimo oblast stavby.
 	PNG	PNG
 	Paint	Malovat

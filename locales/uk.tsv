@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Додати видимі комірки поруч із цією сценою як статичні об'єкти. Риг, скрипти й пасма лишаються в бібліотеці.
 	Add, remove, or paint	Додати, видалити або пофарбувати
 	Added {0} to My models.	{0} додано до Моїх моделей.
+	After	Після
 	Algae	Водорості
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слоти водоростей від низу смуги до верху. Порожньо — активний слот.
 	Align	Вирівняти
@@ -146,6 +147,7 @@
 	Bare	Голий
 	Bark	Кора
 	Bark slot	Слот кори
+	Before	До
 	Bend	Згин
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Згин загинає комірки до напрямку; звуження масштабує їх поперек осі; скручування обертає навколо неї; зміщення видавлює поверхню всередину й назовні шумом, для горбів і наростів; масштаб збільшує частину (голову, око, плавець) навколо точки з плавним спадом, щоб риси маленької істоти отримали потрібні комірки.
 	Bevel	Фаска
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По одній на рядок: x y z, далі необов'язкові rx ry roll flatTop noise frequency. Пропущене значення береться з типових нижче.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Одна точка x y z на рядок, у локальних комірках активного об'єкта (або світових зі Світ). Вони можуть висіти над поверхнею чи заходити під неї: кожен семпл прив'язується до найближчої комірки поверхні.
 	One road per line: x y, x y, …	Одна дорога на рядок: x y, x y, …
+	Onion skin	Onion skin
 	Only	Лише
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Візерунок отримують лише комірки цих слотів, наприклад 2. Порожньо — усі слоти.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Лише комірки цих слотів, наприклад 3 4. Порожньо — усі слоти.
@@ -979,6 +982,7 @@
 	Outline	Контур
 	Outline from selection	Контур з виділення
 	Outline points, one u v pair per line, in order	Точки контуру, по одній парі u v на рядок, по порядку
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Контури частин і скелета в ключах навколо вказівника часу: червоні — до, зелені — після
 	Outside the build area.	Поза областю побудови.
 	PNG	PNG
 	Paint	Пофарбувати

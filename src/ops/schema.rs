@@ -1434,6 +1434,9 @@ fn build() -> Vec<Value> {
             "presets": camera_presets_prop(),
             "placementYaw": placement_yaw_prop(),
             "bones": {"type": "boolean", "description": "Draw the skeleton overlay; false hides it for a screenshot."},
+            "onionSkin": bool_prop("Onion skinning in the edit viewport, as the Clips section's Onion skin: outlines of the parts and skeleton at the selected clip's keys around the playhead, red before it and green after."),
+            "onionBefore": hard(int_prop("Keys before the playhead onion skinning shows, 0..4."), 0.0, 4.0),
+            "onionAfter": hard(int_prop("Keys after the playhead onion skinning shows, 0..4."), 0.0, 4.0),
             "oneFrame": ui(bool_prop("Render mode traces one frame, starting a new one once the view holds still instead of on every orbit or edit step."), "One frame", "Do not start over on every orbit or edit step; trace again once the view holds still"),
             "temporalSmooth": soft(ui(hard(num_prop("Live Render mode: the least weight a new frame gets against earlier ones, 0..1; lower is smoother and slower to follow."), 0.0, 1.0), "Temporal smooth", "Least weight a new live frame gets"), 0.0, 1.0, 3)
         }), &[]),

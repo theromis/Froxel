@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Görünür hücreleri bu sahnenin yanına statik nesneler olarak ekler. Rig, betikler ve teller kütüphanede kalır.
 	Add, remove, or paint	Ekle, kaldır veya boya
 	Added {0} to My models.	{0} Modellerim'e eklendi.
+	After	Sonra
 	Algae	Yosun
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Bandın altından üstüne su yosunu yuvaları. Boş, etkin yuvadır.
 	Align	Hizala
@@ -146,6 +147,7 @@
 	Bare	Çıplak
 	Bark	Kabuk
 	Bark slot	Kabuk yuvası
+	Before	Önce
 	Bend	Bük
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Bükme hücreleri bir yöne kıvırır; daraltma onları eksen boyunca ölçekler; burma onları eksen etrafında döndürür; kaydırma yüzeyi gürültüyle içeri ve dışarı iterek yumrular ve budaklar oluşturur; ölçek bir parçayı (baş, göz, yüzgeç) bir nokta etrafında yumuşak bir azalmayla büyütür, böylece küçük bir yaratığın özellikleri ihtiyaç duydukları hücreleri alır.
 	Bevel	Pah
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Satır başına bir tane: x y z, ardından isteğe bağlı rx ry roll flatTop noise frequency. Verilmeyen değer aşağıdaki varsayılanları alır.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Satır başına bir x y z noktası, etkin nesnenin yerel hücrelerinde (veya Dünya ile dünya hücrelerinde). Yüzeyin üstünde süzülebilir veya altına batabilirler: her örnek en yakın yüzey hücresine yapışır.
 	One road per line: x y, x y, …	Satır başına bir yol: x y, x y, …
+	Onion skin	Soğan kabuğu
 	Only	Yalnızca
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Yalnızca bu yuvaların hücreleri deseni alır, örneğin 2. Boş, tüm yuvalardır.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Yalnızca bu yuvaların hücreleri, örneğin 3 4. Boş, tüm yuvalardır.
@@ -979,6 +982,7 @@
 	Outline	Dış hat
 	Outline from selection	Seçimden dış hat
 	Outline points, one u v pair per line, in order	Dış hat noktaları, satır başına bir u v çifti, sırayla
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Oynatma imleci çevresindeki anahtarlarda parçaların ve iskeletin ana hatları: önce kırmızı, sonra yeşil
 	Outside the build area.	Yapı alanının dışında.
 	PNG	PNG
 	Paint	Boya

@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Добавить видимые ячейки рядом с этой сценой как статические объекты. Риг, скрипты и пряди остаются в библиотеке.
 	Add, remove, or paint	Добавить, удалить или покрасить
 	Added {0} to My models.	{0} добавлен в Мои модели.
+	After	После
 	Algae	Водоросли
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слоты водорослей от низа полосы к верху. Пусто — активный слот.
 	Align	Выровнять
@@ -146,6 +147,7 @@
 	Bare	Голый
 	Bark	Кора
 	Bark slot	Слот коры
+	Before	До
 	Bend	Изгиб
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Изгиб загибает ячейки к направлению; сужение масштабирует их поперёк оси; скручивание вращает вокруг неё; смещение выдавливает поверхность внутрь и наружу шумом, для бугров и наростов; масштаб увеличивает часть (голову, глаз, плавник) вокруг точки с плавным спадом, чтобы черты маленького существа получили нужные ячейки.
 	Bevel	Фаска
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По одной на строку: x y z, затем необязательные rx ry roll flatTop noise frequency. Пропущенное значение берётся из умолчаний ниже.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Одна точка x y z на строку, в локальных ячейках активного объекта (или мировых с Мир). Они могут парить над поверхностью или уходить под неё: каждый сэмпл привязывается к ближайшей ячейке поверхности.
 	One road per line: x y, x y, …	Одна дорога на строку: x y, x y, …
+	Onion skin	Onion skin
 	Only	Только
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Узор получают только ячейки этих слотов, например 2. Пусто — все слоты.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Только ячейки этих слотов, например 3 4. Пусто — все слоты.
@@ -979,6 +982,7 @@
 	Outline	Контур
 	Outline from selection	Контур из выделения
 	Outline points, one u v pair per line, in order	Точки контура, по одной паре u v на строку, по порядку
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Контуры частей и скелета в ключах вокруг указателя времени: красные — до, зелёные — после
 	Outside the build area.	Вне области построения.
 	PNG	PNG
 	Paint	Покрасить

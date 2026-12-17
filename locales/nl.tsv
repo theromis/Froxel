@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Zichtbare cellen naast deze scène toevoegen als statische objecten. Rig, scripts en strengen blijven in de bibliotheek.
 	Add, remove, or paint	Toevoegen, verwijderen of schilderen
 	Added {0} to My models.	{0} toegevoegd aan Mijn modellen.
+	After	Na
 	Algae	Algen
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algenslots van onder naar boven in de band. Leeg is de actieve slot.
 	Align	Uitlijnen
@@ -146,6 +147,7 @@
 	Bare	Kaal
 	Bark	Schors
 	Bark slot	Schorsslot
+	Before	Voor
 	Bend	Buigen
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Buigen krult de cellen naar een richting; Versmallen schaalt ze dwars op de as; Verdraaien draait ze erom; Verplaatsing duwt het oppervlak met ruis in en uit, voor bulten en knoesten; Schalen vergroot een deel (kop, oog, vin) rond een punt met zachte afname, zodat de kenmerken van een klein wezen de nodige cellen krijgen.
 	Bevel	Afschuining
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Eén per regel: x y z, dan optioneel rx ry roll flatTop noise frequency. Een weggelaten waarde neemt de standaarden hieronder.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Eén punt x y z per regel, in lokale cellen van het actieve object (of wereldcellen met Wereld). Ze mogen boven het oppervlak zweven of eronder zakken: elk sample springt naar de dichtstbijzijnde oppervlaktecel.
 	One road per line: x y, x y, …	Eén weg per regel: x y, x y, …
+	Onion skin	Uienschil
 	Only	Alleen
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Alleen cellen van deze slots krijgen het patroon, zoals 2. Leeg is elke slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Alleen cellen van deze slots, zoals 3 4. Leeg is elke slot.
@@ -979,6 +982,7 @@
 	Outline	Contour
 	Outline from selection	Omtrek uit selectie
 	Outline points, one u v pair per line, in order	Omtrekpunten, één u-v-paar per regel, op volgorde
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Omtrekken van de delen en het skelet bij de sleutels rond de afspeelkop: rood ervoor, groen erna
 	Outside the build area.	Buiten het bouwgebied.
 	PNG	PNG
 	Paint	Schilderen

@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Añadir las celdas visibles junto a esta escena como objetos estáticos. El rig, los scripts y las hebras quedan en la biblioteca.
 	Add, remove, or paint	Añadir, quitar o pintar
 	Added {0} to My models.	{0} añadido a Mis modelos.
+	After	Después
 	Algae	Algas
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Ranuras de algas desde la base de la banda hasta su parte superior. Vacío es la ranura activa.
 	Align	Alinear
@@ -146,6 +147,7 @@
 	Bare	Desnudo
 	Bark	Corteza
 	Bark slot	Ranura de corteza
+	Before	Antes
 	Bend	Doblar
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Doblar curva las celdas hacia una dirección; afilar las escala a través del eje; torcer las gira alrededor de él; desplazar empuja la superficie hacia dentro y fuera con ruido, para bultos y nudos; escalar agranda una parte (una cabeza, un ojo, una aleta) alrededor de un punto con una atenuación suave, para que los rasgos de una criatura pequeña tengan las celdas que necesitan.
 	Bevel	Bisel
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Uno por línea: x y z, luego opcionales rx ry roll flatTop noise frequency. Un valor omitido toma los predeterminados de abajo.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un punto x y z por línea, en celdas locales del objeto activo (o celdas del mundo con Mundo). Pueden flotar sobre la superficie o hundirse bajo ella: cada muestra se ajusta a la celda de superficie más cercana.
 	One road per line: x y, x y, …	Un camino por línea: x y, x y, …
+	Onion skin	Papel cebolla
 	Only	Solo
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Solo las celdas de estas ranuras reciben el patrón, como 2. Vacío es todas las ranuras.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Solo las celdas de estas ranuras, como 3 4. Vacío es todas las ranuras.
@@ -979,6 +982,7 @@
 	Outline	Contorno
 	Outline from selection	Contorno desde la selección
 	Outline points, one u v pair per line, in order	Puntos del contorno, un par u v por línea, en orden
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Contornos de las piezas y el esqueleto en las claves alrededor del cabezal: rojo antes, verde después
 	Outside the build area.	Fuera del área de construcción.
 	PNG	PNG
 	Paint	Pintar

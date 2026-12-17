@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Dodaj widoczne komórki obok tej sceny jako obiekty statyczne. Szkielet, skrypty i pasma zostają w bibliotece.
 	Add, remove, or paint	Dodaj, usuń lub maluj
 	Added {0} to My models.	Dodano {0} do Moich modeli.
+	After	Po
 	Algae	Glony
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty glonów od dołu pasma do góry. Puste to aktywny slot.
 	Align	Wyrównaj
@@ -146,6 +147,7 @@
 	Bare	Goły
 	Bark	Kora
 	Bark slot	Slot kory
+	Before	Przed
 	Bend	Zgięcie
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Zgięcie zakrzywia komórki w danym kierunku; zwężenie skaluje je w poprzek osi; skręt obraca je wokół niej; przemieszczenie wypycha powierzchnię szumem do środka i na zewnątrz, dla guzów i narośli; skala powiększa część (głowę, oko, płetwę) wokół punktu z gładkim zanikiem, aby cechy małego stworzenia dostały potrzebne komórki.
 	Bevel	Fazowanie
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Jeden na wiersz: x y z, potem opcjonalnie rx ry roll flatTop noise frequency. Pominięta wartość bierze poniższe domyślne.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Jeden punkt x y z na wiersz, w komórkach lokalnych aktywnego obiektu (lub komórkach świata ze Światem). Mogą unosić się nad powierzchnią lub zanurzać pod nią: każda próbka przyciąga się do najbliższej komórki powierzchni.
 	One road per line: x y, x y, …	Jedna droga na wiersz: x y, x y, …
+	Onion skin	Skórka cebuli
 	Only	Tylko
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Wzór dostają tylko komórki tych slotów, np. 2. Puste to każdy slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Tylko komórki tych slotów, np. 3 4. Puste to każdy slot.
@@ -979,6 +982,7 @@
 	Outline	Kontur
 	Outline from selection	Kontur z zaznaczenia
 	Outline points, one u v pair per line, in order	Punkty konturu, jedna para u v na wiersz, po kolei
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Obrysy części i szkieletu w kluczach wokół znacznika czasu: czerwone przed, zielone po
 	Outside the build area.	Poza obszarem budowy.
 	PNG	PNG
 	Paint	Maluj

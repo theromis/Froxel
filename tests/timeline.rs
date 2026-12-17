@@ -365,3 +365,72 @@ fn a_curved_track_saves_as_mvan_version_4_and_a_linear_one_stays_version_3() {
         Interpolation::Linear
     );
 }
+
+#[test]
+fn onion_skins_are_the_keys_around_the_playhead_nearest_first() {
+    let mut doc = waving();
+    doc.show_clip_time(0.6);
+    assert!(doc.onion_ghosts().is_empty(), "off by default");
+    doc.onion.on = true;
+    let ghosts = doc.onion_ghosts();
+    let steps: Vec<(i32, f32)> = ghosts.iter().map(|g| (g.step, g.time)).collect();
+    assert_eq!(steps, vec![(-1, 0.5), (1, 1.0)]);
+    // The ghost at 0.5 s is the clip's pose there: a quarter turn.
+    let turn = glam::Quat::from_array(ghosts[0].pose["arm"].rotation);
+    assert!((turn.to_axis_angle().1.to_degrees() - 90.0).abs() < 0.1);
+    // Two before: 0.5 then 0.0, nearest first; a key under the playhead is
+    // the current pose, not a ghost.
+    doc.onion.before = 2;
+    doc.onion.after = 0;
+    let steps: Vec<(i32, f32)> = doc
+        .onion_ghosts()
+        .iter()
+        .map(|g| (g.step, g.time))
+        .collect();
+    assert_eq!(steps, vec![(-1, 0.5), (-2, 0.0)]);
+    doc.show_clip_time(0.5);
+    let steps: Vec<f32> = doc.onion_ghosts().iter().map(|g| g.time).collect();
+    assert_eq!(steps, vec![0.0]);
+    // None while playing.
+    doc.toggle_playback();
+    assert!(doc.onion_ghosts().is_empty());
+}
+
+#[test]
+fn a_ghost_outlines_only_the_parts_its_pose_moves() {
+    let mut doc = waving();
+    // A bar of four cells along +X, bound to the arm.
+    doc.objects[0].cells = (0..4).map(|x| ((x, 0, 0), 1u8)).collect();
+    apply(&mut doc, "rig.bind", &json!({"index": 0, "bone": "arm"})).unwrap();
+    doc.onion.on = true;
+    doc.show_clip_time(0.0);
+    let ghosts = doc.onion_ghosts();
+    let quarter = &ghosts.iter().find(|g| g.time == 0.5).unwrap().pose;
+    let boxes = doc.ghost_boxes(quarter);
+    assert_eq!(boxes.len(), 1);
+    // Turned a quarter about Z at the origin: the bar now runs along +Y.
+    let ys: Vec<f32> = boxes[0].iter().map(|c| c.y).collect();
+    let span =
+        ys.iter().cloned().fold(f32::MIN, f32::max) - ys.iter().cloned().fold(f32::MAX, f32::min);
+    assert!((span - 4.0).abs() < 1e-3, "{span}");
+    // The pose the preview already has moves nothing: no outline.
+    doc.show_clip_time(0.5);
+    assert!(doc.ghost_boxes(quarter).is_empty());
+}
+
+#[test]
+fn set_view_turns_onion_skinning_on_and_reports_it() {
+    let mut doc = waving();
+    let reply = apply(
+        &mut doc,
+        "view.set",
+        &json!({"frame": false, "onionSkin": true, "onionBefore": 2, "onionAfter": 0}),
+    )
+    .unwrap();
+    assert_eq!(reply["onionSkin"], true);
+    assert_eq!(reply["onionBefore"], 2);
+    assert_eq!(reply["onionAfter"], 0);
+    assert!(doc.onion.on);
+    let err = apply(&mut doc, "view.set", &json!({"onionBefore": 9})).unwrap_err();
+    assert!(err.contains("onionBefore"), "{err}");
+}

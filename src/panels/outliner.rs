@@ -897,6 +897,25 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         }
     });
     ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut session.onion.on, tr!("Onion skin"))
+            .on_hover_text(format!(
+                "{} (MCP set_view onionSkin)",
+                tr!("Outline the parts and skeleton at the keys around the playhead: red before it, green after")
+            ));
+        if session.onion.on {
+            ui.label(tr!("Before"));
+            ui.add(
+                egui::DragValue::new(&mut session.onion.before)
+                    .range(0..=crate::state::timeline::MAX_ONION),
+            );
+            ui.label(tr!("After"));
+            ui.add(
+                egui::DragValue::new(&mut session.onion.after)
+                    .range(0..=crate::state::timeline::MAX_ONION),
+            );
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
         action_button(ui, session, "clip.key", tr!("Key pose"), UiAction::KeyPose);
         if ui
             .add_enabled(

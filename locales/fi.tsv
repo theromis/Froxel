@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Lisää näkyvät solut tämän kohtauksen viereen staattisina objekteina. Riggi, skriptit ja säikeet jäävät kirjastoon.
 	Add, remove, or paint	Lisää, poista tai maalaa
 	Added {0} to My models.	{0} lisätty Omiin malleihin.
+	After	Jälkeen
 	Algae	Levä
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Leväpaikat vyöhykkeen alhaalta ylös. Tyhjä on aktiivinen paikka.
 	Align	Tasaa
@@ -146,6 +147,7 @@
 	Bare	Paljas
 	Bark	Kaarna
 	Bark slot	Kaarnan paikka
+	Before	Ennen
 	Bend	Taivuta
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Taivuta kiertää solut kohti suuntaa; kavennus skaalaa ne akselin poikki; kierre kääntää ne sen ympäri; siirtymä työntää pintaa sisään ja ulos kohinalla kyhmyjä ja pahkoja varten; skaalaa suurentaa osaa (pää, silmä, evä) pisteen ympäri pehmeällä vaimenemisella, jotta pienen olennon piirteet saavat tarvitsemansa solut.
 	Bevel	Viiste
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Yksi riviä kohti: x y z, sitten valinnaiset rx ry roll flatTop noise frequency. Pois jätetty arvo saa alla olevat oletukset.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Yksi piste x y z riviä kohti aktiivisen objektin paikallisina soluina (tai maailman soluina Maailma-asetuksella). Ne voivat leijua pinnan yllä tai upota sen alle: jokainen näyte tarttuu lähimpään pintasoluun.
 	One road per line: x y, x y, …	Yksi tie riviä kohti: x y, x y, …
+	Onion skin	Sipulinahka
 	Only	Vain
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Vain näiden paikkojen solut saavat kuvion, esim. 2. Tyhjä on kaikki paikat.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Vain näiden paikkojen solut, esim. 3 4. Tyhjä on kaikki paikat.
@@ -979,6 +982,7 @@
 	Outline	Ääriviiva
 	Outline from selection	Ääriviiva valinnasta
 	Outline points, one u v pair per line, in order	Ääriviivan pisteet, yksi u v -pari riviä kohti, järjestyksessä
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Osien ja luurangon ääriviivat toistopään ympärillä olevissa avaimissa: punainen ennen, vihreä jälkeen
 	Outside the build area.	Rakennusalueen ulkopuolella.
 	PNG	PNG
 	Paint	Maalaa

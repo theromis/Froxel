@@ -1332,6 +1332,8 @@ pub struct Session {
     pub playback: timeline::Playback,
     /// The key time picked on the timeline. Not part of undo.
     pub selected_key: Option<f32>,
+    /// Onion skinning of the selected clip. Not part of undo.
+    pub onion: timeline::Onion,
     /// Mirror copies the bound bone subtree too.
     pub mirror_bones: bool,
     /// Options for File > Export Mesh.

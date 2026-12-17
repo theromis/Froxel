@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Thêm các ô hiển thị cạnh cảnh này thành đối tượng tĩnh. Rig, script và sợi vẫn ở trong thư viện.
 	Add, remove, or paint	Thêm, xóa hoặc tô
 	Added {0} to My models.	Đã thêm {0} vào Mô hình của tôi.
+	After	Sau
 	Algae	Tảo
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Ô màu tảo từ đáy dải lên đỉnh. Để trống là ô màu đang dùng.
 	Align	Căn chỉnh
@@ -146,6 +147,7 @@
 	Bare	Trơ trụi
 	Bark	Vỏ cây
 	Bark slot	Ô màu vỏ cây
+	Before	Trước
 	Bend	Uốn
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Uốn cong các ô về một hướng; thu nhỏ co giãn chúng ngang trục; xoắn xoay chúng quanh trục; dịch chuyển đẩy bề mặt ra vào bằng nhiễu, cho cục u và mấu gỗ; tỉ lệ phóng to một phần (đầu, mắt, vây) quanh một điểm với suy giảm mượt, để đặc điểm của sinh vật nhỏ có đủ ô cần thiết.
 	Bevel	Vát cạnh
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Mỗi dòng một điểm: x y z, rồi tùy chọn rx ry roll flatTop noise frequency. Giá trị bỏ trống lấy mặc định bên dưới.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Mỗi dòng một điểm x y z, theo ô cục bộ của đối tượng hoạt động (hoặc ô thế giới với Thế giới). Chúng có thể nổi trên hoặc chìm dưới bề mặt: mỗi mẫu bắt vào ô bề mặt gần nhất.
 	One road per line: x y, x y, …	Mỗi dòng một con đường: x y, x y, …
+	Onion skin	Lớp vỏ hành
 	Only	Chỉ
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Chỉ ô của các ô màu này nhận họa tiết, như 2. Để trống là mọi ô màu.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Chỉ ô của các ô màu này, như 3 4. Để trống là mọi ô màu.
@@ -979,6 +982,7 @@
 	Outline	Viền
 	Outline from selection	Viền từ vùng chọn
 	Outline points, one u v pair per line, in order	Các điểm đường viền, mỗi dòng một cặp u v, theo thứ tự
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Viền các phần và bộ xương tại các khóa quanh đầu phát: đỏ trước, xanh sau
 	Outside the build area.	Ngoài vùng xây dựng.
 	PNG	PNG
 	Paint	Tô

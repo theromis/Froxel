@@ -107,6 +107,9 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
     let orthographic =
         opt_bool(params, "orthographic")?.or(preset.map(|preset| preset.orthographic));
     let bones = opt_bool(params, "bones")?;
+    let onion = opt_bool(params, "onionSkin")?;
+    let onion_before = opt_f64(params, "onionBefore")?;
+    let onion_after = opt_f64(params, "onionAfter")?;
     let one_frame = opt_bool(params, "oneFrame")?;
     let temporal = opt_f64(params, "temporalSmooth")?;
     let (old_yaw, old_pitch) = (session.yaw, session.pitch);
@@ -129,6 +132,15 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
     if let Some(bones) = bones {
         session.view_bones = bones;
     }
+    if let Some(on) = onion {
+        session.onion.on = on;
+    }
+    if let Some(before) = onion_before {
+        session.onion.before = before.clamp(0.0, 4.0) as u8;
+    }
+    if let Some(after) = onion_after {
+        session.onion.after = after.clamp(0.0, 4.0) as u8;
+    }
     if let Some(one_frame) = one_frame {
         session.render_one_frame = one_frame;
     }
@@ -142,6 +154,9 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         "target": session.target.to_array(),
         "orthographic": session.orthographic,
         "bones": session.view_bones,
+        "onionSkin": session.onion.on,
+        "onionBefore": session.onion.before,
+        "onionAfter": session.onion.after,
         "oneFrame": session.render_one_frame,
         "temporalSmooth": session.ema_floor
     }))

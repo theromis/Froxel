@@ -455,7 +455,7 @@ tracer. A file with no scene graph still loads its first model.
 | `measure_sheet` | `path` | Read a views sheet image, writing nothing: each view's tight `crop` (connected inked regions under the background rule and the mask edits, merged within `gap` pixels, regions under `minShare` of the largest in `ignored`), the 2 x 2 `layout` names (front, side, top, back), the cube pitch per view (`pitchX`, `pitchY`, `strength`, `cubes`, `square`) from the autocorrelation of the cube seams, `checks` (front height = side height, front width = top width, side length = top length, in percent of pixels and of cubes, `ok` within `checkTolerance`), `fitViews` for `carve_from_views` and `fit_to_views`, and with `parts` the top view's parts sticking out of its body. See [Measuring a sheet](#measuring-a-sheet) |
 | `reload` | — | Restart this server on the rebuilt binary in place, keeping the connection and the open document, then send `notifications/tools/list_changed`. `force` reloads an unchanged binary. See [Reloading the server](#reloading-the-server) |
 | `set_tool` | — | Pick the window's `tool` (`brush` … `flood_select`, and `strand`), `mode` (`add`, `remove`, `paint`), active `slot`, and tool options: `size` (1..63) and `shape` (`square`, `circle`) of the brush, `seedColor` (1..255) and `density` (0..1) of the Mutator, so a `ui_click` on the viewport then stamps that tool. Replies with them as they now are. Not an edit |
-| `set_view` | — | Move the session camera; connected, the window's. Optional `view`, `yaw`, `pitch`, `preset`, `presets`, `placementYaw`, `frame`, `frameSelection`, `distance`, `orthographic`, `bones`, and the window's Render mode refresh: `oneFrame` (trace one frame and again once the view holds still) and `temporalSmooth` (0..1, the live render's least weight for a new frame; `render` stills ignore it and average every sample). Not an edit |
+| `set_view` | — | Move the session camera; connected, the window's. Optional `view`, `yaw`, `pitch`, `preset`, `presets`, `placementYaw`, `frame`, `frameSelection`, `distance`, `onionSkin`, `onionBefore`, `onionAfter`, `orthographic`, `bones`, and the window's Render mode refresh: `oneFrame` (trace one frame and again once the view holds still) and `temporalSmooth` (0..1, the live render's least weight for a new frame; `render` stills ignore it and average every sample). Not an edit |
 | `screenshot` | — | PNG of the whole editor window, the 3D viewport with its mode chips (`region: "viewport"`), or a rectangle (`x`, `y`, `width`, `height` in window points). Connected mode only. The old names `screenshot_viewport` and `screenshot_region` still run it, unlisted |
 | `ui_inspect` | — | Previous frame's controls, tool, mode, active object, voxel count, and status. Connected mode only |
 | `ui_click` | `id`, or `x`, `y` | Click a control by its `ui_inspect` `id` (a slider at `value`), or the topmost registered control at a point. A viewport hit stamps the active tool. A slider sets its value from the point. A palette cell selects that slot. Elsewhere, a real pointer click. Connected mode only |
@@ -2439,7 +2439,15 @@ at the first and last key, so the clip eases in and out of its ends. The
 export writes it as glTF `CUBICSPLINE` with those slopes as the in- and
 out-tangents, so an engine plays the curve the viewport shows; rotations
 are written each on the side of the one before. `list_clips` gives each
-bone's `interpolation`. Save writes
+bone's `interpolation`.
+
+Onion skinning (the Clips section's Onion skin, or `set_view` `onionSkin`,
+`onionBefore`, `onionAfter`, 0 to 4 each, 1 by default) outlines, in the
+edit viewport, the selected clip's poses at the keys around the playhead:
+the box of every part that pose moves and its skeleton, red for keys before
+the playhead and green for keys after it, fainter the further away. A key
+under the playhead is the current pose and gets no outline. It is hidden
+while the clip plays and is drawn in no render or export. Save writes
 them in an `MVAN` chunk (version 3: a flag byte per key says whether it
 has a rotation and a translation; version 4, written only when a track is
 not linear, adds a byte per track for its interpolation; version 2 files, with a translation flag
@@ -3629,7 +3637,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `undo`, `redo` | Edit menu |
 | `render` | Render mode and Save render; the Render panel's Path tracer (Samples, Adaptive, Noise threshold, Min samples), Sky, and Sun sliders are its arguments, labelled and ranged from its schema |
 | `preview`, `model_view` | Render section: Save preview, Save model view, from the window's camera; Camera section: Game view, Camera presets… for `presets`, Placement turn for `placementYaw`; Sheet of files…, Sheet of variants…, and Reference… for a contact sheet; Markers on preview for the overlay; Counts on preview for `countsLabel`, counted with the Export panel's options; Preview light and Light presets… for `lighting` and `lightingPresets` |
-| `set_view` | Orbit, pan, and zoom in the viewport; View > Frame Selected (.) and Frame All (Home, Fn+Left Arrow on a Mac laptop), and a double click on an Objects row; Camera section: Orthographic, Game view (with Camera presets… and Placement turn); Render panel: One frame and Temporal smooth |
+| `set_view` | Orbit, pan, and zoom in the viewport; View > Frame Selected (.) and Frame All (Home, Fn+Left Arrow on a Mac laptop), and a double click on an Objects row; Camera section: Orthographic, Game view (with Camera presets… and Placement turn); Render panel: One frame and Temporal smooth; Clips section: Onion skin, Before, After |
 | `set_script`, `get_script`, `set_params`, `list_params`, `regenerate` | Script section |
 | `set_marker`, `remove_marker`, `list_markers` | Markers section: the list with ✕ to remove, Name, Point, Box, or Connector with Facing, Add at selection |
 | `collision_from_voxels` | Markers section, Collision from voxels: Prefix, Layer, Z bands, Min feature, Hole size, Only, Leave out, Max boxes, Build collision; the status gives the box count, the solid covered, and the empty cells filled |

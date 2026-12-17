@@ -186,7 +186,7 @@ layout, not a player controller or animated collisions.
 
 ## 0.9.0 — Animation Studio
 
-- [ ] Extend the existing bones, poses and clips with a timeline, keyframe
+- [x] Extend the existing bones, poses and clips with a timeline, keyframe
   editing, interpolation curves and onion skinning. Test undo and playback
   across loop boundaries.
   - Timeline and playback (2026-12-17, `src/state/timeline.rs`): the Clips
@@ -201,7 +201,11 @@ layout, not a player controller or animated collisions.
   - Interpolation curves (2026-12-17): Linear, Step, and Smooth per bone
     track, one sampler (`rig::sample_track`) for the preview and sprite
     sheets, and glTF `STEP` and `CUBICSPLINE` with the same tangents; MCP and
-    Rhai `set_clip_interpolation`; `MVAN` version 4. Open: onion skinning.
+    Rhai `set_clip_interpolation`; `MVAN` version 4.
+  - Onion skinning (2026-12-17): outlines of the moved parts and the
+    skeleton at up to 4 keys before (red) and after (green) the playhead,
+    in the edit viewport; the Clips section and MCP `set_view`. Tests:
+    `tests/timeline.rs` (17 in all).
 - [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and

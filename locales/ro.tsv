@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Adaugă celulele vizibile lângă această scenă ca obiecte statice. Rigul, scripturile și firele rămân în bibliotecă.
 	Add, remove, or paint	Adăugare, eliminare sau pictare
 	Added {0} to My models.	{0} a fost adăugat în Modelele mele.
+	After	După
 	Algae	Alge
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloturile de alge de la baza benzii până la vârful ei. Gol înseamnă slotul activ.
 	Align	Aliniere
@@ -146,6 +147,7 @@
 	Bare	Gol
 	Bark	Scoarță
 	Bark slot	Slot scoarță
+	Before	Înainte
 	Bend	Îndoire
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Îndoirea curbează celulele spre o direcție; îngustarea le scalează transversal pe axă; răsucirea le rotește în jurul ei; deplasarea împinge suprafața înăuntru și în afară cu zgomot, pentru umflături și noduri; scalarea mărește o parte (un cap, un ochi, o înotătoare) în jurul unui punct cu o atenuare lină, ca trăsăturile unei creaturi mici să primească celulele de care au nevoie.
 	Bevel	Teșire
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Câte una pe linie: x y z, apoi opțional rx ry roll flatTop noise frequency. O valoare omisă ia valorile implicite de mai jos.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un punct x y z pe linie, în celulele locale ale obiectului activ (sau celule din lume cu Lume). Pot pluti deasupra sau coborî sub suprafață: fiecare eșantion se aliniază la cea mai apropiată celulă de suprafață.
 	One road per line: x y, x y, …	Un drum pe linie: x y, x y, …
+	Onion skin	Coajă de ceapă
 	Only	Doar
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Doar celulele acestor sloturi primesc modelul, de exemplu 2. Gol înseamnă toate sloturile.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Doar celulele acestor sloturi, de exemplu 3 4. Gol înseamnă toate sloturile.
@@ -979,6 +982,7 @@
 	Outline	Contur
 	Outline from selection	Contur din selecție
 	Outline points, one u v pair per line, in order	Punctele conturului, câte o pereche u v pe linie, în ordine
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Contururile părților și scheletului la cheile din jurul cursorului de timp: roșu înainte, verde după
 	Outside the build area.	În afara zonei de construcție.
 	PNG	PNG
 	Paint	Pictare

@@ -277,6 +277,9 @@ pub fn show(
     if session.render_mode == RenderMode::Edit {
         paint_scatter_preview(&ui.painter().with_clip_rect(rect), session, rect);
     }
+    if session.render_mode == RenderMode::Edit {
+        paint_onion(&ui.painter().with_clip_rect(rect), session, rect);
+    }
     paint_bones(ui.painter().with_clip_rect(rect), session, rect);
     paint_silhouette(ctx, ui.painter().with_clip_rect(rect), session, cache, rect);
 
@@ -959,6 +962,61 @@ fn object_center(session: &Session) -> Option<Vec3> {
                 (min.2 + max.2) as f32 * 0.5 + 0.5,
             )),
     )
+}
+
+/// Onion skinning (`state/timeline.rs`): the outline of every part each
+/// ghost pose moves and its skeleton, red before the playhead and green
+/// after it, fainter the further the key.
+fn paint_onion(painter: &egui::Painter, session: &Session, rect: egui::Rect) {
+    const EDGES: [(usize, usize); 12] = [
+        (0, 1),
+        (2, 3),
+        (4, 5),
+        (6, 7),
+        (0, 2),
+        (1, 3),
+        (4, 6),
+        (5, 7),
+        (0, 4),
+        (1, 5),
+        (2, 6),
+        (3, 7),
+    ];
+    for ghost in session.onion_ghosts() {
+        let fade = 1.0 / ghost.step.unsigned_abs() as f32;
+        let alpha = (200.0 * fade) as u8;
+        let color = if ghost.step < 0 {
+            egui::Color32::from_rgba_unmultiplied(235, 96, 96, alpha)
+        } else {
+            egui::Color32::from_rgba_unmultiplied(96, 210, 120, alpha)
+        };
+        let stroke = egui::Stroke::new(1.5, color);
+        for corners in session.ghost_boxes(&ghost.pose) {
+            let points: Vec<Option<egui::Pos2>> = corners
+                .iter()
+                .map(|corner| project_point(session, rect, *corner))
+                .collect();
+            for (a, b) in EDGES {
+                if let (Some(a), Some(b)) = (points[a], points[b]) {
+                    painter.line_segment([a, b], stroke);
+                }
+            }
+        }
+        let Ok(joints) = crate::rig::posed_joints(&session.skeleton, &ghost.pose) else {
+            continue;
+        };
+        for (index, (joint, _)) in joints.iter().enumerate() {
+            let Some(at) = project_point(session, rect, *joint) else {
+                continue;
+            };
+            if let Some(parent) = session.skeleton.parent_index(index) {
+                if let Some(from) = project_point(session, rect, joints[parent].0) {
+                    painter.line_segment([from, at], stroke);
+                }
+            }
+            painter.circle_filled(at, 2.5, color);
+        }
+    }
 }
 
 fn paint_bones(painter: egui::Painter, session: &Session, rect: egui::Rect) {

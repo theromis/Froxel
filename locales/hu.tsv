@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	A látható cellák hozzáadása a jelenet mellé statikus objektumokként. A rig, a szkriptek és a szálak a könyvtárban maradnak.
 	Add, remove, or paint	Hozzáadás, eltávolítás vagy festés
 	Added {0} to My models.	{0} hozzáadva a Saját modellekhez.
+	After	Után
 	Algae	Alga
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algahelyek a sáv aljától a tetejéig. Üresen az aktív hely.
 	Align	Igazítás
@@ -146,6 +147,7 @@
 	Bare	Csupasz
 	Bark	Kéreg
 	Bark slot	Kéreghely
+	Before	Előtte
 	Bend	Hajlítás
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	A hajlítás egy irányba görbíti a cellákat; a szűkítés a tengelyen keresztben méretezi őket; a csavarás körülötte forgatja; az elmozdítás zajjal ki-be tolja a felületet, dudorokhoz és göcsökhöz; a lépték egy részt (fejet, szemet, uszonyt) nagyít egy pont körül sima lecsengéssel, hogy egy kis lény részletei megkapják a szükséges cellákat.
 	Bevel	Letörés
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Soronként egy: x y z, majd opcionálisan rx ry roll flatTop noise frequency. A kihagyott érték az alábbi alapértelmezést veszi fel.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Soronként egy x y z pont, az aktív objektum helyi celláiban (vagy a Világ opcióval világcellákban). Lebeghetnek a felület fölött vagy süllyedhetnek alá: minden minta a legközelebbi felszíni cellához illeszkedik.
 	One road per line: x y, x y, …	Soronként egy út: x y, x y, …
+	Onion skin	Hagymahéj
 	Only	Csak
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Csak ezen helyek cellái kapják a mintát, például 2. Üresen minden hely.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Csak ezen helyek cellái, például 3 4. Üresen minden hely.
@@ -979,6 +982,7 @@
 	Outline	Körvonal
 	Outline from selection	Körvonal a kijelölésből
 	Outline points, one u v pair per line, in order	Körvonalpontok, soronként egy u v pár, sorrendben
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	A részek és a csontváz körvonala a lejátszófej körüli kulcsoknál: piros előtte, zöld utána
 	Outside the build area.	Az építési területen kívül.
 	PNG	PNG
 	Paint	Festés

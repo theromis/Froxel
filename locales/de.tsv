@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Sichtbare Zellen neben dieser Szene als statische Objekte hinzufügen. Rig, Skripte und Stränge bleiben in der Bibliothek.
 	Add, remove, or paint	Hinzufügen, entfernen oder malen
 	Added {0} to My models.	{0} zu Meine Modelle hinzugefügt.
+	After	Nach
 	Algae	Algen
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algen-Slots von unten nach oben im Band. Leer ist der aktive Slot.
 	Align	Ausrichten
@@ -146,6 +147,7 @@
 	Bare	Kahl
 	Bark	Rinde
 	Bark slot	Rinden-Slot
+	Before	Vor
 	Bend	Biegen
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Biegen krümmt die Zellen in eine Richtung; Verjüngen skaliert sie quer zur Achse; Verdrehen dreht sie um sie; Verdrängen drückt die Oberfläche mit Rauschen ein und aus, für Beulen und Knollen; Skalieren vergrößert einen Teil (Kopf, Auge, Flosse) um einen Punkt mit weichem Abfall, damit die Merkmale einer kleinen Kreatur die nötigen Zellen bekommen.
 	Bevel	Abschrägung
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Einer pro Zeile: x y z, dann optional rx ry roll flatTop noise frequency. Ein ausgelassener Wert nimmt die Standards unten.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Ein Punkt x y z pro Zeile, in lokalen Zellen des aktiven Objekts (oder Weltzellen mit Welt). Sie dürfen über der Oberfläche schweben oder darunter liegen: jedes Sample rastet an der nächsten Oberflächenzelle ein.
 	One road per line: x y, x y, …	Eine Straße pro Zeile: x y, x y, …
+	Onion skin	Zwiebelhaut
 	Only	Nur
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Nur Zellen dieser Slots erhalten das Muster, etwa 2. Leer ist jeder Slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Nur Zellen dieser Slots, etwa 3 4. Leer ist jeder Slot.
@@ -979,6 +982,7 @@
 	Outline	Kontur
 	Outline from selection	Umriss aus Auswahl
 	Outline points, one u v pair per line, in order	Umrisspunkte, ein u-v-Paar pro Zeile, in Reihenfolge
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Umrisse der Teile und des Skeletts an den Schlüsseln um den Abspielkopf: rot davor, grün danach
 	Outside the build area.	Außerhalb des Baubereichs.
 	PNG	PNG
 	Paint	Malen

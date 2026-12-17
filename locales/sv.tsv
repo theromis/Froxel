@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Lägg till synliga celler bredvid denna scen som statiska objekt. Rigg, skript och strängar stannar i biblioteket.
 	Add, remove, or paint	Lägg till, ta bort eller måla
 	Added {0} to My models.	Lade till {0} i Mina modeller.
+	After	Efter
 	Algae	Alger
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algplatser från bandets botten till dess topp. Tomt är den aktiva platsen.
 	Align	Justera
@@ -146,6 +147,7 @@
 	Bare	Bar
 	Bark	Bark
 	Bark slot	Barkplats
+	Before	Före
 	Bend	Böj
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Böj kröker cellerna mot en riktning; avsmalna skalar dem tvärs axeln; vrid vrider dem kring den; förskjut trycker ytan in och ut med brus, för knölar och vrilar; skala förstorar en del (ett huvud, ett öga, en fena) kring en punkt med mjuk avtoning, så att en liten varelses drag får de celler de behöver.
 	Bevel	Avfasning
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	En per rad: x y z, sedan valfritt rx ry roll flatTop noise frequency. Ett utelämnat värde tar standardvärdena nedan.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	En punkt x y z per rad, i det aktiva objektets lokala celler (eller världsceller med Värld). De får sväva över eller sjunka under ytan: varje sampel fäster vid närmaste ytcell.
 	One road per line: x y, x y, …	En väg per rad: x y, x y, …
+	Onion skin	Lökskal
 	Only	Endast
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Bara celler i dessa platser får mönstret, som 2. Tomt är alla platser.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Bara celler i dessa platser, som 3 4. Tomt är alla platser.
@@ -979,6 +982,7 @@
 	Outline	Kontur
 	Outline from selection	Kontur från markering
 	Outline points, one u v pair per line, in order	Konturpunkter, ett u v-par per rad, i ordning
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Konturer av delar och skelett vid nycklarna runt uppspelningshuvudet: rött före, grönt efter
 	Outside the build area.	Utanför byggområdet.
 	PNG	PNG
 	Paint	Måla

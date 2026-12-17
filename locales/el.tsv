@@ -83,6 +83,7 @@
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Προσθέτει τα ορατά κελιά δίπλα σε αυτή τη σκηνή ως στατικά αντικείμενα. Ο σκελετός, τα σενάρια και τα νήματα μένουν στη βιβλιοθήκη.
 	Add, remove, or paint	Προσθήκη, αφαίρεση ή βάψιμο
 	Added {0} to My models.	Το {0} προστέθηκε στα Μοντέλα μου.
+	After	Μετά
 	Algae	Φύκια
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Θέσεις φυκιών από τη βάση της ζώνης ως την κορυφή της. Κενό είναι η ενεργή θέση.
 	Align	Στοίχιση
@@ -146,6 +147,7 @@
 	Bare	Γυμνό
 	Bark	Φλοιός
 	Bark slot	Θέση φλοιού
+	Before	Πριν
 	Bend	Κάμψη
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Η κάμψη λυγίζει τα κελιά προς μια κατεύθυνση· η κωνικότητα τα κλιμακώνει εγκάρσια στον άξονα· η συστροφή τα περιστρέφει γύρω του· η μετατόπιση σπρώχνει την επιφάνεια μέσα και έξω με θόρυβο, για εξογκώματα και ρόζους· η κλίμακα μεγαλώνει ένα τμήμα (κεφάλι, μάτι, πτερύγιο) γύρω από ένα σημείο με ομαλή εξασθένηση, ώστε τα χαρακτηριστικά ενός μικρού πλάσματος να παίρνουν τα κελιά που χρειάζονται.
 	Bevel	Λοξότμηση
@@ -947,6 +949,7 @@
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Ένα ανά γραμμή: x y z, μετά προαιρετικά rx ry roll flatTop noise frequency. Μια τιμή που παραλείπεται παίρνει τις προεπιλογές παρακάτω.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Ένα σημείο x y z ανά γραμμή, σε τοπικά κελιά του ενεργού αντικειμένου (ή κελιά κόσμου με το Κόσμος). Μπορούν να αιωρούνται πάνω ή να βυθίζονται κάτω από την επιφάνεια: κάθε δείγμα προσκολλάται στο πλησιέστερο κελί επιφάνειας.
 	One road per line: x y, x y, …	Ένας δρόμος ανά γραμμή: x y, x y, …
+	Onion skin	Φλούδα κρεμμυδιού
 	Only	Μόνο
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Μόνο κελιά αυτών των θέσεων παίρνουν το μοτίβο, όπως 2. Κενό είναι κάθε θέση.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Μόνο κελιά αυτών των θέσεων, όπως 3 4. Κενό είναι κάθε θέση.
@@ -979,6 +982,7 @@
 	Outline	Περίγραμμα
 	Outline from selection	Περίγραμμα από επιλογή
 	Outline points, one u v pair per line, in order	Σημεία περιγράμματος, ένα ζεύγος u v ανά γραμμή, με τη σειρά
+	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Περιγράμματα των μερών και του σκελετού στα κλειδιά γύρω από τον δείκτη χρόνου: κόκκινο πριν, πράσινο μετά
 	Outside the build area.	Εκτός της περιοχής κατασκευής.
 	PNG	PNG
 	Paint	Βάψιμο
