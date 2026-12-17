@@ -110,8 +110,12 @@ rules. Commit verified steps on main. Push and release only on request.
   - Started (2026-12-16): the scene kit in the built-in library, Pine Grove
     (a linked grove placed from a seed) plus four scripted vegetation,
     building, and prop starters, searchable by kind, with rendered preview
-    cards. Open: more buildings and props, preview images in the docs, and
-    a whole playable location (see the progress log).
+    cards.
+  - Island Hamlet (2026-12-17): a whole small location, an island terrain
+    with a road, a cottage, and 32 linked pines standing on the ground,
+    built by a scene recipe of MCP tool calls, with a preview image in
+    [scenes.md](scenes.md#library-scene-kit). Open: more buildings and
+    props, and preview images of the other starters in the docs.
 - [x] Add linked instances to the editor. Define template identity, local
   overrides, make-independent and missing-template behavior. Test editing
   one tree across a forest, undoing the change, and reopening offline.

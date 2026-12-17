@@ -401,6 +401,20 @@ use them. The fill default, 0.125, was measured over the library against
 rigs, strands, skin, bake, bevel, or gameView. Tests: `tests/lod.rs` (3,
 plus the ignored `lod_table`).
 
+## Island Hamlet (2026-12-17)
+
+The library gains a third kind of bundled source besides `.vox` bytes, layer
+recipes, and Rhai scripts: a scene recipe (`Source::Scene`), MCP tool calls
+in order through `remote::apply`. Only the tools that build a document run
+(`SCENE_TOOLS`: no file writes), and a `set_script` source `@Name` is the
+bundled script of that library model, so the cottage stays a parametric
+script. **Island Hamlet** is the first: `terrain` island with a road, a
+pine (`generate` conifer, its trunk tip recoloured as needles) scattered in
+three boxes round a clearing, and the cottage at the road's end, both
+standing on the terrain off sand, water, and road. Test:
+`the_island_hamlet_scene_stands_linked_copies_on_its_terrain` checks every
+copy is linked and stands one cell over the terrain top under its base.
+
 ## Remaining work and next steps
 
 1. Window: check the Objects tree drag, the Scatter copies brush, and the
@@ -408,5 +422,6 @@ plus the ignored `lod_table`).
 2. Scene performance: levels of detail for strands, skin, and rigged
    models. The tracer is not a problem and `preview` of the dense block went
    from 855 to 204 ms (docs/editor-benchmark.md).
-3. Library: more buildings and props and documentation preview images.
+3. Library: more buildings and props, and preview images of the other
+   starters in the docs.
 4. Check the Linked instance and Hierarchy sections by hand in the window.

@@ -15,7 +15,9 @@ Python, a catalog build or a browser.
   **Faceted Boulder**, **Gabled Cottage**, **Plank Dock**, and the scene kit
   **Pine Grove**, **Sedge Tuft**, **Fallen Tree**, **Speckled Pebble** and
   **Fluted Column**. Search **vegetation**, **building** or **prop** to
-  find a kind. **Pine Grove** is a small environment: one pine and linked
+  find a kind. **Island Hamlet** (category **Scene**) is a whole small
+  location: an island terrain with a road, a cottage, and linked pines
+  ([Scenes](scenes.md#library-scene-kit)). **Pine Grove** is a small environment: one pine and linked
   copies of it placed from its seed, at least **spacing** cells apart inside
   **area** ([Scenes](scenes.md)); editing any tree edits them all. Its
   placement is drawn on the first run, so a new seed in **Customize

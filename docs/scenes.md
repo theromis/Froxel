@@ -108,8 +108,9 @@ the ground of a level in the active object, as one undo step:
   with other arguments reshapes the same ground; scatter linked trees or
   paint them with the object brush afterwards.
 
-Limits: a column is a solid stack (no caves or overhangs); the brush and
-`scatter_instances` place copies on a plane, not on the terrain's surface.
+Limits: a column is a solid stack (no caves or overhangs). The brush and
+`scatter_instances` stand copies on the terrain with **On** (`surface`) and
+keep them off chosen slots with **Avoid** (`avoidSlots`).
 
 ## Library scene kit
 
@@ -120,6 +121,18 @@ seed with a least spacing; a small environment to start a level from),
 beside the older **Clustered Tree**, **Faceted Boulder**, **Gabled
 Cottage**, and **Plank Dock**. Each has declared parameter ranges and a
 seed or size to vary, and the library renders its preview card.
+
+**Island Hamlet** (category **Scene**, search **environment** or **island**)
+is a whole small location to start a game level from: a 96 by 96 island
+terrain with a beach, water, and a road, a cottage at the road's end, and
+32 pines standing on the ground as linked copies, kept off the sand, water,
+and road. The Pine and Cottage templates are hidden objects: edit the pine
+to change every tree, or change the cottage's script parameters and
+**Regenerate** it. Its recipe, `examples/library/Island_Hamlet.froxel.json`,
+is a list of MCP tool calls (`terrain`, `generate`, `scatter_instances`,
+and the rest), so the same location can be built over MCP step by step.
+
+![Island Hamlet](images/island-hamlet.png)
 
 ## Hierarchy and groups
 

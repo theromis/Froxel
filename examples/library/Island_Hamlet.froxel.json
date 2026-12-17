@@ -1,0 +1,289 @@
+{
+ "_comment": "Island Hamlet: a small game environment. An island terrain with a beach, rock, water and a road; pines and a cottage stand on it as linked copies (scatter_instances surface), off the sand, water and road. The Pine and Cottage templates are hidden; edit one to change every copy. A set_script source of \"@Name\" is the bundled script of that library model.",
+ "steps": [
+  {
+   "tool": "set_palette",
+   "arguments": {
+    "entries": [
+     {
+      "index": 10,
+      "color": "#6b4a2f"
+     },
+     {
+      "index": 11,
+      "color": "#2f6b45"
+     },
+     {
+      "index": 20,
+      "color": "#5e9e4a"
+     },
+     {
+      "index": 21,
+      "color": "#7a5a3c"
+     },
+     {
+      "index": 22,
+      "color": "#e3d39a"
+     },
+     {
+      "index": 23,
+      "color": "#8a8780"
+     },
+     {
+      "index": 24,
+      "color": "#3f86b8"
+     },
+     {
+      "index": 25,
+      "color": "#b59a6e"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "set_object",
+   "arguments": {
+    "index": 0,
+    "name": "Island"
+   }
+  },
+  {
+   "tool": "terrain",
+   "arguments": {
+    "kind": "island",
+    "size": [
+     96,
+     96
+    ],
+    "height": 18,
+    "feature": 40,
+    "waterLevel": 4,
+    "palette": 20,
+    "soil": 21,
+    "sand": 22,
+    "rock": 23,
+    "water": 24,
+    "road": 25,
+    "roads": [
+     [
+      [
+       16,
+       50
+      ],
+      [
+       44,
+       50
+      ]
+     ]
+    ],
+    "roadWidth": 3,
+    "seed": 5
+   }
+  },
+  {
+   "tool": "add_object",
+   "arguments": {
+    "name": "Pine",
+    "position": [
+     -40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "generate",
+   "arguments": {
+    "kind": "conifer",
+    "axis": "z",
+    "min": [
+     -4,
+     -4,
+     0
+    ],
+    "max": [
+     4,
+     4,
+     15
+    ],
+    "palette": 10,
+    "needle": 11,
+    "tiers": 3,
+    "seed": 7
+   }
+  },
+  {
+   "tool": "recolor",
+   "arguments": {
+    "from": 10,
+    "to": 11,
+    "x0": -4,
+    "y0": -4,
+    "z0": 11,
+    "x1": 4,
+    "y1": 4,
+    "z1": 15
+   }
+  },
+  {
+   "tool": "add_object",
+   "arguments": {
+    "name": "Cottage",
+    "position": [
+     -80,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "tool": "set_script",
+   "arguments": {
+    "object": 2,
+    "source": "@Gabled Cottage"
+   }
+  },
+  {
+   "tool": "set_params",
+   "arguments": {
+    "object": 2,
+    "values": {
+     "width": 11,
+     "depth": 9,
+     "height": 6
+    }
+   }
+  },
+  {
+   "tool": "regenerate",
+   "arguments": {
+    "object": 2
+   }
+  },
+  {
+   "tool": "scatter_instances",
+   "arguments": {
+    "object": 2,
+    "count": 1,
+    "min": [
+     50,
+     50,
+     0
+    ],
+    "max": [
+     50,
+     50,
+     0
+    ],
+    "surface": 0,
+    "avoidSlots": [
+     22,
+     24,
+     25
+    ],
+    "seed": 3
+   }
+  },
+  {
+   "tool": "scatter_instances",
+   "arguments": {
+    "object": 1,
+    "count": 14,
+    "min": [
+     14,
+     58,
+     0
+    ],
+    "max": [
+     74,
+     84,
+     0
+    ],
+    "spacing": 9,
+    "rotation": [
+     0,
+     270
+    ],
+    "surface": 0,
+    "avoidSlots": [
+     22,
+     24,
+     25
+    ],
+    "seed": 11
+   }
+  },
+  {
+   "tool": "scatter_instances",
+   "arguments": {
+    "object": 1,
+    "count": 14,
+    "min": [
+     14,
+     12,
+     0
+    ],
+    "max": [
+     74,
+     40,
+     0
+    ],
+    "spacing": 9,
+    "rotation": [
+     0,
+     270
+    ],
+    "surface": 0,
+    "avoidSlots": [
+     22,
+     24,
+     25
+    ],
+    "seed": 12
+   }
+  },
+  {
+   "tool": "scatter_instances",
+   "arguments": {
+    "object": 1,
+    "count": 4,
+    "min": [
+     60,
+     40,
+     0
+    ],
+    "max": [
+     76,
+     58,
+     0
+    ],
+    "spacing": 9,
+    "rotation": [
+     0,
+     270
+    ],
+    "surface": 0,
+    "avoidSlots": [
+     22,
+     24,
+     25
+    ],
+    "seed": 13
+   }
+  },
+  {
+   "tool": "set_object",
+   "arguments": {
+    "index": 1,
+    "hidden": true
+   }
+  },
+  {
+   "tool": "set_object",
+   "arguments": {
+    "index": 2,
+    "hidden": true
+   }
+  }
+ ]
+}

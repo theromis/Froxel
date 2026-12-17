@@ -13,6 +13,9 @@ pub(crate) use panel::Library;
 enum Source {
     Frog,
     Recipe(&'static str),
+    /// A scene: MCP tool calls in order, each through `remote::apply`, so a
+    /// recipe can add objects, script them, and scatter linked copies.
+    Scene(&'static str),
     Script(&'static str, &'static str),
     File(PathBuf),
 }
@@ -48,8 +51,68 @@ impl Source {
                 )?;
                 doc.vox_bytes()
             }
+            Self::Scene(text) => {
+                let mut doc = Session::new();
+                doc.replace_empty();
+                run_scene(&mut doc, text, limit)?;
+                doc.vox_bytes()
+            }
         }
     }
+}
+
+/// The tools a bundled scene may call: they build the document and write
+/// no files.
+const SCENE_TOOLS: [&str; 13] = [
+    "set_palette",
+    "set_object",
+    "add_object",
+    "terrain",
+    "generate",
+    "fill_box",
+    "recolor",
+    "set_script",
+    "set_params",
+    "regenerate",
+    "instance_object",
+    "scatter_instances",
+    "set_parent",
+];
+
+/// Run a scene recipe's `steps` on `doc`. A `set_script` source of `@Name`
+/// is the bundled script of the library model `Name`; `regenerate` runs
+/// within `limit`.
+fn run_scene(doc: &mut Session, text: &str, limit: std::time::Duration) -> Result<(), String> {
+    let recipe: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let steps = recipe["steps"].as_array().ok_or("Missing steps")?;
+    for (at, step) in steps.iter().enumerate() {
+        let tool = step["tool"].as_str().unwrap_or_default();
+        if !SCENE_TOOLS.contains(&tool) {
+            return Err(format!("step {}: a scene does not call `{tool}`", at + 1));
+        }
+        let op = crate::ops::by_tool(tool).ok_or_else(|| format!("unknown tool {tool}"))?;
+        let mut args = step["arguments"].clone();
+        if let Some(name) = args["source"].as_str().and_then(|s| s.strip_prefix('@')) {
+            args["source"] = Value::from(bundled_script(name)?);
+        }
+        if tool == "regenerate" && args.get("timeoutSeconds").is_none() {
+            args["timeoutSeconds"] = Value::from(limit.as_secs_f64());
+        }
+        crate::remote::apply(doc, op.method, &args)
+            .map_err(|err| format!("step {} ({tool}): {err}", at + 1))?;
+    }
+    Ok(())
+}
+
+/// The source of the bundled scripted model `name`.
+fn bundled_script(name: &str) -> Result<&'static str, String> {
+    starters()
+        .into_iter()
+        .find_map(|asset| match asset.source {
+            Source::Script(found, text) if found == name => Some(text),
+            _ => None,
+        })
+        .ok_or_else(|| format!("no bundled script `{name}`"))
 }
 
 pub(crate) struct Asset {
@@ -187,6 +250,18 @@ fn starters() -> Vec<Asset> {
             include_str!("../../../tests/fixtures/examples/speckled_pebble.rhai"),
             "prop rock stone",
         ),
+        {
+            let mut asset = Asset::new(
+                "Island Hamlet",
+                tr_mark!("Scene"),
+                Source::Scene(include_str!(
+                    "../../../examples/library/Island_Hamlet.froxel.json"
+                )),
+            );
+            asset.tags =
+                "environment scene island terrain vegetation building linked instances".into();
+            asset
+        },
         tagged(
             "Fluted Column",
             include_str!("../../../tests/fixtures/examples/fluted_column.rhai"),
@@ -495,6 +570,74 @@ impl Session {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_island_hamlet_scene_stands_linked_copies_on_its_terrain() {
+        let asset = starters()
+            .into_iter()
+            .find(|asset| asset.name == "Island Hamlet")
+            .unwrap();
+        assert!(asset.matches("environment", Filter::default(), false));
+        let mut doc = Session::new();
+        doc.open_library_copy(&asset.name, &asset.source.bytes().unwrap())
+            .unwrap();
+        let names: Vec<_> = doc.objects.iter().map(|o| o.name.as_str()).collect();
+        assert_eq!(&names[..3], ["Island", "Pine", "Cottage"]);
+        // The templates are hidden; their copies are shown and linked.
+        assert!(doc.objects[1].hidden && doc.objects[2].hidden);
+        let pines = doc
+            .objects
+            .iter()
+            .filter(|o| o.name.starts_with("Pine") && !o.hidden)
+            .count();
+        let cottages = doc
+            .objects
+            .iter()
+            .filter(|o| o.name.starts_with("Cottage") && !o.hidden)
+            .count();
+        assert!(pines >= 15, "{pines} pines");
+        assert_eq!(cottages, 1);
+        assert!(
+            doc.objects[3..].iter().all(|o| o.link.is_some()),
+            "every copy is linked"
+        );
+        // The cottage keeps its script, so it stays editable.
+        assert!(!doc.objects[2].script.params.is_empty());
+        // A copy's base stands one cell above the terrain top under it,
+        // never on sand, water, or the road.
+        let columns = doc.surface_columns(0);
+        for o in doc.objects[3..].iter() {
+            let t = o.translation;
+            let xs = o.cells.keys().map(|c| c.0 + t.0);
+            let ys = o.cells.keys().map(|c| c.1 + t.1);
+            let (x0, x1) = (xs.clone().min().unwrap(), xs.max().unwrap());
+            let (y0, y1) = (ys.clone().min().unwrap(), ys.max().unwrap());
+            let z = o.cells.keys().map(|c| c.2 + t.2).min().unwrap();
+            let base = ((x0 + x1).div_euclid(2), (y0 + y1).div_euclid(2));
+            let &(top, slot) = columns.get(&base).expect("over the island");
+            assert!(![22, 24, 25].contains(&slot), "{} on slot {slot}", o.name);
+            assert_eq!(z, top + 1, "{} at {base:?}", o.name);
+        }
+    }
+
+    #[test]
+    fn a_scene_recipe_calls_only_building_tools() {
+        let mut doc = Session::new();
+        let err = run_scene(
+            &mut doc,
+            r#"{"steps": [{"tool": "export_mesh", "arguments": {"path": "/tmp/x.glb"}}]}"#,
+            std::time::Duration::from_secs(5),
+        )
+        .unwrap_err();
+        assert!(err.contains("export_mesh"), "{err}");
+        let err = run_scene(
+            &mut doc,
+            r#"{"steps": [{"tool": "set_script", "arguments": {"source": "@Nothing"}}]}"#,
+            std::time::Duration::from_secs(5),
+        )
+        .unwrap_err();
+        assert!(err.contains("Nothing"), "{err}");
+    }
 
     #[test]
     fn scripted_starters_retain_parameters_in_copies() {
