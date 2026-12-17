@@ -1,4 +1,4 @@
-# Froxel Tabletop (Apple Vision Pro)
+# Froxel Space (Apple Vision Pro)
 
 Building voxel models by hand on a real table. Progress, findings, and the
 launch commands: `docs/research/visionos-rust-progress.md`.

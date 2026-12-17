@@ -92,7 +92,7 @@ impl Tabletop {
         let _ = writeln!(w, "    upAxis = \"Y\"");
         let _ = writeln!(
             w,
-            "    customLayerData = {{ string creator = \"Froxel Tabletop\" }}"
+            "    customLayerData = {{ string creator = \"Froxel Space\" }}"
         );
         let _ = writeln!(w, ")");
         let _ = writeln!(w);

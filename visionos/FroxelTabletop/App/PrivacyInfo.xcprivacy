@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  The App Store privacy manifest of Froxel Tabletop. It collects no data and
+  The App Store privacy manifest of Froxel Space. It collects no data and
   does no tracking: room and hand data stay on the device and are never
   written to files. It declares the required-reason APIs it links:
   stat, fstat, fstatat and lstat (file timestamps of the app's own files,

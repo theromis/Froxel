@@ -126,7 +126,7 @@ left instead of the strip.
 
 ## Apple Vision Pro prototype
 
-Froxel Tabletop places a voxel grid in a mixed immersive space. The native
+Froxel Space places a voxel grid in a mixed immersive space. The native
 visionOS app shares the Rust editor, undo history logic and VOX format with
 desktop Froxel. Choose a model from the shared library, move and scale it
 with two pinches, or export a static USDZ. On an Apple silicon Mac with Xcode and the visionOS SDK,

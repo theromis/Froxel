@@ -26,7 +26,7 @@ when the state below changes.
   Cargo and Clippy on this Mac (`PATH="$HOME/.cargo/bin:$PATH"`).
   The release version stays unchanged until the release checklist runs.
 
-- The 0.8.0 development tree includes the native [Froxel Tabletop](research/visionos-rust-progress.md)
+- The 0.8.0 development tree includes the native [Froxel Space](research/visionos-rust-progress.md)
   prototype alongside the iPad app. Run `visionos/build-simulator.sh` from
   the repository root on Apple silicon. It takes the shared build lock itself.
   Test changes to the shared Session with the tabletop tests as well.

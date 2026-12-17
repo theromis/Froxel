@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Froxel Tabletop</string>
+	<string>Froxel Space</string>
 	<key>NSWorldSensingUsageDescription</key>
 	<string>Froxel finds the tables around you so it can place your model on one. Room data stays on this device and is never saved in your files.</string>
 	<key>NSHandsTrackingUsageDescription</key>

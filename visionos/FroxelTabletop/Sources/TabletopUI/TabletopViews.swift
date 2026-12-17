@@ -120,7 +120,7 @@ struct ControlPanel: View {
                     Section { Text(model.status).font(.footnote) }
                 }
             }
-            .navigationTitle("Froxel Tabletop")
+            .navigationTitle("Froxel Space")
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "vox") ?? .data]) { result in
             if case .success(let url) = result { model.replace(.file(url)) }
