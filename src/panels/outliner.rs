@@ -6,6 +6,7 @@
 use egui::{RichText, Ui};
 
 use super::*;
+use crate::state::timeline::SAME_TIME;
 
 /// Width of the property-name column in every inspector grid.
 const LABEL_WIDTH: f32 = 60.0;
@@ -804,6 +805,9 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         }
     }
     if let Some(index) = pick {
+        if session.selected_clip != Some(index) {
+            session.selected_key = None;
+        }
         session.selected_clip = Some(index);
     }
     ui.horizontal(|ui| {
@@ -868,6 +872,21 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
     });
     ui.horizontal_wrapped(|ui| {
         action_button(ui, session, "clip.key", tr!("Key pose"), UiAction::KeyPose);
+        if ui
+            .add_enabled(
+                session.selected_key.is_some(),
+                egui::Button::new(tr!("Delete key")),
+            )
+            .on_hover_text(format!(
+                "{} (MCP remove_clip_key)",
+                tr!("Remove the key picked on the timeline from every bone")
+            ))
+            .clicked()
+        {
+            if let Err(error) = session.remove_selected_key() {
+                session.status = error;
+            }
+        }
         action_button(
             ui,
             session,
@@ -897,7 +916,7 @@ fn timeline(ui: &mut Ui, session: &mut Session, index: usize) {
     let (rect, response) =
         ui.allocate_exact_size(egui::vec2(width, 34.0), egui::Sense::click_and_drag());
     let response = response.on_hover_text(tr!(
-        "Click or drag to move the playhead; marks are the clip's keys"
+        "Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it"
     ));
     session.note_ui("clip.timeline", "Timeline", rect, UiAction::None);
     let inner = rect.shrink2(egui::vec2(6.0, 4.0));
@@ -913,9 +932,21 @@ fn timeline(ui: &mut Ui, session: &mut Session, index: usize) {
         ],
         egui::Stroke::new(2.0, visuals.widgets.inactive.bg_stroke.color),
     );
+    let drag_id = ui.scope_id().with("timeline-key-drag");
+    // A key being dragged: its old time, drawn where the pointer is.
+    let dragging: Option<f32> = ui.data(|d| d.get_temp(drag_id));
+    let time_at = |x: f32| ((x - inner.left()) / inner.width()).clamp(0.0, 1.0) * span;
     for time in &times {
-        let center = egui::pos2(x_of(*time), track_y);
-        let r = 4.0;
+        let mut center = egui::pos2(x_of(*time), track_y);
+        if dragging.is_some_and(|from| (from - time).abs() < SAME_TIME) {
+            if let Some(pos) = response.interact_pointer_pos() {
+                center.x = x_of(snap_time(time_at(pos.x)));
+            }
+        }
+        let picked = session
+            .selected_key
+            .is_some_and(|key| (key - time).abs() < SAME_TIME);
+        let r = if picked { 5.5 } else { 4.0 };
         painter.add(egui::Shape::convex_polygon(
             vec![
                 center + egui::vec2(0.0, -r),
@@ -923,7 +954,11 @@ fn timeline(ui: &mut Ui, session: &mut Session, index: usize) {
                 center + egui::vec2(0.0, r),
                 center + egui::vec2(-r, 0.0),
             ],
-            visuals.text_color(),
+            if picked {
+                visuals.selection.stroke.color
+            } else {
+                visuals.text_color()
+            },
             egui::Stroke::NONE,
         ));
     }
@@ -947,11 +982,49 @@ fn timeline(ui: &mut Ui, session: &mut Session, index: usize) {
         ],
         egui::Stroke::new(2.0, visuals.selection.stroke.color),
     );
-    if let Some(pos) = response.interact_pointer_pos() {
-        if response.clicked() || response.dragged() {
-            let time = ((pos.x - inner.left()) / inner.width()).clamp(0.0, 1.0) * span;
-            session.playback.playing = false;
-            session.show_clip_time(time);
+    // The key mark under a point, if any.
+    let mark_at = |x: f32| {
+        times
+            .iter()
+            .copied()
+            .filter(|time| (x_of(*time) - x).abs() <= 6.0)
+            .min_by(|a, b| (x_of(*a) - x).abs().total_cmp(&(x_of(*b) - x).abs()))
+    };
+    let pointer = response.interact_pointer_pos();
+    if response.drag_started() {
+        // egui starts a drag past its threshold: look where it was pressed.
+        let origin = ui.input(|i| i.pointer.press_origin()).or(pointer);
+        if let Some(time) = origin.and_then(|pos| mark_at(pos.x)) {
+            ui.data_mut(|d| d.insert_temp(drag_id, time));
+            session.selected_key = Some(time);
         }
     }
+    if let Some(from) = dragging {
+        if response.drag_stopped() {
+            ui.data_mut(|d| d.remove::<f32>(drag_id));
+            if let Some(pos) = pointer.or(ui.ctx().pointer_latest_pos()) {
+                let to = snap_time(time_at(pos.x));
+                let name = session.clips[index].name.clone();
+                match session.move_clip_key(&name, from, to, None) {
+                    Ok(_) => {
+                        session.selected_key = Some(to);
+                        session.show_clip_time(to);
+                    }
+                    Err(error) => session.status = error,
+                }
+            }
+        }
+    } else if let Some(pos) = pointer {
+        if response.clicked() || response.dragged() {
+            session.playback.playing = false;
+            let hit = response.clicked().then(|| mark_at(pos.x)).flatten();
+            session.selected_key = hit;
+            session.show_clip_time(hit.unwrap_or_else(|| time_at(pos.x)));
+        }
+    }
+}
+
+/// A dragged key lands on a hundredth of a second.
+fn snap_time(time: f32) -> f32 {
+    (time * 100.0).round() / 100.0
 }

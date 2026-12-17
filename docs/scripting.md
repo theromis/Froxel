@@ -1665,6 +1665,8 @@ let clips = list_clips();                    // [#{name, bones: [#{bone, keys}]}
 remove_clip(name);
 pose_at_clip(name, 0.25);                    // the clip's pose at 0.25 s
 pose_at_clip(name, 1.25, #{loop: true});     // wrapped: the pose at 0.25 s of a 1 s clip
+move_clip_key(name, 0.5, 0.6);               // every bone's key at 0.5 s, or #{bone: "arm"}
+remove_clip_key(name, 0.6);                  // or #{bone: "arm"}
 
 has_bone(name); has_clip(name); has_object(name);   // true or false
 ```

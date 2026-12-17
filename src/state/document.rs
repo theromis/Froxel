@@ -93,6 +93,7 @@ impl Session {
             clip_draft: String::new(),
             clip_time: 0.0,
             playback: super::timeline::Playback::default(),
+            selected_key: None,
             mirror_bones: false,
             export: crate::export::MeshExport {
                 vertex_colors: false,

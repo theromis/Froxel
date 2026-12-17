@@ -269,7 +269,7 @@
 	Clear	Kosongkan
 	Clear object	Kosongkan objek
 	Clear pose	Kosongkan pose
-	Click or drag to move the playhead; marks are the clip's keys	Klik atau seret untuk memindahkan penunjuk waktu; tanda adalah kunci klip
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klik atau seret untuk memindahkan penunjuk waktu; tanda adalah kunci klip: klik untuk memilih, seret untuk memindahkan
 	Click points on a surface; click a strand to edit it.	Klik titik pada permukaan; klik untai untuk menyuntingnya.
 	Clips	Klip
 	Clockwise	Searah jarum jam
@@ -391,6 +391,7 @@
 	Delete	Hapus
 	Delete bone	Hapus tulang
 	Delete copy	Hapus salinan
+	Delete key	Hapus kunci
 	Delete the selected point, or the strand (Delete)	Hapus titik terpilih, atau untai (Delete)
 	Denoise	Hilangkan derau
 	Denoise\n{0}	Hilangkan derau\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Hapus tumpukan
 	Remove stray voxels	Hapus voxel liar
 	Remove the emptied object afterwards (a part named like it keeps it).	Hapus objek yang dikosongkan setelahnya (bagian bernama sama dengannya mempertahankannya).
+	Remove the key picked on the timeline from every bone	Hapus kunci yang dipilih di garis waktu dari semua tulang
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Hapus sel padat yang dicakup sapuan alih-alih mengisi: potongan miring sepanjang garis luar tertutup atau melengkung. Palet, Pola, Periode, Mode, dan Seed tidak berlaku.
 	Remove this marker (MCP remove_marker).	Hapus penanda ini (MCP remove_marker).
 	Render	Render

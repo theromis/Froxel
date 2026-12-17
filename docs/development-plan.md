@@ -193,8 +193,11 @@ layout, not a player controller or animated collisions.
     section draws the selected clip's key times with a playhead (click or
     drag), Play, Pause, and Loop; the viewport poses the clip at the
     playhead, wrapping at the end when looping. MCP and Rhai
-    `pose_at_clip`. Tests: `tests/timeline.rs` (7). Open: moving and
-    deleting keys, interpolation curves, onion skinning.
+    `pose_at_clip`. Tests: `tests/timeline.rs` (7).
+  - Key editing (2026-12-17): pick a key mark, drag it to another time, or
+    Delete key; MCP and Rhai `move_clip_key` and `remove_clip_key`. Tests:
+    `tests/timeline.rs` (4 more) and the timeline drag in
+    `tests/panels.rs`. Open: interpolation curves, onion skinning.
 - [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and

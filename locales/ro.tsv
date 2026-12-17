@@ -269,7 +269,7 @@
 	Clear	Golire
 	Clear object	Golește obiectul
 	Clear pose	Golește poza
-	Click or drag to move the playhead; marks are the clip's keys	Faceți clic sau trageți pentru a muta cursorul de timp; marcajele sunt cheile clipului
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Faceți clic sau trageți pentru a muta cursorul de timp; marcajele sunt cheile clipului: clic pe una o alege, tragerea o mută
 	Click points on a surface; click a strand to edit it.	Faceți clic pe puncte de pe o suprafață; faceți clic pe un fir pentru a-l edita.
 	Clips	Clipuri
 	Clockwise	Orar
@@ -391,6 +391,7 @@
 	Delete	Ștergere
 	Delete bone	Șterge osul
 	Delete copy	Șterge copia
+	Delete key	Șterge cheia
 	Delete the selected point, or the strand (Delete)	Șterge punctul selectat sau firul (Delete)
 	Denoise	Eliminare zgomot
 	Denoise\n{0}	Eliminare zgomot\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Elimină stiva
 	Remove stray voxels	Elimină voxelii răzleți
 	Remove the emptied object afterwards (a part named like it keeps it).	Elimină apoi obiectul golit (o parte numită ca el îl păstrează).
+	Remove the key picked on the timeline from every bone	Elimină din toate oasele cheia aleasă pe cronologie
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Elimină celulele solide acoperite de măturare în loc să le umple: o tăietură oblică de-a lungul unui contur închis sau curbat. Palete, Model, Perioadă, Mod și Sămânță nu se aplică.
 	Remove this marker (MCP remove_marker).	Elimină acest marcaj (MCP remove_marker).
 	Render	Randare

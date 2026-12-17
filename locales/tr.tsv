@@ -269,7 +269,7 @@
 	Clear	Boşalt
 	Clear object	Nesneyi boşalt
 	Clear pose	Pozu temizle
-	Click or drag to move the playhead; marks are the clip's keys	Oynatma imlecini taşımak için tıklayın veya sürükleyin; işaretler klibin anahtarlarıdır
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Oynatma imlecini taşımak için tıklayın veya sürükleyin; işaretler klibin anahtarlarıdır: seçmek için birine tıklayın, taşımak için sürükleyin
 	Click points on a surface; click a strand to edit it.	Bir yüzey üzerinde noktalara tıklayın; düzenlemek için bir tele tıklayın.
 	Clips	Klipler
 	Clockwise	Saat yönü
@@ -391,6 +391,7 @@
 	Delete	Sil
 	Delete bone	Kemiği sil
 	Delete copy	Kopyayı sil
+	Delete key	Anahtarı sil
 	Delete the selected point, or the strand (Delete)	Seçili noktayı veya teli siler (Delete)
 	Denoise	Gürültü giderme
 	Denoise\n{0}	Gürültü giderme\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Yığını kaldır
 	Remove stray voxels	Başıboş vokselleri kaldır
 	Remove the emptied object afterwards (a part named like it keeps it).	Sonrasında boşalan nesneyi kaldırır (onunla aynı adlı bir parça onu korur).
+	Remove the key picked on the timeline from every bone	Zaman çizelgesinde seçilen anahtarı tüm kemiklerden kaldır
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Doldurmak yerine süpürmenin kapsadığı dolu hücreleri kaldırır: kapalı veya kavisli bir dış hat boyunca eğik bir kesim. Paletler, Desen, Periyot, Kip ve Tohum uygulanmaz.
 	Remove this marker (MCP remove_marker).	Bu işaretçiyi kaldırır (MCP remove_marker).
 	Render	Render

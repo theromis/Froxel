@@ -269,7 +269,7 @@
 	Clear	Tyhjennä
 	Clear object	Tyhjennä objekti
 	Clear pose	Tyhjennä asento
-	Click or drag to move the playhead; marks are the clip's keys	Napsauta tai vedä siirtääksesi toistopäätä; merkit ovat leikkeen avaimet
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Napsauta tai vedä siirtääksesi toistopäätä; merkit ovat leikkeen avaimet: napsauta avainta valitaksesi sen, vedä sitä siirtääksesi
 	Click points on a surface; click a strand to edit it.	Napsauta pisteitä pinnalla; napsauta säiettä muokataksesi sitä.
 	Clips	Leikkeet
 	Clockwise	Myötäpäivään
@@ -391,6 +391,7 @@
 	Delete	Poista
 	Delete bone	Poista luu
 	Delete copy	Poista kopio
+	Delete key	Poista avain
 	Delete the selected point, or the strand (Delete)	Poista valittu piste tai säie (Delete)
 	Denoise	Kohinanpoisto
 	Denoise\n{0}	Kohinanpoisto\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Poista pino
 	Remove stray voxels	Poista irralliset vokselit
 	Remove the emptied object afterwards (a part named like it keeps it).	Poista tyhjennetty objekti jälkeenpäin (samanniminen osa säilyttää sen).
+	Remove the key picked on the timeline from every bone	Poista aikajanalta valittu avain kaikista luista
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Poista pyyhkäisyn kattamat kiinteät solut täyttämisen sijaan: vino leikkaus suljettua tai kaarevaa ääriviivaa pitkin. Paletit, Kuvio, Jakso, Tila ja Siemen eivät päde.
 	Remove this marker (MCP remove_marker).	Poista tämä merkki (MCP remove_marker).
 	Render	Renderöi

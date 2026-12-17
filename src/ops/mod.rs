@@ -219,6 +219,8 @@ pub(crate) const OPS: &[Op] = &[
     op("add_clip", "clip.add", Add, 0),
     op("set_clip_keys", "clip.keys", Write, 0),
     op("list_clips", "clip.list", Read, 0),
+    op("move_clip_key", "clip.move_key", Write, 0),
+    op("remove_clip_key", "clip.remove_key", Write, 0),
     op("remove_clip", "clip.remove", Write, 0),
     op("undo", "edit.undo", Replace, 0),
     op("redo", "edit.redo", Replace, 0),

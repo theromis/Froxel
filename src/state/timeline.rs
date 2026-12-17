@@ -146,6 +146,148 @@ impl Session {
     }
 }
 
+/// Two key times this close are the same key.
+pub const SAME_TIME: f32 = 1.0e-4;
+
+impl Session {
+    /// The tracks of clip `name` that `bone` names (every track when
+    /// `None`), by index, and the clip's index.
+    fn key_tracks(&self, name: &str, bone: Option<&str>) -> Result<(usize, Vec<usize>), String> {
+        let clip = self
+            .clips
+            .iter()
+            .position(|clip| clip.name == name)
+            .ok_or_else(|| format!("unknown clip `{name}`"))?;
+        if let Some(bone) = bone {
+            if self.skeleton.index_of(bone).is_none() {
+                return Err(format!("unknown bone `{bone}`"));
+            }
+        }
+        let tracks = self.clips[clip]
+            .tracks
+            .iter()
+            .enumerate()
+            .filter(|(_, track)| bone.is_none_or(|bone| track.bone == bone))
+            .map(|(index, _)| index)
+            .collect();
+        Ok((clip, tracks))
+    }
+
+    /// MCP `move_clip_key`: move the keys of clip `name` at `time` (of one
+    /// bone, or of every bone) to `to`, as one undo step. Refused where
+    /// another key of the same bone already sits at `to`. Returns how many
+    /// keys moved.
+    pub fn move_clip_key(
+        &mut self,
+        name: &str,
+        time: f32,
+        to: f32,
+        bone: Option<&str>,
+    ) -> Result<usize, String> {
+        if !to.is_finite() || to < 0.0 {
+            return Err("to must be finite and at least 0".into());
+        }
+        let (clip, tracks) = self.key_tracks(name, bone)?;
+        let mut moved = 0;
+        for &track in &tracks {
+            let keys = &self.clips[clip].tracks[track].keys;
+            if !keys.iter().any(|key| (key.time - time).abs() < SAME_TIME) {
+                continue;
+            }
+            if (to - time).abs() >= SAME_TIME
+                && keys.iter().any(|key| (key.time - to).abs() < SAME_TIME)
+            {
+                return Err(format!(
+                    "bone `{}` already has a key at {to} s",
+                    self.clips[clip].tracks[track].bone
+                ));
+            }
+            moved += 1;
+        }
+        if moved == 0 {
+            return Err(format!("clip `{name}` has no key at {time} s"));
+        }
+        if (to - time).abs() < SAME_TIME {
+            return Ok(moved);
+        }
+        self.checkpoint();
+        for track in tracks {
+            let keys = &mut self.clips[clip].tracks[track].keys;
+            for key in keys.iter_mut() {
+                if (key.time - time).abs() < SAME_TIME {
+                    key.time = to;
+                }
+            }
+            keys.sort_by(|a, b| a.time.total_cmp(&b.time));
+        }
+        self.commit();
+        self.reshow_clip_time();
+        Ok(moved)
+    }
+
+    /// MCP `remove_clip_key`: remove the keys of clip `name` at `time` (of
+    /// one bone, or of every bone) as one undo step. A bone left with no key
+    /// leaves the clip. Returns how many keys went.
+    pub fn remove_clip_key(
+        &mut self,
+        name: &str,
+        time: f32,
+        bone: Option<&str>,
+    ) -> Result<usize, String> {
+        let (clip, tracks) = self.key_tracks(name, bone)?;
+        let count: usize = tracks
+            .iter()
+            .map(|&track| {
+                self.clips[clip].tracks[track]
+                    .keys
+                    .iter()
+                    .filter(|key| (key.time - time).abs() < SAME_TIME)
+                    .count()
+            })
+            .sum();
+        if count == 0 {
+            return Err(format!("clip `{name}` has no key at {time} s"));
+        }
+        self.checkpoint();
+        for &track in &tracks {
+            self.clips[clip].tracks[track]
+                .keys
+                .retain(|key| (key.time - time).abs() >= SAME_TIME);
+        }
+        self.clips[clip]
+            .tracks
+            .retain(|track| !track.keys.is_empty());
+        self.commit();
+        if self
+            .selected_key
+            .is_some_and(|key| (key - time).abs() < SAME_TIME)
+        {
+            self.selected_key = None;
+        }
+        self.reshow_clip_time();
+        Ok(count)
+    }
+
+    /// Pose the preview again at the playhead after the selected clip's
+    /// keys changed, when the playhead is on it.
+    fn reshow_clip_time(&mut self) {
+        if self.timeline_clip().is_some() {
+            self.show_clip_time(self.clip_time);
+        }
+    }
+
+    /// The timeline's Delete key: remove the selected key time from every
+    /// bone of the selected clip.
+    pub fn remove_selected_key(&mut self) -> Result<usize, String> {
+        let name = self
+            .timeline_clip()
+            .map(|clip| clip.name.clone())
+            .ok_or("no clip selected")?;
+        let time = self.selected_key.ok_or("select a key on the timeline")?;
+        self.remove_clip_key(&name, time, None)
+    }
+}
+
 #[cfg(test)]
 #[path = "../../tests/timeline.rs"]
 mod tests;

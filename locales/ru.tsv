@@ -269,7 +269,7 @@
 	Clear	Очистить
 	Clear object	Очистить объект
 	Clear pose	Сбросить позу
-	Click or drag to move the playhead; marks are the clip's keys	Щёлкните или потяните, чтобы сдвинуть указатель времени; метки — ключи клипа
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Щёлкните или потяните, чтобы сдвинуть указатель времени; метки — ключи клипа: щелчок выбирает ключ, перетаскивание сдвигает его
 	Click points on a surface; click a strand to edit it.	Щёлкайте точки на поверхности; щёлкните прядь, чтобы править её.
 	Clips	Клипы
 	Clockwise	По часовой
@@ -391,6 +391,7 @@
 	Delete	Удалить
 	Delete bone	Удалить кость
 	Delete copy	Удалить копию
+	Delete key	Удалить ключ
 	Delete the selected point, or the strand (Delete)	Удалить выбранную точку или прядь (Delete)
 	Denoise	Шумоподавление
 	Denoise\n{0}	Шумоподавление\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Удалить стек
 	Remove stray voxels	Удалить случайные воксели
 	Remove the emptied object afterwards (a part named like it keeps it).	Затем удалить опустевший объект (часть с тем же именем сохраняет его).
+	Remove the key picked on the timeline from every bone	Удалить выбранный на таймлайне ключ у всех костей
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Удалять заполненные ячейки, покрытые протяжкой, вместо заливки: наклонный срез по замкнутому или кривому контуру. Палитры, Узор, Период, Режим и Сид не применяются.
 	Remove this marker (MCP remove_marker).	Удалить этот маркер (MCP remove_marker).
 	Render	Рендер

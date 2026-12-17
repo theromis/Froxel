@@ -269,7 +269,7 @@
 	Clear	Wissen
 	Clear object	Object wissen
 	Clear pose	Pose wissen
-	Click or drag to move the playhead; marks are the clip's keys	Klik of sleep om de afspeelkop te verplaatsen; de markeringen zijn de sleutels van de clip
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klik of sleep om de afspeelkop te verplaatsen; de markeringen zijn de sleutels van de clip: klik er een aan om hem te kiezen, sleep hem om hem te verplaatsen
 	Click points on a surface; click a strand to edit it.	Klik punten op een oppervlak; klik een streng om hem te bewerken.
 	Clips	Clips
 	Clockwise	Rechtsom
@@ -391,6 +391,7 @@
 	Delete	Verwijderen
 	Delete bone	Bot verwijderen
 	Delete copy	Kopie verwijderen
+	Delete key	Sleutel verwijderen
 	Delete the selected point, or the strand (Delete)	Het geselecteerde punt of de streng verwijderen (Delete)
 	Denoise	Ruisonderdrukking
 	Denoise\n{0}	Ruisonderdrukking\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Stapel verwijderen
 	Remove stray voxels	Losse voxels verwijderen
 	Remove the emptied object afterwards (a part named like it keeps it).	Het geleegde object daarna verwijderen (een deel met dezelfde naam houdt het).
+	Remove the key picked on the timeline from every bone	Verwijder de op de tijdlijn gekozen sleutel uit alle botten
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	De volle cellen die de sweep bedekt verwijderen in plaats van te vullen: een schuine snede langs een gesloten of gebogen omtrek. Paletten, Patroon, Periode, Modus en Seed gelden niet.
 	Remove this marker (MCP remove_marker).	Deze marker verwijderen (MCP remove_marker).
 	Render	Renderen

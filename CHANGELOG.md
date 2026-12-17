@@ -8,6 +8,9 @@
   timeline with a playhead (click or drag), Play and Pause, and Loop; the
   viewport shows the clip's pose at the playhead, looping across the end
   without a hold. MCP and Rhai `pose_at_clip` pose the preview at a time.
+- Clip key editing: click a key mark on the timeline to pick it, drag it to
+  another time, or Delete key; MCP and Rhai `move_clip_key` and
+  `remove_clip_key`, each one undo step.
 - View > Frame Selected (**.**) and Frame All (**Home**, Fn+← on a Mac
   laptop) aim the camera at the selection or at every shown object and keep
   the angle; a double click on an Objects row frames that object; MCP

@@ -269,7 +269,7 @@
 	Clear	Изчистване
 	Clear object	Изчисти обекта
 	Clear pose	Изчисти позата
-	Click or drag to move the playhead; marks are the clip's keys	Щракнете или плъзнете, за да преместите курсора за време; маркерите са ключовете на клипа
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Щракнете или плъзнете, за да преместите курсора за време; маркерите са ключовете на клипа: щракнете върху един, за да го изберете, плъзнете го, за да го преместите
 	Click points on a surface; click a strand to edit it.	Щракнете точки върху повърхност; щракнете нишка, за да я редактирате.
 	Clips	Клипове
 	Clockwise	По часовника
@@ -391,6 +391,7 @@
 	Delete	Изтриване
 	Delete bone	Изтрий кост
 	Delete copy	Изтрий копието
+	Delete key	Изтрий ключа
 	Delete the selected point, or the strand (Delete)	Изтрива избраната точка или нишката (Delete)
 	Denoise	Обезшумяване
 	Denoise\n{0}	Обезшумяване\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Премахни стека
 	Remove stray voxels	Премахни разпилените воксели
 	Remove the emptied object afterwards (a part named like it keeps it).	Премахва изпразнения обект след това (част със същото име го запазва).
+	Remove the key picked on the timeline from every bone	Премахни избрания на времевата линия ключ от всички кости
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Премахва плътните клетки, които изтеглянето покрива, вместо да запълва: наклонен разрез по затворен или извит контур. Палитри, Шарка, Период, Режим и Семе не се прилагат.
 	Remove this marker (MCP remove_marker).	Премахва този маркер (MCP remove_marker).
 	Render	Рендер

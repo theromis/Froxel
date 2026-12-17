@@ -269,7 +269,7 @@
 	Clear	Wyczyść
 	Clear object	Wyczyść obiekt
 	Clear pose	Wyczyść pozę
-	Click or drag to move the playhead; marks are the clip's keys	Kliknij lub przeciągnij, aby przesunąć znacznik czasu; znaczki to klucze klipu
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Kliknij lub przeciągnij, aby przesunąć znacznik czasu; znaczki to klucze klipu: kliknij jeden, aby go wybrać, przeciągnij, aby go przesunąć
 	Click points on a surface; click a strand to edit it.	Klikaj punkty na powierzchni; kliknij pasmo, aby je edytować.
 	Clips	Klipy
 	Clockwise	Zgodnie z ruchem wskazówek
@@ -391,6 +391,7 @@
 	Delete	Usuń
 	Delete bone	Usuń kość
 	Delete copy	Usuń kopię
+	Delete key	Usuń klucz
 	Delete the selected point, or the strand (Delete)	Usuń zaznaczony punkt lub pasmo (Delete)
 	Denoise	Odszumianie
 	Denoise\n{0}	Odszumianie\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Usuń stos
 	Remove stray voxels	Usuń zabłąkane woksele
 	Remove the emptied object afterwards (a part named like it keeps it).	Usuń potem opróżniony obiekt (część o takiej samej nazwie go zachowuje).
+	Remove the key picked on the timeline from every bone	Usuń klucz wybrany na osi czasu ze wszystkich kości
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Usuń pełne komórki pokryte przez przeciąganie zamiast wypełniać: ukośne cięcie wzdłuż zamkniętego lub zakrzywionego konturu. Palety, Wzór, Okres, Tryb i Ziarno nie mają zastosowania.
 	Remove this marker (MCP remove_marker).	Usuń ten znacznik (MCP remove_marker).
 	Render	Render

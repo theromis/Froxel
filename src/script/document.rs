@@ -154,6 +154,17 @@ pub(super) const BINDINGS: &[Binding] = &[
     )
     .without_options(),
     Binding::new("remove_clip", "remove_clip", &[Str("name")]).without_options(),
+    // move_clip_key("walk", 0.5, 0.6) or with #{bone: "arm"}.
+    Binding::new(
+        "move_clip_key",
+        "move_clip_key",
+        &[Str("name"), Number("time"), Number("to")],
+    ),
+    Binding::new(
+        "remove_clip_key",
+        "remove_clip_key",
+        &[Str("name"), Number("time")],
+    ),
     // set_palette(#{index, color}) is the tool's arguments as one map;
     // set_palette([...]) its entries.
     Binding::new("set_palette", "set_palette", &[]).with_options_only(),

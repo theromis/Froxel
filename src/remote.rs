@@ -718,6 +718,21 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
             Ok(json!({"name": name, "bone": bone}))
         }
         "clip.list" => Ok(clips_json(session)),
+        "clip.move_key" => {
+            let name = req_str(&params, "name")?;
+            let time = opt_f64(&params, "time")?.ok_or("time is required")? as f32;
+            let to = opt_f64(&params, "to")?.ok_or("to is required")? as f32;
+            let bone = opt_str(&params, "bone")?;
+            let keys = session.move_clip_key(&name, time, to, bone.as_deref())?;
+            Ok(json!({"name": name, "time": time, "to": to, "keys": keys}))
+        }
+        "clip.remove_key" => {
+            let name = req_str(&params, "name")?;
+            let time = opt_f64(&params, "time")?.ok_or("time is required")? as f32;
+            let bone = opt_str(&params, "bone")?;
+            let keys = session.remove_clip_key(&name, time, bone.as_deref())?;
+            Ok(json!({"name": name, "time": time, "keys": keys}))
+        }
         "clip.remove" => {
             let name = req_str(&params, "name")?;
             session.remove_clip(&name)?;

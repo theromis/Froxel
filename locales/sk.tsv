@@ -269,7 +269,7 @@
 	Clear	Vymazať
 	Clear object	Vymazať objekt
 	Clear pose	Vymazať pózu
-	Click or drag to move the playhead; marks are the clip's keys	Kliknutím alebo ťahaním posuniete ukazovateľ času; značky sú kľúče klipu
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Kliknutím alebo ťahaním posuniete ukazovateľ času; značky sú kľúče klipu: kliknutím kľúč vyberiete, ťahaním ho posuniete
 	Click points on a surface; click a strand to edit it.	Klikajte na body na povrchu; kliknutím na prameň ho upravíte.
 	Clips	Klipy
 	Clockwise	V smere hodín
@@ -391,6 +391,7 @@
 	Delete	Odstrániť
 	Delete bone	Odstrániť kosť
 	Delete copy	Odstrániť kópiu
+	Delete key	Odstrániť kľúč
 	Delete the selected point, or the strand (Delete)	Odstrániť vybraný bod alebo prameň (Delete)
 	Denoise	Odšumenie
 	Denoise\n{0}	Odšumenie\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Odstrániť zásobník
 	Remove stray voxels	Odstrániť zablúdené voxely
 	Remove the emptied object afterwards (a part named like it keeps it).	Potom odstrániť vyprázdnený objekt (časť pomenovaná ako on ho zachová).
+	Remove the key picked on the timeline from every bone	Odstrániť kľúč vybraný na časovej osi zo všetkých kostí
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Odobrať plné bunky, ktoré vlečenie pokrýva, namiesto vyplnenia: šikmý rez pozdĺž uzavretého alebo zakriveného obrysu. Palety, Vzor, Perióda, Režim a Semienko sa neuplatnia.
 	Remove this marker (MCP remove_marker).	Odstrániť túto značku (MCP remove_marker).
 	Render	Render

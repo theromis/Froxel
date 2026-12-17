@@ -433,6 +433,8 @@ tracer. A file with no scene graph still loads its first model.
 | `list_bones` | — | Each bone's parent, world pivot, quaternion, `rest` turn, and the object indices bound to it |
 | `set_pose` | `pose` | Preview pose. Map of bone name to a local quaternion `[x, y, z, w]`, or `{rotation, scale}`, on top of the bind pose and the rest turn. One undo step. Does not write the bind rotation. The window draws a posed part turned and its tools edit it there, on its own grid; local cell coordinates do not change |
 | `clear_pose` | — | Remove the preview pose. One undo step |
+| `move_clip_key` | `name`, `time`, `to`, optional `bone` | Move a clip's keys at `time` (every bone's, or `bone`'s) to `to`, as dragging a key mark on the Clips timeline does; refused where that bone already has a key at `to`. One undo step. Replies with `keys` moved |
+| `remove_clip_key` | `name`, `time`, optional `bone` | Remove a clip's keys at `time` (every bone's, or `bone`'s), as Delete key does; a bone left with no key leaves the clip. One undo step. Replies with `keys` removed |
 | `pose_at_clip` | `name`, optional `time`, `loop` | Pose the preview as clip `name` has it at `time` seconds (default 0), as the Clips timeline's playhead does: keys interpolated, held before the first and after the last; `loop` wraps the time into the clip's length. Selects the clip. One undo step. Replies with `name`, `time` shown, `length`, and `bones` posed |
 | `add_clip` | `name` | Empty named clip. One undo step. Saved in the `.vox` `MVAN` chunk |
 | `set_clip_keys` | `name`, `bone`, `keys` | Replace one bone's keys. Each key is `time`, optional `rotation`, `translation`, `scale`. One undo step |
@@ -2421,7 +2423,11 @@ of a 1 s clip shows 0.25 s; without it the time holds at the ends. It is one
 undo step and selects the clip. In the window, the timeline under the clip's
 key list marks every key time; clicking or dragging it moves the playhead,
 and Play runs the clip from there (Loop starts it over at the end, off stops
-there). The playhead and playback change the preview without undo steps. Save writes
+there). The playhead and playback change the preview without undo steps. A click
+on a key mark picks that time (Delete key then removes it from every bone,
+MCP `remove_clip_key`), and dragging a mark moves those keys to where it is
+released, on a hundredth of a second (MCP `move_clip_key`); a key cannot
+land on another key of its bone. Times match within 0.0001 s. Save writes
 them in an `MVAN` chunk (version 3: a flag byte per key says whether it
 has a rotation and a translation; version 2 files, with a translation flag
 only, and version 1 files, with both always set, still load) next to `MVRG`. MagicaVoxel skips the chunk.
@@ -3604,6 +3610,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `place_joints`, `set_bone` `joint` | Bones tree: Place joints and its snap; the Bone inspector's Pivot at joint |
 | `set_pose`, `clear_pose` | Pose section |
 | `pose_at_clip` | Clips section: the timeline's playhead (click or drag), Time, Play, Loop |
+| `move_clip_key`, `remove_clip_key` | Clips section: drag a key mark on the timeline; pick one and Delete key |
 | `add_clip`, `set_clip_keys`, `list_clips`, `remove_clip` | Clips section: Add, Key pose at a time, Delete |
 | `undo`, `redo` | Edit menu |
 | `render` | Render mode and Save render; the Render panel's Path tracer (Samples, Adaptive, Noise threshold, Min samples), Sky, and Sun sliders are its arguments, labelled and ranged from its schema |

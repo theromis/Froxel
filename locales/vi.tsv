@@ -269,7 +269,7 @@
 	Clear	Xóa
 	Clear object	Xóa đối tượng
 	Clear pose	Xóa tư thế
-	Click or drag to move the playhead; marks are the clip's keys	Nhấp hoặc kéo để di chuyển đầu phát; các dấu là khóa của clip
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Nhấp hoặc kéo để di chuyển đầu phát; các dấu là khóa của clip: nhấp để chọn, kéo để di chuyển
 	Click points on a surface; click a strand to edit it.	Nhấp các điểm trên bề mặt; nhấp vào sợi để sửa nó.
 	Clips	Clip
 	Clockwise	Chiều kim đồng hồ
@@ -391,6 +391,7 @@
 	Delete	Xóa
 	Delete bone	Xóa xương
 	Delete copy	Xóa bản sao
+	Delete key	Xóa khóa
 	Delete the selected point, or the strand (Delete)	Xóa điểm đã chọn, hoặc sợi (Delete)
 	Denoise	Khử nhiễu
 	Denoise\n{0}	Khử nhiễu\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Gỡ chồng
 	Remove stray voxels	Xóa voxel lạc
 	Remove the emptied object afterwards (a part named like it keeps it).	Xóa đối tượng đã rỗng sau đó (phần đặt tên giống nó sẽ giữ lại).
+	Remove the key picked on the timeline from every bone	Xóa khóa đã chọn trên dòng thời gian khỏi mọi xương
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Xóa các ô đặc mà phép quét phủ thay vì lấp: vết cắt xiên dọc đường viền khép kín hoặc cong. Bảng màu, Họa tiết, Chu kỳ, Chế độ và Seed không áp dụng.
 	Remove this marker (MCP remove_marker).	Xóa điểm đánh dấu này (MCP remove_marker).
 	Render	Render

@@ -269,7 +269,7 @@
 	Clear	Töm
 	Clear object	Töm objekt
 	Clear pose	Nollställ pose
-	Click or drag to move the playhead; marks are the clip's keys	Klicka eller dra för att flytta uppspelningshuvudet; markeringarna är klippets nycklar
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klicka eller dra för att flytta uppspelningshuvudet; markeringarna är klippets nycklar: klicka på en för att välja den, dra den för att flytta den
 	Click points on a surface; click a strand to edit it.	Klicka punkter på en yta; klicka på en sträng för att redigera den.
 	Clips	Klipp
 	Clockwise	Medurs
@@ -391,6 +391,7 @@
 	Delete	Ta bort
 	Delete bone	Ta bort ben
 	Delete copy	Ta bort kopia
+	Delete key	Ta bort nyckel
 	Delete the selected point, or the strand (Delete)	Ta bort den valda punkten, eller strängen (Delete)
 	Denoise	Brusreducering
 	Denoise\n{0}	Brusreducering\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Ta bort stack
 	Remove stray voxels	Ta bort lösa voxlar
 	Remove the emptied object afterwards (a part named like it keeps it).	Ta bort det tömda objektet efteråt (en del med samma namn behåller det).
+	Remove the key picked on the timeline from every bone	Ta bort nyckeln vald på tidslinjen från alla ben
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Ta bort de fasta celler svepet täcker i stället för att fylla: ett snett snitt längs en sluten eller böjd kontur. Paletter, Mönster, Period, Läge och Frö gäller inte.
 	Remove this marker (MCP remove_marker).	Ta bort denna markör (MCP remove_marker).
 	Render	Rendera

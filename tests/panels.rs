@@ -523,10 +523,10 @@ fn the_clips_timeline_moves_the_playhead_and_play_starts_the_clip() {
         .find(|region| region.id == "clip.timeline")
         .expect("the timeline is drawn")
         .clone();
-    // Press near the start and drag to the middle of the strip: about 1 s
-    // of the 2 s clip, with the arm half turned.
+    // Press clear of the key marks and drag to the middle of the strip:
+    // about 1 s of the 2 s clip, with the arm half turned.
     let y = strip.y + strip.h / 2.0;
-    let from = egui::pos2(strip.x + 10.0, y);
+    let from = egui::pos2(strip.x + 30.0, y);
     let to = egui::pos2(strip.x + strip.w / 2.0, y);
     let button = |pos, pressed| egui::Event::PointerButton {
         pos,
@@ -561,4 +561,87 @@ fn the_clips_timeline_moves_the_playhead_and_play_starts_the_clip() {
     assert!(session.playback.playing);
     click_button(&ctx, &mut session, "Pause");
     assert!(!session.playback.playing);
+}
+
+#[test]
+fn a_key_mark_on_the_timeline_is_picked_dragged_and_deleted() {
+    let mut session = Session::new();
+    crate::remote::apply(
+        &mut session,
+        "rig.add",
+        &serde_json::json!({"name": "arm", "pivot": [0, 0, 0]}),
+    )
+    .unwrap();
+    session.add_clip("wave").unwrap();
+    let key = |time: f32| crate::rig::ClipKey {
+        time,
+        rotation: Some(glam::Quat::from_rotation_z(time).to_array()),
+        translation: None,
+        scale: [1.0, 1.0, 1.0],
+    };
+    session
+        .set_clip_keys("wave", "arm", vec![key(0.0), key(1.0), key(2.0)])
+        .unwrap();
+    session.selected_clip = Some(0);
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    let strip = session
+        .ui_regions
+        .iter()
+        .find(|region| region.id == "clip.timeline")
+        .unwrap()
+        .clone();
+    // The marks sit on the track line, 6 points in from either end of the
+    // strip and 13 down from its top.
+    let (left, width) = (strip.x + 6.0, strip.w - 12.0);
+    let at = |time: f32| egui::pos2(left + width * time / 2.0, strip.y + 13.0);
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    // A click on the middle mark picks it and moves the playhead there.
+    window_frame(
+        &ctx,
+        &mut session,
+        TALL,
+        vec![egui::Event::PointerMoved(at(1.0))],
+    );
+    window_frame(&ctx, &mut session, TALL, vec![button(at(1.0), true)]);
+    window_frame(&ctx, &mut session, TALL, vec![button(at(1.0), false)]);
+    assert_eq!(session.selected_key, Some(1.0));
+    assert_eq!(session.clip_time, 1.0);
+    // Drag it to 1.5 s: one undo step on release.
+    let steps = session.undo_mark();
+    window_frame(&ctx, &mut session, TALL, vec![button(at(1.0), true)]);
+    for step in 1..=6 {
+        let pos = at(1.0 + 0.5 * step as f32 / 6.0);
+        window_frame(
+            &ctx,
+            &mut session,
+            TALL,
+            vec![egui::Event::PointerMoved(pos)],
+        );
+    }
+    window_frame(&ctx, &mut session, TALL, vec![button(at(1.5), false)]);
+    for _ in 0..FRAMES {
+        window_frame(&ctx, &mut session, TALL, vec![]);
+    }
+    let times: Vec<f32> = session.clips[0].tracks[0]
+        .keys
+        .iter()
+        .map(|k| k.time)
+        .collect();
+    assert_eq!(times.len(), 3);
+    assert!((times[1] - 1.5).abs() < 0.02, "{times:?}");
+    assert_eq!(session.undo_mark(), steps + 1);
+    // Delete key removes the picked one.
+    click_button(&ctx, &mut session, "Delete key");
+    assert_eq!(
+        session.clips[0].tracks[0].keys.len(),
+        2,
+        "{}",
+        session.status
+    );
 }

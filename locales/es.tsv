@@ -269,7 +269,7 @@
 	Clear	Borrar
 	Clear object	Vaciar objeto
 	Clear pose	Borrar pose
-	Click or drag to move the playhead; marks are the clip's keys	Haga clic o arrastre para mover el cabezal; las marcas son las claves del clip
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Haga clic o arrastre para mover el cabezal; las marcas son las claves del clip: haga clic en una para elegirla, arrástrela para moverla
 	Click points on a surface; click a strand to edit it.	Haz clic en puntos de una superficie; haz clic en una hebra para editarla.
 	Clips	Clips
 	Clockwise	Horario
@@ -391,6 +391,7 @@
 	Delete	Eliminar
 	Delete bone	Eliminar hueso
 	Delete copy	Eliminar copia
+	Delete key	Eliminar clave
 	Delete the selected point, or the strand (Delete)	Eliminar el punto seleccionado, o la hebra (Supr)
 	Denoise	Eliminar ruido
 	Denoise\n{0}	Eliminar ruido\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Quitar pila
 	Remove stray voxels	Quitar vóxeles sueltos
 	Remove the emptied object afterwards (a part named like it keeps it).	Quitar después el objeto vaciado (una parte con su mismo nombre lo conserva).
+	Remove the key picked on the timeline from every bone	Quitar de todos los huesos la clave elegida en la línea de tiempo
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Quitar las celdas sólidas que cubre el barrido en lugar de rellenar: un corte inclinado a lo largo de un contorno cerrado o curvo. Paletas, Patrón, Período, Modo y Semilla no se aplican.
 	Remove this marker (MCP remove_marker).	Quitar este marcador (MCP remove_marker).
 	Render	Render

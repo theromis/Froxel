@@ -194,3 +194,86 @@ fn pose_at_clip_selects_the_clip_and_poses_it_as_one_undo_step() {
     doc.undo();
     assert!(doc.pose.is_empty());
 }
+
+/// The key times of the arm's track in "wave".
+fn arm_times(doc: &Session) -> Vec<f32> {
+    doc.clips[0]
+        .tracks
+        .iter()
+        .find(|track| track.bone == "arm")
+        .map(|track| track.keys.iter().map(|key| key.time).collect())
+        .unwrap_or_default()
+}
+
+#[test]
+fn a_moved_key_keeps_its_pose_at_the_new_time_in_one_undo_step() {
+    let mut doc = waving();
+    let steps = doc.undo_mark();
+    assert_eq!(doc.move_clip_key("wave", 0.5, 0.75, None).unwrap(), 1);
+    assert_eq!(arm_times(&doc), vec![0.0, 0.75, 1.0]);
+    assert_eq!(doc.undo_mark(), steps + 1);
+    doc.show_clip_time(0.75);
+    assert!((arm_degrees(&doc) - 90.0).abs() < 0.1);
+    // Past the last key the order is kept sorted, and the length grows.
+    doc.move_clip_key("wave", 0.75, 2.0, Some("arm")).unwrap();
+    assert_eq!(arm_times(&doc), vec![0.0, 1.0, 2.0]);
+    assert_eq!(doc.timeline_length(), 2.0);
+    doc.undo();
+    doc.undo();
+    assert_eq!(arm_times(&doc), vec![0.0, 0.5, 1.0]);
+}
+
+#[test]
+fn a_key_cannot_land_on_another_key_of_its_bone() {
+    let mut doc = waving();
+    let err = doc.move_clip_key("wave", 0.5, 1.0, None).unwrap_err();
+    assert!(err.contains("already has a key"), "{err}");
+    assert_eq!(arm_times(&doc), vec![0.0, 0.5, 1.0]);
+    let err = doc.move_clip_key("wave", 0.3, 0.4, None).unwrap_err();
+    assert!(err.contains("no key at"), "{err}");
+    let err = doc.move_clip_key("wave", 0.5, -1.0, None).unwrap_err();
+    assert!(err.contains("at least 0"), "{err}");
+}
+
+#[test]
+fn removing_keys_drops_an_emptied_track_and_undoes() {
+    let mut doc = waving();
+    doc.selected_key = Some(0.5);
+    assert_eq!(doc.remove_selected_key().unwrap(), 1);
+    assert_eq!(arm_times(&doc), vec![0.0, 1.0]);
+    assert_eq!(doc.selected_key, None);
+    doc.remove_clip_key("wave", 0.0, Some("arm")).unwrap();
+    doc.remove_clip_key("wave", 1.0, None).unwrap();
+    assert!(doc.clips[0].tracks.is_empty(), "the arm has no key left");
+    for _ in 0..3 {
+        doc.undo();
+    }
+    assert_eq!(arm_times(&doc), vec![0.0, 0.5, 1.0]);
+}
+
+#[test]
+fn mcp_moves_and_removes_clip_keys() {
+    let mut doc = waving();
+    let reply = apply(
+        &mut doc,
+        "clip.move_key",
+        &json!({"name": "wave", "time": 0.5, "to": 0.6}),
+    )
+    .unwrap();
+    assert_eq!(reply["keys"], 1);
+    let reply = apply(
+        &mut doc,
+        "clip.remove_key",
+        &json!({"name": "wave", "time": 0.6, "bone": "arm"}),
+    )
+    .unwrap();
+    assert_eq!(reply["keys"], 1);
+    assert_eq!(arm_times(&doc), vec![0.0, 1.0]);
+    let err = apply(
+        &mut doc,
+        "clip.remove_key",
+        &json!({"name": "wave", "time": 0.0, "bone": "leg"}),
+    )
+    .unwrap_err();
+    assert!(err.contains("unknown bone"), "{err}");
+}

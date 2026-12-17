@@ -269,7 +269,7 @@
 	Clear	Leeren
 	Clear object	Objekt leeren
 	Clear pose	Pose löschen
-	Click or drag to move the playhead; marks are the clip's keys	Klicken oder ziehen, um den Abspielkopf zu bewegen; die Marken sind die Schlüssel des Clips
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klicken oder ziehen, um den Abspielkopf zu bewegen; die Marken sind die Schlüssel des Clips: anklicken wählt einen aus, ziehen verschiebt ihn
 	Click points on a surface; click a strand to edit it.	Punkte auf einer Oberfläche klicken; einen Strang klicken, um ihn zu bearbeiten.
 	Clips	Clips
 	Clockwise	Im Uhrzeigersinn
@@ -391,6 +391,7 @@
 	Delete	Löschen
 	Delete bone	Knochen löschen
 	Delete copy	Kopie löschen
+	Delete key	Schlüssel löschen
 	Delete the selected point, or the strand (Delete)	Den gewählten Punkt oder den Strang löschen (Entf)
 	Denoise	Entrauschen
 	Denoise\n{0}	Entrauschen\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Stapel entfernen
 	Remove stray voxels	Streuvoxel entfernen
 	Remove the emptied object afterwards (a part named like it keeps it).	Das geleerte Objekt danach entfernen (ein gleichnamiger Teil behält es).
+	Remove the key picked on the timeline from every bone	Den auf der Zeitleiste gewählten Schlüssel aus allen Knochen entfernen
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Die festen Zellen, die der Sweep überdeckt, entfernen statt zu füllen: ein schräger Schnitt entlang eines geschlossenen oder gekrümmten Umrisses. Paletten, Muster, Periode, Modus und Seed gelten nicht.
 	Remove this marker (MCP remove_marker).	Diesen Marker entfernen (MCP remove_marker).
 	Render	Rendern

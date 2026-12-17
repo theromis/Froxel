@@ -269,7 +269,7 @@
 	Clear	Ryd
 	Clear object	Ryd objekt
 	Clear pose	Nulstil positur
-	Click or drag to move the playhead; marks are the clip's keys	Klik eller træk for at flytte afspilningshovedet; mærkerne er klippets nøgler
+	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klik eller træk for at flytte afspilningshovedet; mærkerne er klippets nøgler: klik på en for at vælge den, træk den for at flytte den
 	Click points on a surface; click a strand to edit it.	Klik punkter på en overflade; klik på en streng for at redigere den.
 	Clips	Klip
 	Clockwise	Med uret
@@ -391,6 +391,7 @@
 	Delete	Slet
 	Delete bone	Slet knogle
 	Delete copy	Slet kopi
+	Delete key	Slet nøgle
 	Delete the selected point, or the strand (Delete)	Slet det valgte punkt eller strengen (Delete)
 	Denoise	Støjreduktion
 	Denoise\n{0}	Støjreduktion\n{0}
@@ -1148,6 +1149,7 @@
 	Remove stack	Fjern stak
 	Remove stray voxels	Fjern løse voxels
 	Remove the emptied object afterwards (a part named like it keeps it).	Fjern det tømte objekt bagefter (en del med samme navn beholder det).
+	Remove the key picked on the timeline from every bone	Fjern nøglen valgt på tidslinjen fra alle knogler
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Fjern de faste celler, sweepet dækker, i stedet for at fylde: et skråt snit langs et lukket eller buet omrids. Paletter, Mønster, Periode, Tilstand og Frø gælder ikke.
 	Remove this marker (MCP remove_marker).	Fjern denne markør (MCP remove_marker).
 	Render	Rendér

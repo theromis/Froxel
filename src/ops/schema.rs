@@ -1284,6 +1284,17 @@ fn build() -> Vec<Value> {
             "keys": {"type": "array", "description": "Keyframes {time, rotation, translation, scale}; only time is required. rotation is [x, y, z, w], identity if omitted; translation [x, y, z], [0, 0, 0] if omitted; scale [x, y, z], [1, 1, 1] if omitted.", "items": {"type": "object"}}
         }), &["name", "bone", "keys"]),
         define("list_clips", "Named clips and their bone keys.", json!({}), &[]),
+        define("move_clip_key", "Move the keys of a clip at one time to another time, as dragging a key mark on the Clips timeline does: every bone's key there, or one bone's. Refused where that bone already has a key at the new time. One undo step. Replies with the clip, both times, and how many keys moved.", json!({
+            "name": str_prop("Clip name"),
+            "time": num_prop("Seconds of the keys to move (within 0.0001)."),
+            "to": num_prop("Seconds to move them to, at least 0."),
+            "bone": str_prop("Move only this bone's key. Omit for every bone's.")
+        }), &["name", "time", "to"]),
+        define("remove_clip_key", "Remove the keys of a clip at one time, as Delete key under the Clips timeline does: every bone's key there, or one bone's. A bone left with no key leaves the clip. One undo step. Replies with the clip, the time, and how many keys went.", json!({
+            "name": str_prop("Clip name"),
+            "time": num_prop("Seconds of the keys to remove (within 0.0001)."),
+            "bone": str_prop("Remove only this bone's key. Omit for every bone's.")
+        }), &["name", "time"]),
         define("remove_clip", "Remove a clip. One undo step.", json!({
             "name": str_prop("Clip name")
         }), &["name"]),

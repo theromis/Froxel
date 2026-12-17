@@ -1330,6 +1330,8 @@ pub struct Session {
     pub clip_time: f32,
     /// The timeline's Play and Loop (`state/timeline.rs`). Not part of undo.
     pub playback: timeline::Playback,
+    /// The key time picked on the timeline. Not part of undo.
+    pub selected_key: Option<f32>,
     /// Mirror copies the bound bone subtree too.
     pub mirror_bones: bool,
     /// Options for File > Export Mesh.
