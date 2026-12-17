@@ -298,9 +298,11 @@ again. The items stay as the plan for it.
 Distribution (the user, 2026-12-17): the visionOS app ships as a separate
 App Store app with its own record and bundle id (`com.lonje.froxel.tabletop`
 today), not as a platform of the Froxel record (`com.lonje.froxel`). It
-has its own listing, ratings, and review. Still open: its store name, its
-price, whether its version follows Froxel's, and whether the iPad Froxel
-stays available on Apple Vision Pro once the native app ships.
+has its own listing, ratings, and review. Its store name is Froxel Tabletop,
+the same as its `CFBundleDisplayName`. Its version stays Froxel's
+(`tools/sync_versions.py`, `visionos/CLAUDE.md`). Still open: its price, and
+whether the iPad Froxel stays available on Apple Vision Pro once the native
+app ships.
 
 The [native prototype](research/visionos-rust-progress.md) is part of
 0.8.0 development. It uses the Rust editor in a mixed immersive space.
