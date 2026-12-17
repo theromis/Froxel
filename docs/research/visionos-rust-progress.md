@@ -688,3 +688,6 @@ release workflow runs, covers them. 0.7.0 builds as `CFBundleShortVersionString`
    (`src/tabletop/shell.rs`, `tests/tabletop_shell.rs`); library
    categories are translated as on the desktop. Errors the core passes on
    as `"\(error)"` are still English.
+   Checked by real clicks in a simulator set to Russian (2026-12-17):
+   placement, the library (categories read after the language is set),
+   the status lines, USDZ export, and Share.

@@ -22,8 +22,9 @@ public final class TabletopModel {
     /// The person's choice to build with bare hands (kept across launches).
     public private(set) var handsWanted = UserDefaults.standard.bool(forKey: TabletopModel.handsKey)
     public private(set) var handStatus: HandTrackingStatus = .off
-    /// The bundled models (the editor library's starters).
-    public let library = FroxelCore.library()
+    /// The bundled models (the editor library's starters), read after the
+    /// language is set so their categories are translated.
+    public let library: [LibraryEntry]
     enum Replacement {
         case blank
         case file(URL)
@@ -68,6 +69,7 @@ public final class TabletopModel {
     public init() {
         // The core's status lines in the person's language (locales/).
         FroxelCore.setLanguage(Locale.preferredLanguages)
+        library = FroxelCore.library()
         do {
             core = try FroxelCore()
         } catch {
