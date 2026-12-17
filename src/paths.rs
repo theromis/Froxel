@@ -23,7 +23,7 @@ pub fn support_dir() -> Option<PathBuf> {
     platform_support_dir()
 }
 
-#[cfg(any(target_os = "macos", target_os = "ios"))]
+#[cfg(any(target_os = "macos", target_os = "ios", target_os = "visionos"))]
 fn platform_support_dir() -> Option<PathBuf> {
     let home = home()?;
     Some(home.join("Library/Application Support/Froxel"))
@@ -40,7 +40,13 @@ fn platform_support_dir() -> Option<PathBuf> {
     Some(PathBuf::from(local).join("Froxel"))
 }
 
-#[cfg(not(any(target_os = "macos", target_os = "ios", target_os = "android", windows)))]
+#[cfg(not(any(
+    target_os = "macos",
+    target_os = "ios",
+    target_os = "visionos",
+    target_os = "android",
+    windows
+)))]
 fn platform_support_dir() -> Option<PathBuf> {
     if let Some(xdg) = std::env::var_os("XDG_DATA_HOME").filter(|v| !v.is_empty()) {
         return Some(PathBuf::from(xdg).join("froxel"));
@@ -68,11 +74,11 @@ pub fn support_file(var: &str, name: &str) -> Option<PathBuf> {
 }
 
 /// Where a phone or tablet keeps the user's files: `Documents` in the app's
-/// container on iOS, `Documents` in the app's data folder on Android. The
-/// desktop picks paths in native dialogs instead.
-#[cfg(any(target_os = "ios", target_os = "android"))]
+/// container on iOS and visionOS, `Documents` in the app's data folder on
+/// Android. The desktop picks paths in native dialogs instead.
+#[cfg(any(target_os = "ios", target_os = "android", target_os = "visionos"))]
 pub fn documents_dir() -> PathBuf {
-    #[cfg(target_os = "ios")]
+    #[cfg(any(target_os = "ios", target_os = "visionos"))]
     let base = home();
     #[cfg(target_os = "android")]
     let base = crate::android_data_dir();

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Froxel Tabletop, a native visionOS prototype, uses the shared Rust editor for spatial voxel editing, hand gestures, undo and VOX files. The simulator build is available from source. Physical headset testing is pending.
+
 - `froxel --version` (and `-V`) prints the version and exits (#7).
 
 ### Changed

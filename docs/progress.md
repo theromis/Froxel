@@ -7,6 +7,13 @@ when the state below changes.
 
 ## Where things stand
 
+- The 0.8.0 development tree includes the native [Froxel Tabletop](research/visionos-rust-progress.md)
+  prototype alongside the iPad app. Run `visionos/build-simulator.sh` from
+  the repository root on Apple silicon. It takes the shared build lock itself.
+  Test changes to the shared Session with the tabletop tests as well.
+  Hand input in the simulator uses synthetic joint data. Hardware validation,
+  signing and App Store distribution are still pending.
+
 - The [Vision Pro simulator check](development-plan.md#apple-vision-pro--ship-froxel-on-visionos)
   passed for brush edits, saving and reopening via the iPad UI on visionOS 27.2.
   Use XCTest without capturing the Mac pointer. Run the simulator alone

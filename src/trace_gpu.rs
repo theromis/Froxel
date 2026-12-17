@@ -15,8 +15,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{mpsc, Arc};
 use std::time::{Duration, Instant};
 
-use eframe::wgpu;
-use eframe::wgpu::util::DeviceExt;
+use crate::wgpu;
+use crate::wgpu::util::DeviceExt;
 
 use crate::state::{GlassMode, MaterialType, Session};
 use crate::trace::{self, GpuLight};

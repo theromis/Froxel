@@ -1572,6 +1572,7 @@ dependencies = [
  "candle-transformers",
  "eframe",
  "egui",
+ "egui-wgpu",
  "getrandom 0.3.4",
  "glam",
  "image-webp",

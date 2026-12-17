@@ -122,6 +122,22 @@ left instead of the strip.
 
 <br clear="right">
 
+## Apple Vision Pro prototype
+
+Froxel Tabletop places a voxel grid in a mixed immersive space. The native
+visionOS app shares the Rust editor, undo history logic and VOX format with
+desktop Froxel. On an Apple silicon Mac with Xcode and the visionOS SDK,
+install the simulator target and build from the repository root.
+
+```sh
+rustup target add --toolchain stable aarch64-apple-visionos-sim
+visionos/build-simulator.sh
+```
+
+See the [simulator launch instructions](docs/research/visionos-rust-progress.md#launch-on-the-simulator).
+The simulator supports indirect input. The direct hand tests use synthetic
+joint positions. Physical headset validation is pending.
+
 ## Recover unsaved work
 
 While the editor runs, it checks for unsaved changes every 45 seconds,

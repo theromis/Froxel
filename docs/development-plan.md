@@ -100,6 +100,10 @@ rules. Commit verified steps on main. Push and release only on request.
 
 ## 0.8.0 — Build scenes from reusable models
 
+- [x] Integrate the native [Vision Pro prototype](#apple-vision-pro--ship-froxel-on-visionos)
+  into the same source tree and version checks as the desktop and mobile
+  editors. Track the hardware and distribution milestones separately.
+
 - [ ] Expand the [Model Library](asset-library.md) with editable vegetation,
   buildings and props. Include preview images, reproducible seeds and
   parameter ranges. Start with one small environment for a game.
@@ -171,10 +175,11 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 
 ## Apple Vision Pro — ship Froxel on visionOS
 
-Run the [tabletop editing research](research/visionos-tabletop.md) in
-parallel with 0.8.0. Prioritize building a model with hands on a real desk
-in mixed reality. The iPad compatibility window remains a baseline.
-Choose a release version after the prototype has been tested on hardware.
+The [native prototype](research/visionos-rust-progress.md) is part of
+0.8.0 development. It uses the Rust editor in a mixed immersive space.
+The simulator covers indirect gestures and synthetic hand joints. Real
+table placement and direct hand input need a headset before choosing a
+store release. The iPad compatibility window remains a separate baseline.
 
 On 2026-12-16 the 0.7.0 iPad simulator build ran in a compatibility window
 on visionOS 27.2. XCTest tapped the editor directly without the control port

@@ -8,9 +8,9 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use eframe::egui_wgpu::{self, CallbackResources, CallbackTrait, ScreenDescriptor};
-use eframe::wgpu;
-use eframe::wgpu::util::DeviceExt;
+use crate::egui_wgpu::{self, CallbackResources, CallbackTrait, ScreenDescriptor};
+use crate::wgpu;
+use crate::wgpu::util::DeviceExt;
 use glam::{Mat4, Vec3};
 
 use crate::mesh::{self, Mesh};

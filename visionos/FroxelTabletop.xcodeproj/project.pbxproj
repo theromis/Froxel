@@ -1,0 +1,257 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F7A000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F7A000000000000000000015 /* Assets.xcassets */; };
+		F7A000000000000000000004 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F7A000000000000000000016 /* PrivacyInfo.xcprivacy */; };
+		F7A000000000000000000001 /* FroxelTabletopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A000000000000000000011 /* FroxelTabletopApp.swift */; };
+		F7A000000000000000000002 /* TabletopUI in Frameworks */ = {isa = PBXBuildFile; productRef = F7A000000000000000000031 /* TabletopUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F7A000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F7A000000000000000000016 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F7A000000000000000000011 /* FroxelTabletopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FroxelTabletopApp.swift; sourceTree = "<group>"; };
+		F7A000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F7A000000000000000000013 /* FroxelTabletop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FroxelTabletop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F7A000000000000000000014 /* FroxelTabletop */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = FroxelTabletop; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F7A000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7A000000000000000000002 /* TabletopUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F7A000000000000000000041 = {
+			isa = PBXGroup;
+			children = (
+				F7A000000000000000000014 /* FroxelTabletop */,
+				F7A000000000000000000042 /* App */,
+				F7A000000000000000000043 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F7A000000000000000000042 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F7A000000000000000000011 /* FroxelTabletopApp.swift */,
+				F7A000000000000000000012 /* Info.plist */,
+				F7A000000000000000000015 /* Assets.xcassets */,
+				F7A000000000000000000016 /* PrivacyInfo.xcprivacy */,
+			);
+			name = App;
+			path = FroxelTabletop/App;
+			sourceTree = "<group>";
+		};
+		F7A000000000000000000043 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F7A000000000000000000013 /* FroxelTabletop.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F7A000000000000000000051 /* FroxelTabletop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F7A000000000000000000071 /* Build configuration list for PBXNativeTarget "FroxelTabletop" */;
+			buildPhases = (
+				F7A000000000000000000022 /* Sources */,
+				F7A000000000000000000021 /* Frameworks */,
+				F7A000000000000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FroxelTabletop;
+			packageProductDependencies = (
+				F7A000000000000000000031 /* TabletopUI */,
+			);
+			productName = FroxelTabletop;
+			productReference = F7A000000000000000000013 /* FroxelTabletop.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F7A000000000000000000061 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = F7A000000000000000000081 /* Build configuration list for PBXProject "FroxelTabletop" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F7A000000000000000000041;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F7A000000000000000000032 /* XCLocalSwiftPackageReference "FroxelTabletop" */,
+			);
+			productRefGroup = F7A000000000000000000043 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F7A000000000000000000051 /* FroxelTabletop */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F7A000000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7A000000000000000000003 /* Assets.xcassets in Resources */,
+				F7A000000000000000000004 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F7A000000000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7A000000000000000000001 /* FroxelTabletopApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F7A000000000000000000082 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = xros;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		F7A000000000000000000083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SDKROOT = xros;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		F7A000000000000000000072 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 70099;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FroxelTabletop/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/../target/visionos/$(FROXEL_RUST_TRIPLE)/debug";
+				FROXEL_RUST_TRIPLE = "aarch64-apple-visionos";
+				"FROXEL_RUST_TRIPLE[sdk=xrsimulator*]" = "aarch64-apple-visionos-sim";
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = "$(inherited) -lfroxel";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.tabletop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Debug;
+		};
+		F7A000000000000000000073 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 70099;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FroxelTabletop/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/../target/visionos/$(FROXEL_RUST_TRIPLE)/release";
+				FROXEL_RUST_TRIPLE = "aarch64-apple-visionos";
+				"FROXEL_RUST_TRIPLE[sdk=xrsimulator*]" = "aarch64-apple-visionos-sim";
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = "$(inherited) -lfroxel";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.tabletop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "xros xrsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F7A000000000000000000071 /* Build configuration list for PBXNativeTarget "FroxelTabletop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7A000000000000000000072 /* Debug */,
+				F7A000000000000000000073 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F7A000000000000000000081 /* Build configuration list for PBXProject "FroxelTabletop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7A000000000000000000082 /* Debug */,
+				F7A000000000000000000083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F7A000000000000000000032 /* XCLocalSwiftPackageReference "FroxelTabletop" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = FroxelTabletop;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F7A000000000000000000031 /* TabletopUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TabletopUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F7A000000000000000000061 /* Project object */;
+}

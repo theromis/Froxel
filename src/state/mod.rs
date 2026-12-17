@@ -1127,6 +1127,8 @@ mod stone;
 pub(crate) mod storage;
 mod strand_tool;
 mod strands;
+#[cfg(any(test, feature = "tabletop"))]
+pub(crate) mod tabletop;
 mod ui;
 mod vox;
 pub use strands::WorldBox;

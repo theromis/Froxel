@@ -5,13 +5,16 @@
     python3 tools/sync_versions.py --check   # exit 1 when one differs
 
 The files are the Godot plugin.cfg, the Blender manifest and bl_info, the MCP
-Registry server.json (version and image tag), the Claude Code plugin.json, and
-the Dockerfile's default FROXEL_VERSION. The release workflow runs --check.
+Registry server.json (version and image tag), the Claude Code plugin.json, the
+Dockerfile's default FROXEL_VERSION, and the Vision Pro app's Xcode project
+(MARKETING_VERSION, and CURRENT_PROJECT_VERSION from packaging/build_number.sh).
+The release workflow runs --check.
 """
 
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -51,6 +54,25 @@ def plugin_json(text, version):
     return json.dumps(data, indent=2) + "\n"
 
 
+def xcode_project(text, version):
+    # Every build configuration: the marketing version without a prerelease
+    # suffix (Apple takes only numbers, as packaging/ios/bundle.sh does), and
+    # the store build number the other stores use, which tells prereleases
+    # apart (packaging/build_number.sh).
+    short = version.split("-", 1)[0]
+    build = subprocess.run(
+        ["sh", str(root / "packaging/build_number.sh"), version],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    for key, value in (("MARKETING_VERSION", short), ("CURRENT_PROJECT_VERSION", build)):
+        text, count = re.subn(rf"^(\t+{key} = ).*;$", rf"\g<1>{value};", text, flags=re.M)
+        if count == 0:
+            raise ValueError(f"{key} not found")
+    return text
+
+
 def bl_info(text, version):
     core = re.match(r"(\d+)\.(\d+)\.(\d+)", version)
     tup = "({}, {}, {})".format(*core.groups())
@@ -64,6 +86,7 @@ FILES = {
     "server.json": server_json,
     ".claude-plugin/plugin.json": plugin_json,
     "Dockerfile": sub(r"^ARG FROXEL_VERSION=.*$", lambda v: f"ARG FROXEL_VERSION={v}"),
+    "visionos/FroxelTabletop.xcodeproj/project.pbxproj": xcode_project,
 }
 
 

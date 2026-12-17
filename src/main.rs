@@ -56,6 +56,9 @@ mod silhouette;
 mod sprites;
 mod state;
 mod still;
+// The visionOS tabletop core and its C ABI (`docs/research/visionos-rust-progress.md`).
+#[cfg(any(test, feature = "tabletop"))]
+pub mod tabletop;
 mod tools;
 mod trace;
 mod trace_gpu;
@@ -69,6 +72,26 @@ use std::sync::{Arc, Mutex};
 
 use egui::{Color32, RichText, Visuals};
 use serde_json::Value;
+
+// The GPU code reaches wgpu and egui-wgpu as `crate::wgpu` and
+// `crate::egui_wgpu`: through eframe, or directly on visionOS, which has no
+// eframe (winit has no backend there; the Swift shell owns the window).
+#[cfg(not(target_os = "visionos"))]
+pub(crate) use eframe::{egui_wgpu, wgpu};
+#[cfg(target_os = "visionos")]
+pub(crate) use egui_wgpu::{self, wgpu};
+
+/// visionOS: the window's frame never exists, so it has no render state.
+#[cfg(target_os = "visionos")]
+mod eframe {
+    pub struct Frame;
+
+    impl Frame {
+        pub fn wgpu_render_state(&self) -> Option<&egui_wgpu::RenderState> {
+            None
+        }
+    }
+}
 
 use control::ControlServer;
 use mcp::ShotRegion;
@@ -244,6 +267,7 @@ fn maintain_system_bars(ctx: &egui::Context) {
     }
 }
 
+#[cfg(not(target_os = "visionos"))]
 fn main(
     #[cfg(target_os = "android")] app: winit::platform::android::activity::AndroidApp,
 ) -> eframe::Result {
@@ -404,6 +428,7 @@ fn mobile_options(options: &mut eframe::NativeOptions) {
 }
 
 /// The voxel frog of `packaging/icons`. macOS gets the padded tile its Dock expects.
+#[cfg(not(target_os = "visionos"))]
 fn window_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png = include_bytes!("../packaging/icons/froxel-macos-256.png");
@@ -460,6 +485,7 @@ struct InflightShot {
     viewport: egui::Rect,
 }
 
+#[cfg(not(target_os = "visionos"))]
 impl eframe::App for Shell {
     /// Feed a queued `ui_click` pointer click: the press in one frame, the
     /// release in the next, so egui sees a click on whatever is there.

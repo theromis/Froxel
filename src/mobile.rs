@@ -167,7 +167,7 @@ pub fn active() -> bool {
 /// Draws the whole frame and returns the viewport's rectangle.
 pub fn show(
     ui: &mut Ui,
-    render_state: Option<&eframe::egui_wgpu::RenderState>,
+    render_state: Option<&crate::egui_wgpu::RenderState>,
     session: &mut Session,
     cache: &mut ViewCache,
     mobile: &mut MobileUi,

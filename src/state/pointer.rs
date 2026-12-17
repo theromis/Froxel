@@ -8,7 +8,7 @@ use super::geom::*;
 use super::*;
 
 impl Session {
-    pub fn pointer(
+    pub(crate) fn pointer(
         &mut self,
         PointerInput {
             inside,

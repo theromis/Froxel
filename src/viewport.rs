@@ -39,7 +39,7 @@ impl ViewCache {
         }
     }
 
-    fn ensure(&mut self, rs: &eframe::egui_wgpu::RenderState) {
+    fn ensure(&mut self, rs: &crate::egui_wgpu::RenderState) {
         if self.gpu.is_some() {
             return;
         }
@@ -48,7 +48,7 @@ impl ViewCache {
         let id = rs.renderer.write().register_native_texture(
             &rs.device,
             &view,
-            eframe::wgpu::FilterMode::Linear,
+            crate::wgpu::FilterMode::Linear,
         );
         let shared = Arc::new(Mutex::new(scene));
         rs.renderer
@@ -78,7 +78,7 @@ pub(crate) fn pixel_size(rect: egui::Rect, ppp: f32) -> Option<[u32; 2]> {
 pub fn show(
     ctx: &egui::Context,
     ui: &mut egui::Ui,
-    render_state: Option<&eframe::egui_wgpu::RenderState>,
+    render_state: Option<&crate::egui_wgpu::RenderState>,
     session: &mut Session,
     cache: &mut ViewCache,
     hud: bool,
@@ -230,7 +230,7 @@ pub fn show(
                 rs.renderer.write().update_egui_texture_from_wgpu_texture(
                     &rs.device,
                     &view,
-                    eframe::wgpu::FilterMode::Linear,
+                    crate::wgpu::FilterMode::Linear,
                     texture,
                 );
                 scene = gpu.lock().expect("voxel viewport");
@@ -409,7 +409,7 @@ fn hud_frame(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui)) {
 
 fn paint_gpu(
     ctx: &egui::Context,
-    render_state: Option<&eframe::egui_wgpu::RenderState>,
+    render_state: Option<&crate::egui_wgpu::RenderState>,
     session: &mut Session,
     cache: &mut ViewCache,
     rect: egui::Rect,
@@ -438,7 +438,7 @@ fn paint_gpu(
                 rs.renderer.write().update_egui_texture_from_wgpu_texture(
                     &rs.device,
                     view,
-                    eframe::wgpu::FilterMode::Linear,
+                    crate::wgpu::FilterMode::Linear,
                     id,
                 );
                 id
@@ -446,7 +446,7 @@ fn paint_gpu(
                 rs.renderer.write().register_native_texture(
                     &rs.device,
                     view,
-                    eframe::wgpu::FilterMode::Linear,
+                    crate::wgpu::FilterMode::Linear,
                 )
             }
         };

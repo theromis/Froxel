@@ -8,14 +8,17 @@
 use std::path::PathBuf;
 
 /// The answer to "save before closing?". Phones only ever save.
-#[cfg_attr(any(target_os = "ios", target_os = "android"), allow(dead_code))]
+#[cfg_attr(
+    any(target_os = "ios", target_os = "android", target_os = "visionos"),
+    allow(dead_code)
+)]
 pub(super) enum CloseAnswer {
     Save,
     DontSave,
     Cancel,
 }
 
-#[cfg(not(any(target_os = "ios", target_os = "android")))]
+#[cfg(not(any(target_os = "ios", target_os = "android", target_os = "visionos")))]
 mod imp {
     use super::CloseAnswer;
     use std::path::PathBuf;
@@ -77,7 +80,8 @@ mod imp {
     }
 }
 
-#[cfg(any(target_os = "ios", target_os = "android"))]
+// visionOS: the tabletop's files come through the Swift shell's pickers.
+#[cfg(any(target_os = "ios", target_os = "android", target_os = "visionos"))]
 mod imp {
     use super::CloseAnswer;
     use std::path::PathBuf;

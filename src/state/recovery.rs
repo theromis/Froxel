@@ -473,6 +473,58 @@ impl Recovery {
         !self.pending.is_empty()
     }
 
+    /// A recovery whose copies live under `root`, driven without an egui
+    /// frame by the visionOS tabletop (`crate::tabletop`): it calls
+    /// [`Recovery::tick_headless`] after its edits and [`Recovery::flush`]
+    /// when the scene goes to the background.
+    #[cfg(any(test, feature = "tabletop"))]
+    pub(crate) fn headless(session: &Session, root: PathBuf) -> Self {
+        Self::at(session, Some(root))
+    }
+
+    /// What [`Recovery::update`] does on a frame, without a window: an edit
+    /// (`touched`) delays the next copy until the person is quiet. Nothing
+    /// happens while earlier copies wait for an answer.
+    #[cfg(any(test, feature = "tabletop"))]
+    pub(crate) fn tick_headless(
+        &mut self,
+        session: &mut Session,
+        touched: bool,
+    ) -> Result<(), String> {
+        if touched {
+            self.touched = Some(Instant::now());
+        }
+        if !self.pending.is_empty() {
+            return Ok(());
+        }
+        self.tick(session)
+    }
+
+    /// The copies an earlier run left, offered on this launch.
+    #[cfg(any(test, feature = "tabletop"))]
+    pub(crate) fn offered_count(&self) -> usize {
+        self.pending.len()
+    }
+
+    /// Open offered copy `i` as the document, as the recovery list does.
+    #[cfg(any(test, feature = "tabletop"))]
+    pub(crate) fn recover_offered(
+        &mut self,
+        i: usize,
+        session: &mut Session,
+    ) -> Result<(), String> {
+        if i >= self.pending.len() {
+            return Err(format!("No recovery copy {i}"));
+        }
+        self.recover(i, session)
+    }
+
+    /// Keep every offered copy for the next launch, as the list's Later does.
+    #[cfg(any(test, feature = "tabletop"))]
+    pub(crate) fn keep_offered(&mut self) {
+        self.defer();
+    }
+
     /// When the next copy may start: when it is due and the user is quiet.
     fn wake(&self) -> Instant {
         match self.touched {
