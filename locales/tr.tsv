@@ -69,6 +69,7 @@
 	Add at selection	Seçime ekle
 	Add bone	Kemik ekle
 	Add current	Geçerliyi ekle
+	Add each tile's collision boxes from its voxels	Her karoya voksellerinden çarpışma kutuları ekle
 	Add modifier stack	Değiştirici yığını ekle
 	Add selection	Seçimi ekle
 	Add the ellipsoid that fills the selection's box.	Seçimin kutusunu dolduran elipsoidi ekler.
@@ -178,6 +179,8 @@
 	Bones on saved render	Kaydedilen render'da kemikler
 	Both	Her ikisi
 	Bottom	Alt
+	Bottom centre	Taban ortası
+	Bottom_center	Taban ortası
 	Bounces	Sekmeler
 	Box	Kutu
 	Box Select	Kutu seçimi
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Hücre: bir görünümün mürekkebi dışındaki bir yüzey hücresi, bu mesafe içindeki en yakın mürekkebi alır.
 	Center	Merkez
 	Central	Merkezi
+	Centre	Orta
 	Centres	Merkezler
 	Chain	Zincir
 	Chance of a bloom beside each strand cell.	Her tel hücresinin yanında bir çiçek olasılığı.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Kümele: nesnenin renkleri Renkler kadar kümeye dönüşür (Oklab'da k-means), gözler gibi küçük belirgin vurgular korunur. Yapış: her renk Palet listesindeki en yakınını alır. Benek temizle: yalnızca çoğunluk filtresi.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Tüm görünümlerin paylaştığı paletin kümeleri (Oklab'da k-means), artı gözler gibi korunan vurgular.
 	Coil radius as a share of the box	Kutunun oranı olarak sarmal yarıçapı
+	Collision	Çarpışma
 	Collision from voxels	Vokselden çarpışma
 	Color	Renk
 	Color. Long-press, then tap a voxel to pick its color	Renk. Uzun basın, ardından rengini almak için bir voksele dokunun
@@ -325,6 +330,7 @@
 	Copy color	Rengi kopyala
 	Copy the Sweep panel's points and curve.	Süpürme panelinin noktalarını ve eğrisini kopyalar.
 	Core	Çekirdek
+	Corner	Köşe
 	Corner radius in cells	Köşe yarıçapı, hücre cinsinden
 	Corner rounding.	Köşe yuvarlatma.
 	Corners	Köşeler
@@ -465,6 +471,7 @@
 	Even	Eşit
 	Every cube rounded, grooves between them	Her küp yuvarlatılır, aralarında oluklar
 	Every cube, or only the shape's outer edges	Her küp veya yalnızca şeklin dış kenarları
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Görünen her nesne bir ızgaranın karosu olarak: karo başına bir düğümlü tek glb, orijini karonun orijininde, ve bir .tileset.json; Godot eklentisinin mesh_library.gd'si bundan GridMap için MeshLibrary yapar (MCP export_tileset)
 	Exclude	Hariç tut
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Bir görünümün bakış ağırlığının üssü: daha yüksek değer, bir hücreye en dik bakan görünümün tek başına karar vermesini sağlar.
 	Export	Dışa aktar
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Bir oyun türü için dışa aktarma seçenekleri ve bütçe: desktop, mobile, web veya kayıtlı bir profil dosyası
 	Export sprite animation	Sprite animasyonunu dışa aktar
 	Export sprite sheet	Sprite sayfasını dışa aktar
+	Export tileset…	Karo setini dışa aktar…
 	Export variants…	Varyantları dışa aktar…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varyantları dışa aktar…, klasördekiyle birleştirmek yerine yalnızca dışa aktarılan setleri içeren yeni bir manifest yazar (MCP export_variants replace)
 	Exposure	Pozlama
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Kameranın hiçbir hücreye çarpmadığı yerde gördüğü; gökyüzü yine de modeli aydınlatır
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Eksen boyunca nerede başladığı, yerel hücrelerde. Kapalı: hücrelerin en alçağı.
 	Where aoStrength goes.	aoStrength'in nereye gittiği.
+	Where each tile's origin is in its tile box	Her karonun orijininin hücresinde nerede olduğu
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Çapanın düştüğü yer, etkin nesnenin hücrelerinde; Yeni nesne ile yeni nesnenin dünya konumu.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Pikselleştirilmiş görünümlerin yan yana, hücre başına 8 piksel yazıldığı yer.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Hangi yüzlerde büyüdüğü. Alt, alt yüzleri alır, örneğin bir ağaç tacının koyu alt yüzü.

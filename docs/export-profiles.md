@@ -1,4 +1,4 @@
-# Export profiles and budgets
+# Export profiles, budgets, and tilesets
 
 An export profile is a set of `export_mesh` options and a budget, made for a
 kind of game and reused across documents and machines. The Export section's
@@ -51,4 +51,45 @@ never sees with `gameView`.
 
 ```sh
 froxel run export_mesh --input tree.vox --json '{"path": "tree.glb", "profile": "mobile"}'
+```
+
+## Tilesets
+
+MCP `export_tileset` and the Export section's **Export tileset…** write
+objects as the tiles of a grid: a GridMap's MeshLibrary in Godot, or the
+palette of any engine's tile tool.
+
+- The `.glb` has one mesh node per tile, named after its object. The node
+  is moved so the tile's origin is at the node's origin: the bottom centre of
+  the tile (the default, as a GridMap with cells centred on X and Z places an
+  item), its centre, or its low corner.
+- `tileSize` `[x, y, z]` (in voxels, Z up) is the grid cell: each tile sits
+  in a box of that size from its lowest corner, so a one-voxel wall at the
+  edge of its cell stays at the edge. A tile larger than the cell is refused.
+- `collision` adds each tile's `collision_from_voxels` boxes as child nodes
+  (`extras.froxel` kind `box`, `min`, `max`, and `size` in the tile's glTF
+  space). The open document keeps no markers from it.
+- `<name>.tileset.json` beside the glb lists every tile: its name, node,
+  size in cells, origin in the document's cells, and collision boxes. Use it
+  where an engine has no importer of its own.
+- The export options, `profile`, and `budget` apply as for `export_mesh`; the
+  budget is checked on the finished glb. The tiles are static: bones, clips,
+  links, and modifiers are left out, and `lod` is refused.
+- The colour atlas needs one mesh, so a tileset uses the palette texture or
+  `vertexColors`: `colorAtlas` is refused, and a profile's is turned off
+  (the reply's `notes` and the window's status say so).
+
+In Godot, the bridge add-on builds the MeshLibrary headless, one item per
+tile with its box shapes, scaled to metres:
+
+```sh
+godot --headless --path my_game --script res://addons/froxel_bridge/mesh_library.gd -- \
+  --glb /path/kit.glb --out res://tiles/kit.meshlib --voxel-size 0.25
+```
+
+Set the GridMap's cell size to `tileSize` times the voxel size. A failed run
+leaves the previous library in place.
+
+```sh
+froxel run export_tileset --input kit.vox --json '{"path": "kit.glb", "tileSize": [8, 8, 8], "collision": true, "profile": "mobile"}'
 ```

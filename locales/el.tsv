@@ -69,6 +69,7 @@
 	Add at selection	Προσθήκη στην επιλογή
 	Add bone	Προσθήκη οστού
 	Add current	Προσθήκη τρέχοντος
+	Add each tile's collision boxes from its voxels	Προσθήκη σε κάθε πλακίδιο κουτιών σύγκρουσης από τα voxel του
 	Add modifier stack	Προσθήκη στοίβας τροποποιητών
 	Add selection	Προσθήκη επιλογής
 	Add the ellipsoid that fills the selection's box.	Προσθέτει το ελλειψοειδές που γεμίζει το κουτί της επιλογής.
@@ -178,6 +179,8 @@
 	Bones on saved render	Οστά στην αποθηκευμένη απόδοση
 	Both	Και τα δύο
 	Bottom	Κάτω
+	Bottom centre	Κέντρο βάσης
+	Bottom_center	Κέντρο βάσης
 	Bounces	Αναπηδήσεις
 	Box	Κουτί
 	Box Select	Επιλογή με κουτί
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Κελιά: ένα κελί επιφάνειας εκτός του μελανιού μιας όψης παίρνει το πλησιέστερο μελάνι εντός αυτής της απόστασης.
 	Center	Κέντρο
 	Central	Κεντρικό
+	Centre	Κέντρο
 	Centres	Κέντρα
 	Chain	Αλυσίδα
 	Chance of a bloom beside each strand cell.	Πιθανότητα άνθους δίπλα σε κάθε κελί νήματος.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Συστάδα: τα χρώματα του αντικειμένου γίνονται Colors συστάδες (k-means σε Oklab), με μικρούς διακριτούς τόνους έμφασης όπως τα μάτια να διατηρούνται. Προσκόλληση: κάθε χρώμα παίρνει το πλησιέστερο από τη λίστα Παλέτα. Αποκηλίδωση: μόνο το φίλτρο πλειοψηφίας.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Συστάδες της παλέτας που μοιράζονται όλες οι όψεις (k-means σε Oklab), συν διατηρημένους τόνους έμφασης όπως τα μάτια.
 	Coil radius as a share of the box	Ακτίνα σπείρας ως μερίδιο του κουτιού
+	Collision	Σύγκρουση
 	Collision from voxels	Σύγκρουση από voxel
 	Color	Χρώμα
 	Color. Long-press, then tap a voxel to pick its color	Χρώμα. Πατήστε παρατεταμένα και μετά πατήστε ένα voxel για να πάρετε το χρώμα του
@@ -325,6 +330,7 @@
 	Copy color	Αντιγραφή χρώματος
 	Copy the Sweep panel's points and curve.	Αντιγράφει τα σημεία και την καμπύλη του πάνελ Σάρωση.
 	Core	Πυρήνας
+	Corner	Γωνία
 	Corner radius in cells	Ακτίνα γωνιών σε κελιά
 	Corner rounding.	Στρογγύλεμα γωνιών.
 	Corners	Γωνίες
@@ -465,6 +471,7 @@
 	Even	Ομοιόμορφα
 	Every cube rounded, grooves between them	Κάθε κύβος στρογγυλεμένος, με αυλάκια ανάμεσα
 	Every cube, or only the shape's outer edges	Κάθε κύβος ή μόνο οι εξωτερικές ακμές του σχήματος
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Κάθε ορατό αντικείμενο ως πλακίδιο πλέγματος: ένα glb με κόμβο ανά πλακίδιο, η αρχή του στην αρχή του πλακιδίου, και ένα .tileset.json· το mesh_library.gd του πρόσθετου Godot φτιάχνει από αυτό MeshLibrary για GridMap (MCP export_tileset)
 	Exclude	Εξαίρεση
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Εκθέτης του βάρους προσανατολισμού μιας όψης: υψηλότερος αφήνει την όψη που κοιτά ένα κελί πιο κατά μέτωπο να αποφασίζει μόνη.
 	Export	Εξαγωγή
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Επιλογές εξαγωγής και προϋπολογισμός για ένα είδος παιχνιδιού: desktop, mobile, web ή ένα αποθηκευμένο αρχείο προφίλ
 	Export sprite animation	Εξαγωγή κίνησης sprite
 	Export sprite sheet	Εξαγωγή φύλλου sprite
+	Export tileset…	Εξαγωγή σετ πλακιδίων…
 	Export variants…	Εξαγωγή παραλλαγών…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Η Εξαγωγή παραλλαγών… γράφει νέο manifest μόνο με τα εξαγόμενα σύνολα αντί να τα συγχωνεύει σε αυτό του φακέλου (MCP export_variants replace)
 	Exposure	Έκθεση
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Τι βλέπει η κάμερα όπου δεν χτυπά κανένα κελί· ο ουρανός φωτίζει ακόμα το μοντέλο
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Πού ξεκινά κατά τον άξονα, σε τοπικά κελιά. Ανενεργό: το χαμηλότερο των κελιών.
 	Where aoStrength goes.	Πού πηγαίνει το aoStrength.
+	Where each tile's origin is in its tile box	Πού βρίσκεται η αρχή κάθε πλακιδίου στο κελί του
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Πού καταλήγει η άγκυρα, σε κελιά του ενεργού αντικειμένου· με το Νέο αντικείμενο, η θέση του νέου αντικειμένου στον κόσμο.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Πού γράφονται οι εικονοστοιχειοποιημένες όψεις, η μία δίπλα στην άλλη, 8 pixel ανά κελί.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Σε ποιες έδρες αναπτύσσεται. Το Κάτω παίρνει τις κάτω πλευρές, όπως τη σκούρα κάτω πλευρά μιας στέψης δέντρου.

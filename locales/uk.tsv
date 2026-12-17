@@ -69,6 +69,7 @@
 	Add at selection	Додати біля виділення
 	Add bone	Додати кістку
 	Add current	Додати поточний
+	Add each tile's collision boxes from its voxels	Додати кожному тайлу бокси колізій за його вокселями
 	Add modifier stack	Додати стек модифікаторів
 	Add selection	Додати виділення
 	Add the ellipsoid that fills the selection's box.	Додати еліпсоїд, що заповнює коробку виділення.
@@ -178,6 +179,8 @@
 	Bones on saved render	Кістки на збереженому рендері
 	Both	Обидва
 	Bottom	Низ
+	Bottom centre	Центр основи
+	Bottom_center	Центр основи
 	Bounces	Відскоки
 	Box	Коробка
 	Box Select	Виділення рамкою
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Комірки: комірка поверхні поза фарбою виду бере найближчу фарбу в цих межах.
 	Center	Центр
 	Central	Центральний
+	Centre	Центр
 	Centres	Центри
 	Chain	Ланцюг
 	Chance of a bloom beside each strand cell.	Шанс квітки поруч із кожною коміркою пасма.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Кластери: кольори об'єкта стають кластерами кількістю Кольори (k-means в Oklab), дрібні відмінні акценти на кшталт очей зберігаються. Прив'язка: кожен колір бере найближчий зі списку Палітра. Очищення ряботиння: лише фільтр більшості.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Кластери палітри, спільної для всіх видів (k-means в Oklab), плюс збережені акценти на кшталт очей.
 	Coil radius as a share of the box	Радіус витка як частка коробки
+	Collision	Колізія
 	Collision from voxels	Колізія з вокселів
 	Color	Колір
 	Color. Long-press, then tap a voxel to pick its color	Колір. Натисніть і утримуйте, потім торкніться вокселя, щоб узяти його колір
@@ -325,6 +330,7 @@
 	Copy color	Копіювати колір
 	Copy the Sweep panel's points and curve.	Скопіювати точки й криву панелі Протягування.
 	Core	Ядро
+	Corner	Кут
 	Corner radius in cells	Радіус кута в комірках
 	Corner rounding.	Заокруглення кутів.
 	Corners	Кути
@@ -465,6 +471,7 @@
 	Even	Рівномірно
 	Every cube rounded, grooves between them	Кожен куб заокруглений, канавки між ними
 	Every cube, or only the shape's outer edges	Кожен куб або лише зовнішні ребра форми
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Кожен видимий об'єкт як тайл сітки: один glb з вузлом на тайл, його початок у початку тайла, і .tileset.json; mesh_library.gd з доповнення Godot робить із нього MeshLibrary для GridMap (MCP export_tileset)
 	Exclude	Виключити
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Показник ваги зверненості виду: більше — вирішує один вид, що дивиться на комірку найпряміше.
 	Export	Експорт
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Параметри експорту й бюджет для виду гри: desktop, mobile, web або збережений файл профілю
 	Export sprite animation	Експорт анімації спрайта
 	Export sprite sheet	Експорт аркуша спрайтів
+	Export tileset…	Експорт тайлсету…
 	Export variants…	Експорт варіантів…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Експорт варіантів… пише новий маніфест лише з експортованими наборами замість злиття з маніфестом у теці (MCP export_variants replace)
 	Exposure	Експозиція
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Що бачить камера, не влучаючи в комірку; небо однаково освітлює модель
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Де по осі починається, у локальних комірках. Вимк.: найнижча з комірок.
 	Where aoStrength goes.	Куди йде aoStrength.
+	Where each tile's origin is in its tile box	Де початок координат кожного тайла в його комірці
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Куди потрапляє якір, у комірках активного об'єкта; з Новий об'єкт — світова позиція нового об'єкта.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Куди пишуться пікселізовані види, поруч, по 8 пікселів на комірку.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	На яких гранях росте. Низ бере нижні боки, наприклад темний низ крони дерева.

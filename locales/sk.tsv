@@ -69,6 +69,7 @@
 	Add at selection	Pridať na výber
 	Add bone	Pridať kosť
 	Add current	Pridať aktuálne
+	Add each tile's collision boxes from its voxels	Pridať každej dlaždici kolízne kvádre z jej voxelov
 	Add modifier stack	Pridať zásobník modifikátorov
 	Add selection	Pridať výber
 	Add the ellipsoid that fills the selection's box.	Pridať elipsoid, ktorý vyplní kváder výberu.
@@ -178,6 +179,8 @@
 	Bones on saved render	Kosti v uloženom renderi
 	Both	Oboje
 	Bottom	Spodok
+	Bottom centre	Stred podstavy
+	Bottom_center	Stred podstavy
 	Bounces	Odrazy
 	Box	Kváder
 	Box Select	Výber kvádrom
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Bunky: povrchová bunka mimo atramentu pohľadu vezme najbližší atrament v tejto vzdialenosti.
 	Center	Stred
 	Central	Stredové
+	Centre	Stred
 	Centres	Stredy
 	Chain	Reťaz
 	Chance of a bloom beside each strand cell.	Šanca kvetu vedľa každej bunky prameňa.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Zhluk: farby objektu sa stanú zhlukmi Farby (k-means v Oklab), s ponechanými malými výraznými akcentmi, ako sú oči. Prichytiť: každá farba vezme najbližšiu zo zoznamu Paleta. Odstrániť škvrny: iba väčšinový filter.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Zhluky palety, ktorú zdieľa každý pohľad (k-means v Oklab), plus ponechané akcenty, ako sú oči.
 	Coil radius as a share of the box	Polomer závitu ako podiel kvádra
+	Collision	Kolízia
 	Collision from voxels	Kolízie z voxelov
 	Color	Farba
 	Color. Long-press, then tap a voxel to pick its color	Farba. Podržte a potom ťuknite na voxel na výber jeho farby
@@ -325,6 +330,7 @@
 	Copy color	Kopírovať farbu
 	Copy the Sweep panel's points and curve.	Kopírovať body a krivku panela Vlečenie.
 	Core	Jadro
+	Corner	Roh
 	Corner radius in cells	Polomer rohu v bunkách
 	Corner rounding.	Zaoblenie rohov.
 	Corners	Rohy
@@ -465,6 +471,7 @@
 	Even	Rovnomerné
 	Every cube rounded, grooves between them	Každá kocka zaoblená, drážky medzi nimi
 	Every cube, or only the shape's outer edges	Každá kocka alebo iba vonkajšie hrany tvaru
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Každý zobrazený objekt ako dlaždica mriežky: jeden glb s uzlom na dlaždicu, jeho počiatok v počiatku dlaždice, a .tileset.json; mesh_library.gd z doplnku pre Godot z neho urobí MeshLibrary pre GridMap (MCP export_tileset)
 	Exclude	Vylúčiť
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exponent váhy natočenia pohľadu: vyšší nechá rozhodnúť samotný pohľad, ku ktorému bunka smeruje najpriamejšie.
 	Export	Export
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Voľby exportu a rozpočet pre druh hry: desktop, mobile, web alebo uložený súbor profilu
 	Export sprite animation	Exportovať animáciu spritu
 	Export sprite sheet	Exportovať hárok spritov
+	Export tileset…	Exportovať sadu dlaždíc…
 	Export variants…	Exportovať varianty…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exportovať varianty… zapíše nový manifest iba s exportovanými sadami namiesto zlúčenia do manifestu v priečinku (MCP export_variants replace)
 	Exposure	Expozícia
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Čo kamera vidí tam, kde nezasiahne žiadnu bunku; obloha model stále osvetľuje
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Kde pozdĺž osi začína, v lokálnych bunkách. Vypnuté: najnižšia z buniek.
 	Where aoStrength goes.	Kam ide aoStrength.
+	Where each tile's origin is in its tile box	Kde je počiatok každej dlaždice v jej bunke
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Kam dopadne kotva, v bunkách aktívneho objektu; s Nový objekt pozícia nového objektu vo svete.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Kam sa zapíšu pixelizované pohľady, vedľa seba, 8 pixelov na bunku.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Na ktorých stenách rastie. Spodok berie spodky, napríklad tmavý spodok koruny stromu.

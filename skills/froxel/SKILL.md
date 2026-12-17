@@ -566,6 +566,10 @@ refused.
   between them, like the toy-block concepts; `edges` softens only the
   shape's outer edges. Check it with `preview` and `export: {bevel: 0.2}` before
   exporting; it costs three to four times the triangles and no merge.
+- For a grid-based level kit, `export_tileset` writes each object as a tile
+  (origin at the bottom centre of its `tileSize` cell, `collision: true` for
+  boxes) and a `.tileset.json`; Godot's `mesh_library.gd` turns it into a
+  GridMap MeshLibrary.
 - For a game, start from a `profile`: `desktop`, `mobile` (10000 triangles,
   1 MB, 1024-pixel textures), `web`, or a saved profile `.json`; arguments
   beside it win. A `budget` `{triangles, bytes, texture, strict}` is checked on

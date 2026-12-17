@@ -69,6 +69,7 @@
 	Add at selection	Tambah di seleksi
 	Add bone	Tambah tulang
 	Add current	Tambah saat ini
+	Add each tile's collision boxes from its voxels	Tambahkan kotak tumbukan dari voxel tiap petak
 	Add modifier stack	Tambah tumpukan modifier
 	Add selection	Tambah seleksi
 	Add the ellipsoid that fills the selection's box.	Tambahkan elipsoid yang mengisi kotak seleksi.
@@ -178,6 +179,8 @@
 	Bones on saved render	Tulang pada render tersimpan
 	Both	Keduanya
 	Bottom	Bawah
+	Bottom centre	Tengah dasar
+	Bottom_center	Tengah dasar
 	Bounces	Pantulan
 	Box	Kotak
 	Box Select	Pilih Kotak
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Sel: sel permukaan di luar tinta tampilan mengambil tinta terdekat dalam jarak ini.
 	Center	Tengah
 	Central	Pusat
+	Centre	Tengah
 	Centres	Pusat-pusat
 	Chain	Rantai
 	Chance of a bloom beside each strand cell.	Peluang bunga di samping setiap sel untai.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Kluster: warna objek menjadi kluster sebanyak Warna (k-means di Oklab), dengan aksen kecil berbeda seperti mata dipertahankan. Jepret: setiap warna mengambil yang terdekat dari daftar Palet. Hilangkan bintik: hanya filter mayoritas.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Kluster palet yang dibagi semua tampilan (k-means di Oklab), ditambah aksen yang dipertahankan seperti mata.
 	Coil radius as a share of the box	Radius lilitan sebagai porsi kotak
+	Collision	Tumbukan
 	Collision from voxels	Kolisi dari voxel
 	Color	Warna
 	Color. Long-press, then tap a voxel to pick its color	Warna. Tekan lama, lalu ketuk voxel untuk mengambil warnanya
@@ -325,6 +330,7 @@
 	Copy color	Salin warna
 	Copy the Sweep panel's points and curve.	Salin titik dan kurva panel Sapuan.
 	Core	Inti
+	Corner	Sudut
 	Corner radius in cells	Radius sudut dalam sel
 	Corner rounding.	Pembulatan sudut.
 	Corners	Sudut
@@ -465,6 +471,7 @@
 	Even	Rata
 	Every cube rounded, grooves between them	Setiap kubus dibulatkan, alur di antaranya
 	Every cube, or only the shape's outer edges	Setiap kubus, atau hanya tepi luar bentuk
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Setiap objek yang tampak sebagai petak kisi: satu glb dengan satu node per petak, titik asalnya di titik asal petak, dan sebuah .tileset.json; mesh_library.gd dari add-on Godot membuat MeshLibrary untuk GridMap darinya (MCP export_tileset)
 	Exclude	Kecualikan
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Eksponen bobot hadap tampilan: lebih tinggi membiarkan tampilan yang paling lurus menghadap sel memutuskan sendiri.
 	Export	Ekspor
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opsi ekspor dan anggaran untuk suatu jenis game: desktop, mobile, web, atau file profil tersimpan
 	Export sprite animation	Ekspor animasi sprite
 	Export sprite sheet	Ekspor sprite sheet
+	Export tileset…	Ekspor set petak…
 	Export variants…	Ekspor varian…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Ekspor varian… menulis manifest baru hanya dengan set yang diekspor alih-alih menggabungkan ke manifest di folder (MCP export_variants replace)
 	Exposure	Eksposur
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Yang dilihat kamera di tempat tidak mengenai sel; langit tetap menerangi model
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Tempat mulai sepanjang sumbu, dalam sel lokal. Mati: sel terendah.
 	Where aoStrength goes.	Tempat aoStrength diterapkan.
+	Where each tile's origin is in its tile box	Letak titik asal tiap petak di selnya
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Tempat jangkar mendarat, dalam sel objek aktif; dengan Objek baru, posisi dunia objek baru.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Tempat tampilan yang dipikselkan ditulis, berdampingan, 8 piksel per sel.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Sisi mana tempatnya tumbuh. Bawah mengambil sisi bawah, seperti sisi bawah gelap tajuk pohon.

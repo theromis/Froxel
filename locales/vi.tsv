@@ -69,6 +69,7 @@
 	Add at selection	Thêm tại vùng chọn
 	Add bone	Thêm xương
 	Add current	Thêm hiện tại
+	Add each tile's collision boxes from its voxels	Thêm hộp va chạm từ voxel cho mỗi ô
 	Add modifier stack	Thêm chồng bộ điều chỉnh
 	Add selection	Thêm vùng chọn
 	Add the ellipsoid that fills the selection's box.	Thêm ellipsoid lấp đầy hộp của vùng chọn.
@@ -178,6 +179,8 @@
 	Bones on saved render	Xương trong ảnh render đã lưu
 	Both	Cả hai
 	Bottom	Dưới
+	Bottom centre	Tâm đáy
+	Bottom_center	Tâm đáy
 	Bounces	Số lần nảy
 	Box	Hộp
 	Box Select	Chọn hộp
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Ô: ô bề mặt nằm ngoài nét mực của góc nhìn nhận nét mực gần nhất trong phạm vi này.
 	Center	Giữa
 	Central	Trung tâm
+	Centre	Tâm
 	Centres	Tâm
 	Chain	Chuỗi
 	Chance of a bloom beside each strand cell.	Xác suất có hoa cạnh mỗi ô sợi.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Phân cụm: màu của đối tượng thành Số màu cụm (k-means trong Oklab), giữ các điểm nhấn nhỏ riêng biệt như mắt. Bắt: mỗi màu lấy màu gần nhất trong danh sách Bảng màu. Khử đốm: chỉ bộ lọc đa số.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Các cụm của bảng màu mà mọi góc nhìn dùng chung (k-means trong Oklab), cộng các điểm nhấn được giữ như mắt.
 	Coil radius as a share of the box	Bán kính cuộn theo tỉ lệ của hộp
+	Collision	Va chạm
 	Collision from voxels	Va chạm từ voxel
 	Color	Màu
 	Color. Long-press, then tap a voxel to pick its color	Màu. Nhấn giữ, rồi chạm vào voxel để lấy màu
@@ -325,6 +330,7 @@
 	Copy color	Sao chép màu
 	Copy the Sweep panel's points and curve.	Sao chép điểm và đường cong của bảng Quét.
 	Core	Lõi
+	Corner	Góc
 	Corner radius in cells	Bán kính góc tính bằng ô
 	Corner rounding.	Bo góc.
 	Corners	Góc
@@ -465,6 +471,7 @@
 	Even	Đều
 	Every cube rounded, grooves between them	Mọi khối lập phương bo tròn, có rãnh giữa chúng
 	Every cube, or only the shape's outer edges	Mọi khối lập phương, hoặc chỉ cạnh ngoài của hình
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Mỗi đối tượng hiển thị là một ô của lưới: một glb với một nút cho mỗi ô, gốc tại gốc của ô, và một .tileset.json; mesh_library.gd của add-on Godot tạo MeshLibrary cho GridMap từ đó (MCP export_tileset)
 	Exclude	Loại trừ
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Số mũ trọng số hướng của góc nhìn: cao hơn để góc nhìn hướng thẳng nhất vào ô tự quyết định.
 	Export	Xuất
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Tùy chọn xuất và ngân sách cho một loại game: desktop, mobile, web hoặc một tệp hồ sơ đã lưu
 	Export sprite animation	Xuất hoạt ảnh sprite
 	Export sprite sheet	Xuất sprite sheet
+	Export tileset…	Xuất bộ ô…
 	Export variants…	Xuất biến thể…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Xuất biến thể… ghi manifest mới chỉ với các bộ đã xuất thay vì gộp vào manifest trong thư mục (MCP export_variants replace)
 	Exposure	Phơi sáng
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Những gì máy quay thấy nơi không chạm ô nào; bầu trời vẫn chiếu sáng mô hình
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Vị trí bắt đầu dọc trục, theo ô cục bộ. Tắt: ô thấp nhất.
 	Where aoStrength goes.	Nơi aoStrength áp dụng.
+	Where each tile's origin is in its tile box	Gốc của mỗi ô nằm ở đâu trong ô lưới của nó
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Nơi điểm neo đặt xuống, theo ô của đối tượng hoạt động; với Đối tượng mới, là vị trí thế giới của đối tượng mới.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Nơi ghi các góc nhìn đã pixel hóa, cạnh nhau, 8 pixel một ô.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Mọc trên những mặt nào. Dưới lấy mặt dưới, như mặt dưới tối của tán cây.

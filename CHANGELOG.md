@@ -4,6 +4,10 @@
 
 ### Added
 
+- Tilesets: MCP `export_tileset` and the Export section's Export tileset…
+  write objects as grid tiles (one glb node per tile at its origin, optional
+  collision boxes, a `.tileset.json` manifest), and the Godot add-on's
+  `mesh_library.gd` makes a GridMap MeshLibrary of it.
 - Export profiles and mesh budgets: `profile` on `export_mesh` and
   `export_models` (`desktop`, `mobile`, `web`, or a saved `.json`), and
   `budget` limits on triangles, file size, and texture side, reported in the

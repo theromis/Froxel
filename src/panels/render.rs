@@ -305,6 +305,32 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
             session.export_variants_dialog();
         }
     });
+    ui.horizontal_wrapped(|ui| {
+        let prop = crate::ops::prop_ui("export_tileset", "origin");
+        ui.add_sized(
+            [64.0, 16.0],
+            egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
+        )
+        .on_hover_text(prop.tooltip());
+        for (origin, label) in [
+            ("bottom_center", tr!("Bottom centre")),
+            ("center", tr!("Centre")),
+            ("corner", tr!("Corner")),
+        ] {
+            ui.selectable_value(&mut session.tileset_origin, origin, label)
+                .on_hover_text(prop.tooltip());
+        }
+        let collision = crate::ops::prop_ui("export_tileset", "collision");
+        ui.checkbox(&mut session.tileset_collision, collision.shown_label())
+            .on_hover_text(collision.tooltip());
+        if ui
+            .button(tr!("Export tileset…"))
+            .on_hover_text(tr!("Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)"))
+            .clicked()
+        {
+            session.export_tileset_dialog();
+        }
+    });
     ui.checkbox(&mut session.variants_replace, tr!("Replace manifest"))
         .on_hover_text(tr!("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)"));
 }

@@ -69,6 +69,7 @@
 	Add at selection	Добави при селекцията
 	Add bone	Добави кост
 	Add current	Добави текущия
+	Add each tile's collision boxes from its voxels	Добави на всяка плочка кутии за колизия от вокселите ѝ
 	Add modifier stack	Добави стек модификатори
 	Add selection	Добави селекцията
 	Add the ellipsoid that fills the selection's box.	Добавя елипсоида, който запълва кутията на селекцията.
@@ -178,6 +179,8 @@
 	Bones on saved render	Кости в записания рендер
 	Both	И двете
 	Bottom	Отдолу
+	Bottom centre	Център на основата
+	Bottom_center	Център на основата
 	Bounces	Отскоци
 	Box	Кутия
 	Box Select	Избор с кутия
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Клетки: повърхностна клетка извън мастилото на изглед взема най-близкото мастило в този обхват.
 	Center	Център
 	Central	Централно
+	Centre	Център
 	Centres	Центрове
 	Chain	Верига
 	Chance of a bloom beside each strand cell.	Шанс за цвят до всяка клетка на нишка.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Клъстер: цветовете на обекта стават Colors клъстера (k-means в Oklab), като малките отличителни акценти като очите се запазват. Прилепване: всеки цвят взема най-близкия от списъка Палитра. Почистване на точки: само мажоритарният филтър.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Клъстери на палитрата, споделени от всички изгледи (k-means в Oklab), плюс запазени акценти като очите.
 	Coil radius as a share of the box	Радиус на спиралата като дял от кутията
+	Collision	Колизия
 	Collision from voxels	Колизия от воксели
 	Color	Цвят
 	Color. Long-press, then tap a voxel to pick its color	Цвят. Задръжте, после докоснете воксел, за да вземете цвета му
@@ -325,6 +330,7 @@
 	Copy color	Копирай цвета
 	Copy the Sweep panel's points and curve.	Копира точките и кривата от панела Изтегляне.
 	Core	Сърцевина
+	Corner	Ъгъл
 	Corner radius in cells	Радиус на ъглите в клетки
 	Corner rounding.	Заобляне на ъглите.
 	Corners	Ъгли
@@ -465,6 +471,7 @@
 	Even	Равномерно
 	Every cube rounded, grooves between them	Всеки куб заоблен, с канали между тях
 	Every cube, or only the shape's outer edges	Всеки куб или само външните ръбове на формата
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Всеки видим обект като плочка от мрежа: един glb с възел на плочка, началото му в началото на плочката, и .tileset.json; mesh_library.gd от добавката за Godot прави от него MeshLibrary за GridMap (MCP export_tileset)
 	Exclude	Изключване
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Степен на тежестта по посока на изгледа: по-висока оставя изгледа, който гледа най-право към клетката, да решава сам.
 	Export	Експорт
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Настройки за експорт и бюджет за вид игра: desktop, mobile, web или запазен файл с профил
 	Export sprite animation	Изнасяне на спрайт анимация
 	Export sprite sheet	Експорт на спрайт лист
+	Export tileset…	Експорт на плочки…
 	Export variants…	Експорт на варианти…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Експорт на варианти… записва нов манифест само с експортираните набори, вместо да ги слива с този в папката (MCP export_variants replace)
 	Exposure	Експозиция
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Какво вижда камерата там, където не уцелва клетка; небето пак осветява модела
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Откъде по оста започва, в локални клетки. Изкл.: най-ниската на клетките.
 	Where aoStrength goes.	Къде отива aoStrength.
+	Where each tile's origin is in its tile box	Къде е началото на всяка плочка в нейната клетка
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Къде попада котвата, в клетките на активния обект; с Нов обект — световната позиция на новия обект.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Къде се записват пикселизираните изгледи, един до друг, по 8 пиксела на клетка.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Върху кои стени расте. Отдолу взема долните страни, например тъмната долна страна на корона на дърво.

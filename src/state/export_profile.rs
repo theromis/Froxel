@@ -100,6 +100,66 @@ impl Session {
         };
     }
 
+    /// Export Tileset…: every shown object as a tile with the Export
+    /// section's options, budget, origin, and collision (MCP export_tileset).
+    pub fn export_tileset_dialog(&mut self) {
+        let Some(path) = dialog::pick_save(
+            Some("Export tileset — a glb with a node per tile and a .tileset.json"),
+            "glTF",
+            &["glb"],
+            "tiles.glb",
+        ) else {
+            return;
+        };
+        let path = if path.extension().is_some() {
+            path
+        } else {
+            path.with_extension("glb")
+        };
+        self.status = match self.export_tileset_to(&path) {
+            Ok(message) => message,
+            Err(e) => e,
+        };
+    }
+
+    pub(crate) fn export_tileset_to(&mut self, path: &std::path::Path) -> Result<String, String> {
+        let mut params = self.export_params();
+        let atlas = params["colorAtlas"] == true;
+        if let Some(map) = params.as_object_mut() {
+            // A tileset is a mesh per tile; the colour atlas needs one mesh.
+            map.remove("colorAtlas");
+            for key in [
+                "lod",
+                "lodFill",
+                "exportHidden",
+                "splitObjects",
+                "faceUv",
+                "faceUvSeed",
+                "faceUvSteps",
+            ] {
+                map.remove(key);
+            }
+        }
+        params["path"] = path.to_string_lossy().into_owned().into();
+        params["origin"] = self.tileset_origin.into();
+        params["collision"] = self.tileset_collision.into();
+        let reply = crate::remote::apply(self, "mesh.export_tileset", &params)?;
+        let tiles = reply["tiles"].as_array().map_or(0, Vec::len);
+        let verdict = crate::export::profile::summary(&reply["budget"])
+            .map(|over| format!(", {over}"))
+            .unwrap_or_default();
+        let palette = if atlas {
+            " with the palette texture (the colour atlas needs one mesh)"
+        } else {
+            ""
+        };
+        Ok(format!(
+            "Exported {tiles} tiles, {} triangles, to {}{palette}{verdict}.",
+            reply["triangles"],
+            path.display()
+        ))
+    }
+
     pub fn export_budget_mut(&mut self) -> Option<&mut Budget> {
         self.export_budget.as_mut()
     }

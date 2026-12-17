@@ -69,6 +69,7 @@
 	Add at selection	Lisää valintaan
 	Add bone	Lisää luu
 	Add current	Lisää nykyinen
+	Add each tile's collision boxes from its voxels	Lisää jokaiselle laatalle törmäyslaatikot sen vokseleista
 	Add modifier stack	Lisää muokkainpino
 	Add selection	Lisää valinta
 	Add the ellipsoid that fills the selection's box.	Lisää ellipsoidi, joka täyttää valinnan laatikon.
@@ -178,6 +179,8 @@
 	Bones on saved render	Luut tallennetussa renderissä
 	Both	Molemmat
 	Bottom	Ala
+	Bottom centre	Pohjan keskikohta
+	Bottom_center	Pohjan keskikohta
 	Bounces	Heijastukset
 	Box	Laatikko
 	Box Select	Laatikkovalinta
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Solut: näkymän musteen ulkopuolinen pintasolu ottaa lähimmän musteen tämän säteellä.
 	Center	Keskelle
 	Central	Keskeinen
+	Centre	Keskikohta
 	Centres	Keskipisteet
 	Chain	Ketju
 	Chance of a bloom beside each strand cell.	Kukinnan todennäköisyys kunkin säiesolun vieressä.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Klusteri: objektin väreistä tulee Värit-klustereita (k-means Oklabissa), pienet erottuvat korostukset kuten silmät säilyttäen. Kohdista: jokainen väri saa lähimmän Paletti-luettelosta. Täplänpoisto: vain enemmistösuodin.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Kaikkien näkymien jakaman paletin klusterit (k-means Oklabissa) sekä säilytetyt korostukset kuten silmät.
 	Coil radius as a share of the box	Kierukan säde osuutena laatikosta
+	Collision	Törmäys
 	Collision from voxels	Törmäys vokseleista
 	Color	Väri
 	Color. Long-press, then tap a voxel to pick its color	Väri. Paina pitkään ja napauta sitten vokselia valitaksesi sen värin
@@ -325,6 +330,7 @@
 	Copy color	Kopioi väri
 	Copy the Sweep panel's points and curve.	Kopioi Pyyhkäisy-paneelin pisteet ja käyrä.
 	Core	Ydin
+	Corner	Kulma
 	Corner radius in cells	Kulman säde soluina
 	Corner rounding.	Kulmien pyöristys.
 	Corners	Kulmat
@@ -465,6 +471,7 @@
 	Even	Tasainen
 	Every cube rounded, grooves between them	Jokainen kuutio pyöristetty, urat niiden välissä
 	Every cube, or only the shape's outer edges	Jokainen kuutio tai vain muodon ulkoreunat
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Jokainen näkyvä objekti ruudukon laattana: yksi glb, jossa solmu laattaa kohden ja origo laatan origossa, sekä .tileset.json; Godot-lisäosan mesh_library.gd tekee siitä MeshLibraryn GridMapille (MCP export_tileset)
 	Exclude	Sulje pois
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Näkymän suuntapainon eksponentti: suurempi antaa soluun suorimmin osoittavan näkymän päättää yksin.
 	Export	Vie
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Vientiasetukset ja budjetti pelityypille: desktop, mobile, web tai tallennettu profiilitiedosto
 	Export sprite animation	Vie sprite-animaatio
 	Export sprite sheet	Vie sprite-arkki
+	Export tileset…	Vie laattasarja…
 	Export variants…	Vie variantit…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Vie variantit… kirjoittaa uuden manifestin vain viedyillä joukoilla sen sijaan, että yhdistäisi kansion olemassa olevaan (MCP export_variants replace)
 	Exposure	Valotus
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Mitä kamera näkee, missä se ei osu soluun; taivas silti valaisee mallin
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Mistä kohtaa akselia se alkaa, paikallisina soluina. Pois: solujen alin.
 	Where aoStrength goes.	Mihin aoStrength kohdistuu.
+	Where each tile's origin is in its tile box	Missä kunkin laatan origo on sen solussa
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Mihin ankkuri osuu aktiivisen objektin soluissa; Uusi objekti -asetuksella uuden objektin maailmasijainti.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Mihin pikselöidyt näkymät kirjoitetaan rinnakkain, 8 pikseliä solua kohti.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Mille tahkoille se kasvaa. Ala ottaa alapinnat, kuten puun latvuksen tumman alapuolen.

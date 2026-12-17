@@ -24,6 +24,7 @@ mod organic;
 mod preview;
 mod render;
 pub(crate) mod sprites;
+mod tileset;
 pub(crate) use preview::{export_counts_json, overlay_json, MESH_OPTION_KEYS};
 use preview::{preview, preview_camera, preview_lighting, preview_object};
 mod sequence;
@@ -967,6 +968,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "sprites.export" => sprites::export(session, &params),
         "sprites.animate" => sprites::animate(session, &params),
         "mesh.export_batch" => export_batch(session, &params),
+        "mesh.export_tileset" => tileset::export_tileset(session, &params),
         "mesh.bake_scene" => bake_scene(&params),
         "mesh.export_variants" => crate::variants::export_variants(session, &params),
         "ui.screenshot" | "ui.inspect" | "ui.click" => Err(NO_WINDOW.into()),

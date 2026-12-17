@@ -69,6 +69,7 @@
 	Add at selection	Adaugă la selecție
 	Add bone	Adaugă os
 	Add current	Adaugă curent
+	Add each tile's collision boxes from its voxels	Adaugă fiecărei dale cutiile de coliziune din voxelii ei
 	Add modifier stack	Adaugă stivă de modificatori
 	Add selection	Adaugă selecția
 	Add the ellipsoid that fills the selection's box.	Adaugă elipsoidul care umple cutia selecției.
@@ -178,6 +179,8 @@
 	Bones on saved render	Oase în randarea salvată
 	Both	Ambele
 	Bottom	Jos
+	Bottom centre	Centrul bazei
+	Bottom_center	Centrul bazei
 	Bounces	Reflexii
 	Box	Cutie
 	Box Select	Selecție cutie
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celule: o celulă de suprafață din afara cernelii unei vederi ia cea mai apropiată cerneală în această distanță.
 	Center	Centru
 	Central	Central
+	Centre	Centru
 	Centres	Centre
 	Chain	Lanț
 	Chance of a bloom beside each strand cell.	Șansa unei flori lângă fiecare celulă de fir.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Grupare: culorile obiectului devin Culori grupuri (k-means în Oklab), păstrând accentele mici și distincte precum ochii. Aliniere: fiecare culoare o ia pe cea mai apropiată din lista Paletă. Curățare pete: doar filtrul de majoritate.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Grupuri ale paletei comune tuturor vederilor (k-means în Oklab), plus accentele păstrate precum ochii.
 	Coil radius as a share of the box	Raza spiralei ca proporție din cutie
+	Collision	Coliziune
 	Collision from voxels	Coliziune din voxeli
 	Color	Culoare
 	Color. Long-press, then tap a voxel to pick its color	Culoare. Apăsați lung, apoi atingeți un voxel pentru a-i prelua culoarea
@@ -325,6 +330,7 @@
 	Copy color	Copiază culoarea
 	Copy the Sweep panel's points and curve.	Copiază punctele și curba din panoul Măturare.
 	Core	Miez
+	Corner	Colț
 	Corner radius in cells	Raza colțului, în celule
 	Corner rounding.	Rotunjirea colțurilor.
 	Corners	Colțuri
@@ -465,6 +471,7 @@
 	Even	Uniform
 	Every cube rounded, grooves between them	Fiecare cub rotunjit, cu șanțuri între ele
 	Every cube, or only the shape's outer edges	Fiecare cub sau doar muchiile exterioare ale formei
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Fiecare obiect vizibil ca dală a unei grile: un glb cu un nod pe dală, originea în cea a dalei, și un .tileset.json; mesh_library.gd din suplimentul Godot face din el o MeshLibrary pentru GridMap (MCP export_tileset)
 	Exclude	Excludere
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exponentul ponderii de orientare a unei vederi: mai mare lasă vederea care privește o celulă cel mai direct să decidă singură.
 	Export	Export
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opțiuni de export și un buget pentru un tip de joc: desktop, mobile, web sau un fișier de profil salvat
 	Export sprite animation	Exportă animația sprite
 	Export sprite sheet	Exportă foaia de sprite-uri
+	Export tileset…	Exportă setul de dale…
 	Export variants…	Export variante…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Export variante… scrie un manifest nou doar cu seturile exportate în loc să-l combine cu cel din folder (MCP export_variants replace)
 	Exposure	Expunere
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Ce vede camera unde nu atinge nicio celulă; cerul tot luminează modelul
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Unde începe de-a lungul axei, în celule locale. Oprit: cea mai joasă celulă.
 	Where aoStrength goes.	Unde merge aoStrength.
+	Where each tile's origin is in its tile box	Unde este originea fiecărei dale în celula ei
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Unde ajunge ancora, în celulele obiectului activ; cu Obiect nou, poziția în lume a noului obiect.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Unde sunt scrise vederile pixelate, una lângă alta, 8 pixeli pe celulă.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Pe ce fețe crește. Jos ia dedesubturile, de exemplu dedesubtul întunecat al coroanei unui copac.

@@ -69,6 +69,7 @@
 	Add at selection	Tilføj ved markering
 	Add bone	Tilføj knogle
 	Add current	Tilføj aktuel
+	Add each tile's collision boxes from its voxels	Giv hver flise kollisionskasser fra dens voxels
 	Add modifier stack	Tilføj modifikatorstak
 	Add selection	Tilføj markering
 	Add the ellipsoid that fills the selection's box.	Tilføj ellipsoiden, der fylder markeringens boks.
@@ -178,6 +179,8 @@
 	Bones on saved render	Knogler på gemt rendering
 	Both	Begge
 	Bottom	Bund
+	Bottom centre	Bundens midte
+	Bottom_center	Bundens midte
 	Bounces	Spring
 	Box	Boks
 	Box Select	Boksmarkering
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celler: en overfladecelle uden for en visnings blæk tager nærmeste blæk inden for dette.
 	Center	Midte
 	Central	Central
+	Centre	Midte
 	Centres	Midtpunkter
 	Chain	Kæde
 	Chance of a bloom beside each strand cell.	Chance for en blomst ved siden af hver strengcelle.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Klynge: objektets farver bliver Farver klynger (k-means i Oklab), med små tydelige accenter som øjne bevaret. Fastgør: hver farve tager den nærmeste i Palet-listen. Afplet: kun majoritetsfilteret.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Klynger af paletten, som alle visninger deler (k-means i Oklab), plus bevarede accenter som øjne.
 	Coil radius as a share of the box	Spoleradius som andel af boksen
+	Collision	Kollision
 	Collision from voxels	Kollision fra voxels
 	Color	Farve
 	Color. Long-press, then tap a voxel to pick its color	Farve. Tryk længe, og tryk så på en voxel for at hente dens farve
@@ -325,6 +330,7 @@
 	Copy color	Kopiér farve
 	Copy the Sweep panel's points and curve.	Kopiér Sweep-panelets punkter og kurve.
 	Core	Kerne
+	Corner	Hjørne
 	Corner radius in cells	Hjørneradius i celler
 	Corner rounding.	Hjørneafrunding.
 	Corners	Hjørner
@@ -465,6 +471,7 @@
 	Even	Jævn
 	Every cube rounded, grooves between them	Hver terning afrundet, riller mellem dem
 	Every cube, or only the shape's outer edges	Hver terning, eller kun formens ydre kanter
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Hvert synligt objekt som en flise i et gitter: én glb med en knude pr. flise, dens origo i flisens origo, og en .tileset.json; mesh_library.gd fra Godot-tilføjelsen laver et MeshLibrary til GridMap af den (MCP export_tileset)
 	Exclude	Udelad
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Eksponent for en visnings vendingsvægt: højere lader den visning, der vender mest lige mod en celle, bestemme alene.
 	Export	Eksportér
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Eksportindstillinger og et budget til en slags spil: desktop, mobile, web eller en gemt profilfil
 	Export sprite animation	Eksportér sprite-animation
 	Export sprite sheet	Eksportér spriteark
+	Export tileset…	Eksportér flisesæt…
 	Export variants…	Eksportér varianter…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Eksportér varianter… skriver et nyt manifest med kun de eksporterede sæt i stedet for at flette med det i mappen (MCP export_variants replace)
 	Exposure	Eksponering
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Hvad kameraet ser, hvor det ikke rammer nogen celle; himlen belyser stadig modellen
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Hvor langs aksen den starter, i lokale celler. Slået fra: cellernes laveste.
 	Where aoStrength goes.	Hvor aoStrength går hen.
+	Where each tile's origin is in its tile box	Hvor hver flises origo er i dens celle
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Hvor ankeret lander, i det aktive objekts celler; med Nyt objekt det nye objekts verdensposition.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Hvor de pixelerede visninger skrives, side om side, 8 pixels pr. celle.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Hvilke flader den vokser på. Bund tager undersider, som den mørke underside af en trækrone.

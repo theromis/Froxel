@@ -1389,6 +1389,10 @@ pub struct Session {
     pub export_profile: Option<String>,
     /// Limits the window's exports are checked against.
     pub export_budget: Option<crate::export::profile::Budget>,
+    /// The Export section's tileset origin, an `export_tileset` `origin`.
+    pub tileset_origin: &'static str,
+    /// The Export section's tileset collision boxes on or off.
+    pub tileset_collision: bool,
     /// The share of a block's cells that fills a coarse cell (`lodFill`).
     pub export_lod_fill: f64,
     /// Last script error for the panel. Not part of undo.

@@ -272,7 +272,7 @@ again. The items stay as the plan for it.
 
 ### Shared workflows
 
-- [ ] Add opt-in refresh on save with conflict handling for local edits.
+- [x] Add opt-in refresh on save with conflict handling for local edits.
   Extend existing collision and batch export controls with reusable
   engine profiles, tilesets and mobile mesh budgets.
   - Refresh on save (2026-12-17): bridge `status` and `export`, the headless
@@ -282,7 +282,10 @@ again. The items stay as the plan for it.
     items are set aside (the user, 2026-12-17).
   - Export profiles and mesh budgets (2026-12-17): `profile` and `budget` on
     `export_mesh` and `export_models`, the Export section's Profile and
-    Budget ([export-profiles.md](export-profiles.md)). Open: tilesets.
+    Budget ([export-profiles.md](export-profiles.md)).
+  - Tilesets (2026-12-17): MCP `export_tileset`, Export tileset…, and the
+    Godot add-on's `mesh_library.gd` (`tests/tileset.rs`,
+    `tests/bridge_godot.py` builds a MeshLibrary with Godot 4.8).
 - [ ] Track source assets and generated files in a project view. Test moving
   a project between computers and rebuilding outputs from relative paths.
 

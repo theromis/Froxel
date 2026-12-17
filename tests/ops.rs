@@ -181,7 +181,7 @@ fn every_schema_default_is_the_one_its_description_states() {
                     let at = description.find(lead)? + lead.len();
                     let word: String = description[at..]
                         .chars()
-                        .take_while(|c| c.is_ascii_alphanumeric() || *c == '.' || *c == '-')
+                        .take_while(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_'))
                         .collect();
                     Some(word.trim_end_matches('.').to_string())
                 })

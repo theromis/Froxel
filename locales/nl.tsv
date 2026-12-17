@@ -69,6 +69,7 @@
 	Add at selection	Bij selectie toevoegen
 	Add bone	Bot toevoegen
 	Add current	Huidige toevoegen
+	Add each tile's collision boxes from its voxels	Elke tegel botsingsblokken uit zijn voxels geven
 	Add modifier stack	Modifierstapel toevoegen
 	Add selection	Selectie toevoegen
 	Add the ellipsoid that fills the selection's box.	De ellipsoïde toevoegen die de selectiebox vult.
@@ -178,6 +179,8 @@
 	Bones on saved render	Botten bij opgeslagen render
 	Both	Beide
 	Bottom	Onder
+	Bottom centre	Midden van de bodem
+	Bottom_center	Midden van de bodem
 	Bounces	Weerkaatsingen
 	Box	Box
 	Box Select	Boxselectie
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellen: een oppervlaktecel buiten de inkt van een aanzicht neemt de dichtstbijzijnde inkt binnen deze afstand.
 	Center	Midden
 	Central	Centraal
+	Centre	Midden
 	Centres	Middens
 	Chain	Ketting
 	Chance of a bloom beside each strand cell.	Kans op een bloesem naast elke strengcel.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Cluster: de kleuren van het object worden Kleuren clusters (k-means in Oklab), met kleine opvallende accenten zoals ogen behouden. Kleven: elke kleur neemt de dichtstbijzijnde uit de Palet-lijst. Ontspikkelen: alleen het meerderheidsfilter.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Clusters van het palet dat elk aanzicht deelt (k-means in Oklab), plus behouden accenten zoals ogen.
 	Coil radius as a share of the box	Spoelstraal als aandeel van de box
+	Collision	Botsing
 	Collision from voxels	Botsing uit voxels
 	Color	Kleur
 	Color. Long-press, then tap a voxel to pick its color	Kleur. Lang drukken en dan op een voxel tikken om de kleur op te nemen
@@ -325,6 +330,7 @@
 	Copy color	Kleur kopiëren
 	Copy the Sweep panel's points and curve.	De punten en curve van het Sweep-paneel kopiëren.
 	Core	Kern
+	Corner	Hoek
 	Corner radius in cells	Hoekstraal in cellen
 	Corner rounding.	Hoekafronding.
 	Corners	Hoeken
@@ -465,6 +471,7 @@
 	Even	Gelijkmatig
 	Every cube rounded, grooves between them	Elke kubus afgerond, groeven ertussen
 	Every cube, or only the shape's outer edges	Elke kubus, of alleen de buitenranden van de vorm
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Elk zichtbaar object als tegel van een raster: één glb met een knoop per tegel, zijn oorsprong in de oorsprong van de tegel, en een .tileset.json; mesh_library.gd uit de Godot-add-on maakt er een MeshLibrary voor GridMap van (MCP export_tileset)
 	Exclude	Uitsluiten
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exponent van het richtingsgewicht van een aanzicht: hoger laat het aanzicht dat het recht op een cel kijkt alleen beslissen.
 	Export	Exporteren
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportopties en een budget voor een soort spel: desktop, mobile, web of een opgeslagen profielbestand
 	Export sprite animation	Sprite-animatie exporteren
 	Export sprite sheet	Spritesheet exporteren
+	Export tileset…	Tegelset exporteren…
 	Export variants…	Varianten exporteren…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varianten exporteren… schrijft een nieuw manifest met alleen de geëxporteerde sets in plaats van samen te voegen met dat in de map (MCP export_variants replace)
 	Exposure	Belichting
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Wat de camera ziet waar hij geen cel raakt; de hemel belicht het model nog steeds
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Waar het langs de as begint, in lokale cellen. Uit: de laagste van de cellen.
 	Where aoStrength goes.	Waar aoStrength heen gaat.
+	Where each tile's origin is in its tile box	Waar de oorsprong van elke tegel in zijn cel ligt
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Waar het anker landt, in cellen van het actieve object; met Nieuw object de wereldpositie van het nieuwe object.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Waar de gepixelde aanzichten naast elkaar worden geschreven, 8 pixels per cel.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Op welke vlakken het groeit. Onder neemt onderkanten, zoals de donkere onderkant van een boomkroon.

@@ -1606,6 +1606,25 @@ fn build() -> Vec<Value> {
             "models": {"type": "array", "minItems": 1, "maxItems": 16, "description": "Each item is {path, source?, profile?, budget?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, bevel?, bevelMode?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?, face_uv?, faceUvSeed?, faceUvSteps?, lod?, lodFill?}, with the export_mesh meanings. path ends in .glb. source, when set, is a .vox file.", "items": {"type": "object"}},
             "reply": reply_prop()
         }), &["models"]),
+        define("export_tileset", "Write objects as the tiles of a grid, for a Godot GridMap MeshLibrary (the bridge add-on's mesh_library.gd builds one) or any engine's tile palette: one .glb with a mesh node per tile, named after its object and moved so the tile's origin is at the node's origin, and a .tileset.json manifest beside it (each tile's name, node, size in cells, origin in the document's cells, and collision boxes in the tile's glTF space). collision adds each tile's collision_from_voxels boxes as child nodes with extras.froxel kind box, min, max, and size. The tiles are static: no rig, clips, links, or modifiers; the open document stays as it is. Takes the export_mesh options, profile, and budget (checked on the final glb; strict refuses it); splitObjects is always on and lod is refused. Replies with the path, manifest, origin, tiles, quads, triangles, bytes, and the budget.", json!({
+            "path": str_prop("The .glb to write; the manifest is written beside it as <name>.tileset.json."),
+            "objects": {"type": "array", "description": "The objects to make tiles of, by name or index, in tile order. Defaults to every shown object with cells.", "items": {"type": ["string", "integer"]}},
+            "tileSize": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer", "minimum": 1, "maximum": 1024}, "description": "The grid cell in voxels [x, y, z] (Z up). Each tile is placed in a box this size from its lowest corner, so tiles that do not fill their cell still line up; one larger is refused. Defaults to each tile's own bounds."},
+            "origin": ui(with_default(json!({"type": "string", "enum": ["bottom_center", "center", "corner"], "description": "Where each tile's origin is in its box: bottom_center (the middle of the floor, as a GridMap with its cells centred on X and Z puts it), center, or corner (the low corner). Defaults to bottom_center."}), json!("bottom_center")), "Origin", "Where each tile's origin is in its tile box"),
+            "collision": ui(json!({"type": ["boolean", "object"], "description": "Collision boxes from each tile's voxels: true for collision_from_voxels' defaults, or its options without object and prefix (holeSize, layer, zBands, minFeature, only, exclude, maxBoxes). Defaults to false."}), "Collision", "Add each tile's collision boxes from its voxels"),
+            "merge": {"type": "boolean", "description": "As export_mesh. Defaults to false."},
+            "vertexColors": {"type": "boolean", "description": "As export_mesh. Defaults to false."},
+            "colorAtlas": {"type": "boolean", "description": "Refused: the colour atlas needs one mesh, and a tileset has one per tile. A profile's colorAtlas is turned off and said so in notes."},
+            "aoStrength": {"type": "number", "minimum": 0, "maximum": 1, "description": "As export_mesh. Defaults to 0."},
+            "aoRadius": {"type": "integer", "minimum": 0, "maximum": 8, "description": "As export_mesh. Defaults to 3."},
+            "aoTarget": {"type": "string", "enum": ["auto", "vertex", "texture", "both"], "description": "As export_mesh. Defaults to auto."},
+            "bake": bake_prop(),
+            "gameView": game_view_prop(),
+            "bevel": hard(num_prop("As export_mesh, 0..=0.4."), 0.0, 0.4),
+            "bevelMode": {"type": "string", "enum": ["cubes", "edges"], "description": "As export_mesh. Defaults to cubes."},
+            "profile": profile_prop(),
+            "budget": budget_prop()
+        }), &["path"]),
         bake_scene_tool(),
     ]
 }

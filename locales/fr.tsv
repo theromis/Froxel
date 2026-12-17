@@ -69,6 +69,7 @@
 	Add at selection	Ajouter à la sélection
 	Add bone	Ajouter un os
 	Add current	Ajouter l'actuel
+	Add each tile's collision boxes from its voxels	Ajouter à chaque tuile ses boîtes de collision d'après ses voxels
 	Add modifier stack	Ajouter une pile de modificateurs
 	Add selection	Ajouter la sélection
 	Add the ellipsoid that fills the selection's box.	Ajoute l'ellipsoïde qui remplit la boîte de la sélection.
@@ -178,6 +179,8 @@
 	Bones on saved render	Os dans le rendu enregistré
 	Both	Les deux
 	Bottom	Bas
+	Bottom centre	Centre du bas
+	Bottom_center	Centre du bas
 	Bounces	Rebonds
 	Box	Boîte
 	Box Select	Sélection par boîte
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellules : une cellule de surface hors de l'encre d'une vue prend l'encre la plus proche dans cette distance.
 	Center	Centre
 	Central	Central
+	Centre	Centre
 	Centres	Centres
 	Chain	Chaîne
 	Chance of a bloom beside each strand cell.	Chance d'une fleur à côté de chaque cellule de brin.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Grouper : les couleurs de l'objet deviennent Couleurs groupes (k-means en Oklab), en gardant les petits accents distincts comme les yeux. Aligner : chaque couleur prend la plus proche de la liste Palette. Dépoussiérer : seulement le filtre majoritaire.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Groupes de la palette partagée par toutes les vues (k-means en Oklab), plus les accents conservés comme les yeux.
 	Coil radius as a share of the box	Rayon de la spirale en part de la boîte
+	Collision	Collision
 	Collision from voxels	Collisions depuis les voxels
 	Color	Couleur
 	Color. Long-press, then tap a voxel to pick its color	Couleur. Appui long, puis touchez un voxel pour prendre sa couleur
@@ -325,6 +330,7 @@
 	Copy color	Copier la couleur
 	Copy the Sweep panel's points and curve.	Copie les points et la courbe du panneau Balayage.
 	Core	Noyau
+	Corner	Coin
 	Corner radius in cells	Rayon des coins en cellules
 	Corner rounding.	Arrondi des coins.
 	Corners	Coins
@@ -465,6 +471,7 @@
 	Even	Régulier
 	Every cube rounded, grooves between them	Chaque cube arrondi, rainures entre eux
 	Every cube, or only the shape's outer edges	Chaque cube, ou seulement les arêtes extérieures de la forme
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Chaque objet visible comme tuile d'une grille : un glb avec un nœud par tuile, son origine à celle de la tuile, et un .tileset.json ; mesh_library.gd de l'extension Godot en fait une MeshLibrary pour GridMap (MCP export_tileset)
 	Exclude	Exclure
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exposant du poids d'orientation d'une vue : plus haut laisse la vue la plus en face d'une cellule décider seule.
 	Export	Exporter
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Options d'export et budget pour un genre de jeu : desktop, mobile, web ou un fichier de profil enregistré
 	Export sprite animation	Exporter l'animation de sprites
 	Export sprite sheet	Exporter la feuille de sprites
+	Export tileset…	Exporter un jeu de tuiles…
 	Export variants…	Exporter les variantes…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exporter les variantes… écrit un nouveau manifeste avec seulement les jeux exportés au lieu de fusionner avec celui du dossier (MCP export_variants replace)
 	Exposure	Exposition
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Ce que voit la caméra là où elle ne touche aucune cellule ; le ciel éclaire toujours le modèle
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Où il commence le long de l'axe, en cellules locales. Désactivé : la plus basse des cellules.
 	Where aoStrength goes.	Où va aoStrength.
+	Where each tile's origin is in its tile box	Où se trouve l'origine de chaque tuile dans sa case
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Où tombe l'ancre, en cellules de l'objet actif ; avec Nouvel objet, la position du nouvel objet dans le monde.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Où sont écrites les vues pixellisées, côte à côte, 8 pixels par cellule.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Les faces sur lesquelles il pousse. Bas prend les dessous, comme le dessous sombre d'une couronne d'arbre.

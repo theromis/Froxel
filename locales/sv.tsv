@@ -69,6 +69,7 @@
 	Add at selection	Lägg till vid markering
 	Add bone	Lägg till ben
 	Add current	Lägg till aktuell
+	Add each tile's collision boxes from its voxels	Ge varje platta kollisionslådor från dess voxlar
 	Add modifier stack	Lägg till modifierarstack
 	Add selection	Lägg till markering
 	Add the ellipsoid that fills the selection's box.	Lägg till ellipsoiden som fyller markeringens låda.
@@ -178,6 +179,8 @@
 	Bones on saved render	Ben på sparad rendering
 	Both	Båda
 	Bottom	Botten
+	Bottom centre	Bottenmitt
+	Bottom_center	Bottenmitt
 	Bounces	Studsar
 	Box	Låda
 	Box Select	Lådmarkering
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celler: en ytcell utanför en vys bläck tar närmaste bläck inom detta.
 	Center	Mitt
 	Central	Central
+	Centre	Mitt
 	Centres	Mittpunkter
 	Chain	Kedja
 	Chance of a bloom beside each strand cell.	Chans för en blomma bredvid varje strängcell.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Kluster: objektets färger blir Färger kluster (k-means i Oklab), med små tydliga accenter som ögon kvar. Fäst: varje färg tar den närmaste i Palett-listan. Avfläcka: bara majoritetsfiltret.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Kluster av paletten som alla vyer delar (k-means i Oklab), plus bevarade accenter som ögon.
 	Coil radius as a share of the box	Spolradie som andel av lådan
+	Collision	Kollision
 	Collision from voxels	Kollision från voxlar
 	Color	Färg
 	Color. Long-press, then tap a voxel to pick its color	Färg. Håll länge och tryck sedan på en voxel för att hämta dess färg
@@ -325,6 +330,7 @@
 	Copy color	Kopiera färg
 	Copy the Sweep panel's points and curve.	Kopiera Svep-panelens punkter och kurva.
 	Core	Kärna
+	Corner	Hörn
 	Corner radius in cells	Hörnradie i celler
 	Corner rounding.	Hörnrundning.
 	Corners	Hörn
@@ -465,6 +471,7 @@
 	Even	Jämn
 	Every cube rounded, grooves between them	Varje kub rundad, spår mellan dem
 	Every cube, or only the shape's outer edges	Varje kub, eller bara formens yttre kanter
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Varje synligt objekt som en platta i ett rutnät: en glb med en nod per platta, dess origo i plattans origo, och en .tileset.json; mesh_library.gd från Godot-tillägget gör ett MeshLibrary för GridMap av den (MCP export_tileset)
 	Exclude	Uteslut
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Exponent för en vys vändningsvikt: högre låter vyn som vetter rakast mot en cell bestämma ensam.
 	Export	Exportera
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportval och en budget för en typ av spel: desktop, mobile, web eller en sparad profilfil
 	Export sprite animation	Exportera sprite-animation
 	Export sprite sheet	Exportera spriteark
+	Export tileset…	Exportera plattset…
 	Export variants…	Exportera varianter…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exportera varianter… skriver ett nytt manifest med bara de exporterade uppsättningarna i stället för att slå ihop med det i mappen (MCP export_variants replace)
 	Exposure	Exponering
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Vad kameran ser där den inte träffar någon cell; himlen belyser ändå modellen
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Var längs axeln den börjar, i lokala celler. Av: cellernas lägsta.
 	Where aoStrength goes.	Vart aoStrength går.
+	Where each tile's origin is in its tile box	Var varje plattas origo ligger i dess cell
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Var ankaret hamnar, i det aktiva objektets celler; med Nytt objekt, det nya objektets världsposition.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Var de pixelerade vyerna skrivs, sida vid sida, 8 pixlar per cell.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Vilka ytor den växer på. Botten tar undersidor, som den mörka undersidan av en trädkrona.

@@ -170,6 +170,9 @@ The settings are properties of the node (`bake_voxel_size`, `bake_origin`,
 including the server's own message. They wait up to 420 seconds, a minute
 longer than the server waits for a reply; pass `timeout_msec` to change it.
 
+`mesh_library.gd` turns an `export_tileset` glb into a GridMap MeshLibrary;
+see [tilesets](export-profiles.md#tilesets).
+
 Godot 4.3+ is the target; 4.5 and 4.8 are tested. The glTF import uses
 `GLTFDocument`.
 

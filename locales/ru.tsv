@@ -69,6 +69,7 @@
 	Add at selection	Добавить у выделения
 	Add bone	Добавить кость
 	Add current	Добавить текущий
+	Add each tile's collision boxes from its voxels	Добавить каждому тайлу боксы коллизий по его вокселям
 	Add modifier stack	Добавить стек модификаторов
 	Add selection	Добавить выделение
 	Add the ellipsoid that fills the selection's box.	Добавить эллипсоид, заполняющий коробку выделения.
@@ -178,6 +179,8 @@
 	Bones on saved render	Кости на сохранённом рендере
 	Both	Оба
 	Bottom	Низ
+	Bottom centre	Центр основания
+	Bottom_center	Центр основания
 	Bounces	Отскоки
 	Box	Коробка
 	Box Select	Выделение рамкой
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Ячейки: ячейка поверхности вне краски вида берёт ближайшую краску в этих пределах.
 	Center	Центр
 	Central	Центральный
+	Centre	Центр
 	Centres	Центры
 	Chain	Цепь
 	Chance of a bloom beside each strand cell.	Шанс цветка рядом с каждой ячейкой пряди.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Кластеры: цвета объекта становятся кластерами числом Цвета (k-means в Oklab), мелкие отличные акценты вроде глаз сохраняются. Привязка: каждый цвет берёт ближайший из списка Палитра. Очистка крапа: только фильтр большинства.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	Кластеры палитры, общей для всех видов (k-means в Oklab), плюс сохранённые акценты вроде глаз.
 	Coil radius as a share of the box	Радиус витка как доля коробки
+	Collision	Коллизия
 	Collision from voxels	Коллизия из вокселей
 	Color	Цвет
 	Color. Long-press, then tap a voxel to pick its color	Цвет. Нажмите и удерживайте, затем коснитесь вокселя, чтобы взять его цвет
@@ -325,6 +330,7 @@
 	Copy color	Копировать цвет
 	Copy the Sweep panel's points and curve.	Скопировать точки и кривую панели Протяжка.
 	Core	Ядро
+	Corner	Угол
 	Corner radius in cells	Радиус угла в ячейках
 	Corner rounding.	Скругление углов.
 	Corners	Углы
@@ -465,6 +471,7 @@
 	Even	Равномерно
 	Every cube rounded, grooves between them	Каждый куб скруглён, канавки между ними
 	Every cube, or only the shape's outer edges	Каждый куб или только внешние рёбра формы
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Каждый видимый объект как тайл сетки: один glb с узлом на тайл, его начало в начале тайла, и .tileset.json; mesh_library.gd из дополнения Godot делает из него MeshLibrary для GridMap (MCP export_tileset)
 	Exclude	Исключить
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Показатель веса обращённости вида: больше — решает один вид, смотрящий на ячейку прямее всех.
 	Export	Экспорт
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Параметры экспорта и бюджет для вида игры: desktop, mobile, web или сохранённый файл профиля
 	Export sprite animation	Экспорт анимации спрайта
 	Export sprite sheet	Экспорт листа спрайтов
+	Export tileset…	Экспорт тайлсета…
 	Export variants…	Экспорт вариантов…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Экспорт вариантов… пишет новый манифест только с экспортированными наборами вместо слияния с манифестом в папке (MCP export_variants replace)
 	Exposure	Экспозиция
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Что видит камера, не попадая в ячейку; небо всё равно освещает модель
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Где по оси начинается, в локальных ячейках. Выкл.: самая нижняя из ячеек.
 	Where aoStrength goes.	Куда идёт aoStrength.
+	Where each tile's origin is in its tile box	Где начало координат каждого тайла в его ячейке
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Куда попадает якорь, в ячейках активного объекта; с Новый объект — мировая позиция нового объекта.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Куда пишутся пикселизированные виды, рядом, по 8 пикселей на ячейку.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	На каких гранях растёт. Низ берёт нижние стороны, например тёмный низ кроны дерева.

@@ -3516,6 +3516,7 @@ const NOT_IN_SCRIPTING: &[&str] = &[
     "export_sprites",
     "export_sprite_animation",
     "export_models",
+    "export_tileset",
     "bake_scene",
 ];
 

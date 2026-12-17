@@ -1469,6 +1469,28 @@ fn accessor_count(accessors: Option<&Vec<Value>>, index: u64) -> u64 {
         .unwrap_or(0)
 }
 
+/// `bytes`, a `.glb`, with its JSON chunk replaced by `root`; the binary
+/// chunk is kept as it is.
+pub(crate) fn with_gltf_json(bytes: &[u8], root: &Value) -> Result<Vec<u8>, String> {
+    gltf_json(bytes)?;
+    let json_len = u32::from_le_bytes([bytes[12], bytes[13], bytes[14], bytes[15]]) as usize;
+    let rest = &bytes[20 + json_len..];
+    let mut text = serde_json::to_vec(root).map_err(|err| err.to_string())?;
+    while !text.len().is_multiple_of(4) {
+        text.push(b' ');
+    }
+    let total = 12 + 8 + text.len() + rest.len();
+    let mut out = Vec::with_capacity(total);
+    out.extend_from_slice(b"glTF");
+    out.extend_from_slice(&2u32.to_le_bytes());
+    out.extend_from_slice(&(total as u32).to_le_bytes());
+    out.extend_from_slice(&(text.len() as u32).to_le_bytes());
+    out.extend_from_slice(b"JSON");
+    out.extend_from_slice(&text);
+    out.extend_from_slice(rest);
+    Ok(out)
+}
+
 pub(crate) fn gltf_json(bytes: &[u8]) -> Result<Value, String> {
     if bytes.len() < 20 || &bytes[0..4] != b"glTF" {
         return Err("not a glb".into());

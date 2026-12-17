@@ -285,6 +285,7 @@ def main():
     check_lists(work, project, run_godot, line)
     check_level(work, project, run_godot, line)
     check_refresh(work, project, run_godot, line)
+    check_mesh_library(work, project, run_godot, line)
 
     shutil.rmtree(work, ignore_errors=True)
     print("ok: raw, placed, capsule and moved bakes; a failed bake kept the previous scene;")
@@ -518,6 +519,55 @@ def check_refresh(work, project, run_godot, line):
     assert merge["values"] == {"a": 3, "b": 2.0, "c": False} and merge["conflicts"] == ["a"], merge
     assert merge["send"] is False, merge
     print("ok: refresh on save keeps edited values, takes the rest, and exports without a rerun")
+
+
+# Loads the built MeshLibrary and reports each item: name, mesh bounds after its transform, and
+# its box shapes (size and centre).
+CHECK_LIBRARY = """extends SceneTree
+
+func _initialize() -> void:
+\tvar library := load("res://out/kit.meshlib") as MeshLibrary
+\tvar items := []
+\tfor id in library.get_item_list():
+\t\tvar box: AABB = library.get_item_mesh_transform(id) * library.get_item_mesh(id).get_aabb()
+\t\tvar shapes := []
+\t\tvar list: Array = library.get_item_shapes(id)
+\t\tfor index in range(0, list.size(), 2):
+\t\t\tvar size: Vector3 = (list[index] as BoxShape3D).size
+\t\t\tvar at: Vector3 = (list[index + 1] as Transform3D).origin
+\t\t\tshapes.append([size.x, size.y, size.z, at.x, at.y, at.z])
+\t\titems.append({"name": library.get_item_name(id), "bounds": [box.position.x, box.position.y, box.position.z, box.end.x, box.end.y, box.end.z], "shapes": shapes})
+\tprint("LIBRARY=", JSON.stringify(items))
+\tquit(0)
+"""
+
+
+def check_mesh_library(work, project, run_godot, line):
+    glb = work / "kit.glb"
+    mcp([
+        ("new_document", {}),
+        ("fill_box", dict(x0=0, x1=3, y0=0, y1=3, z0=0, z1=0, palette=1)),
+        ("add_object", dict(name="Wall", position=[10, 0, 0])),
+        ("fill_box", dict(x0=0, x1=0, y0=0, y1=3, z0=0, z1=2, palette=2)),
+        ("export_tileset", dict(path=str(glb), tileSize=[4, 4, 4], collision=True, merge=True)),
+    ])
+    run_godot("--script", "res://addons/froxel_bridge/mesh_library.gd", "--",
+              "--glb", str(glb), "--out", "res://out/kit.meshlib", "--voxel-size", "0.5")
+    (project / "check_library.gd").write_text(CHECK_LIBRARY)
+    items = line(run_godot("--script", "res://check_library.gd").stdout, "LIBRARY=")
+    assert [item["name"] for item in items] == ["Object", "Wall"], items
+    floor, wall = items
+    # Half a metre a voxel: the 4x4x1 floor is 2 m square and 0.5 m high, centred, on y 0.
+    assert all_near(floor["bounds"], [-1, 0, -1, 1, 0.5, 1]), floor
+    # The wall stands at the low X edge of its 2 m cell.
+    assert all_near(wall["bounds"], [-1, 0, -1, -0.5, 1.5, 1]), wall
+    for item in items:
+        assert item["shapes"], item
+        lo, hi = item["bounds"][:3], item["bounds"][3:]
+        for size_x, size_y, size_z, x, y, z in item["shapes"]:
+            for axis, (half, at) in enumerate(((size_x / 2, x), (size_y / 2, y), (size_z / 2, z))):
+                assert lo[axis] - 1e-4 <= at - half and at + half <= hi[axis] + 1e-4, item
+    print("ok: an export_tileset glb becomes a MeshLibrary with scaled meshes and box shapes")
 
 
 if __name__ == "__main__":

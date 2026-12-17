@@ -34,3 +34,25 @@ fn a_profile_sets_the_export_section_and_round_trips_as_a_file() {
     doc.toggle_export_budget();
     assert!(doc.export_budget.is_none());
 }
+
+#[test]
+fn export_tileset_from_the_window_uses_the_section() {
+    let mut doc = Session::new();
+    doc.apply_export_profile(&Profile::builtin("mobile").unwrap())
+        .unwrap();
+    doc.tileset_origin = "corner";
+    let dir = std::env::temp_dir().join(format!("froxel-tiles-ui-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("tiles.glb");
+    let message = doc.export_tileset_to(&path).unwrap();
+    assert!(message.starts_with("Exported 1 tiles"), "{message}");
+    let manifest: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(dir.join("tiles.tileset.json")).unwrap())
+            .unwrap();
+    assert_eq!(manifest["origin"], "corner");
+    assert!(!manifest["tiles"][0]["collision"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -210,8 +210,6 @@ fn coarse_document(session: &Session, factor: i32, fill: f64) -> Result<Session,
 /// Put every root node of a `.glb` under one node scaled by `factor`.
 fn scale_roots(bytes: &[u8], factor: f64) -> Result<Vec<u8>, String> {
     let mut root = super::gltf_json(bytes)?;
-    let json_len = u32::from_le_bytes([bytes[12], bytes[13], bytes[14], bytes[15]]) as usize;
-    let rest = &bytes[20 + json_len..];
     let nodes = root["nodes"]
         .as_array_mut()
         .ok_or("lod: the glb has no nodes")?;
@@ -224,20 +222,7 @@ fn scale_roots(bytes: &[u8], factor: f64) -> Result<Vec<u8>, String> {
         "children": children,
     }));
     root["scenes"][scene]["nodes"] = json!([index]);
-    let mut text = serde_json::to_vec(&root).map_err(|err| err.to_string())?;
-    while !text.len().is_multiple_of(4) {
-        text.push(b' ');
-    }
-    let total = 12 + 8 + text.len() + rest.len();
-    let mut out = Vec::with_capacity(total);
-    out.extend_from_slice(b"glTF");
-    out.extend_from_slice(&2u32.to_le_bytes());
-    out.extend_from_slice(&(total as u32).to_le_bytes());
-    out.extend_from_slice(&(text.len() as u32).to_le_bytes());
-    out.extend_from_slice(b"JSON");
-    out.extend_from_slice(&text);
-    out.extend_from_slice(rest);
-    Ok(out)
+    super::with_gltf_json(bytes, &root)
 }
 
 /// Write the level `factor` of `session` to `path` and return its quads

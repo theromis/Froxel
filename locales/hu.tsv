@@ -69,6 +69,7 @@
 	Add at selection	Hozzáadás a kijelölésnél
 	Add bone	Csont hozzáadása
 	Add current	Jelenlegi hozzáadása
+	Add each tile's collision boxes from its voxels	Minden csempéhez ütközési dobozok a voxeleiből
 	Add modifier stack	Módosítóverem hozzáadása
 	Add selection	Kijelölés hozzáadása
 	Add the ellipsoid that fills the selection's box.	A kijelölés dobozát kitöltő ellipszoid hozzáadása.
@@ -178,6 +179,8 @@
 	Bones on saved render	Csontok a mentett renderen
 	Both	Mindkettő
 	Bottom	Alul
+	Bottom centre	Alap közepe
+	Bottom_center	Alap közepe
 	Bounces	Visszaverődések
 	Box	Doboz
 	Box Select	Dobozos kijelölés
@@ -242,6 +245,7 @@
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellák: egy nézet tintáján kívüli felszíni cella az ezen belüli legközelebbi tintát veszi fel.
 	Center	Közép
 	Central	Középső
+	Centre	Közép
 	Centres	Középpontok
 	Chain	Lánc
 	Chance of a bloom beside each strand cell.	Virág esélye minden szálcella mellett.
@@ -290,6 +294,7 @@
 	Cluster: the object's colours become Colors clusters (k-means in Oklab), with small distinct accents such as eyes kept. Snap: every colour takes the nearest of the Palette list. Despeckle: only the majority filter.	Klaszter: az objektum színei Színek számú klaszterré válnak (k-means az Oklab térben), a kis, jellegzetes kiemelések, például a szemek megmaradnak. Tapadás: minden szín a Paletta lista legközelebbijét veszi fel. Folttalanítás: csak a többségi szűrő.
 	Clusters of the palette every view shares (k-means in Oklab), plus kept accents such as eyes.	A minden nézet által közös paletta klaszterei (k-means az Oklab térben), plusz megtartott kiemelések, például szemek.
 	Coil radius as a share of the box	Tekercssugár a doboz hányadaként
+	Collision	Ütközés
 	Collision from voxels	Ütközők voxelekből
 	Color	Szín
 	Color. Long-press, then tap a voxel to pick its color	Szín. Hosszan nyomja, majd koppintson egy voxelre a színe felvételéhez
@@ -325,6 +330,7 @@
 	Copy color	Szín másolása
 	Copy the Sweep panel's points and curve.	A Söprés panel pontjainak és görbéjének másolása.
 	Core	Belső
+	Corner	Sarok
 	Corner radius in cells	Sarokrádiusz cellákban
 	Corner rounding.	Sarkok lekerekítése.
 	Corners	Sarkok
@@ -465,6 +471,7 @@
 	Even	Egyenletes
 	Every cube rounded, grooves between them	Minden kocka lekerekítve, köztük hornyokkal
 	Every cube, or only the shape's outer edges	Minden kocka, vagy csak az alak külső élei
+	Every shown object as a tile of a grid: one glb with a node per tile, its origin at the tile's origin, and a .tileset.json; the Godot add-on's mesh_library.gd makes a GridMap MeshLibrary of it (MCP export_tileset)	Minden látható objektum egy rács csempéjeként: egy glb csempénként egy csomóponttal, origója a csempe origójában, és egy .tileset.json; a Godot-bővítmény mesh_library.gd-je GridMap MeshLibraryt készít belőle (MCP export_tileset)
 	Exclude	Kizárás
 	Exponent of a view's facing weight: higher lets the view facing a cell most squarely decide alone.	Egy nézet irányultsági súlyának kitevője: a nagyobb hagyja, hogy egyedül az a nézet döntsön, amely felé a cella a legegyenesebben néz.
 	Export	Export
@@ -478,6 +485,7 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportbeállítások és keret egy játéktípushoz: desktop, mobile, web vagy egy mentett profilfájl
 	Export sprite animation	Sprite-animáció exportálása
 	Export sprite sheet	Sprite-lap exportálása
+	Export tileset…	Csempekészlet exportálása…
 	Export variants…	Variánsok exportálása…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	A Variánsok exportálása… új manifesztet ír csak az exportált készletekkel ahelyett, hogy a mappában lévőbe olvasztaná (MCP export_variants replace)
 	Exposure	Expozíció
@@ -1655,6 +1663,7 @@
 	What the camera sees where it hits no cell; the sky still lights the model	Amit a kamera lát, ahol nem talál cellát; az égbolt továbbra is megvilágítja a modellt
 	Where along the axis it starts, in local cells. Off: the cells' lowest.	Hol kezdődik a tengely mentén, helyi cellákban. Ki: a cellák legalsója.
 	Where aoStrength goes.	Hová kerül az aoStrength.
+	Where each tile's origin is in its tile box	Hol van az egyes csempék origója a cellájukban
 	Where the anchor lands, in the active object's cells; with New object, the new object's world position.	Hová kerül a horgony, az aktív objektum celláiban; az Új objektum opcióval az új objektum világbeli helye.
 	Where the pixelated views are written, side by side, 8 pixels a cell.	Hová íródnak a pixelesített nézetek, egymás mellé, cellánként 8 pixel.
 	Which faces it grows on. Bottom takes undersides, such as the dark underside of a tree crown.	Mely lapokon nő. Az Alul az alsó felületeket veszi, például egy fakorona sötét alját.
