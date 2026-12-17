@@ -188,6 +188,7 @@ fn a_scaled_parent_carries_its_child_and_scales_the_skin() {
         BonePose {
             rotation: IDENTITY_ROTATION,
             scale: [2.0, 1.0, 1.0],
+            offset: [0.0; 3],
         },
     );
     let joints = posed_joints(&skeleton, &pose).unwrap();
@@ -201,6 +202,7 @@ fn a_scaled_parent_carries_its_child_and_scales_the_skin() {
         BonePose {
             rotation: IDENTITY_ROTATION,
             scale: [1.0, 0.0, 1.0],
+            offset: [0.0; 3],
         },
     );
     let joints = posed_joints(&skeleton, &pose).unwrap();
@@ -288,4 +290,59 @@ fn a_pose_turns_on_top_of_the_rest() {
         (moved - Vec3::new(-0.5, 0.5, 0.5)).length() < 1e-4,
         "{moved}"
     );
+}
+
+#[test]
+fn a_pose_offset_moves_the_joint_in_the_frame_of_a_clip_translation_key() {
+    // A parent turned a quarter about Z at bind, so its frame differs from
+    // the world's: the offset is in that frame, as a key's translation is.
+    let mut skeleton = Skeleton::default();
+    let quarter = glam::Quat::from_rotation_z(std::f32::consts::FRAC_PI_2).to_array();
+    skeleton
+        .add("hip", None, [0.0, 0.0, 10.0], Some(quarter))
+        .unwrap();
+    skeleton
+        .add("knee", Some("hip"), [0.0, 0.0, 5.0], None)
+        .unwrap();
+    let places = bind_offsets(&skeleton).unwrap();
+    assert!((places[0] - glam::Vec3::new(0.0, 0.0, 10.0)).length() < 1e-5);
+    assert!((places[1] - glam::Vec3::new(0.0, 0.0, -5.0)).length() < 1e-5);
+    // A root offset is in world axes.
+    let mut pose = Pose::new();
+    pose.insert(
+        "hip".into(),
+        BonePose {
+            offset: [0.0, 0.0, -2.0],
+            ..BonePose::IDENTITY
+        },
+    );
+    let joints = posed_joints(&skeleton, &pose).unwrap();
+    assert!((joints[0].0 - glam::Vec3::new(0.0, 0.0, 8.0)).length() < 1e-5);
+    assert!((joints[1].0 - glam::Vec3::new(0.0, 0.0, 3.0)).length() < 1e-5);
+    // A child's offset is in the parent's bind frame: +X there is world +Y.
+    let mut pose = Pose::new();
+    pose.insert(
+        "knee".into(),
+        BonePose {
+            offset: [1.0, 0.0, 0.0],
+            ..BonePose::IDENTITY
+        },
+    );
+    let joints = posed_joints(&skeleton, &pose).unwrap();
+    assert!(
+        (joints[1].0 - glam::Vec3::new(0.0, 1.0, 5.0)).length() < 1e-5,
+        "{}",
+        joints[1].0
+    );
+    // The glTF bind translation is the same place in glTF axes.
+    let bind = bind_pose(&skeleton).unwrap();
+    let gltf = gltf_vector(places[1].to_array());
+    for i in 0..3 {
+        assert!(
+            (bind[1].translation[i] - gltf[i]).abs() < 1e-5,
+            "{:?} {:?}",
+            bind[1].translation,
+            gltf
+        );
+    }
 }

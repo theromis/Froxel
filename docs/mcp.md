@@ -431,7 +431,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_bone` | `name` | Delete a bone. Objects bound to it become unbound. Children keep its parent. One undo step |
 | `bind_object` | `index`, `bone` | Bind an object to one bone, or `bone: null` to unbind. Rigid: one bone, weight 1. One undo step |
 | `list_bones` | — | Each bone's parent, world pivot, quaternion, `rest` turn, and the object indices bound to it |
-| `set_pose` | `pose` | Preview pose. Map of bone name to a local quaternion `[x, y, z, w]`, or `{rotation, scale}`, on top of the bind pose and the rest turn. One undo step. Does not write the bind rotation. The window draws a posed part turned and its tools edit it there, on its own grid; local cell coordinates do not change |
+| `set_pose` | `pose` | Preview pose. Map of bone name to a local quaternion `[x, y, z, w]`, or `{rotation, scale, offset}`, on top of the bind pose and the rest turn. One undo step. Does not write the bind rotation. The window draws a posed part turned and its tools edit it there, on its own grid; local cell coordinates do not change |
 | `clear_pose` | — | Remove the preview pose. One undo step |
 | `move_clip_key` | `name`, `time`, `to`, optional `bone` | Move a clip's keys at `time` (every bone's, or `bone`'s) to `to`, as dragging a key mark on the Clips timeline does; refused where that bone already has a key at `to`. One undo step. Replies with `keys` moved |
 | `remove_clip_key` | `name`, `time`, optional `bone` | Remove a clip's keys at `time` (every bone's, or `bone`'s), as Delete key does; a bone left with no key leaves the clip. One undo step. Replies with `keys` removed |
@@ -1661,7 +1661,7 @@ most 100, default 1) multiplies the fitted distance; below 1 is closer.
 Yaw 0 puts the camera on the +X side of the target, looking toward −X. A
 model whose face points along −Y is face-on at yaw −90. `orthographic`
 defaults to false; true uses parallel rays, fitted the same way. `pose` is an optional map of bone name to quaternion
-`[x, y, z, w]` or `{rotation, scale}` (see `set_pose`), applied on top of
+`[x, y, z, w]` or `{rotation, scale, offset}` (see `set_pose`), applied on top of
 the bind pose for this still only. The
 window's preview pose and the bind rotation are unchanged when the call
 returns. `showBones` defaults to false; true draws joint points and parent
@@ -2371,8 +2371,13 @@ anything changes. The new object is not active unless `makeActive` is true.
 
 `set_pose` replaces the window preview. `pose` maps a bone name to a
 quaternion `[x, y, z, w]` in voxel space, or to an object with optional
-`rotation` (that quaternion) and `scale` `[x, y, z]` (each 0 to 16, default
-1). The rotation is multiplied on the right of that bone's bind rotation
+`rotation` (that quaternion), `scale` `[x, y, z]` (each 0 to 16, default
+1), and `offset` `[x, y, z]` (cells, default 0, within 4096). The offset
+moves the joint from its bind place, in the frame a clip key's
+`translation` is in: world axes for a root bone, the parent's bind frame
+otherwise, so a hip drops and bobs in a walk and its children follow. A
+clip's translation keys are drawn as this offset, and Key pose keys a
+moved joint's place as a translation. The rotation is multiplied on the right of that bone's bind rotation
 and rest turn, then the parent chain is applied, so a posed parent orbits its children.
 The scale is local, about the joint, and the bone's children inherit it,
 as in glTF. A scaled part is resampled into the voxel grid, so a grown part
@@ -2432,8 +2437,8 @@ Reach: Target (starting at the selected bone's joint), Chain, and Pole.
 
 `pose_at_clip` poses the preview as a clip has it at a time, the pose the
 Clips timeline shows under its playhead: each bone's keys interpolated as
-`set_clip_interpolation` says (linear by default), the first key held before it and the last after it (translation
-keys are not drawn). `loop: true` wraps the time into `0..length`, so 1.25 s
+`set_clip_interpolation` says (linear by default), the first key held before it and the last after it, translation
+keys moving the joint (the pose's `offset`). `loop: true` wraps the time into `0..length`, so 1.25 s
 of a 1 s clip shows 0.25 s; without it the time holds at the ends. It is one
 undo step and selects the clip. In the window, the timeline under the clip's
 key list marks every key time; clicking or dragging it moves the playhead,

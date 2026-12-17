@@ -1184,10 +1184,13 @@ pub(super) fn render_pose(params: &Value) -> Result<Option<crate::rig::Pose>, St
                         rotation: opt_vec4(value, "rotation")?
                             .unwrap_or(crate::rig::IDENTITY_ROTATION),
                         scale: opt_vec3(value, "scale")?.unwrap_or([1.0, 1.0, 1.0]),
+                        offset: opt_vec3(value, "offset")?.unwrap_or([0.0; 3]),
                     },
                     _ => {
                         let rotation = as_vec(value, 4).ok_or_else(|| {
-                            format!("pose `{name}` must be [x, y, z, w] or {{rotation, scale}}")
+                            format!(
+                                "pose `{name}` must be [x, y, z, w] or {{rotation, scale, offset}}"
+                            )
                         })?;
                         crate::rig::BonePose::rotation([
                             rotation[0],

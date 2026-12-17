@@ -16,6 +16,10 @@
   row in the Clips section or with MCP and Rhai `set_clip_interpolation`;
   the glTF export writes `LINEAR`, `STEP`, and `CUBICSPLINE` samplers that
   play as the viewport shows. `MVAN` version 4 stores it.
+- A pose moves joints as well as turning and scaling them: `set_pose` and
+  the Pose section's Offset take an `offset` per bone, clips' translation
+  keys are drawn in the viewport, `pose_at_clip`, and sprite sheets, and Key
+  pose keys a moved joint's place.
 - Inverse kinematics: the Pose section's Reach and MCP and Rhai `solve_ik`
   turn a bone's parents (2 by default) so its joint reaches a world point,
   bent toward an optional pole; a two-bone chain is solved exactly, a

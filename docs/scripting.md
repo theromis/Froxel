@@ -1651,7 +1651,7 @@ remove_bone(name);
 bind_object(object, "arm");                  // () unbinds
 let bones = list_bones();                    // [#{name, parent, pivot, rotation, objects}, …]
 
-set_pose(#{arm: [0.0, 0.0, 0.3826834, 0.9238795]});   // or #{arm: #{rotation, scale}}
+set_pose(#{arm: [0.0, 0.0, 0.3826834, 0.9238795]});   // or #{arm: #{rotation, scale, offset}}
 // A posed part stays on its own grid: cell coordinates in scripts are its
 // local cells; the window draws it turned and its tools edit it there.
 set_bone("fin", #{rest: [0.0, 0.0, 0.3826834, 0.9238795]});  // saved angle, exported

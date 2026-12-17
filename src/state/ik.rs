@@ -73,7 +73,7 @@ fn turn_joint(skeleton: &Skeleton, pose: &mut Pose, index: usize, world: Quat, t
         name.clone(),
         BonePose {
             rotation: rotation.to_array(),
-            scale: extra.scale,
+            ..extra
         },
     );
 }

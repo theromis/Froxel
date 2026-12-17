@@ -14,7 +14,8 @@ editor**) or Escape returns.
 - **Rows**: **Current pose** (the editor's preview pose), **Rest pose**, and
   each animation clip with its **fps** and **Loop**. A clip is sampled from
   0 to its last key; a looped clip leaves the last key out, since the first
-  frame follows it. Clip translation keys are not drawn.
+  frame follows it. Clip translation keys move their joints, as in the
+  viewport.
 - **Frame**: each frame's width and height in pixels and the **padding**
   kept clear inside its edge. **Fit scale** fills the frame with the largest
   frame; off, a fixed **px/voxel** is used and refused if a frame would not

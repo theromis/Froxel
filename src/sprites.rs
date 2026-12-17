@@ -132,26 +132,32 @@ pub fn clip_length(clip: &Clip) -> f32 {
 /// A clip's pose at `time`: each track sampled as its interpolation has it
 /// (`rig::sample_track`, the same curve the glTF export writes), held
 /// before the first key and after the last, and turned into the preview
-/// pose's local turn on top of the bind rotation and rest. Translation keys
-/// are not drawn: the preview pose turns and scales bones about their
-/// joints only.
+/// pose's local turn on top of the bind rotation and rest. A translation key
+/// becomes the pose's `offset` from the joint's bind place.
 pub fn clip_pose(skeleton: &Skeleton, clip: &Clip, time: f32) -> Pose {
     let mut pose = Pose::new();
+    let Ok(places) = crate::rig::bind_offsets(skeleton) else {
+        return pose;
+    };
     for track in &clip.tracks {
-        let Some(bone) = skeleton.bones.iter().find(|b| b.name == track.bone) else {
+        let Some(index) = skeleton.index_of(&track.bone) else {
             continue;
         };
-        let Some((rotation, scale)) = crate::rig::sample_track(track, time, bone.rotation) else {
+        let bone = &skeleton.bones[index];
+        let place = places[index];
+        let Some(sample) = crate::rig::sample_track(track, time, bone.rotation, place.to_array())
+        else {
             continue;
         };
         let bind = Quat::from_array(bone.rotation);
         let base = bind * Quat::from_array(bone.rest);
-        let turn = (base.inverse() * Quat::from_array(rotation)).normalize();
+        let turn = (base.inverse() * Quat::from_array(sample.rotation)).normalize();
         pose.insert(
             bone.name.clone(),
             BonePose {
                 rotation: turn.to_array(),
-                scale,
+                scale: sample.scale,
+                offset: (glam::Vec3::from_array(sample.translation) - place).to_array(),
             },
         );
     }

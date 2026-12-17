@@ -2094,6 +2094,7 @@ fn key_pose_keys_the_bind_rotation_times_the_pose() {
     let turn = crate::rig::BonePose {
         rotation: [half, 0.0, 0.0, half],
         scale: [1.0, 2.0, 1.0],
+        offset: [0.0; 3],
     };
     session.set_bone_pose(0, turn).unwrap();
     session.selected_bone = Some(1);
@@ -2710,6 +2711,7 @@ fn posed_strip() -> Session {
         crate::rig::BonePose {
             rotation: [0.0, 0.0, half, half],
             scale: [1.0, 1.0, 1.0],
+            offset: [0.0; 3],
         },
     );
     session.set_pose(pose).expect("pose");

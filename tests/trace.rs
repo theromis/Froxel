@@ -471,6 +471,7 @@ fn posed_block(scale: [f32; 3]) -> Session {
         crate::rig::BonePose {
             rotation: crate::rig::IDENTITY_ROTATION,
             scale,
+            offset: [0.0; 3],
         },
     );
     session.set_pose(pose).unwrap();

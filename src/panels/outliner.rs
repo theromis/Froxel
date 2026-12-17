@@ -702,6 +702,7 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
         let mut started = false;
         let mut scale = extra.scale;
         let mut scaled = false;
+        let mut offset = extra.offset;
         inspector(ui, "pose-inspector", |ui| {
             prop_label(ui, tr!("Turn"));
             let (next, began) = angle_fields(ui, extra.rotation);
@@ -717,6 +718,22 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
                         egui::DragValue::new(value)
                             .range(0.0..=16.0)
                             .speed(0.01)
+                            .max_decimals(2),
+                    );
+                    started |= response.drag_started();
+                    scaled |= response.changed();
+                }
+            });
+            ui.end_row();
+
+            prop_label(ui, tr!("Offset"));
+            axis_row(ui, |ui| {
+                for value in offset.iter_mut() {
+                    let response = axis_field(
+                        ui,
+                        egui::DragValue::new(value)
+                            .range(-64.0..=64.0)
+                            .speed(0.05)
                             .max_decimals(2),
                     );
                     started |= response.drag_started();
@@ -752,6 +769,7 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
             let next = crate::rig::BonePose {
                 rotation: turned.unwrap_or(extra.rotation),
                 scale,
+                offset,
             };
             if let Err(err) = session.set_bone_pose(index, next) {
                 session.status = err;

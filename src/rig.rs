@@ -188,10 +188,24 @@ pub fn aligned_rotations(rotations: &[[f32; 4]]) -> Vec<[f32; 4]> {
     out
 }
 
-/// A track's local rotation and scale at `time`, as its interpolation has
-/// them: the first key held before it and the last after it. A key without
-/// a rotation takes `bind`. `None` for a track with no keys.
-pub fn sample_track(track: &BoneTrack, time: f32, bind: [f32; 4]) -> Option<([f32; 4], [f32; 3])> {
+/// A track sampled at one time: the local rotation, translation, and scale.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TrackSample {
+    pub rotation: [f32; 4],
+    pub translation: [f32; 3],
+    pub scale: [f32; 3],
+}
+
+/// A track's local rotation, translation, and scale at `time`, as its
+/// interpolation has them: the first key held before it and the last after
+/// it. A key without a rotation takes `bind`, one without a translation
+/// `bind_translation` (`bind_offsets`). `None` for a track with no keys.
+pub fn sample_track(
+    track: &BoneTrack,
+    time: f32,
+    bind: [f32; 4],
+    bind_translation: [f32; 3],
+) -> Option<TrackSample> {
     let keys = &track.keys;
     let (first, last) = (keys.first()?, keys.last()?);
     let rotations: Vec<[f32; 4]> = aligned_rotations(
@@ -200,37 +214,60 @@ pub fn sample_track(track: &BoneTrack, time: f32, bind: [f32; 4]) -> Option<([f3
             .map(|key| key.rotation.unwrap_or(bind))
             .collect::<Vec<_>>(),
     );
+    let moves: Vec<[f32; 3]> = keys
+        .iter()
+        .map(|key| key.translation.unwrap_or(bind_translation))
+        .collect();
     let scales: Vec<[f32; 3]> = keys.iter().map(|key| key.scale).collect();
     let unit = |q: [f32; 4]| Quat::from_array(q).normalize().to_array();
+    let at = |k: usize| TrackSample {
+        rotation: unit(rotations[k]),
+        translation: moves[k],
+        scale: scales[k],
+    };
     if time <= first.time {
-        return Some((unit(rotations[0]), scales[0]));
+        return Some(at(0));
     }
     if time >= last.time {
-        return Some((unit(rotations[keys.len() - 1]), scales[keys.len() - 1]));
+        return Some(at(keys.len() - 1));
     }
     let next = keys.iter().position(|key| key.time > time)?;
     let k = next - 1;
     let span = keys[next].time - keys[k].time;
     let s = (time - keys[k].time) / span;
+    let lerp = |a: [f32; 3], b: [f32; 3]| -> [f32; 3] {
+        std::array::from_fn(|i| a[i] + (b[i] - a[i]) * s)
+    };
     Some(match track.interpolation {
-        Interpolation::Step => (unit(rotations[k]), scales[k]),
+        Interpolation::Step => at(k),
         Interpolation::Linear => {
             let (a, b) = (
                 Quat::from_array(rotations[k]),
                 Quat::from_array(rotations[next]),
             );
-            (
-                a.normalize().slerp(b.normalize(), s).to_array(),
-                std::array::from_fn(|i| scales[k][i] + (scales[next][i] - scales[k][i]) * s),
-            )
+            TrackSample {
+                rotation: a.normalize().slerp(b.normalize(), s).to_array(),
+                translation: lerp(moves[k], moves[next]),
+                scale: lerp(scales[k], scales[next]),
+            }
         }
         Interpolation::Smooth => {
             let times: Vec<f32> = keys.iter().map(|key| key.time).collect();
             let turn = smooth_tangents(&times, &rotations);
+            let shift = smooth_tangents(&times, &moves);
             let grow = smooth_tangents(&times, &scales);
-            let rotation = hermite(rotations[k], turn[k], rotations[next], turn[next], span, s);
-            let scale = hermite(scales[k], grow[k], scales[next], grow[next], span, s);
-            (unit(rotation), scale)
+            TrackSample {
+                rotation: unit(hermite(
+                    rotations[k],
+                    turn[k],
+                    rotations[next],
+                    turn[next],
+                    span,
+                    s,
+                )),
+                translation: hermite(moves[k], shift[k], moves[next], shift[next], span, s),
+                scale: hermite(scales[k], grow[k], scales[next], grow[next], span, s),
+            }
         }
     })
 }
@@ -246,16 +283,21 @@ pub struct Clip {
 /// local quaternion multiplied on the right of the bind rotation, `scale` a
 /// local scale about the joint that the bone's children inherit, as in glTF.
 /// A zero axis flattens the bone's parts, which hides them in a render.
+/// `offset` moves the joint from its bind place, in the frame a clip key's
+/// `translation` is in (the parent's bind frame; world axes for a root), so
+/// a hip can drop and bob and a clip's translation keys are drawn.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BonePose {
     pub rotation: [f32; 4],
     pub scale: [f32; 3],
+    pub offset: [f32; 3],
 }
 
 impl BonePose {
     pub const IDENTITY: BonePose = BonePose {
         rotation: IDENTITY_ROTATION,
         scale: [1.0, 1.0, 1.0],
+        offset: [0.0; 3],
     };
 
     pub fn rotation(rotation: [f32; 4]) -> BonePose {
@@ -900,13 +942,16 @@ fn posed_worlds(
         };
         let local = (quat(bone.rotation)? * turn * quat(extra.rotation)?).normalize();
         let scale = Vec3::from_array(extra.scale);
+        let offset = Vec3::from_array(extra.offset);
         if let Some(parent) = skeleton.parent_index(index) {
-            let local_t = bind_rot[parent].inverse() * (bind_pos[index] - bind_pos[parent]);
+            let local_t =
+                bind_rot[parent].inverse() * (bind_pos[index] - bind_pos[parent]) + offset;
             worlds[index] =
                 worlds[parent] * Mat4::from_scale_rotation_translation(scale, local, local_t);
             rotations[index] = rotations[parent] * local;
         } else {
-            worlds[index] = Mat4::from_scale_rotation_translation(scale, local, bind_pos[index]);
+            worlds[index] =
+                Mat4::from_scale_rotation_translation(scale, local, bind_pos[index] + offset);
             rotations[index] = local;
         }
     }
@@ -925,6 +970,32 @@ pub fn skin_deltas(skeleton: &Skeleton, pose: &Pose) -> Result<Vec<Mat4>, String
         .zip(posed)
         .map(|(bind, posed)| posed * bind.inverse())
         .collect())
+}
+
+/// Each joint's bind place in the frame of a clip key's `translation`: the
+/// offset from its parent's pivot in the parent's bind frame, or its pivot
+/// for a root. A pose's `offset` is a key's translation less this.
+pub fn bind_offsets(skeleton: &Skeleton) -> Result<Vec<Vec3>, String> {
+    let order = parent_first(skeleton)?;
+    let mut bind_rot = vec![Quat::IDENTITY; skeleton.bones.len()];
+    let mut out = vec![Vec3::ZERO; skeleton.bones.len()];
+    for index in order {
+        let bone = &skeleton.bones[index];
+        let local = quat(bone.rotation)?;
+        let pivot = Vec3::from_array(bone.pivot);
+        match skeleton.parent_index(index) {
+            Some(parent) => {
+                bind_rot[index] = bind_rot[parent] * local;
+                let from = Vec3::from_array(skeleton.bones[parent].pivot);
+                out[index] = bind_rot[parent].inverse() * (pivot - from);
+            }
+            None => {
+                bind_rot[index] = local;
+                out[index] = pivot;
+            }
+        }
+    }
+    Ok(out)
 }
 
 pub fn checked_rotation(rotation: [f32; 4]) -> Result<[f32; 4], String> {

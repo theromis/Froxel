@@ -1376,7 +1376,9 @@ fn a_smooth_track_exports_a_cubic_spline_the_preview_matches() {
         s,
     );
     let track = &session.clips[0].tracks[0];
-    let (_, preview) = sample_track(track, t, [0.0, 0.0, 0.0, 1.0]).unwrap();
+    let preview = sample_track(track, t, [0.0, 0.0, 0.0, 1.0], [0.0; 3])
+        .unwrap()
+        .scale;
     let preview = crate::rig::gltf_scale(preview);
     for i in 0..3 {
         assert!(

@@ -405,9 +405,19 @@ impl Session {
                     "pose `{name}` scale must be between 0 and {MAX_POSE_SCALE}"
                 ));
             }
+            if extra
+                .offset
+                .iter()
+                .any(|axis| !axis.is_finite() || axis.abs() > MAX_POSE_OFFSET)
+            {
+                return Err(format!(
+                    "pose `{name}` offset must be within {MAX_POSE_OFFSET} cells"
+                ));
+            }
             let rotation = normalize_extra(extra.rotation)?;
             let still = extra.scale.iter().all(|axis| (axis - 1.0).abs() < 1e-6);
-            if rotation.is_none() && still {
+            let placed = extra.offset.iter().all(|axis| axis.abs() < 1e-6);
+            if rotation.is_none() && still && placed {
                 continue;
             }
             next.insert(
@@ -415,6 +425,7 @@ impl Session {
                 crate::rig::BonePose {
                     rotation: rotation.unwrap_or(crate::rig::IDENTITY_ROTATION),
                     scale: extra.scale,
+                    offset: if placed { [0.0; 3] } else { extra.offset },
                 },
             );
         }
@@ -908,14 +919,14 @@ impl Session {
         let mut next = self.skeleton.clone();
         next.set_rest(name, rest.normalize().to_array())?;
         let mut pose = self.pose.clone();
-        if extra.scale == [1.0, 1.0, 1.0] {
+        if extra.scale == [1.0, 1.0, 1.0] && extra.offset == [0.0; 3] {
             pose.remove(name);
         } else {
             pose.insert(
                 name.to_string(),
                 crate::rig::BonePose {
                     rotation: crate::rig::IDENTITY_ROTATION,
-                    scale: extra.scale,
+                    ..extra
                 },
             );
         }
@@ -993,6 +1004,7 @@ impl Session {
         if bones.is_empty() {
             return Err("select or pose a bone to key".into());
         }
+        let places = crate::rig::bind_offsets(&self.skeleton)?;
         let mut writes = Vec::new();
         for index in bones {
             let bone = &self.skeleton.bones[index];
@@ -1003,10 +1015,14 @@ impl Session {
                 let turn = glam::Quat::from_array(extra.rotation);
                 (bind * rest * turn).normalize().to_array()
             });
+            // A moved joint keys its place; one at its bind place keys none.
+            let translation = extra
+                .filter(|extra| extra.offset != [0.0; 3])
+                .map(|extra| (places[index] + glam::Vec3::from_array(extra.offset)).to_array());
             let key = crate::rig::ClipKey {
                 time,
                 rotation,
-                translation: None,
+                translation,
                 scale: extra.map_or([1.0, 1.0, 1.0], |extra| extra.scale),
             };
             let mut keys: Vec<crate::rig::ClipKey> = clip
@@ -1331,6 +1347,8 @@ fn parent_order(skeleton: &Skeleton) -> Vec<usize> {
 
 /// Largest preview scale on one axis.
 const MAX_POSE_SCALE: f32 = 16.0;
+/// The farthest a pose moves a joint from its bind place, in cells.
+pub const MAX_POSE_OFFSET: f32 = 4096.0;
 
 fn normalize_extra(rotation: [f32; 4]) -> Result<Option<[f32; 4]>, String> {
     let rotation = crate::rig::checked_rotation(rotation)?;

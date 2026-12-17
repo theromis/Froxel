@@ -434,3 +434,61 @@ fn set_view_turns_onion_skinning_on_and_reports_it() {
     let err = apply(&mut doc, "view.set", &json!({"onionBefore": 9})).unwrap_err();
     assert!(err.contains("onionBefore"), "{err}");
 }
+
+#[test]
+fn translation_keys_move_the_joint_in_the_preview_and_key_pose_keeps_them() {
+    let mut doc = Session::new();
+    apply(
+        &mut doc,
+        "rig.add",
+        &json!({"name": "hip", "pivot": [0, 0, 10]}),
+    )
+    .unwrap();
+    doc.add_clip("bob").unwrap();
+    let key = |time: f32, z: f32| ClipKey {
+        time,
+        rotation: None,
+        translation: Some([0.0, 0.0, z]),
+        scale: [1.0, 1.0, 1.0],
+    };
+    doc.set_clip_keys("bob", "hip", vec![key(0.0, 10.0), key(1.0, 8.0)])
+        .unwrap();
+    doc.selected_clip = Some(0);
+    doc.show_clip_time(0.5);
+    let hip = crate::rig::posed_joints(&doc.skeleton, &doc.pose).unwrap()[0].0;
+    assert!((hip.z - 9.0).abs() < 1e-4, "{hip}");
+    assert_eq!(doc.pose["hip"].offset, [0.0, 0.0, -1.0]);
+    // Key pose writes the moved place back as a translation key.
+    doc.show_clip_time(0.25);
+    doc.key_pose().unwrap();
+    let keys = &doc.clips[0].tracks[0].keys;
+    let keyed = keys.iter().find(|k| (k.time - 0.25).abs() < 1e-4).unwrap();
+    let z = keyed.translation.unwrap()[2];
+    assert!((z - 9.5).abs() < 1e-4, "{z}");
+}
+
+#[test]
+fn set_pose_takes_an_offset_and_refuses_a_far_one() {
+    let mut doc = Session::new();
+    apply(
+        &mut doc,
+        "rig.add",
+        &json!({"name": "hip", "pivot": [0, 0, 10]}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        "pose.set",
+        &json!({"pose": {"hip": {"offset": [0, 0, -2]}}}),
+    )
+    .unwrap();
+    let hip = crate::rig::posed_joints(&doc.skeleton, &doc.pose).unwrap()[0].0;
+    assert!((hip.z - 8.0).abs() < 1e-5);
+    let err = apply(
+        &mut doc,
+        "pose.set",
+        &json!({"pose": {"hip": {"offset": [0, 0, 1.0e6]}}}),
+    )
+    .unwrap_err();
+    assert!(err.contains("offset"), "{err}");
+}
