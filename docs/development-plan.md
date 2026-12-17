@@ -117,6 +117,9 @@ rules. Commit verified steps on main. Push and release only on request.
     [scenes.md](scenes.md#library-scene-kit), and a sheet of every built-in
     model in [asset-library.md](asset-library.md); Stone Well, Oak Barrel,
     and Picket Fence as parametric building and prop starters.
+  - Parameter ranges (2026-12-17): [asset-library.md](asset-library.md#parameters-of-the-built-in-models)
+    lists every built-in model's parameters, defaults, and ranges, checked
+    against the scripts by a test.
 - [x] Add linked instances to the editor. Define template identity, local
   overrides, make-independent and missing-template behavior. Test editing
   one tree across a forest, undoing the change, and reopening offline.

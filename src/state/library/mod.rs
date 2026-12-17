@@ -1032,4 +1032,61 @@ mod tests {
         assert!(doc.objects[3].cells.len() > before);
         assert_eq!(doc.objects[3].cells.len(), doc.objects[0].cells.len());
     }
+
+    /// The parameter table of `docs/asset-library.md`, built from what each
+    /// parametric starter declares when it runs with its defaults.
+    fn parameter_table() -> String {
+        let mut table =
+            String::from("| Model | Parameter | Default | Range |\n| --- | --- | --- | --- |\n");
+        for asset in starters() {
+            let Source::Script(name, text) = asset.source else {
+                continue;
+            };
+            let mut doc = Session::new();
+            doc.replace_empty();
+            doc.set_script(0, text).unwrap();
+            for param in &doc.objects[0].script.params {
+                let (value, range) = match &param.value {
+                    crate::script::ParamValue::Int { value, min, max } => {
+                        (value.to_string(), format!("{min} to {max}"))
+                    }
+                    crate::script::ParamValue::Float { value, min, max } => {
+                        (format!("{value:?}"), format!("{min:?} to {max:?}"))
+                    }
+                    crate::script::ParamValue::Bool(value) => {
+                        (value.to_string(), "on or off".into())
+                    }
+                    crate::script::ParamValue::Color(rgb) => (
+                        format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]),
+                        "any colour".into(),
+                    ),
+                    crate::script::ParamValue::Floats {
+                        values,
+                        width,
+                        min,
+                        max,
+                        max_len,
+                    } => (
+                        format!("{} entries", values.len() / (*width).max(1) as usize),
+                        format!("{min:?} to {max:?}, at most {max_len}"),
+                    ),
+                };
+                table.push_str(&format!(
+                    "| {name} | `{}` | {value} | {range} |\n",
+                    param.name
+                ));
+            }
+        }
+        table
+    }
+
+    #[test]
+    fn the_asset_library_docs_list_every_starter_parameter_and_range() {
+        let docs = include_str!("../../../docs/asset-library.md");
+        let table = parameter_table();
+        assert!(
+            docs.contains(&table),
+            "docs/asset-library.md must contain this table:\n\n{table}"
+        );
+    }
 }

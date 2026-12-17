@@ -4,6 +4,8 @@
 
 ### Added
 
+- The asset library docs list every built-in model's parameters with their
+  defaults and ranges; a test keeps the table in step with the scripts.
 - Model Library: **Stone Well** (stone courses shaded from a seed, posts, a roof, and a bucket), **Oak Barrel** (bulging staves, iron hoops, a board lid), and **Picket Fence** (posts, rails, and weathered pickets from a seed), each a parametric script; docs/asset-library.md opens with a sheet of every built-in model.
 
 - Model Library **Island Hamlet**, a whole small location to start a level from: an island terrain with a beach, water, and a road to a cottage, and 32 pines standing on the ground as linked copies off the sand, water, and road. Its recipe is a list of MCP tool calls; edit the hidden pine to change every tree ([docs/scenes.md](docs/scenes.md#library-scene-kit)).

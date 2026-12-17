@@ -94,6 +94,85 @@ triangle counts and **Needs review** based on the last generated report.
 Rebuild the catalog to refresh its measurements. External recipes are
 never executed by the editor.
 
+## Parameters of the built-in models
+
+Each scripted model declares its parameters with a default and a range. The
+**Customize parameters** sliders stay inside the range, MCP `set_params`
+refuses a value outside it, and the same values give the same model. A `seed` draws the random choices
+(**Random seed** picks one inside its range); a model without one, such as
+**Gabled Cottage**, changes only with its sizes. **Island Hamlet**, **Alpine**,
+**Porcini** and **Frog** take no parameters.
+
+| Model | Parameter | Default | Range |
+| --- | --- | --- | --- |
+| Lily Pad | `radius` | 8.0 | 3.0 to 16.0 |
+| Lily Pad | `notch` | 0.45 | 0.0 to 1.4 |
+| Lily Pad | `direction` | 25.0 | 0.0 to 360.0 |
+| Lily Pad | `seed` | 1 | 0 to 9999 |
+| Hollow Log | `length` | 40 | 16 to 96 |
+| Hollow Log | `radius` | 5.0 | 2.5 to 10.0 |
+| Hollow Log | `wall` | 1.5 | 1.0 to 4.0 |
+| Hollow Log | `roots` | 4 | 0 to 8 |
+| Hollow Log | `ground` | true | on or off |
+| Hollow Log | `seed` | 3 | 0 to 9999 |
+| Clustered Tree | `height` | 30 | 16 to 48 |
+| Clustered Tree | `spread` | 15.0 | 8.0 to 24.0 |
+| Clustered Tree | `size` | 5.0 | 3.0 to 8.0 |
+| Clustered Tree | `masses` | 4 | 0 to 8 |
+| Clustered Tree | `seed` | 3 | 0 to 9999 |
+| Faceted Boulder | `size` | 28 | 8 to 96 |
+| Faceted Boulder | `rings` | 6 | 3 to 12 |
+| Faceted Boulder | `lumps` | 0.22 | 0.0 to 0.5 |
+| Faceted Boulder | `seed` | 3 | 0 to 9999 |
+| Gabled Cottage | `width` | 17 | 9 to 41 |
+| Gabled Cottage | `depth` | 14 | 6 to 48 |
+| Gabled Cottage | `height` | 8 | 4 to 20 |
+| Gabled Cottage | `overhang` | 1 | 0 to 4 |
+| Gabled Cottage | `chimney` | 6 | 3 to 12 |
+| Plank Dock | `length` | 72 | 24 to 128 |
+| Plank Dock | `width` | 32 | 12 to 64 |
+| Plank Dock | `ragged` | 0.3 | 0.0 to 1.0 |
+| Plank Dock | `seed` | 3 | 0 to 9999 |
+| Pine Grove | `height` | 26 | 14 to 48 |
+| Pine Grove | `tiers` | 4 | 2 to 7 |
+| Pine Grove | `spread` | 7.0 | 4.0 to 14.0 |
+| Pine Grove | `trees` | 6 | 0 to 24 |
+| Pine Grove | `area` | 40 | 16 to 96 |
+| Pine Grove | `spacing` | 14 | 8 to 32 |
+| Pine Grove | `seed` | 7 | 0 to 9999 |
+| Sedge Tuft | `leaves` | 11 | 3 to 40 |
+| Sedge Tuft | `height` | 14.0 | 4.0 to 40.0 |
+| Sedge Tuft | `lean` | 6.0 | 0.0 to 20.0 |
+| Sedge Tuft | `seed` | 4 | 0 to 9999 |
+| Fallen Tree | `length` | 64 | 32 to 128 |
+| Fallen Tree | `radius` | 7.0 | 4.0 to 12.0 |
+| Fallen Tree | `roots` | 6 | 0 to 10 |
+| Fallen Tree | `lumps` | 1.5 | 0.5 to 4.0 |
+| Fallen Tree | `ground` | true | on or off |
+| Fallen Tree | `seed` | 5 | 0 to 9999 |
+| Speckled Pebble | `size` | 28 | 12 to 96 |
+| Speckled Pebble | `colors` | 3 | 1 to 12 |
+| Speckled Pebble | `passes` | 2 | 0 to 8 |
+| Speckled Pebble | `seed` | 5 | 0 to 9999 |
+| Stone Well | `diameter` | 11 | 7 to 25 |
+| Stone Well | `wall` | 5 | 3 to 10 |
+| Stone Well | `posts` | 8 | 0 to 16 |
+| Stone Well | `seed` | 4 | 0 to 9999 |
+| Oak Barrel | `height` | 16 | 6 to 40 |
+| Oak Barrel | `radius` | 5.0 | 2.5 to 12.0 |
+| Oak Barrel | `bulge` | 1.2 | 0.0 to 4.0 |
+| Oak Barrel | `hoops` | 4 | 2 to 4 |
+| Picket Fence | `length` | 30 | 8 to 120 |
+| Picket Fence | `height` | 8 | 4 to 20 |
+| Picket Fence | `gap` | 1 | 1 to 4 |
+| Picket Fence | `seed` | 3 | 0 to 9999 |
+| Fluted Column | `side` | 8 | 6 to 40 |
+| Fluted Column | `height` | 66 | 12 to 200 |
+| Fluted Column | `flutes` | 14 | 4 to 64 |
+| Fluted Column | `round` | 0 | 0 to 1 |
+| Fluted Column | `depth` | 1.0 | 0.5 to 4.0 |
+| Fluted Column | `profile` | 0 | 0 to 2 |
+
 ## Build an optional offline catalog
 
 Build Froxel with `cargo build --release --bin froxel`. Use Python 3.9+
