@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Движение видно только в виде правки. Рендер трассирует статичную сцену.
 	Motion strength	Сила движения
 	Move	Переместить
+	Move, turn or scale with both hands.	Перемещайте, поворачивайте или масштабируйте модель двумя руками.
 	Move shifts the part by these whole cells.	Переместить сдвигает часть на эти целые ячейки.
 	Move this object and everything below it so its lowest corner lands on the grid	Сдвинуть этот объект и всё под ним так, чтобы его нижний угол лёг на сетку
 	Move this object so its connector meets the connector of another object	Сдвинуть этот объект так, чтобы его соединитель встретился с соединителем другого объекта

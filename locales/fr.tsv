@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Le mouvement n'est prévisualisé que dans la vue d'édition. Le rendu trace une scène fixe.
 	Motion strength	Force du mouvement
 	Move	Déplacer
+	Move, turn or scale with both hands.	Déplacez, tournez ou redimensionnez avec les deux mains.
 	Move shifts the part by these whole cells.	Déplacer décale la partie de ce nombre de cellules entières.
 	Move this object and everything below it so its lowest corner lands on the grid	Déplacer cet objet et tout ce qui est dessous pour que son coin le plus bas tombe sur la grille
 	Move this object so its connector meets the connector of another object	Déplacer cet objet pour que son connecteur rejoigne celui d’un autre objet

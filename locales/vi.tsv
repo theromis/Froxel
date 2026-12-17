@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Chuyển động chỉ xem trước trong khung nhìn chỉnh sửa. Render dò tia một cảnh tĩnh.
 	Motion strength	Cường độ chuyển động
 	Move	Di chuyển
+	Move, turn or scale with both hands.	Dùng hai tay để di chuyển, xoay hoặc thay đổi kích thước.
 	Move shifts the part by these whole cells.	Di chuyển dời phần theo số ô nguyên này.
 	Move this object and everything below it so its lowest corner lands on the grid	Di chuyển đối tượng này và mọi thứ bên dưới để góc thấp nhất của nó nằm trên lưới
 	Move this object so its connector meets the connector of another object	Di chuyển đối tượng này để đầu nối của nó gặp đầu nối của đối tượng khác

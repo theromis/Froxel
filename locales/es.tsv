@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	El movimiento se previsualiza solo en la vista de edición. Render traza una escena estática.
 	Motion strength	Fuerza del movimiento
 	Move	Mover
+	Move, turn or scale with both hands.	Mueve, gira o cambia el tamaño con ambas manos.
 	Move shifts the part by these whole cells.	Mover desplaza la parte estas celdas enteras.
 	Move this object and everything below it so its lowest corner lands on the grid	Mover este objeto y todo lo que hay debajo para que su esquina más baja caiga en la cuadrícula
 	Move this object so its connector meets the connector of another object	Mover este objeto para que su conector se una al conector de otro objeto

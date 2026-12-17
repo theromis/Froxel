@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Hareket yalnızca düzenleme görünümünde önizlenir. Render durağan bir sahneyi izler.
 	Motion strength	Hareket gücü
 	Move	Taşı
+	Move, turn or scale with both hands.	İki elinizle taşıyın, döndürün veya ölçeklendirin.
 	Move shifts the part by these whole cells.	Taşı, parçayı bu tam hücreler kadar kaydırır.
 	Move this object and everything below it so its lowest corner lands on the grid	Bu nesneyi ve altındaki her şeyi en alt köşesi ızgaraya oturacak şekilde taşı
 	Move this object so its connector meets the connector of another object	Bu nesneyi bağlayıcısı başka bir nesnenin bağlayıcısıyla buluşacak şekilde taşı

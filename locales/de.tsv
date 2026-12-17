@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Bewegung wird nur in der Bearbeitungsansicht gezeigt. Render berechnet ein Standbild.
 	Motion strength	Bewegungsstärke
 	Move	Verschieben
+	Move, turn or scale with both hands.	Mit beiden Händen verschieben, drehen oder skalieren.
 	Move shifts the part by these whole cells.	Verschieben versetzt den Teil um diese ganzen Zellen.
 	Move this object and everything below it so its lowest corner lands on the grid	Dieses Objekt und alles darunter so verschieben, dass seine unterste Ecke auf dem Raster liegt
 	Move this object so its connector meets the connector of another object	Dieses Objekt so verschieben, dass sein Verbinder den Verbinder eines anderen Objekts trifft

@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Rörelse förhandsvisas bara i redigeringsvyn. Rendering spårar en stillastående scen.
 	Motion strength	Rörelsestyrka
 	Move	Flytta
+	Move, turn or scale with both hands.	Flytta, rotera eller ändra storlek med båda händerna.
 	Move shifts the part by these whole cells.	Flytta förskjuter delen med så många hela celler.
 	Move this object and everything below it so its lowest corner lands on the grid	Flytta detta objekt och allt under det så att dess lägsta hörn hamnar på rutnätet
 	Move this object so its connector meets the connector of another object	Flytta detta objekt så att dess koppling möter ett annat objekts koppling

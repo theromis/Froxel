@@ -129,6 +129,7 @@ impl Tabletop {
     /// hand, if any.
     pub fn outcome_text(&self, outcome: Outcome) -> Option<&'static str> {
         match outcome {
+            Outcome::Grabbed => Some(tr!("Move, turn or scale with both hands.")),
             Outcome::Outside => Some(tr!("Outside the build area.")),
             Outcome::Blocked if self.stage() == Stage::Lost => {
                 Some(tr!("Hold still, finding your table."))

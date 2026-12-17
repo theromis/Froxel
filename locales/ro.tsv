@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Mișcarea se previzualizează doar în vederea de editare. Randarea trasează o scenă statică.
 	Motion strength	Intensitate mișcare
 	Move	Mutare
+	Move, turn or scale with both hands.	Mută, rotește sau redimensionează cu ambele mâini.
 	Move shifts the part by these whole cells.	Mutare deplasează partea cu aceste celule întregi.
 	Move this object and everything below it so its lowest corner lands on the grid	Mută acest obiect și tot ce e sub el astfel încât colțul cel mai de jos să cadă pe grilă
 	Move this object so its connector meets the connector of another object	Mută acest obiect astfel încât conectorul său să întâlnească conectorul altui obiect

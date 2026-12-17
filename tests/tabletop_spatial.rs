@@ -125,6 +125,10 @@ fn the_texts_follow_the_catalog_language() {
         t.outcome_text(Outcome::Outside),
         Some("Вне области построения.")
     );
+    assert_eq!(
+        t.outcome_text(Outcome::Grabbed),
+        Some("Перемещайте, поворачивайте или масштабируйте модель двумя руками.")
+    );
     assert_eq!(file_text(true, "a.vox"), "Открыт a.vox.");
     assert_eq!(
         hands_note(Status::Requesting),

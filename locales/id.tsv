@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Gerakan hanya dipratinjau di tampilan sunting. Render menelusuri adegan diam.
 	Motion strength	Kekuatan gerakan
 	Move	Pindah
+	Move, turn or scale with both hands.	Geser, putar, atau ubah ukuran dengan kedua tangan.
 	Move shifts the part by these whole cells.	Pindah menggeser bagian sebanyak sel utuh ini.
 	Move this object and everything below it so its lowest corner lands on the grid	Pindahkan objek ini dan semua di bawahnya agar sudut terendahnya jatuh di kisi
 	Move this object so its connector meets the connector of another object	Pindahkan objek ini agar konektornya bertemu konektor objek lain

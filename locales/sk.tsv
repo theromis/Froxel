@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Pohyb sa zobrazuje iba v zobrazení úprav. Render trasuje statickú scénu.
 	Motion strength	Sila pohybu
 	Move	Presunúť
+	Move, turn or scale with both hands.	Oboma rukami môžete presúvať, otáčať alebo meniť veľkosť.
 	Move shifts the part by these whole cells.	Presunúť posunie časť o tieto celé bunky.
 	Move this object and everything below it so its lowest corner lands on the grid	Posunúť tento objekt a všetko pod ním tak, aby jeho najnižší roh ležal na mriežke
 	Move this object so its connector meets the connector of another object	Posunúť tento objekt tak, aby sa jeho spojka stretla so spojkou iného objektu

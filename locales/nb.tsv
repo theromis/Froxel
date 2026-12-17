@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Bevegelse forhåndsvises bare i redigeringsvisningen. Render sporer en stillestående scene.
 	Motion strength	Bevegelsesstyrke
 	Move	Flytt
+	Move, turn or scale with both hands.	Flytt, roter eller endre størrelse med begge hender.
 	Move shifts the part by these whole cells.	Flytt forskyver delen med så mange hele celler.
 	Move this object and everything below it so its lowest corner lands on the grid	Flytt dette objektet og alt under det slik at det laveste hjørnet havner på rutenettet
 	Move this object so its connector meets the connector of another object	Flytt dette objektet slik at koblingen møter koblingen til et annet objekt

@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Liike esikatsellaan vain muokkausnäkymässä. Renderöinti jäljittää pysäytetyn kohtauksen.
 	Motion strength	Liikkeen voimakkuus
 	Move	Siirrä
+	Move, turn or scale with both hands.	Siirrä, kierrä tai muuta kokoa molemmilla käsillä.
 	Move shifts the part by these whole cells.	Siirrä siirtää osaa näin monta kokonaista solua.
 	Move this object and everything below it so its lowest corner lands on the grid	Siirrä tätä objektia ja kaikkea sen alla niin, että sen alin kulma osuu ruudukkoon
 	Move this object so its connector meets the connector of another object	Siirrä tätä objektia niin, että sen liitin kohtaa toisen objektin liittimen

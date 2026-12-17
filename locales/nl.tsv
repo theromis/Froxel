@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Beweging alleen zichtbaar in de bewerkweergave. Renderen traceert een stilstaande scène.
 	Motion strength	Bewegingssterkte
 	Move	Verplaatsen
+	Move, turn or scale with both hands.	Verplaats, draai of schaal met beide handen.
 	Move shifts the part by these whole cells.	Verplaatsen verschuift het deel met deze hele cellen.
 	Move this object and everything below it so its lowest corner lands on the grid	Dit object en alles eronder verplaatsen zodat de laagste hoek op het raster valt
 	Move this object so its connector meets the connector of another object	Dit object verplaatsen zodat zijn connector de connector van een ander object raakt

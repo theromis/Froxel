@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Ruch jest podglądany tylko w widoku edycji. Render śledzi nieruchomą scenę.
 	Motion strength	Siła ruchu
 	Move	Przesuń
+	Move, turn or scale with both hands.	Przesuwaj, obracaj lub skaluj obiema rękami.
 	Move shifts the part by these whole cells.	Przesuń przenosi część o tyle całych komórek.
 	Move this object and everything below it so its lowest corner lands on the grid	Przesuń ten obiekt i wszystko pod nim tak, by jego najniższy narożnik trafił na siatkę
 	Move this object so its connector meets the connector of another object	Przesuń ten obiekt tak, by jego łącznik spotkał łącznik innego obiektu

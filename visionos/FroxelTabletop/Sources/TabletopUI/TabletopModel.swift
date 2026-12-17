@@ -272,10 +272,9 @@ public final class TabletopModel {
             let events = next.both.compactMap(\.outcome)
             if !events.isEmpty {
                 trace("hand-events \(events) cells=\(state?.cellCount ?? 0)")
-                for event in [PinchOutcome.outside, .blocked] where events.contains(event) {
+                for event in [PinchOutcome.outside, .blocked, .grabbed] where events.contains(event) {
                     if let line = core.outcomeText(event) { status = line }
                 }
-                if events.contains(.grabbed) { status = "Move, turn or scale with both hands." }
                 if events.contains(.moved) || events.contains(.picked) { status = "" }
                 if events.contains(.cancelled), !next.grabbing, state?.grabbing == true { status = "The move was cancelled." }
                 refresh()
@@ -363,15 +362,12 @@ public final class TabletopModel {
         run { core in
             let outcome = try core.spatialPinch(id: id, phase, time: CACurrentMediaTime(), origin: origin, direction: direction)
             trace("outcome \(outcome) cells=\(String(describing: try? core.state().cellCount))")
-            if let line = core.outcomeText(outcome) { status = line }
+            if outcome != .grabbed || self.state?.grabbing != true {
+                if let line = core.outcomeText(outcome) { status = line }
+            }
             switch outcome {
             case .armed, .edited:
                 renderer.showTarget(try core.preview(origin: origin, direction: direction), mode: state?.mode ?? .add)
-            case .grabbed:
-                // Two pinches hold the model: no edit target. The hint shows
-                // on the grab's first event (`state` is still the one before).
-                if self.state?.grabbing != true { status = "Move, turn or scale with both hands." }
-                renderer.showTarget(nil, mode: .add)
             case .moved:
                 status = ""
                 renderer.showTarget(nil, mode: .add)

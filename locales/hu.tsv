@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	A mozgás csak a szerkesztőnézetben látszik. A render statikus jelenetet követ.
 	Motion strength	Mozgás erőssége
 	Move	Mozgatás
+	Move, turn or scale with both hands.	Két kézzel mozgathatja, forgathatja vagy átméretezheti a modellt.
 	Move shifts the part by these whole cells.	A Mozgatás ennyi egész cellával tolja el a részt.
 	Move this object and everything below it so its lowest corner lands on the grid	Az objektum és minden alatta lévő mozgatása, hogy a legalsó sarka a rácsra essen
 	Move this object so its connector meets the connector of another object	Az objektum mozgatása, hogy a csatlakozója találkozzon egy másik objektum csatlakozójával

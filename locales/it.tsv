@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Il movimento si vede in anteprima solo nella vista di modifica. Il render traccia una scena ferma.
 	Motion strength	Intensità del movimento
 	Move	Sposta
+	Move, turn or scale with both hands.	Sposta, ruota o ridimensiona con entrambe le mani.
 	Move shifts the part by these whole cells.	Sposta trasla la parte di queste celle intere.
 	Move this object and everything below it so its lowest corner lands on the grid	Sposta questo oggetto e tutto ciò che è sotto in modo che il suo angolo più basso cada sulla griglia
 	Move this object so its connector meets the connector of another object	Sposta questo oggetto in modo che il suo connettore incontri quello di un altro oggetto

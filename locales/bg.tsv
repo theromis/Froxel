@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Движението се показва само в изгледа за редактиране. Рендерът трасира статична сцена.
 	Motion strength	Сила на движението
 	Move	Преместване
+	Move, turn or scale with both hands.	Премествайте, въртете или мащабирайте с две ръце.
 	Move shifts the part by these whole cells.	Преместване мести частта с толкова цели клетки.
 	Move this object and everything below it so its lowest corner lands on the grid	Преместване на този обект и всичко под него, така че долният му ъгъл да легне на мрежата
 	Move this object so its connector meets the connector of another object	Преместване на този обект, така че съединителят му да срещне съединителя на друг обект

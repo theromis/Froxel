@@ -860,6 +860,7 @@
 	Motion previews in the edit view only. Render traces a still scene.	Η κίνηση προβάλλεται μόνο στην όψη επεξεργασίας. Η απόδοση ιχνηλατεί στατική σκηνή.
 	Motion strength	Ένταση κίνησης
 	Move	Μετακίνηση
+	Move, turn or scale with both hands.	Μετακινήστε, περιστρέψτε ή αλλάξτε μέγεθος με τα δύο χέρια.
 	Move shifts the part by these whole cells.	Η Μετακίνηση μετατοπίζει το τμήμα κατά τόσα ακέραια κελιά.
 	Move this object and everything below it so its lowest corner lands on the grid	Μετακίνηση αυτού του αντικειμένου και όλων κάτω από αυτό ώστε η χαμηλότερη γωνία του να πέσει στο πλέγμα
 	Move this object so its connector meets the connector of another object	Μετακίνηση αυτού του αντικειμένου ώστε ο σύνδεσμός του να συναντήσει τον σύνδεσμο άλλου αντικειμένου
