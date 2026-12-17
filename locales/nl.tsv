@@ -118,6 +118,7 @@
 	Auto curve	Auto-curve
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Auto-curve: de curve (gamma) van de kaart aan de silhouetcontour aanpassen, voor een kaart die niet lineair in diepte is, zoals die van Depth Anything. Gebieden: elk deel van de kaart (elk één piek, gescheiden waar het grijs meer dan Rand springt of zakt) apart tegen de silhouetten kalibreren, voor een kaart die elk deel als schaduw normaliseert, zoals een beeldgenerator hem tekent.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise als de bibliotheek laadt, anders het randfilter (MCP render denoiser)
+	Avoid	Vermijden
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Assen met afgeronde doorsneden: y vooraanzichten, z de plattegrond, x zijdoorsneden (door een hals).
 	Axis	As
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Beweging alleen zichtbaar in de bewerkweergave. Renderen traceert een stilstaande scène.
 	Motion strength	Bewegingssterkte
 	Move	Verplaatsen
-	Move, turn or scale with both hands.	Verplaats, draai of schaal met beide handen.
 	Move shifts the part by these whole cells.	Verplaatsen verschuift het deel met deze hele cellen.
 	Move this object and everything below it so its lowest corner lands on the grid	Dit object en alles eronder verplaatsen zodat de laagste hoek op het raster valt
 	Move this object so its connector meets the connector of another object	Dit object verplaatsen zodat zijn connector de connector van een ander object raakt
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Dit draaipunt verplaatsen naar waar het deel van het bot het deel van zijn ouder raakt (MCP set_bone joint), met het kleven van de bottenlijst
+	Move, turn or scale with both hands.	Verplaats, draai of schaal met beide handen.
 	Moves	Zetten
 	Mutator	Mutator
 	My models	Mijn modellen
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Uit: andere zichtbare objecten bedekken en verbergen in de aanzichten, maar veranderen nooit. Aan: het actieve object wordt alleen gepast.
 	Offset	Verschuiving
 	Offset of each row from the next	Verschuiving van elke rij ten opzichte van de volgende
+	On	Op
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Aan: licht laten weerkaatsen en emissieve vlakken samplen. Uit: alleen zon en hemel.
 	One finger draws. Two orbit and pinch. Three pan.	Eén vinger tekent. Twee draaien en knijpen. Drie pannen.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Eén vinger bewerkt met het actieve gereedschap, twee draaien en knijpen om te zoomen, drie verschuiven.
@@ -982,6 +984,7 @@
 	Palette	Palet
 	Palette hi	Palet hoog
 	Palette indices mixed over the new face and the splinters.	Paletindexen gemengd over het nieuwe vlak en de splinters.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Paletindexen van oppervlaktetoppen waar geen kopie staat, zoals water of een weg, gescheiden door spaties
 	Palette indices of the pattern, base to tip	Paletindexen van het patroon, basis tot punt
 	Palette indices, one picked per piece.	Paletindexen, één gekozen per stuk.
 	Palette lo	Palet laag
@@ -1353,6 +1356,7 @@
 	Square	Vierkant
 	Stack on	Stapelen op
 	Stagger	Verspringen
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Zet de kopieën op een ander object, zoals een terrein, in plaats van op een vlak bij de basis van dit object
 	Start	Start
 	Starter	Starter
 	Statistics	Statistieken

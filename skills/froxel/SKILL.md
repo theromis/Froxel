@@ -90,7 +90,9 @@ server is still running. A server started with `--watch` reloads by itself.
   `scatter_instances` scatters linked copies from a `seed` inside a world
   box, with bounds for `spacing`, `rotation` (quarter turns about Z), and
   whole-number `scale`; `previewOnly` shows the placements first, and the
-  same seed gives the same layout.
+  same seed gives the same layout. `surface` (e.g. the terrain object)
+  stands each copy on top of that object's column, and `avoidSlots` keeps
+  them off water or road slots.
 - **Terrain** for a level's ground: `terrain` with `kind` `hills` or
   `island`, `height`, `waterLevel` and a `water` slot, `sand` and `rock`
   slots, and `roads` (polylines of `[x, y]` cells) that level the ground.

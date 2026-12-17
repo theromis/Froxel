@@ -118,6 +118,7 @@
 	Auto curve	Auto krivka
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Auto krivka: prispôsobí krivku mapy (gamu) obrysu siluety, pre mapu, ktorá nie je lineárna v hĺbke, ako tá z Depth Anything. Oblasti: kalibruje každú časť mapy (každá s jedným vrcholom, oddelené tam, kde sivá skočí alebo klesne o viac ako Hrana) samostatne voči siluetám, pre mapu, ktorá normalizuje každú časť ako tieňovanie, tak ako ju kreslí generátor obrázkov.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise, keď sa jeho knižnica načíta, inak hranový filter (MCP render denoiser)
+	Avoid	Vynechať
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Osi, ktorých prierezy sú zaoblené: y predné rezy, z pôdorys, x bočné rezy (cez krk).
 	Axis	Os
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Pohyb sa zobrazuje iba v zobrazení úprav. Render trasuje statickú scénu.
 	Motion strength	Sila pohybu
 	Move	Presunúť
-	Move, turn or scale with both hands.	Oboma rukami môžete presúvať, otáčať alebo meniť veľkosť.
 	Move shifts the part by these whole cells.	Presunúť posunie časť o tieto celé bunky.
 	Move this object and everything below it so its lowest corner lands on the grid	Posunúť tento objekt a všetko pod ním tak, aby jeho najnižší roh ležal na mriežke
 	Move this object so its connector meets the connector of another object	Posunúť tento objekt tak, aby sa jeho spojka stretla so spojkou iného objektu
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Presunúť tento pivot tam, kde sa časť kosti stretáva s časťou jej rodiča (MCP set_bone joint), s prichytením zo zoznamu Kosti
+	Move, turn or scale with both hands.	Oboma rukami môžete presúvať, otáčať alebo meniť veľkosť.
 	Moves	Presuny
 	Mutator	Mutátor
 	My models	Moje modely
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Vypnuté: ostatné viditeľné objekty v pohľadoch zakrývajú a skrývajú, ale nikdy sa nemenia. Zapnuté: aktívny objekt sa prispôsobí samostatne.
 	Offset	Posun
 	Offset of each row from the next	Posun každého radu od ďalšieho
+	On	Na
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Zapnuté: odrazené svetlo a vzorkovanie emisívnych stien. Vypnuté: iba slnko a obloha.
 	One finger draws. Two orbit and pinch. Three pan.	Jeden prst kreslí. Dva otáčajú a približujú. Tri posúvajú.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Jeden prst upravuje aktívnym nástrojom, dva otáčajú a stiahnutím približujú, tri posúvajú.
@@ -982,6 +984,7 @@
 	Palette	Paleta
 	Palette hi	Paleta hore
 	Palette indices mixed over the new face and the splinters.	Indexy palety zmiešané cez novú plochu a triesky.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Indexy palety vrcholov povrchu, kde nestojí žiadna kópia, napríklad voda alebo cesta, oddelené medzerami
 	Palette indices of the pattern, base to tip	Indexy palety vzoru, od základne po špičku
 	Palette indices, one picked per piece.	Indexy palety, jeden vybraný na kúsok.
 	Palette lo	Paleta dole
@@ -1353,6 +1356,7 @@
 	Square	Štvorec
 	Stack on	Naukladať na
 	Stagger	Striedanie
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Postaviť kópie na iný objekt, napríklad terén, namiesto roviny pri základni tohto objektu
 	Start	Začiatok
 	Starter	Štartovací
 	Statistics	Štatistiky

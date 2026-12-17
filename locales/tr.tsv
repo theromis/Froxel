@@ -118,6 +118,7 @@
 	Auto curve	Otomatik eğri
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Otomatik eğri: haritanın eğrisini (gama) siluet konturuna uydurur; Depth Anything'inki gibi derinlikte doğrusal olmayan bir harita için. Bölgeler: haritanın her parçasını (her biri bir tepe, gri değer Kenar'dan fazla sıçradığı veya düştüğü yerde ayrılır) siluetlere göre ayrı ayrı kalibre eder; bir görüntü üretecinin çizdiği gibi her parçayı gölgelendirme gibi normalize eden bir harita için.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Otomatik: kütüphanesi yüklenirse Open Image Denoise, değilse kenar filtresi (MCP render denoiser)
+	Avoid	Kaçın
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Kesitleri yuvarlatılan eksenler: y ön kesitler, z plan, x yan kesitler (bir boyun boyunca).
 	Axis	Eksen
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Hareket yalnızca düzenleme görünümünde önizlenir. Render durağan bir sahneyi izler.
 	Motion strength	Hareket gücü
 	Move	Taşı
-	Move, turn or scale with both hands.	İki elinizle taşıyın, döndürün veya ölçeklendirin.
 	Move shifts the part by these whole cells.	Taşı, parçayı bu tam hücreler kadar kaydırır.
 	Move this object and everything below it so its lowest corner lands on the grid	Bu nesneyi ve altındaki her şeyi en alt köşesi ızgaraya oturacak şekilde taşı
 	Move this object so its connector meets the connector of another object	Bu nesneyi bağlayıcısı başka bir nesnenin bağlayıcısıyla buluşacak şekilde taşı
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Bu pivotu, kemiğin parçasının ebeveyninin parçasıyla buluştuğu yere taşır (MCP set_bone joint), Kemikler listesinin yapışmasıyla
+	Move, turn or scale with both hands.	İki elinizle taşıyın, döndürün veya ölçeklendirin.
 	Moves	Hamleler
 	Mutator	Mutator
 	My models	Modellerim
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Kapalı: diğer görünür nesneler görünümlerde örter ve gizler ama asla değişmez. Açık: etkin nesne tek başına uydurulur.
 	Offset	Kaydırma
 	Offset of each row from the next	Her sıranın bir sonrakine göre kayması
+	On	Üzerine
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Açık: ışığı sektirir ve ışıyan yüzleri örnekler. Kapalı: yalnızca güneş ve gökyüzü.
 	One finger draws. Two orbit and pinch. Three pan.	Bir parmak çizer. İki parmak yörüngede döndürür ve yakınlaştırır. Üç parmak kaydırır.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Tek parmak etkin araçla düzenler, iki parmak döndürür ve kıstırarak yakınlaştırır, üç parmak kaydırır.
@@ -982,6 +984,7 @@
 	Palette	Palet
 	Palette hi	Palet üst
 	Palette indices mixed over the new face and the splinters.	Yeni yüze ve kıymıklara karıştırılan palet dizinleri.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Hiçbir kopyanın durmadığı yüzey üstlerinin palet dizinleri, örneğin su veya yol, boşlukla ayrılmış
 	Palette indices of the pattern, base to tip	Desenin palet dizinleri, tabandan uca
 	Palette indices, one picked per piece.	Palet dizinleri, parça başına biri seçilir.
 	Palette lo	Palet alt
@@ -1353,6 +1356,7 @@
 	Square	Kare
 	Stack on	Üzerine yığ
 	Stagger	Şaşırt
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Kopyaları bu nesnenin tabanındaki bir düzlem yerine arazi gibi başka bir nesnenin üstüne koy
 	Start	Başlangıç
 	Starter	Temel
 	Statistics	İstatistikler

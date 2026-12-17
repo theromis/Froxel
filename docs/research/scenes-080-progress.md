@@ -372,13 +372,25 @@ moving, editing and removing copies.
 Godot 4.8 passed the saved linked corridor test with triangle collisions
 ([acceptance check](../development-plan.md)). No manual offsets were needed.
 
+## Scatter and brush on a surface (2026-12-17)
+
+`scatter_instances` takes `surface` (an object index or name) and
+`avoidSlots`: each base point drops to one cell above the top of that
+object's column (`Session::surface_columns`, built once per scatter or
+stroke), a point over no cell or over an avoided slot is skipped, and the
+box's Z bounds are ignored. The object brush marches the pointer ray a
+quarter cell at a time through the surface's column box and stands the copy
+on the first column whose top it reaches. The Scatter copies section gains
+**On** (Plane or another object) and **Avoid**; MCP, Rhai (the same schema
+options), docs, the skill, and four strings in all 22 catalogs. Tests:
+`copies_stand_on_a_surface_and_avoid_its_slots` and
+`the_brush_and_mcp_stand_copies_on_a_surface` in `tests/scatter.rs`.
+
 ## Remaining work and next steps
 
 1. Window: check the Objects tree drag, the Scatter copies brush, and the
    Terrain section by hand.
-2. The object brush and the scatter following a terrain's surface instead
-   of a plane.
-3. Scene performance: tracer profiling and levels of detail compared by
+2. Scene performance: tracer profiling and levels of detail compared by
    silhouette, triangles, and memory.
-4. Library: more buildings and props and documentation preview images.
-5. Check the Linked instance and Hierarchy sections by hand in the window.
+3. Library: more buildings and props and documentation preview images.
+4. Check the Linked instance and Hierarchy sections by hand in the window.

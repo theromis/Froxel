@@ -43,6 +43,7 @@ fn spec() -> ScatterSpec {
         scale: (1, 2),
         rotation: (0, 270),
         seed: 7,
+        ..ScatterSpec::default()
     }
 }
 
@@ -151,6 +152,7 @@ fn a_second_scatter_keeps_its_spacing_from_the_first() {
         scale: (1, 1),
         rotation: (0, 0),
         seed: 3,
+        ..ScatterSpec::default()
     };
     let first = doc.scatter_instances(0, &tight, false).unwrap();
     assert!(!first.is_empty() && first.len() < 200, "{}", first.len());
@@ -173,6 +175,7 @@ fn an_edit_reaches_scaled_and_turned_copies() {
         scale: (2, 2),
         rotation: (90, 90),
         seed: 1,
+        ..ScatterSpec::default()
     };
     let made = doc.scatter_instances(0, &fixed, false).unwrap();
     assert_eq!(made.len(), 2);
@@ -460,4 +463,133 @@ fn an_object_brush_stroke_paints_spaced_copies_in_one_undo_step() {
     doc.brush_drag(down(20, 30));
     doc.brush_cancel();
     assert_eq!(doc.objects.len(), 8);
+}
+
+/// The grove plus a ground object: a slope rising one cell every four in X
+/// over x 0..48, y -16..16, slot 5 (water) where x < 8, slot 3 elsewhere.
+fn grove_on_ground() -> (Session, usize) {
+    let mut doc = grove();
+    let ground = doc
+        .add_object(Some("Ground"), [0, 0, 0], None, false)
+        .unwrap();
+    let mut cells = HashMap::new();
+    for x in 0..48 {
+        for y in -16..16 {
+            let top = 2 + x / 4;
+            for z in 0..=top {
+                cells.insert((x, y, z), if x < 8 { 5 } else { 3 });
+            }
+        }
+    }
+    doc.objects[ground].cells = cells.into();
+    doc.selected = 0;
+    doc.commit();
+    (doc, ground)
+}
+
+/// The top of the ground's column at world (x, y).
+fn ground_top(x: i32) -> i32 {
+    2 + x / 4
+}
+
+#[test]
+fn copies_stand_on_a_surface_and_avoid_its_slots() {
+    let (mut doc, ground) = grove_on_ground();
+    let on = ScatterSpec {
+        count: 20,
+        min: (-10, -20, 0),
+        max: (60, 20, 0),
+        spacing: 3.0,
+        surface: Some(ground),
+        avoid: vec![5],
+        ..spec()
+    };
+    let made = doc.scatter_instances(0, &on, false).unwrap();
+    assert!(made.len() >= 10, "{}", made.len());
+    for &i in &made {
+        let (x, y, z) = base(&doc, i);
+        // On the ground (not beside it), off the water, one above the top.
+        assert!((8..48).contains(&x) && (-16..16).contains(&y), "{x} {y}");
+        assert_eq!(z, ground_top(x) + 1, "copy {i} at {x}");
+    }
+    // The same seed plans the same copies; another surface plan differs
+    // from the plane's.
+    doc.undo();
+    let again = doc.scatter_plan(0, &on).unwrap();
+    let flat = doc
+        .scatter_plan(
+            0,
+            &ScatterSpec {
+                surface: None,
+                avoid: Vec::new(),
+                ..on.clone()
+            },
+        )
+        .unwrap();
+    assert_eq!(again, doc.scatter_plan(0, &on).unwrap());
+    assert!(flat.iter().all(|p| p.base.2 == 0));
+    // Refusals: avoid without a surface, the object as its own surface.
+    for bad in [
+        ScatterSpec {
+            surface: None,
+            ..on.clone()
+        },
+        ScatterSpec {
+            surface: Some(0),
+            ..on.clone()
+        },
+        ScatterSpec {
+            surface: Some(99),
+            ..on.clone()
+        },
+    ] {
+        assert!(doc.scatter_instances(0, &bad, false).is_err(), "{bad:?}");
+    }
+}
+
+#[test]
+fn the_brush_and_mcp_stand_copies_on_a_surface() {
+    let (mut doc, _) = grove_on_ground();
+    doc.instance_scatter.spacing = 4.0;
+    doc.instance_scatter.surface = "Ground".into();
+    doc.instance_scatter.avoid = "5".into();
+    // A slanted ray still lands on the first column it reaches.
+    let slanted = Some((
+        glam::Vec3::new(30.5, 0.5, 60.0),
+        glam::Vec3::new(-0.2, 0.0, -1.0).normalize(),
+    ));
+    assert!(doc.brush_press(slanted));
+    for x in 0..48 {
+        doc.brush_drag(down(x, 4));
+    }
+    doc.brush_release();
+    let made: Vec<usize> = (2..doc.objects.len()).collect();
+    assert!(made.len() >= 8, "{}", made.len());
+    for &i in &made {
+        let (x, _, z) = base(&doc, i);
+        assert!(x >= 8, "a copy on the water at {x}");
+        assert_eq!(z, ground_top(x) + 1, "copy {i} at {x}");
+    }
+
+    let (mut doc, _) = grove_on_ground();
+    let reply = apply(
+        &mut doc,
+        "object.scatter",
+        &json!({"object": "Tree", "count": 6, "min": [0, -10, 0], "max": [47, 10, 0],
+                "spacing": 4, "surface": "Ground", "avoidSlots": [5], "seed": 2}),
+    )
+    .unwrap();
+    assert_eq!(reply["placed"], json!(6), "{reply}");
+    for i in 2..8 {
+        let (x, _, z) = base(&doc, i);
+        assert!(x >= 8);
+        assert_eq!(z, ground_top(x) + 1);
+    }
+    for bad in [
+        json!({"avoidSlots": [5]}),
+        json!({"surface": "Ground", "avoidSlots": [0]}),
+        json!({"surface": "Nowhere"}),
+    ] {
+        assert!(apply(&mut doc, "object.scatter", &bad).is_err(), "{bad}");
+    }
 }

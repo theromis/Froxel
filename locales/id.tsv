@@ -118,6 +118,7 @@
 	Auto curve	Kurva otomatis
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Kurva otomatis: cocokkan kurva peta (gamma) dengan kontur siluet, untuk peta yang tidak linear terhadap kedalaman seperti milik Depth Anything. Wilayah: kalibrasi tiap bagian peta (satu puncak masing-masing, terpisah di mana abu-abu melompat atau turun lebih dari Tepi) secara terpisah terhadap siluet, untuk peta yang menormalkan tiap bagian seperti bayangan, seperti yang digambar generator gambar.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Otomatis: Open Image Denoise bila pustakanya termuat, selain itu filter tepi (MCP render denoiser)
+	Avoid	Hindari
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Sumbu yang penampangnya dibulatkan: y penampang depan, z denah, x penampang samping (melalui leher).
 	Axis	Sumbu
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Gerakan hanya dipratinjau di tampilan sunting. Render menelusuri adegan diam.
 	Motion strength	Kekuatan gerakan
 	Move	Pindah
-	Move, turn or scale with both hands.	Geser, putar, atau ubah ukuran dengan kedua tangan.
 	Move shifts the part by these whole cells.	Pindah menggeser bagian sebanyak sel utuh ini.
 	Move this object and everything below it so its lowest corner lands on the grid	Pindahkan objek ini dan semua di bawahnya agar sudut terendahnya jatuh di kisi
 	Move this object so its connector meets the connector of another object	Pindahkan objek ini agar konektornya bertemu konektor objek lain
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Pindahkan pivot ini ke tempat bagian tulang bertemu bagian induknya (MCP set_bone joint), dengan snap daftar Tulang
+	Move, turn or scale with both hands.	Geser, putar, atau ubah ukuran dengan kedua tangan.
 	Moves	Langkah
 	Mutator	Mutator
 	My models	Model saya
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Mati: objek terlihat lain menutupi dan menyembunyikan di tampilan tetapi tidak pernah berubah. Hidup: objek aktif dipaskan sendiri.
 	Offset	Offset
 	Offset of each row from the next	Offset tiap baris dari baris berikutnya
+	On	Di atas
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Hidup: cahaya pantul dan sampel sisi emisif. Mati: hanya matahari dan langit.
 	One finger draws. Two orbit and pinch. Three pan.	Satu jari menggambar. Dua untuk orbit dan cubit. Tiga untuk geser.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Satu jari mengedit dengan alat aktif, dua memutar dan mencubit untuk zoom, tiga menggeser.
@@ -982,6 +984,7 @@
 	Palette	Palet
 	Palette hi	Palet tinggi
 	Palette indices mixed over the new face and the splinters.	Indeks palet yang dicampur di sisi baru dan serpihan.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Indeks palet puncak permukaan tempat salinan tidak diletakkan, seperti air atau jalan, dipisahkan spasi
 	Palette indices of the pattern, base to tip	Indeks palet pola, pangkal ke ujung
 	Palette indices, one picked per piece.	Indeks palet, satu dipilih per potongan.
 	Palette lo	Palet rendah
@@ -1353,6 +1356,7 @@
 	Square	Persegi
 	Stack on	Tumpuk di
 	Stagger	Selang-seling
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Letakkan salinan di atas objek lain, seperti medan, alih-alih bidang di dasar objek ini
 	Start	Mulai
 	Starter	Pemula
 	Statistics	Statistik

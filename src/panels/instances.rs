@@ -182,6 +182,15 @@ pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
         .color(DIM),
     );
     let mut go = false;
+    // Objects the copies may stand on: every other object.
+    let selected = session.selected;
+    let others: Vec<String> = session
+        .objects
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| *i != selected)
+        .map(|(_, o)| o.name.clone())
+        .collect();
     {
         let panel = &mut session.instance_scatter;
         ui.horizontal_wrapped(|ui| {
@@ -246,6 +255,36 @@ pub(super) fn scatter(ui: &mut Ui, session: &mut Session) {
             )
             .on_hover_text(hint);
             panel.rotation = (lo.min(hi), hi.max(lo));
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr!("On"));
+            let none = tr!("Plane");
+            let shown = if panel.surface.is_empty() {
+                none.to_string()
+            } else {
+                panel.surface.clone()
+            };
+            egui::ComboBox::from_id_salt("scatter-surface")
+                .selected_text(shown)
+                .show_ui(ui, |ui| {
+                    ui.selectable_value(&mut panel.surface, String::new(), none);
+                    for name in &others {
+                        ui.selectable_value(&mut panel.surface, name.clone(), name);
+                    }
+                })
+                .response
+                .on_hover_text(format!(
+                    "{} (MCP scatter_instances surface)",
+                    tr!("Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base")
+                ));
+            if !panel.surface.is_empty() {
+                ui.label(tr!("Avoid"));
+                ui.add(egui::TextEdit::singleline(&mut panel.avoid).desired_width(60.0))
+                    .on_hover_text(format!(
+                        "{} (MCP scatter_instances avoidSlots)",
+                        tr!("Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces")
+                    ));
+            }
         });
         ui.horizontal_wrapped(|ui| {
             ui.toggle_value(&mut panel.brush, tr!("Brush"))

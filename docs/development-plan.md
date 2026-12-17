@@ -161,6 +161,9 @@ rules. Commit verified steps on main. Push and release only on request.
     rock, and roads, deterministic from a seed, replacing its box as one
     undo step. Tests: `tests/terrain.rs` (6). Open: performance
     measurements and levels of detail.
+  - Scatter and the object brush stand copies on a terrain (2026-12-17):
+    `scatter_instances` `surface` and `avoidSlots`, the panel's On and
+    Avoid ([scenes.md](scenes.md#scattering)).
 
 Godot acceptance check (2026-12-17, Godot 4.8): `tests/bridge_godot.py`
 saves a floor and two linked walls, reopens the VOX through the bridge and

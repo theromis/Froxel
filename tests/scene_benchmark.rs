@@ -119,6 +119,7 @@ pub(crate) fn scene(name: &str) -> Session {
                 scale: (1, 1),
                 rotation: (0, 270),
                 seed: 3,
+                ..Default::default()
             };
             let made = s.scatter_instances(tree, &scatter, false).unwrap();
             assert_eq!(made.len(), 999);

@@ -118,6 +118,7 @@
 	Auto curve	Αυτόματη καμπύλη
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Αυτόματη καμπύλη: προσαρμόζει την καμπύλη του χάρτη (γάμμα) στο περίγραμμα της σιλουέτας, για χάρτη που δεν είναι γραμμικός ως προς το βάθος, όπως του Depth Anything. Περιοχές: βαθμονομεί κάθε τμήμα του χάρτη (μία κορυφή το καθένα, χωρισμένα όπου το γκρι πηδά ή βυθίζεται περισσότερο από την Ακμή) ξεχωριστά ως προς τις σιλουέτες, για χάρτη που κανονικοποιεί κάθε τμήμα σαν σκίαση, όπως τον σχεδιάζει μια γεννήτρια εικόνων.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Αυτόματο: Open Image Denoise όταν φορτώνεται η βιβλιοθήκη του, αλλιώς το φίλτρο ακμών (MCP render denoiser)
+	Avoid	Αποφυγή
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Άξονες των οποίων οι διατομές είναι στρογγυλεμένες: y μπροστινές διατομές, z η κάτοψη, x πλευρικές διατομές (μέσα από λαιμό).
 	Axis	Άξονας
 	Azimuth	Αζιμούθιο
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Η κίνηση προβάλλεται μόνο στην όψη επεξεργασίας. Η απόδοση ιχνηλατεί στατική σκηνή.
 	Motion strength	Ένταση κίνησης
 	Move	Μετακίνηση
-	Move, turn or scale with both hands.	Μετακινήστε, περιστρέψτε ή αλλάξτε μέγεθος με τα δύο χέρια.
 	Move shifts the part by these whole cells.	Η Μετακίνηση μετατοπίζει το τμήμα κατά τόσα ακέραια κελιά.
 	Move this object and everything below it so its lowest corner lands on the grid	Μετακίνηση αυτού του αντικειμένου και όλων κάτω από αυτό ώστε η χαμηλότερη γωνία του να πέσει στο πλέγμα
 	Move this object so its connector meets the connector of another object	Μετακίνηση αυτού του αντικειμένου ώστε ο σύνδεσμός του να συναντήσει τον σύνδεσμο άλλου αντικειμένου
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Μετακινεί αυτόν τον άξονα περιστροφής εκεί όπου το τμήμα του οστού συναντά το τμήμα του γονέα του (MCP set_bone joint), με την προσκόλληση της λίστας Οστά
+	Move, turn or scale with both hands.	Μετακινήστε, περιστρέψτε ή αλλάξτε μέγεθος με τα δύο χέρια.
 	Moves	Κινήσεις
 	Mutator	Μεταλλάκτης
 	My models	Τα μοντέλα μου
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Ανενεργό: τα άλλα ορατά αντικείμενα καλύπτουν και κρύβουν στις όψεις αλλά δεν αλλάζουν ποτέ. Ενεργό: το ενεργό αντικείμενο προσαρμόζεται μόνο του.
 	Offset	Μετατόπιση
 	Offset of each row from the next	Μετατόπιση κάθε σειράς από την επόμενη
+	On	Πάνω σε
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Ενεργό: ανακλώμενο φως και δειγματοληψία εκπεμπουσών εδρών. Ανενεργό: μόνο ήλιος και ουρανός.
 	One finger draws. Two orbit and pinch. Three pan.	Ένα δάχτυλο σχεδιάζει. Δύο περιστρέφουν και κάνουν ζουμ. Τρία μετακινούν.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ένα δάχτυλο επεξεργάζεται με το ενεργό εργαλείο, δύο περιστρέφουν και μεγεθύνουν με τσίμπημα, τρία μετακινούν.
@@ -982,6 +984,7 @@
 	Palette	Παλέτα
 	Palette hi	Παλέτα υψηλή
 	Palette indices mixed over the new face and the splinters.	Δείκτες παλέτας που αναμειγνύονται στη νέα έδρα και στις σχίζες.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Δείκτες παλέτας των κορυφών της επιφάνειας όπου δεν στέκεται αντίγραφο, όπως νερό ή δρόμος, χωρισμένοι με κενά
 	Palette indices of the pattern, base to tip	Δείκτες παλέτας του μοτίβου, από τη βάση ως την άκρη
 	Palette indices, one picked per piece.	Δείκτες παλέτας, ένας επιλεγμένος ανά κομμάτι.
 	Palette lo	Παλέτα χαμηλή
@@ -1353,6 +1356,7 @@
 	Square	Τετράγωνο
 	Stack on	Στοίβαξη σε
 	Stagger	Κλιμάκωση
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Τοποθέτηση των αντιγράφων πάνω σε άλλο αντικείμενο, όπως ένα έδαφος, αντί για επίπεδο στη βάση αυτού του αντικειμένου
 	Start	Αρχή
 	Starter	Αρχικό
 	Statistics	Στατιστικά

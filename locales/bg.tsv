@@ -118,6 +118,7 @@
 	Auto curve	Автоматична крива
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Автоматична крива: напасва кривата на картата (гама) към контура на силуета, за карта, която не е линейна по дълбочина, като тази на Depth Anything. Области: калибрира всяка част от картата (по един връх, разделени където сивото скача или пада с повече от Ръб) поотделно спрямо силуетите, за карта, която нормализира всяка част като засенчване, както я рисува генератор на изображения.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Авто: Open Image Denoise, когато библиотеката му се зареди, иначе филтърът по ръбове (MCP render denoiser)
+	Avoid	Избягвай
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Оси, чиито сечения са заоблени: y предни сечения, z планът, x странични сечения (през шия).
 	Axis	Ос
 	Azimuth	Азимут
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Движението се показва само в изгледа за редактиране. Рендерът трасира статична сцена.
 	Motion strength	Сила на движението
 	Move	Преместване
-	Move, turn or scale with both hands.	Премествайте, въртете или мащабирайте с две ръце.
 	Move shifts the part by these whole cells.	Преместване мести частта с толкова цели клетки.
 	Move this object and everything below it so its lowest corner lands on the grid	Преместване на този обект и всичко под него, така че долният му ъгъл да легне на мрежата
 	Move this object so its connector meets the connector of another object	Преместване на този обект, така че съединителят му да срещне съединителя на друг обект
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Премества тази опорна точка там, където частта на костта среща частта на родителя си (MCP set_bone joint), с прилепването от списъка Кости
+	Move, turn or scale with both hands.	Премествайте, въртете или мащабирайте с две ръце.
 	Moves	Ходове
 	Mutator	Мутатор
 	My models	Моите модели
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Изкл.: другите видими обекти покриват и скриват в изгледите, но никога не се променят. Вкл.: активният обект се напасва сам.
 	Offset	Отместване
 	Offset of each row from the next	Отместване на всеки ред спрямо следващия
+	On	Върху
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Вкл.: отразена светлина и проби от излъчващи стени. Изкл.: само слънце и небе.
 	One finger draws. Two orbit and pinch. Three pan.	Един пръст рисува. Два въртят и мащабират. Три местят.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Един пръст редактира с активния инструмент, два въртят и мащабират с щипване, три местят изгледа.
@@ -982,6 +984,7 @@
 	Palette	Палитра
 	Palette hi	Палитра горе
 	Palette indices mixed over the new face and the splinters.	Индекси на палитрата, смесени по новата стена и треските.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Индекси от палитрата на върховете на повърхността, където не стои копие, като вода или път, разделени с интервали
 	Palette indices of the pattern, base to tip	Индекси на палитрата на шарката, от основата до върха
 	Palette indices, one picked per piece.	Индекси на палитрата, по един избран за парче.
 	Palette lo	Палитра долу
@@ -1353,6 +1356,7 @@
 	Square	Квадрат
 	Stack on	Подреждане върху
 	Stagger	Разместване
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Постави копията върху друг обект, например терен, вместо върху равнина при основата на този обект
 	Start	Начало
 	Starter	Начален
 	Statistics	Статистика

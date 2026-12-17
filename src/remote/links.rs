@@ -244,5 +244,22 @@ pub(crate) fn scatter_spec(
         scale: pair("scale", defaults.scale)?,
         rotation: pair("rotation", defaults.rotation)?,
         seed,
+        surface: object_arg(session, params, "surface")?,
+        avoid: match params.get("avoidSlots") {
+            None | Some(Value::Null) => Vec::new(),
+            Some(found) => found
+                .as_array()
+                .and_then(|items| {
+                    items
+                        .iter()
+                        .map(|v| {
+                            v.as_u64()
+                                .filter(|n| (1..=255).contains(n))
+                                .map(|n| n as u8)
+                        })
+                        .collect::<Option<Vec<_>>>()
+                })
+                .ok_or("avoidSlots must be palette indices 1..=255")?,
+        },
     })
 }

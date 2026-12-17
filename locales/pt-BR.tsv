@@ -118,6 +118,7 @@
 	Auto curve	Curva automática
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Curva automática: ajusta a curva do mapa (gama) ao contorno da silhueta, para um mapa não linear em profundidade como o do Depth Anything. Regiões: calibra cada parte do mapa (um pico cada, separadas onde o cinza salta ou cai mais que Borda) separadamente contra as silhuetas, para um mapa que normaliza cada parte como um sombreamento, como um gerador de imagens o desenha.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise quando sua biblioteca carrega, senão o filtro de bordas (MCP render denoiser)
+	Avoid	Evitar
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Eixos cujas seções são arredondadas: y seções frontais, z a planta, x seções laterais (através de um pescoço).
 	Axis	Eixo
 	Azimuth	Azimute
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	O movimento é pré-visualizado só na vista de edição. Render traça uma cena estática.
 	Motion strength	Força do movimento
 	Move	Mover
-	Move, turn or scale with both hands.	Mova, gire ou redimensione com as duas mãos.
 	Move shifts the part by these whole cells.	Mover desloca a parte por estas células inteiras.
 	Move this object and everything below it so its lowest corner lands on the grid	Mover este objeto e tudo abaixo dele para que seu canto mais baixo caia na grade
 	Move this object so its connector meets the connector of another object	Mover este objeto para que seu conector encontre o conector de outro objeto
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Mover este pivô para onde a parte do osso encontra a parte do pai (MCP set_bone joint), com o ajuste da lista Ossos
+	Move, turn or scale with both hands.	Mova, gire ou redimensione com as duas mãos.
 	Moves	Movimentos
 	Mutator	Mutador
 	My models	Meus modelos
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Desligado: outros objetos visíveis cobrem e ocultam nas vistas, mas nunca mudam. Ligado: o objeto ativo é ajustado sozinho.
 	Offset	Deslocamento
 	Offset of each row from the next	Deslocamento de cada fileira em relação à próxima
+	On	Sobre
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Ligado: rebate a luz e amostra faces emissivas. Desligado: só sol e céu.
 	One finger draws. Two orbit and pinch. Three pan.	Um dedo desenha. Dois orbitam e fazem pinça. Três deslocam.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Um dedo edita com a ferramenta ativa, dois giram e pinçam para zoom, três deslocam a vista.
@@ -982,6 +984,7 @@
 	Palette	Paleta
 	Palette hi	Paleta alta
 	Palette indices mixed over the new face and the splinters.	Índices da paleta misturados na nova face e nas farpas.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Índices de paleta dos topos da superfície onde nenhuma cópia fica, como água ou uma estrada, separados por espaços
 	Palette indices of the pattern, base to tip	Índices da paleta do padrão, da base à ponta
 	Palette indices, one picked per piece.	Índices da paleta, um escolhido por peça.
 	Palette lo	Paleta baixa
@@ -1353,6 +1356,7 @@
 	Square	Quadrado
 	Stack on	Empilhar sobre
 	Stagger	Escalonar
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Coloca as cópias sobre outro objeto, como um terreno, em vez de um plano na base deste objeto
 	Start	Início
 	Starter	Inicial
 	Statistics	Estatísticas

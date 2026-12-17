@@ -118,6 +118,7 @@
 	Auto curve	Curva automática
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Curva automática: ajusta la curva del mapa (gamma) al contorno de la silueta, para un mapa no lineal en profundidad como el de Depth Anything. Regiones: calibra cada parte del mapa (un pico cada una, separadas donde el gris salta o cae más que Borde) por separado frente a las siluetas, para un mapa que normaliza cada parte como un sombreado, como lo dibuja un generador de imágenes.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise si su biblioteca se carga, si no el filtro de bordes (MCP render denoiser)
+	Avoid	Evitar
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Ejes cuyas secciones se redondean: y secciones frontales, z la planta, x secciones laterales (a través de un cuello).
 	Axis	Eje
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	El movimiento se previsualiza solo en la vista de edición. Render traza una escena estática.
 	Motion strength	Fuerza del movimiento
 	Move	Mover
-	Move, turn or scale with both hands.	Mueve, gira o cambia el tamaño con ambas manos.
 	Move shifts the part by these whole cells.	Mover desplaza la parte estas celdas enteras.
 	Move this object and everything below it so its lowest corner lands on the grid	Mover este objeto y todo lo que hay debajo para que su esquina más baja caiga en la cuadrícula
 	Move this object so its connector meets the connector of another object	Mover este objeto para que su conector se una al conector de otro objeto
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Mover este pivote al punto donde la parte del hueso se une a la de su padre (MCP set_bone joint), con el ajuste de la lista Huesos
+	Move, turn or scale with both hands.	Mueve, gira o cambia el tamaño con ambas manos.
 	Moves	Movimientos
 	Mutator	Mutador
 	My models	Mis modelos
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Desactivado: otros objetos visibles cubren y ocultan en las vistas pero nunca cambian. Activado: el objeto activo se ajusta solo.
 	Offset	Desplazamiento
 	Offset of each row from the next	Desplazamiento de cada fila respecto a la siguiente
+	On	Sobre
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Activado: rebota la luz y muestrea caras emisivas. Desactivado: solo sol y cielo.
 	One finger draws. Two orbit and pinch. Three pan.	Un dedo dibuja. Dos orbitan y pellizcan. Tres desplazan.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un dedo edita con la herramienta activa, dos giran y pellizcan para hacer zoom, tres desplazan.
@@ -982,6 +984,7 @@
 	Palette	Paleta
 	Palette hi	Paleta alta
 	Palette indices mixed over the new face and the splinters.	Índices de paleta mezclados sobre la nueva cara y las astillas.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Índices de paleta de las cimas de la superficie donde no se coloca ninguna copia, como agua o un camino, separados por espacios
 	Palette indices of the pattern, base to tip	Índices de paleta del patrón, de la base a la punta
 	Palette indices, one picked per piece.	Índices de paleta, uno elegido por pieza.
 	Palette lo	Paleta baja
@@ -1353,6 +1356,7 @@
 	Square	Cuadrado
 	Stack on	Apilar sobre
 	Stagger	Escalonar
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Coloca las copias sobre otro objeto, como un terreno, en lugar de un plano en la base de este objeto
 	Start	Inicio
 	Starter	Inicial
 	Statistics	Estadísticas

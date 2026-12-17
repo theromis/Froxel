@@ -118,6 +118,7 @@
 	Auto curve	Curva auto
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Curva auto: adatta la curva della mappa (gamma) al contorno della silhouette, per una mappa non lineare in profondità come quella di Depth Anything. Regioni: calibra ogni parte della mappa (un picco ciascuna, separate dove il grigio salta o cala più di Bordo) da sola sulle silhouette, per una mappa che normalizza ogni parte come un'ombreggiatura, come la disegna un generatore di immagini.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise quando la sua libreria si carica, altrimenti il filtro sui bordi (MCP render denoiser)
+	Avoid	Evita
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Assi le cui sezioni sono arrotondate: y sezioni frontali, z la pianta, x sezioni laterali (attraverso un collo).
 	Axis	Asse
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Il movimento si vede in anteprima solo nella vista di modifica. Il render traccia una scena ferma.
 	Motion strength	Intensità del movimento
 	Move	Sposta
-	Move, turn or scale with both hands.	Sposta, ruota o ridimensiona con entrambe le mani.
 	Move shifts the part by these whole cells.	Sposta trasla la parte di queste celle intere.
 	Move this object and everything below it so its lowest corner lands on the grid	Sposta questo oggetto e tutto ciò che è sotto in modo che il suo angolo più basso cada sulla griglia
 	Move this object so its connector meets the connector of another object	Sposta questo oggetto in modo che il suo connettore incontri quello di un altro oggetto
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Sposta questo pivot dove la parte dell'osso incontra quella del genitore (MCP set_bone joint), con l'aggancio della lista Ossa
+	Move, turn or scale with both hands.	Sposta, ruota o ridimensiona con entrambe le mani.
 	Moves	Spostamenti
 	Mutator	Mutatore
 	My models	I miei modelli
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Disattivato: gli altri oggetti visibili coprono e nascondono nelle viste ma non cambiano mai. Attivo: l'oggetto attivo viene adattato da solo.
 	Offset	Offset
 	Offset of each row from the next	Offset di ogni fila rispetto alla successiva
+	On	Su
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Attivo: luce rimbalzata e campionamento delle facce emissive. Disattivato: solo sole e cielo.
 	One finger draws. Two orbit and pinch. Three pan.	Un dito disegna. Due per orbitare e pizzicare. Tre per panoramica.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un dito modifica con lo strumento attivo, due ruotano e pizzicano per lo zoom, tre spostano la vista.
@@ -982,6 +984,7 @@
 	Palette	Palette
 	Palette hi	Palette alta
 	Palette indices mixed over the new face and the splinters.	Indici della palette mescolati sulla nuova faccia e sulle schegge.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Indici di palette delle cime della superficie dove non si posa alcuna copia, come acqua o una strada, separati da spazi
 	Palette indices of the pattern, base to tip	Indici della palette del motivo, dalla base alla punta
 	Palette indices, one picked per piece.	Indici della palette, uno scelto per pezzo.
 	Palette lo	Palette bassa
@@ -1353,6 +1356,7 @@
 	Square	Quadrato
 	Stack on	Impila su
 	Stagger	Sfalsa
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Posa le copie su un altro oggetto, come un terreno, invece che su un piano alla base di questo oggetto
 	Start	Inizio
 	Starter	Modello iniziale
 	Statistics	Statistiche

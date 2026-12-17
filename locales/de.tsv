@@ -118,6 +118,7 @@
 	Auto curve	Auto-Kurve
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Auto-Kurve: die Kurve (Gamma) der Karte an die Silhouettenkontur anpassen, für eine nicht tiefenlineare Karte wie die von Depth Anything. Regionen: jeden Teil der Karte (je ein Gipfel, getrennt, wo das Grau um mehr als Kante springt oder fällt) einzeln gegen die Silhouetten kalibrieren, für eine Karte, die jeden Teil wie Schattierung normalisiert, wie ein Bildgenerator sie zeichnet.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise, wenn seine Bibliothek lädt, sonst der Kantenfilter (MCP render denoiser)
+	Avoid	Meiden
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Achsen mit gerundeten Querschnitten: y Frontschnitte, z der Grundriss, x Seitenschnitte (durch einen Hals).
 	Axis	Achse
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Bewegung wird nur in der Bearbeitungsansicht gezeigt. Render berechnet ein Standbild.
 	Motion strength	Bewegungsstärke
 	Move	Verschieben
-	Move, turn or scale with both hands.	Mit beiden Händen verschieben, drehen oder skalieren.
 	Move shifts the part by these whole cells.	Verschieben versetzt den Teil um diese ganzen Zellen.
 	Move this object and everything below it so its lowest corner lands on the grid	Dieses Objekt und alles darunter so verschieben, dass seine unterste Ecke auf dem Raster liegt
 	Move this object so its connector meets the connector of another object	Dieses Objekt so verschieben, dass sein Verbinder den Verbinder eines anderen Objekts trifft
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Diesen Drehpunkt dorthin verschieben, wo der Teil des Knochens den Teil seines Elternknochens trifft (MCP set_bone joint), mit dem Einrasten der Knochenliste
+	Move, turn or scale with both hands.	Mit beiden Händen verschieben, drehen oder skalieren.
 	Moves	Züge
 	Mutator	Mutator
 	My models	Meine Modelle
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Aus: andere sichtbare Objekte verdecken in den Ansichten, ändern sich aber nie. An: das aktive Objekt wird allein angepasst.
 	Offset	Versatz
 	Offset of each row from the next	Versatz jeder Reihe zur nächsten
+	On	Auf
 	On: bounce light and sample emissive faces. Off: sun and sky only.	An: Licht abprallen lassen und emittierende Flächen abtasten. Aus: nur Sonne und Himmel.
 	One finger draws. Two orbit and pinch. Three pan.	Ein Finger zeichnet. Zwei kreisen und zoomen. Drei schwenken.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ein Finger bearbeitet mit dem aktiven Werkzeug, zwei drehen und zoomen per Zusammenziehen, drei verschieben.
@@ -982,6 +984,7 @@
 	Palette	Palette
 	Palette hi	Palette hoch
 	Palette indices mixed over the new face and the splinters.	Palettenindizes, gemischt über die neue Fläche und die Splitter.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Palettenindizes der Oberflächenspitzen, auf denen keine Kopie steht, etwa Wasser oder eine Straße, durch Leerzeichen getrennt
 	Palette indices of the pattern, base to tip	Palettenindizes des Musters, Basis bis Spitze
 	Palette indices, one picked per piece.	Palettenindizes, einer pro Stück gewählt.
 	Palette lo	Palette tief
@@ -1353,6 +1356,7 @@
 	Square	Quadrat
 	Stack on	Stapeln auf
 	Stagger	Versetzen
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Die Kopien auf ein anderes Objekt stellen, etwa ein Gelände, statt auf eine Ebene an der Basis dieses Objekts
 	Start	Start
 	Starter	Starter
 	Statistics	Statistik

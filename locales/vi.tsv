@@ -118,6 +118,7 @@
 	Auto curve	Đường cong tự động
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Đường cong tự động: khớp đường cong (gamma) của bản đồ với viền hình bóng, cho bản đồ không tuyến tính theo độ sâu như của Depth Anything. Vùng: hiệu chỉnh riêng từng phần của bản đồ (mỗi phần một đỉnh, tách ra nơi độ xám nhảy hoặc tụt quá Cạnh) theo hình bóng, cho bản đồ chuẩn hóa từng phần như đổ bóng, kiểu trình tạo ảnh vẽ.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Tự động: Open Image Denoise khi thư viện tải được, nếu không thì bộ lọc cạnh (MCP render denoiser)
+	Avoid	Tránh
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Các trục có tiết diện được bo tròn: y tiết diện trước, z mặt bằng, x tiết diện cạnh (qua cổ).
 	Axis	Trục
 	Azimuth	Phương vị
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Chuyển động chỉ xem trước trong khung nhìn chỉnh sửa. Render dò tia một cảnh tĩnh.
 	Motion strength	Cường độ chuyển động
 	Move	Di chuyển
-	Move, turn or scale with both hands.	Dùng hai tay để di chuyển, xoay hoặc thay đổi kích thước.
 	Move shifts the part by these whole cells.	Di chuyển dời phần theo số ô nguyên này.
 	Move this object and everything below it so its lowest corner lands on the grid	Di chuyển đối tượng này và mọi thứ bên dưới để góc thấp nhất của nó nằm trên lưới
 	Move this object so its connector meets the connector of another object	Di chuyển đối tượng này để đầu nối của nó gặp đầu nối của đối tượng khác
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Dời pivot này đến nơi phần của xương gặp phần của xương cha (MCP set_bone joint), với bắt dính của danh sách Xương
+	Move, turn or scale with both hands.	Dùng hai tay để di chuyển, xoay hoặc thay đổi kích thước.
 	Moves	Số bước
 	Mutator	Biến đổi
 	My models	Mô hình của tôi
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Tắt: các đối tượng hiển thị khác che và ẩn trong góc nhìn nhưng không bao giờ thay đổi. Bật: chỉ khớp riêng đối tượng hoạt động.
 	Offset	Độ lệch
 	Offset of each row from the next	Độ lệch giữa hàng này và hàng kế
+	On	Trên
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Bật: ánh sáng nảy và lấy mẫu mặt phát sáng. Tắt: chỉ mặt trời và bầu trời.
 	One finger draws. Two orbit and pinch. Three pan.	Một ngón vẽ. Hai ngón xoay và chụm. Ba ngón kéo.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Một ngón chỉnh sửa bằng công cụ đang chọn, hai ngón xoay và chụm để thu phóng, ba ngón kéo khung nhìn.
@@ -982,6 +984,7 @@
 	Palette	Bảng màu
 	Palette hi	Bảng màu cao
 	Palette indices mixed over the new face and the splinters.	Chỉ số bảng màu trộn trên mặt mới và dăm gỗ.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Chỉ số bảng màu của đỉnh bề mặt nơi không đặt bản sao, như nước hoặc đường, cách nhau bằng dấu cách
 	Palette indices of the pattern, base to tip	Chỉ số bảng màu của họa tiết, từ gốc đến ngọn
 	Palette indices, one picked per piece.	Chỉ số bảng màu, mỗi mảnh chọn một.
 	Palette lo	Bảng màu thấp
@@ -1353,6 +1356,7 @@
 	Square	Hình vuông
 	Stack on	Xếp chồng lên
 	Stagger	So le
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Đặt các bản sao lên trên một đối tượng khác, như địa hình, thay vì một mặt phẳng ở đáy đối tượng này
 	Start	Bắt đầu
 	Starter	Mẫu khởi đầu
 	Statistics	Thống kê

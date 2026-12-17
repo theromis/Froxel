@@ -118,6 +118,7 @@
 	Auto curve	Autokurva
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Autokurva: anpassa kartans kurva (gamma) till siluettens kontur, för en karta som inte är linjär i djup, som Depth Anythings. Regioner: kalibrera varje del av kartan (en topp var, åtskilda där grått hoppar eller sjunker mer än Kant) för sig mot siluetterna, för en karta som normaliserar varje del som skuggning, som en bildgenerator ritar den.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise när dess bibliotek laddas, annars kantfiltret (MCP render denoiser)
+	Avoid	Undvik
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Axlar vars tvärsnitt är rundade: y framsnitt, z planet, x sidosnitt (genom en hals).
 	Axis	Axel
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Rörelse förhandsvisas bara i redigeringsvyn. Rendering spårar en stillastående scen.
 	Motion strength	Rörelsestyrka
 	Move	Flytta
-	Move, turn or scale with both hands.	Flytta, rotera eller ändra storlek med båda händerna.
 	Move shifts the part by these whole cells.	Flytta förskjuter delen med så många hela celler.
 	Move this object and everything below it so its lowest corner lands on the grid	Flytta detta objekt och allt under det så att dess lägsta hörn hamnar på rutnätet
 	Move this object so its connector meets the connector of another object	Flytta detta objekt så att dess koppling möter ett annat objekts koppling
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Flytta denna pivot dit benets del möter förälderns del (MCP set_bone joint), med Ben-listans fästning
+	Move, turn or scale with both hands.	Flytta, rotera eller ändra storlek med båda händerna.
 	Moves	Drag
 	Mutator	Mutator
 	My models	Mina modeller
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Av: andra synliga objekt täcker och skymmer i vyerna men ändras aldrig. På: det aktiva objektet anpassas ensamt.
 	Offset	Förskjutning
 	Offset of each row from the next	Förskjutning av varje rad från nästa
+	On	På
 	On: bounce light and sample emissive faces. Off: sun and sky only.	På: studsljus och sampla självlysande ytor. Av: bara sol och himmel.
 	One finger draws. Two orbit and pinch. Three pan.	Ett finger ritar. Två roterar och nyper. Tre panorerar.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Ett finger redigerar med det aktiva verktyget, två roterar och nyper för att zooma, tre panorerar.
@@ -982,6 +984,7 @@
 	Palette	Palett
 	Palette hi	Palett hög
 	Palette indices mixed over the new face and the splinters.	Palettindex blandade över den nya ytan och flisorna.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Palettindex för ytans toppar där ingen kopia står, som vatten eller en väg, åtskilda med mellanslag
 	Palette indices of the pattern, base to tip	Mönstrets palettindex, bas till spets
 	Palette indices, one picked per piece.	Palettindex, ett valt per bit.
 	Palette lo	Palett låg
@@ -1353,6 +1356,7 @@
 	Square	Fyrkant
 	Stack on	Stapla på
 	Stagger	Förskjut
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ställ kopiorna ovanpå ett annat objekt, som en terräng, i stället för ett plan vid objektets bas
 	Start	Start
 	Starter	Startmall
 	Statistics	Statistik

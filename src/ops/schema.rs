@@ -1190,6 +1190,8 @@ fn build() -> Vec<Value> {
             "scale": json!({"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}, "description": "Whole-number scale bounds [min, max], 1 <= min <= max <= 8. Defaults to [1, 1]."}),
             "rotation": json!({"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}, "description": "Turn bounds [min, max] in degrees about Z, -360..=360; every multiple of 90 inside is drawn, and at least one must be. Defaults to [0, 0]."}),
             "seed": with_default(json!({"type": "integer", "minimum": 0, "description": "Seed of the placement. Defaults to 1."}), json!(1)),
+            "surface": {"type": ["integer", "string"], "description": "Object index or name to stand the copies on, such as a terrain: each base point drops to one cell above the top of that object's column there, and the box's Z bounds are ignored; a point over no cell is skipped. Omitted, the copies stand at the box's height."},
+            "avoidSlots": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 255}, "description": "Palette indices of surface tops where no copy stands, such as water or a road. Needs surface."},
             "previewOnly": with_default(bool_prop("Reply with the placements without placing anything. Defaults to false."), json!(false)),
             "makeActive": with_default(bool_prop("Make the last new copy the active object. Defaults to false."), json!(false))
         }), &[]),

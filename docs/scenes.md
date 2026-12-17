@@ -63,13 +63,21 @@ linked copies of an object at seeded places, as one undo step:
   cell in every other copy, follows. Scaled copies stay linked; the file
   writes their scale in `MVLK` version 2, and a scene without scaled copies
   stays version 1, byte for byte.
+- **Surface.** With `surface` (the panel's **On**, another object such as
+  a terrain) each base point drops to one cell above the top of that
+  object's column there, so copies stand on hills instead of a plane; the
+  box's Z bounds are ignored, and a point over no cell is skipped.
+  `avoidSlots` (the panel's **Avoid**, palette indices apart by spaces)
+  skips points whose top cell is one of those slots, such as water or a
+  road.
 - **Seed.** The same seed in the same document gives the same placement;
   **Preview** (or `previewOnly`) shows the planned copies, as boxes in the
   viewport, before anything is placed.
 
 **Object brush.** With **Brush** on in the Scatter copies section, a drag
 in Object mode paints linked copies of the active object instead of moving
-objects: where the pointer meets the plane of the object's base, a copy is
+objects: where the pointer meets the plane of the object's base (or, with
+**On** set, the first column of that object it reaches), a copy is
 planned whenever it is at least **Spacing** (and one cell) from every
 planned copy and every standing instance. The planned copies show as boxes
 while the stroke is drawn and are placed as one undo step when it ends.

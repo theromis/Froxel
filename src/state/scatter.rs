@@ -39,6 +39,13 @@ pub struct ScatterSpec {
     /// Turn bounds about Z in degrees; every multiple of 90 inside is drawn.
     pub rotation: (i32, i32),
     pub seed: u64,
+    /// An object to stand the copies on: each base point drops to one
+    /// above the top cell of that object's column there (the box's Z
+    /// bounds are then ignored), and a point over no cell is skipped.
+    pub surface: Option<usize>,
+    /// Palette slots of the surface's top cell where no copy stands (water,
+    /// a road). Needs `surface`.
+    pub avoid: Vec<u8>,
 }
 
 impl Default for ScatterSpec {
@@ -51,6 +58,8 @@ impl Default for ScatterSpec {
             scale: (1, 1),
             rotation: (0, 0),
             seed: 1,
+            surface: None,
+            avoid: Vec::new(),
         }
     }
 }
@@ -96,6 +105,12 @@ impl ScatterSpec {
         if !(-360..=360).contains(&lo) || !(-360..=360).contains(&hi) || lo > hi {
             return Err("rotation is [min, max] degrees with -360 <= min <= max <= 360".into());
         }
+        if self.surface.is_none() && !self.avoid.is_empty() {
+            return Err("avoidSlots needs surface".into());
+        }
+        if self.avoid.contains(&0) {
+            return Err("avoidSlots holds palette indices 1..=255".into());
+        }
         let turns: Vec<i32> = (lo..=hi).filter(|deg| deg % 90 == 0).collect();
         if turns.is_empty() {
             return Err("rotation bounds hold no multiple of 90 degrees".into());
@@ -105,6 +120,15 @@ impl ScatterSpec {
             .map(|deg| (deg / 90).rem_euclid(4))
             .collect())
     }
+}
+
+/// Palette indices 1..=255 from text apart by spaces or commas; anything
+/// else is left out.
+pub fn parse_slots(text: &str) -> Vec<u8> {
+    text.split(|c: char| c.is_whitespace() || c == ',')
+        .filter_map(|part| part.parse::<u8>().ok())
+        .filter(|&slot| slot != 0)
+        .collect()
 }
 
 /// SplitMix64: small, seedable, and the same on every platform.
@@ -147,6 +171,97 @@ fn z_turn(turns: i32) -> [[i32; 3]; 3] {
     }
 }
 
+/// The top cell of each world column of a surface object: its height and
+/// palette slot.
+pub(crate) type Columns = HashMap<(i32, i32), (i32, u8)>;
+
+/// Where a stroke's or a scatter's base points stand: on a plane at a
+/// height, or on a surface object's columns.
+#[derive(Clone, Debug)]
+enum Ground {
+    Plane(i32),
+    Surface { columns: Columns, avoid: Vec<u8> },
+}
+
+impl Ground {
+    /// The base point over world column `(x, y)`, or None where nothing
+    /// may stand.
+    fn base(&self, x: i32, y: i32) -> Option<Cell> {
+        match self {
+            Ground::Plane(z) => Some((x, y, *z)),
+            Ground::Surface { columns, avoid } => {
+                let (top, slot) = *columns.get(&(x, y))?;
+                (!avoid.contains(&slot)).then_some((x, y, top + 1))
+            }
+        }
+    }
+
+    /// The first base point a world ray meets: on the plane, or the first
+    /// column whose top the ray reaches, stepping a quarter cell at a time.
+    fn hit(&self, origin: glam::Vec3, dir: glam::Vec3) -> Option<Cell> {
+        match self {
+            Ground::Plane(z) => {
+                if dir.z.abs() < 1e-6 {
+                    return None;
+                }
+                let t = (*z as f32 - origin.z) / dir.z;
+                if !t.is_finite() || t <= 0.0 {
+                    return None;
+                }
+                let hit = origin + dir * t;
+                self.base(hit.x.floor() as i32, hit.y.floor() as i32)
+            }
+            Ground::Surface { columns, .. } => {
+                let dir = dir.normalize_or_zero();
+                if dir == glam::Vec3::ZERO || columns.is_empty() {
+                    return None;
+                }
+                // The columns' box; the march runs only through it.
+                let (mut lo, mut hi) = (glam::Vec3::splat(f32::MAX), glam::Vec3::splat(f32::MIN));
+                for (&(x, y), &(top, _)) in columns {
+                    lo = lo.min(glam::Vec3::new(x as f32, y as f32, f32::MIN));
+                    hi = hi.max(glam::Vec3::new(
+                        x as f32 + 1.0,
+                        y as f32 + 1.0,
+                        top as f32 + 1.0,
+                    ));
+                }
+                let (mut near, mut far) = (0.0f32, f32::MAX);
+                for axis in 0..2 {
+                    if dir[axis].abs() < 1e-9 {
+                        if origin[axis] < lo[axis] || origin[axis] > hi[axis] {
+                            return None;
+                        }
+                        continue;
+                    }
+                    let a = (lo[axis] - origin[axis]) / dir[axis];
+                    let b = (hi[axis] - origin[axis]) / dir[axis];
+                    near = near.max(a.min(b));
+                    far = far.min(a.max(b));
+                }
+                if near > far {
+                    return None;
+                }
+                let mut t = near;
+                while t <= far {
+                    let p = origin + dir * t;
+                    let (x, y) = (p.x.floor() as i32, p.y.floor() as i32);
+                    if let Some(&(top, _)) = columns.get(&(x, y)) {
+                        if p.z <= top as f32 + 1.0 {
+                            return self.base(x, y);
+                        }
+                    }
+                    if p.z < -2048.0 && dir.z <= 0.0 {
+                        return None;
+                    }
+                    t += 0.25;
+                }
+                None
+            }
+        }
+    }
+}
+
 fn too_close(at: Cell, kept: &[Cell], spacing: f64) -> bool {
     if spacing <= 0.0 {
         return false;
@@ -160,6 +275,38 @@ fn too_close(at: Cell, kept: &[Cell], spacing: f64) -> bool {
 }
 
 impl Session {
+    /// The top cell of every world column of object `index`.
+    pub(crate) fn surface_columns(&self, index: usize) -> Columns {
+        let object = &self.objects[index];
+        let at = object.translation;
+        let mut columns = Columns::new();
+        for (&(x, y, z), &slot) in object.cells.iter() {
+            let (x, y, z) = (x + at.0, y + at.1, z + at.2);
+            let top = columns.entry((x, y)).or_insert((z, slot));
+            if z > top.0 {
+                *top = (z, slot);
+            }
+        }
+        columns
+    }
+
+    /// Where `spec`'s base points stand for a scatter of `index`.
+    fn ground(&self, index: usize, spec: &ScatterSpec, height: i32) -> Result<Ground, String> {
+        let Some(surface) = spec.surface else {
+            return Ok(Ground::Plane(height));
+        };
+        if surface >= self.objects.len() {
+            return Err(format!("surface object {surface} is out of range"));
+        }
+        if surface == index {
+            return Err("the surface must be another object than the one scattered".into());
+        }
+        Ok(Ground::Surface {
+            columns: self.surface_columns(surface),
+            avoid: spec.avoid.clone(),
+        })
+    }
+
     /// The world base points of `index`'s template instances (or of the
     /// object alone when it is not linked), which a scatter keeps its
     /// spacing from.
@@ -205,6 +352,7 @@ impl Session {
     pub fn scatter_plan(&self, index: usize, spec: &ScatterSpec) -> Result<Vec<Placement>, String> {
         self.check_linkable(index)?;
         let turns = spec.check()?;
+        let ground = self.ground(index, spec, 0)?;
         let mut kept = self.standing_bases(index);
         let mut rng = Rng(spec.seed);
         let mut out = Vec::with_capacity(spec.count);
@@ -221,6 +369,13 @@ impl Session {
             );
             let turn = turns[rng.int(0, turns.len() as i32 - 1) as usize];
             let scale = rng.int(spec.scale.0, spec.scale.1);
+            let base = match ground {
+                Ground::Plane(_) => base,
+                Ground::Surface { .. } => match ground.base(base.0, base.1) {
+                    Some(on) => on,
+                    None => continue,
+                },
+            };
             if too_close(base, &kept, spec.spacing) {
                 continue;
             }
@@ -337,7 +492,7 @@ impl Session {
 struct BrushStroke {
     source: usize,
     /// The plane the stroke is drawn on: the source's base height.
-    height: i32,
+    ground: Ground,
     turns: Vec<i32>,
     placements: Vec<Placement>,
     boxes: Vec<(Cell, Cell)>,
@@ -365,6 +520,11 @@ pub struct ScatterPanel {
     pub scale: (i32, i32),
     pub rotation: (i32, i32),
     pub seed: u64,
+    /// The name of the object the copies stand on; empty for the plane at
+    /// the active object's base.
+    pub surface: String,
+    /// Palette indices of surface tops to avoid, apart by spaces or commas.
+    pub avoid: String,
     /// Draw the planned copies as boxes in the viewport before placing.
     pub preview: bool,
     /// Object mode drags paint linked copies along the stroke (the object
@@ -390,6 +550,8 @@ impl Default for ScatterPanel {
             scale: spec.scale,
             rotation: spec.rotation,
             seed: crate::ops::default_i32(tool, "seed") as u64,
+            surface: String::new(),
+            avoid: String::new(),
             preview: false,
             brush: false,
             stroke: None,
@@ -430,6 +592,15 @@ impl Session {
             scale: panel.scale,
             rotation: panel.rotation,
             seed: panel.seed,
+            surface: (!panel.surface.is_empty())
+                .then(|| self.objects.iter().position(|o| o.name == panel.surface))
+                .flatten()
+                .filter(|&i| i != self.selected),
+            avoid: if panel.surface.is_empty() {
+                Vec::new()
+            } else {
+                parse_slots(&panel.avoid)
+            },
         }
     }
 
@@ -511,17 +682,21 @@ impl Session {
     pub fn brush_press(&mut self, ray: Option<(glam::Vec3, glam::Vec3)>) -> bool {
         let index = self.selected;
         let spec = self.panel_scatter_spec();
-        let turns = match self.check_linkable(index).and_then(|()| spec.check()) {
-            Ok(turns) => turns,
+        let height = self.scatter_box(index).0 .2;
+        let ready = self
+            .check_linkable(index)
+            .and_then(|()| spec.check())
+            .and_then(|turns| Ok((turns, self.ground(index, &spec, height)?)));
+        let (turns, ground) = match ready {
+            Ok(ready) => ready,
             Err(err) => {
                 self.status = err;
                 return false;
             }
         };
-        let height = self.scatter_box(index).0 .2;
         self.instance_scatter.stroke = Some(BrushStroke {
             source: index,
-            height,
+            ground,
             turns,
             placements: Vec::new(),
             boxes: Vec::new(),
@@ -531,8 +706,9 @@ impl Session {
         true
     }
 
-    /// Add a copy where the ray meets the stroke's plane, when it is at
-    /// least the spacing (and at least one cell) from every kept base.
+    /// Add a copy where the ray meets the stroke's ground (its plane, or the
+    /// top of the surface object's columns), when it is at least the
+    /// spacing (and at least one cell) from every kept base.
     pub fn brush_drag(&mut self, ray: Option<(glam::Vec3, glam::Vec3)>) {
         let Some(stroke) = &self.instance_scatter.stroke else {
             return;
@@ -540,17 +716,13 @@ impl Session {
         let Some((origin, dir)) = ray else {
             return;
         };
-        let plane = stroke.height as f32;
-        if dir.z.abs() < 1e-6 {
+        let Some(base) = stroke.ground.hit(origin, dir) else {
             return;
-        }
-        let t = (plane - origin.z) / dir.z;
-        if !t.is_finite() || t <= 0.0 {
-            return;
-        }
-        let hit = origin + dir * t;
-        let base = (hit.x.floor() as i32, hit.y.floor() as i32, stroke.height);
-        if [base.0, base.1].iter().any(|v| !(-1024..=1023).contains(v)) {
+        };
+        if [base.0, base.1, base.2]
+            .iter()
+            .any(|v| !(-1024..=1023).contains(v))
+        {
             return;
         }
         let panel = &self.instance_scatter;

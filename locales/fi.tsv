@@ -118,6 +118,7 @@
 	Auto curve	Autokäyrä
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Autokäyrä: sovita kartan käyrä (gamma) siluetin ääriviivaan kartalle, joka ei ole lineaarinen syvyydessä, kuten Depth Anythingin. Alueet: kalibroi kartan jokainen osa (kukin yksi huippu, erotettuna missä harmaa hyppää tai notkahtaa enemmän kuin Reuna) erikseen siluetteja vasten kartalle, joka normalisoi jokaisen osan kuin varjostuksen, kuten kuvageneraattori sen piirtää.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise, kun sen kirjasto latautuu, muuten reunasuodin (MCP render denoiser)
+	Avoid	Vältä
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Akselit, joiden poikkileikkaukset pyöristetään: y etuleikkaukset, z pohja, x sivuleikkaukset (kaulan läpi).
 	Axis	Akseli
 	Azimuth	Atsimuutti
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Liike esikatsellaan vain muokkausnäkymässä. Renderöinti jäljittää pysäytetyn kohtauksen.
 	Motion strength	Liikkeen voimakkuus
 	Move	Siirrä
-	Move, turn or scale with both hands.	Siirrä, kierrä tai muuta kokoa molemmilla käsillä.
 	Move shifts the part by these whole cells.	Siirrä siirtää osaa näin monta kokonaista solua.
 	Move this object and everything below it so its lowest corner lands on the grid	Siirrä tätä objektia ja kaikkea sen alla niin, että sen alin kulma osuu ruudukkoon
 	Move this object so its connector meets the connector of another object	Siirrä tätä objektia niin, että sen liitin kohtaa toisen objektin liittimen
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Siirrä tämä nivelpiste kohtaan, jossa luun osa kohtaa vanhempansa osan (MCP set_bone joint), Luut-luettelon kohdistuksella
+	Move, turn or scale with both hands.	Siirrä, kierrä tai muuta kokoa molemmilla käsillä.
 	Moves	Siirrot
 	Mutator	Mutaattori
 	My models	Omat mallit
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Pois: muut näkyvät objektit peittävät ja kätkevät näkymissä mutta eivät koskaan muutu. Päällä: aktiivinen objekti sovitetaan yksin.
 	Offset	Siirtymä
 	Offset of each row from the next	Kunkin rivin siirtymä seuraavasta
+	On	Päällä
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Päällä: heijastunut valo ja hehkuvien tahkojen näytteistys. Pois: vain aurinko ja taivas.
 	One finger draws. Two orbit and pinch. Three pan.	Yksi sormi piirtää. Kaksi kiertää ja nipistää. Kolme panoroi.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Yksi sormi muokkaa aktiivisella työkalulla, kaksi kiertää ja nipistys zoomaa, kolme panoroi.
@@ -982,6 +984,7 @@
 	Palette	Paletti
 	Palette hi	Paletti ylä
 	Palette indices mixed over the new face and the splinters.	Uuden tahkon ja säleiden yli sekoitetut paletin indeksit.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Pinnan yläosien palettiindeksit, joille kopioita ei aseteta, kuten vesi tai tie, välilyönnein erotettuina
 	Palette indices of the pattern, base to tip	Kuvion paletin indeksit tyvestä kärkeen
 	Palette indices, one picked per piece.	Paletin indeksit, yksi valitaan kappaletta kohti.
 	Palette lo	Paletti ala
@@ -1353,6 +1356,7 @@
 	Square	Neliö
 	Stack on	Pinoa päälle
 	Stagger	Porrasta
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Aseta kopiot toisen objektin, kuten maaston, päälle tämän objektin pohjan tason sijaan
 	Start	Alku
 	Starter	Aloituspohja
 	Statistics	Tilastot

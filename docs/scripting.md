@@ -1538,7 +1538,9 @@ written at those world positions, MCP `instance_object` ([Scenes](scenes.md));
 `scatter_instances(#{count: 20, min: [0, 0, 0], max: [40, 40, 0], spacing: 5,
 scale: [1, 2], rotation: [0, 270], seed: 3})` scatters linked copies of the
 object being written, MCP `scatter_instances` (`scatter_instances()` uses
-the defaults: ten copies within 16 cells of the object's base). The calls
+the defaults: ten copies within 16 cells of the object's base);
+`#{surface: "Ground", avoidSlots: [5]}` stands them on another object's
+top cells, off its slot 5. The calls
 run after the voxels are written, so the copies show this run's voxels; a
 rerun places another set, so guard it. `host_position()` returns the script host’s world position as `[x, y, z]` at the start of the run. `instance_count()` is the number of
 objects that shared the template of the object being written when the run

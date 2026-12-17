@@ -118,6 +118,7 @@
 	Auto curve	Авто-кривая
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Авто-кривая: подогнать кривую карты (гамму) к контуру силуэта, для карты, нелинейной по глубине, как у Depth Anything. Области: калибровать каждую часть карты (по одному пику, разделённые там, где серый скачет или проседает больше чем на Край) отдельно по силуэтам, для карты, нормирующей каждую часть как затенение, как рисует генератор изображений.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Авто: Open Image Denoise, если библиотека загружается, иначе краевой фильтр (MCP render denoiser)
+	Avoid	Избегать
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Оси, сечения по которым скругляются: y — фронтальные сечения, z — план, x — боковые сечения (через шею).
 	Axis	Ось
 	Azimuth	Азимут
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Движение видно только в виде правки. Рендер трассирует статичную сцену.
 	Motion strength	Сила движения
 	Move	Переместить
-	Move, turn or scale with both hands.	Перемещайте, поворачивайте или масштабируйте модель двумя руками.
 	Move shifts the part by these whole cells.	Переместить сдвигает часть на эти целые ячейки.
 	Move this object and everything below it so its lowest corner lands on the grid	Сдвинуть этот объект и всё под ним так, чтобы его нижний угол лёг на сетку
 	Move this object so its connector meets the connector of another object	Сдвинуть этот объект так, чтобы его соединитель встретился с соединителем другого объекта
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Переместить эту опорную точку туда, где часть кости встречает часть родителя (MCP set_bone joint), с привязкой списка Кости
+	Move, turn or scale with both hands.	Перемещайте, поворачивайте или масштабируйте модель двумя руками.
 	Moves	Ходы
 	Mutator	Мутатор
 	My models	Мои модели
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Выкл.: другие видимые объекты перекрывают и скрывают на видах, но не меняются. Вкл.: активный объект подгоняется один.
 	Offset	Смещение
 	Offset of each row from the next	Смещение каждого ряда относительно следующего
+	On	На
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Вкл.: отражённый свет и сэмплирование излучающих граней. Выкл.: только солнце и небо.
 	One finger draws. Two orbit and pinch. Three pan.	Один палец рисует. Два — вращение и масштаб щипком. Три — панорама.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Один палец редактирует активным инструментом, два вращают и масштабируют щипком, три сдвигают вид.
@@ -982,6 +984,7 @@
 	Palette	Палитра
 	Palette hi	Палитра верх
 	Palette indices mixed over the new face and the splinters.	Индексы палитры, смешанные по новой грани и занозам.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Индексы палитры верхних клеток поверхности, где копии не ставятся, например вода или дорога, через пробел
 	Palette indices of the pattern, base to tip	Индексы палитры узора, от основания к кончику
 	Palette indices, one picked per piece.	Индексы палитры, по одному на кусок.
 	Palette lo	Палитра низ
@@ -1353,6 +1356,7 @@
 	Square	Квадрат
 	Stack on	Ставить на
 	Stagger	Шахматка
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ставить копии на другой объект, например рельеф, а не на плоскость у основания этого объекта
 	Start	Начало
 	Starter	Заготовка
 	Statistics	Статистика

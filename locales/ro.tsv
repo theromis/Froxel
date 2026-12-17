@@ -118,6 +118,7 @@
 	Auto curve	Curbă auto
 	Auto curve: fit the map's curve (gamma) to the silhouette contour, for a map not linear in depth such as Depth Anything's. Regions: calibrate each part of the map (one peak each, apart where the grey jumps or dips by more than Edge) on its own against the silhouettes, for a map that normalises each part like shading, as an image generator draws it.	Curbă auto: potrivește curba hărții (gamma) la conturul siluetei, pentru o hartă care nu e liniară în adâncime, cum e cea a Depth Anything. Regiuni: calibrează fiecare parte a hărții (câte un vârf, separate unde griul sare sau scade cu mai mult decât Margine) separat față de siluete, pentru o hartă care normalizează fiecare parte ca o umbrire, așa cum o desenează un generator de imagini.
 	Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)	Auto: Open Image Denoise când biblioteca sa se încarcă, altfel filtrul de margini (MCP render denoiser)
+	Avoid	Evită
 	Axes whose cross-sections are rounded: y front sections, z the plan, x side sections (through a neck).	Axele ale căror secțiuni transversale sunt rotunjite: y secțiunile frontale, z planul, x secțiunile laterale (printr-un gât).
 	Axis	Axă
 	Azimuth	Azimut
@@ -860,11 +861,11 @@
 	Motion previews in the edit view only. Render traces a still scene.	Mișcarea se previzualizează doar în vederea de editare. Randarea trasează o scenă statică.
 	Motion strength	Intensitate mișcare
 	Move	Mutare
-	Move, turn or scale with both hands.	Mută, rotește sau redimensionează cu ambele mâini.
 	Move shifts the part by these whole cells.	Mutare deplasează partea cu aceste celule întregi.
 	Move this object and everything below it so its lowest corner lands on the grid	Mută acest obiect și tot ce e sub el astfel încât colțul cel mai de jos să cadă pe grilă
 	Move this object so its connector meets the connector of another object	Mută acest obiect astfel încât conectorul său să întâlnească conectorul altui obiect
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Mută acest pivot acolo unde partea osului întâlnește partea părintelui (MCP set_bone joint), cu alinierea din lista Oase
+	Move, turn or scale with both hands.	Mută, rotește sau redimensionează cu ambele mâini.
 	Moves	Mutări
 	Mutator	Mutator
 	My models	Modelele mele
@@ -920,6 +921,7 @@
 	Off: other visible objects cover and hide in the views but never change. On: the active object is fitted alone.	Oprit: celelalte obiecte vizibile acoperă și ascund în vederi, dar nu se schimbă niciodată. Pornit: obiectul activ este potrivit singur.
 	Offset	Decalaj
 	Offset of each row from the next	Decalajul fiecărui rând față de următorul
+	On	Pe
 	On: bounce light and sample emissive faces. Off: sun and sky only.	Pornit: reflectă lumina și eșantionează fețele emisive. Oprit: doar soarele și cerul.
 	One finger draws. Two orbit and pinch. Three pan.	Un deget desenează. Două orbitează și ciupesc. Trei deplasează.
 	One finger edits with the active tool, two orbit and pinch to zoom, three pan.	Un deget editează cu instrumentul activ, două rotesc și apropie prin ciupire, trei deplasează vederea.
@@ -982,6 +984,7 @@
 	Palette	Paletă
 	Palette hi	Paletă sus
 	Palette indices mixed over the new face and the splinters.	Indici de paletă amestecați pe fața nouă și pe așchii.
+	Palette indices of surface tops where no copy stands, such as water or a road, apart by spaces	Indicii de paletă ai vârfurilor suprafeței unde nu stă nicio copie, cum ar fi apa sau un drum, separați prin spații
 	Palette indices of the pattern, base to tip	Indicii de paletă ai modelului, de la bază la vârf
 	Palette indices, one picked per piece.	Indici de paletă, câte unul ales per piesă.
 	Palette lo	Paletă jos
@@ -1353,6 +1356,7 @@
 	Square	Pătrat
 	Stack on	Stivuire pe
 	Stagger	Decalare
+	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Așază copiile pe alt obiect, cum ar fi un teren, în loc de un plan la baza acestui obiect
 	Start	Început
 	Starter	De bază
 	Statistics	Statistici
