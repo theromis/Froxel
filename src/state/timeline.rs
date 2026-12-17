@@ -268,6 +268,38 @@ impl Session {
         Ok(count)
     }
 
+    /// MCP `set_clip_interpolation`: how the tracks of clip `name` (every
+    /// bone's, or `bone`'s) move between keys, as one undo step. Returns how
+    /// many tracks changed.
+    pub fn set_clip_interpolation(
+        &mut self,
+        name: &str,
+        interpolation: crate::rig::Interpolation,
+        bone: Option<&str>,
+    ) -> Result<usize, String> {
+        let (clip, tracks) = self.key_tracks(name, bone)?;
+        if tracks.is_empty() {
+            return Err(match bone {
+                Some(bone) => format!("clip `{name}` has no keys for bone `{bone}`"),
+                None => format!("clip `{name}` has no keys"),
+            });
+        }
+        let changed: Vec<usize> = tracks
+            .into_iter()
+            .filter(|&track| self.clips[clip].tracks[track].interpolation != interpolation)
+            .collect();
+        if changed.is_empty() {
+            return Ok(0);
+        }
+        self.checkpoint();
+        for &track in &changed {
+            self.clips[clip].tracks[track].interpolation = interpolation;
+        }
+        self.commit();
+        self.reshow_clip_time();
+        Ok(changed.len())
+    }
+
     /// Pose the preview again at the playhead after the selected clip's
     /// keys changed, when the playhead is on it.
     fn reshow_clip_time(&mut self) {

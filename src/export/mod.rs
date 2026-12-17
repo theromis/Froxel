@@ -1056,45 +1056,80 @@ fn append_animations(
                 continue;
             }
             let times: Vec<f32> = track.keys.iter().map(|key| key.time).collect();
-            let mut rotation = Vec::new();
-            let mut translation = Vec::new();
-            let mut scale = Vec::new();
             // A track whose keys never set a translation (or a rotation) leaves the joint at
             // its bind offset (or rotation): no channel, so an importer keeps the rest value.
             // A key without one in a track that has some repeats the bind value.
             let moves = track.keys.iter().any(|key| key.translation.is_some());
             let turns = track.keys.iter().any(|key| key.rotation.is_some());
-            for key in &track.keys {
-                let turn = key
-                    .rotation
-                    .map_or(bind[bone].rotation, crate::rig::gltf_rotation);
-                rotation.extend_from_slice(&turn);
-                let offset = key
-                    .translation
-                    .map_or(bind[bone].translation, crate::rig::gltf_vector);
-                translation.extend_from_slice(&offset);
-                scale.extend_from_slice(&crate::rig::gltf_scale(key.scale));
+            let mut rotation: Vec<[f32; 4]> = track
+                .keys
+                .iter()
+                .map(|key| {
+                    key.rotation
+                        .map_or(bind[bone].rotation, crate::rig::gltf_rotation)
+                })
+                .collect();
+            let translation: Vec<[f32; 3]> = track
+                .keys
+                .iter()
+                .map(|key| {
+                    key.translation
+                        .map_or(bind[bone].translation, crate::rig::gltf_vector)
+                })
+                .collect();
+            let scale: Vec<[f32; 3]> = track
+                .keys
+                .iter()
+                .map(|key| crate::rig::gltf_scale(key.scale))
+                .collect();
+            let interpolation = track.interpolation;
+            if interpolation == crate::rig::Interpolation::Smooth {
+                // A cubic spline interpolates the numbers themselves: keep
+                // each rotation on the side of the one before.
+                rotation = crate::rig::aligned_rotations(&rotation);
             }
             let time_acc = push_anim(root, bin, &times, "SCALAR", times.len(), true);
             let node = joint_base + bone;
-            if moves {
-                let trans_acc = push_anim(root, bin, &translation, "VEC3", track.keys.len(), false);
-                samplers.push(
-                    json!({"input": time_acc, "output": trans_acc, "interpolation": "LINEAR"}),
+            let mut channel = |root: &mut serde_json::Value,
+                               bin: &mut Vec<u8>,
+                               values: Vec<f32>,
+                               ty: &str,
+                               path: &str| {
+                let count = values.len() / if ty == "VEC4" { 4 } else { 3 };
+                let output = push_anim(root, bin, &values, ty, count, false);
+                samplers.push(json!({
+                    "input": time_acc,
+                    "output": output,
+                    "interpolation": interpolation.gltf()
+                }));
+                channels.push(
+                    json!({"sampler": samplers.len() - 1, "target": {"node": node, "path": path}}),
                 );
-                channels.push(json!({"sampler": samplers.len() - 1, "target": {"node": node, "path": "translation"}}));
+            };
+            if moves {
+                channel(
+                    root,
+                    bin,
+                    sampler_values(&times, &translation, interpolation),
+                    "VEC3",
+                    "translation",
+                );
             }
             if turns {
-                let rot_acc = push_anim(root, bin, &rotation, "VEC4", track.keys.len(), false);
-                samplers
-                    .push(json!({"input": time_acc, "output": rot_acc, "interpolation": "LINEAR"}));
-                channels.push(json!({"sampler": samplers.len() - 1, "target": {"node": node, "path": "rotation"}}));
+                channel(
+                    root,
+                    bin,
+                    sampler_values(&times, &rotation, interpolation),
+                    "VEC4",
+                    "rotation",
+                );
             }
-            let scale_acc = push_anim(root, bin, &scale, "VEC3", track.keys.len(), false);
-            samplers
-                .push(json!({"input": time_acc, "output": scale_acc, "interpolation": "LINEAR"}));
-            channels.push(
-                json!({"sampler": samplers.len() - 1, "target": {"node": node, "path": "scale"}}),
+            channel(
+                root,
+                bin,
+                sampler_values(&times, &scale, interpolation),
+                "VEC3",
+                "scale",
             );
         }
         animations.push(json!({
@@ -1106,6 +1141,27 @@ fn append_animations(
     root["animations"] = json!(animations);
     root["buffers"][0]["byteLength"] = json!(bin.len());
     Ok(())
+}
+
+/// A sampler's output: the key values, or for a cubic spline each key's
+/// in-tangent, value, and out-tangent (`rig::smooth_tangents`, the curve
+/// the preview draws).
+fn sampler_values<const N: usize>(
+    times: &[f32],
+    values: &[[f32; N]],
+    interpolation: crate::rig::Interpolation,
+) -> Vec<f32> {
+    if interpolation != crate::rig::Interpolation::Smooth {
+        return values.iter().flatten().copied().collect();
+    }
+    let tangents = crate::rig::smooth_tangents(times, values);
+    let mut out = Vec::with_capacity(values.len() * N * 3);
+    for (value, tangent) in values.iter().zip(&tangents) {
+        out.extend_from_slice(tangent);
+        out.extend_from_slice(value);
+        out.extend_from_slice(tangent);
+    }
+    out
 }
 
 fn push_anim(

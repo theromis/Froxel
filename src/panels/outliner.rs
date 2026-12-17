@@ -825,18 +825,44 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         session.selected_clip = None;
         return;
     };
+    let mut curve = None;
     for track in &session.clips[index].tracks {
         let times: Vec<String> = track
             .keys
             .iter()
             .map(|key| format!("{:.2}", key.time))
             .collect();
-        ui.label(
-            RichText::new(format!("{}: {}", track.bone, times.join(" ")))
-                .small()
-                .monospace()
-                .color(DIM),
-        );
+        ui.horizontal_wrapped(|ui| {
+            let mut chosen = track.interpolation;
+            egui::ComboBox::from_id_salt(("clip-curve", &track.bone))
+                .selected_text(crate::i18n::tr(chosen.label()))
+                .width(70.0)
+                .show_ui(ui, |ui| {
+                    for kind in crate::rig::Interpolation::ALL {
+                        ui.selectable_value(&mut chosen, kind, crate::i18n::tr(kind.label()));
+                    }
+                })
+                .response
+                .on_hover_text(format!(
+                    "{} (MCP set_clip_interpolation)",
+                    tr!("How this bone moves between its keys")
+                ));
+            if chosen != track.interpolation {
+                curve = Some((track.bone.clone(), chosen));
+            }
+            ui.label(
+                RichText::new(format!("{}: {}", track.bone, times.join(" ")))
+                    .small()
+                    .monospace()
+                    .color(DIM),
+            );
+        });
+    }
+    if let Some((bone, kind)) = curve {
+        let name = session.clips[index].name.clone();
+        if let Err(error) = session.set_clip_interpolation(&name, kind, Some(&bone)) {
+            session.status = error;
+        }
     }
     timeline(ui, session, index);
     ui.horizontal_wrapped(|ui| {

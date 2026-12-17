@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Cách đọc bản đồ độ sâu. Bao đặt pixel gần nhất của mỗi hàng ảnh nơi hình bóng gần nhất ở hàng đó; Hộp trải bản đồ lên hộp, cho phù điêu. Đảo ngược: đen là gần. Sau: đối xứng bề mặt cho mặt xa, khi góc nhìn đối diện không có bản đồ. Dung sai: số ô phía trước bề mặt được giữ.
 	How the palettes are laid out along and around the tube	Cách bố trí các bảng màu dọc và quanh ống
 	How the slots lay out along the strand	Cách các ô màu xếp dọc sợi
+	How this bone moves between its keys	Cách xương này chuyển động giữa các khóa của nó
 	Hull	Bao
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Bỏ qua chi tiết mỏng theo hai trục, như dây leo và dây thừng: ô cần một hình vuông đầy đủ rộng chừng này trong mặt phẳng trục. Sàn tàu hay bức tường mỏng theo một trục vẫn giữ. 1 giữ mọi thứ.
 	Image	Ảnh

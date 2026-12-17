@@ -485,6 +485,7 @@ impl Session {
             tracks.push(crate::rig::BoneTrack {
                 bone: bone.to_string(),
                 keys,
+                interpolation: crate::rig::Interpolation::Linear,
             });
         }
         self.commit();

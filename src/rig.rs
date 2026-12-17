@@ -62,11 +62,177 @@ pub struct ClipKey {
     pub scale: [f32; 3],
 }
 
+/// How a track moves between its keys. The preview and the glTF export
+/// sample it the same way: `Linear` slerps rotations and lerps the rest,
+/// `Step` holds each key until the next, and `Smooth` is a cubic Hermite
+/// curve through the keys (glTF `CUBICSPLINE`) with [`smooth_tangents`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Interpolation {
+    #[default]
+    Linear,
+    Step,
+    Smooth,
+}
+
+impl Interpolation {
+    pub const ALL: [Interpolation; 3] = [Self::Linear, Self::Step, Self::Smooth];
+
+    /// The MCP name.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Linear => "linear",
+            Self::Step => "step",
+            Self::Smooth => "smooth",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|kind| kind.name() == name)
+    }
+
+    /// The English label in the Clips section.
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Linear => tr_mark!("Linear"),
+            Self::Step => tr_mark!("Step"),
+            Self::Smooth => tr_mark!("Smooth"),
+        }
+    }
+
+    fn code(self) -> u8 {
+        match self {
+            Self::Linear => 0,
+            Self::Step => 1,
+            Self::Smooth => 2,
+        }
+    }
+
+    fn from_code(code: u8) -> Result<Self, String> {
+        Self::ALL
+            .into_iter()
+            .find(|kind| kind.code() == code)
+            .ok_or_else(|| format!("MVAN interpolation {code} is not supported"))
+    }
+
+    /// The glTF sampler interpolation.
+    pub fn gltf(self) -> &'static str {
+        match self {
+            Self::Linear => "LINEAR",
+            Self::Step => "STEP",
+            Self::Smooth => "CUBICSPLINE",
+        }
+    }
+}
+
 /// Keys for one bone, sorted by time.
 #[derive(Clone, Debug, PartialEq)]
 pub struct BoneTrack {
     pub bone: String,
     pub keys: Vec<ClipKey>,
+    pub interpolation: Interpolation,
+}
+
+/// The slope of a `Smooth` track at each key, per second: the difference of
+/// its neighbours over their time apart (Catmull-Rom), and flat at the
+/// first and last key, so a clip eases in and out of its ends.
+pub fn smooth_tangents<const N: usize>(times: &[f32], values: &[[f32; N]]) -> Vec<[f32; N]> {
+    let n = values.len();
+    (0..n)
+        .map(|k| {
+            if k == 0 || k + 1 >= n {
+                return [0.0; N];
+            }
+            let span = times[k + 1] - times[k - 1];
+            if span <= 0.0 {
+                return [0.0; N];
+            }
+            std::array::from_fn(|i| (values[k + 1][i] - values[k - 1][i]) / span)
+        })
+        .collect()
+}
+
+/// glTF's cubic spline between two keys `span` seconds apart, at `s` in
+/// `0..=1`: values `v0`, `v1`, out-tangent `b0` of the first and in-tangent
+/// `a1` of the second, both per second.
+pub fn hermite<const N: usize>(
+    v0: [f32; N],
+    b0: [f32; N],
+    v1: [f32; N],
+    a1: [f32; N],
+    span: f32,
+    s: f32,
+) -> [f32; N] {
+    let (s2, s3) = (s * s, s * s * s);
+    let h00 = 2.0 * s3 - 3.0 * s2 + 1.0;
+    let h10 = s3 - 2.0 * s2 + s;
+    let h01 = -2.0 * s3 + 3.0 * s2;
+    let h11 = s3 - s2;
+    std::array::from_fn(|i| h00 * v0[i] + span * h10 * b0[i] + h01 * v1[i] + span * h11 * a1[i])
+}
+
+/// Rotations with each flipped to the same side as the one before, so a
+/// curve through them takes the short way round. glTF interpolates the
+/// numbers it is given, so the export writes them this way too.
+pub fn aligned_rotations(rotations: &[[f32; 4]]) -> Vec<[f32; 4]> {
+    let mut out: Vec<[f32; 4]> = Vec::with_capacity(rotations.len());
+    for rotation in rotations {
+        let mut next = *rotation;
+        if let Some(previous) = out.last() {
+            let dot: f32 = (0..4).map(|i| previous[i] * next[i]).sum();
+            if dot < 0.0 {
+                next = next.map(|axis| -axis);
+            }
+        }
+        out.push(next);
+    }
+    out
+}
+
+/// A track's local rotation and scale at `time`, as its interpolation has
+/// them: the first key held before it and the last after it. A key without
+/// a rotation takes `bind`. `None` for a track with no keys.
+pub fn sample_track(track: &BoneTrack, time: f32, bind: [f32; 4]) -> Option<([f32; 4], [f32; 3])> {
+    let keys = &track.keys;
+    let (first, last) = (keys.first()?, keys.last()?);
+    let rotations: Vec<[f32; 4]> = aligned_rotations(
+        &keys
+            .iter()
+            .map(|key| key.rotation.unwrap_or(bind))
+            .collect::<Vec<_>>(),
+    );
+    let scales: Vec<[f32; 3]> = keys.iter().map(|key| key.scale).collect();
+    let unit = |q: [f32; 4]| Quat::from_array(q).normalize().to_array();
+    if time <= first.time {
+        return Some((unit(rotations[0]), scales[0]));
+    }
+    if time >= last.time {
+        return Some((unit(rotations[keys.len() - 1]), scales[keys.len() - 1]));
+    }
+    let next = keys.iter().position(|key| key.time > time)?;
+    let k = next - 1;
+    let span = keys[next].time - keys[k].time;
+    let s = (time - keys[k].time) / span;
+    Some(match track.interpolation {
+        Interpolation::Step => (unit(rotations[k]), scales[k]),
+        Interpolation::Linear => {
+            let (a, b) = (
+                Quat::from_array(rotations[k]),
+                Quat::from_array(rotations[next]),
+            );
+            (
+                a.normalize().slerp(b.normalize(), s).to_array(),
+                std::array::from_fn(|i| scales[k][i] + (scales[next][i] - scales[k][i]) * s),
+            )
+        }
+        Interpolation::Smooth => {
+            let times: Vec<f32> = keys.iter().map(|key| key.time).collect();
+            let turn = smooth_tangents(&times, &rotations);
+            let grow = smooth_tangents(&times, &scales);
+            let rotation = hermite(rotations[k], turn[k], rotations[next], turn[next], span, s);
+            let scale = hermite(scales[k], grow[k], scales[next], grow[next], span, s);
+            (unit(rotation), scale)
+        }
+    })
 }
 
 /// A named clip. glTF writes it as one animation on the joint nodes.
@@ -812,9 +978,15 @@ pub fn encode_clips(clips: &[Clip]) -> Result<Option<Vec<u8>>, String> {
         return Ok(None);
     }
     let mut body = Vec::new();
-    // Version 3 flags each key's rotation and translation; version 2 flagged
-    // only the translation, and version 1 always stored both.
-    push_u32(&mut body, 3);
+    // Version 4 adds a byte per track for its interpolation and is written
+    // only when a track is not linear. Version 3 flags each key's rotation
+    // and translation; version 2 flagged only the translation, and version 1
+    // always stored both.
+    let curved = clips
+        .iter()
+        .flat_map(|clip| &clip.tracks)
+        .any(|track| track.interpolation != Interpolation::Linear);
+    push_u32(&mut body, if curved { 4 } else { 3 });
     push_u32(&mut body, clips.len() as u32);
     for clip in clips {
         let name = check_name(&clip.name)?;
@@ -822,6 +994,9 @@ pub fn encode_clips(clips: &[Clip]) -> Result<Option<Vec<u8>>, String> {
         push_u32(&mut body, clip.tracks.len() as u32);
         for track in &clip.tracks {
             push_str(&mut body, &check_name(&track.bone)?);
+            if curved {
+                body.push(track.interpolation.code());
+            }
             push_u32(&mut body, track.keys.len() as u32);
             for key in &track.keys {
                 body.extend_from_slice(&key.time.to_le_bytes());
@@ -846,7 +1021,7 @@ pub fn encode_clips(clips: &[Clip]) -> Result<Option<Vec<u8>>, String> {
 pub fn decode_clips(body: &[u8]) -> Result<Vec<Clip>, String> {
     let mut cursor = 0;
     let version = read_u32(body, &mut cursor)?;
-    if !(1..=3).contains(&version) {
+    if !(1..=4).contains(&version) {
         return Err(format!("MVAN version {version} is not supported"));
     }
     let count = read_u32(body, &mut cursor)? as usize;
@@ -863,6 +1038,13 @@ pub fn decode_clips(body: &[u8]) -> Result<Vec<Clip>, String> {
         let mut tracks = Vec::with_capacity(tracks_len);
         for _ in 0..tracks_len {
             let bone = read_str(body, &mut cursor)?;
+            let interpolation = if version >= 4 {
+                let code = *body.get(cursor).ok_or("MVAN chunk is truncated")?;
+                cursor += 1;
+                Interpolation::from_code(code)?
+            } else {
+                Interpolation::Linear
+            };
             let keys_len = read_u32(body, &mut cursor)? as usize;
             if keys_len > 10_000 {
                 return Err(format!("clip `{name}` bone `{bone}` has too many keys"));
@@ -871,7 +1053,7 @@ pub fn decode_clips(body: &[u8]) -> Result<Vec<Clip>, String> {
             for _ in 0..keys_len {
                 let time = read_f32(body, &mut cursor)?;
                 let mut flags = 0b11;
-                if version == 3 {
+                if version >= 3 {
                     flags = *body.get(cursor).ok_or("MVAN chunk is truncated")?;
                     cursor += 1;
                 }
@@ -901,7 +1083,11 @@ pub fn decode_clips(body: &[u8]) -> Result<Vec<Clip>, String> {
                     scale,
                 });
             }
-            tracks.push(BoneTrack { bone, keys });
+            tracks.push(BoneTrack {
+                bone,
+                keys,
+                interpolation,
+            });
         }
         clips.push(Clip { name, tracks });
     }

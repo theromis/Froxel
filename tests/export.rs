@@ -1304,3 +1304,93 @@ fn indexed_junction_split_matches_the_plane_scan() {
         assert_eq!(fast, slow);
     }
 }
+
+/// The floats of accessor `index` of a glb.
+fn accessor_floats(bytes: &[u8], json: &serde_json::Value, index: usize) -> Vec<f32> {
+    let accessor = &json["accessors"][index];
+    let view = &json["bufferViews"][accessor["bufferView"].as_u64().unwrap() as usize];
+    let json_len = u32::from_le_bytes(bytes[12..16].try_into().unwrap()) as usize;
+    let bin = &bytes[20 + json_len + 8..];
+    let start = view["byteOffset"].as_u64().unwrap() as usize;
+    let len = view["byteLength"].as_u64().unwrap() as usize;
+    bin[start..start + len]
+        .chunks(4)
+        .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+        .collect()
+}
+
+#[test]
+fn a_smooth_track_exports_a_cubic_spline_the_preview_matches() {
+    use crate::rig::{sample_track, Interpolation};
+    let mut session = named_rig();
+    let key = |time: f32, angle: f32| crate::rig::ClipKey {
+        time,
+        rotation: Some(glam::Quat::from_rotation_x(angle).to_array()),
+        translation: None,
+        scale: [1.0, 1.0 + angle, 1.0],
+    };
+    session.add_clip("nod").unwrap();
+    session
+        .set_clip_keys(
+            "nod",
+            "jaw",
+            vec![key(0.0, 0.0), key(0.4, 0.6), key(1.0, 0.1)],
+        )
+        .unwrap();
+    session
+        .set_clip_interpolation("nod", Interpolation::Smooth, None)
+        .unwrap();
+    let bytes = super::encode(&session, &split_export()).unwrap();
+    let json = glb_json(&bytes);
+    let animation = &json["animations"][0];
+    let channel = animation["channels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|channel| channel["target"]["path"] == "scale")
+        .unwrap();
+    let sampler = &animation["samplers"][channel["sampler"].as_u64().unwrap() as usize];
+    assert_eq!(sampler["interpolation"], "CUBICSPLINE");
+    let output = sampler["output"].as_u64().unwrap() as usize;
+    assert_eq!(
+        json["accessors"][output]["count"], 9,
+        "in-tangent, value, out-tangent per key"
+    );
+    let times = accessor_floats(&bytes, &json, sampler["input"].as_u64().unwrap() as usize);
+    let out = accessor_floats(&bytes, &json, output);
+    // Evaluate glTF's cubic spline at 0.25 s, as an engine does, and compare
+    // with the preview's sample (glTF scale is (x, z, y) of Froxel's).
+    let (k, t) = (0, 0.25f32);
+    let span = times[k + 1] - times[k];
+    let s = (t - times[k]) / span;
+    let element = |i: usize, part: usize| -> [f32; 3] {
+        let at = (i * 3 + part) * 3;
+        [out[at], out[at + 1], out[at + 2]]
+    };
+    let engine = crate::rig::hermite(
+        element(k, 1),
+        element(k, 2),
+        element(k + 1, 1),
+        element(k + 1, 0),
+        span,
+        s,
+    );
+    let track = &session.clips[0].tracks[0];
+    let (_, preview) = sample_track(track, t, [0.0, 0.0, 0.0, 1.0]).unwrap();
+    let preview = crate::rig::gltf_scale(preview);
+    for i in 0..3 {
+        assert!(
+            (engine[i] - preview[i]).abs() < 1e-5,
+            "{engine:?} vs {preview:?}"
+        );
+    }
+    // A step track exports STEP.
+    session
+        .set_clip_interpolation("nod", Interpolation::Step, Some("jaw"))
+        .unwrap();
+    let json = glb_json(&super::encode(&session, &split_export()).unwrap());
+    assert_eq!(
+        json["animations"][0]["samplers"][0]["interpolation"],
+        "STEP"
+    );
+}

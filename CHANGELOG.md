@@ -11,6 +11,11 @@
 - Clip key editing: click a key mark on the timeline to pick it, drag it to
   another time, or Delete key; MCP and Rhai `move_clip_key` and
   `remove_clip_key`, each one undo step.
+- Clip interpolation: each bone of a clip moves Linear, Step, or Smooth (a
+  curve through its keys that eases in and out of the ends), chosen on its
+  row in the Clips section or with MCP and Rhai `set_clip_interpolation`;
+  the glTF export writes `LINEAR`, `STEP`, and `CUBICSPLINE` samplers that
+  play as the viewport shows. `MVAN` version 4 stores it.
 - View > Frame Selected (**.**) and Frame All (**Home**, Fn+← on a Mac
   laptop) aim the camera at the selection or at every shown object and keep
   the angle; a double click on an Objects row frames that object; MCP

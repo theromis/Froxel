@@ -129,45 +129,24 @@ pub fn clip_length(clip: &Clip) -> f32 {
         .fold(0.0, f32::max)
 }
 
-/// A clip's pose at `time`: each track's keys interpolated (rotation by
-/// slerp, scale linearly), held before the first key and after the last,
-/// and turned into the preview pose's local turn on top of the bind
-/// rotation and rest. Translation keys are not drawn: the preview pose
-/// turns and scales bones about their joints only.
+/// A clip's pose at `time`: each track sampled as its interpolation has it
+/// (`rig::sample_track`, the same curve the glTF export writes), held
+/// before the first key and after the last, and turned into the preview
+/// pose's local turn on top of the bind rotation and rest. Translation keys
+/// are not drawn: the preview pose turns and scales bones about their
+/// joints only.
 pub fn clip_pose(skeleton: &Skeleton, clip: &Clip, time: f32) -> Pose {
     let mut pose = Pose::new();
     for track in &clip.tracks {
         let Some(bone) = skeleton.bones.iter().find(|b| b.name == track.bone) else {
             continue;
         };
-        let (Some(first), Some(last)) = (track.keys.first(), track.keys.last()) else {
+        let Some((rotation, scale)) = crate::rig::sample_track(track, time, bone.rotation) else {
             continue;
         };
         let bind = Quat::from_array(bone.rotation);
-        let rotation_of = |key: &crate::rig::ClipKey| {
-            key.rotation
-                .map(Quat::from_array)
-                .unwrap_or(bind)
-                .normalize()
-        };
-        let (rotation, scale) = if time <= first.time {
-            (rotation_of(first), first.scale)
-        } else if time >= last.time {
-            (rotation_of(last), last.scale)
-        } else {
-            let next = track.keys.iter().position(|k| k.time > time).unwrap_or(0);
-            let (a, b) = (&track.keys[next - 1], &track.keys[next]);
-            let t = (time - a.time) / (b.time - a.time);
-            let (ra, rb) = (rotation_of(a), rotation_of(b));
-            // The short way round.
-            let rb = if ra.dot(rb) < 0.0 { -rb } else { rb };
-            (
-                ra.slerp(rb, t),
-                [0, 1, 2].map(|i| a.scale[i] + (b.scale[i] - a.scale[i]) * t),
-            )
-        };
         let base = bind * Quat::from_array(bone.rest);
-        let turn = (base.inverse() * rotation).normalize();
+        let turn = (base.inverse() * Quat::from_array(rotation)).normalize();
         pose.insert(
             bone.name.clone(),
             BonePose {

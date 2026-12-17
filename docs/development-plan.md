@@ -197,7 +197,11 @@ layout, not a player controller or animated collisions.
   - Key editing (2026-12-17): pick a key mark, drag it to another time, or
     Delete key; MCP and Rhai `move_clip_key` and `remove_clip_key`. Tests:
     `tests/timeline.rs` (4 more) and the timeline drag in
-    `tests/panels.rs`. Open: interpolation curves, onion skinning.
+    `tests/panels.rs`.
+  - Interpolation curves (2026-12-17): Linear, Step, and Smooth per bone
+    track, one sampler (`rig::sample_track`) for the preview and sprite
+    sheets, and glTF `STEP` and `CUBICSPLINE` with the same tangents; MCP and
+    Rhai `set_clip_interpolation`; `MVAN` version 4. Open: onion skinning.
 - [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and

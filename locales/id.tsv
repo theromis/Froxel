@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Cara peta kedalaman dibaca. Hull menempatkan piksel terdekat tiap baris gambar di tempat siluet terdekat pada baris itu; Kotak membentangkan peta di atas kotak, untuk relief. Balik: hitam berarti dekat. Belakang: cerminkan permukaan untuk sisi jauh, bila tampilan seberang tidak punya peta. Toleransi: sel di depan permukaan yang tetap ada.
 	How the palettes are laid out along and around the tube	Cara palet ditata sepanjang dan mengelilingi tabung
 	How the slots lay out along the strand	Cara slot ditata sepanjang untai
+	How this bone moves between its keys	Cara tulang ini bergerak di antara kuncinya
 	Hull	Hull
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Abaikan detail yang tipis di dua sumbu, seperti sulur dan tali: sel membutuhkan persegi penuh selebar ini di bidang sumbu. Dek atau dinding yang tipis di satu sumbu tetap ada. 1 mempertahankan semuanya.
 	Image	Gambar

@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Hvordan dybdekortene læses. Hylster placerer hver billedrækkes nærmeste pixel, hvor silhuetterne er nærmest i den række; Boks spreder kortet over boksen, til et relief. Invertér: sort er nær. Bagside: spejl overfladen til den fjerne side, når den modsatte visning ikke har noget kort. Tolerance: celler foran overfladen, der bliver.
 	How the palettes are laid out along and around the tube	Hvordan paletterne lægges ud langs og rundt om røret
 	How the slots lay out along the strand	Hvordan pladserne lægges ud langs strengen
+	How this bone moves between its keys	Hvordan denne knogle bevæger sig mellem sine nøgler
 	Hull	Hylster
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorér detaljer, der er tynde på to akser, som slyngplanter og reb: en celle behøver et helt kvadrat så bredt i et akseplan. Et dæk eller en væg, der er tynd på én akse, bliver. 1 beholder alt.
 	Image	Billede

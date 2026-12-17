@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Miten syvyyskartat luetaan. Kuori sijoittaa kunkin kuvarivin lähimmän pikselin kohtaan, jossa siluetit ovat lähimpänä tällä rivillä; Laatikko levittää kartan laatikon yli kohokuviota varten. Käännä: musta on lähellä. Takaa: peilaa pinta kaukaiselle puolelle, kun vastakkaisella näkymällä ei ole karttaa. Toleranssi: pinnan edessä säilyvät solut.
 	How the palettes are laid out along and around the tube	Miten paletit asetellaan putken pituudelle ja ympäri
 	How the slots lay out along the strand	Miten paikat asetellaan säiettä pitkin
+	How this bone moves between its keys	Miten tämä luu liikkuu avaintensa välillä
 	Hull	Kuori
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ohita kahdella akselilla ohuet yksityiskohdat, kuten köynnökset ja köydet: solu tarvitsee täyden näin leveän neliön akselitasossa. Yhdellä akselilla ohut kansi tai seinä säilyy. 1 pitää kaiken.
 	Image	Kuva

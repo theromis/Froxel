@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Як читаються карти глибини. Оболонка ставить найближчий піксель кожного ряду зображення туди, де найближчі силуети в цьому ряду; Коробка розтягує карту коробкою, для рельєфу. Інвертувати: чорне близько. Ззаду: віддзеркалити поверхню для дальнього боку, якщо протилежний вид не має карти. Допуск: комірки перед поверхнею, що лишаються.
 	How the palettes are laid out along and around the tube	Як палітри розкладаються вздовж і навколо труби
 	How the slots lay out along the strand	Як слоти розкладаються вздовж пасма
+	How this bone moves between its keys	Як ця кістка рухається між своїми ключами
 	Hull	Оболонка
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ігнорувати деталі, тонкі по двох осях, наприклад ліани й мотузки: комірці потрібен повний квадрат такої ширини в площині осей. Палуба чи стіна, тонкі по одній осі, лишаються. 1 зберігає все.
 	Image	Зображення

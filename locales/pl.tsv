@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Jak czytane są mapy głębi. Otoczka umieszcza najbliższy piksel każdego wiersza obrazu tam, gdzie sylwetki są najbliżej w tym wierszu; Pudełko rozciąga mapę na pudełko, dla reliefu. Odwróć: czarny jest blisko. Tył: odbij powierzchnię na drugą stronę, gdy przeciwny widok nie ma mapy. Tolerancja: komórki przed powierzchnią, które zostają.
 	How the palettes are laid out along and around the tube	Jak palety są rozłożone wzdłuż i wokół rury
 	How the slots lay out along the strand	Jak sloty układają się wzdłuż pasma
+	How this bone moves between its keys	Jak ta kość porusza się między swoimi kluczami
 	Hull	Otoczka
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignoruj detale cienkie w dwóch osiach, jak pnącza i liny: komórka potrzebuje pełnego kwadratu o tej szerokości w płaszczyźnie osi. Pokład lub ściana cienka w jednej osi zostaje. 1 zachowuje wszystko.
 	Image	Obraz

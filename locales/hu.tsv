@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	A mélységtérképek olvasása. A Burok minden képsor legközelebbi pixelét oda helyezi, ahol a sziluettek abban a sorban a legközelebb vannak; a Doboz a dobozra teríti a térképet, domborműhöz. Invertálás: a fekete a közeli. Hátsó: a felület tükrözése a túloldalra, ha a szemközti nézetnek nincs térképe. Tűrés: a felület előtti cellák, amelyek megmaradnak.
 	How the palettes are laid out along and around the tube	Hogyan rendeződnek a paletták a cső mentén és körül
 	How the slots lay out along the strand	Hogyan rendeződnek a helyek a szál mentén
+	How this bone moves between its keys	Hogyan mozog ez a csont a kulcsai között
 	Hull	Burok
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Két tengelyen vékony részletek, például indák és kötelek figyelmen kívül hagyása: egy cellának ilyen széles teljes négyzet kell egy tengelysíkban. Az egy tengelyen vékony fedélzet vagy fal megmarad. 1 mindent megtart.
 	Image	Kép

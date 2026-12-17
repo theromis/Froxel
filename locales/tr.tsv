@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Derinlik haritalarının nasıl okunduğu. Zarf, her görüntü satırının en yakın pikselini siluetlerin o satırda en yakın olduğu yere koyar; Kutu, haritayı bir kabartma için kutuya yayar. Ters çevir: siyah yakındır. Arka: karşı görünümün haritası yoksa yüzeyi uzak taraf için yansıtır. Tolerans: yüzeyin önünde kalan hücreler.
 	How the palettes are laid out along and around the tube	Paletlerin tüp boyunca ve çevresinde nasıl dizildiği
 	How the slots lay out along the strand	Yuvaların tel boyunca nasıl dizildiği
+	How this bone moves between its keys	Bu kemiğin anahtarları arasında nasıl hareket ettiği
 	Hull	Zarf
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Sarmaşık ve halat gibi iki eksende ince ayrıntıları yok sayar: bir hücre, bir eksen düzleminde bu genişlikte tam bir kare gerektirir. Tek eksende ince bir güverte veya duvar kalır. 1 her şeyi korur.
 	Image	Görüntü

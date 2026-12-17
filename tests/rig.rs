@@ -101,6 +101,7 @@ fn clips_round_trip_through_the_mvan_body() {
     let clip = Clip {
         name: "wave".into(),
         tracks: vec![BoneTrack {
+            interpolation: Default::default(),
             bone: "root".into(),
             keys: vec![
                 ClipKey {

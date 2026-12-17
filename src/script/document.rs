@@ -165,6 +165,12 @@ pub(super) const BINDINGS: &[Binding] = &[
         "remove_clip_key",
         &[Str("name"), Number("time")],
     ),
+    // set_clip_interpolation("walk", "smooth") or with #{bone: "arm"}.
+    Binding::new(
+        "set_clip_interpolation",
+        "set_clip_interpolation",
+        &[Str("name"), Str("interpolation")],
+    ),
     // set_palette(#{index, color}) is the tool's arguments as one map;
     // set_palette([...]) its entries.
     Binding::new("set_palette", "set_palette", &[]).with_options_only(),

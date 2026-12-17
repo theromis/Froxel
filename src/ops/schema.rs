@@ -1270,7 +1270,7 @@ fn build() -> Vec<Value> {
             "pose": {"type": "object", "description": "Bone name to a quaternion [x, y, z, w] or {rotation, scale}; scale is local per axis, 0 to 16, inherited by children. Replaces the preview.", "additionalProperties": {"anyOf": [{"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, {"type": "object", "properties": {"rotation": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "scale": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}, "additionalProperties": false}]}}
         }), &["pose"]),
         define("clear_pose", "Remove the preview pose. The bind pose stays. One undo step.", json!({}), &[]),
-        define("pose_at_clip", "Pose the preview as a clip has it at a time, as the timeline's playhead does in the Clips section: each bone's keys interpolated (rotation by slerp, scale linearly), held before the first key and after the last. Selects the clip and moves the playhead there. Translation keys are not drawn. One undo step, as set_pose is. Replies with the clip, the time shown, the clip's length, and how many bones it posed.", json!({
+        define("pose_at_clip", "Pose the preview as a clip has it at a time, as the timeline's playhead does in the Clips section: each bone's keys interpolated as its track says (set_clip_interpolation: linear, step, or smooth), held before the first key and after the last. Selects the clip and moves the playhead there. Translation keys are not drawn. One undo step, as set_pose is. Replies with the clip, the time shown, the clip's length, and how many bones it posed.", json!({
             "name": str_prop("Clip name"),
             "time": with_default(num_prop("Seconds from the clip's start. Defaults to 0."), json!(0)),
             "loop": with_default(bool_prop("Wrap time into the clip's length, as Loop does, so a time past the end shows the start again; off holds the last pose. Defaults to false."), json!(false))
@@ -1295,6 +1295,11 @@ fn build() -> Vec<Value> {
             "time": num_prop("Seconds of the keys to remove (within 0.0001)."),
             "bone": str_prop("Remove only this bone's key. Omit for every bone's.")
         }), &["name", "time"]),
+        define("set_clip_interpolation", "How a clip's bones move between their keys, as the bone rows of the Clips section choose: linear (rotations slerped, the rest straight), step (each key held until the next), or smooth (a curve through the keys that eases in and out of the first and last, glTF CUBICSPLINE). The preview, pose_at_clip, sprite sheets, and the glTF export sample it alike. Every bone's track, or one bone's. One undo step. Replies with the clip, the interpolation, and how many tracks changed.", json!({
+            "name": str_prop("Clip name"),
+            "interpolation": {"type": "string", "enum": ["linear", "step", "smooth"], "description": "linear, step, or smooth."},
+            "bone": str_prop("Only this bone's track. Omit for every bone's.")
+        }), &["name", "interpolation"]),
         define("remove_clip", "Remove a clip. One undo step.", json!({
             "name": str_prop("Clip name")
         }), &["name"]),

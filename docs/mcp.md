@@ -435,6 +435,7 @@ tracer. A file with no scene graph still loads its first model.
 | `clear_pose` | — | Remove the preview pose. One undo step |
 | `move_clip_key` | `name`, `time`, `to`, optional `bone` | Move a clip's keys at `time` (every bone's, or `bone`'s) to `to`, as dragging a key mark on the Clips timeline does; refused where that bone already has a key at `to`. One undo step. Replies with `keys` moved |
 | `remove_clip_key` | `name`, `time`, optional `bone` | Remove a clip's keys at `time` (every bone's, or `bone`'s), as Delete key does; a bone left with no key leaves the clip. One undo step. Replies with `keys` removed |
+| `set_clip_interpolation` | `name`, `interpolation`, optional `bone` | How a clip's bones (or `bone`) move between keys: `linear` (default; rotations slerped, the rest straight), `step` (each key held until the next), or `smooth` (a curve through the keys, flat at the first and last). The preview, `pose_at_clip`, sprite sheets, and the glTF export (`LINEAR`, `STEP`, `CUBICSPLINE`) sample it alike. One undo step. `list_clips` shows each bone's |
 | `pose_at_clip` | `name`, optional `time`, `loop` | Pose the preview as clip `name` has it at `time` seconds (default 0), as the Clips timeline's playhead does: keys interpolated, held before the first and after the last; `loop` wraps the time into the clip's length. Selects the clip. One undo step. Replies with `name`, `time` shown, `length`, and `bones` posed |
 | `add_clip` | `name` | Empty named clip. One undo step. Saved in the `.vox` `MVAN` chunk |
 | `set_clip_keys` | `name`, `bone`, `keys` | Replace one bone's keys. Each key is `time`, optional `rotation`, `translation`, `scale`. One undo step |
@@ -2416,8 +2417,8 @@ one as `null`. `scale` is local
 (default `[1, 1, 1]`). A rest key that should match the bind pose sets neither. `list_clips` returns the clips.
 `remove_clip` deletes one. Each of these is one undo step.
 `pose_at_clip` poses the preview as a clip has it at a time, the pose the
-Clips timeline shows under its playhead: rotation keys slerped, scale
-linear, the first key held before it and the last after it (translation
+Clips timeline shows under its playhead: each bone's keys interpolated as
+`set_clip_interpolation` says (linear by default), the first key held before it and the last after it (translation
 keys are not drawn). `loop: true` wraps the time into `0..length`, so 1.25 s
 of a 1 s clip shows 0.25 s; without it the time holds at the ends. It is one
 undo step and selects the clip. In the window, the timeline under the clip's
@@ -2427,9 +2428,21 @@ there). The playhead and playback change the preview without undo steps. A click
 on a key mark picks that time (Delete key then removes it from every bone,
 MCP `remove_clip_key`), and dragging a mark moves those keys to where it is
 released, on a hundredth of a second (MCP `move_clip_key`); a key cannot
-land on another key of its bone. Times match within 0.0001 s. Save writes
+land on another key of its bone. Times match within 0.0001 s.
+
+`set_clip_interpolation` sets how a bone moves between its keys, the
+choice at the start of each bone row in the Clips section: `linear`
+(rotations slerped, scale and translation straight), `step` (each key held
+until the next), or `smooth`, a cubic curve through the keys whose slope at
+a key is the difference of its neighbours over their time apart and is flat
+at the first and last key, so the clip eases in and out of its ends. The
+export writes it as glTF `CUBICSPLINE` with those slopes as the in- and
+out-tangents, so an engine plays the curve the viewport shows; rotations
+are written each on the side of the one before. `list_clips` gives each
+bone's `interpolation`. Save writes
 them in an `MVAN` chunk (version 3: a flag byte per key says whether it
-has a rotation and a translation; version 2 files, with a translation flag
+has a rotation and a translation; version 4, written only when a track is
+not linear, adds a byte per track for its interpolation; version 2 files, with a translation flag
 only, and version 1 files, with both always set, still load) next to `MVRG`. MagicaVoxel skips the chunk.
 
 `add_bone` requires `name` and a world `pivot` `[x, y, z]`. The components
@@ -3611,6 +3624,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `set_pose`, `clear_pose` | Pose section |
 | `pose_at_clip` | Clips section: the timeline's playhead (click or drag), Time, Play, Loop |
 | `move_clip_key`, `remove_clip_key` | Clips section: drag a key mark on the timeline; pick one and Delete key |
+| `set_clip_interpolation` | Clips section: the Linear, Step, Smooth choice on each bone row |
 | `add_clip`, `set_clip_keys`, `list_clips`, `remove_clip` | Clips section: Add, Key pose at a time, Delete |
 | `undo`, `redo` | Edit menu |
 | `render` | Render mode and Save render; the Render panel's Path tracer (Samples, Adaptive, Noise threshold, Min samples), Sky, and Sun sliders are its arguments, labelled and ranged from its schema |

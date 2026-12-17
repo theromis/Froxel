@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Jak se čtou hloubkové mapy. Obálka umístí nejbližší pixel každého řádku obrázku tam, kde jsou siluety v tom řádku nejblíž; Kvádr roztáhne mapu přes kvádr, pro reliéf. Invertovat: černá je blízko. Zezadu: zrcadlit povrch na odvrácenou stranu, když protější pohled nemá mapu. Tolerance: buňky před povrchem, které zůstanou.
 	How the palettes are laid out along and around the tube	Jak jsou palety rozloženy podél a kolem trubky
 	How the slots lay out along the strand	Jak se sloty rozkládají podél pramene
+	How this bone moves between its keys	Jak se tato kost pohybuje mezi svými klíči
 	Hull	Obálka
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorovat detaily tenké ve dvou osách, jako liány a lana: buňka potřebuje plný čtverec této šířky v rovině osy. Paluba nebo stěna tenká v jedné ose zůstane. 1 ponechá vše.
 	Image	Obrázek

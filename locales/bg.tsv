@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Как се четат картите на дълбочината. Обвивка поставя най-близкия пиксел на всеки ред от изображението там, където силуетите са най-близо в този ред; Кутия разпъва картата върху кутията, за релеф. Обръщане: черното е близо. Отзад: огледална повърхност за далечната страна, когато срещуположният изглед няма карта. Допуск: клетки пред повърхността, които остават.
 	How the palettes are laid out along and around the tube	Как палитрите са разположени по дължината и около тръбата
 	How the slots lay out along the strand	Как слотовете се разполагат по нишката
+	How this bone moves between its keys	Как се движи тази кост между ключовете си
 	Hull	Обвивка
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Пренебрегва детайли, тънки по две оси, като лиани и въже: клетката се нуждае от пълен квадрат с тази ширина в равнина на оста. Палуба или стена, тънка по една ос, остава. 1 запазва всичко.
 	Image	Изображение

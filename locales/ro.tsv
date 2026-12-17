@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Cum sunt citite hărțile de adâncime. Înveliș plasează cel mai apropiat pixel al fiecărui rând de imagine acolo unde siluetele sunt cele mai apropiate în acel rând; Cutie întinde harta peste cutie, pentru un relief. Inversare: negrul este aproape. Spate: oglindește suprafața pentru partea opusă, când vederea opusă nu are hartă. Toleranță: celulele din fața suprafeței care rămân.
 	How the palettes are laid out along and around the tube	Cum sunt dispuse paletele de-a lungul și în jurul tubului
 	How the slots lay out along the strand	Cum sunt dispuse sloturile de-a lungul firului
+	How this bone moves between its keys	Cum se mișcă acest os între cheile sale
 	Hull	Înveliș
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignoră detaliile subțiri pe două axe, precum vița și frânghia: o celulă are nevoie de un pătrat complet de această lățime într-un plan de axă. O punte sau un perete subțire pe o singură axă rămâne. 1 păstrează totul.
 	Image	Imagine

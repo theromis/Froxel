@@ -277,3 +277,91 @@ fn mcp_moves_and_removes_clip_keys() {
     .unwrap_err();
     assert!(err.contains("unknown bone"), "{err}");
 }
+
+#[test]
+fn step_holds_each_key_and_smooth_eases_through_them() {
+    use crate::rig::Interpolation;
+    let mut doc = waving();
+    doc.set_clip_interpolation("wave", Interpolation::Step, None)
+        .unwrap();
+    doc.show_clip_time(0.49);
+    assert!(arm_degrees(&doc).abs() < 0.1, "held at the first key");
+    doc.show_clip_time(0.5);
+    assert!((arm_degrees(&doc) - 90.0).abs() < 0.1);
+    doc.set_clip_interpolation("wave", Interpolation::Smooth, Some("arm"))
+        .unwrap();
+    // Through every key.
+    for (time, want) in [(0.0, 0.0), (0.5, 90.0), (1.0, 0.0)] {
+        doc.show_clip_time(time);
+        assert!(
+            (arm_degrees(&doc) - want).abs() < 0.1,
+            "{time}: {}",
+            arm_degrees(&doc)
+        );
+    }
+    // Flat at the ends: early on it has turned less than a linear track.
+    doc.show_clip_time(0.05);
+    let smooth = arm_degrees(&doc);
+    doc.set_clip_interpolation("wave", Interpolation::Linear, None)
+        .unwrap();
+    doc.show_clip_time(0.05);
+    let linear = arm_degrees(&doc);
+    assert!(
+        smooth > 0.0 && smooth < linear,
+        "smooth {smooth}, linear {linear}"
+    );
+}
+
+#[test]
+fn interpolation_is_one_undo_step_and_listed() {
+    let mut doc = waving();
+    let steps = doc.undo_mark();
+    let reply = apply(
+        &mut doc,
+        "clip.interpolation",
+        &json!({"name": "wave", "interpolation": "smooth"}),
+    )
+    .unwrap();
+    assert_eq!(reply["tracks"], 1);
+    assert_eq!(doc.undo_mark(), steps + 1);
+    let listed = apply(&mut doc, "clip.list", &json!({})).unwrap();
+    assert_eq!(listed["clips"][0]["bones"][0]["interpolation"], "smooth");
+    // The same again changes nothing and adds no step.
+    let reply = apply(
+        &mut doc,
+        "clip.interpolation",
+        &json!({"name": "wave", "interpolation": "smooth"}),
+    )
+    .unwrap();
+    assert_eq!(reply["tracks"], 0);
+    assert_eq!(doc.undo_mark(), steps + 1);
+    doc.undo();
+    assert_eq!(
+        doc.clips[0].tracks[0].interpolation,
+        crate::rig::Interpolation::Linear
+    );
+    let err = apply(
+        &mut doc,
+        "clip.interpolation",
+        &json!({"name": "wave", "interpolation": "bezier"}),
+    )
+    .unwrap_err();
+    assert!(err.contains("bezier") || err.contains("linear"), "{err}");
+}
+
+#[test]
+fn a_curved_track_saves_as_mvan_version_4_and_a_linear_one_stays_version_3() {
+    use crate::rig::{decode_clips, encode_clips, Interpolation};
+    let mut doc = waving();
+    let linear = encode_clips(&doc.clips).unwrap().unwrap();
+    assert_eq!(u32::from_le_bytes(linear[..4].try_into().unwrap()), 3);
+    doc.set_clip_interpolation("wave", Interpolation::Smooth, None)
+        .unwrap();
+    let curved = encode_clips(&doc.clips).unwrap().unwrap();
+    assert_eq!(u32::from_le_bytes(curved[..4].try_into().unwrap()), 4);
+    assert_eq!(decode_clips(&curved).unwrap(), doc.clips);
+    assert_eq!(
+        decode_clips(&linear).unwrap()[0].tracks[0].interpolation,
+        Interpolation::Linear
+    );
+}

@@ -726,6 +726,15 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
             let keys = session.move_clip_key(&name, time, to, bone.as_deref())?;
             Ok(json!({"name": name, "time": time, "to": to, "keys": keys}))
         }
+        "clip.interpolation" => {
+            let name = req_str(&params, "name")?;
+            let kind = req_str(&params, "interpolation")?;
+            let interpolation = crate::rig::Interpolation::from_name(&kind)
+                .ok_or("interpolation must be linear, step, or smooth")?;
+            let bone = opt_str(&params, "bone")?;
+            let tracks = session.set_clip_interpolation(&name, interpolation, bone.as_deref())?;
+            Ok(json!({"name": name, "interpolation": kind, "tracks": tracks}))
+        }
         "clip.remove_key" => {
             let name = req_str(&params, "name")?;
             let time = opt_f64(&params, "time")?.ok_or("time is required")? as f32;
@@ -1240,6 +1249,7 @@ pub(crate) fn clips_json(session: &Session) -> Value {
             "name": clip.name,
             "bones": clip.tracks.iter().map(|track| json!({
                 "bone": track.bone,
+                "interpolation": track.interpolation.name(),
                 "keys": track.keys.iter().map(|key| json!({
                     "time": key.time,
                     "rotation": key.rotation,

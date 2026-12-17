@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Como os mapas de profundidade são lidos. Envoltório coloca o pixel mais próximo de cada linha da imagem onde as silhuetas estão mais próximas nessa linha; Caixa espalha o mapa sobre a caixa, para um relevo. Inverter: preto é perto. Trás: espelha a superfície para o lado oposto, quando a vista oposta não tem mapa. Tolerância: células à frente da superfície que ficam.
 	How the palettes are laid out along and around the tube	Como as paletas se distribuem ao longo e ao redor do tubo
 	How the slots lay out along the strand	Como os slots se distribuem ao longo do fio
+	How this bone moves between its keys	Como este osso se move entre suas chaves
 	Hull	Envoltório
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorar detalhes finos em dois eixos, como trepadeiras e cordas: uma célula precisa de um quadrado completo desta largura em um plano de eixos. Um deque ou uma parede fina em um eixo permanece. 1 mantém tudo.
 	Image	Imagem

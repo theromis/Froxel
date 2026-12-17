@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Πώς διαβάζονται οι χάρτες βάθους. Το Περίβλημα τοποθετεί το πλησιέστερο pixel κάθε γραμμής της εικόνας εκεί όπου οι σιλουέτες είναι πλησιέστερες σε αυτή τη γραμμή· το Κουτί απλώνει τον χάρτη στο κουτί, για ανάγλυφο. Αντιστροφή: το μαύρο είναι κοντά. Πίσω: κατοπτρίζει την επιφάνεια για την απέναντι πλευρά, όταν η αντίθετη όψη δεν έχει χάρτη. Ανοχή: κελιά μπροστά από την επιφάνεια που μένουν.
 	How the palettes are laid out along and around the tube	Πώς διατάσσονται οι παλέτες κατά μήκος και γύρω από τον σωλήνα
 	How the slots lay out along the strand	Πώς διατάσσονται οι θέσεις κατά μήκος του νήματος
+	How this bone moves between its keys	Πώς κινείται αυτό το οστό ανάμεσα στα κλειδιά του
 	Hull	Περίβλημα
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Αγνοεί λεπτομέρειες λεπτές σε δύο άξονες, όπως αναρριχητικά και σχοινί: ένα κελί χρειάζεται πλήρες τετράγωνο αυτού του πλάτους σε επίπεδο άξονα. Ένα κατάστρωμα ή τοίχος λεπτός σε έναν άξονα μένει. 1 κρατά τα πάντα.
 	Image	Εικόνα

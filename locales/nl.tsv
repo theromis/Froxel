@@ -639,6 +639,7 @@
 	How the depth maps are read. Hull places each image row's nearest pixel where the silhouettes are nearest in that row; Box spreads the map over the box, for a relief. Invert: black is near. Back: mirror the surface for the far side, when the opposite view has no map. Tolerance: cells in front of the surface that stay.	Hoe de dieptekaarten worden gelezen. Omhulling plaatst de dichtste pixel van elke beeldrij waar de silhouetten in die rij het dichtst zijn; Box spreidt de kaart over de box, voor een reliëf. Omkeren: zwart is dichtbij. Achter: het oppervlak spiegelen voor de achterkant, als het tegenoverliggende aanzicht geen kaart heeft. Tolerantie: cellen vóór het oppervlak die blijven.
 	How the palettes are laid out along and around the tube	Hoe de paletten langs en rond de buis worden verdeeld
 	How the slots lay out along the strand	Hoe de slots langs de streng worden verdeeld
+	How this bone moves between its keys	Hoe dit bot tussen zijn sleutels beweegt
 	Hull	Omhulling
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Details negeren die op twee assen dun zijn, zoals ranken en touw: een cel heeft een vol vierkant van deze breedte in een asvlak nodig. Een dek of muur die op één as dun is, blijft. 1 houdt alles.
 	Image	Beeld
