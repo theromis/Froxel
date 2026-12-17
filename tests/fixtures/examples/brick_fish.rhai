@@ -1,7 +1,7 @@
 // A fish body built from irregular bricks: the cells give the shape, and
 // the skin covers it with bricks of uneven length in staggered rows along
 // the body, each with its own relief and the colour of the cells under it,
-// so it reads like the Frog World concepts instead of grid steps. The
+// so it reads like the reference illustrations instead of grid steps. The
 // fins are thin, so they keep their cells; the eyes are a bare slot.
 // A rerun reshapes the skin with the body.
 //

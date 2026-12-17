@@ -4,7 +4,7 @@ Research from 2026-11-13: can an image-to-3D model turn a multi-view sheet
 into a voxel model better than `carve_from_views`, and is it worth putting
 into Froxel?
 
-**Outcome: no.** For frog-world's small hard-surface assets (about 30 cells
+**Outcome: no.** For the sample project's small hard-surface assets (about 30 cells
 tall) the existing workflow, a views sheet built into a model with Froxel's
 tools, is cleaner than anything the models produced. A model would need to
 be retrained on clean voxel art, and the training data does not exist at the
@@ -56,7 +56,7 @@ gave a real volume: a round head, the pigtails as separate tufts, arms apart
 from the body. `carve_from_views` made the pigtails a disc through the whole
 depth and the body a box. Here the model clearly won.
 
-**frog-world slide** (`views-slide-v01.png`, row 1, a 15 x 31 x 30 box;
+**sample slide** (`views-slide-v01.png`, row 1, a 15 x 31 x 30 box;
 compared with `assets/voxel/park_playground/park_slide_v01.vox`, 15 x 32 x 31).
 Every variant was painted with `paint_from_views` from the four views.
 
@@ -89,7 +89,7 @@ Clean voxel output needs a model trained on clean voxels:
 | Nothing | — | Assets are needed by the dozen, not the thousand |
 
 Views for training are easy (`model_view` renders them from any `.vox`); the
-models are the bottleneck. frog-world has dozens; community voxel models vary
+models are the bottleneck. The sample project has dozens; community voxel models vary
 in style and licence; voxelized Objaverse is stepped smooth geometry, which is
 what Hunyuan already does. Revisit this if generation becomes a Froxel
 feature for users, or if a large clean voxel corpus with a usable licence

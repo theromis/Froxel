@@ -1,11 +1,15 @@
 # Progress and hand-off
 
-State of the work as of 2026-12-17, for an agent (Codex, Claude Code) that
+State of the work as of 2026-12-17, for a contributor who
 picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
 formatting, release and Git rules apply to every agent. Update this file
 when the state below changes.
 
 ## Where things stand
+
+- The [privacy checks](releasing.md#source-and-binary-privacy) cover tracked
+  content and Rust distribution builds. The four-view measurement test now
+  generates rectangular cells locally and runs on every checkout.
 
 - The viewport now instances repeated chunk geometry. Run
   `cargo test --offline --bin froxel viewport_instances_on_device -- --ignored --nocapture`
@@ -60,7 +64,7 @@ when the state below changes.
 - One heavy build at a time on this machine, across every session and
   agent: run each `cargo build`, `cargo test`, `cargo apk`, iOS bundle,
   Godot export, or long render as
-  `lockf -k /Users/roman/.cache/one-build.lock <command>`.
+  `lockf -k "$HOME/.cache/one-build.lock" <command>`.
 - Push only when the user says so, each time. Commit straight to `main`.
 - Talk to the user in Russian; everything in the repository is English.
 - Never run a plain `cargo clean`: `target/release/froxel` must survive
@@ -73,7 +77,7 @@ when the state below changes.
 Newest first. Each commit message says why; the docs named hold the
 details.
 
-### Modifier sources kept on save (2026-12-15, docs/claude-save-review.md)
+### Modifier sources kept on save (2026-12-15, docs/modifier-save-review.md)
 
 - **Bug (release blocker).** An object whose modifier stack left no voxel
   (one voxel under Bevel 1) was not written: `save_scene` skipped objects
@@ -218,7 +222,7 @@ Things to know before touching `src/state/history.rs`:
 
 ## Phones
 
-Devices attached to this Mac: a moto g6 (`adb` serial `ZY323CWZR4`, armv7,
+Devices attached to this Mac: a moto g6 (armv7,
 Android 9, the slowest target) and an iPhone (`xcrun devicectl list devices`;
 it must be unlocked).
 
@@ -231,8 +235,8 @@ export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/openjdk@17/bin:$PATH" \
   ANDROID_NDK_ROOT=$HOME/Library/Android/sdk/ndk/29.0.14206865 \
   CARGO_APK_RELEASE_KEYSTORE=$PWD/secrets/android/froxel-upload.keystore \
   CARGO_APK_RELEASE_KEYSTORE_PASSWORD="$(cat secrets/android/froxel-upload.keystore.password)"
-CARGO_NET_OFFLINE=true lockf -k /Users/roman/.cache/one-build.lock \
-  cargo apk build --lib --features android-lib --release
+CARGO_NET_OFFLINE=true lockf -k "$HOME/.cache/one-build.lock" \
+  python3 tools/public_build.py apk build --lib --features android-lib --release
 KEYSTORE=$CARGO_APK_RELEASE_KEYSTORE KEYSTORE_PASSWORD=$CARGO_APK_RELEASE_KEYSTORE_PASSWORD \
   packaging/android/apk.sh
 adb install -r target/release/apk/froxel-store.apk
@@ -253,7 +257,7 @@ PATH="$HOME/.cargo/bin:$PATH" \
 CC_armv7_linux_androideabi=$NDK/armv7a-linux-androideabi24-clang \
 AR_armv7_linux_androideabi=$NDK/llvm-ar \
 CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=$NDK/armv7a-linux-androideabi24-clang \
-CARGO_PROFILE_RELEASE_DEBUG=0 lockf -k /Users/roman/.cache/one-build.lock \
+CARGO_PROFILE_RELEASE_DEBUG=0 lockf -k "$HOME/.cache/one-build.lock" \
   cargo test --offline --release --target armv7-linux-androideabi --bin froxel --no-run
 adb push target/armv7-linux-androideabi/release/deps/froxel-<hash> /data/local/tmp/froxel-bench
 adb shell "cd /data/local/tmp && chmod 755 froxel-bench && \
@@ -264,7 +268,7 @@ adb shell rm /data/local/tmp/froxel-bench
 iPhone development build:
 
 ```sh
-TARGET=aarch64-apple-ios PROFILE=release lockf -k /Users/roman/.cache/one-build.lock \
+TARGET=aarch64-apple-ios PROFILE=release lockf -k "$HOME/.cache/one-build.lock" \
   packaging/ios/bundle.sh
 IOS_SIGN_IDENTITY=<identity> IOS_PROFILE=<development .mobileprovision> \
   IOS_DEVICE=<device id> tools/ios_device.sh

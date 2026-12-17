@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Apertur lensa; 0 membuat semuanya fokus.
 	Library	Pustaka
 	Light	Cahaya
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Terangi Simpan pratinjau dan lembar kontak seperti game: matahari, ambien datar, eksposur, latar, dan grade LUT, tanpa bayangan. old_pond adalah wilayah Old Pond dari frog-world; viewport adalah cahaya editor (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Terangi Simpan pratinjau dan lembar kontak seperti game: matahari, ambien datar, eksposur, latar, dan grade LUT, tanpa bayangan. old_pond adalah preset pencahayaan luar ruangan yang hangat; viewport adalah cahaya editor (MCP preview lighting)
 	Light and background	Cahaya dan latar
 	Light given off	Cahaya yang dipancarkan
 	Light preset	Preset cahaya
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Raster cepat berpencahayaan dari viewport, dari sudut kamera ini
 	The first column's yaw; −90 is face-on for a model facing −Y	Yaw kolom pertama; −90 tampak depan untuk model yang menghadap −Y
 	The flow the rows run along	Aliran tempat baris berjalan
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera gameplay: milik frog-world, ortografis, yaw -135, pitch 32, kecuali Preset kamera… atau camera_presets.json pengguna mendefinisikan ulang game; diputar oleh Putaran penempatan (MCP set_view dan preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera gameplay: ortografis, yaw -135, pitch 32, kecuali Preset kamera… atau camera_presets.json pengguna mendefinisikan ulang game; diputar oleh Putaran penempatan (MCP set_view dan preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Persegi panjang gambar dalam piksel: x y width height. Kosong berarti seluruh gambar.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Bingkai terbesar mengisi bingkainya dikurangi padding; mati, piksel per voxel tetap
 	The leaves' slot	Slot daun

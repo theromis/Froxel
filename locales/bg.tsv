@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Апертура на обектива; 0 държи всичко на фокус.
 	Library	Библиотека
 	Light	Светлина
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Осветява Запис на преглед и контактните листове както в игра: слънце, равномерна околна светлина, експозиция, фон и LUT корекция, без сенки. old_pond е регионът Old Pond на frog-world; viewport е светлината на редактора (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Осветява Запис на преглед и контактните листове както в игра: слънце, равномерна околна светлина, експозиция, фон и LUT корекция, без сенки. old_pond е топла настройка за външно осветление; viewport е светлината на редактора (MCP preview lighting)
 	Light and background	Светлина и фон
 	Light given off	Излъчвана светлина
 	Light preset	Пресет на светлината
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Бързият осветен растер на изгледа, от този ъгъл на камерата
 	The first column's yaw; −90 is face-on for a model facing −Y	Посоката на първата колона; −90 е анфас за модел, гледащ към −Y
 	The flow the rows run along	Потокът, по който вървят редовете
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Игровата камера: тази на frog-world, ортографска, yaw -135, pitch 32, освен ако Пресети на камерата… или camera_presets.json на потребителя не предефинира game; завъртяна с Завъртане при поставяне (MCP set_view и preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Игровата камера: ортографска, yaw -135, pitch 32, освен ако Пресети на камерата… или camera_presets.json на потребителя не предефинира game; завъртяна с Завъртане при поставяне (MCP set_view и preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Правоъгълникът на изображението в пиксели: x y width height. Празно е цялото изображение.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Най-големият кадър запълва своя кадър минус отстъпа; изключено — фиксиран брой пиксели на воксел
 	The leaves' slot	Слотът на листата

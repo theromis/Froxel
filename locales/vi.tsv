@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Khẩu độ ống kính; 0 giữ mọi thứ rõ nét.
 	Library	Thư viện
 	Light	Ánh sáng
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Chiếu sáng Lưu xem trước và bảng xem trước như game: mặt trời, môi trường phẳng, phơi sáng, nền và chỉnh màu LUT, không có bóng. old_pond là vùng Old Pond của frog-world; viewport là ánh sáng của trình chỉnh sửa (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Chiếu sáng Lưu xem trước và bảng xem trước như game: mặt trời, môi trường phẳng, phơi sáng, nền và chỉnh màu LUT, không có bóng. old_pond là thiết lập ánh sáng ấm ngoài trời; viewport là ánh sáng của trình chỉnh sửa (MCP preview lighting)
 	Light and background	Ánh sáng và nền
 	Light given off	Ánh sáng phát ra
 	Light preset	Preset ánh sáng
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Raster có chiếu sáng nhanh của khung nhìn, từ góc máy quay này
 	The first column's yaw; −90 is face-on for a model facing −Y	Yaw của cột đầu tiên; −90 là chính diện cho mô hình hướng −Y
 	The flow the rows run along	Hướng dòng mà các hàng chạy theo
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Máy quay gameplay: của frog-world, trực giao, yaw -135, pitch 32, trừ khi Preset máy quay… hoặc camera_presets.json của người dùng định nghĩa lại game; xoay theo Hướng xoay khi đặt (MCP set_view và preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Máy quay gameplay: trực giao, yaw -135, pitch 32, trừ khi Preset máy quay… hoặc camera_presets.json của người dùng định nghĩa lại game; xoay theo Hướng xoay khi đặt (MCP set_view và preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Hình chữ nhật của ảnh tính bằng pixel: x y width height. Để trống là toàn bộ ảnh.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Khung hình lớn nhất lấp đầy khung trừ phần đệm; tắt thì số pixel mỗi voxel cố định
 	The leaves' slot	Ô màu của lá

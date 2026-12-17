@@ -624,7 +624,7 @@ generator grows a tuft with `add_strand` in a loop
 ## Skin
 
 At low resolution a creature's curved body becomes even grid steps, the
-look the Frog World concepts avoid: there the body is irregular bricks of
+look the reference illustrations avoid: there the body is irregular bricks of
 uneven length in staggered rows along it, each standing out differently.
 Sculpt the shape in cells as usual, then give the body object a skin:
 

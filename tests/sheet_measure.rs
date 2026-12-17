@@ -4,9 +4,6 @@ use serde_json::{json, Value};
 
 use crate::state::Session;
 
-const TURTLE: &str =
-    "/Users/roman/work/frog-world/docs/design/characters/ride-creatures/views-v06.png";
-
 fn measure(params: Value) -> Result<Value, String> {
     let mut session = Session::new();
     crate::remote::apply(&mut session, "image.measure_sheet", &params)
@@ -203,18 +200,27 @@ fn other_layouts_and_bad_arguments() {
 }
 
 #[test]
-fn the_turtle_sheet_measures_as_its_hand_crops() {
-    if !std::path::Path::new(TURTLE).exists() {
-        eprintln!("skipped: {TURTLE} is not here");
-        return;
+fn rectangular_pixels_preserve_four_views_and_parts() {
+    // Stretch the same four-view fixture to non-square 13 by 18 pixel cells.
+    let source = sheet(&[10, 28]);
+    let mut scaled = Sheet::new(source.w * 13 / PITCH, source.h * 18 / PITCH);
+    for y in 0..scaled.h {
+        for x in 0..scaled.w {
+            let from = ((y * PITCH / 18 * source.w + x * PITCH / 13) * 4) as usize;
+            let to = ((y * scaled.w + x) * 4) as usize;
+            scaled.rgba[to..to + 4].copy_from_slice(&source.rgba[from..from + 4]);
+        }
     }
-    let reply = measure(json!({"path": TURTLE, "parts": true})).unwrap();
+    let path = scaled.write("rectangular.png");
+    let reply = measure(json!({"path": path, "parts": true})).unwrap();
+    let _ = std::fs::remove_file(path);
     let hand = [
-        ("front", [40, 201, 547, 275]),
-        ("side", [646, 199, 595, 280]),
-        ("top", [40, 637, 537, 575]),
-        ("back", [672, 773, 541, 276]),
+        ("front", [65, 90, 390, 144]),
+        ("side", [553, 90, 507, 144]),
+        ("top", [65, 360, 390, 702]),
+        ("back", [553, 675, 390, 144]),
     ];
+    assert_eq!(reply["views"].as_array().unwrap().len(), hand.len());
     for (view, (name, crop)) in reply["views"].as_array().unwrap().iter().zip(hand) {
         assert_eq!(view["view"], name);
         for (got, want) in view["crop"].as_array().unwrap().iter().zip(crop) {
@@ -233,10 +239,10 @@ fn the_turtle_sheet_measures_as_its_hand_crops() {
     // Four flippers, the head, and the tail.
     assert_eq!(reply["parts"]["count"], 6, "{}", reply["parts"]);
     let checks = reply["checks"].as_array().unwrap();
-    assert!(
-        checks.iter().all(|c| c["percent"].as_f64().unwrap() < 3.5),
-        "{reply}"
-    );
+    // Across axes, equal cell counts span different pixel lengths.
+    assert_eq!(checks.len(), 3);
+    assert!(checks.iter().all(|c| c["percentCubes"] == 0.0), "{reply}");
+    assert!(checks.iter().any(|c| c["percent"] == 27.8), "{reply}");
 }
 
 #[test]

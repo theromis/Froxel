@@ -13,7 +13,7 @@ created; one started in Partner Center is sent there.
 
 The Microsoft Entra application Partner Center knows (Account settings, User management, Microsoft Entra
 applications, Manager role) signs in with PARTNER_CENTER_TENANT_ID, PARTNER_CENTER_CLIENT_ID and
-PARTNER_CENTER_CLIENT_SECRET, else with secrets/microsoft/partner-center.json (secrets/ links to ~/work/secrets/froxel, git-crypt):
+PARTNER_CENTER_CLIENT_SECRET, else with secrets/microsoft/partner-center.json:
 {"tenantId": "...", "clientId": "...", "clientSecret": "..."}. The secret expires; renew it before then.
 Only the standard library is used.
 
@@ -187,7 +187,7 @@ def main():
     if pricing.get("isAdvancedPricingModel") and pricing.get("priceId") == "Base":
         # Partner Center's advanced pricing (a base price with prices per market) cannot pass through a PUT: the API
         # reads it back as priceId "Base" and refuses that value ("'Base' is not a valid PriceId"), wants pricing
-        # present, and a pricing without priceId turns the draft Free (found in Bubble Stop on 2026-12-10).
+        # present, and a pricing without priceId turns the draft Free (observed on 2026-12-10).
         sys.exit(
             f"msstore_submit: submission {sub['id']} uses advanced pricing, which the API cannot keep in a PUT: "
             "upload the package to this draft in Partner Center (Packages), then --submit-draft"

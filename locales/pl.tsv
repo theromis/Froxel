@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Przysłona obiektywu; 0 zachowuje ostrość wszędzie.
 	Library	Biblioteka
 	Light	Światło
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Oświetl Zapisz podgląd i arkusze stykowe tak jak gra: słońce, płaskie otoczenie, ekspozycja, tło i gradacja LUT, bez cieni. old_pond to region Old Pond z frog-world; viewport to światło edytora (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Oświetl Zapisz podgląd i arkusze stykowe tak jak gra: słońce, płaskie otoczenie, ekspozycja, tło i gradacja LUT, bez cieni. old_pond to ustawienie ciepłego światła na zewnątrz; viewport to światło edytora (MCP preview lighting)
 	Light and background	Światło i tło
 	Light given off	Emitowane światło
 	Light preset	Preset światła
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Szybki oświetlony raster widoku, z tego kąta kamery
 	The first column's yaw; −90 is face-on for a model facing −Y	Odchylenie pierwszej kolumny; −90 to widok na wprost dla modelu zwróconego ku −Y
 	The flow the rows run along	Przepływ, wzdłuż którego biegną rzędy
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera rozgrywki: z frog-world, ortograficzna, odchylenie -135, pochylenie 32, chyba że Presety kamer… lub camera_presets.json użytkownika redefiniują game; obrócona o Obrót umieszczenia (MCP set_view i preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera rozgrywki: ortograficzna, odchylenie -135, pochylenie 32, chyba że Presety kamer… lub camera_presets.json użytkownika redefiniują game; obrócona o Obrót umieszczenia (MCP set_view i preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Prostokąt obrazu w pikselach: x y width height. Puste to cały obraz.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Największa klatka wypełnia swoją ramkę minus margines; wył. to stała liczba pikseli na woksel
 	The leaves' slot	Slot liści

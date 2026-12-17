@@ -24,10 +24,10 @@ Apple contact details and review notes stay out of this public repository.
 
 - Google Play and F-Droid: `metadata/android/<language>/` (title, short and full
   description), en-US and 33 translations. F-Droid reads them from here; Google Play
-  gets them through Terraform in the lonjegames repository (`infra/googleplay/`), so
+  gets them through Terraform in the infrastructure repository (`infra/googleplay/`), so
   `push_play` sends only the images.
 - App Store: each version's description, keywords, promotional text and URLs are in
-  Terraform in the lonjegames repository (`infra/appstore/texts/froxel/`); this folder
+  Terraform in the infrastructure repository (`infra/appstore/texts/froxel/`); this folder
   keeps release notes, copyright and App Review details. `pull` drops the text files.
 
 ## Update a listing
@@ -46,4 +46,4 @@ follow [the release workflow](../docs/releasing.md). The Microsoft Store package
 and release notes go through `tools/msstore_submit.py`.
 
 App Store screenshots (2026-12-15): the files in `screenshots/<platform>/en-US/` stay here, and Terraform places
-them (lonjegames `infra/appstore/screenshots.tf`, App Asset Library); `push_apple screenshots:true` refuses.
+them (`infra/appstore/screenshots.tf`, App Asset Library); `push_apple screenshots:true` refuses.

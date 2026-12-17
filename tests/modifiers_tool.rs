@@ -696,7 +696,7 @@ fn first_object() -> Session {
 
 /// A stack whose result is empty keeps its object, source, and transform
 /// through saves: in a fresh scene, in a loaded graph, and on a second
-/// save after reopening (the data-loss bug of docs/claude-save-review.md).
+/// save after reopening (the data-loss bug of docs/modifier-save-review.md).
 #[test]
 fn a_stack_with_an_empty_result_survives_saving() {
     for (what, reopen_first, at) in [

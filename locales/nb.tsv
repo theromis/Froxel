@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Linseblender; 0 holder alt i fokus.
 	Library	Bibliotek
 	Light	Lys
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Belys Lagre forhåndsvisning og kontaktarkene slik et spill gjør: en sol, flatt omgivelseslys, eksponering, en bakgrunn og en LUT-gradering, uten skygger. old_pond er frog-worlds Old Pond-område; viewport er editorens lys (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Belys Lagre forhåndsvisning og kontaktarkene slik et spill gjør: en sol, flatt omgivelseslys, eksponering, en bakgrunn og en LUT-gradering, uten skygger. old_pond er en forhåndsinnstilling for varmt utelys; viewport er editorens lys (MCP preview lighting)
 	Light and background	Lys og bakgrunn
 	Light given off	Utsendt lys
 	Light preset	Lysforvalg
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Visningsportens raske belyste raster, fra denne kameravinkelen
 	The first column's yaw; −90 is face-on for a model facing −Y	Første kolonnes yaw; −90 er rett forfra for en modell som vender mot −Y
 	The flow the rows run along	Retningen radene går langs
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spillkameraet: frog-worlds, ortografisk, yaw -135, pitch 32, med mindre Kameraforvalg… eller brukerens camera_presets.json omdefinerer game; dreid av Plasseringsvending (MCP set_view og preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spillkameraet: ortografisk, yaw -135, pitch 32, med mindre Kameraforvalg… eller brukerens camera_presets.json omdefinerer game; dreid av Plasseringsvending (MCP set_view og preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Bildets rektangel i piksler: x y bredde høyde. Tom er hele bildet.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Det største bildet fyller rammen minus margen; av, faste piksler per voksel
 	The leaves' slot	Bladenes plass

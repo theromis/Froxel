@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Lensdiafragma; 0 houdt alles scherp.
 	Library	Bibliotheek
 	Light	Licht
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Voorbeeld opslaan en de contactbladen belichten zoals een game: een zon, vlak omgevingslicht, belichting, een achtergrond en een LUT-grade, zonder schaduwen. old_pond is de regio Old Pond van frog-world; viewport is het licht van de editor (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Voorbeeld opslaan en de contactbladen belichten zoals een game: een zon, vlak omgevingslicht, belichting, een achtergrond en een LUT-grade, zonder schaduwen. old_pond is een voorinstelling voor warm buitenlicht; viewport is het licht van de editor (MCP preview lighting)
 	Light and background	Licht en achtergrond
 	Light given off	Uitgestraald licht
 	Light preset	Lichtpreset
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Het snelle belichte raster van de viewport, vanuit deze camerahoek
 	The first column's yaw; −90 is face-on for a model facing −Y	De gieren van de eerste kolom; −90 is frontaal voor een model dat naar −Y kijkt
 	The flow the rows run along	De stroming waarlangs de rijen lopen
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	De gameplaycamera: die van frog-world, orthografisch, gieren -135, kantelen 32, tenzij Camerapresets… of de camera_presets.json van de gebruiker game opnieuw definieert; gedraaid met Plaatsingsdraaiing (MCP set_view en preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	De gameplaycamera: orthografisch, gieren -135, kantelen 32, tenzij Camerapresets… of de camera_presets.json van de gebruiker game opnieuw definieert; gedraaid met Plaatsingsdraaiing (MCP set_view en preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	De rechthoek van het beeld in pixels: x y breedte hoogte. Leeg is het hele beeld.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Het grootste frame vult zijn frame min de marge; uit, een vast aantal pixels per voxel
 	The leaves' slot	De slot van de bladeren

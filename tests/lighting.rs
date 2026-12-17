@@ -26,7 +26,7 @@ fn lut_image(n: u32, f: impl Fn([u8; 3]) -> [u8; 3]) -> (u32, u32, Vec<u8>) {
 
 #[test]
 fn the_old_pond_sun_is_the_third_basis_column_in_froxel_axes() {
-    // The Transform3D of Environment/SunNoShadow in old_pond_region.tscn.
+    // The preset uses a Godot directional light transform.
     let basis = [
         -0.9191606,
         0.25342205,

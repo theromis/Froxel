@@ -361,7 +361,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         prop_check(ui, "render", "orthographic", &mut session.orthographic);
         if ui
             .button(tr!("Game view"))
-            .on_hover_text(tr!("The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)"))
+            .on_hover_text(tr!("The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)"))
             .clicked()
         {
             session.game_view();
@@ -478,7 +478,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
                 }
             })
             .response
-            .on_hover_text(tr!("Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)"));
+            .on_hover_text(tr!("Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)"));
         if ui
             .button(tr!("Light presets…"))
             .on_hover_text(tr!("A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)"))

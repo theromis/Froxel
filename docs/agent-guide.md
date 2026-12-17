@@ -1,7 +1,7 @@
 # Froxel agent guide
 
 The MCP server's `initialize` instructions are kept short, because clients cut
-long ones (Claude Code keeps the first 4096 characters). This is the rest:
+long ones. This is the rest:
 which tool to reach for, workflow by workflow. The server serves this file as
 the MCP resource `froxel://guide`, so an agent can read it with
 `resources/read` without the repository. Every tool's own options are in
@@ -170,7 +170,7 @@ object, bone, and pose, and `preview`, `render`, `model_view`, and
 copy for MagicaVoxel (`tests/fixtures/examples/sedge_tuft.rhai`).
 
 A creature body that should read as irregular bricks instead of grid steps
-(the Frog World look) gets `skin` after it is sculpted: bricks of uneven
+(a brickwork finish) gets `skin` after it is sculpted: bricks of uneven
 `length` in staggered rows along `axis` (the body's length, the same on
 every rig part), with `relief`, and `bare` for the eye and teeth slots. The
 cells stay the shape and the skin follows later edits; `preview` and the

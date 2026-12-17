@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Clona objektívu; 0 ponechá všetko zaostrené.
 	Library	Knižnica
 	Light	Svetlo
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Osvetliť Uložiť náhľad a kontaktné hárky ako hra: slnko, ploché okolie, expozícia, pozadie a LUT gradácia, bez tieňov. old_pond je oblasť Old Pond z frog-world; viewport je svetlo editora (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Osvetliť Uložiť náhľad a kontaktné hárky ako hra: slnko, ploché okolie, expozícia, pozadie a LUT gradácia, bez tieňov. old_pond je predvoľba teplého vonkajšieho osvetlenia; viewport je svetlo editora (MCP preview lighting)
 	Light and background	Svetlo a pozadie
 	Light given off	Vyžarované svetlo
 	Light preset	Predvoľba svetla
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Rýchly osvetlený raster zobrazenia z tohto uhla kamery
 	The first column's yaw; −90 is face-on for a model facing −Y	Natočenie prvého stĺpca; −90 je spredu pre model smerujúci k −Y
 	The flow the rows run along	Tok, pozdĺž ktorého vedú rady
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Herná kamera: z frog-world, ortografická, natočenie -135, sklon 32, pokiaľ Predvoľby kamery… alebo camera_presets.json používateľa nepredefinuje game; otočená podľa Otočenie umiestnenia (MCP set_view a preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Herná kamera: ortografická, natočenie -135, sklon 32, pokiaľ Predvoľby kamery… alebo camera_presets.json používateľa nepredefinuje game; otočená podľa Otočenie umiestnenia (MCP set_view a preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Obdĺžnik obrázka v pixeloch: x y šírka výška. Prázdne je celý obrázok.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Najväčšia snímka vyplní svoj rámec mínus okraj; vypnuté, pevný počet pixelov na voxel
 	The leaves' slot	Slot listov

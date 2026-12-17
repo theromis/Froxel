@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Ouverture de l'objectif ; 0 garde tout net.
 	Library	Bibliothèque
 	Light	Lumière
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Éclaire Enregistrer l'aperçu et les planches contact comme un jeu : un soleil, une ambiance uniforme, l'exposition, un fond et un étalonnage LUT, sans ombres. old_pond est la région Old Pond de frog-world ; viewport est la lumière de l'éditeur (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Éclaire Enregistrer l'aperçu et les planches contact comme un jeu : un soleil, une ambiance uniforme, l'exposition, un fond et un étalonnage LUT, sans ombres. old_pond est un préréglage de lumière extérieure chaude ; viewport est la lumière de l'éditeur (MCP preview lighting)
 	Light and background	Lumière et arrière-plan
 	Light given off	Lumière émise
 	Light preset	Préréglage de lumière
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Le rendu tramé éclairé rapide de la vue, sous cet angle de caméra
 	The first column's yaw; −90 is face-on for a model facing −Y	Le lacet de la première colonne ; −90 est de face pour un modèle tourné vers −Y
 	The flow the rows run along	Le sens d'écoulement que suivent les rangées
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	La caméra de jeu : celle de frog-world, orthographique, lacet -135, tangage 32, sauf si Préréglages de caméra… ou camera_presets.json de l'utilisateur redéfinit game ; tournée par Rotation de placement (MCP set_view et preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	La caméra de jeu : orthographique, lacet -135, tangage 32, sauf si Préréglages de caméra… ou camera_presets.json de l'utilisateur redéfinit game ; tournée par Rotation de placement (MCP set_view et preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Le rectangle de l'image en pixels : x y largeur hauteur. Vide = toute l'image.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	La plus grande image remplit son cadre moins la marge ; désactivé, un nombre fixe de pixels par voxel
 	The leaves' slot	L'emplacement des feuilles

@@ -42,8 +42,7 @@ still drawn, and may fall outside the image, unless `isolate` is set. An
 object named this way is drawn even when hidden. Without `object`, every
 visible object is drawn and framed.
 
-`preset` names a camera. `game` is the gameplay camera: frog-world's
-(`scripts/player/pond_camera.gd`), orthographic, yaw −135, pitch 32. `default`
+`preset` names a camera. `game` is the gameplay camera, orthographic, yaw −135, pitch 32. `default`
 is the perspective yaw 30, pitch 25. A project defines its own or overrides
 these with camera presets, name to `{yaw, pitch, orthographic, fov, margin}`.
 They come from, later over earlier and field by field:
@@ -156,8 +155,7 @@ glb instead:
 A face is `albedo × (sunColor × sunEnergy × max(n·l, 0) + ambientColor ×
 ambientEnergy) × exposure` in linear light, with every colour converted
 from sRGB first. That is Godot's Lambert term on a rough non-metal (the
-glb's material: metallic 0, roughness 1) with a light of no specular, as
-frog-world's sun is. There are no shadows, so use it with an engine light
+glb's material: metallic 0, roughness 1) with no specular lighting. There are no shadows, so use it with an engine light
 that casts none on the asset.
 
 Presets are named sets of these fields. `lighting` takes a name, or an
@@ -180,18 +178,14 @@ first:
 A preset with the name of one further down overrides it field by field;
 one with `preset` starts from that one instead.
 
-`old_pond` is frog-world's Old Pond region: the `SunNoShadow` light of
-`scenes/regions/old_pond/old_pond_region.tscn` (colour `(1, 0.76, 0.48)`,
-energy 1.45, about 40° up, toward Froxel `(−0.30, 0.70, 0.64)`) and the
-Environment of `themes/world/level_01_environment.tres`: ambient
-`(0.62, 0.72, 0.9)` at 1.1 (a cool blue, which is what greys a stone face
-the sun misses), exposure 1.05, background `#0a3f57`. The level's grade,
-`themes/world/level_grade_lut.png` (33 slices), is the game's file, so a
-frog-world presets file adds it:
+`old_pond` combines warm sunlight (colour `(1, 0.76, 0.48)`, energy 1.45,
+about 40° up, toward Froxel `(−0.30, 0.70, 0.64)`) with cool blue ambient
+light (`(0.62, 0.72, 0.9)` at 1.1), exposure 1.05 and background `#0a3f57`.
+To add a separate colour grade, point the project preset at your own LUT.
 
 ```json
 {"lighting": {"old_pond_graded": {"preset": "old_pond",
-  "lut": "../themes/world/level_grade_lut.png"}}}
+  "lut": "../assets/grade.png"}}}
 ```
 
 ```sh

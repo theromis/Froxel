@@ -59,6 +59,8 @@ jobs:
       build: ${{ steps.v.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check source privacy
+        run: python3 tools/privacy.py
       - id: v
         name: Resolve version
         env:
@@ -162,8 +164,8 @@ jobs:
           key: release-macos-universal
       - name: Build
         run: |
-          cargo build --release --locked --target aarch64-apple-darwin
-          cargo build --release --locked --target x86_64-apple-darwin
+          python3 tools/public_build.py build --release --locked --target aarch64-apple-darwin
+          python3 tools/public_build.py build --release --locked --target x86_64-apple-darwin
       - name: Bundle Froxel.app, zip and dmg
         run: |
           set -euo pipefail
@@ -311,7 +313,7 @@ jobs:
         with:
           key: release-windows-${{ matrix.arch }}
       - name: Build
-        run: cargo build --release --locked --target ${{ matrix.target }}
+        run: python tools/public_build.py build --release --locked --target ${{ matrix.target }}
       # OIDN has no official arm64 Windows build: tools/build_oidn.py builds its CPU
       # device from source (MSVC, with the x64 ISPC emulated), cached by the script.
       - name: Restore the Open Image Denoise build
@@ -513,7 +515,8 @@ jobs:
         if: matrix.container
         run: |
           dnf install -y gcc binutils git rpm-build epel-release
-          dnf install -y dpkg
+          dnf install -y dpkg python39
+          echo "BUILD_PYTHON=python3.9" >>"$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install the cross linker and rpmbuild
         if: matrix.cross
@@ -532,7 +535,7 @@ jobs:
       # Wayland, X11, Vulkan and fontconfig are loaded at run time, so the build needs
       # no -dev packages.
       - name: Build
-        run: cargo build --release --locked --target ${{ matrix.target }}
+        run: ${BUILD_PYTHON:-python3} tools/public_build.py build --release --locked --target ${{ matrix.target }}
       # OIDN has no official aarch64 Linux build: tools/build_oidn.py builds its CPU
       # device from source here (glibc 2.28, as the binary), cached by the script, which
       # names every version it builds.
@@ -609,12 +612,12 @@ jobs:
           mem: 12288
           envs: "VERSION CARGO_TERM_COLOR CARGO_INCREMENTAL"
           prepare: |
-            pkg install -y bash curl
+            pkg install -y bash curl python3
             curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
           run: |
             set -eu
             . "$HOME/.cargo/env"
-            cargo build --release --locked
+            python3 tools/public_build.py build --release --locked
             name="froxel-$VERSION-freebsd-x86_64"
             mkdir -p "dist/stage/$name" dist/release
             cp target/release/froxel README.md LICENSE packaging/linux/froxel.desktop packaging/icons/froxel.png "dist/stage/$name/"
@@ -712,7 +715,7 @@ jobs:
           # own entry in Cargo.lock.
           sed -i "s/^version = \".*\"$/version = \"$VERSION\"/" Cargo.toml
           grep -m 1 '^version = ' Cargo.toml
-          cargo apk build --lib --features android-lib --release
+          python3 tools/public_build.py apk build --lib --features android-lib --release
       # The APK is linked again with the store versionCode (packaging/android/apk.sh), so
       # it matches the App Bundle and F-Droid's build, and a release updates its
       # prereleases. Both are signed with the same key, the Play upload key.
@@ -843,8 +846,8 @@ jobs:
       - name: Build
         run: |
           xcodebuild -version
-          cargo build --release --locked --target aarch64-apple-ios --bin froxel
-          cargo build --release --locked --target aarch64-apple-ios-sim --bin froxel
+          python3 tools/public_build.py build --release --locked --target aarch64-apple-ios --bin froxel
+          python3 tools/public_build.py build --release --locked --target aarch64-apple-ios-sim --bin froxel
       # Only with the mobile-oidn input, as for Android.
       - name: Restore the Open Image Denoise build
         if: inputs.mobile-oidn
@@ -990,8 +993,8 @@ jobs:
       - name: Build
         run: |
           xcodebuild -version
-          cargo build --release --locked --target aarch64-apple-darwin --bin froxel
-          cargo build --release --locked --target x86_64-apple-darwin --bin froxel
+          python3 tools/public_build.py build --release --locked --target aarch64-apple-darwin --bin froxel
+          python3 tools/public_build.py build --release --locked --target x86_64-apple-darwin --bin froxel
       # Without the secrets the app gets an ad-hoc signature and no pkg is made: it still
       # checks the bundle and the sandbox entitlements, and the store artifact stays empty.
       - name: Bundle the sandboxed app and the pkg

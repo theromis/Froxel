@@ -56,7 +56,7 @@ class ModifierAudit(unittest.TestCase):
 
     def test_empty_result_keeps_its_stack(self):
         # One voxel under Bevel 1 leaves no voxel; the save must keep the
-        # object, its stack, and its source (docs/claude-save-review.md).
+        # object, its stack, and its source (docs/modifier-save-review.md).
         self.call("fill_box", {"min": [4, 0, 0], "max": [4, 0, 0], "palette": 2}, dest="lone")
         bevel = {"type": "bevel", "size": 1}
         made = self.call("set_modifiers", {"modifiers": [bevel]}, "lone", "kept")

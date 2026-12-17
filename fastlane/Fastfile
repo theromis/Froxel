@@ -12,7 +12,7 @@ APP_INFO = %w[name.txt subtitle.txt privacy_url.txt apple_tv_privacy_policy.txt
               primary_category.txt secondary_category.txt primary_first_sub_category.txt
               primary_second_sub_category.txt secondary_first_sub_category.txt
               secondary_second_sub_category.txt].freeze
-# Each version's text per locale, which Terraform holds instead (lonjegames infra/appstore/texts/, 2026-12-15).
+# Each version's text per locale, which Terraform holds instead (infra/appstore/texts/, 2026-12-15).
 VERSION_TEXT = %w[description.txt keywords.txt promotional_text.txt marketing_url.txt support_url.txt].freeze
 
 def here
@@ -36,7 +36,7 @@ def download(root, options)
       FileUtils.rm_rf(File.join(meta, "review_information"))
       Dir.glob(File.join(meta, "**", "release_notes.txt")).each { |path| FileUtils.rm_f(path) }
       # The app's information (name, subtitle, privacy URLs, categories) lives in Terraform
-      # (~/work/lonjegames/infra/appstore/app_info.tf), so no platform's files keep a copy for deliver to send.
+      # (infra/appstore/app_info.tf), so no platform's files keep a copy for deliver to send.
       APP_INFO.each { |file| Dir.glob(File.join(meta, "**", file)).each { |path| FileUtils.rm_f(path) } }
       VERSION_TEXT.each { |file| Dir.glob(File.join(meta, "*", file)).each { |path| FileUtils.rm_f(path) } }
       shots = File.join(root, "screenshots", name)
@@ -97,9 +97,9 @@ lane :push_apple do |options|
   name = (options[:platform] || "ios").to_s
   UI.user_error!("one platform at a time: #{APPLE.keys.join(', ')}") unless APPLE.key?(name)
   shots = options[:screenshots] == true || options[:screenshots].to_s == "true"
-  # The App Store screenshots are placed by Terraform from these files (lonjegames infra/appstore/screenshots.tf,
+  # The App Store screenshots are placed by Terraform from these files (infra/appstore/screenshots.tf,
   # App Asset Library, 2026-12-15); deliver would upload them again through the deprecated screenshot sets.
-  UI.user_error!("App Store screenshots go through Terraform: lonjegames infra/appstore (./tf plan)") if shots
+  UI.user_error!("App Store screenshots go through Terraform: infra/appstore (./tf plan)") if shots
   if shots && Dir.glob(File.join(here, "screenshots", name, "**", "*.{png,jpg,jpeg}")).empty?
     UI.user_error!("No screenshots for #{name}")
   end
@@ -121,7 +121,7 @@ lane :push_play do |options|
   end
   supply(
     metadata_path: File.join(here, "metadata", "android"),
-    skip_upload_metadata: true, # the text goes to Play through Terraform (lonjegames infra/googleplay/listings.tf), from these files
+    skip_upload_metadata: true, # the text goes to Play through Terraform (infra/googleplay/listings.tf), from these files
     skip_upload_apk: true,
     skip_upload_aab: true,
     skip_upload_changelogs: true,

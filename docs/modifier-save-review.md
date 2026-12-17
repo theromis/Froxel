@@ -1,8 +1,4 @@
-# Claude Code task — preserve modifier sources on save
-
-Read AGENTS.md, CLAUDE.md and docs/progress.md. Implement the fixes below.
-Use main, preserve other work, and do not push, publish or change versions.
-Run each heavy command under lockf -k /Users/roman/.cache/one-build.lock.
+# Modifier source persistence regression cases
 
 ## 1. Prevent data loss (release blocker)
 
@@ -39,13 +35,3 @@ Update docs/editor-roadmap.md and current guides for JSON-only recipes
 and sprite metadata (json or none). Replace the stale Alpine link with
 a real JSON example, verify links and remove obsolete PyYAML setup.
 Keep historical audit records intact. Do not reintroduce YAML.
-
-## Acceptance
-
-Run cargo fmt, cargo fmt --check, git diff --check, cargo test --locked
---bin froxel, cargo build --locked --release --bin froxel, then run
-tests/audit_modifiers.py and tests/asset_library.py against the new binary.
-Check the original reproduction through MCP on that binary. Follow project
-test and lock rules. Record actual results, skipped checks and remaining
-risks. Update docs/progress.md, commit only scoped changes locally and
-report the commit IDs. No push.

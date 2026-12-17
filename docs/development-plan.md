@@ -267,13 +267,12 @@ input, hardware gaze and pinch, and the store build remain unverified.
 
 ## Further experiments
 
-- [ ] Use existing MCP and Rhai tools with Claude and Codex to generate
+- [ ] Use existing MCP and Rhai tools to generate
   model variations, repair geometry and assemble scenes. Start with a
   preview and one undoable edit. Evaluate text, reference image and motion
   generation separately. Preserve offline editing.
 - [ ] Explore material libraries, procedural generators, modular characters,
-  interactive lessons and extensions. Validate ideas in Pumpy Zoo or Frog
-  World with a small asset before expanding them.
+  interactive lessons and extensions. Validate ideas in a sample game with a small asset before expanding them.
 - [ ] Evaluate optional cloud sync and model sharing after local recovery
   and portable projects are reliable. Define ownership, privacy, offline
   behavior and conflict resolution before introducing remote storage.

@@ -104,7 +104,7 @@ server is still running. A server started with `--watch` reloads by itself.
   `to` bring two connector markers together (`opposed` says they face each
   other).
 - **Skin** for creature bodies that should read as irregular bricks, not
-  grid steps (the Frog World look): after sculpting, `skin` with `axis` (the
+  grid steps (a brickwork finish): after sculpting, `skin` with `axis` (the
   body's length, the same on every rig part), `length` `[2, 4]`, `relief`,
   and `bare` for the eye and teeth slots. Fins and whiskers thinner than
   `thin` stay cells. The skin is settings; its bricks follow the cells and

@@ -897,7 +897,7 @@ fn the_instructions_point_to_hand_sculpting() {
     assert!(instructions.contains("froxel://guide"));
 }
 
-/// Claude Code cuts server instructions past 4096 characters; leave room for
+/// Some clients cut server instructions past 4096 characters; leave room for
 /// the App Sandbox note and its granted folders.
 #[test]
 fn the_instructions_fit_a_client_limit() {

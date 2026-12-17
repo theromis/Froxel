@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Διάφραγμα φακού· 0 κρατά τα πάντα εστιασμένα.
 	Library	Βιβλιοθήκη
 	Light	Φως
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Φωτίζει την Αποθήκευση προεπισκόπησης και τα φύλλα επαφής όπως ένα παιχνίδι: ήλιος, ομοιόμορφο φως περιβάλλοντος, έκθεση, φόντο και χρωματική διόρθωση LUT, χωρίς σκιές. Το old_pond είναι η περιοχή Old Pond του frog-world· το viewport είναι το φως του επεξεργαστή (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Φωτίζει την Αποθήκευση προεπισκόπησης και τα φύλλα επαφής όπως ένα παιχνίδι: ήλιος, ομοιόμορφο φως περιβάλλοντος, έκθεση, φόντο και χρωματική διόρθωση LUT, χωρίς σκιές. Το old_pond είναι προρύθμιση θερμού εξωτερικού φωτισμού· το viewport είναι το φως του επεξεργαστή (MCP preview lighting)
 	Light and background	Φως και φόντο
 	Light given off	Εκπεμπόμενο φως
 	Light preset	Προρύθμιση φωτός
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Το γρήγορο φωτισμένο raster της προβολής, από αυτή τη γωνία κάμερας
 	The first column's yaw; −90 is face-on for a model facing −Y	Η στροφή της πρώτης στήλης· −90 είναι μετωπικά για μοντέλο που κοιτά προς −Y
 	The flow the rows run along	Η ροή κατά την οποία εκτείνονται οι σειρές
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Η κάμερα παιχνιδιού: του frog-world, ορθογραφική, yaw -135, pitch 32, εκτός αν οι Προρυθμίσεις κάμερας… ή το camera_presets.json του χρήστη επαναορίζουν το game· περιστραμμένη κατά τη Στροφή τοποθέτησης (MCP set_view και preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Η κάμερα παιχνιδιού: ορθογραφική, yaw -135, pitch 32, εκτός αν οι Προρυθμίσεις κάμερας… ή το camera_presets.json του χρήστη επαναορίζουν το game· περιστραμμένη κατά τη Στροφή τοποθέτησης (MCP set_view και preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Το ορθογώνιο της εικόνας σε pixel: x y width height. Κενό είναι όλη η εικόνα.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Το μεγαλύτερο καρέ γεμίζει το πλαίσιό του μείον το περιθώριο· ανενεργό, σταθερά pixel ανά voxel
 	The leaves' slot	Η θέση των φύλλων

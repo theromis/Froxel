@@ -32,8 +32,8 @@ pub struct Preset {
     pub margin: Option<f32>,
 }
 
-/// The built-in presets. `game` is frog-world's gameplay camera
-/// (`scripts/player/pond_camera.gd`: orthographic, Godot yaw -45, pitch 32).
+/// The built-in presets. `game` is the built-in gameplay camera
+/// (orthographic, Godot yaw -45, pitch 32).
 /// A Godot yaw about up is this yaw plus 90: this one is from +X in Z-up
 /// cells, as a `.glb` goes in at `(x, z, -y)`.
 pub const PRESETS: [(&str, Preset); 2] = [

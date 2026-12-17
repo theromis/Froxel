@@ -118,7 +118,7 @@ checkpoint.
   `cfg(any(test, feature = "tabletop"))`; the desktop, iOS and Android builds
   do not change. `src/paths.rs` gives visionOS the Apple support folder.
 - `tests/tabletop.rs`, 21 tests, all passing:
-  `lockf -k /Users/roman/.cache/one-build.lock cargo test --offline --bin froxel --target-dir target/vision-host tabletop`.
+  `lockf -k "$HOME/.cache/one-build.lock" cargo test --offline --bin froxel --target-dir target/vision-host tabletop`.
   They cover taps, strokes as one undo step, Paint and Erase, Undo/Redo,
   refusal before confirming, tracking loss mid-stroke restoring the cells
   and ignoring the rest of the pinch, a second hand, a system cancel, the
@@ -217,7 +217,7 @@ Swift and the app:
   argument nothing changes. `placeInFront(head:)` takes an optional head
   pose for it.
 
-Simulator results (Apple Vision Pro simulator 23BB8FD6, visionOS 27.2;
+Simulator results (Apple Vision Pro simulator, visionOS 27.2;
 Xcode 27.3):
 
 - **Launch**: the app installs and launches, the process stays alive, and
@@ -264,7 +264,7 @@ Xcode 27.3):
 
 ### R4, real input in the simulator (2026-12-16)
 
-Driven through the Claude Code simulator panel (clicks are indirect
+Driven through the simulator panel (clicks are indirect
 pinches, a drag is a pinch-drag), with `-froxel-trace` (or the self-test)
 printing every spatial event and the core's answer as `FROXEL_TRACE` lines.
 
@@ -454,7 +454,7 @@ All 39 `tabletop` tests pass, and the whole suite: 1048 passed, 5 ignored
 --skip ping_round_trips`). The test that reads the state mid-stroke covers
 the commit bug below.
 
-**Simulator** (Apple Vision Pro 23BB8FD6, visionOS 27.2; ABI 2 library and
+**Simulator** (Apple Vision Pro, visionOS 27.2; ABI 2 library and
 unsigned build, `-froxel-selftest`; stderr in
 `target/visionos-xcode/hands2.err` and `hands3.err`, screenshots
 `hands-hold.png` and `hands-cursor.png`). The simulator has no hand
@@ -596,27 +596,28 @@ Equivalent manual commands from the repository root:
 
 ```sh
 # 1. The Rust core for the simulator (rustup's toolchain, not Homebrew's).
-lockf -k /Users/roman/.cache/one-build.lock env RUSTUP_TOOLCHAIN=stable \
+lockf -k "$HOME/.cache/one-build.lock" env RUSTUP_TOOLCHAIN=stable \
   RUSTC=$HOME/.cargo/bin/rustc CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 \
   $HOME/.cargo/bin/cargo rustc --offline --lib --features tabletop \
   --crate-type staticlib --target aarch64-apple-visionos-sim --target-dir target/visionos
 
-# 2. The app, unsigned, with DerivedData under target/.
-lockf -k /Users/roman/.cache/one-build.lock env xcodebuild \
+# 2. Set SIMULATOR_ID from xcrun simctl list devices first.
+: "${SIMULATOR_ID:?Select a visionOS simulator}"
+lockf -k "$HOME/.cache/one-build.lock" env xcodebuild \
   -project visionos/FroxelTabletop.xcodeproj -scheme FroxelTabletop -configuration Debug \
-  -destination 'id=23BB8FD6-A07D-45B9-A01B-C9726272B8EA' \
+  -destination "id=$SIMULATOR_ID" \
   -derivedDataPath target/visionos-xcode CODE_SIGNING_ALLOWED=NO build -quiet
 
 # 3. Boot, install, launch (add -froxel-selftest for the scripted pass).
-xcrun simctl boot 23BB8FD6-A07D-45B9-A01B-C9726272B8EA
+xcrun simctl boot "$SIMULATOR_ID"
 open -a /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app
-xcrun simctl install 23BB8FD6-A07D-45B9-A01B-C9726272B8EA \
+xcrun simctl install "$SIMULATOR_ID" \
   target/visionos-xcode/Build/Products/Debug-xrsimulator/FroxelTabletop.app
 xcrun simctl launch --terminate-running-process \
   --stderr=$PWD/target/visionos-xcode/app.err \
-  23BB8FD6-A07D-45B9-A01B-C9726272B8EA com.lonje.froxel.tabletop -froxel-selftest
+  "$SIMULATOR_ID" com.lonje.froxel.tabletop -froxel-selftest
 cat target/visionos-xcode/app.err
-xcrun simctl io 23BB8FD6-A07D-45B9-A01B-C9726272B8EA screenshot target/visionos-xcode/shot.png
+xcrun simctl io "$SIMULATOR_ID" screenshot target/visionos-xcode/shot.png
 ```
 
 Step 1 must be rerun after any Rust change: Xcode links whatever

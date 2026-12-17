@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Objektívrekesz; 0 mindent élesen tart.
 	Library	Könyvtár
 	Light	Fény
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Az Előnézet mentése és a kontaktlapok megvilágítása, ahogy egy játék teszi: nap, sík környezeti fény, expozíció, háttér és LUT-színkorrekció, árnyékok nélkül. Az old_pond a frog-world Old Pond régiója; a viewport a szerkesztő fénye (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Az Előnézet mentése és a kontaktlapok megvilágítása, ahogy egy játék teszi: nap, sík környezeti fény, expozíció, háttér és LUT-színkorrekció, árnyékok nélkül. Az old_pond meleg kültéri fénybeállítás; a viewport a szerkesztő fénye (MCP preview lighting)
 	Light and background	Fény és háttér
 	Light given off	Kibocsátott fény
 	Light preset	Fény-előbeállítás
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	A nézetablak gyors, megvilágított raszterképe ebből a kameraszögből
 	The first column's yaw; −90 is face-on for a model facing −Y	Az első oszlop elfordulása; −90 szemből mutat egy −Y felé néző modellt
 	The flow the rows run along	Az irány, amely mentén a sorok futnak
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	A játékkamera: a frog-world kamerája, ortografikus, elfordulás -135, dőlésszög 32, hacsak a Kamera-előbeállítások… vagy a felhasználó camera_presets.json fájlja újra nem definiálja a game elemet; az Elhelyezési elfordulás forgatja (MCP set_view és preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	A játékkamera: ortografikus, elfordulás -135, dőlésszög 32, hacsak a Kamera-előbeállítások… vagy a felhasználó camera_presets.json fájlja újra nem definiálja a game elemet; az Elhelyezési elfordulás forgatja (MCP set_view és preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	A kép téglalapja pixelben: x y szélesség magasság. Üresen az egész kép.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	A legnagyobb képkocka kitölti a keretét a kitöltés kivételével; kikapcsolva rögzített pixel voxelenként
 	The leaves' slot	A levelek helye

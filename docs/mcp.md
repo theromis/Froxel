@@ -169,7 +169,7 @@ The server declares `capabilities.tools.listChanged: true` and sends
 `notifications/tools/list_changed` after a reload.
 
 The `initialize` instructions are short (under 2400 characters, so a client
-that cuts long instructions, as Claude Code does past 4096, gets them whole,
+that cuts long instructions, for example at 4096 characters, gets them whole,
 the sandbox note included): the active object and `space`, `batch`, `preview`
 for every check, and where the rest lives. The rest is
 [agent-guide.md](agent-guide.md), which tool for which job, served as the
@@ -2594,7 +2594,7 @@ Read the sheet before carving it, instead of measuring it with scripts:
 `measure_sheet` writes nothing and changes nothing.
 
 ```json
-{"name": "measure_sheet", "arguments": {"path": "views-v06.png", "parts": true}}
+{"name": "measure_sheet", "arguments": {"path": "views.png", "parts": true}}
 ```
 
 - **Views.** The inked pixels (the background rule of a view: auto keys
@@ -2634,12 +2634,11 @@ Read the sheet before carving it, instead of measuring it with scripts:
   four flippers, a head, and a tail; a count of eight shows a top view drawn
   with six flippers.
 
-The pond turtle's `views-v06.png` reads as front `[40, 201, 547, 275]`, side
-`[646, 199, 595, 280]`, top `[40, 636, 537, 576]`, and back
-`[672, 773, 541, 276]`, with cubes about 13 pixels wide and 18 tall in every
-view (so the sheet is stretched), front width = top width within 0.7% in
-cubes, side length against top length 30% apart in cubes, and six top-view
-parts. `froxel run measure_sheet --path views.png --parts true` prints the same.
+The rectangular-cell test in `tests/sheet_measure.rs` generates four views
+with 13 × 18 pixel cells. The side spans 507 pixels and the top spans 702
+pixels along the same axis. That is a 27.8% pixel discrepancy, yet both
+measure 39 cells. Compare `percentCubes` when the pitches differ.
+Run `froxel run measure_sheet --path views.png --parts true` on your sheet.
 
 `carve_from_views` turns a turnaround sheet into the rough form. Each of
 2 to 6 views is extruded through a box along its depth axis, and the cells
@@ -3319,7 +3318,7 @@ reports the mean distance.
 
 Making the maps:
 
-- **An image generator** (ChatGPT, Codex): ask for the approved views sheet
+- **An image generator**: ask for the approved views sheet
   again as a depth pass, same layout and framing, flat grey, white nearest,
   black farthest, no lighting, on the sheet's key colour. Check that its
   crops line up with the colour sheet's; give `depth.crop` where they do
@@ -3403,7 +3402,7 @@ and a rerun replaces them.
 
 ### Skin
 
-The Frog World creatures are not drawn in grid voxels: their bodies are
+These sculpted creatures are not drawn in grid voxels: their bodies are
 irregular bricks of uneven length in staggered rows that run along the body,
 each standing out a little differently. `skin` gives an object that look
 without hand placing anything. The cells stay the shape (and the core under

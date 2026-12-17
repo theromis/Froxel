@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Mercek diyaframı; 0 her şeyi odakta tutar.
 	Library	Kütüphane
 	Light	Işık
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Önizlemeyi kaydet ve önizleme sayfalarını bir oyunun yaptığı gibi aydınlatır: bir güneş, düz ortam ışığı, pozlama, bir arka plan ve bir LUT renk derecelendirmesi, gölgesiz. old_pond, frog-world'ün Old Pond bölgesidir; viewport düzenleyicinin ışığıdır (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Önizlemeyi kaydet ve önizleme sayfalarını bir oyunun yaptığı gibi aydınlatır: bir güneş, düz ortam ışığı, pozlama, bir arka plan ve bir LUT renk derecelendirmesi, gölgesiz. old_pond sıcak dış mekân aydınlatması ön ayarıdır; viewport düzenleyicinin ışığıdır (MCP preview lighting)
 	Light and background	Işık ve arka plan
 	Light given off	Yayılan ışık
 	Light preset	Işık ön ayarı
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Bu kamera açısından görüntü alanının hızlı aydınlatılmış rasteri
 	The first column's yaw; −90 is face-on for a model facing −Y	İlk sütunun yaw'ı; −Y'ye bakan bir model için −90 önden görünümdür
 	The flow the rows run along	Sıraların boyunca uzandığı akış
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Oyun kamerası: Kamera ön ayarları… veya kullanıcının camera_presets.json dosyası game'i yeniden tanımlamadıkça frog-world'ünki, ortografik, yaw -135, pitch 32; Yerleşim dönüşü ile döndürülür (MCP set_view ve preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Oyun kamerası: Kamera ön ayarları… veya kullanıcının camera_presets.json dosyası game'i yeniden tanımlamadıkça ortografik, yaw -135, pitch 32; Yerleşim dönüşü ile döndürülür (MCP set_view ve preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Görüntünün piksel cinsinden dikdörtgeni: x y width height. Boş, tüm görüntüdür.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	En büyük kare, kendi karesini kenar boşluğu hariç doldurur; kapalıyken voksel başına sabit piksel
 	The leaves' slot	Yaprakların yuvası

@@ -31,10 +31,10 @@ launch commands: `docs/research/visionos-rust-progress.md`.
 ## Build and run
 
 Every build runs under the shared lock (`lockf -k
-/Users/roman/.cache/one-build.lock ...`), one at a time. The Rust library:
+"$HOME/.cache/one-build.lock" ...`), one at a time. The Rust library:
 
 ```sh
-lockf -k /Users/roman/.cache/one-build.lock env RUSTUP_TOOLCHAIN=stable \
+lockf -k "$HOME/.cache/one-build.lock" env RUSTUP_TOOLCHAIN=stable \
   RUSTC=$HOME/.cargo/bin/rustc CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0 \
   $HOME/.cargo/bin/cargo rustc --offline --lib --features tabletop \
   --crate-type staticlib --target aarch64-apple-visionos-sim \

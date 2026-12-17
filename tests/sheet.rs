@@ -27,8 +27,8 @@ fn presets_have_the_game_angle_and_take_overrides() {
 }
 
 #[test]
-fn the_game_preset_is_frog_worlds_camera_and_godot_look_gives_its_angles() {
-    // scripts/player/pond_camera.gd: Godot yaw -45, pitch 32.
+fn the_game_preset_is_orthographic_and_godot_look_gives_its_angles() {
+    // Godot yaw -45, pitch 32.
     let (yaw, pitch) = godot_look_angles([0.5997, -0.5299, -0.5997]).unwrap();
     let game = preset("game", None).unwrap();
     assert!((yaw - game.yaw).abs() < 0.01, "{yaw}");

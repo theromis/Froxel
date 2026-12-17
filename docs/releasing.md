@@ -21,6 +21,22 @@ Proceed only when both commands succeed and return no rows. Repeat both
 checks immediately before dispatching the release workflow and before
 publishing. If new work appears, resolve it and rebuild with the fixes.
 
+## Source and binary privacy
+
+Run `python3 tests/privacy.py` and `python3 tools/privacy.py` before packaging.
+For local distribution builds use `python3 tools/public_build.py build --release --locked --bin froxel`
+from the repository root. The wrapper remaps Rust source prefixes and checks
+the executable before signing. A plain Cargo invocation bypasses this check.
+Use `python3 tools/privacy.py PATH` to inspect an existing executable or APK.
+The release workflow checks each Rust target before packaging. Third-party
+libraries, store metadata and signed installers still need separate review.
+
+For an audit, fetch all branches and tags in a full clone and run
+`python3 tools/privacy.py --history`. This read-only report counts distinct
+Git objects by category, not occurrences. Historical matches cause a nonzero
+exit. It omits author and committer fields. Use a verified GitHub noreply
+address for new commits if you want to keep personal email out of metadata.
+
 ## Prepare the version
 
 Before a release, move the `Unreleased` entries in `CHANGELOG.md` under the
@@ -279,7 +295,7 @@ One-time setup:
 To try the sandbox locally, without any certificate:
 
 ```sh
-cargo build --release
+python3 tools/public_build.py build --release --bin froxel
 packaging/macos/appstore.sh          # target/appstore/Froxel.app, ad-hoc, sandboxed
 open target/appstore/Froxel.app
 target/appstore/Froxel.app/Contents/MacOS/froxel mcp
@@ -448,7 +464,7 @@ install does not update one from the other channels. The listing is in this
 repository, in the Fastlane layout that F-Droid reads:
 `fastlane/metadata/android/en-US/` (and since 2026-12-15 the same three texts
 in 33 more languages, `fastlane/metadata/android/<language>/`, which Google Play
-also gets from these files through Terraform in the lonjegames repository) holds `title.txt`, `short_description.txt`
+also gets from these files through Terraform in the infrastructure repository) holds `title.txt`, `short_description.txt`
 (80 characters), `full_description.txt` (4000), `images/icon.png`,
 `images/featureGraphic.png`, `images/phoneScreenshots/`,
 `images/tenInchScreenshots/` (copies of `promo/store/play-*.png`), and
@@ -1030,8 +1046,7 @@ These take a pull request by hand from the `recipes-<version>` artifact:
   [bugs.freebsd.org](https://bugs.freebsd.org). The `FreeBSD port` job of
   `linux-repos.yml` does all of that in a FreeBSD VM and uploads
   `freebsd-port-<version>`, whose `out/froxel-new-port.patch` is the patch to
-  attach (set its `From:` to the maintainer first). The Bugzilla account
-  (`theromis@gmail.com`) was created on request by bugmeister@FreeBSD.org. The new port, at 0.3.5, is
+  attach (set its `From:` to the maintainer first). The new port, at 0.3.5, is
   [PR 301031](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=301031); a
   later version goes into that report as a new attachment until it is
   committed, then as an update PR.

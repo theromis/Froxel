@@ -83,7 +83,7 @@ needs a Vision Pro. Nothing here has been seen on real hardware.
 - `cargo fmt`: applied; only this track's files changed.
 - Simulator build (the steps of `visionos/build-simulator.sh` under one lock,
   Debug, unsigned): no errors.
-- Launch on simulator `23BB8FD6-A07D-45B9-A01B-C9726272B8EA` (visionOS 27.2)
+- Launch on simulator (visionOS 27.2)
   with `-froxel-selftest` **[sim]**. An earlier `com.lonje.froxel.tabletop`
   was running there with a "Recover unsaved work?" prompt; to leave its
   container and recovery files alone this build was installed as

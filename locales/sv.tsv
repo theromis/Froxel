@@ -713,7 +713,7 @@
 	Lens aperture; 0 keeps everything in focus.	Objektivbländare; 0 håller allt i fokus.
 	Library	Bibliotek
 	Light	Ljus
-	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is frog-world's Old Pond region; viewport is the editor's light (MCP preview lighting)	Belys Spara förhandsvisning och kontaktarken som ett spel gör: en sol, ett platt omgivningsljus, exponering, en bakgrund och en LUT-gradering, utan skuggor. old_pond är frog-worlds Old Pond-region; viewport är redigerarens ljus (MCP preview lighting)
+	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Belys Spara förhandsvisning och kontaktarken som ett spel gör: en sol, ett platt omgivningsljus, exponering, en bakgrund och en LUT-gradering, utan skuggor. old_pond är en förinställning för varmt utomhusljus; viewport är redigerarens ljus (MCP preview lighting)
 	Light and background	Ljus och bakgrund
 	Light given off	Utstrålat ljus
 	Light preset	Ljusförval
@@ -1436,7 +1436,7 @@
 	The fast lit raster of the viewport, from this camera angle	Visningsytans snabba belysta raster, från denna kameravinkel
 	The first column's yaw; −90 is face-on for a model facing −Y	Första kolumnens gir; −90 är rakt framifrån för en modell som vetter mot −Y
 	The flow the rows run along	Flödet som raderna löper längs
-	The gameplay camera: frog-world's, orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spelkameran: frog-worlds, ortografisk, gir -135, tipp 32, om inte Kameraförval… eller användarens camera_presets.json omdefinierar game; vriden med Placeringsvridning (MCP set_view och preview preset game)
+	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spelkameran: ortografisk, gir -135, tipp 32, om inte Kameraförval… eller användarens camera_presets.json omdefinierar game; vriden med Placeringsvridning (MCP set_view och preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Bildens rektangel i pixlar: x y bredd höjd. Tomt är hela bilden.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Den största bildrutan fyller sin ruta minus utfyllnaden; av, ett fast antal pixlar per voxel
 	The leaves' slot	Lövens plats

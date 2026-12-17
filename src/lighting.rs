@@ -38,7 +38,7 @@ const BUILTIN: &str = r##"{
     "description": "The edit viewport's light: the document's sun over a grey ambient."
   },
   "old_pond": {
-    "description": "frog-world Old Pond: the SunNoShadow DirectionalLight3D of scenes/regions/old_pond/old_pond_region.tscn and the colour ambient, exposure, and background of themes/world/level_01_environment.tres. The level's LUT grade (themes/world/level_grade_lut.png) is the game's file: add it with lut in a project presets file.",
+    "description": "Old Pond uses warm sunlight and cool ambient light. Add a custom LUT in the project presets file.",
     "godotSunBasis": [-0.9191606, 0.25342205, -0.30153123, 0, 0.765535, 0.64339423, 0.39388302, 0.5913826, -0.70364964],
     "sunColor": [1.0, 0.76, 0.48],
     "sunEnergy": 1.45,
