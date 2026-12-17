@@ -820,6 +820,7 @@ impl Session {
         self.path = Some(path.to_path_buf());
         self.name_hint = None;
         self.mark_clean();
+        self.saves += 1;
         let file = path
             .file_name()
             .map(|s| s.to_string_lossy().into_owned())

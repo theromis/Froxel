@@ -284,6 +284,7 @@ def main():
 
     check_lists(work, project, run_godot, line)
     check_level(work, project, run_godot, line)
+    check_refresh(work, project, run_godot, line)
 
     shutil.rmtree(work, ignore_errors=True)
     print("ok: raw, placed, capsule and moved bakes; a failed bake kept the previous scene;")
@@ -421,6 +422,102 @@ def check_lists(work, project, run_godot, line):
     finally:
         bridge.terminate()
         bridge.wait(timeout=10)
+
+
+# Refresh on save: the node edits radius, then the input is replaced by a save that changed
+# radius and seed. Keep Mine keeps this node's radius and takes the saved seed; then a save
+# that changed only seed is imported with an export, with no conflict.
+CHECK_REFRESH = """extends SceneTree
+
+func _initialize() -> void:
+\tcall_deferred("run")
+
+func pump(bridge: Node3D, until: Callable, seconds: float) -> bool:
+\tvar limit := Time.get_ticks_msec() + int(seconds * 1000)
+\twhile Time.get_ticks_msec() < limit:
+\t\tbridge.poll_bridge()
+\t\tif until.call():
+\t\t\treturn true
+\t\tawait process_frame
+\treturn false
+
+func swap(source: String, target: String) -> void:
+\tvar staged := target + ".part"
+\tDirAccess.copy_absolute(source, staged)
+\tDirAccess.rename_absolute(staged, target)
+
+func run() -> void:
+\tvar args := OS.get_cmdline_user_args()
+\tvar bridge: Node3D = load("res://addons/froxel_bridge/bridge.gd").new()
+\troot.add_child(bridge)
+\tbridge.refresh_on_save = true
+\tbridge.session_file = args[0]
+\tbridge.connect_bridge()
+\tvar report := {"schema": await bridge.wait_schema()}
+\treport["set"] = bridge.set_parameter("radius", 9)
+\tvar applied := func(): return bridge.applied == bridge.wanted and bridge.applied >= 0 and not bridge.dirty
+\treport["first"] = await pump(bridge, applied, 30)
+\treport["seen"] = await pump(bridge, func(): return bridge.saves_seen >= 0, 10)
+\tvar before: int = bridge.applied
+\tswap(args[1], args[3])
+\treport["refreshed"] = await pump(bridge, func(): return bridge.applied > before and applied.call() and bridge.refresh_id < 0, 30)
+\treport["conflicts"] = Array(bridge.conflicts)
+\treport["radius"] = bridge.values["0/radius"]
+\treport["seed"] = bridge.values["0/seed"]
+\treport["status"] = bridge.status
+\tbefore = bridge.applied
+\tswap(args[2], args[3])
+\treport["exported"] = await pump(bridge, func(): return bridge.applied > before and applied.call() and bridge.refresh_id < 0 and bridge.export_id < 0, 30)
+\treport["conflicts2"] = Array(bridge.conflicts)
+\treport["seed2"] = bridge.values["0/seed"]
+\treport["radius2"] = bridge.values["0/radius"]
+\treport["merge"] = bridge.merge_refresh({"a": 1, "b": 2.0, "c": true}, {"a": 3, "b": 2.0, "c": false}, {"a": true, "b": true}, false)
+\tprint("REFRESH=", JSON.stringify(report))
+\tquit(0)
+"""
+
+
+def mcp(steps):
+    calls = [dict(jsonrpc="2.0", id=1, method="initialize", params={})]
+    for i, (name, args) in enumerate(steps, 2):
+        calls.append(dict(jsonrpc="2.0", id=i, method="tools/call", params=dict(name=name, arguments=args)))
+    done = subprocess.run([str(BIN), "mcp"], text=True, capture_output=True, timeout=120,
+                          input="".join(json.dumps(call) + "\n" for call in calls), check=True)
+    for reply in map(json.loads, done.stdout.splitlines()):
+        assert "error" not in reply and not reply["result"].get("isError"), reply
+
+
+def check_refresh(work, project, run_godot, line):
+    live = work / "live.vox"
+    shutil.copy(VOX, live)
+    both = work / "saved_both.vox"
+    seed_only = work / "saved_seed.vox"
+    mcp([("open_file", dict(path=str(VOX))), ("set_params", dict(values={"radius": 12, "seed": 5})),
+         ("regenerate", {}), ("save_file", dict(path=str(both)))])
+    mcp([("open_file", dict(path=str(both))), ("set_params", dict(values={"radius": 9, "seed": 7})),
+         ("regenerate", {}), ("save_file", dict(path=str(seed_only)))])
+    (project / "check_refresh.gd").write_text(CHECK_REFRESH)
+    bridge = subprocess.Popen([str(BIN), "bridge", "--input", str(live), "--port", "0"],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        session = next(row.strip().split("=", 1)[1] for row in bridge.stdout
+                       if row.startswith("FROXEL_SESSION="))
+        done = run_godot("--script", "res://check_refresh.gd", "--", session, str(both), str(seed_only), str(live))
+        report = line(done.stdout, "REFRESH=")
+    finally:
+        bridge.terminate()
+        bridge.wait(timeout=10)
+    assert report["schema"] == "" and report["set"] == "", report
+    assert report["first"] and report["seen"] and report["refreshed"], report
+    assert report["conflicts"] == ["0/radius"], report
+    assert report["radius"] == 9 and report["seed"] == 5, report
+    assert "kept yours" in report["status"], report
+    assert report["exported"] and report["conflicts2"] == [], report
+    assert report["seed2"] == 7 and report["radius2"] == 9, report
+    merge = report["merge"]
+    assert merge["values"] == {"a": 3, "b": 2.0, "c": False} and merge["conflicts"] == ["a"], merge
+    assert merge["send"] is False, merge
+    print("ok: refresh on save keeps edited values, takes the rest, and exports without a rerun")
 
 
 if __name__ == "__main__":

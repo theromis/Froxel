@@ -56,6 +56,19 @@ class ProtocolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 protocol.accept_result(session, path)
 
+    def test_refresh_merge(self):
+        mine = {"0/radius": 9.0, "0/seed": 1, "0/tint": [1.0, 0.0, 0.0], "0/flag": True}
+        saved = {"0/radius": 12.0, "0/seed": 5, "0/tint": [1.0, 0.0, 0.0000001], "0/flag": False}
+        edited = {"0/radius", "0/tint"}
+        values, conflicts, send = protocol.merge_refresh(mine, saved, edited, True)
+        self.assertEqual(conflicts, ["0/radius"])
+        self.assertTrue(send)
+        self.assertEqual(values, {**saved, "0/radius": 9.0})
+        values, conflicts, send = protocol.merge_refresh(mine, saved, edited, False)
+        self.assertEqual((values, conflicts, send), (saved, ["0/radius"], False))
+        self.assertEqual(protocol.merge_refresh(mine, saved, set(), True), (saved, [], False))
+        self.assertFalse(protocol.same_value(1, True))
+
 
 if __name__ == "__main__":
     unittest.main()

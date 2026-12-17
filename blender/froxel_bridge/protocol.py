@@ -55,3 +55,33 @@ def accept_result(session, path):
     if os.path.dirname(file) != root or not file.endswith(".glb"):
         raise ValueError("result path outside session directory")
     return file
+
+
+def same_value(a, b):
+    """Parameter values as the bridge sends them: numbers within a small
+    tolerance, lists entry by entry, anything else by equality."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= 1e-6 * max(1.0, abs(a), abs(b))
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_value(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def merge_refresh(mine, saved, edited, keep_mine):
+    """Merge a refresh on save. A parameter not edited here takes the saved
+    value; one edited here that the save also changed is a conflict, kept
+    as mine or taken from the save. Returns the values, the sorted conflict
+    ids, and whether this client's values have to be sent back."""
+    out = dict(saved)
+    conflicts = []
+    send = False
+    for key, value in saved.items():
+        if key not in edited or key not in mine or same_value(mine[key], value):
+            continue
+        conflicts.append(key)
+        if keep_mine:
+            out[key] = mine[key]
+            send = True
+    return out, sorted(conflicts), send

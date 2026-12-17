@@ -4,6 +4,11 @@
 
 ### Added
 
+- Refresh on save for the Godot and Blender bridges, opt-in: the client
+  imports the document again when Froxel saves it (or when the input of
+  `froxel bridge` changes on disk), keeps the parameters it edited when the
+  save changed them too (or takes Froxel's, by On Conflict), and names the
+  conflicts. The bridge protocol gains `status` and `export`.
 - Clips timeline: the Clips section draws the selected clip's keys on a
   timeline with a playhead (click or drag), Play and Pause, and Loop; the
   viewport shows the clip's pose at the playhead, looping across the end

@@ -1480,6 +1480,9 @@ pub struct Session {
     /// window asks to close, so edits are not hashed every frame.
     clean: Option<Box<history::Clean>>,
     saved_epoch: u64,
+    /// Saves of the document since this session began, for the bridge's
+    /// `status`: a client refreshes when the count changes.
+    pub(crate) saves: u64,
     /// A panel drag in progress: edits gather into one undo step until it ends.
     gesture: bool,
     /// A stack change the window is evaluating on a worker thread.

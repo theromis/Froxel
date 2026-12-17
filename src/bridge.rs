@@ -40,6 +40,10 @@ pub const REPLY_TIMEOUT: Duration = SCRIPT_TIMEOUT.saturating_add(REPLY_MARGIN);
 pub enum Op {
     Describe,
     Evaluate(Map<String, Value>),
+    /// How many times the document was saved, for a client's refresh on save.
+    Status,
+    /// The glb of the document as it is: no values, no script run.
+    Export,
 }
 
 pub struct BridgeJob {
@@ -211,7 +215,7 @@ pub fn run(args: &[String]) -> i32 {
     }
 }
 
-struct ServeArgs {
+pub(crate) struct ServeArgs {
     port: u16,
     input: PathBuf,
     color_atlas: bool,
@@ -355,19 +359,18 @@ Godot and Blender connect with the session file. See docs/bridges.md."
 }
 
 fn serve(args: &ServeArgs) -> Result<(), String> {
-    let mut session = Session::new();
-    session.open_vox(&args.input)?;
+    let mut session = open_input(args)?;
     if let Some(note) = session.scene_shift_note() {
         eprintln!("{note}");
     }
-    session.export.color_atlas = args.color_atlas;
-    session.export.ao_strength = args.ao_strength;
-    session.export.ao_radius = args.ao_radius;
-    session.export.ao_target = args.ao_target;
-    session.export.bake = args.bake.clone();
+    let mut stamp = file_stamp(&args.input);
     let server = BridgeServer::start(args.port).map_err(|err| err.to_string())?;
     loop {
-        match server.wait(Duration::from_secs(1)) {
+        let job = server.wait(Duration::from_secs(1));
+        // The input saved by another program counts as a save of this
+        // document: it is read again before the next request.
+        reload_if_saved(&mut session, args, &mut stamp);
+        match job {
             Ok(Some(job)) => {
                 let result = dispatch(&mut session, &server.root, job.id, &job.op);
                 let _ = job.reply.send(result);
@@ -375,6 +378,46 @@ fn serve(args: &ServeArgs) -> Result<(), String> {
             Ok(None) => {}
             Err(()) => return Err("bridge stopped".into()),
         }
+    }
+}
+
+fn open_input(args: &ServeArgs) -> Result<Session, String> {
+    let mut session = Session::new();
+    session.open_vox(&args.input)?;
+    session.export.color_atlas = args.color_atlas;
+    session.export.ao_strength = args.ao_strength;
+    session.export.ao_radius = args.ao_radius;
+    session.export.ao_target = args.ao_target;
+    session.export.bake = args.bake.clone();
+    Ok(session)
+}
+
+/// The input's modification time and length, `None` while it cannot be read.
+pub(crate) fn file_stamp(path: &Path) -> Option<(std::time::SystemTime, u64)> {
+    let meta = fs::metadata(path).ok()?;
+    Some((meta.modified().ok()?, meta.len()))
+}
+
+/// Open the input again when its stamp changed, keeping the save count and
+/// adding one. A file that does not open keeps the document as it was and
+/// is reported once.
+pub(crate) fn reload_if_saved(
+    session: &mut Session,
+    args: &ServeArgs,
+    stamp: &mut Option<(std::time::SystemTime, u64)>,
+) {
+    let now = file_stamp(&args.input);
+    if now.is_none() || now == *stamp {
+        return;
+    }
+    *stamp = now;
+    match open_input(args) {
+        Ok(mut fresh) => {
+            fresh.saves = session.saves + 1;
+            *session = fresh;
+            eprintln!("Reloaded {}", args.input.display());
+        }
+        Err(err) => eprintln!("Kept the open document: {err}"),
     }
 }
 
@@ -389,6 +432,36 @@ pub fn dispatch(session: &mut Session, root: &Path, id: i64, op: &Op) -> Result<
             "server": env!("CARGO_PKG_VERSION"),
         })),
         Op::Evaluate(values) => evaluate(session, root, id, values),
+        Op::Status => Ok(json!({
+            "op": "status",
+            "saves": session.saves,
+            "unsaved": session.has_unsaved_changes(),
+        })),
+        Op::Export => {
+            let path = root.join(format!("result-{id}.glb"));
+            crate::export::export_with(session, &path, &export_options(session))?;
+            prune_results(root);
+            let path = path.to_str().ok_or("result path is not utf-8")?;
+            Ok(json!({"op": "result", "path": path}))
+        }
+    }
+}
+
+/// The Export panel's options, as File > Export Mesh uses them.
+fn export_options(session: &Session) -> crate::export::MeshExport {
+    crate::export::MeshExport {
+        vertex_colors: session.export.vertex_colors,
+        merge: session.export.merge,
+        export_hidden: session.export.export_hidden,
+        split_objects: session.export.split_objects,
+        color_atlas: session.export.color_atlas,
+        ao_strength: session.export.ao_strength,
+        ao_radius: session.export.ao_radius,
+        ao_target: session.export.ao_target,
+        bake: session.export.bake.clone(),
+        game_view: session.export.game_view.clone(),
+        bevel: session.export.bevel,
+        face_uv: session.export.face_uv,
     }
 }
 
@@ -496,21 +569,7 @@ fn evaluate_within(
                     }
                 })?;
         }
-        let options = crate::export::MeshExport {
-            vertex_colors: session.export.vertex_colors,
-            merge: session.export.merge,
-            export_hidden: session.export.export_hidden,
-            split_objects: session.export.split_objects,
-            color_atlas: session.export.color_atlas,
-            ao_strength: session.export.ao_strength,
-            ao_radius: session.export.ao_radius,
-            ao_target: session.export.ao_target,
-            bake: session.export.bake.clone(),
-            game_view: session.export.game_view.clone(),
-            bevel: session.export.bevel,
-            face_uv: session.export.face_uv,
-        };
-        crate::export::export_with(session, &path, &options)
+        crate::export::export_with(session, &path, &export_options(session))
     })?;
     prune_results(root);
     let path = path.to_str().ok_or("result path is not utf-8")?;
@@ -696,6 +755,8 @@ fn parse_request(msg: &Value, token: &str, last_id: i64) -> Result<(i64, Op), St
     }
     match msg.get("op").and_then(Value::as_str) {
         Some("describe") => Ok((id, Op::Describe)),
+        Some("status") => Ok((id, Op::Status)),
+        Some("export") => Ok((id, Op::Export)),
         Some("evaluate") => match msg.get("values") {
             Some(Value::Object(values)) => Ok((id, Op::Evaluate(values.clone()))),
             _ => Err("expected values".into()),
@@ -849,6 +910,8 @@ fn serve_conn(
                     let what = match op {
                         Op::Describe => "describe",
                         Op::Evaluate(_) => "bake",
+                        Op::Status => "status",
+                        Op::Export => "export",
                     };
                     let (reply_tx, reply_rx) = mpsc::channel();
                     if tx

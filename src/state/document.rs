@@ -198,6 +198,7 @@ impl Session {
             pending_deferred: Vec::new(),
             clean: None,
             saved_epoch: 0,
+            saves: 0,
             gesture: false,
             modifier_job: None,
             undo: Vec::new(),

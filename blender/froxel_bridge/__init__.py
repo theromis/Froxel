@@ -18,6 +18,7 @@ import bpy
 from bpy.props import (
     BoolProperty,
     CollectionProperty,
+    EnumProperty,
     FloatProperty,
     FloatVectorProperty,
     IntProperty,
@@ -31,12 +32,15 @@ _client = None
 
 # floats, vec2s and vec3s are edited as JSON text: [1, 2] or [[0, 0], [4, 2]].
 LISTS = ("floats", "vec2s", "vec3s")
+# How often a refresh on save asks Froxel whether the document was saved.
+STATUS_EVERY = 1.0
 
 
 def _tag(self, context):
     if _suspend or _client is None:
         return
     clamp(self)
+    _client.touched.add(self.socket_id)
     _client.mark()
 
 
@@ -84,6 +88,18 @@ class Client:
         self.scene = None
         self.status = "Disconnected"
         self.running = False
+        self.reset_refresh()
+
+    def reset_refresh(self):
+        # Parameter ids edited here since the last refresh on save.
+        self.touched = set()
+        self.saves_seen = -1
+        # The status request in flight: -1 for none, -2 when the server has no status.
+        self.status_pending = -1
+        self.status_due = 0.0
+        self.refresh_id = -1
+        self.export_id = -1
+        self.conflicts = []
 
     def connect(self, path):
         self.close()
@@ -101,6 +117,7 @@ class Client:
         self.wanted = -1
         self.dirty = False
         self.running = True
+        self.reset_refresh()
         self.scene = bpy.context.scene
         self.status = "Connecting"
         self.send("describe")
@@ -142,6 +159,16 @@ class Client:
         if self.dirty and time.monotonic() >= self.due:
             self.dirty = False
             self.wanted = self.send("evaluate", {"values": snapshot()})
+        scene = self.scene or bpy.context.scene
+        if (
+            scene is not None
+            and scene.froxel_refresh_on_save
+            and self.status_pending == -1
+            and self.refresh_id < 0
+            and time.monotonic() >= self.status_due
+        ):
+            self.status_due = time.monotonic() + STATUS_EVERY
+            self.status_pending = self.send("status")
         if self.out:
             try:
                 sent = self.sock.send(self.out)
@@ -164,19 +191,70 @@ class Client:
             return
         op = message.get("op")
         if op == "error":
+            if int(message.get("id", -1)) == self.status_pending:
+                # A Froxel older than refresh on save: stop asking.
+                self.status_pending = -2
+                self.status = "This Froxel does not report saves; update it to refresh on save"
+                return
             self.status = str(message.get("message"))
             return
+        if op == "status":
+            self.status_pending = -1
+            self.on_status(int(message.get("saves", 0)))
+            return
         if op == "schema":
+            if int(message.get("id", -1)) == self.refresh_id:
+                self.refresh_id = -1
+                self.refresh_schema(message.get("parameters") or [])
+                return
             apply_schema(message.get("parameters") or [])
             self.status = "Connected"
             self.mark()
             return
         if op == "result":
+            if int(message.get("id", -1)) == self.export_id and not self.dirty:
+                self.wanted = self.export_id
+            self.export_id = -1
             if self.dirty or int(message.get("id", -1)) != self.wanted:
                 return
             path = protocol.accept_result(self.session, message.get("path", ""))
             import_result(path)
             self.status = "Applied revision %s" % message["id"]
+            if self.conflicts:
+                self.status += "; %s: %s" % (self.conflict_note(), ", ".join(self.conflicts))
+
+    def on_status(self, saves):
+        """The first count is where this connection starts; a later, different count is a save."""
+        if self.saves_seen < 0 or saves == self.saves_seen:
+            self.saves_seen = saves
+            return
+        self.saves_seen = saves
+        self.refresh_id = self.send("describe")
+
+    def keep_mine(self):
+        scene = self.scene or bpy.context.scene
+        return scene is None or scene.froxel_on_conflict == "MINE"
+
+    def conflict_note(self):
+        return "kept yours, changed in Froxel too" if self.keep_mine() else "took Froxel's, changed here too"
+
+    def refresh_schema(self, parameters):
+        """Merge the saved document's parameters with the panel's. Untouched ones
+        take the saved value; ones edited here and changed by the save follow On
+        Conflict. With nothing of the panel's to send back, the document is
+        imported as it is, without running its scripts again."""
+        mine = snapshot()
+        apply_schema(parameters)
+        values, self.conflicts, send = protocol.merge_refresh(
+            mine, snapshot(), self.touched, self.keep_mine()
+        )
+        self.touched = set()
+        write_values(values)
+        if send:
+            self.mark()
+        else:
+            self.export_id = self.send("export")
+            self.wanted = self.export_id
 
 
 def snapshot():
@@ -200,6 +278,32 @@ def snapshot():
             except ValueError:
                 values[item.socket_id] = item.text
     return values
+
+
+def write_values(values):
+    """Set the panel's parameters from wire values, without sending them."""
+    global _suspend
+    scene = bpy.context.scene or (_client.scene if _client else None)
+    if scene is None:
+        return
+    _suspend = True
+    try:
+        for item in scene.froxel_params:
+            if item.socket_id not in values:
+                continue
+            value = values[item.socket_id]
+            if item.kind == "float":
+                item.number = float(value)
+            elif item.kind == "int":
+                item.integer = int(value)
+            elif item.kind == "bool":
+                item.flag = bool(value)
+            elif item.kind == "color":
+                item.color = (float(value[0]), float(value[1]), float(value[2]))
+            elif item.kind in LISTS:
+                item.text = value if isinstance(value, str) else json.dumps(value)
+    finally:
+        _suspend = False
 
 
 def apply_schema(parameters):
@@ -418,6 +522,9 @@ class FROXEL_PT_bridge(bpy.types.Panel):
         row.operator("froxel.connect", text="Connect / Refresh")
         row.operator("froxel.disconnect", text="Stop")
         layout.label(text=_client.status if _client else "Disconnected")
+        row = layout.row(align=True)
+        row.prop(context.scene, "froxel_refresh_on_save")
+        row.prop(context.scene, "froxel_on_conflict", text="")
         for item in context.scene.froxel_params:
             if item.kind == "float":
                 layout.prop(item, "number", text=item.label)
@@ -448,6 +555,20 @@ def register():
         bpy.utils.register_class(cls)
     bpy.types.Scene.froxel_session = StringProperty(name="Session", subtype="FILE_PATH")
     bpy.types.Scene.froxel_params = CollectionProperty(type=FroxelParam)
+    bpy.types.Scene.froxel_refresh_on_save = BoolProperty(
+        name="Refresh on save",
+        description="Ask Froxel once a second whether the document was saved and import it again",
+        default=False,
+    )
+    bpy.types.Scene.froxel_on_conflict = EnumProperty(
+        name="On conflict",
+        description="A parameter edited here that the saved document also changed",
+        items=(
+            ("MINE", "Keep mine", "Keep this panel's value and send it back to Froxel"),
+            ("FROXEL", "Use Froxel's", "Take the saved document's value"),
+        ),
+        default="MINE",
+    )
     _client = Client()
 
 
@@ -458,6 +579,8 @@ def unregister():
         _client = None
     if bpy.app.timers.is_registered(tick):
         bpy.app.timers.unregister(tick)
+    del bpy.types.Scene.froxel_on_conflict
+    del bpy.types.Scene.froxel_refresh_on_save
     del bpy.types.Scene.froxel_params
     del bpy.types.Scene.froxel_session
     for cls in reversed(CLASSES):

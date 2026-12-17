@@ -543,3 +543,81 @@ for p in path { set(to_int(p[0]), to_int(p[1]), 0, 1); }
     assert_eq!(session.objects[0].cells.get(&(6, 7, 0)), Some(&1));
     let _ = fs::remove_dir_all(root);
 }
+
+#[test]
+fn status_counts_saves_and_export_keeps_hand_edits() {
+    let mut session = scripted();
+    let root = temp_root("status");
+    let status = dispatch(&mut session, &root, 1, &Op::Status).unwrap();
+    assert_eq!(status["op"], "status");
+    assert_eq!(status["saves"], 0);
+    // A hand edit on the scripted object, then a save.
+    session.objects[0].cells.insert((0, 5, 0), 2);
+    assert_eq!(
+        dispatch(&mut session, &root, 2, &Op::Status).unwrap()["unsaved"],
+        true
+    );
+    session.write_vox(&root.join("doc.vox")).unwrap();
+    let status = dispatch(&mut session, &root, 3, &Op::Status).unwrap();
+    assert_eq!(
+        (status["saves"].clone(), status["unsaved"].clone()),
+        (json!(1), json!(false))
+    );
+    // Export writes the document as it is: the script does not run again,
+    // so the hand edit stays and the document is still saved.
+    let reply = dispatch(&mut session, &root, 4, &Op::Export).unwrap();
+    assert_eq!(reply["op"], "result");
+    assert_eq!(
+        &fs::read(reply["path"].as_str().unwrap()).unwrap()[..4],
+        b"glTF"
+    );
+    assert!(session.objects[0].cells.contains_key(&(0, 5, 0)));
+    assert_eq!(
+        dispatch(&mut session, &root, 5, &Op::Status).unwrap()["unsaved"],
+        false
+    );
+    for op in ["status", "export"] {
+        let request = json!({"v": 1, "id": 9, "token": "t", "op": op});
+        assert!(parse_request(&request, "t", -1).is_ok(), "{op}");
+    }
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn the_headless_bridge_reads_its_input_again_once_it_is_saved() {
+    let root = temp_root("reload");
+    let input = root.join("model.vox");
+    let mut source = scripted();
+    source.write_vox(&input).unwrap();
+    let args = ServeArgs {
+        port: 0,
+        input: input.clone(),
+        color_atlas: false,
+        ao_strength: 0.0,
+        ao_radius: DEFAULT_AO_RADIUS,
+        ao_target: crate::export::AoTarget::Auto,
+        bake: None,
+    };
+    let mut session = open_input(&args).unwrap();
+    let mut stamp = file_stamp(&input);
+    reload_if_saved(&mut session, &args, &mut stamp);
+    assert_eq!(session.saves, 0, "an unchanged file is not read again");
+    // Another Froxel saves a wider model.
+    apply_values(&mut source, &map(&[("side", json!(4))])).unwrap();
+    source.regenerate_script_within(0, None).unwrap();
+    std::thread::sleep(Duration::from_millis(20));
+    source.write_vox(&input).unwrap();
+    reload_if_saved(&mut session, &args, &mut stamp);
+    assert_eq!(session.saves, 1);
+    let schema = dispatch(&mut session, &root, 1, &Op::Describe).unwrap();
+    assert_eq!(schema["parameters"][0]["value"], 4);
+    // A broken file keeps the document.
+    fs::write(&input, b"not a vox file at all").unwrap();
+    reload_if_saved(&mut session, &args, &mut stamp);
+    assert_eq!(session.saves, 1);
+    assert_eq!(
+        dispatch(&mut session, &root, 2, &Op::Describe).unwrap()["parameters"][0]["value"],
+        4
+    );
+    let _ = fs::remove_dir_all(&root);
+}

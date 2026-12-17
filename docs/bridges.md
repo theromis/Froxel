@@ -170,7 +170,7 @@ The settings are properties of the node (`bake_voxel_size`, `bake_origin`,
 including the server's own message. They wait up to 420 seconds, a minute
 longer than the server waits for a reply; pass `timeout_msec` to change it.
 
-Godot 4.3+ is the target and 4.5 is tested. The glTF import uses
+Godot 4.3+ is the target; 4.5 and 4.8 are tested. The glTF import uses
 `GLTFDocument`.
 
 ## Blender
@@ -198,8 +198,32 @@ length. **Bake into scene** duplicates
 the current import under an empty named `FroxelBake` and leaves the live
 preview in place.
 
-Blender 4.2+ is the target and 5.2 is tested. The glTF importer add-on has to
+Blender 4.2+ is the target; 5.2 and 5.3 are tested. The glTF importer add-on has to
 be enabled, which it is by default.
+
+## Refresh on save
+
+Off by default. Turn on **Refresh On Save** (Godot: the node's **Refresh**
+group) or **Refresh on save** (Blender: the Froxel tab) and the client asks
+the bridge once a second how many times the document was saved. A save is
+File → Save in the window, or, for `froxel bridge --input`, the input file
+written by any program: the headless bridge reads it again before the next
+request (a file that does not open keeps the document as it was and is
+reported on stderr). When the count changes the client asks for the schema
+again and imports the saved document:
+
+- a parameter not edited in the client takes the saved value;
+- a parameter edited in the client since the last refresh that the save also
+  changed is a conflict. **On Conflict** settles it: Keep Mine (the default)
+  keeps the client's value and sends it back, so Froxel's document has it
+  again; Use Froxel's takes the saved value. The status names the
+  conflicting parameters, and Godot also warns in the Output panel;
+- with nothing of the client's to send back, the import is an `export`: the
+  document as saved, with no script run, so hand edits on a scripted object
+  stay.
+
+A Froxel without `status` answers it with an error; the client then says so
+once and stops asking. The bake settings and Bake are unchanged.
 
 ## Protocol
 
@@ -227,6 +251,11 @@ connection open.
 
 Replies echo `v` and `id`:
 
+- `status` (asked with `{"op":"status"}`): `saves`, how many times the
+  document was saved since the bridge started (the headless bridge counts
+  each change of its input file), and `unsaved`, whether it has edits since
+- `export` (asked with `{"op":"export"}`) is answered with `result`: the glb
+  of the document as it is, with no values and no script run
 - `schema`: `parameters`, each `{id, name, object, objectName, type, value, min?, max?, maxLen?}`, and `server`, the Froxel version that answered
 - `result`: absolute `path` of a glb inside the session directory
 - `error`: `message`

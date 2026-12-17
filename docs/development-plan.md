@@ -248,6 +248,9 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 
 ### Unity Froxel Bridge
 
+Set aside (the user, 2026-12-17): no Unity work until it is asked for
+again. The items stay as the plan for it.
+
 - [ ] Choose supported Unity editor versions and a glTF importer. Document
   dependencies and licenses. Provide an installable Unity Package Manager
   package, a sample scene and setup instructions.
@@ -272,6 +275,12 @@ is a Unity Editor package using the existing Froxel Bridge protocol.
 - [ ] Add opt-in refresh on save with conflict handling for local edits.
   Extend existing collision and batch export controls with reusable
   engine profiles, tilesets and mobile mesh budgets.
+  - Refresh on save (2026-12-17): bridge `status` and `export`, the headless
+    bridge reading its input again, Godot **Refresh On Save** and **On
+    Conflict**, Blender **Refresh on save**; `tests/bridge_godot.py` and
+    `tests/bridge_blender.py` save mid-session and check the merge. Unity
+    items are set aside (the user, 2026-12-17). Open: engine profiles,
+    tilesets, mobile mesh budgets.
 - [ ] Track source assets and generated files in a project view. Test moving
   a project between computers and rebuilding outputs from relative paths.
 

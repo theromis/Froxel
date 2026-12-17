@@ -14,11 +14,24 @@ const WAIT_TIMEOUT_MSEC := 420000
 
 enum BakeOrigin { SOURCE, CENTER, BOTTOM_CENTER }
 enum BakeCollision { NONE, BOX, CAPSULE, TRIMESH }
+enum OnConflict { KEEP_MINE, USE_FROXEL }
+
+## How often a refresh on save asks Froxel whether the document was saved.
+const STATUS_EVERY_MSEC := 1000
 
 @export_file("*.json") var session_file: String = ""
 @export_file("*.tscn") var bake_path: String = "res://baked_froxel.tscn"
 @export_storage var schema: Array = []
 @export_storage var values: Dictionary = {}
+
+@export_group("Refresh")
+## Ask Froxel once a second whether the document was saved (in the window, or the input file
+## of a headless bridge) and import it again when it was. Off by default.
+@export var refresh_on_save: bool = false
+## A parameter edited on this node that the saved document also changed: keep this node's
+## value (sent back to Froxel) or take the saved one. The status names the parameters.
+@export var on_conflict: OnConflict = OnConflict.KEEP_MINE
+@export_group("")
 
 @export_group("Bake")
 ## Metres per voxel. 1 keeps the glTF's units, one unit per voxel. The preview uses it too.
@@ -54,6 +67,18 @@ var preview: Node3D
 var status: String = "Disconnected"
 var fault: String = ""
 var described: bool = false
+## Parameter ids edited on this node since the last refresh on save.
+var touched: Dictionary = {}
+var saves_seen: int = -1
+var status_due: int = 0
+## The id of the status request in flight, -1 for none, -2 when the server has no status.
+var status_pending: int = -1
+## The id of the describe a save asked for; its schema is merged, not kept.
+var refresh_id: int = -1
+## The id of an export a refresh with nothing of its own to send asked for.
+var export_id: int = -1
+## The ids of the parameters the last refresh found changed on both sides.
+var conflicts: PackedStringArray = PackedStringArray()
 
 func connect_bridge() -> void:
 	fault = ""
@@ -64,6 +89,10 @@ func connect_bridge() -> void:
 	output.clear()
 	wanted = -1
 	applied = -1
+	saves_seen = -1
+	status_pending = -1
+	refresh_id = -1
+	export_id = -1
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(session_file))
 	if not parsed is Dictionary or parsed.get("host") != "127.0.0.1" or parsed.get("v") != 1:
 		fail("Invalid loopback session file")
@@ -102,6 +131,10 @@ func poll_bridge() -> void:
 		if dirty and Time.get_ticks_msec() >= due:
 			dirty = false
 			wanted = send_command("evaluate", {"values": wire_values()})
+		if refresh_on_save and described and status_pending == -1 and refresh_id < 0 \
+				and Time.get_ticks_msec() >= status_due:
+			status_due = Time.get_ticks_msec() + STATUS_EVERY_MSEC
+			status_pending = send_command("status")
 		if not output.is_empty():
 			var sent := peer.put_partial_data(output)
 			if sent[0] != OK:
@@ -159,10 +192,25 @@ func handle(message: Dictionary) -> void:
 	if message.get("v") != 1:
 		return
 	if message.get("op") == "error":
+		if int(message.get("id", -1)) == status_pending:
+			# A Froxel older than refresh on save: stop asking.
+			status_pending = -2
+			fail("This Froxel does not report saves; update it to refresh on save")
+			return
 		fail(str(message.get("message")))
+	elif message.get("op") == "status":
+		status_pending = -1
+		on_status(int(message.saves))
 	elif message.get("op") == "schema":
-		apply_schema(message.parameters)
+		if int(message.id) == refresh_id:
+			refresh_id = -1
+			refresh_schema(message.parameters)
+		else:
+			apply_schema(message.parameters)
 	elif message.get("op") == "result":
+		if int(message.id) == export_id and not dirty:
+			wanted = export_id
+		export_id = -1
 		if dirty or int(message.id) != wanted:
 			return
 		var path := str(message.path)
@@ -182,13 +230,77 @@ func handle(message: Dictionary) -> void:
 		applied = wanted
 		fault = ""
 		status = "Applied revision %s" % applied
+		if not conflicts.is_empty():
+			status += "; %s: %s" % [conflict_note(), ", ".join(conflicts)]
+
+## The first count is where this connection starts; a later, different count is a save.
+func on_status(saves: int) -> void:
+	if saves_seen < 0:
+		saves_seen = saves
+		return
+	if saves == saves_seen:
+		return
+	saves_seen = saves
+	refresh_id = send_command("describe")
+
+func conflict_note() -> String:
+	return "kept yours, changed in Froxel too" if on_conflict == OnConflict.KEEP_MINE \
+		else "took Froxel's, changed here too"
+
+## The saved document's parameters, merged with this node's: a parameter not edited here takes
+## the saved value; one edited here and also changed in the saved document is a conflict,
+## settled by on_conflict. When nothing of this node's has to go back, the saved document is
+## imported as it is, without running its scripts again, so hand edits in Froxel stay.
+func refresh_schema(incoming: Array) -> void:
+	var mine := values.duplicate()
+	apply_schema(incoming, false)
+	var merged := merge_refresh(mine, values, touched, on_conflict == OnConflict.KEEP_MINE)
+	values = merged.values
+	conflicts = merged.conflicts
+	touched.clear()
+	if conflicts.size() > 0:
+		push_warning("Froxel: %s: %s" % [conflict_note(), ", ".join(conflicts)])
+	notify_property_list_changed()
+	if merged.send:
+		queue_evaluation()
+	else:
+		export_id = send_command("export")
+		wanted = export_id
+
+## Pure merge of a refresh, kept apart for tests. Returns values, conflicts and whether this
+## node's values have to be sent back.
+static func merge_refresh(mine: Dictionary, saved: Dictionary, edited: Dictionary, keep_mine: bool) -> Dictionary:
+	var out := saved.duplicate()
+	var clashes := PackedStringArray()
+	var send := false
+	for id in saved:
+		if not edited.has(id) or not mine.has(id):
+			continue
+		if same_value(mine[id], saved[id]):
+			continue
+		clashes.append(str(id))
+		if keep_mine:
+			out[id] = mine[id]
+			send = true
+	clashes.sort()
+	return {"values": out, "conflicts": clashes, "send": send}
+
+static func same_value(a: Variant, b: Variant) -> bool:
+	if typeof(a) != typeof(b):
+		return false
+	if a is float:
+		return is_equal_approx(a, b)
+	if a is Color:
+		return a.is_equal_approx(b)
+	return a == b
 
 func accept_result(path: String) -> bool:
 	var root := str(session.root).simplify_path().trim_suffix("/")
 	var file := path.simplify_path()
 	return file.get_base_dir() == root and file.get_extension() == "glb" and not file.get_file().contains("..")
 
-func apply_schema(incoming: Array) -> void:
+## keep_previous keeps this node's still-valid values over the schema's, as Connect / Refresh does.
+func apply_schema(incoming: Array, keep_previous: bool = true) -> void:
 	schema = incoming
 	var previous := values.duplicate()
 	values.clear()
@@ -216,7 +328,7 @@ func apply_schema(incoming: Array) -> void:
 			"floats", "vec2s", "vec3s":
 				value = to_list(value, str(spec.type))
 		var id := str(spec.id)
-		values[id] = previous[id] if still_valid(previous.get(id), spec) else value
+		values[id] = previous[id] if keep_previous and still_valid(previous.get(id), spec) else value
 		var group := str(spec.objectName).replace("/", " ")
 		if group == "":
 			group = "Object %s" % spec.object
@@ -227,10 +339,11 @@ func apply_schema(incoming: Array) -> void:
 		if fields.has(prop):
 			prop = "%s/%s" % [group, id.replace("/", " ")]
 		fields[prop] = id
-	notify_property_list_changed()
-	queue_evaluation()
 	described = true
 	fault = ""
+	if keep_previous:
+		notify_property_list_changed()
+		queue_evaluation()
 
 ## A value kept from an earlier schema stays only while it has the same type and
 ## range; otherwise every evaluation would be rejected until it is edited.
@@ -348,6 +461,7 @@ func _set(property: StringName, value: Variant) -> bool:
 	if not fields.has(str(property)):
 		return false
 	values[fields[str(property)]] = value
+	touched[fields[str(property)]] = true
 	queue_evaluation()
 	return true
 
