@@ -736,6 +736,8 @@ fn the_header_agrees_with_the_rust_side() {
             "{name}"
         );
     }
+    assert_eq!(define("FX_FILE_SAVED"), i64::from(FX_FILE_SAVED));
+    assert_eq!(define("FX_FILE_OPENED"), i64::from(FX_FILE_OPENED));
     assert_eq!(froxel_tt_struct_size(99), 0);
     // Every function the header declares is defined here.
     let source = include_str!("../src/tabletop/ffi.rs");

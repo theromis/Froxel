@@ -576,6 +576,9 @@
 	Guard	Захист
 	Half cells	Півкомірки
 	Half the side of the square around this object's base the copies stand in	Половина сторони квадрата навколо основи об'єкта, у якому стоять копії
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Відстеження рук тут недоступне. Зводьте пальці, дивлячись на клітинку.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Відстеження рук для Froxel вимкнено (Параметри, Приватність і безпека). Зводьте пальці, дивлячись на клітинку.
+	Hand tracking paused. It resumes in the table space.	Відстеження рук призупинено. Воно продовжиться в просторі столу.
 	Hang vines from object	Звісити ліани з об'єкта
 	Hang vines from selection	Звісити ліани з виділення
 	Height	Висота
@@ -592,6 +595,7 @@
 	High	Висока
 	Highest ground above the floor	Найвища земля над підлогою
 	Hills	Пагорби
+	Hold still, finding your table.	Не рухайтеся, шукаю ваш стіл.
 	Hole size	Розмір отвору
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Порожнини: {0} закритих, клітинок: {1}; найімовірніше, задумано.
 	Horizon	Горизонт
@@ -946,6 +950,7 @@
 	Open copy	Відкрити копію
 	Open the full model, including its rig, as an unsaved copy	Відкрити всю модель разом з ригом як незбережену копію
 	Open this variation as an unsaved copy that keeps its script and parameters	Відкрити цю варіацію як незбережену копію зі скриптом і параметрами
+	Opened {0}.	Відкрито {0}.
 	Open…	Відкрити…
 	Optimize	Оптимізувати
 	Optimize to views	Оптимізувати за видами
@@ -960,6 +965,7 @@
 	Outline	Контур
 	Outline from selection	Контур з виділення
 	Outline points, one u v pair per line, in order	Точки контуру, по одній парі u v на рядок, по порядку
+	Outside the build area.	Поза областю побудови.
 	PNG	PNG
 	Paint	Пофарбувати
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Фарбувати обидва боки за один крок: інструмент повторно запускається з іншого боку площини поперек осі, на власній поверхні того боку, з віддзеркаленою картинкою. Площина — центр об'єкта, якщо В не задає її координату в комірках (кратно 0.5; комірка c займає c..c+1, тож 16 міняє місцями комірки 15 і 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Розмір шматка [мін, макс] у комірках, 1..=16, або одне число.
 	Pieces	Шматки
 	Pieces fall from the top of the box and rest on what is below.	Шматки падають з верху коробки й лягають на те, що внизу.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Зводьте пальці, дивлячись на клітинку, або ввімкніть руки, щоб торкатися клітинок.
 	Pit depth	Глибина ямок
 	Pits	Ямки
 	Pivot	Опорна точка
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Пластин на кільце від центру назовні, наприклад 5 9.
 	Point	Точка
 	Point at selection	Точка біля виділення
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Вказуйте кінчиком вказівного пальця; зведіть великий і вказівний, щоб будувати. Зведення пальців за поглядом не використовуються.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхній центр виділення. Коробка: коробка колізії за виділенням. З'єднувач: стикувальний кінець у центрі виділення.
 	Points	Точки
 	Points placed: {0}	Поставлено точок: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Зберегти аркуш у вибраному форматі метаданих
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Зберегти цей поворот як Спокій кістки, щоб частина зберігала кут у файлі й експорті glTF (MCP set_bone restFromPose)
 	Save to My models	Зберегти в Мої моделі
+	Saved {0}.	Збережено {0}.
 	Scale	Масштаб
 	Scale across the axis at the origin.	Масштаб поперек осі на початку.
 	Scale at the end of the length.	Масштаб у кінці довжини.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Витків уздовж осі
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Повертає візерунок, у градусах: для канелюр — частка довжини контуру, для клинів — кут. 0 ставить ребро в 0.
 	Twist	Скручування
+	Two hands: the stroke was cancelled.	Дві руки: мазок скасовано.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Введіть #rrggbb або #rrggbbaa і натисніть Return: MCP set_palette color для активного слота.
 	U	U
 	Undo	Відмінити
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Вокселів: {0}
 	Voxels: {0} · objects: {1}	Вокселів: {0} · об'єктів: {1}
 	Wait for the sheet to finish	Дочекайтеся завершення аркуша
+	Waiting for permission to follow your hands.	Очікування дозволу стежити за руками.
 	Wall	Стіна
 	Water	Вода
 	Water level	Рівень води

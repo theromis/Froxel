@@ -45,6 +45,9 @@ header, **[sim-build]** compiles for the generic visionOS Simulator,
       cursors, hover, pinch strokes, opt-in and fallback (ABI version 2)
       [host][abi][sim-build]; synthetic joints only, no real hand
       ([R6](#r6-2026-12-16-direct-hand-control)).
+- [x] R7 System pinches and the shell's texts in Rust (ABI version 4)
+      [host][abi]; see [R7](#r7-2026-12-17-system-pinches-and-texts-in-rust)
+      for what the simulator checked.
 
 ## Architecture
 
@@ -52,7 +55,7 @@ header, **[sim-build]** compiles for the generic visionOS Simulator,
 visionOS app (App/FroxelTabletopApp.swift, Info.plist)
  └─ TabletopUI (Swift, visionOS only)
      ├─ TabletopViews: control window, mixed ImmersiveSpace, SpatialEventGesture
-     ├─ TabletopModel: forwards events and numbers; no document
+     ├─ TabletopModel: forwards events and numbers; no document, no pinch ids
      ├─ ChunkRenderer: chunk buffers → MeshDescriptor/ModelEntity, root transform
      └─ ARKitAdapter: one ARKitSession: world tracking, planes, world anchor,
         provider state, and (opt-in) hand tracking polled once per frame
@@ -61,6 +64,7 @@ visionOS app (App/FroxelTabletopApp.swift, Info.plist)
       ⇣ C ABI (libfroxel.a, `cargo rustc --lib --features tabletop --crate-type staticlib`)
 src/tabletop/ffi.rs      froxel_tt_*: handle, codes, panics caught, buffers
 src/tabletop/mod.rs      Tabletop: stages, pinch machine, files, recovery
+src/tabletop/spatial.rs  spatial event ids → hands, status lines (tr!)
 src/tabletop/hands.rs    hand skeletons → cursors, aim, hover, pinch, ownership
 src/tabletop/placement.rs room ⇄ cells, table filter, manual pose, 15° snaps, 1/2/4 cm
 src/tabletop/meshes.rs   dirty chunks via gpu::ChunkIndex + mesh::mesh_listed, per slot
@@ -480,6 +484,45 @@ fingertip sphere and the yellow target box beside the Rust-meshed cubes.
 The "Recover unsaved work?" prompt in the screenshots is the recovery copy
 of the previous killed run, as designed.
 
+### R7 (2026-12-17): system pinches and texts in Rust
+
+First written on 2026-12-16 against ABI 2 in the 0.8.0 scenes worktree, and
+ported onto the tabletop that meanwhile reached ABI 3 (grab, dock, library,
+USDZ; `docs/research/spatial-080-progress.md`). The last pinch logic and
+English status lines in `TabletopModel.swift` moved to
+`src/tabletop/spatial.rs` (tested by `tests/tabletop_spatial.rs`):
+
+- `froxel_tt_spatial_pinch(id, phase, time, origin, dir)`: SwiftUI's
+  spatial event id (its hash) gets a hand number in Rust; the first event
+  of an id begins it, an id first seen at its end is a tap (begin, then
+  end), its end or cancel forgets it, and a cancel of an unknown id is
+  `FX_OUTCOME_IGNORED`. While the stage is unplaced or candidate a begin or
+  move aims the candidate and edits nothing. Once placed, a second id down
+  is the two-pinch grab, as before. The numbers wrap before the hand
+  skeletons' own ids (`hands::LEFT_ID`). `froxel_tt_pinch` stays for
+  callers that number hands themselves.
+- The status lines (outside the build area, finding the table, two hands),
+  the hands-toggle note for each `FX_HANDS_*`, and "Saved"/"Opened" are
+  `tr!` strings in every `locales/*.tsv` catalog:
+  `froxel_tt_outcome_text`, `froxel_tt_hands_note`, `froxel_tt_file_text`.
+  `froxel_tt_set_language` takes a locale name (`ru-RU`); the shell passes
+  `Locale.preferredLanguages` at start (`i18n::system` reads
+  AppleLanguages only on macOS and iOS). The core's own "Hold still" on
+  tracking loss goes through `tr!` too. `copy_text`, shared by every text
+  out of the ABI, never cuts inside a UTF-8 character.
+- Swift: `FroxelCore.spatialPinch`, `outcomeText`, `handsNote`, `fileText`,
+  `setLanguage`; `TabletopModel` lost its id map, hand counter and those
+  English strings. Since Swift no longer sees which event began a pinch,
+  the grab hint shows on the first `grabbed` outcome (the state before it
+  was not grabbing). `FroxelCoreTests.testSpatialIdsTapAndTextsComeFromTheCore`
+  covers the calls when the library is linked.
+- Still English in Swift: the grab, export, library and recovery status
+  lines (`Move, turn or scale with both hands.`, `Exported …`, `Opened a
+  copy of …`, `Recovered unsaved work.`), the grab texts `grab.rs` and
+  `library.rs` keep in `Tabletop::status`, the SwiftUI view labels in
+  `TabletopViews.swift`, "The Froxel core did not start", and error
+  descriptions.
+
 ## Hardware checklist
 
 Nothing below has run on a Vision Pro; every item needs one, a signed
@@ -618,3 +661,7 @@ release workflow runs, covers them. 0.7.0 builds as `CFBundleShortVersionString`
 4. Evaluate moving all ARKit providers into one Rust-owned session before
    changing the hand polling adapter.
 5. Isolate chunk indexing from the desktop GPU dependencies.
+6. Confirm R7 with real clicks in the simulator.
+7. Localise the remaining shell texts: the grab, export, library and
+   recovery status lines through more `froxel_tt_*` text calls, and the
+   SwiftUI labels of `TabletopViews.swift` (a String Catalog or the core).

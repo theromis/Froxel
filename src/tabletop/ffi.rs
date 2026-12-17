@@ -34,7 +34,14 @@ use super::{Mode, Preview, Tabletop};
 /// `FxState.placement_epoch`), brush size and mirror, the hand dock
 /// (`FxDock`), saving without replacing (`froxel_tt_save_in`), USDZ export,
 /// and the brush extent in `FxTarget`.
-pub const ABI_VERSION: u32 = 3;
+/// 4: system pinches by spatial event id (`froxel_tt_spatial_pinch`) and
+/// the shell's texts in the catalogs' languages (`froxel_tt_set_language`,
+/// `froxel_tt_outcome_text`, `froxel_tt_hands_note`, `froxel_tt_file_text`).
+pub const ABI_VERSION: u32 = 4;
+
+/// `froxel_tt_file_text` kinds.
+pub const FX_FILE_SAVED: u32 = 0;
+pub const FX_FILE_OPENED: u32 = 1;
 
 /// Items an `FxDock` holds at most.
 pub const DOCK_ITEMS: usize = 12;
@@ -300,12 +307,16 @@ fn dock_state(t: &Tabletop) -> FxDock {
     out
 }
 
-/// Copy `text` NUL-terminated into `buffer` (cut to `capacity`); the full
-/// length in bytes, without the NUL.
+/// Copy `text` NUL-terminated into `buffer` (cut to `capacity`, never
+/// inside a UTF-8 character); the full length in bytes, without the NUL.
 fn copy_text(text: &str, buffer: *mut c_char, capacity: usize) -> i32 {
     let bytes = text.as_bytes();
     if !buffer.is_null() && capacity > 0 {
-        let n = bytes.len().min(capacity - 1);
+        let mut n = bytes.len().min(capacity - 1);
+        // A cut never splits a UTF-8 character.
+        while !text.is_char_boundary(n) {
+            n -= 1;
+        }
         // SAFETY: the caller owns `capacity` bytes at `buffer`.
         unsafe {
             std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.cast::<u8>(), n);
@@ -542,16 +553,7 @@ pub unsafe extern "C" fn froxel_tt_last_error(
         Ok(handle) => handle,
         Err(code) => return code,
     };
-    let bytes = handle.error.as_bytes();
-    if !buffer.is_null() && capacity > 0 {
-        let n = bytes.len().min(capacity - 1);
-        // SAFETY: the caller owns `capacity` bytes at `buffer`.
-        unsafe {
-            std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.cast::<u8>(), n);
-            *buffer.add(n) = 0;
-        }
-    }
-    bytes.len().min(i32::MAX as usize) as i32
+    copy_text(&handle.error, buffer, capacity)
 }
 
 ///
@@ -963,6 +965,121 @@ pub unsafe extern "C" fn froxel_tt_pinch(
         };
         Ok(outcome as i32)
     })
+}
+
+/// One SwiftUI spatial event: `id` names the touch (its hash), `phase` as
+/// `froxel_tt_pinch`. The first event of an id begins its pinch, an id seen
+/// first at its end is a tap, and its end or cancel forgets it; before the
+/// base is placed a pinch aims the candidate. Returns the outcome.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_spatial_pinch(
+    ptr: *mut Handle,
+    id: u64,
+    phase: u32,
+    time: f64,
+    origin: FxVec3,
+    dir: FxVec3,
+) -> i32 {
+    call(ptr, |h| {
+        let phase = super::spatial::Phase::from_code(phase)
+            .ok_or((FX_ERR_RANGE, format!("no pinch phase {phase}")))?;
+        if !time.is_finite() {
+            return Err((FX_ERR_ARG, "time is not finite".into()));
+        }
+        let (origin, dir) = ray_arg(origin, dir)?;
+        Ok(h.table.spatial_pinch(id, phase, time, origin, dir) as i32)
+    })
+}
+
+/// Show the shell's texts in the language of `locale` (`ru-RU`, `pt_BR`),
+/// or English when no catalog has it. Returns 1 when a catalog was chosen.
+///
+/// # Safety
+/// `locale` is NULL or a NUL-terminated string.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_set_language(locale: *const c_char) -> i32 {
+    if locale.is_null() {
+        return FX_ERR_NULL;
+    }
+    // SAFETY: see above.
+    let Ok(text) = unsafe { CStr::from_ptr(locale) }.to_str() else {
+        return FX_ERR_ARG;
+    };
+    let code = crate::i18n::match_locale(text).unwrap_or("en");
+    crate::i18n::set(code);
+    i32::from(code != "en")
+}
+
+/// The status line for a pinch outcome (`FX_OUTCOME_*`, from a system pinch
+/// or a hand), copied as `froxel_tt_last_error` copies; length 0 for none.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_outcome_text(
+    ptr: *mut Handle,
+    outcome: i32,
+    buffer: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    call(ptr, |h| {
+        let outcome = super::Outcome::from_code(outcome)
+            .ok_or((FX_ERR_RANGE, format!("no outcome {outcome}")))?;
+        let text = h.table.outcome_text(outcome).unwrap_or("");
+        Ok(copy_text(text, buffer, capacity))
+    })
+}
+
+/// What the hands toggle says for hand tracking `status` (`FX_HANDS_*`),
+/// copied as `froxel_tt_last_error` copies.
+///
+/// # Safety
+/// `buffer` is NULL or valid for `capacity` bytes of writes.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_hands_note(
+    status: u32,
+    buffer: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    match hands::Status::from_code(status) {
+        Some(status) => copy_text(super::spatial::hands_note(status), buffer, capacity),
+        None => FX_ERR_RANGE,
+    }
+}
+
+/// The status line after a save (`FX_FILE_SAVED`) or an open
+/// (`FX_FILE_OPENED`) of the file named `name`.
+///
+/// # Safety
+/// `name` is NULL or a NUL-terminated string; `buffer` is NULL or valid for
+/// `capacity` bytes of writes.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_file_text(
+    kind: u32,
+    name: *const c_char,
+    buffer: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    if name.is_null() {
+        return FX_ERR_NULL;
+    }
+    // SAFETY: see above.
+    let Ok(name) = unsafe { CStr::from_ptr(name) }.to_str() else {
+        return FX_ERR_ARG;
+    };
+    let opened = match kind {
+        FX_FILE_SAVED => false,
+        FX_FILE_OPENED => true,
+        _ => return FX_ERR_RANGE,
+    };
+    copy_text(&super::spatial::file_text(opened, name), buffer, capacity)
 }
 
 // --- Hands ---------------------------------------------------------------------

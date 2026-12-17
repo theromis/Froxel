@@ -576,6 +576,9 @@
 	Guard	Beskyttelse
 	Half cells	Halve celler
 	Half the side of the square around this object's base the copies stand in	Den halve side af kvadratet om objektets base, som kopierne står i
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Håndsporing er ikke tilgængelig her. Knib i stedet med øjne og fingre.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Håndsporing er slået fra for Froxel (Indstillinger, Anonymitet og sikkerhed). Knib i stedet med øjne og fingre.
+	Hand tracking paused. It resumes in the table space.	Håndsporing sat på pause. Den fortsætter i bordrummet.
 	Hang vines from object	Hæng slyngplanter fra objekt
 	Hang vines from selection	Hæng slyngplanter fra markering
 	Height	Højde
@@ -592,6 +595,7 @@
 	High	Høj
 	Highest ground above the floor	Højeste jord over gulvet
 	Hills	Bakker
+	Hold still, finding your table.	Hold stille, finder dit bord.
 	Hole size	Hulstørrelse
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hult: {0} lukkede hulrum med {1} celler, sandsynligvis tilsigtet.
 	Horizon	Horisont
@@ -946,6 +950,7 @@
 	Open copy	Åbn kopi
 	Open the full model, including its rig, as an unsaved copy	Åbn hele modellen, inklusive dens rig, som en ikke-gemt kopi
 	Open this variation as an unsaved copy that keeps its script and parameters	Åbn denne variation som en ikke-gemt kopi, der beholder dens script og parametre
+	Opened {0}.	{0} åbnet.
 	Open…	Åbn…
 	Optimize	Optimér
 	Optimize to views	Optimér mod visninger
@@ -960,6 +965,7 @@
 	Outline	Omrids
 	Outline from selection	Omrids fra markering
 	Outline points, one u v pair per line, in order	Omridspunkter, ét u v-par pr. linje, i rækkefølge
+	Outside the build area.	Uden for byggeområdet.
 	PNG	PNG
 	Paint	Mal
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Mal begge sider i ét trin: værktøjet kører igen på den anden side af et plan på tværs af aksen, på den sides egen overflade, med billedet spejlet. Planet er objektets midte, medmindre Ved angiver dets koordinat i celler (et multiplum af 0.5; celle c spænder c..c+1, så 16 bytter celle 15 og 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Stykkestørrelse [min, max] i celler, 1..=16, eller ét tal.
 	Pieces	Stykker
 	Pieces fall from the top of the box and rest on what is below.	Stykker falder fra boksens top og hviler på det, der ligger under.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Knib med øjne og fingre, eller slå hænder til for at røre cellerne.
 	Pit depth	Huldybde
 	Pits	Huller
 	Pivot	Pivotpunkt
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Plader pr. ring fra midten og ud, f.eks. 5 9.
 	Point	Punkt
 	Point at selection	Punkt ved markering
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Peg med pegefingerspidsen; knib tommel og pegefinger for at bygge. Knib med blikket bruges ikke.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: markeringens topmidte. Boks: en kollisionsboks over markeringen. Forbinder: en samlingsende i markeringens midte.
 	Points	Punkter
 	Points placed: {0}	Placerede punkter: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Gem arket med det valgte metadataformat
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Gem denne drejning som knoglens Hvile, så delen beholder vinklen i filen og glTF-eksporten (MCP set_bone restFromPose)
 	Save to My models	Gem i Mine modeller
+	Saved {0}.	{0} gemt.
 	Scale	Skala
 	Scale across the axis at the origin.	Skala på tværs af aksen ved origo.
 	Scale at the end of the length.	Skala ved længdens ende.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Omdrejninger langs aksen
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Drejer mønstret, i grader: for riller en andel af omridsets længde, for kiler en vinkel. 0 lægger en kam eller en ribbe ved 0.
 	Twist	Vrid
+	Two hands: the stroke was cancelled.	To hænder: strøget blev annulleret.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Skriv #rrggbb eller #rrggbbaa og tryk Retur: MCP set_palette color på den aktive plads.
 	U	U
 	Undo	Fortryd
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxels: {0}
 	Voxels: {0} · objects: {1}	Voxels: {0} · objekter: {1}
 	Wait for the sheet to finish	Vent, til arket er færdigt
+	Waiting for permission to follow your hands.	Venter på tilladelse til at følge dine hænder.
 	Wall	Væg
 	Water	Vand
 	Water level	Vandstand

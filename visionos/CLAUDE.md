@@ -8,11 +8,13 @@ launch commands: `docs/research/visionos-rust-progress.md`.
 - Froxel's Rust `Session` is the only editor core: document, edits, Undo and
   Redo, palette, picking, strokes, placement, hand gestures, meshing, `.vox`
   read and write, recovery. The tabletop half lives in `src/tabletop/`
-  (`mod.rs`, `placement.rs`, `hands.rs`, `meshes.rs`, `grab.rs` the
-  two-hand move/turn/scale, `dock.rs` the palm dock, `library.rs` the
-  starters, `usdz.rs` the USDZ export, the C ABI in `ffi.rs`), tested by
-  `tests/tabletop.rs`, `tests/tabletop_hands.rs`, `tests/tabletop_grab.rs`
-  and `tests/tabletop_library.rs`. The 0.8.0 track's log is
+  (`mod.rs`, `placement.rs`, `hands.rs`, `spatial.rs` the system pinch ids
+  and the shell's status texts, `meshes.rs`, `grab.rs` the two-hand
+  move/turn/scale, `dock.rs` the palm dock, `library.rs` the starters,
+  `usdz.rs` the USDZ export, the C ABI in `ffi.rs`), tested by
+  `tests/tabletop.rs`, `tests/tabletop_hands.rs`, `tests/tabletop_spatial.rs`,
+  `tests/tabletop_grab.rs` and `tests/tabletop_library.rs`. Text the shell
+  shows from the core goes through `tr!` and every `locales/*.tsv` catalog. The 0.8.0 track's log is
   `docs/research/spatial-080-progress.md`.
 - Swift is the visionOS shell only: the app and its scenes, the mixed
   `ImmersiveSpace`, RealityKit entities, ARKit providers, and turning

@@ -576,6 +576,9 @@
 	Guard	Ochrana
 	Half cells	Poloviny buněk
 	Half the side of the square around this object's base the copies stand in	Polovina strany čtverce kolem základny objektu, ve kterém kopie stojí
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Sledování rukou zde není k dispozici. Štípejte raději očima a prsty.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Sledování rukou je pro Froxel vypnuté (Nastavení, Soukromí a zabezpečení). Štípejte raději očima a prsty.
+	Hand tracking paused. It resumes in the table space.	Sledování rukou pozastaveno. Pokračuje v prostoru stolu.
 	Hang vines from object	Zavěsit liány z objektu
 	Hang vines from selection	Zavěsit liány z výběru
 	Height	Výška
@@ -592,6 +595,7 @@
 	High	Vysoká
 	Highest ground above the floor	Nejvyšší země nad podlahou
 	Hills	Kopce
+	Hold still, finding your table.	Nehýbejte se, hledám váš stůl.
 	Hole size	Velikost díry
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Dutiny: {0} uzavřených, buněk: {1}; nejspíš záměr.
 	Horizon	Obzor
@@ -946,6 +950,7 @@
 	Open copy	Otevřít kopii
 	Open the full model, including its rig, as an unsaved copy	Otevřít celý model včetně rigu jako neuloženou kopii
 	Open this variation as an unsaved copy that keeps its script and parameters	Otevřít tuto variaci jako neuloženou kopii, která si ponechá skript a parametry
+	Opened {0}.	Otevřeno {0}.
 	Open…	Otevřít…
 	Optimize	Optimalizovat
 	Optimize to views	Optimalizovat podle pohledů
@@ -960,6 +965,7 @@
 	Outline	Obrys
 	Outline from selection	Obrys z výběru
 	Outline points, one u v pair per line, in order	Body obrysu, jedna dvojice u v na řádek, v pořadí
+	Outside the build area.	Mimo oblast stavby.
 	PNG	PNG
 	Paint	Malovat
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Malovat obě strany v jednom kroku: nástroj proběhne znovu na druhé straně roviny napříč osou, na vlastním povrchu té strany, se zrcadleným obrázkem. Rovina je střed objektu, pokud V neudává její souřadnici v buňkách (násobek 0.5; buňka c sahá c..c+1, takže 16 prohodí buňky 15 a 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Velikost kusu [min, max] v buňkách, 1..=16, nebo jedno číslo.
 	Pieces	Kusy
 	Pieces fall from the top of the box and rest on what is below.	Kusy padají z vrchu kvádru a spočinou na tom, co je pod nimi.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Štípněte očima a prsty, nebo zapněte ruce a dotýkejte se buněk.
 	Pit depth	Hloubka jamek
 	Pits	Jamky
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Desky na prstenec od středu ven, např. 5 9.
 	Point	Bod
 	Point at selection	Bod u výběru
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Ukazujte špičkou ukazováčku; spojte palec a ukazováček a stavějte. Štípnutí pohledem se nepoužívají.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Bod: střed vršku výběru. Kvádr: kolizní kvádr přes výběr. Konektor: spojovací konec ve středu výběru.
 	Points	Body
 	Points placed: {0}	Umístěné body: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Uložit arch ve vybraném formátu metadat
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Uložit toto otočení jako Klid kosti, aby si část zachovala úhel v souboru i v exportu glTF (MCP set_bone restFromPose)
 	Save to My models	Uložit do Mých modelů
+	Saved {0}.	Uloženo {0}.
 	Scale	Měřítko
 	Scale across the axis at the origin.	Měřítko napříč osou v počátku.
 	Scale at the end of the length.	Měřítko na konci délky.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Otáčky podél osy
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Pootočí vzor, ve stupních: pro kanelury podíl délky obrysu, pro klíny úhel. 0 umístí hřbet nebo žebro na 0.
 	Twist	Zkroucení
+	Two hands: the stroke was cancelled.	Dvě ruce: tah byl zrušen.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Zadejte #rrggbb nebo #rrggbbaa a stiskněte Return: MCP set_palette color na aktivním slotu.
 	U	U
 	Undo	Zpět
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxely: {0}
 	Voxels: {0} · objects: {1}	Voxely: {0} · objekty: {1}
 	Wait for the sheet to finish	Počkejte na dokončení archu
+	Waiting for permission to follow your hands.	Čekání na povolení sledovat vaše ruce.
 	Wall	Stěna
 	Water	Voda
 	Water level	Hladina vody

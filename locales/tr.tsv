@@ -576,6 +576,9 @@
 	Guard	Koruma
 	Half cells	Yarım hücreler
 	Half the side of the square around this object's base the copies stand in	Kopyaların durduğu, nesnenin tabanı etrafındaki karenin kenarının yarısı
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	El izleme burada kullanılamıyor. Bunun yerine gözlerinizle ve parmaklarınızla çimdikleyin.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Froxel için el izleme kapalı (Ayarlar, Gizlilik ve Güvenlik). Bunun yerine gözlerinizle ve parmaklarınızla çimdikleyin.
+	Hand tracking paused. It resumes in the table space.	El izleme duraklatıldı. Masa alanında devam eder.
 	Hang vines from object	Nesneden sarmaşık sarkıt
 	Hang vines from selection	Seçimden sarmaşık sarkıt
 	Height	Yükseklik
@@ -592,6 +595,7 @@
 	High	Yüksek
 	Highest ground above the floor	Tabanın üstündeki en yüksek zemin
 	Hills	Tepeler
+	Hold still, finding your table.	Kıpırdamayın, masanız aranıyor.
 	Hole size	Delik boyutu
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Oyuk: {1} hücrelik {0} kapalı iç boşluk, büyük olasılıkla bilinçli.
 	Horizon	Ufuk
@@ -946,6 +950,7 @@
 	Open copy	Kopyayı aç
 	Open the full model, including its rig, as an unsaved copy	Rig dahil tam modeli kaydedilmemiş bir kopya olarak açar
 	Open this variation as an unsaved copy that keeps its script and parameters	Bu varyasyonu betiğini ve parametrelerini koruyan kaydedilmemiş bir kopya olarak açar
+	Opened {0}.	{0} açıldı.
 	Open…	Aç…
 	Optimize	Optimize et
 	Optimize to views	Görünümlere göre optimize et
@@ -960,6 +965,7 @@
 	Outline	Dış hat
 	Outline from selection	Seçimden dış hat
 	Outline points, one u v pair per line, in order	Dış hat noktaları, satır başına bir u v çifti, sırayla
+	Outside the build area.	Yapı alanının dışında.
 	PNG	PNG
 	Paint	Boya
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Her iki tarafı tek adımda boyar: araç, eksene dik bir düzlemin uzak tarafında, o tarafın kendi yüzeyinde, resim yansıtılmış olarak yeniden çalışır. Konum koordinatını hücre cinsinden vermedikçe düzlem nesnenin merkezidir (0.5'in katı; c hücresi c..c+1 aralığını kaplar, yani 16, 15 ve 16 hücrelerini takas eder).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Parça boyutu [min, max] hücre cinsinden, 1..=16, veya tek bir sayı.
 	Pieces	Parçalar
 	Pieces fall from the top of the box and rest on what is below.	Parçalar kutunun üstünden düşer ve altlarındakinin üzerinde durur.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Gözlerinizle ve parmaklarınızla çimdikleyin ya da hücrelere dokunmak için elleri açın.
 	Pit depth	Çukur derinliği
 	Pits	Çukurlar
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Merkezden dışa doğru halka başına plakalar, örneğin 5 9.
 	Point	Nokta
 	Point at selection	Seçimde nokta
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	İşaret parmağının ucuyla gösterin; inşa etmek için başparmak ile işaret parmağını birleştirin. Bakışla yapılan çimdikler kullanılmaz.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Nokta: seçimin üst merkezi. Kutu: seçim üzerinde bir çarpışma kutusu. Bağlayıcı: seçimin merkezinde bir birleşme ucu.
 	Points	Noktalar
 	Points placed: {0}	{0} nokta yerleştirildi
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Sayfayı seçili meta veri biçimiyle kaydeder
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Bu dönüşü kemiğin Dinlenme'si olarak kaydeder, böylece parça açıyı dosyada ve glTF dışa aktarımında korur (MCP set_bone restFromPose)
 	Save to My models	Modellerim'e kaydet
+	Saved {0}.	{0} kaydedildi.
 	Scale	Ölçek
 	Scale across the axis at the origin.	Orijinde eksen boyunca ölçek.
 	Scale at the end of the length.	Uzunluğun sonundaki ölçek.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Eksen boyunca dönüşler
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Deseni döndürür, derece cinsinden: yivler için dış hat uzunluğunun bir oranı, dilimler için bir açı. 0, 0'a bir sırt veya kaburga koyar.
 	Twist	Burma
+	Two hands: the stroke was cancelled.	İki el: vuruş iptal edildi.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	#rrggbb veya #rrggbbaa yazıp Return'e basın: etkin yuvada MCP set_palette color.
 	U	U
 	Undo	Geri al
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	{0} voksel
 	Voxels: {0} · objects: {1}	{0} voksel · {1} nesne
 	Wait for the sheet to finish	Sayfanın bitmesini bekleyin
+	Waiting for permission to follow your hands.	Ellerinizi izleme izni bekleniyor.
 	Wall	Duvar
 	Water	Su
 	Water level	Su seviyesi

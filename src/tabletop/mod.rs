@@ -26,6 +26,7 @@ pub mod hands;
 pub mod library;
 pub mod meshes;
 pub mod placement;
+pub mod spatial;
 pub mod usdz;
 
 use std::path::{Path, PathBuf};
@@ -126,6 +127,30 @@ pub enum Outcome {
     Picked = 12,
 }
 
+impl Outcome {
+    /// The outcome an `FX_OUTCOME_*` code names.
+    pub fn from_code(code: i32) -> Option<Outcome> {
+        use Outcome::*;
+        [
+            Ignored,
+            Armed,
+            Edited,
+            Committed,
+            Cancelled,
+            Blocked,
+            Outside,
+            TooFast,
+            SecondHand,
+            HandsActive,
+            Grabbed,
+            Moved,
+            Picked,
+        ]
+        .into_iter()
+        .find(|outcome| *outcome as i32 == code)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct Ray {
     origin: Vec3,
@@ -175,6 +200,8 @@ pub struct Tabletop {
     /// The mirror axis (0 X, 1 Y) when on, and its plane in world cells.
     mirror: Option<usize>,
     mirror_at: f32,
+    /// System pinches by their spatial event ids.
+    spatial: spatial::Spatial,
     pub status: String,
 }
 
@@ -231,6 +258,7 @@ impl Tabletop {
             dock: dock::Dock::default(),
             mirror: None,
             mirror_at: 0.0,
+            spatial: spatial::Spatial::default(),
             status: String::new(),
         };
         table.session.brush_size = 1;
@@ -408,7 +436,7 @@ impl Tabletop {
             (Stage::Placed, false) => {
                 self.cancel_all();
                 self.stage = Stage::Lost;
-                self.status = "Hold still, finding your table.".into();
+                self.status = tr!("Hold still, finding your table.").into();
             }
             (Stage::Lost, true) => {
                 self.stage = Stage::Placed;

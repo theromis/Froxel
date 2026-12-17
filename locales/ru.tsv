@@ -576,6 +576,9 @@
 	Guard	Защита
 	Half cells	Полуячейки
 	Half the side of the square around this object's base the copies stand in	Половина стороны квадрата вокруг основания объекта, в котором стоят копии
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Отслеживание рук здесь недоступно. Сводите пальцы, глядя на клетку.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Отслеживание рук для Froxel выключено (Настройки, Конфиденциальность и безопасность). Сводите пальцы, глядя на клетку.
+	Hand tracking paused. It resumes in the table space.	Отслеживание рук приостановлено. Оно продолжится в пространстве стола.
 	Hang vines from object	Свесить лианы с объекта
 	Hang vines from selection	Свесить лианы с выделения
 	Height	Высота
@@ -592,6 +595,7 @@
 	High	Высокое
 	Highest ground above the floor	Самая высокая земля над полом
 	Hills	Холмы
+	Hold still, finding your table.	Не двигайтесь, ищу ваш стол.
 	Hole size	Размер отверстия
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Полые места: {0} закрытых полостей, ячеек: {1}; скорее всего, задумано.
 	Horizon	Горизонт
@@ -946,6 +950,7 @@
 	Open copy	Открыть копию
 	Open the full model, including its rig, as an unsaved copy	Открыть всю модель вместе с ригом как несохранённую копию
 	Open this variation as an unsaved copy that keeps its script and parameters	Открыть эту вариацию как несохранённую копию со скриптом и параметрами
+	Opened {0}.	Открыт {0}.
 	Open…	Открыть…
 	Optimize	Оптимизировать
 	Optimize to views	Оптимизировать по видам
@@ -960,6 +965,7 @@
 	Outline	Контур
 	Outline from selection	Контур из выделения
 	Outline points, one u v pair per line, in order	Точки контура, по одной паре u v на строку, по порядку
+	Outside the build area.	Вне области построения.
 	PNG	PNG
 	Paint	Покрасить
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Красить обе стороны за один шаг: инструмент повторно запускается по другую сторону плоскости поперёк оси, на собственной поверхности той стороны, с отражённой картинкой. Плоскость — центр объекта, если В не задаёт её координату в ячейках (кратно 0.5; ячейка c занимает c..c+1, так что 16 меняет местами ячейки 15 и 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Размер куска [мин, макс] в ячейках, 1..=16, или одно число.
 	Pieces	Куски
 	Pieces fall from the top of the box and rest on what is below.	Куски падают с верха коробки и ложатся на то, что внизу.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Сводите пальцы, глядя на клетку, или включите руки, чтобы касаться клеток.
 	Pit depth	Глубина ямок
 	Pits	Ямки
 	Pivot	Опорная точка
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Пластин на кольцо от центра наружу, например 5 9.
 	Point	Точка
 	Point at selection	Точка у выделения
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Указывайте кончиком указательного пальца; сведите большой и указательный, чтобы строить. Сведения пальцев по взгляду не используются.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхний центр выделения. Коробка: коробка коллизии по выделению. Соединитель: стыкующий конец в центре выделения.
 	Points	Точки
 	Points placed: {0}	Поставлено точек: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Сохранить лист в выбранном формате метаданных
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Сохранить этот поворот как Покой кости, чтобы часть сохраняла угол в файле и экспорте glTF (MCP set_bone restFromPose)
 	Save to My models	Сохранить в Мои модели
+	Saved {0}.	Сохранён {0}.
 	Scale	Масштаб
 	Scale across the axis at the origin.	Масштаб поперёк оси в начале.
 	Scale at the end of the length.	Масштаб в конце длины.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Витков вдоль оси
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Поворачивает узор, в градусах: для каннелюр — доля длины контура, для клиньев — угол. 0 ставит ребро в 0.
 	Twist	Скручивание
+	Two hands: the stroke was cancelled.	Две руки: мазок отменён.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Введите #rrggbb или #rrggbbaa и нажмите Return: MCP set_palette color для активного слота.
 	U	U
 	Undo	Отменить
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Вокселей: {0}
 	Voxels: {0} · objects: {1}	Вокселей: {0} · объектов: {1}
 	Wait for the sheet to finish	Дождитесь завершения листа
+	Waiting for permission to follow your hands.	Ожидание разрешения следить за руками.
 	Wall	Стена
 	Water	Вода
 	Water level	Уровень воды

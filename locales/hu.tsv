@@ -576,6 +576,9 @@
 	Guard	Óvás
 	Half cells	Félcellák
 	Half the side of the square around this object's base the copies stand in	Az objektum alapja körüli négyzet oldalának fele, amelyben a másolatok állnak
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	A kézkövetés itt nem érhető el. Csippentsen inkább szemmel és ujjal.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	A kézkövetés ki van kapcsolva a Froxel számára (Beállítások, Adatvédelem és biztonság). Csippentsen inkább szemmel és ujjal.
+	Hand tracking paused. It resumes in the table space.	A kézkövetés szünetel. Az asztali térben folytatódik.
 	Hang vines from object	Indák lógatása az objektumról
 	Hang vines from selection	Indák lógatása a kijelölésről
 	Height	Magasság
@@ -592,6 +595,7 @@
 	High	Magas
 	Highest ground above the floor	Legmagasabb talaj a padló felett
 	Hills	Dombok
+	Hold still, finding your table.	Maradjon mozdulatlan, keresem az asztalát.
 	Hole size	Lyukméret
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Üreges: {0} zárt belső tér {1} cellával, valószínűleg szándékos.
 	Horizon	Horizont
@@ -946,6 +950,7 @@
 	Open copy	Másolat megnyitása
 	Open the full model, including its rig, as an unsaved copy	A teljes modell megnyitása a rigjével együtt, mentetlen másolatként
 	Open this variation as an unsaved copy that keeps its script and parameters	E variáció megnyitása mentetlen másolatként, amely megtartja a szkriptjét és paramétereit
+	Opened {0}.	{0} megnyitva.
 	Open…	Megnyitás…
 	Optimize	Optimalizálás
 	Optimize to views	Optimalizálás nézetekhez
@@ -960,6 +965,7 @@
 	Outline	Körvonal
 	Outline from selection	Körvonal a kijelölésből
 	Outline points, one u v pair per line, in order	Körvonalpontok, soronként egy u v pár, sorrendben
+	Outside the build area.	Az építési területen kívül.
 	PNG	PNG
 	Paint	Festés
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Mindkét oldal festése egy lépésben: az eszköz újra lefut a tengelyen keresztben álló sík túloldalán, annak az oldalnak a saját felületén, tükrözött képpel. A sík az objektum középpontja, hacsak az Itt nem adja meg a koordinátáját cellákban (0.5 többszöröse; a c cella c..c+1 között van, így a 16 a 15. és 16. cellát cseréli).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Darabméret [min, max] cellákban, 1..=16, vagy egyetlen szám.
 	Pieces	Darabok
 	Pieces fall from the top of the box and rest on what is below.	A darabok a doboz tetejéről hullanak, és megállnak azon, ami alattuk van.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Csippentsen szemmel és ujjal, vagy kapcsolja be a kezeket a cellák érintéséhez.
 	Pit depth	Gödörmélység
 	Pits	Gödrök
 	Pivot	Forgáspont
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Lemezek gyűrűnként a középponttól kifelé, például 5 9.
 	Point	Pont
 	Point at selection	Pont a kijelölésnél
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Mutasson a mutatóujja hegyével; csippentse össze a hüvelyk- és mutatóujját az építéshez. A tekintettel tett csippentések nem számítanak.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Pont: a kijelölés felső közepe. Doboz: ütköződoboz a kijelölés fölött. Csatlakozó: összekötő vég a kijelölés középpontjában.
 	Points	Pontok
 	Points placed: {0}	{0} pont elhelyezve
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	A lap mentése a kiválasztott metaadat-formátummal
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	E forgatás mentése a csont Nyugalmaként, hogy a rész megtartsa a szöget a fájlban és a glTF-exportban (MCP set_bone restFromPose)
 	Save to My models	Mentés a Saját modellekbe
+	Saved {0}.	{0} mentve.
 	Scale	Lépték
 	Scale across the axis at the origin.	Lépték a tengelyen keresztben az origónál.
 	Scale at the end of the length.	Lépték a hossz végén.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Fordulatok a tengely mentén
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	A minta elforgatása, fokban: kannelúráknál a körvonal hosszának hányada, gerezdeknél szög. A 0 gerincet vagy bordát helyez a 0 pontra.
 	Twist	Csavarás
+	Two hands: the stroke was cancelled.	Két kéz: a vonás megszakadt.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Írjon be #rrggbb vagy #rrggbbaa értéket, és nyomja meg a Return billentyűt: MCP set_palette color az aktív helyen.
 	U	U
 	Undo	Visszavonás
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	{0} voxel
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objektum
 	Wait for the sheet to finish	Várja meg, amíg a lap elkészül
+	Waiting for permission to follow your hands.	Engedélyre vár a kezek követéséhez.
 	Wall	Fal
 	Water	Víz
 	Water level	Vízszint

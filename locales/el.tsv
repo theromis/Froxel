@@ -576,6 +576,9 @@
 	Guard	Προφύλαξη
 	Half cells	Μισά κελιά
 	Half the side of the square around this object's base the copies stand in	Το μισό της πλευράς του τετραγώνου γύρω από τη βάση του αντικειμένου όπου στέκονται τα αντίγραφα
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Η παρακολούθηση χεριών δεν είναι διαθέσιμη εδώ. Τσιμπήστε με τα μάτια και τα δάχτυλα.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Η παρακολούθηση χεριών είναι απενεργοποιημένη για το Froxel (Ρυθμίσεις, Απόρρητο και ασφάλεια). Τσιμπήστε με τα μάτια και τα δάχτυλα.
+	Hand tracking paused. It resumes in the table space.	Η παρακολούθηση χεριών σε παύση. Συνεχίζεται στον χώρο του τραπεζιού.
 	Hang vines from object	Κρέμασμα αναρριχητικών από το αντικείμενο
 	Hang vines from selection	Κρέμασμα αναρριχητικών από την επιλογή
 	Height	Ύψος
@@ -592,6 +595,7 @@
 	High	Υψηλό
 	Highest ground above the floor	Το ψηλότερο έδαφος πάνω από το δάπεδο
 	Hills	Λόφοι
+	Hold still, finding your table.	Μείνετε ακίνητοι, αναζητείται το τραπέζι σας.
 	Hole size	Μέγεθος οπής
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Κοίλο: {0} κλειστά εσωτερικά {1} κελιών, μάλλον σκόπιμα.
 	Horizon	Ορίζοντας
@@ -946,6 +950,7 @@
 	Open copy	Άνοιγμα αντιγράφου
 	Open the full model, including its rig, as an unsaved copy	Ανοίγει ολόκληρο το μοντέλο, μαζί με τον σκελετό του, ως μη αποθηκευμένο αντίγραφο
 	Open this variation as an unsaved copy that keeps its script and parameters	Ανοίγει αυτή την παραλλαγή ως μη αποθηκευμένο αντίγραφο που κρατά το σενάριο και τις παραμέτρους της
+	Opened {0}.	Άνοιξε το {0}.
 	Open…	Άνοιγμα…
 	Optimize	Βελτιστοποίηση
 	Optimize to views	Βελτιστοποίηση στις όψεις
@@ -960,6 +965,7 @@
 	Outline	Περίγραμμα
 	Outline from selection	Περίγραμμα από επιλογή
 	Outline points, one u v pair per line, in order	Σημεία περιγράμματος, ένα ζεύγος u v ανά γραμμή, με τη σειρά
+	Outside the build area.	Εκτός της περιοχής κατασκευής.
 	PNG	PNG
 	Paint	Βάψιμο
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Βάφει και τις δύο πλευρές σε ένα βήμα: το εργαλείο εκτελείται ξανά στην απέναντι πλευρά ενός επιπέδου εγκάρσια στον άξονα, στη δική της επιφάνεια, με την εικόνα κατοπτρισμένη. Το επίπεδο είναι το κέντρο του αντικειμένου, εκτός αν το Στο δίνει τη συντεταγμένη του σε κελιά (πολλαπλάσιο του 0.5· το κελί c εκτείνεται c..c+1, οπότε το 16 εναλλάσσει τα κελιά 15 και 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Μέγεθος κομματιού [min, max] σε κελιά, 1..=16, ή ένας αριθμός.
 	Pieces	Κομμάτια
 	Pieces fall from the top of the box and rest on what is below.	Τα κομμάτια πέφτουν από την κορυφή του κουτιού και ακουμπούν σε ό,τι υπάρχει από κάτω.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Τσιμπήστε με τα μάτια και τα δάχτυλα ή ενεργοποιήστε τα χέρια για να αγγίζετε τα κελιά.
 	Pit depth	Βάθος λάκκων
 	Pits	Λάκκοι
 	Pivot	Άξονας περιστροφής
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Πλάκες ανά δακτύλιο από το κέντρο προς τα έξω, όπως 5 9.
 	Point	Σημείο
 	Point at selection	Σημείο στην επιλογή
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Δείξτε με την άκρη του δείκτη· ενώστε αντίχειρα και δείκτη για να χτίσετε. Τα τσιμπήματα με το βλέμμα δεν χρησιμοποιούνται.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Σημείο: το πάνω κέντρο της επιλογής. Κουτί: κουτί σύγκρουσης πάνω στην επιλογή. Σύνδεσμος: άκρο σύνδεσης στο κέντρο της επιλογής.
 	Points	Σημεία
 	Points placed: {0}	Τοποθετημένα σημεία: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Αποθηκεύει το φύλλο με την επιλεγμένη μορφή μεταδεδομένων
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Αποθηκεύει αυτή την περιστροφή ως Ηρεμία του οστού, ώστε το τμήμα να κρατά τη γωνία στο αρχείο και στην εξαγωγή glTF (MCP set_bone restFromPose)
 	Save to My models	Αποθήκευση στα Μοντέλα μου
+	Saved {0}.	Αποθηκεύτηκε το {0}.
 	Scale	Κλίμακα
 	Scale across the axis at the origin.	Κλίμακα εγκάρσια στον άξονα στην αρχή.
 	Scale at the end of the length.	Κλίμακα στο τέλος του μήκους.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Στροφές κατά τον άξονα
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Στρέφει το μοτίβο, σε μοίρες: για ραβδώσεις μερίδιο του μήκους του περιγράμματος, για ατράκτους γωνία. Το 0 βάζει ράχη ή νεύρωση στο 0.
 	Twist	Συστροφή
+	Two hands: the stroke was cancelled.	Δύο χέρια: η πινελιά ακυρώθηκε.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Πληκτρολογήστε #rrggbb ή #rrggbbaa και πατήστε Return: MCP set_palette color στην ενεργή θέση.
 	U	U
 	Undo	Αναίρεση
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxel: {0}
 	Voxels: {0} · objects: {1}	Voxel: {0} · αντικείμενα: {1}
 	Wait for the sheet to finish	Αναμονή για ολοκλήρωση του φύλλου
+	Waiting for permission to follow your hands.	Αναμονή άδειας για παρακολούθηση των χεριών σας.
 	Wall	Τοίχος
 	Water	Νερό
 	Water level	Στάθμη νερού

@@ -55,8 +55,6 @@ public final class TabletopModel {
     @ObservationIgnored var syntheticHands = false
     @ObservationIgnored private let core: FroxelCore?
     @ObservationIgnored private let arkit = ARKitAdapter()
-    @ObservationIgnored private var hands: [AnyHashable: UInt32] = [:]
-    @ObservationIgnored private var nextHand: UInt32 = 1
     @ObservationIgnored private var anchorID: UUID?
     @ObservationIgnored private var restoring: (UUID, PlacementRecord)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
@@ -68,6 +66,8 @@ public final class TabletopModel {
     static let handsKey = "tabletop.hands"
 
     public init() {
+        // The core's status lines in the person's language (locales/).
+        FroxelCore.setLanguage(Locale.preferredLanguages)
         do {
             core = try FroxelCore()
         } catch {
@@ -239,14 +239,7 @@ public final class TabletopModel {
 
     /// What the hands toggle says under it.
     public var handsNote: String {
-        switch handStatus {
-        case .off: return "Pinch with your eyes and fingers, or turn on hands to touch the cells you build."
-        case .requesting: return "Waiting for permission to follow your hands."
-        case .running: return "Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used."
-        case .denied: return "Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead."
-        case .unsupported: return "Hand tracking is not available here. Pinch with your eyes and fingers instead."
-        case .stopped: return "Hand tracking paused. It resumes in the table space."
-        }
+        FroxelCore.handsNote(handStatus)
     }
 
     /// The core's hand tracking state without ARKit (the simulator
@@ -279,8 +272,9 @@ public final class TabletopModel {
             let events = next.both.compactMap(\.outcome)
             if !events.isEmpty {
                 trace("hand-events \(events) cells=\(state?.cellCount ?? 0)")
-                if events.contains(.outside) { status = "Outside the build area." }
-                if events.contains(.blocked), state?.stage == .lost { status = "Hold still, finding your table." }
+                for event in [PinchOutcome.outside, .blocked] where events.contains(event) {
+                    if let line = core.outcomeText(event) { status = line }
+                }
                 if events.contains(.grabbed) { status = "Move, turn or scale with both hands." }
                 if events.contains(.moved) || events.contains(.picked) { status = "" }
                 if events.contains(.cancelled), !next.grabbing, state?.grabbing == true { status = "The move was cancelled." }
@@ -361,63 +355,29 @@ public final class TabletopModel {
     public func redo() { run { try $0.redo() } }
 
     /// One spatial event on an entity, already in scene (room) metres.
-    /// Spatial events have no begin phase: the first sight of an id begins
-    /// a pinch, and an id first seen at its end is a begin and an end.
+    /// The core numbers the ids, makes a tap of an id first seen at its
+    /// end, and aims the candidate while placing.
     func pinch(id: AnyHashable, phase: PinchPhase, origin: SIMD3<Float>, direction: SIMD3<Float>) {
         trace("pinch \(phase) id=\(id) origin=\(origin) dir=\(direction) stage=\(String(describing: state?.stage))")
-        guard core != nil, let stage = state?.stage else { return }
-        let hand: UInt32
-        var phase = phase
-        if let known = hands[id] {
-            hand = known
-        } else {
-            if phase == .cancel { return }
-            hand = nextHand
-            nextHand &+= 1
-            hands[id] = hand
-            if phase == .end {
-                pinch(id: id, phase: .begin, origin: origin, direction: direction)
-                hands[id] = hand
-            } else {
-                phase = .begin
-            }
-        }
-        if phase == .end || phase == .cancel {
-            hands[id] = nil
-        }
-        if stage == .unplaced || stage == .candidate {
-            // Placing: a pinch on a table or on the base moves the candidate.
-            if phase == .begin || phase == .move {
-                run { try $0.aimCandidate(origin: origin, direction: direction) }
-            }
-            return
-        }
+        guard core != nil, state != nil else { return }
         run { core in
-            let outcome = try core.pinch(phase, hand: hand, time: CACurrentMediaTime(), origin: origin, direction: direction)
+            let outcome = try core.spatialPinch(id: id, phase, time: CACurrentMediaTime(), origin: origin, direction: direction)
             trace("outcome \(outcome) cells=\(String(describing: try? core.state().cellCount))")
+            if let line = core.outcomeText(outcome) { status = line }
             switch outcome {
             case .armed, .edited:
                 renderer.showTarget(try core.preview(origin: origin, direction: direction), mode: state?.mode ?? .add)
-            case .blocked:
-                renderer.showTarget(nil, mode: .add)
-                if self.state?.stage == .lost { status = "Hold still, finding your table." }
-            case .outside:
-                status = "Outside the build area."
-                renderer.showTarget(nil, mode: .add)
-            case .secondHand:
-                status = "Two hands: the stroke was cancelled."
-                renderer.showTarget(nil, mode: .add)
-            case .handsActive:
-                // The same pinch reaches the core from the hand skeleton.
-                renderer.showTarget(nil, mode: .add)
             case .grabbed:
-                // Two pinches hold the model: no edit target.
-                if phase == .begin { status = "Move, turn or scale with both hands." }
+                // Two pinches hold the model: no edit target. The hint shows
+                // on the grab's first event (`state` is still the one before).
+                if self.state?.grabbing != true { status = "Move, turn or scale with both hands." }
                 renderer.showTarget(nil, mode: .add)
             case .moved:
                 status = ""
                 renderer.showTarget(nil, mode: .add)
             default:
+                // Blocked, outside, a second hand, or hands active (the same
+                // pinch reaches the core from the hand skeleton).
                 renderer.showTarget(nil, mode: .add)
             }
         }
@@ -445,7 +405,7 @@ public final class TabletopModel {
         run { core in
             let url = try core.save(in: Self.documentsFolder())
             saved = url
-            status = "Saved \(url.lastPathComponent)."
+            status = FroxelCore.fileText(opened: false, name: url.lastPathComponent)
         }
         trace("save \(saved?.lastPathComponent ?? "failed")")
         return saved
@@ -493,7 +453,7 @@ public final class TabletopModel {
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()
-            status = "Opened \(url.lastPathComponent)."
+            status = FroxelCore.fileText(opened: true, name: url.lastPathComponent)
         }
     }
 

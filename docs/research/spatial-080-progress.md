@@ -15,8 +15,9 @@ needs a Vision Pro. Nothing here has been seen on real hardware.
   brush footprint and clipping, mirror plane, library opening, file naming,
   USDZ) is in `src/tabletop/` or `src/state/tabletop.rs`; Swift passes
   numbers in and draws what Rust reports.
-- The C ABI is version 3 (`FROXEL_TT_ABI_VERSION`); `ffi.rs`, the header and
-  `FroxelRuntime` changed together, sizes are checked on both sides.
+- The C ABI was version 3 (`FROXEL_TT_ABI_VERSION`) for this track; `ffi.rs`,
+  the header and `FroxelRuntime` changed together, sizes are checked on both
+  sides. R7 (`visionos-rust-progress.md`) took it to version 4.
 - `src/state/library` now supplies the shared list (see "Integration").
 
 ## Milestones

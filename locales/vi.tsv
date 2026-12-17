@@ -576,6 +576,9 @@
 	Guard	Bảo vệ
 	Half cells	Nửa ô
 	Half the side of the square around this object's base the copies stand in	Nửa cạnh của hình vuông quanh đáy đối tượng mà các bản sao đứng trong đó
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Theo dõi tay không khả dụng ở đây. Hãy chụm bằng mắt và ngón tay.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Theo dõi tay đã tắt cho Froxel (Cài đặt, Quyền riêng tư & Bảo mật). Hãy chụm bằng mắt và ngón tay.
+	Hand tracking paused. It resumes in the table space.	Theo dõi tay tạm dừng. Sẽ tiếp tục trong không gian bàn.
 	Hang vines from object	Treo dây leo từ đối tượng
 	Hang vines from selection	Treo dây leo từ vùng chọn
 	Height	Chiều cao
@@ -592,6 +595,7 @@
 	High	Cao
 	Highest ground above the floor	Mặt đất cao nhất trên sàn
 	Hills	Đồi
+	Hold still, finding your table.	Giữ yên, đang tìm bàn của bạn.
 	Hole size	Kích thước lỗ
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Rỗng: {0} khoang kín gồm {1} ô, có lẽ là cố ý.
 	Horizon	Đường chân trời
@@ -946,6 +950,7 @@
 	Open copy	Mở bản sao
 	Open the full model, including its rig, as an unsaved copy	Mở toàn bộ mô hình, kể cả rig, thành bản sao chưa lưu
 	Open this variation as an unsaved copy that keeps its script and parameters	Mở biến thể này thành bản sao chưa lưu, giữ script và tham số
+	Opened {0}.	Đã mở {0}.
 	Open…	Mở…
 	Optimize	Tối ưu
 	Optimize to views	Tối ưu theo góc nhìn
@@ -960,6 +965,7 @@
 	Outline	Viền
 	Outline from selection	Viền từ vùng chọn
 	Outline points, one u v pair per line, in order	Các điểm đường viền, mỗi dòng một cặp u v, theo thứ tự
+	Outside the build area.	Ngoài vùng xây dựng.
 	PNG	PNG
 	Paint	Tô
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Tô cả hai phía trong một bước: công cụ chạy lại ở phía bên kia mặt phẳng ngang trục, trên bề mặt của phía đó, với hình được lật. Mặt phẳng là tâm đối tượng trừ khi Tại cho tọa độ tính bằng ô (bội số của 0.5; ô c trải từ c..c+1, nên 16 hoán đổi ô 15 và 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Kích thước mảnh [min, max] tính bằng ô, 1..=16, hoặc một số.
 	Pieces	Mảnh
 	Pieces fall from the top of the box and rest on what is below.	Các mảnh rơi từ đỉnh hộp và nằm lên vật bên dưới.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Chụm bằng mắt và ngón tay, hoặc bật tay để chạm vào các ô.
 	Pit depth	Độ sâu hố
 	Pits	Hố
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Số tấm mỗi vòng từ tâm ra, như 5 9.
 	Point	Điểm
 	Point at selection	Điểm tại vùng chọn
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Chỉ bằng đầu ngón trỏ; chụm ngón cái và ngón trỏ để xây. Các cú chụm bằng ánh nhìn không được dùng.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Điểm: tâm trên cùng của vùng chọn. Hộp: hộp va chạm trên vùng chọn. Đầu nối: đầu ghép nối tại tâm vùng chọn.
 	Points	Các điểm
 	Points placed: {0}	Đã đặt {0} điểm
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Lưu bảng với định dạng siêu dữ liệu đã chọn
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lưu hướng xoay này làm Nghỉ của xương, để phần giữ góc trong tệp và bản xuất glTF (MCP set_bone restFromPose)
 	Save to My models	Lưu vào Mô hình của tôi
+	Saved {0}.	Đã lưu {0}.
 	Scale	Tỉ lệ
 	Scale across the axis at the origin.	Tỉ lệ ngang trục tại gốc.
 	Scale at the end of the length.	Tỉ lệ ở cuối chiều dài.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Số vòng xoay dọc trục
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Xoay họa tiết, tính bằng độ: với rãnh là tỉ lệ chiều dài đường viền, với múi là góc. 0 đặt gờ hoặc gân tại 0.
 	Twist	Xoắn
+	Two hands: the stroke was cancelled.	Hai tay: nét vẽ đã bị hủy.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Nhập #rrggbb hoặc #rrggbbaa và nhấn Return: MCP set_palette color trên ô màu đang dùng.
 	U	U
 	Undo	Hoàn tác
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	{0} voxel
 	Voxels: {0} · objects: {1}	{0} voxel · {1} đối tượng
 	Wait for the sheet to finish	Đợi bảng hoàn tất
+	Waiting for permission to follow your hands.	Đang chờ quyền theo dõi tay của bạn.
 	Wall	Tường
 	Water	Nước
 	Water level	Mực nước

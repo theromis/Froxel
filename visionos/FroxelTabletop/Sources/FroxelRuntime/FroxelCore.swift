@@ -586,6 +586,49 @@ public final class FroxelCore {
         return PinchOutcome(rawValue: code) ?? .ignored
     }
 
+    /// A SwiftUI spatial event: the core gives its id a hand, turns an id
+    /// first seen at its end into a tap, and aims the candidate while placing.
+    @discardableResult
+    public func spatialPinch(id: AnyHashable, _ phase: PinchPhase, time: Double, origin: SIMD3<Float>, direction: SIMD3<Float>) throws -> PinchOutcome {
+        let key = UInt64(bitPattern: Int64(id.hashValue))
+        let code = try check(froxel_tt_spatial_pinch(handle, key, phase.rawValue, time, origin.fx, direction.fx))
+        return PinchOutcome(rawValue: code) ?? .ignored
+    }
+
+    // MARK: Texts (the catalogs in locales/, chosen by setLanguage)
+
+    /// Show the core's texts in the first of `preferred` that has a catalog.
+    public static func setLanguage(_ preferred: [String]) {
+        for locale in preferred where locale.withCString({ froxel_tt_set_language($0) }) == 1 {
+            return
+        }
+        _ = froxel_tt_set_language("en")
+    }
+
+    private static func text(_ read: (UnsafeMutablePointer<CChar>, Int) -> Int32) -> String {
+        var buffer = [CChar](repeating: 0, count: 512)
+        guard read(&buffer, buffer.count) >= 0 else { return "" }
+        return String(cString: buffer)
+    }
+
+    /// The status line for a pinch outcome, or nil for none.
+    public func outcomeText(_ outcome: PinchOutcome) -> String? {
+        let line = Self.text { froxel_tt_outcome_text(handle, outcome.rawValue, $0, $1) }
+        return line.isEmpty ? nil : line
+    }
+
+    /// What the hands toggle says for `status`.
+    public static func handsNote(_ status: HandTrackingStatus) -> String {
+        text { froxel_tt_hands_note(status.rawValue, $0, $1) }
+    }
+
+    /// The status line after saving (`opened` false) or opening `name`.
+    public static func fileText(opened: Bool, name: String) -> String {
+        name.withCString { cName in
+            text { froxel_tt_file_text(opened ? FX_FILE_OPENED : FX_FILE_SAVED, cName, $0, $1) }
+        }
+    }
+
     @discardableResult
     public func undo() throws -> Bool { try check(froxel_tt_undo(handle)) == 1 }
 

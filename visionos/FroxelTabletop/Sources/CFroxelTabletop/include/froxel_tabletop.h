@@ -34,8 +34,14 @@ extern "C" {
 
 /* 2: hand tracking (FxHandSkeleton, FxHands, froxel_tt_hand_frame).
  * 3: model library, two-hand grab, brush size and mirror, hand dock,
- *    save without replacing, USDZ export, brush extent in FxTarget. */
-#define FROXEL_TT_ABI_VERSION 3u
+ *    save without replacing, USDZ export, brush extent in FxTarget.
+ * 4: system pinches by spatial event id (froxel_tt_spatial_pinch) and the
+ *    shell's texts in the catalogs' languages. */
+#define FROXEL_TT_ABI_VERSION 4u
+
+/* froxel_tt_file_text kinds. */
+#define FX_FILE_SAVED 0u
+#define FX_FILE_OPENED 1u
 
 #define FX_OK 0
 #define FX_ERR_NULL (-1)
@@ -332,6 +338,18 @@ int32_t froxel_tt_set_locked(FxTabletop *tabletop, uint8_t locked);
 int32_t froxel_tt_preview(FxTabletop *tabletop, FxVec3 origin, FxVec3 dir, FxTarget *out);
 int32_t froxel_tt_pinch(FxTabletop *tabletop, uint32_t phase, uint32_t hand, double time,
                         FxVec3 origin, FxVec3 dir, float speed);
+/* A SwiftUI spatial event by its id's hash: the core numbers the hands,
+ * turns a first-seen end into a tap, and aims the candidate while placing. */
+int32_t froxel_tt_spatial_pinch(FxTabletop *tabletop, uint64_t id, uint32_t phase, double time,
+                                FxVec3 origin, FxVec3 dir);
+
+/* The shell's texts, in the language froxel_tt_set_language chose (1: a
+ * catalog has it, 0: English). Each copies like froxel_tt_last_error and
+ * returns the full length (0: none). */
+int32_t froxel_tt_set_language(const char *locale);
+int32_t froxel_tt_outcome_text(FxTabletop *tabletop, int32_t outcome, char *buffer, size_t capacity);
+int32_t froxel_tt_hands_note(uint32_t status, char *buffer, size_t capacity);
+int32_t froxel_tt_file_text(uint32_t kind, const char *name, char *buffer, size_t capacity);
 
 /* Hands: the shell polls ARKit hand tracking once per frame and passes the
  * raw skeletons; cursors, targets, pinches and edits are the core's. */

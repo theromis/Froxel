@@ -576,6 +576,9 @@
 	Guard	Suoja
 	Half cells	Puolikkaat solut
 	Half the side of the square around this object's base the copies stand in	Puolet sen neliön sivusta objektin pohjan ympärillä, jossa kopiot seisovat
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Käsien seuranta ei ole käytettävissä täällä. Nipistä sen sijaan katseella ja sormilla.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Käsien seuranta on pois päältä Froxelille (Asetukset, Tietosuoja ja turvallisuus). Nipistä sen sijaan katseella ja sormilla.
+	Hand tracking paused. It resumes in the table space.	Käsien seuranta keskeytetty. Se jatkuu pöytätilassa.
 	Hang vines from object	Ripusta köynnöksiä objektista
 	Hang vines from selection	Ripusta köynnöksiä valinnasta
 	Height	Korkeus
@@ -592,6 +595,7 @@
 	High	Korkea
 	Highest ground above the floor	Korkein maa lattian yllä
 	Hills	Kukkulat
+	Hold still, finding your table.	Pysy paikallasi, pöytääsi etsitään.
 	Hole size	Reiän koko
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Ontto: {0} suljettua sisätilaa, {1} solua, luultavasti tarkoituksella.
 	Horizon	Horisontti
@@ -946,6 +950,7 @@
 	Open copy	Avaa kopio
 	Open the full model, including its rig, as an unsaved copy	Avaa koko malli riggeineen tallentamattomana kopiona
 	Open this variation as an unsaved copy that keeps its script and parameters	Avaa tämä muunnelma tallentamattomana kopiona, joka säilyttää skriptinsä ja parametrinsa
+	Opened {0}.	{0} avattu.
 	Open…	Avaa…
 	Optimize	Optimoi
 	Optimize to views	Optimoi näkymiin
@@ -960,6 +965,7 @@
 	Outline	Ääriviiva
 	Outline from selection	Ääriviiva valinnasta
 	Outline points, one u v pair per line, in order	Ääriviivan pisteet, yksi u v -pari riviä kohti, järjestyksessä
+	Outside the build area.	Rakennusalueen ulkopuolella.
 	PNG	PNG
 	Paint	Maalaa
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Maalaa molemmat puolet yhdellä kertaa: työkalu ajetaan uudelleen akselin poikki kulkevan tason toisella puolella, sen puolen omalla pinnalla, kuva peilattuna. Taso on objektin keskipiste, ellei Kohdassa anna sen koordinaattia soluina (0.5:n monikerta; solu c kattaa c..c+1, joten 16 vaihtaa solut 15 ja 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Kappaleen koko [min, maks] soluina, 1..=16, tai yksi luku.
 	Pieces	Kappaleet
 	Pieces fall from the top of the box and rest on what is below.	Kappaleet putoavat laatikon yläosasta ja asettuvat alla olevan päälle.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Nipistä katseella ja sormilla, tai ota kädet käyttöön koskeaksesi soluja.
 	Pit depth	Kuopan syvyys
 	Pits	Kuopat
 	Pivot	Nivelpiste
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Levyjä rengasta kohti keskeltä ulospäin, esim. 5 9.
 	Point	Piste
 	Point at selection	Piste valintaan
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Osoita etusormen kärjellä; nipistä peukalo ja etusormi yhteen rakentaaksesi. Katseella tehtyjä nipistyksiä ei käytetä.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Piste: valinnan yläkeskikohta. Laatikko: törmäyslaatikko valinnan päälle. Liitin: liitospää valinnan keskelle.
 	Points	Pisteet
 	Points placed: {0}	Asetettuja pisteitä: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Tallenna arkki valitulla metatietomuodolla
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Tallenna tämä kääntö luun Levoksi, jotta osa säilyttää kulman tiedostossa ja glTF-viennissä (MCP set_bone restFromPose)
 	Save to My models	Tallenna Omiin malleihin
+	Saved {0}.	{0} tallennettu.
 	Scale	Skaala
 	Scale across the axis at the origin.	Skaala akselin poikki origossa.
 	Scale at the end of the length.	Skaala pituuden lopussa.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Kierrokset akselia pitkin
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Kääntää kuviota asteina: urille osuus ääriviivan pituudesta, kiiloille kulma. 0 asettaa harjanteen tai ripsen kohtaan 0.
 	Twist	Kierre
+	Two hands: the stroke was cancelled.	Kaksi kättä: veto peruttiin.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Kirjoita #rrggbb tai #rrggbbaa ja paina Return: MCP set_palette color aktiiviseen paikkaan.
 	U	U
 	Undo	Kumoa
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Vokseleita: {0}
 	Voxels: {0} · objects: {1}	Vokseleita: {0} · objekteja: {1}
 	Wait for the sheet to finish	Odota, että arkki valmistuu
+	Waiting for permission to follow your hands.	Odotetaan lupaa seurata käsiäsi.
 	Wall	Seinä
 	Water	Vesi
 	Water level	Vedenpinta

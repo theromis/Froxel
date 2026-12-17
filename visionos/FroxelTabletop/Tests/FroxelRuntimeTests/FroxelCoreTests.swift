@@ -15,6 +15,25 @@ final class FroxelCoreTests: XCTestCase {
         return (SIMD3(from.x, from.y, from.z), simd_normalize(SIMD3(dir.x, dir.y, dir.z)))
     }
 
+    func testSpatialIdsTapAndTextsComeFromTheCore() throws {
+        let core = try FroxelCore()
+        XCTAssertTrue(try core.placeManually(head: matrix_identity_float4x4))
+        XCTAssertTrue(try core.confirm())
+        let ray = down(try core.state(), 0, 0)
+        // An id first seen at its end is a whole tap.
+        XCTAssertEqual(try core.spatialPinch(id: AnyHashable("tap"), .end, time: 1, origin: ray.0, direction: ray.1), .committed)
+        XCTAssertEqual(try core.state().cellCount, 1)
+        XCTAssertEqual(try core.spatialPinch(id: AnyHashable("never"), .cancel, time: 2, origin: ray.0, direction: ray.1), .ignored)
+        FroxelCore.setLanguage(["en-US"])
+        XCTAssertEqual(core.outcomeText(.outside), "Outside the build area.")
+        XCTAssertNil(core.outcomeText(.committed))
+        XCTAssertEqual(FroxelCore.handsNote(.requesting), "Waiting for permission to follow your hands.")
+        XCTAssertEqual(FroxelCore.fileText(opened: false, name: "Tabletop.vox"), "Saved Tabletop.vox.")
+        FroxelCore.setLanguage(["ru-RU"])
+        XCTAssertEqual(FroxelCore.fileText(opened: true, name: "a.vox"), "Открыт a.vox.")
+        FroxelCore.setLanguage(["en"])
+    }
+
     func testPlaceTapUndoSaveAndReopen() throws {
         let core = try FroxelCore()
         XCTAssertEqual(try core.state().stage, .unplaced)

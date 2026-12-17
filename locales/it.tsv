@@ -576,6 +576,9 @@
 	Guard	Protezione
 	Half cells	Mezze celle
 	Half the side of the square around this object's base the copies stand in	Metà del lato del quadrato attorno alla base dell'oggetto in cui stanno le copie
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Il tracciamento delle mani non è disponibile qui. Pizzica invece con occhi e dita.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Il tracciamento delle mani è disattivato per Froxel (Impostazioni, Privacy e sicurezza). Pizzica invece con occhi e dita.
+	Hand tracking paused. It resumes in the table space.	Tracciamento delle mani in pausa. Riprende nello spazio del tavolo.
 	Hang vines from object	Appendi rampicanti all'oggetto
 	Hang vines from selection	Appendi rampicanti alla selezione
 	Height	Altezza
@@ -592,6 +595,7 @@
 	High	Alta
 	Highest ground above the floor	Suolo più alto sopra il pavimento
 	Hills	Colline
+	Hold still, finding your table.	Resta fermo, cerco il tuo tavolo.
 	Hole size	Dimensione dei buchi
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Cavo: {0} interni chiusi di {1} celle, probabilmente voluti.
 	Horizon	Orizzonte
@@ -946,6 +950,7 @@
 	Open copy	Apri copia
 	Open the full model, including its rig, as an unsaved copy	Apre il modello completo, rig incluso, come copia non salvata
 	Open this variation as an unsaved copy that keeps its script and parameters	Apre questa variante come copia non salvata che mantiene script e parametri
+	Opened {0}.	{0} aperto.
 	Open…	Apri…
 	Optimize	Ottimizza
 	Optimize to views	Ottimizza sulle viste
@@ -960,6 +965,7 @@
 	Outline	Contorno
 	Outline from selection	Contorno dalla selezione
 	Outline points, one u v pair per line, in order	Punti del contorno, una coppia u v per riga, in ordine
+	Outside the build area.	Fuori dall’area di costruzione.
 	PNG	PNG
 	Paint	Dipingi
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Dipingi entrambi i lati in un passo: lo strumento viene eseguito di nuovo dall'altro lato di un piano trasversale all'asse, sulla superficie di quel lato, con l'immagine specchiata. Il piano è il centro dell'oggetto a meno che A ne dia la coordinata in celle (multiplo di 0.5; la cella c copre c..c+1, quindi 16 scambia le celle 15 e 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Dimensione dei pezzi [min, max] in celle, 1..=16, o un solo numero.
 	Pieces	Pezzi
 	Pieces fall from the top of the box and rest on what is below.	I pezzi cadono dalla cima del box e si posano su ciò che sta sotto.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Pizzica con occhi e dita, o attiva le mani per toccare le celle.
 	Pit depth	Profondità delle buche
 	Pits	Buche
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Placche per anello dal centro verso l'esterno, ad esempio 5 9.
 	Point	Punto
 	Point at selection	Punto alla selezione
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Punta con la punta dell’indice; unisci pollice e indice per costruire. I pizzichi con lo sguardo non sono usati.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punto: il centro superiore della selezione. Box: un box di collisione sulla selezione. Connettore: un'estremità di giunzione al centro della selezione.
 	Points	Punti
 	Points placed: {0}	Punti posizionati: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Salva il foglio con il formato di metadati selezionato
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salva questa rotazione come Riposo dell'osso, così la parte mantiene l'angolo nel file e nell'esportazione glTF (MCP set_bone restFromPose)
 	Save to My models	Salva in I miei modelli
+	Saved {0}.	{0} salvato.
 	Scale	Scala
 	Scale across the axis at the origin.	Scala trasversale all'asse all'origine.
 	Scale at the end of the length.	Scala alla fine della lunghezza.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Giri lungo l'asse
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Ruota il motivo, in gradi: per le scanalature una quota della lunghezza del contorno, per gli spicchi un angolo. 0 pone una costola a 0.
 	Twist	Torci
+	Two hands: the stroke was cancelled.	Due mani: il tratto è stato annullato.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Digita #rrggbb o #rrggbbaa e premi Invio: MCP set_palette color sullo slot attivo.
 	U	U
 	Undo	Annulla
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxel: {0}
 	Voxels: {0} · objects: {1}	Voxel: {0} · oggetti: {1}
 	Wait for the sheet to finish	Attendi la fine del foglio
+	Waiting for permission to follow your hands.	In attesa del permesso di seguire le tue mani.
 	Wall	Muro
 	Water	Acqua
 	Water level	Livello dell'acqua

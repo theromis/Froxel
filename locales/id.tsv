@@ -576,6 +576,9 @@
 	Guard	Pelindung
 	Half cells	Setengah sel
 	Half the side of the square around this object's base the copies stand in	Setengah sisi persegi di sekitar dasar objek tempat salinan berdiri
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Pelacakan tangan tidak tersedia di sini. Cubit dengan mata dan jari sebagai gantinya.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Pelacakan tangan mati untuk Froxel (Pengaturan, Privasi & Keamanan). Cubit dengan mata dan jari sebagai gantinya.
+	Hand tracking paused. It resumes in the table space.	Pelacakan tangan dijeda. Dilanjutkan di ruang meja.
 	Hang vines from object	Gantungkan sulur dari objek
 	Hang vines from selection	Gantungkan sulur dari seleksi
 	Height	Tinggi
@@ -592,6 +595,7 @@
 	High	Tinggi
 	Highest ground above the floor	Tanah tertinggi di atas lantai
 	Hills	Bukit
+	Hold still, finding your table.	Tetap diam, sedang mencari meja Anda.
 	Hole size	Ukuran lubang
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Berongga: {0} ruang dalam tertutup berisi {1} sel, kemungkinan disengaja.
 	Horizon	Cakrawala
@@ -946,6 +950,7 @@
 	Open copy	Buka salinan
 	Open the full model, including its rig, as an unsaved copy	Buka model lengkap, termasuk rig-nya, sebagai salinan belum tersimpan
 	Open this variation as an unsaved copy that keeps its script and parameters	Buka variasi ini sebagai salinan belum tersimpan yang mempertahankan skrip dan parameternya
+	Opened {0}.	{0} dibuka.
 	Open…	Buka…
 	Optimize	Optimalkan
 	Optimize to views	Optimalkan ke tampilan
@@ -960,6 +965,7 @@
 	Outline	Garis luar
 	Outline from selection	Garis luar dari seleksi
 	Outline points, one u v pair per line, in order	Titik garis luar, satu pasang u v per baris, berurutan
+	Outside the build area.	Di luar area bangun.
 	PNG	PNG
 	Paint	Warnai
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Warnai kedua sisi dalam satu langkah: alat berjalan lagi di sisi jauh bidang melintang sumbu, pada permukaan sisi itu sendiri, dengan gambar dicerminkan. Bidangnya adalah pusat objek kecuali Di memberi koordinatnya dalam sel (kelipatan 0.5; sel c merentang c..c+1, jadi 16 menukar sel 15 dan 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Ukuran potongan [min, max] dalam sel, 1..=16, atau satu angka.
 	Pieces	Potongan
 	Pieces fall from the top of the box and rest on what is below.	Potongan jatuh dari atas kotak dan bertumpu pada yang di bawahnya.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Cubit dengan mata dan jari, atau nyalakan tangan untuk menyentuh sel.
 	Pit depth	Kedalaman lubang
 	Pits	Lubang
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Pelat per cincin dari pusat ke luar, misalnya 5 9.
 	Point	Titik
 	Point at selection	Titik di seleksi
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Tunjuk dengan ujung jari telunjuk; cubit ibu jari dan telunjuk untuk membangun. Cubitan dengan pandangan tidak digunakan.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Titik: pusat atas seleksi. Kotak: kotak kolisi di atas seleksi. Konektor: ujung sambungan di pusat seleksi.
 	Points	Titik
 	Points placed: {0}	{0} titik ditempatkan
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Simpan lembar dengan format metadata terpilih
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Simpan putaran ini sebagai Rest tulang, agar bagian mempertahankan sudutnya di file dan ekspor glTF (MCP set_bone restFromPose)
 	Save to My models	Simpan ke Model saya
+	Saved {0}.	{0} disimpan.
 	Scale	Skala
 	Scale across the axis at the origin.	Skala melintang sumbu di titik asal.
 	Scale at the end of the length.	Skala di akhir panjang.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Putaran sepanjang sumbu
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Memutar pola, dalam derajat: untuk alur porsi panjang garis luar, untuk gore sebuah sudut. 0 menaruh punggung atau rusuk di 0.
 	Twist	Puntir
+	Two hands: the stroke was cancelled.	Dua tangan: goresan dibatalkan.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Ketik #rrggbb atau #rrggbbaa lalu tekan Return: MCP set_palette color pada slot aktif.
 	U	U
 	Undo	Urungkan
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	{0} voxel
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objek
 	Wait for the sheet to finish	Tunggu lembar selesai
+	Waiting for permission to follow your hands.	Menunggu izin untuk mengikuti tangan Anda.
 	Wall	Dinding
 	Water	Air
 	Water level	Ketinggian air

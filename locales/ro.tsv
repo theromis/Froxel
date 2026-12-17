@@ -576,6 +576,9 @@
 	Guard	Protecție
 	Half cells	Jumătăți de celulă
 	Half the side of the square around this object's base the copies stand in	Jumătate din latura pătratului din jurul bazei obiectului în care stau copiile
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Urmărirea mâinilor nu este disponibilă aici. Ciupiți în schimb cu ochii și degetele.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Urmărirea mâinilor este oprită pentru Froxel (Configurări, Confidențialitate și securitate). Ciupiți în schimb cu ochii și degetele.
+	Hand tracking paused. It resumes in the table space.	Urmărirea mâinilor e în pauză. Continuă în spațiul mesei.
 	Hang vines from object	Atârnă viță de pe obiect
 	Hang vines from selection	Atârnă viță de pe selecție
 	Height	Înălțime
@@ -592,6 +595,7 @@
 	High	Ridicat
 	Highest ground above the floor	Cel mai înalt sol peste podea
 	Hills	Dealuri
+	Hold still, finding your table.	Stați nemișcat, se caută masa.
 	Hole size	Mărime gaură
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Gol: {0} interioare închise de {1} celule, probabil intenționat.
 	Horizon	Orizont
@@ -946,6 +950,7 @@
 	Open copy	Deschide copia
 	Open the full model, including its rig, as an unsaved copy	Deschide modelul complet, inclusiv rigul, ca o copie nesalvată
 	Open this variation as an unsaved copy that keeps its script and parameters	Deschide această variație ca o copie nesalvată care își păstrează scriptul și parametrii
+	Opened {0}.	S-a deschis {0}.
 	Open…	Deschidere…
 	Optimize	Optimizare
 	Optimize to views	Optimizare după vederi
@@ -960,6 +965,7 @@
 	Outline	Contur
 	Outline from selection	Contur din selecție
 	Outline points, one u v pair per line, in order	Punctele conturului, câte o pereche u v pe linie, în ordine
+	Outside the build area.	În afara zonei de construcție.
 	PNG	PNG
 	Paint	Pictare
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Pictează ambele laturi dintr-un pas: unealta rulează din nou pe partea opusă a unui plan perpendicular pe axă, pe suprafața proprie a acelei părți, cu imaginea oglindită. Planul este centrul obiectului, dacă La nu îi dă coordonata în celule (un multiplu de 0.5; celula c acoperă c..c+1, deci 16 schimbă celulele 15 și 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Mărimea piesei [min, max] în celule, 1..=16, sau un singur număr.
 	Pieces	Piese
 	Pieces fall from the top of the box and rest on what is below.	Piesele cad din partea de sus a cutiei și se opresc pe ce este dedesubt.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Ciupiți cu ochii și degetele sau porniți mâinile ca să atingeți celulele.
 	Pit depth	Adâncime groapă
 	Pits	Gropi
 	Pivot	Pivot
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Plăci per inel, din centru spre exterior, de exemplu 5 9.
 	Point	Punct
 	Point at selection	Punct la selecție
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Arătați cu vârful arătătorului; ciupiți degetul mare și arătătorul pentru a construi. Ciupiturile cu privirea nu sunt folosite.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punct: centrul de sus al selecției. Cutie: o cutie de coliziune peste selecție. Conector: un capăt de îmbinare în centrul selecției.
 	Points	Puncte
 	Points placed: {0}	Puncte plasate: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Salvează foaia cu formatul de metadate selectat
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salvează această rotire ca Repaus al osului, astfel încât partea își păstrează unghiul în fișier și în exportul glTF (MCP set_bone restFromPose)
 	Save to My models	Salvează în Modelele mele
+	Saved {0}.	S-a salvat {0}.
 	Scale	Scară
 	Scale across the axis at the origin.	Scara transversal pe axă la origine.
 	Scale at the end of the length.	Scara la capătul lungimii.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Spire de-a lungul axei
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Rotește modelul, în grade: pentru caneluri o proporție din lungimea conturului, pentru felii un unghi. 0 pune o creastă sau o nervură la 0.
 	Twist	Răsucire
+	Two hands: the stroke was cancelled.	Două mâini: trasarea a fost anulată.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Tastați #rrggbb sau #rrggbbaa și apăsați Return: MCP set_palette color pe slotul activ.
 	U	U
 	Undo	Anulare
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxeli: {0}
 	Voxels: {0} · objects: {1}	Voxeli: {0} · obiecte: {1}
 	Wait for the sheet to finish	Așteptați finalizarea planșei
+	Waiting for permission to follow your hands.	Se așteaptă permisiunea de a urmări mâinile.
 	Wall	Perete
 	Water	Apă
 	Water level	Nivelul apei

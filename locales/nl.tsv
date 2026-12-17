@@ -576,6 +576,9 @@
 	Guard	Bescherming
 	Half cells	Halve cellen
 	Half the side of the square around this object's base the copies stand in	Halve zijde van het vierkant rond de basis van het object waarin de kopieën staan
+	Hand tracking is not available here. Pinch with your eyes and fingers instead.	Handtracking is hier niet beschikbaar. Knijp in plaats daarvan met je ogen en vingers.
+	Hand tracking is off for Froxel (Settings, Privacy & Security). Pinch with your eyes and fingers instead.	Handtracking staat uit voor Froxel (Instellingen, Privacy en beveiliging). Knijp in plaats daarvan met je ogen en vingers.
+	Hand tracking paused. It resumes in the table space.	Handtracking gepauzeerd. Het gaat verder in de tafelruimte.
 	Hang vines from object	Ranken laten hangen van object
 	Hang vines from selection	Ranken laten hangen van selectie
 	Height	Hoogte
@@ -592,6 +595,7 @@
 	High	Hoog
 	Highest ground above the floor	Hoogste grond boven de vloer
 	Hills	Heuvels
+	Hold still, finding your table.	Stilhouden, je tafel wordt gezocht.
 	Hole size	Gatgrootte
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hol: {0} gesloten binnenruimtes van {1} cellen, waarschijnlijk bedoeld.
 	Horizon	Horizon
@@ -946,6 +950,7 @@
 	Open copy	Kopie openen
 	Open the full model, including its rig, as an unsaved copy	Het volledige model, inclusief rig, openen als niet-opgeslagen kopie
 	Open this variation as an unsaved copy that keeps its script and parameters	Deze variatie openen als niet-opgeslagen kopie die script en parameters behoudt
+	Opened {0}.	{0} geopend.
 	Open…	Openen…
 	Optimize	Optimaliseren
 	Optimize to views	Optimaliseren op aanzichten
@@ -960,6 +965,7 @@
 	Outline	Contour
 	Outline from selection	Omtrek uit selectie
 	Outline points, one u v pair per line, in order	Omtrekpunten, één u-v-paar per regel, op volgorde
+	Outside the build area.	Buiten het bouwgebied.
 	PNG	PNG
 	Paint	Schilderen
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Beide kanten in één stap schilderen: het gereedschap draait opnieuw aan de andere kant van een vlak dwars op de as, op het eigen oppervlak van die kant, met het beeld gespiegeld. Het vlak is het objectmidden tenzij Bij de coördinaat in cellen geeft (een veelvoud van 0.5; cel c loopt van c..c+1, dus 16 verwisselt cellen 15 en 16).
@@ -1019,6 +1025,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Stukgrootte [min, max] in cellen, 1..=16, of één getal.
 	Pieces	Stukken
 	Pieces fall from the top of the box and rest on what is below.	Stukken vallen van de bovenkant van de box en blijven liggen op wat eronder is.
+	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Knijp met je ogen en vingers, of zet handen aan om de cellen aan te raken.
 	Pit depth	Putdiepte
 	Pits	Putten
 	Pivot	Draaipunt
@@ -1046,6 +1053,7 @@
 	Plates per ring from the centre out, such as 5 9.	Platen per ring van het midden naar buiten, zoals 5 9.
 	Point	Punt
 	Point at selection	Punt bij selectie
+	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Wijs met de top van je wijsvinger; knijp duim en wijsvinger om te bouwen. Knijpen met je blik wordt niet gebruikt.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punt: het bovenmidden van de selectie. Box: een botsingsbox over de selectie. Connector: een verbindingseinde in het midden van de selectie.
 	Points	Punten
 	Points placed: {0}	Geplaatste punten: {0}
@@ -1204,6 +1212,7 @@
 	Save the sheet with the selected metadata format	Het blad opslaan met het gekozen metadataformaat
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Deze draaiing opslaan als Rust van het bot, zodat het deel de hoek in het bestand en de glTF-export houdt (MCP set_bone restFromPose)
 	Save to My models	Opslaan in Mijn modellen
+	Saved {0}.	{0} bewaard.
 	Scale	Schaal
 	Scale across the axis at the origin.	Schaal dwars op de as bij de oorsprong.
 	Scale at the end of the length.	Schaal aan het einde van de lengte.
@@ -1524,6 +1533,7 @@
 	Turns along the axis	Windingen langs de as
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Draait het patroon, in graden: voor cannelures een aandeel van de omtreklengte, voor segmenten een hoek. 0 zet een rug of rib op 0.
 	Twist	Verdraaien
+	Two hands: the stroke was cancelled.	Twee handen: de streek is geannuleerd.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Typ #rrggbb of #rrggbbaa en druk op Enter: MCP set_palette color op de actieve slot.
 	U	U
 	Undo	Ongedaan maken
@@ -1560,6 +1570,7 @@
 	Voxels: {0}	Voxels: {0}
 	Voxels: {0} · objects: {1}	Voxels: {0} · objecten: {1}
 	Wait for the sheet to finish	Wachten tot het blad klaar is
+	Waiting for permission to follow your hands.	Wachten op toestemming om je handen te volgen.
 	Wall	Muur
 	Water	Water
 	Water level	Waterpeil
