@@ -83,6 +83,45 @@ impl Session {
         out
     }
 
+    /// Objects in tree order with their depth, each once: roots in object
+    /// order, every child right under its parent. An object on a cycle a
+    /// damaged file carries is listed as a root.
+    pub fn object_tree(&self) -> Vec<(usize, usize)> {
+        let parents = self.parent_indices();
+        let mut children: Vec<Vec<usize>> = vec![Vec::new(); parents.len()];
+        for (child, parent) in parents.iter().enumerate() {
+            if let Some(parent) = *parent {
+                children[parent].push(child);
+            }
+        }
+        let mut out = Vec::with_capacity(parents.len());
+        let mut seen = vec![false; parents.len()];
+        let visit = |root: usize, out: &mut Vec<(usize, usize)>, seen: &mut Vec<bool>| {
+            let mut stack = vec![(root, 0)];
+            while let Some((at, depth)) = stack.pop() {
+                if seen[at] {
+                    continue;
+                }
+                seen[at] = true;
+                out.push((at, depth));
+                for &child in children[at].iter().rev() {
+                    stack.push((child, depth + 1));
+                }
+            }
+        };
+        for (index, parent) in parents.iter().enumerate() {
+            if parent.is_none() {
+                visit(index, &mut out, &mut seen);
+            }
+        }
+        for index in 0..parents.len() {
+            if !seen[index] {
+                visit(index, &mut out, &mut seen);
+            }
+        }
+        out
+    }
+
     /// `members` and every descendant of them, each once, members first.
     pub fn with_descendants(&self, members: &[usize]) -> Vec<usize> {
         let mut out: Vec<usize> = Vec::new();

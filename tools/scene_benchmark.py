@@ -3,7 +3,7 @@
 """Run the scene baselines, one scene per process, and print a Markdown
 report with the machine's details (docs/editor-benchmark.md).
 
-    python3 tools/scene_benchmark.py [--scenes dense,sparse,objects,stroke] [--runs 3]
+    python3 tools/scene_benchmark.py [--scenes dense,sparse,objects,stroke,level] [--runs 3]
 
 Builds the test binary with `cargo test --no-run` (under the machine's
 shared build lock when there is one) and runs the ignored
@@ -23,7 +23,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LOCK = pathlib.Path.home() / ".cache" / "one-build.lock"
-SCENES = ["dense", "sparse", "objects", "stroke"]
+SCENES = ["dense", "sparse", "objects", "stroke", "level"]
 
 
 def locked(command):

@@ -64,6 +64,7 @@
 	Add Noise	Ruis toevoegen
 	Add Recolor	Herkleuren toevoegen
 	Add Smooth	Gladmaken toevoegen
+	Add a linked copy beside this object; the first one makes it a template	Een gekoppelde kopie naast het object plaatsen; de eerste maakt het een sjabloon
 	Add an ellipsoid over the selection's box, in the active slot.	Een ellipsoïde over de selectiebox toevoegen, in de actieve slot.
 	Add at selection	Bij selectie toevoegen
 	Add bone	Bot toevoegen
@@ -102,6 +103,7 @@
 	Angle	Hoek
 	Another seed flips other teeth.	Een andere seed kantelt andere tanden.
 	Another seed gives every face another step	Een andere seed geeft elk vlak een andere stap
+	Another seed gives other hills	Een andere seed geeft andere heuvels
 	Another seed lays the bricks out anew	Een andere seed legt de stenen opnieuw
 	Any	Elk
 	Aperture	Diafragma
@@ -188,6 +190,7 @@
 	Brush	Penseel
 	Brush size in cells	Penseelgrootte in cellen
 	Build collision	Botsing bouwen
+	Build terrain	Terrein bouwen
 	Building the sheet…	Blad wordt gemaakt…
 	Bump size in cells	Bultgrootte in cellen
 	Bump size in cells.	Bultgrootte in cellen.
@@ -214,6 +217,7 @@
 	Cells / px	Cellen / px
 	Cells a plate's slot reaches in along the normal.	Cellen die de slot van een plaat langs de normaal naar binnen reikt.
 	Cells across along the surface; the height follows the picture.	Cellen breed langs het oppervlak; de hoogte volgt het beeld.
+	Cells across one hill	Cellen per heuvel
 	Cells along the longest axis, at most 256.	Cellen langs de langste as, hoogstens 256.
 	Cells around the point scaled as one rigid piece.	Cellen rond het punt die als één star stuk worden geschaald.
 	Cells from one copy to the next	Cellen van de ene kopie naar de volgende
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Elk object controleren op lege, verborgen of losse geometrie. Kies een bevinding om de voxels te selecteren.
 	Check scene	Scène controleren
 	Checking…	Controleren…
+	Children: {0}	Kinderen: {0}
 	Chip	Schilferen
 	Chip size	Schilfergrootte
 	Choose a folder of VOX files or a generated library containing library.json	Een map met VOX-bestanden kiezen of een gegenereerde bibliotheek met library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Bereik van de kolomtop ten opzichte van de kroon: negatief eindigt eronder, positief steekt erboven uit.
 	Column width range along the face, in cells.	Bereik van de kolombreedte langs het vlak, in cellen.
 	Columns	Kolommen
+	Columns along x and y	Kolommen langs x en y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolommen: verticale kolommen van willekeurige breedte met lintvoegen. Steenlagen: halfsteensverband. Scheuren: een onregelmatig scheurnetwerk.
 	Compare	Vergelijken
 	Compare silhouette	Silhouet vergelijken
@@ -304,6 +310,7 @@
 	Connector	Connector
 	Constant	Constant
 	Copies in all, the input first	Kopieën in totaal, de invoer eerst
+	Copies that share these voxels: editing one changes them all.	Kopieën die deze voxels delen: wie er één bewerkt, verandert ze allemaal.
 	Copy	Kopiëren
 	Copy color	Kleur kopiëren
 	Copy the Sweep panel's points and curve.	De punten en curve van het Sweep-paneel kopiëren.
@@ -410,7 +417,9 @@
 	Drag a box.	Sleep een box.
 	Drag a rectangle.	Sleep een rechthoek.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Sleep in lege ruimte om te selecteren. X Y Z draaien de selectie. Shift spiegelt.
+	Drag onto another object to make it the parent; drop below the list to unparent	Sleep op een ander object om het de ouder te maken; zet neer onder de lijst om de ouder los te koppelen
 	Drapes	Draperieën
+	Draw a new seed	Nieuwe seed
 	Draw a new seed within the script's range	Een nieuwe seed trekken binnen het bereik van het script
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Botsingsboxen, punten en connectors met hun namen over Voorbeeld opslaan en de contactbladen tekenen; wat het model verbergt is vervaagd en gestippeld (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	De cellen en strengen afgeschuind tekenen zoals de Afschuining van de sectie Export ze schrijft
@@ -469,6 +478,7 @@
 	Falloff	Afname
 	Fast	Snel
 	Favorites	Favorieten
+	Feature	Kenmerk
 	Features	Kenmerken
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Kenmerken: elk klein gebied dat afsteekt van zijn omgeving (ogen, pupillen, tanden, neusgaten, vlekken) houdt minstens één cel. Dun: een cel op de middellijn van een deel dunner dan een cel (een vin, een poot) blijft ingekleurd. Ontspikkelen: rondes van een meerderheidsfilter over losse cellen.
 	Fewest cells between two cushions.	Minste cellen tussen twee kussens.
@@ -535,6 +545,7 @@
 	Geodesic	Geodetisch
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisch: elke cel gaat naar de seed die door het volume het dichtstbij is, zodat een kaak niet de wang over de mond neemt. Uit: hemelsbrede afstand.
 	Geometry	Geometrie
+	Give the children to this object's parent and remove it when empty	De kinderen aan de ouder van dit object geven en het verwijderen als het leeg is
 	Give the length	Geef de lengte
 	Give the origin	Geef de oorsprong
 	Give the strand the active palette slot	De streng de actieve paletslot geven
@@ -546,8 +557,13 @@
 	Gradient	Verloop
 	Grant Folder Access…	Maptoegang verlenen…
 	Greedy-merge coplanar faces of one palette slot.	Coplanaire vlakken van één paletslot gretig samenvoegen.
+	Grid	Raster
 	Groove	Groef
 	Groove between bricks, in cells	Groef tussen stenen, in cellen
+	Ground	Grond
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Grond voor een level in dit object: heuvels of een eiland, water, oever, rots en wegen.
+	Group selection	Selectie groeperen
+	Group the selected objects under a new empty object	De geselecteerde objecten groeperen onder een nieuw leeg object
 	Grow	Groeien
 	Grow algae on object	Algen laten groeien op object
 	Grow algae on selection	Algen laten groeien op selectie
@@ -559,9 +575,11 @@
 	Growth	Groei
 	Guard	Bescherming
 	Half cells	Halve cellen
+	Half the side of the square around this object's base the copies stand in	Halve zijde van het vierkant rond de basis van het object waarin de kopieën staan
 	Hang vines from object	Ranken laten hangen van object
 	Hang vines from selection	Ranken laten hangen van selectie
 	Height	Hoogte
+	Height above the floor the water fills to	Hoogte boven de vloer tot waar het water komt
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Hoogte waarrond de kolomtoppen verspreid liggen. Uit: de hoogste volle cel van de box.
 	Helix	Helix
 	Hidden objects	Verborgen objecten
@@ -570,7 +588,10 @@
 	Hide Others	Andere verbergen
 	Hide overlay	Overlay verbergen
 	Hide the tree	Boom verbergen
+	Hierarchy	Hiërarchie
 	High	Hoog
+	Highest ground above the floor	Hoogste grond boven de vloer
+	Hills	Heuvels
 	Hole size	Gatgrootte
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hol: {0} gesloten binnenruimtes van {1} cellen, waarschijnlijk bedoeld.
 	Horizon	Horizon
@@ -597,6 +618,7 @@
 	How many pieces fall.	Hoeveel stukken vallen.
 	How metallic the surface is	Hoe metallisch het oppervlak is
 	How much a fully blocked texel darkens, 0..1.	Hoeveel een volledig geblokte texel donkerder wordt, 0..1.
+	How much finer detail adds to the hills	Hoeveel fijner detail de heuvels krijgen
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Hoeveel groter langs x, y en z, 0.25..4: 1.5 1.5 1.5 vergroot het deel met de helft; onder 1 verkleint het.
 	How much more often and longer splinters are near the rim.	Hoeveel vaker en langer splinters bij de rand zijn.
 	How much the top narrows to a crown	Hoeveel de top tot een kroon versmalt
@@ -613,6 +635,7 @@
 	Import Mesh…	Mesh importeren…
 	Import into a new object, or into the active one.	Importeren in een nieuw object, of in het actieve.
 	Import mesh	Mesh importeren
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Sleep in objectmodus in de viewport om gekoppelde kopieën langs de streek te tekenen, Tussenafstand uit elkaar; ze worden als één ongedaan-maakstap geplaatst wanneer de streek eindigt
 	Include hidden objects.	Verborgen objecten meenemen.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inclusieve boxen x0 y0 z0 x1 y1 z1, één per regel, in lokale cellen van het actieve object of, met Wereld, in wereldcellen. Een cel binnen een ervan wordt genomen. Leeg neemt alleen op slot.
 	Index of refraction	Brekingsindex
@@ -622,6 +645,7 @@
 	Insert voxels	Voxels invoegen
 	Inset	Inspringing
 	Inspector	Inspector
+	Instances: {0}	Instanties: {0}
 	Intensity	Intensiteit
 	Intersect	Doorsnijden
 	Into	In
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Omkeren neemt elke cel die de boxen en slots niet selecteren. Kopiëren laat de cellen ook in het actieve object.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   ontbrekend {1}%   overschot {2}%
+	Island	Eiland
 	Isolate	Isoleren
 	JSON	JSON
 	Jitter	Jitter
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	De huidige voxels als bron houden en er modifiers overheen leggen
 	Keep the scale, or scale to these cells on the longest axis or up.	De schaal houden, of schalen naar deze cellen op de langste as of omhoog.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	De zichtbare voxels houden, handbewerkingen inbegrepen, en de stapel laten vallen: de modifiers zijn niet meer te wijzigen. Ongedaan maken haalt de stapel terug
+	Keep these voxels and stop following the template	Deze voxels houden en het sjabloon niet meer volgen
 	Keep thin	Dun houden
 	Keep this variation with its script and values as a template in My models	Deze variatie met script en waarden als sjabloon in Mijn modellen houden
 	Key	Key
@@ -672,6 +698,7 @@
 	Leaf color	Bladkleur
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Bladslots van donkerst naar lichtst: schaduw, midden, licht, zonnige punten. Elke pluk wordt als één stuk beschaduwd, boven licht en onder donker. Leeg is de actieve slot.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Bladachtige omtrekruis van elke pluk; 0 is een gladde ellipsoïde.
+	Least distance between two copies' bases, counting the copies already standing	Kleinste afstand tussen de basissen van twee kopieën, inclusief de al staande
 	Least weight a new live frame gets	Minste gewicht dat een nieuw live-frame krijgt
 	Leave out	Weglaten
 	Leave the last key out: the first frame follows it	De laatste key weglaten: het eerste frame volgt erop
@@ -691,6 +718,8 @@
 	Linear	Lineair
 	Lines	Lijnen
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Lijnen: een getekende lijn dunner dan een cel (een oogring, een mond) houdt een rij cellen in zijn kleur in plaats van elke stem aan de vulling te verliezen (MCP lines). Contour: ook de contour langs het silhouet blijft, als rand van cellen (MCP outline; uit stemmen de pixels alleen waar niets anders stemt). Samenvoegen: lijnkleuren dicht bij de meest voorkomende, zoals een contour die in een schaduw overloopt, worden één contourkleur (MCP mergeLines). Gaten vullen: witte ogen en tanden op een wit blad, als achtergrond uitgeknipt, worden opnieuw in hun eigen kleur ingekleurd (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Gekoppelde kopieën van dit object op willekeurige plekken eromheen, uit een seed.
+	Linked instance	Gekoppelde instantie
 	List	Lijst
 	Loading…	Laden…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobben waarin de plukken zijn gegroepeerd, gescheiden door diepere groeven; 0 is geen.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Een ontbrekend rechteraanzicht maken uit het gespiegelde linker (en andersom), voor een symmetrisch wezen.
 	Make active	Actief maken
 	Make gradient	Verloop maken
+	Make independent	Onafhankelijk maken
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Kleuren alleen op deze paletindexen afbeelden, het palet blijft ongemoeid. Leeg kwantiseert naar het palet.
 	Markers	Markers
 	Markers on preview	Markers in voorbeeld
@@ -780,6 +810,7 @@
 	Max tilt	Max. kanteling
 	Measure	Meten
 	Measure sheet	Blad meten
+	Meet	Verbinden
 	Melt bumps and pits under the drag	Bulten en putten onder de sleep wegsmelten
 	Merge	Samenvoegen
 	Merge faces	Vlakken samenvoegen
@@ -826,6 +857,8 @@
 	Motion strength	Bewegingssterkte
 	Move	Verplaatsen
 	Move shifts the part by these whole cells.	Verplaatsen verschuift het deel met deze hele cellen.
+	Move this object and everything below it so its lowest corner lands on the grid	Dit object en alles eronder verplaatsen zodat de laagste hoek op het raster valt
+	Move this object so its connector meets the connector of another object	Dit object verplaatsen zodat zijn connector de connector van een ander object raakt
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Dit draaipunt verplaatsen naar waar het deel van het bot het deel van zijn ouder raakt (MCP set_bone joint), met het kleven van de bottenlijst
 	Moves	Zetten
 	Mutator	Mutator
@@ -872,6 +905,7 @@
 	Number of splinters.	Aantal splinters.
 	Object	Object
 	Objects	Objecten
+	Objects below this one move, turn, and snap with it.	Objecten hieronder bewegen, draaien en klikken mee met dit object.
 	Occlusion	Occlusie
 	Occlusion rays per cell face; more is smoother and slower.	Occlusiestralen per celvlak; meer is gladder en trager.
 	Octaves	Octaven
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Eén per regel, op volgorde: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Dan optionele woorden: sub (zacht uitsnijden) of int (alleen binnen houden), k=N (gladheid van deze vorm), slot=N (de kleur; standaard de actieve slot), rot=x,y,z (graden). Een heel getal is een celmidden.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Eén per regel: x y z, dan optioneel rx ry roll flatTop noise frequency. Een weggelaten waarde neemt de standaarden hieronder.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Eén punt x y z per regel, in lokale cellen van het actieve object (of wereldcellen met Wereld). Ze mogen boven het oppervlak zweven of eronder zakken: elk sample springt naar de dichtstbijzijnde oppervlaktecel.
+	One road per line: x y, x y, …	Eén weg per regel: x y, x y, …
 	Only	Alleen
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Alleen cellen van deze slots krijgen het patroon, zoals 2. Leeg is elke slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Alleen cellen van deze slots, zoals 3 4. Leeg is elke slot.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Paletslots die de kleuren mogen aannemen, zoals 3 4 7. Leeg zijn de slots die het object al heeft.
 	Palette slots the cut and the skin may touch; empty is every slot.	Paletslots die de snede en de huid mogen raken; leeg is elke slot.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Paletslots waarin de aanzichtkleuren landen, dichtstbijzijnde eerst, zoals 3 4 7. Leeg maakt een slot per aanzichtkleur.
+	Palette slots; 0 leaves one out.	Paletslots; 0 laat er een weg.
 	Palettes	Paletten
 	Parallel projection in the viewport, the tracer, and saved images.	Parallelle projectie in de viewport, de tracer en opgeslagen beelden.
 	Parametric	Parametrisch
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Pixels dicht bij de key-kleur zijn achtergrond.
 	Pixels with alpha below 128 are background.	Pixels met alfa onder 128 zijn achtergrond.
 	Place joints	Gewrichten plaatsen
+	Place linked copy	Gekoppelde kopie
+	Place the planned copies, as one undo step	De geplande kopieën plaatsen als één ongedaan-maakstap
 	Placement turn	Plaatsingsdraaiing
 	Plane	Vlak
 	Planks	Planken
+	Planned: {0}	Gepland: {0}
 	Plant	Plant
 	Plate length range in cells along the grain.	Bereik van de plaatlengte in cellen langs de nerf.
 	Plate slots	Plaatslots
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Geplaatste punten: {0}
 	Polygon	Polygoon
 	Polyline	Polylijn
+	Polylines the ground is levelled along	Polylijnen waarlangs de grond geëffend wordt
 	Pose	Pose
 	Position	Positie
 	Power	Vermogen
 	Power-weighted NEE	Vermogensgewogen NEE
 	Prefix	Prefix
+	Preview	Voorbeeld
 	Preview failed	Voorbeeld mislukt
 	Preview failed.	Voorbeeld mislukt.
 	Preview light	Voorbeeldlicht
@@ -1089,6 +1130,7 @@
 	Render frame	Frame renderen
 	Replace	Vervangen
 	Replace manifest	Manifest vervangen
+	Replace the ground in this box, as one undo step	De grond in deze box vervangen, als één ongedaan-maakstap
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen, om een textuur op een vorm te projecteren.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen; Doorsnijden wist de volle cellen buiten de menging.
@@ -1110,7 +1152,13 @@
 	Rings	Ringen
 	Rings along the length, stripes around it, or random cells.	Ringen langs de lengte, strepen eromheen, of willekeurige cellen.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Ringen deelt elke ring in sectoren, verspringend van ring tot ring; Voronoi geeft elke cel de dichtstbijzijnde van in de ringen verdeelde seeds, voor rondere, onregelmatige platen.
+	Road	Weg
+	Road width	Wegbreedte
+	Road width in cells	Wegbreedte in cellen
+	Roads	Wegen
+	Rock	Rots
 	Roll	Rollen
+	Rolling hills, or an island that falls to the floor at the edge	Glooiende heuvels, of een eiland dat aan de rand naar de vloer zakt
 	Root	Wortel
 	Rotate 90°	90° draaien
 	Rotation	Rotatie
@@ -1141,6 +1189,7 @@
 	Samples	Samples
 	Samples every pixel takes before it may stop	Samples die elke pixel neemt voordat hij mag stoppen
 	Sampling seed: the same seed gives the same noise, frame after frame	Sampling-seed: dezelfde seed geeft frame na frame dezelfde ruis
+	Sand	Zand
 	Sapwood	Spinthout
 	Save	Opslaan
 	Save As…	Opslaan als…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Schaal dwars op de as bij de oorsprong.
 	Scale at the end of the length.	Schaal aan het einde van de lengte.
 	Scatter	Strooien
+	Scatter copies	Kopieën verspreiden
 	Scatter over object	Strooien over object
 	Scatter over selection	Strooien over selectie
 	Scene	Scène
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Seed van het willekeurige patroon.
 	Select a bone to pose it.	Selecteer een bot om het te poseren.
 	Select connected cells.	Verbonden cellen selecteren.
+	Select every instance of this template	Alle instanties van dit sjabloon selecteren
+	Select instances	Instanties selecteren
 	Select the object and pick the voxels this is about	Het object selecteren en de bijbehorende voxels kiezen
 	Select the preview to rotate	Selecteer het voorbeeld om te draaien
 	Select voxels by color	Voxels selecteren op kleur
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Kortste en langste steen, in cellen
 	Show	Tonen
 	Show All	Alles tonen
+	Show a template slot as another slot in this instance only	Een slot van het sjabloon alleen in deze instantie als ander slot tonen
+	Show the planned copies as boxes before placing them	De geplande kopieën als dozen tonen vóór het plaatsen
 	Show the tree	Boom tonen
 	Shuffles the order rays are visited in; the same seed gives the same result.	Schudt de volgorde waarin stralen worden bezocht; dezelfde seed geeft hetzelfde resultaat.
 	Side	Zijkant
@@ -1268,6 +1322,7 @@
 	Smooth selection	Selectie gladmaken
 	Smooth weight	Gladgewicht
 	Snap	Kleven
+	Snap to grid	Op raster uitlijnen
 	Snapshot check	Momentopnamecontrole
 	Soft	Zacht
 	Solid	Massief
@@ -1291,6 +1346,7 @@
 	Start	Start
 	Starter	Starter
 	Statistics	Statistieken
+	Steep tops and sides	Steile toppen en hellingen
 	Step	Stap
 	Steps	Stappen
 	Stochastic Sampling GI	Stochastische sampling-GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Tik: uit, Snel, Hoog (kwaliteit van Open Image Denoise); Snel kost ongeveer de helft van de tijd
 	Taper	Versmallen
 	Target	Doel
+	Template	Sjabloon
 	Temporal smooth	Temporeel gladmaken
+	Terrain	Terrein
 	Texture	Textuur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textuur: de basiskleurtextuur maal de factor maal de vertexkleuren, op het dichtstbijzijnde punt van het oppervlak. Vertex: alleen vertexkleuren.
 	That name is taken. Choose another name.	Die naam is bezet. Kies een andere naam.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	De halve hoek van de zonneschijf in graden; 0 is een harde schaduw.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	De tolerantie: geen box bevat een leeg blok van deze breedte op elke as, zodat een ruim, een luik of een gat van minstens deze breedte open blijft. Groter betekent minder boxen en meer gevuld leeg volume; 1 vult niets.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	De bovenste laag van de planken. Uit: de bovenkant van de selectiebox, of van het object.
+	The top of the ground	De bovenkant van de grond
+	The top of the roads	De bovenkant van de wegen
+	The top of the shore	De bovenkant van de oever
 	The view changed. A new frame starts once it holds still.	Het beeld is veranderd. Een nieuw frame begint zodra het stilstaat.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	De rechthoek van het aanzicht in het concept, in pixels: x y breedte hoogte. Leeg is het hele beeld.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	De rechthoek van het aanzicht in het beeld, in pixels: x y breedte hoogte. Leeg is het hele beeld.
+	The water cells	De watercellen
 	The way the boards run.	De richting waarin de planken lopen.
 	The way the cells curl, across the axis.	De richting waarin de cellen krullen, dwars op de as.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	De richting van de nerf: een as door het midden van het hout, of de punten van de buis of sweep die het maakte, zodat de platen de buiging volgen.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Buisdikte als aandeel van de straal
 	Turn	Draaien
 	Turn 90°	90° draaien
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Draaigrenzen om Z in graden; elk veelvoud van 90 daarbinnen wordt getrokken
 	Turn bricks toward the surface	Stenen naar het oppervlak draaien
 	Turns	Windingen
 	Turns along the axis	Windingen langs de as
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Typ #rrggbb of #rrggbbaa en druk op Enter: MCP set_palette color op de actieve slot.
 	U	U
 	Undo	Ongedaan maken
+	Ungroup	Groep opheffen
+	Unparent	Ouder loskoppelen
 	Untitled	Naamloos
 	Up	Omhoog
 	Up from the path.	Omhoog vanaf het pad.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Voxels: {0} · objecten: {1}
 	Wait for the sheet to finish	Wachten tot het blad klaar is
 	Wall	Muur
+	Water	Water
+	Water level	Waterpeil
 	Weather	Verweren
 	Weather object	Object verweren
 	Weather selection	Selectie verweren
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Welke aanzichten van Uitsnijden uit aanzichten (in rijvolgorde) over kleuren stemmen; een hier uitgezet aanzicht vormt het object nog steeds.
 	Whole multiplier of the emission	Totale vermenigvuldiger van de emissie
 	Whole object	Heel object
+	Whole-number scale bounds, min and max	Grenzen van de gehele schaal, min. en max.
 	Width	Breedte
 	Width across the surface in cells; 1 is a one-cell line.	Breedte over het oppervlak in cellen; 1 is een lijn van één cel.
 	Width in cells and depth into the solid.	Breedte in cellen en diepte het volume in.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} losse delen ({2} aparte details, {3} losse groepjes), voxels buiten het grootste: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels zonder spiegelbeeld over {2}, {3} gespiegelde paren met andere kleur.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-slepen verplaatst het. Plakken landt op het vlak onder de aanwijzer.
-	Linked instance	Gekoppelde instantie
-	Copies that share these voxels: editing one changes them all.	Kopieën die deze voxels delen: wie er één bewerkt, verandert ze allemaal.
-	Template	Sjabloon
-	Instances: {0}	Instanties: {0}
-	Show a template slot as another slot in this instance only	Een slot van het sjabloon alleen in deze instantie als ander slot tonen
-	Place linked copy	Gekoppelde kopie
-	Add a linked copy beside this object; the first one makes it a template	Een gekoppelde kopie naast het object plaatsen; de eerste maakt het een sjabloon
-	Select instances	Instanties selecteren
-	Select every instance of this template	Alle instanties van dit sjabloon selecteren
-	Make independent	Onafhankelijk maken
-	Keep these voxels and stop following the template	Deze voxels houden en het sjabloon niet meer volgen
-	Hierarchy	Hiërarchie
-	Objects below this one move, turn, and snap with it.	Objecten hieronder bewegen, draaien en klikken mee met dit object.
-	Children: {0}	Kinderen: {0}
-	Group selection	Selectie groeperen
-	Group the selected objects under a new empty object	De geselecteerde objecten groeperen onder een nieuw leeg object
-	Ungroup	Groep opheffen
-	Give the children to this object's parent and remove it when empty	De kinderen aan de ouder van dit object geven en het verwijderen als het leeg is
-	Grid	Raster
-	Snap to grid	Op raster uitlijnen
-	Move this object and everything below it so its lowest corner lands on the grid	Dit object en alles eronder verplaatsen zodat de laagste hoek op het raster valt
-	Meet	Verbinden
-	Move this object so its connector meets the connector of another object	Dit object verplaatsen zodat zijn connector de connector van een ander object raakt

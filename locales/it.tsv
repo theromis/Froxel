@@ -64,6 +64,7 @@
 	Add Noise	Aggiungi Rumore
 	Add Recolor	Aggiungi Ricolora
 	Add Smooth	Aggiungi Leviga
+	Add a linked copy beside this object; the first one makes it a template	Aggiungi una copia collegata accanto all'oggetto; la prima lo rende un modello
 	Add an ellipsoid over the selection's box, in the active slot.	Aggiunge un ellissoide sul box della selezione, nello slot attivo.
 	Add at selection	Aggiungi alla selezione
 	Add bone	Aggiungi osso
@@ -102,6 +103,7 @@
 	Angle	Angolo
 	Another seed flips other teeth.	Un altro seme capovolge altri denti.
 	Another seed gives every face another step	Un altro seme dà a ogni faccia un altro passo
+	Another seed gives other hills	Un altro seme dà altre colline
 	Another seed lays the bricks out anew	Un altro seme ridispone i mattoni
 	Any	Qualsiasi
 	Aperture	Apertura
@@ -188,6 +190,7 @@
 	Brush	Pennello
 	Brush size in cells	Dimensione del pennello in celle
 	Build collision	Crea collisioni
+	Build terrain	Crea terreno
 	Building the sheet…	Creazione del foglio…
 	Bump size in cells	Dimensione dei bozzi in celle
 	Bump size in cells.	Dimensione dei bozzi in celle.
@@ -214,6 +217,7 @@
 	Cells / px	Celle / px
 	Cells a plate's slot reaches in along the normal.	Celle che lo slot di una placca raggiunge verso l'interno lungo la normale.
 	Cells across along the surface; the height follows the picture.	Celle in larghezza lungo la superficie; l'altezza segue l'immagine.
+	Cells across one hill	Celle per collina
 	Cells along the longest axis, at most 256.	Celle lungo l'asse più lungo, al massimo 256.
 	Cells around the point scaled as one rigid piece.	Celle attorno al punto scalate come un unico pezzo rigido.
 	Cells from one copy to the next	Celle da una copia alla successiva
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Controlla ogni oggetto per geometria vuota, nascosta o scollegata. Seleziona un risultato per sceglierne i voxel.
 	Check scene	Controlla scena
 	Checking…	Controllo…
+	Children: {0}	Figli: {0}
 	Chip	Scheggia
 	Chip size	Dimensione schegge
 	Choose a folder of VOX files or a generated library containing library.json	Scegli una cartella di file VOX o una libreria generata contenente library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Intervallo della sommità delle colonne rispetto alla cresta: negativo finisce prima, positivo la supera.
 	Column width range along the face, in cells.	Intervallo di larghezza delle colonne lungo la faccia, in celle.
 	Columns	Colonne
+	Columns along x and y	Colonne lungo x e y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Colonne: colonne verticali di larghezze casuali con giunti orizzontali. Corsi: blocchi a giunti sfalsati. Crepe: una rete di crepe irregolare.
 	Compare	Confronta
 	Compare silhouette	Confronta silhouette
@@ -304,6 +310,7 @@
 	Connector	Connettore
 	Constant	Costante
 	Copies in all, the input first	Copie in totale, l'input per primo
+	Copies that share these voxels: editing one changes them all.	Copie che condividono questi voxel: modificarne una le cambia tutte.
 	Copy	Copia
 	Copy color	Copia colore
 	Copy the Sweep panel's points and curve.	Copia i punti e la curva del pannello Sweep.
@@ -410,7 +417,9 @@
 	Drag a box.	Trascina un box.
 	Drag a rectangle.	Trascina un rettangolo.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Trascina nel vuoto per selezionare. X Y Z ruotano la selezione. Maiusc capovolge.
+	Drag onto another object to make it the parent; drop below the list to unparent	Trascina su un altro oggetto per renderlo genitore; rilascia sotto l'elenco per rimuovere il genitore
 	Drapes	Drappeggi
+	Draw a new seed	Nuovo seed
 	Draw a new seed within the script's range	Estrai un nuovo seme nell'intervallo dello script
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Disegna box di collisione, punti e connettori con i loro nomi su Salva anteprima e sui fogli provini; ciò che il modello nasconde è sbiadito e tratteggiato (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Disegna celle e filamenti smussati come li scrive lo Smusso della sezione Esporta
@@ -469,6 +478,7 @@
 	Falloff	Decadimento
 	Fast	Veloce
 	Favorites	Preferiti
+	Feature	Elemento
 	Features	Dettagli
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Dettagli: ogni piccola regione che spicca da ciò che la circonda (occhi, pupille, denti, narici, macchie) mantiene almeno una cella. Sottile: una cella sulla linea mediana di una parte più sottile di una cella (pinna, zampa) resta inchiostrata. Ripulisci: passate di un filtro di maggioranza sulle celle isolate.
 	Fewest cells between two cushions.	Minimo di celle tra due cuscini.
@@ -535,6 +545,7 @@
 	Geodesic	Geodetica
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetica: ogni cella va al seme più vicino attraverso il solido, così una mascella non prende la guancia dall'altra parte della bocca. Disattivato: distanza in linea retta.
 	Geometry	Geometria
+	Give the children to this object's parent and remove it when empty	Affida i figli al genitore di questo oggetto e rimuovilo se è vuoto
 	Give the length	Indica la lunghezza
 	Give the origin	Indica l'origine
 	Give the strand the active palette slot	Assegna al filamento lo slot attivo della palette
@@ -546,8 +557,13 @@
 	Gradient	Gradiente
 	Grant Folder Access…	Concedi accesso alla cartella…
 	Greedy-merge coplanar faces of one palette slot.	Unisce in modo greedy le facce complanari di uno stesso slot della palette.
+	Grid	Griglia
 	Groove	Solco
 	Groove between bricks, in cells	Solco tra i mattoni, in celle
+	Ground	Suolo
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Suolo per un livello in questo oggetto: colline o un'isola, acqua, riva, roccia e strade.
+	Group selection	Raggruppa selezione
+	Group the selected objects under a new empty object	Raggruppa gli oggetti selezionati sotto un nuovo oggetto vuoto
 	Grow	Fai crescere
 	Grow algae on object	Fai crescere alghe sull'oggetto
 	Grow algae on selection	Fai crescere alghe sulla selezione
@@ -559,9 +575,11 @@
 	Growth	Crescita
 	Guard	Protezione
 	Half cells	Mezze celle
+	Half the side of the square around this object's base the copies stand in	Metà del lato del quadrato attorno alla base dell'oggetto in cui stanno le copie
 	Hang vines from object	Appendi rampicanti all'oggetto
 	Hang vines from selection	Appendi rampicanti alla selezione
 	Height	Altezza
+	Height above the floor the water fills to	Altezza sopra il pavimento fino a cui arriva l'acqua
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Altezza attorno a cui si disperdono le sommità delle colonne. Disattivato: la cella piena più alta del box.
 	Helix	Elica
 	Hidden objects	Oggetti nascosti
@@ -570,7 +588,10 @@
 	Hide Others	Nascondi altri
 	Hide overlay	Nascondi sovrapposizione
 	Hide the tree	Nascondi l'albero
+	Hierarchy	Gerarchia
 	High	Alta
+	Highest ground above the floor	Suolo più alto sopra il pavimento
+	Hills	Colline
 	Hole size	Dimensione dei buchi
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Cavo: {0} interni chiusi di {1} celle, probabilmente voluti.
 	Horizon	Orizzonte
@@ -597,6 +618,7 @@
 	How many pieces fall.	Quanti pezzi cadono.
 	How metallic the surface is	Quanto è metallica la superficie
 	How much a fully blocked texel darkens, 0..1.	Quanto si scurisce un texel completamente bloccato, 0..1.
+	How much finer detail adds to the hills	Quanto dettaglio fine si aggiunge alle colline
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Quanto più grande lungo x, y e z, 0.25..4: 1.5 1.5 1.5 ingrandisce la parte della metà; sotto 1 la rimpicciolisce.
 	How much more often and longer splinters are near the rim.	Quanto più frequenti e lunghe sono le schegge vicino al bordo.
 	How much the top narrows to a crown	Quanto la parte superiore si restringe verso una cima
@@ -613,6 +635,7 @@
 	Import Mesh…	Importa mesh…
 	Import into a new object, or into the active one.	Importa in un nuovo oggetto, o in quello attivo.
 	Import mesh	Importa mesh
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	In modalità oggetto, trascina nella vista per dipingere copie collegate lungo il tratto, distanti Spaziatura; vengono posizionate in un passo di annullamento quando il tratto finisce
 	Include hidden objects.	Includi gli oggetti nascosti.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Box inclusivi x0 y0 z0 x1 y1 z1, uno per riga, in celle locali dell'oggetto attivo o, con Mondo, in celle del mondo. Una cella dentro uno di essi viene presa. Vuoto prende solo per slot.
 	Index of refraction	Indice di rifrazione
@@ -622,6 +645,7 @@
 	Insert voxels	Inserisci voxel
 	Inset	Rientro
 	Inspector	Ispettore
+	Instances: {0}	Istanze: {0}
 	Intensity	Intensità
 	Intersect	Interseca
 	Into	In
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverti prende ogni cella che box e slot non selezionano. Copia lascia le celle anche nell'oggetto attivo.
 	IoR	IdR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mancante {1}%   in eccesso {2}%
+	Island	Isola
 	Isolate	Isola
 	JSON	JSON
 	Jitter	Variazione
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Mantieni i voxel correnti come sorgente e aggiungi modificatori sopra
 	Keep the scale, or scale to these cells on the longest axis or up.	Mantieni la scala, o scala a queste celle sull'asse più lungo o verticale.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Mantieni i voxel che vedi, modifiche a mano incluse, e scarta lo stack: i suoi modificatori non possono più essere cambiati. Annulla ripristina lo stack
+	Keep these voxels and stop following the template	Tieni questi voxel e smetti di seguire il modello
 	Keep thin	Mantieni sottili
 	Keep this variation with its script and values as a template in My models	Mantieni questa variante con il suo script e i valori come modello in I miei modelli
 	Key	Chiave
@@ -672,6 +698,7 @@
 	Leaf color	Colore foglie
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Slot delle foglie dal più scuro al più chiaro: ombra, medio, chiaro, punte al sole. Ogni ciuffo è ombreggiato come un pezzo unico, sopra chiaro e sotto scuro. Vuoto è lo slot attivo.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Rumore del contorno frondoso di ogni ciuffo; 0 è un ellissoide liscio.
+	Least distance between two copies' bases, counting the copies already standing	Distanza minima tra le basi di due copie, contando quelle già presenti
 	Least weight a new live frame gets	Peso minimo di un nuovo fotogramma live
 	Leave out	Escludi
 	Leave the last key out: the first frame follows it	Escludi l'ultima chiave: il primo fotogramma la segue
@@ -691,6 +718,8 @@
 	Linear	Lineare
 	Lines	Linee
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Linee: una linea disegnata più sottile di una cella (l'anello di un occhio, una bocca) mantiene una linea di celle nel suo colore invece di perdere il voto di ogni cella a favore del riempimento (MCP lines). Contorno: anche il contorno lungo la silhouette viene mantenuto, come un bordo di celle (MCP outline; disattivato, i suoi pixel votano solo dove nient'altro lo fa). Unisci: i colori del tratto vicini al più comune, come un contorno sfumato in un'ombra, diventano un unico colore di contorno (MCP mergeLines). Riempi buchi: occhi e denti bianchi su un foglio bianco, scontornati come sfondo, vengono reinchiostrati nel loro colore (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Copie collegate di questo oggetto in punti casuali attorno a esso, da un seed.
+	Linked instance	Istanza collegata
 	List	Elenco
 	Loading…	Caricamento…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobi in cui sono raggruppati i ciuffi, separati da solchi più profondi; 0 è nessuno.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Crea una vista destra mancante da quella sinistra specchiata (e viceversa), per una creatura simmetrica.
 	Make active	Rendi attivo
 	Make gradient	Crea gradiente
+	Make independent	Rendi indipendente
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Mappa i colori solo su questi indici della palette, senza toccare la palette. Vuoto quantizza nella palette.
 	Markers	Marcatori
 	Markers on preview	Marcatori nell'anteprima
@@ -780,6 +810,7 @@
 	Max tilt	Inclinazione max
 	Measure	Misura
 	Measure sheet	Misura foglio
+	Meet	Unisci
 	Melt bumps and pits under the drag	Fondi bozzi e buche sotto il trascinamento
 	Merge	Unisci
 	Merge faces	Unisci facce
@@ -826,6 +857,8 @@
 	Motion strength	Intensità del movimento
 	Move	Sposta
 	Move shifts the part by these whole cells.	Sposta trasla la parte di queste celle intere.
+	Move this object and everything below it so its lowest corner lands on the grid	Sposta questo oggetto e tutto ciò che è sotto in modo che il suo angolo più basso cada sulla griglia
+	Move this object so its connector meets the connector of another object	Sposta questo oggetto in modo che il suo connettore incontri quello di un altro oggetto
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Sposta questo pivot dove la parte dell'osso incontra quella del genitore (MCP set_bone joint), con l'aggancio della lista Ossa
 	Moves	Spostamenti
 	Mutator	Mutatore
@@ -872,6 +905,7 @@
 	Number of splinters.	Numero di schegge.
 	Object	Oggetto
 	Objects	Oggetti
+	Objects below this one move, turn, and snap with it.	Gli oggetti sotto questo si spostano, ruotano e si agganciano con esso.
 	Occlusion	Occlusione
 	Occlusion rays per cell face; more is smoother and slower.	Raggi di occlusione per faccia di cella; di più è più liscio e più lento.
 	Octaves	Ottave
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Una per riga, in ordine: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Poi parole opzionali: sub (la scava in modo morbido) o int (mantiene solo l'interno), k=N (lisciatura di questa forma), slot=N (il suo colore; lo slot attivo per impostazione predefinita), rot=x,y,z (gradi). Un numero intero è il centro di una cella.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Uno per riga: x y z, poi opzionali rx ry roll flatTop noise frequency. Un valore omesso prende i predefiniti qui sotto.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un punto x y z per riga, in celle locali dell'oggetto attivo (o celle del mondo con Mondo). Possono galleggiare sopra o affondare sotto la superficie: ogni campione si aggancia alla cella di superficie più vicina.
+	One road per line: x y, x y, …	Una strada per riga: x y, x y, …
 	Only	Solo
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Solo le celle di questi slot ricevono il motivo, ad esempio 2. Vuoto è ogni slot.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Solo le celle di questi slot, ad esempio 3 4. Vuoto è ogni slot.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Slot della palette che i colori possono prendere, ad esempio 3 4 7. Vuoto sono gli slot che l'oggetto contiene già.
 	Palette slots the cut and the skin may touch; empty is every slot.	Slot della palette che il taglio e la pelle possono toccare; vuoto è ogni slot.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Slot della palette in cui finiscono i colori delle viste, prima il più vicino, ad esempio 3 4 7. Vuoto crea uno slot per colore di vista.
+	Palette slots; 0 leaves one out.	Slot della palette; 0 ne omette uno.
 	Palettes	Palette
 	Parallel projection in the viewport, the tracer, and saved images.	Proiezione parallela nella vista, nel tracciatore e nelle immagini salvate.
 	Parametric	Parametrico
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	I pixel vicini al colore chiave sono sfondo.
 	Pixels with alpha below 128 are background.	I pixel con alfa sotto 128 sono sfondo.
 	Place joints	Posiziona giunti
+	Place linked copy	Copia collegata
+	Place the planned copies, as one undo step	Posiziona le copie previste in un solo passo di annullamento
 	Placement turn	Rotazione di posizionamento
 	Plane	Piano
 	Planks	Assi
+	Planned: {0}	Previste: {0}
 	Plant	Pianta
 	Plate length range in cells along the grain.	Intervallo di lunghezza delle placche in celle lungo la venatura.
 	Plate slots	Slot delle placche
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Punti posizionati: {0}
 	Polygon	Poligono
 	Polyline	Polilinea
+	Polylines the ground is levelled along	Polilinee lungo cui il suolo è livellato
 	Pose	Posa
 	Position	Posizione
 	Power	Potenza
 	Power-weighted NEE	NEE pesato per potenza
 	Prefix	Prefisso
+	Preview	Anteprima
 	Preview failed	Anteprima non riuscita
 	Preview failed.	Anteprima non riuscita.
 	Preview light	Luce anteprima
@@ -1089,6 +1130,7 @@
 	Render frame	Renderizza fotogramma
 	Replace	Sostituisci
 	Replace manifest	Sostituisci manifest
+	Replace the ground in this box, as one undo step	Sostituisci il suolo in questo box, in un solo passo di annullamento
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene, per proiettare una texture su una forma.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene; Interseca cancella le celle piene fuori dalla fusione.
@@ -1110,7 +1152,13 @@
 	Rings	Anelli
 	Rings along the length, stripes around it, or random cells.	Anelli lungo la lunghezza, strisce attorno, o celle casuali.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Anelli taglia ogni anello in settori, sfalsati da un anello all'altro; Voronoi dà a ogni cella il più vicino dei semi disposti negli anelli, per placche più rotonde e irregolari.
+	Road	Strada
+	Road width	Larghezza strada
+	Road width in cells	Larghezza strada in celle
+	Roads	Strade
+	Rock	Roccia
 	Roll	Rollio
+	Rolling hills, or an island that falls to the floor at the edge	Colline ondulate, o un'isola che scende al pavimento sul bordo
 	Root	Radice
 	Rotate 90°	Ruota di 90°
 	Rotation	Rotazione
@@ -1141,6 +1189,7 @@
 	Samples	Campioni
 	Samples every pixel takes before it may stop	Campioni di ogni pixel prima che possa fermarsi
 	Sampling seed: the same seed gives the same noise, frame after frame	Seme di campionamento: lo stesso seme dà lo stesso rumore, fotogramma dopo fotogramma
+	Sand	Sabbia
 	Sapwood	Alburno
 	Save	Salva
 	Save As…	Salva come…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Scala trasversale all'asse all'origine.
 	Scale at the end of the length.	Scala alla fine della lunghezza.
 	Scatter	Sparpaglia
+	Scatter copies	Sparpaglia copie
 	Scatter over object	Sparpaglia sull'oggetto
 	Scatter over selection	Sparpaglia sulla selezione
 	Scene	Scena
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Seme del motivo casuale.
 	Select a bone to pose it.	Seleziona un osso per metterlo in posa.
 	Select connected cells.	Seleziona le celle connesse.
+	Select every instance of this template	Seleziona tutte le istanze di questo modello
+	Select instances	Seleziona istanze
 	Select the object and pick the voxels this is about	Seleziona l'oggetto e scegli i voxel interessati
 	Select the preview to rotate	Seleziona l'anteprima da ruotare
 	Select voxels by color	Seleziona voxel per colore
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Mattone più corto e più lungo, in celle
 	Show	Mostra
 	Show All	Mostra tutto
+	Show a template slot as another slot in this instance only	Mostra uno slot del modello come un altro solo in questa istanza
+	Show the planned copies as boxes before placing them	Mostra le copie previste come scatole prima di posizionarle
 	Show the tree	Mostra l'albero
 	Shuffles the order rays are visited in; the same seed gives the same result.	Mescola l'ordine in cui vengono visitati i raggi; lo stesso seme dà lo stesso risultato.
 	Side	Lato
@@ -1268,6 +1322,7 @@
 	Smooth selection	Leviga selezione
 	Smooth weight	Peso della levigatura
 	Snap	Aggancia
+	Snap to grid	Aggancia alla griglia
 	Snapshot check	Controllo dell'istantanea
 	Soft	Morbido
 	Solid	Pieno
@@ -1291,6 +1346,7 @@
 	Start	Inizio
 	Starter	Modello iniziale
 	Statistics	Statistiche
+	Steep tops and sides	Cime e fianchi ripidi
 	Step	Passo
 	Steps	Passi
 	Stochastic Sampling GI	GI a campionamento stocastico
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Tocca: disattivato, Veloce, Alta (qualità di Open Image Denoise); Veloce richiede circa metà del tempo
 	Taper	Rastrema
 	Target	Destinazione
+	Template	Modello
 	Temporal smooth	Levigatura temporale
+	Terrain	Terreno
 	Texture	Texture
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture: la texture del colore base per il suo fattore per i colori dei vertici, nel punto più vicino della superficie. Vertice: solo colori dei vertici.
 	That name is taken. Choose another name.	Quel nome è già usato. Scegli un altro nome.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Il semiangolo del disco solare in gradi; 0 è un'ombra netta.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	La tolleranza: nessun box contiene un blocco vuoto così largo su ogni asse, quindi una stiva, un boccaporto o un foro almeno così largo resta aperto. Più grande significa meno box e più volume vuoto riempito; 1 non riempie nulla.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lo strato superiore delle assi. Disattivato: la cima del box della selezione, o dell'oggetto.
+	The top of the ground	La cima del suolo
+	The top of the roads	La cima delle strade
+	The top of the shore	La cima della riva
 	The view changed. A new frame starts once it holds still.	La vista è cambiata. Un nuovo fotogramma inizia quando è ferma.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Il rettangolo della vista nel concept, in pixel: x y larghezza altezza. Vuoto è l'intera immagine.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Il rettangolo della vista nell'immagine, in pixel: x y larghezza altezza. Vuoto è l'intera immagine.
+	The water cells	Le celle d'acqua
 	The way the boards run.	Il verso delle assi.
 	The way the cells curl, across the axis.	Il verso in cui si arricciano le celle, trasversalmente all'asse.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Il verso della venatura: un asse attraverso il centro del legno, o i punti del tubo o dello sweep che l'ha creato, così le placche ne seguono la curvatura.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Spessore del tubo come quota del raggio
 	Turn	Rotazione
 	Turn 90°	Ruota di 90°
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Limiti di rotazione attorno a Z in gradi; viene estratto ogni multiplo di 90 interno
 	Turn bricks toward the surface	Orienta i mattoni verso la superficie
 	Turns	Giri
 	Turns along the axis	Giri lungo l'asse
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Digita #rrggbb o #rrggbbaa e premi Invio: MCP set_palette color sullo slot attivo.
 	U	U
 	Undo	Annulla
+	Ungroup	Separa gruppo
+	Unparent	Rimuovi genitore
 	Untitled	Senza titolo
 	Up	Su
 	Up from the path.	Verso l'alto dal percorso.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Voxel: {0} · oggetti: {1}
 	Wait for the sheet to finish	Attendi la fine del foglio
 	Wall	Muro
+	Water	Acqua
+	Water level	Livello dell'acqua
 	Weather	Erosione
 	Weather object	Erodi oggetto
 	Weather selection	Erodi selezione
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Quali viste di Intaglia dalle viste (nell'ordine delle righe) votano sui colori; una vista disattivata qui modella comunque l'oggetto.
 	Whole multiplier of the emission	Moltiplicatore complessivo dell'emissione
 	Whole object	Oggetto intero
+	Whole-number scale bounds, min and max	Limiti della scala intera, min e max
 	Width	Larghezza
 	Width across the surface in cells; 1 is a one-cell line.	Larghezza sulla superficie in celle; 1 è una linea di una cella.
 	Width in cells and depth into the solid.	Larghezza in celle e profondità nel solido.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} parti separate ({2} dettagli a sé, {3} gruppi sparsi), voxel fuori dalla più grande: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel senza speculare su {2}, {3} coppie speculari di colore diverso.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-trascina lo sposta. Incolla finisce sulla faccia sotto il puntatore.
-	Linked instance	Istanza collegata
-	Copies that share these voxels: editing one changes them all.	Copie che condividono questi voxel: modificarne una le cambia tutte.
-	Template	Modello
-	Instances: {0}	Istanze: {0}
-	Show a template slot as another slot in this instance only	Mostra uno slot del modello come un altro solo in questa istanza
-	Place linked copy	Copia collegata
-	Add a linked copy beside this object; the first one makes it a template	Aggiungi una copia collegata accanto all'oggetto; la prima lo rende un modello
-	Select instances	Seleziona istanze
-	Select every instance of this template	Seleziona tutte le istanze di questo modello
-	Make independent	Rendi indipendente
-	Keep these voxels and stop following the template	Tieni questi voxel e smetti di seguire il modello
-	Hierarchy	Gerarchia
-	Objects below this one move, turn, and snap with it.	Gli oggetti sotto questo si spostano, ruotano e si agganciano con esso.
-	Children: {0}	Figli: {0}
-	Group selection	Raggruppa selezione
-	Group the selected objects under a new empty object	Raggruppa gli oggetti selezionati sotto un nuovo oggetto vuoto
-	Ungroup	Separa gruppo
-	Give the children to this object's parent and remove it when empty	Affida i figli al genitore di questo oggetto e rimuovilo se è vuoto
-	Grid	Griglia
-	Snap to grid	Aggancia alla griglia
-	Move this object and everything below it so its lowest corner lands on the grid	Sposta questo oggetto e tutto ciò che è sotto in modo che il suo angolo più basso cada sulla griglia
-	Meet	Unisci
-	Move this object so its connector meets the connector of another object	Sposta questo oggetto in modo che il suo connettore incontri quello di un altro oggetto

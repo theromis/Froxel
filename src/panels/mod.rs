@@ -223,7 +223,9 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("script::script", script::script),
     ("modifier_stack::modifiers", modifier_stack::modifiers),
     ("instances::instances", instances::instances),
+    ("instances::scatter", instances::scatter),
     ("hierarchy::hierarchy", hierarchy::hierarchy),
+    ("terrain::terrain", terrain::terrain),
     ("render::document", |ui, session| {
         render::document(ui, session)
     }),
@@ -700,6 +702,7 @@ mod script;
 mod silhouette;
 mod sprite_studio;
 mod stone;
+mod terrain;
 mod tools;
 
 pub(crate) use model_check::findings as model_check_findings;

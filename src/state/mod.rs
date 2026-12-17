@@ -804,6 +804,8 @@ pub enum Grab {
     ObjectMarquee,
     /// A Strand tool drag: a point or a whole strand.
     Strand,
+    /// An object brush stroke (`scatter.rs`).
+    ObjectBrush,
 }
 
 enum ObjectPress {
@@ -1099,7 +1101,7 @@ pub(crate) mod check;
 pub(crate) mod dialog;
 mod document;
 mod drag;
-mod edit;
+pub(crate) mod edit;
 mod files;
 mod foliage;
 mod geom;
@@ -1117,6 +1119,7 @@ mod organic;
 mod pick;
 mod pointer;
 pub(crate) mod recovery;
+pub(crate) mod scatter;
 
 /// Button transitions, motion and picking ray from one viewport update.
 pub(crate) struct PointerInput {
@@ -1232,6 +1235,10 @@ pub struct Session {
     pub op_args: std::collections::BTreeMap<&'static str, op_args::OpArgs>,
     pub break_panel: BreakPanel,
     pub scatter_panel: ScatterPanel,
+    /// The Terrain section's roads: one road per line, `x y` pairs.
+    pub terrain_roads: String,
+    /// The Inspector's Scatter copies section (`scatter.rs`).
+    pub instance_scatter: scatter::ScatterPanel,
     /// The contact sheet's reference PNG, the first tile when set.
     pub sheet_reference: Option<PathBuf>,
     /// Draw the markers over Save preview and the contact sheets.

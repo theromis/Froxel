@@ -88,6 +88,9 @@ pub(super) const BINDINGS: &[Binding] = &[
     Binding::new("smooth", "smooth", &[Corners]),
     Binding::new("break_end", "break_end", &[List("point"), List("normal")]),
     Binding::new("scatter", "scatter", &[Corners, Any("palettes")]),
+    // terrain(#{kind, size, height, ...}) or terrain() with the defaults.
+    Binding::new("terrain", "terrain", &[]).with_options_only(),
+    Binding::new("terrain", "terrain", &[]).without_options(),
 ];
 
 pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
@@ -116,6 +119,7 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
                 "smooth" => map(state.smooth(args)),
                 "break_end" => map(state.break_end(args)),
                 "scatter" => map(state.scatter(args)),
+                "terrain" => map(state.terrain(args)),
                 other => unreachable!("no runner for `{other}`"),
             }
         });
@@ -284,6 +288,20 @@ impl Scratch {
             ("changed", changed),
             ("pieces", done.placed as INT),
             ("skipped", done.skipped as INT),
+        ]))
+    }
+
+    fn terrain(&mut self, args: Args) -> Result<Map, String> {
+        self.keep_going()?;
+        let spec = remote::terrain_spec(&Value::Object(args))?;
+        let done = crate::tools::terrain(self.cells(), &spec)?;
+        let changed = self.apply(&done.writes)?;
+        Ok(reply([
+            ("changed", changed),
+            ("ground", done.ground as INT),
+            ("water", done.water as INT),
+            ("roadColumns", done.road_columns as INT),
+            ("peak", INT::from(done.peak)),
         ]))
     }
 

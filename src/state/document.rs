@@ -44,6 +44,8 @@ impl Session {
             tube_second: 1,
             tube_points: Vec::new(),
             op_args: Self::panel_op_args(),
+            instance_scatter: Default::default(),
+            terrain_roads: String::new(),
             tube_base: None,
             tube_after: None,
             tube_preview: None,

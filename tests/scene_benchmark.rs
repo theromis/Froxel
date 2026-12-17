@@ -1,5 +1,5 @@
 //! Scene baselines (docs/editor-benchmark.md): one scene per process, chosen
-//! by FROXEL_BENCH_SCENE (dense, sparse, objects, stroke). Prints one
+//! by FROXEL_BENCH_SCENE (dense, sparse, objects, stroke, level). Prints one
 //! `BENCH {json}` line. `python3 tools/scene_benchmark.py` runs them all,
 //! adds the machine's details, and writes the table.
 
@@ -73,6 +73,56 @@ fn scene(name: &str) -> Session {
                 .map(|i| ((i % 256, i / 256, 0), 2u8))
                 .collect::<HashMap<_, _>>()
                 .into();
+        }
+        // A level: a 128 x 128 island (terrain) and 1000 linked trees
+        // scattered over it, 2 cells apart, in four quarter turns.
+        "level" => {
+            let spec = crate::tools::TerrainSpec {
+                kind: crate::tools::TerrainKind::Island,
+                size: (128, 128),
+                height: 20,
+                water_level: 3,
+                palette: 2,
+                sand: Some(3),
+                rock: Some(4),
+                water: Some(5),
+                road: Some(6),
+                roads: vec![vec![(8.0, 64.0), (120.0, 64.0)]],
+                ..Default::default()
+            };
+            let done = crate::tools::terrain(&HashMap::new(), &spec).unwrap();
+            s.objects[0].cells = done
+                .writes
+                .iter()
+                .filter(|w| w.3 != 0)
+                .map(|&(x, y, z, slot)| ((x, y, z), slot as u8))
+                .collect::<HashMap<_, _>>()
+                .into();
+            let tree = s.add_object(Some("Tree"), [0, 0, 4], None, false).unwrap();
+            let mut cells = HashMap::new();
+            for z in 0..4 {
+                cells.insert((0, 0, z), 7u8);
+            }
+            for x in -1..=1 {
+                for y in -1..=1 {
+                    for z in 4..7 {
+                        cells.insert((x, y, z), 8u8);
+                    }
+                }
+            }
+            s.objects[tree].cells = cells.into();
+            let scatter = crate::state::scatter::ScatterSpec {
+                count: 999,
+                min: (0, 0, 4),
+                max: (127, 127, 4),
+                spacing: 2.0,
+                scale: (1, 1),
+                rotation: (0, 270),
+                seed: 3,
+            };
+            let made = s.scatter_instances(tree, &scatter, false).unwrap();
+            assert_eq!(made.len(), 999);
+            s.selected = 0;
         }
         other => panic!("unknown scene {other}"),
     }
@@ -152,6 +202,31 @@ fn scene_benchmark() {
     } else {
         None
     };
+
+    // The menu's glTF export (greedy merge, palette texture).
+    let started = Instant::now();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("scene.glb");
+    crate::export::export_glb(&s, &path).unwrap();
+    let export = started.elapsed().as_secs_f64();
+    let glb = std::fs::read(&path).unwrap();
+    let triangles = crate::export::glb_triangles(&glb).unwrap();
+
+    // A level: one voxel on the tree carried to every linked copy.
+    let forest_edit = (name == "level").then(|| {
+        let tree = s.objects.iter().position(|o| o.name == "Tree").unwrap();
+        let started = Instant::now();
+        s.checkpoint();
+        s.objects[tree].cells.insert((0, 0, 7), 9);
+        s.commit();
+        let edit = started.elapsed().as_secs_f64();
+        let sync = Instant::now();
+        chunks.sync(&s);
+        let total = (edit, sync.elapsed().as_secs_f64());
+        s.undo();
+        chunks.sync(&s);
+        total
+    });
 
     // Frames after an edit: the edit itself plus the chunk sync a frame does.
     let mut frames = Vec::new();
@@ -253,6 +328,11 @@ fn scene_benchmark() {
         "undoSyncMs": ms(undo_sync),
         "undoChunks": undo_chunks,
         "redoMs": ms(redo),
+        "exportMs": ms(export),
+        "glbBytes": glb.len(),
+        "triangles": triangles,
+        "forestEditMs": forest_edit.map(|(edit, _)| ms(edit)),
+        "forestSyncMs": forest_edit.map(|(_, sync)| ms(sync)),
         "peakMiB": peak_rss_mib(),
     });
     println!("BENCH {report}");

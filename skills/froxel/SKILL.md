@@ -87,6 +87,14 @@ server is still running. A server started with `--watch` reloads by itself.
   saved with its own voxels too, so MagicaVoxel shows the scene
   ([docs/scenes.md](../../docs/scenes.md)). In a script, guard the call
   with `if instance_count() == 0` so a rerun does not place another set.
+  `scatter_instances` scatters linked copies from a `seed` inside a world
+  box, with bounds for `spacing`, `rotation` (quarter turns about Z), and
+  whole-number `scale`; `previewOnly` shows the placements first, and the
+  same seed gives the same layout.
+- **Terrain** for a level's ground: `terrain` with `kind` `hills` or
+  `island`, `height`, `waterLevel` and a `water` slot, `sand` and `rock`
+  slots, and `roads` (polylines of `[x, y]` cells) that level the ground.
+  It replaces the cells in its box, so call it again to reshape.
 - **Hierarchy** to keep a scene's parts together: `set_parent` (nothing
   moves; cycles are refused), `group_objects` and `ungroup`, then move,
   turn, or `snap_object` the parent and its children follow. `snap_object`

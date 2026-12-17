@@ -1013,6 +1013,37 @@ impl Session {
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
     }
 
+    /// The Terrain section's Build terrain: the section's MCP `terrain`
+    /// arguments and its roads, one undo step.
+    pub fn terrain_from_panel(&mut self) {
+        let roads = match parse_roads(&self.terrain_roads) {
+            Ok(roads) => roads,
+            Err(err) => {
+                self.status = err;
+                return;
+            }
+        };
+        let mut extra = super::op_args::OpArgs::new();
+        if !roads.is_empty() {
+            extra.insert("roads".into(), serde_json::json!(roads));
+        }
+        let args = match self.op_call("terrain", extra) {
+            Ok(args) => args,
+            Err(err) => {
+                self.status = err;
+                return;
+            }
+        };
+        self.status = match crate::remote::apply(self, "voxel.terrain", &args) {
+            Ok(reply) => format!(
+                "Built terrain: {} ground and {} water cells, peak {}.",
+                reply["ground"], reply["water"], reply["peak"]
+            ),
+            Err(err) => err,
+        };
+        self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
+    }
+
     /// The Intersect button: the active object cut to the shape inscribed
     /// in the selection's box (MCP fill with `mode: "intersect"`).
     pub fn intersect_from_panel(&mut self) {
@@ -1370,4 +1401,26 @@ impl Session {
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
     }
+}
+
+/// The Terrain section's roads: one road per line, numbers in `x y` pairs
+/// separated by spaces or commas.
+pub(crate) fn parse_roads(text: &str) -> Result<Vec<Vec<[f64; 2]>>, String> {
+    text.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .enumerate()
+        .map(|(at, line)| {
+            let numbers: Vec<f64> = line
+                .split(|c: char| c == ',' || c.is_whitespace())
+                .filter(|part| !part.is_empty())
+                .map(|part| part.parse::<f64>())
+                .collect::<Result<_, _>>()
+                .map_err(|_| format!("Road {}: numbers only, in x y pairs.", at + 1))?;
+            if numbers.len() < 4 || !numbers.len().is_multiple_of(2) {
+                return Err(format!("Road {}: at least two x y points.", at + 1));
+            }
+            Ok(numbers.chunks(2).map(|p| [p[0], p[1]]).collect())
+        })
+        .collect()
 }

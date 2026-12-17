@@ -274,6 +274,9 @@ pub fn show(
         paint_object_outlines(ui.painter().with_clip_rect(rect), session, rect);
         paint_gizmo(ui.painter().with_clip_rect(rect), session, rect);
     }
+    if session.render_mode == RenderMode::Edit {
+        paint_scatter_preview(&ui.painter().with_clip_rect(rect), session, rect);
+    }
     paint_bones(ui.painter().with_clip_rect(rect), session, rect);
     paint_silhouette(ctx, ui.painter().with_clip_rect(rect), session, cache, rect);
 
@@ -756,6 +759,34 @@ fn paint_object_outlines(painter: egui::Painter, session: &Session, rect: egui::
             *index,
             egui::Stroke::new(width, color),
         );
+    }
+}
+
+/// The Scatter copies preview: one box per planned copy, in world cells.
+fn paint_scatter_preview(painter: &egui::Painter, session: &Session, rect: egui::Rect) {
+    let stroke = egui::Stroke::new(1.0, egui::Color32::from_rgb(120, 220, 160));
+    for (lo, hi) in session.instance_scatter.preview_boxes() {
+        let lo = Vec3::new(lo.0 as f32, lo.1 as f32, lo.2 as f32);
+        let hi = Vec3::new(hi.0 as f32, hi.1 as f32, hi.2 as f32);
+        let corner = |mask: u8| {
+            let p = Vec3::new(
+                if mask & 1 == 0 { lo.x } else { hi.x },
+                if mask & 2 == 0 { lo.y } else { hi.y },
+                if mask & 4 == 0 { lo.z } else { hi.z },
+            );
+            project_point(session, rect, p)
+        };
+        for axis in 0..3u8 {
+            let bit = 1u8 << axis;
+            for mask in 0..8u8 {
+                if mask & bit != 0 {
+                    continue;
+                }
+                if let (Some(a), Some(b)) = (corner(mask), corner(mask | bit)) {
+                    painter.line_segment([a, b], stroke);
+                }
+            }
+        }
     }
 }
 

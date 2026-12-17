@@ -9,7 +9,8 @@
 //! and per instance its transform node id (i32), name, template id, turn
 //! (nine i8, row by row), offset (three i32), whether it had voxels (u8) and
 //! their local minimum when saved (three i32), and its recolor pairs (u8
-//! count, then from and to slots).
+//! count, then from and to slots). Version 2, written only when an instance
+//! is scaled, adds each instance's whole-number scale (u8) after its recolor.
 //!
 //! On opening, an instance whose voxels are no longer its template in its
 //! pose (edited by another program) keeps its voxels and becomes an
@@ -23,7 +24,10 @@ use std::sync::Arc;
 use super::*;
 use crate::state::links::{normalize_recolor, Link, Template};
 
-pub(crate) const MVLK_VERSION: u32 = 1;
+/// The newest version read. Version 2 adds each instance's scale (u8) after
+/// its recolor pairs and is written only when an instance is scaled, so an
+/// unscaled scene stays version 1, byte for byte.
+pub(crate) const MVLK_VERSION: u32 = 2;
 const MAX_CELLS: usize = 1 << 24;
 const MAX_RECORDS: usize = 1 << 20;
 
@@ -58,8 +62,9 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
     if kept.is_empty() {
         return Ok(None);
     }
+    let scaled = kept.iter().any(|(_, link, _)| link.scale != 1);
     let mut body = Vec::new();
-    push_u32(&mut body, MVLK_VERSION);
+    push_u32(&mut body, if scaled { 2 } else { 1 });
     push_u32(&mut body, templates.len() as u32);
     for template in &templates {
         push_text(&mut body, &template.id);
@@ -102,6 +107,9 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
         body.push(link.recolor.len() as u8);
         for (from, to) in &link.recolor {
             body.extend_from_slice(&[*from, *to]);
+        }
+        if scaled {
+            body.push(link.scale as u8);
         }
     }
     Ok(Some(body))
@@ -163,6 +171,7 @@ pub(crate) struct StoredInstance {
     offset: Cell,
     local_min: Option<Cell>,
     recolor: Vec<(u8, u8)>,
+    scale: i32,
 }
 
 pub(crate) struct Stored {
@@ -173,7 +182,7 @@ pub(crate) struct Stored {
 pub(crate) fn decode(body: &[u8]) -> Result<Stored, String> {
     let mut r = Reader { body, at: 0 };
     let version = r.u32()?;
-    if version != MVLK_VERSION {
+    if !(1..=MVLK_VERSION).contains(&version) {
         return Err(format!("MVLK version {version} is not supported"));
     }
     let count = r.u32()? as usize;
@@ -231,6 +240,10 @@ pub(crate) fn decode(body: &[u8]) -> Result<Stored, String> {
             recolor.push((pair[0], pair[1]));
         }
         let recolor = normalize_recolor(&recolor).map_err(|e| format!("MVLK recolor: {e}"))?;
+        let scale = if version >= 2 { i32::from(r.u8()?) } else { 1 };
+        if !(1..=crate::state::links::MAX_SCALE).contains(&scale) {
+            return Err(format!("MVLK scale {scale} is out of range"));
+        }
         instances.push(StoredInstance {
             trn,
             name,
@@ -239,6 +252,7 @@ pub(crate) fn decode(body: &[u8]) -> Result<Stored, String> {
             offset,
             local_min: (has_min == 1).then_some(min),
             recolor,
+            scale,
         });
     }
     if r.at != body.len() {
@@ -319,6 +333,7 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
                     rot: entry.rot,
                     offset,
                     recolor: Vec::new(),
+                    scale: entry.scale,
                 };
                 let cells = rebuild_template(&back, &object.cells);
                 let template = Arc::new(Template {
@@ -336,6 +351,7 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
                     rot: entry.rot,
                     offset,
                     recolor: Vec::new(),
+                    scale: entry.scale,
                 };
                 object.link = Some(link);
                 continue;
@@ -346,6 +362,7 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
             rot: entry.rot,
             offset,
             recolor: entry.recolor,
+            scale: entry.scale,
         };
         if link.materialize() == object.cells {
             object.link = Some(link);
@@ -361,19 +378,8 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
 /// The template cells whose drawing in `link`'s pose (no recolor) is
 /// `cells`.
 fn rebuild_template(link: &Link, cells: &HashMap<Cell, u8>) -> HashMap<Cell, u8> {
-    let back = rot_transpose(link.rot);
     cells
         .iter()
-        .map(|(cell, slot)| {
-            let [x, y, z] = rot_apply(
-                back,
-                [
-                    cell.0 - link.offset.0,
-                    cell.1 - link.offset.1,
-                    cell.2 - link.offset.2,
-                ],
-            );
-            ((x, y, z), *slot)
-        })
+        .map(|(cell, slot)| (link.to_template(*cell), *slot))
         .collect()
 }

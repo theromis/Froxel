@@ -24,6 +24,8 @@ use super::*;
 pub const MAX_PLACEMENTS: usize = 4096;
 /// Most recolor pairs an instance overrides.
 pub const MAX_RECOLOR: usize = 255;
+/// Largest whole-number scale of an instance (`scatter_instances`).
+pub const MAX_SCALE: i32 = 8;
 
 /// The voxels every instance of one template shows, in template space.
 #[derive(Debug, PartialEq, Eq)]
@@ -44,6 +46,10 @@ pub struct Link {
     pub offset: Cell,
     /// Shown slot per template slot, sorted by `from`, no identity pairs.
     pub recolor: Vec<(u8, u8)>,
+    /// Whole-number scale, 1..=`MAX_SCALE`: each template cell is shown as
+    /// a block of `scale`³ cells (`rot * (scale * cell + d) + offset`, d in
+    /// 0..scale), and an edit anywhere in a block writes its template cell.
+    pub scale: i32,
 }
 
 impl PartialEq for Link {
@@ -52,6 +58,7 @@ impl PartialEq for Link {
             && self.rot == other.rot
             && self.offset == other.offset
             && self.recolor == other.recolor
+            && self.scale == other.scale
     }
 }
 
@@ -82,7 +89,15 @@ impl Link {
         (x + self.offset.0, y + self.offset.1, z + self.offset.2)
     }
 
-    fn to_template(&self, cell: Cell) -> Cell {
+    /// The template cell a local cell shows.
+    pub(crate) fn to_template(&self, cell: Cell) -> Cell {
+        let (x, y, z) = self.to_scaled(cell);
+        let s = self.scale.max(1);
+        (x.div_euclid(s), y.div_euclid(s), z.div_euclid(s))
+    }
+
+    /// A local cell in scaled template space, before the floor division.
+    fn to_scaled(&self, cell: Cell) -> Cell {
         let back = rot_transpose(self.rot);
         let [x, y, z] = rot_apply(
             back,
@@ -97,16 +112,34 @@ impl Link {
 
     /// The instance's local cells: the template in this pose and colours.
     pub fn materialize(&self) -> HashMap<Cell, u8> {
-        self.template
-            .cells
-            .iter()
-            .map(|(cell, slot)| (self.to_local(*cell), self.shown(*slot)))
-            .collect()
+        let s = self.scale.max(1);
+        if s == 1 {
+            return self
+                .template
+                .cells
+                .iter()
+                .map(|(cell, slot)| (self.to_local(*cell), self.shown(*slot)))
+                .collect();
+        }
+        let block = (s * s * s) as usize;
+        let mut out = HashMap::with_capacity(self.template.cells.len() * block);
+        for (cell, slot) in &self.template.cells {
+            let shown = self.shown(*slot);
+            for dx in 0..s {
+                for dy in 0..s {
+                    for dz in 0..s {
+                        let scaled = (cell.0 * s + dx, cell.1 * s + dy, cell.2 * s + dz);
+                        out.insert(self.to_local(scaled), shown);
+                    }
+                }
+            }
+        }
+        out
     }
 
     /// The parts of a link that decide its cells besides the template.
     fn pose_key(&self) -> PoseKey {
-        (self.rot, self.offset, self.recolor.clone())
+        (self.rot, self.offset, self.recolor.clone(), self.scale)
     }
 
     /// Turn the pose by a map of world cells whose linear part is `turn`
@@ -135,6 +168,7 @@ impl Link {
             rot: rot_mul(turn, self.rot),
             offset: origin,
             recolor: self.recolor.clone(),
+            scale: self.scale,
         }
     }
 }
@@ -175,7 +209,7 @@ pub fn fresh_template_id() -> String {
 }
 
 /// The parts of a link that decide its cells besides the template.
-type PoseKey = ([[i32; 3]; 3], Cell, Vec<(u8, u8)>);
+type PoseKey = ([[i32; 3]; 3], Cell, Vec<(u8, u8)>, i32);
 
 /// A template's id, its cells before the edit, and the template-space
 /// writes the edited instances make (`None` removes).
@@ -236,23 +270,9 @@ impl Session {
         positions: &[Cell],
         make_active: bool,
     ) -> Result<Vec<usize>, String> {
-        let Some(source) = self.objects.get(index) else {
-            return Err(format!(
-                "object index {index} is out of range ({} objects)",
-                self.objects.len()
-            ));
-        };
+        self.check_linkable(index)?;
         if positions.is_empty() || positions.len() > MAX_PLACEMENTS {
             return Err(format!("positions holds 1..={MAX_PLACEMENTS} places"));
-        }
-        if source.modifiers.is_some() {
-            return Err(format!(
-                "`{}` has a modifier stack; bake or remove it before linking copies",
-                source.name
-            ));
-        }
-        if source.link.is_none() && source.cells.is_empty() {
-            return Err(format!("`{}` has no voxels to share", source.name));
         }
         for p in positions {
             for v in [p.0, p.1, p.2] {
@@ -263,35 +283,14 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
-        if self.objects[index].link.is_none() {
-            let object = &self.objects[index];
-            let template = Template {
-                id: fresh_template_id(),
-                name: object.name.clone(),
-                cells: (*object.cells).clone(),
-            };
-            self.objects[index].link = Some(Link {
-                template: Arc::new(template),
-                rot: ROT_IDENTITY,
-                offset: (0, 0, 0),
-                recolor: Vec::new(),
-            });
-        }
-        let base = self.objects[index].name.clone();
-        let stem = instance_stem(&base);
-        let mut taken: std::collections::HashSet<String> =
-            self.objects.iter().map(|o| o.name.clone()).collect();
-        let mut number = 2;
+        self.ensure_template(index);
+        let mut names = self
+            .fresh_instance_names(index, positions.len())
+            .into_iter();
         let mut made = Vec::with_capacity(positions.len());
         let mut copies = Vec::with_capacity(positions.len());
         for position in positions {
-            let name = loop {
-                let candidate = format!("{stem} {number}");
-                number += 1;
-                if taken.insert(candidate.clone()) {
-                    break candidate;
-                }
-            };
+            let name = names.next().expect("one name per position");
             let source = &self.objects[index];
             let delta = (
                 position.0 - source.translation.0,
@@ -337,6 +336,66 @@ impl Session {
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         self.commit();
         Ok(made)
+    }
+
+    /// The refusal for placing linked copies of `index`, if any.
+    pub(super) fn check_linkable(&self, index: usize) -> Result<(), String> {
+        let Some(source) = self.objects.get(index) else {
+            return Err(format!(
+                "object index {index} is out of range ({} objects)",
+                self.objects.len()
+            ));
+        };
+        if source.modifiers.is_some() {
+            return Err(format!(
+                "`{}` has a modifier stack; bake or remove it before linking copies",
+                source.name
+            ));
+        }
+        if source.link.is_none() && source.cells.is_empty() {
+            return Err(format!("`{}` has no voxels to share", source.name));
+        }
+        Ok(())
+    }
+
+    /// Make `index` a template with an identity pose when it is not linked
+    /// yet. Call inside an undo step.
+    pub(super) fn ensure_template(&mut self, index: usize) {
+        if self.objects[index].link.is_some() {
+            return;
+        }
+        let object = &self.objects[index];
+        let template = Template {
+            id: fresh_template_id(),
+            name: object.name.clone(),
+            cells: (*object.cells).clone(),
+        };
+        self.objects[index].link = Some(Link {
+            template: Arc::new(template),
+            rot: ROT_IDENTITY,
+            offset: (0, 0, 0),
+            recolor: Vec::new(),
+            scale: 1,
+        });
+    }
+
+    /// `count` names for new copies of `index`, not used by any object:
+    /// the source's name without a trailing number, then 2, 3, and on.
+    pub(super) fn fresh_instance_names(&self, index: usize, count: usize) -> Vec<String> {
+        let base = self.objects[index].name.clone();
+        let stem = instance_stem(&base);
+        let mut taken: std::collections::HashSet<String> =
+            self.objects.iter().map(|o| o.name.clone()).collect();
+        let mut number = 2;
+        (0..count)
+            .map(|_| loop {
+                let candidate = format!("{stem} {number}");
+                number += 1;
+                if taken.insert(candidate.clone()) {
+                    break candidate;
+                }
+            })
+            .collect()
     }
 
     /// The Inspector's Place linked copy: one linked copy of the active

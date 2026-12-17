@@ -18,6 +18,7 @@ use crate::state::Session;
 
 /// An object's cells by chunk, with their palette slots.
 type ChunkCells = HashMap<(i32, i32, i32), Vec<(crate::state::Cell, u8)>>;
+type ChunkHashes = HashMap<(i32, i32, i32), u64>;
 
 pub type SharedGpu = Arc<Mutex<SceneGpu>>;
 
@@ -268,35 +269,39 @@ impl SceneGpu {
 
     fn sync_chunks(&mut self, device: &wgpu::Device, session: &Session) {
         let mut live = std::collections::HashSet::new();
+        // Meshes built in this sync by chunk and shape, before placing:
+        // linked copies share them and are only moved.
+        let mut shaped = ShapedMeshes::default();
         for (index, object) in session.objects.iter().enumerate() {
             if object.hidden {
                 continue;
             }
             let delta = session.skin_delta(index);
             let bevel = session.view_bevel();
-            let (buckets, next) = self.index.update(session, index);
+            let (buckets, next, shapes) = self.index.update_shapes(session, index);
             let base = motion_base(session, index);
             for key in self.chunks.dirty(index, next) {
                 match next.get(&key).copied() {
                     Some(hash) => {
                         let listed = buckets.get(&key).map(Vec::as_slice).unwrap_or(&[]);
-                        let mut built = match bevel {
-                            Some(bevel) => mesh::bevel_listed(
-                                &object.cells,
-                                listed,
-                                bevel,
-                                base,
-                                |slot| session.color(slot),
-                                |slot| session.motion_uv(slot),
-                            ),
-                            None => mesh::mesh_listed(
-                                &object.cells,
-                                listed,
-                                base,
-                                |slot| session.color(slot),
-                                |slot| session.motion_uv(slot),
-                            ),
-                        };
+                        let mut built =
+                            shaped.get(key, shapes.get(&key).copied(), || match bevel {
+                                Some(bevel) => mesh::bevel_listed(
+                                    &object.cells,
+                                    listed,
+                                    bevel,
+                                    base,
+                                    |slot| session.color(slot),
+                                    |slot| session.motion_uv(slot),
+                                ),
+                                None => mesh::mesh_listed(
+                                    &object.cells,
+                                    listed,
+                                    base,
+                                    |slot| session.color(slot),
+                                    |slot| session.motion_uv(slot),
+                                ),
+                            });
                         mesh::translate_mesh(&mut built, object.translation);
                         if let Some(delta) = delta {
                             for vert in &mut built.verts {
@@ -532,6 +537,28 @@ impl SceneGpu {
     }
 }
 
+/// Chunk meshes of one sync by chunk and shape hash, before they are
+/// placed. A chunk whose shape was already built (a linked copy in the same
+/// turn) is cloned instead of meshed again.
+#[derive(Default)]
+pub(crate) struct ShapedMeshes {
+    built: HashMap<((i32, i32, i32), u64), Mesh>,
+}
+
+impl ShapedMeshes {
+    pub(crate) fn get(
+        &mut self,
+        key: (i32, i32, i32),
+        shape: Option<u64>,
+        build: impl FnOnce() -> Mesh,
+    ) -> Mesh {
+        let Some(shape) = shape else {
+            return build();
+        };
+        self.built.entry((key, shape)).or_insert_with(build).clone()
+    }
+}
+
 /// The chunks built for the viewport, per object, each with the hash it
 /// was built from and its mesh, `None` when it has no faces. A chunk whose
 /// hash is unchanged is not built again, empty or not.
@@ -606,7 +633,12 @@ impl<T> KeptChunks<T> {
 /// transform, since the chunk mesh is baked in world space. A change here
 /// rehashes every chunk; a cell edit only its own.
 struct ObjectFrame {
+    /// Content and placement together.
     hash: u64,
+    /// What shapes the mesh before it is placed: colours, motion, base,
+    /// bevel. Two objects with the same cells and content build the same
+    /// mesh, moved to each one's place.
+    content: u64,
     moves: bool,
     bevel: Option<crate::bevel::Bevel>,
 }
@@ -657,6 +689,7 @@ fn object_frame(session: &Session, index: usize) -> ObjectFrame {
             u64::from(bevel.size.to_bits()) ^ (bevel.mode as u64) << 40,
         );
     }
+    let content = hash;
     for value in [
         object.translation.0,
         object.translation.1,
@@ -676,18 +709,24 @@ fn object_frame(session: &Session, index: usize) -> ObjectFrame {
             }
         }
     }
-    ObjectFrame { hash, moves, bevel }
+    ObjectFrame {
+        hash,
+        content,
+        moves,
+        bevel,
+    }
 }
 
 /// One chunk's hash: its cells and their colours (and motion), the cells
-/// one around it when bevelled, and the object's frame.
+/// one around it when bevelled, and the object's frame; and its shape hash,
+/// the same without the placement.
 fn chunk_hash(
     session: &Session,
     cells: &HashMap<crate::state::Cell, u8>,
     frame: &ObjectFrame,
     key: (i32, i32, i32),
     listed: &[(crate::state::Cell, u8)],
-) -> u64 {
+) -> (u64, u64) {
     let colored: Vec<(crate::state::Cell, [u8; 3])> = listed
         .iter()
         .map(|(cell, slot)| (*cell, session.color(*slot)))
@@ -713,7 +752,7 @@ fn chunk_hash(
         face_layer(cells, key)
     };
     hash = fold(hash, mesh::occupancy_hash(&outside));
-    fold(hash, frame.hash)
+    (fold(hash, frame.hash), fold(hash, frame.content))
 }
 
 /// Every object's chunks with their cells and hashes, kept between syncs.
@@ -733,15 +772,30 @@ struct Indexed {
     frame: u64,
     buckets: ChunkCells,
     hashes: HashMap<(i32, i32, i32), u64>,
+    shapes: HashMap<(i32, i32, i32), u64>,
 }
 
 impl ChunkIndex {
     /// The chunks of object `index` and their hashes, brought up to date.
+    /// The tabletop's meshes and the tests read it.
+    #[cfg_attr(not(any(test, feature = "tabletop")), allow(dead_code))]
     pub(crate) fn update(
         &mut self,
         session: &Session,
         index: usize,
     ) -> (&ChunkCells, &HashMap<(i32, i32, i32), u64>) {
+        let (buckets, hashes, _) = self.update_shapes(session, index);
+        (buckets, hashes)
+    }
+
+    /// As [`Self::update`], plus each chunk's shape hash: equal for chunks
+    /// of two objects whose meshes differ only by where they are placed,
+    /// such as linked copies in the same turn.
+    pub(crate) fn update_shapes(
+        &mut self,
+        session: &Session,
+        index: usize,
+    ) -> (&ChunkCells, &ChunkHashes, &ChunkHashes) {
         let object = &session.objects[index];
         let cells = &object.cells;
         let frame = object_frame(session, index);
@@ -785,9 +839,11 @@ impl ChunkIndex {
                     if listed.is_empty() {
                         entry.buckets.remove(&key);
                         entry.hashes.remove(&key);
+                        entry.shapes.remove(&key);
                     } else {
-                        let hash = chunk_hash(session, cells, &frame, key, &listed);
+                        let (hash, shape) = chunk_hash(session, cells, &frame, key, &listed);
                         entry.hashes.insert(key, hash);
+                        entry.shapes.insert(key, shape);
                         entry.buckets.insert(key, listed);
                     }
                 }
@@ -802,10 +858,13 @@ impl ChunkIndex {
                         .or_default()
                         .push((cell, slot));
                 }
-                let hashes = buckets
-                    .iter()
-                    .map(|(key, listed)| (*key, chunk_hash(session, cells, &frame, *key, listed)))
-                    .collect();
+                let mut hashes = HashMap::new();
+                let mut shapes = HashMap::new();
+                for (key, listed) in &buckets {
+                    let (hash, shape) = chunk_hash(session, cells, &frame, *key, listed);
+                    hashes.insert(*key, hash);
+                    shapes.insert(*key, shape);
+                }
                 self.objects.insert(
                     index,
                     Indexed {
@@ -815,12 +874,13 @@ impl ChunkIndex {
                         frame: frame.hash,
                         buckets,
                         hashes,
+                        shapes,
                     },
                 );
             }
         }
         let entry = &self.objects[&index];
-        (&entry.buckets, &entry.hashes)
+        (&entry.buckets, &entry.hashes, &entry.shapes)
     }
 
     /// Forget objects past `count`.
@@ -839,6 +899,16 @@ fn chunk_cells(
         key.1 * mesh::CHUNK,
         key.2 * mesh::CHUNK,
     );
+    // A small object: filter its cells, in the same z, y, x order.
+    if cells.len() < mesh::CHUNK.pow(3) as usize {
+        let mut listed: Vec<_> = cells
+            .iter()
+            .filter(|(cell, _)| mesh::chunk_key(**cell) == key)
+            .map(|(&cell, &slot)| (cell, slot))
+            .collect();
+        listed.sort_unstable_by_key(|((x, y, z), _)| (*z, *y, *x));
+        return listed;
+    }
     let mut listed = Vec::new();
     for z in lo.2..lo.2 + mesh::CHUNK {
         for y in lo.1..lo.1 + mesh::CHUNK {
@@ -872,6 +942,21 @@ fn face_layer(
         key.1 * mesh::CHUNK,
         key.2 * mesh::CHUNK,
     ];
+    // A small object (a linked tree) has fewer cells than the layer has
+    // places: read its cells instead. The hash ignores order.
+    if cells.len() < (6 * mesh::CHUNK * mesh::CHUNK) as usize {
+        let hi = lo.map(|v| v + mesh::CHUNK);
+        return cells
+            .keys()
+            .filter(|cell| {
+                let p = [cell.0, cell.1, cell.2];
+                let outside = (0..3).filter(|&a| p[a] < lo[a] || p[a] >= hi[a]).count();
+                let touching = (0..3).all(|a| p[a] >= lo[a] - 1 && p[a] <= hi[a]);
+                outside == 1 && touching
+            })
+            .map(|&cell| (cell, [0, 0, 0]))
+            .collect();
+    }
     let mut layer = Vec::new();
     for axis in 0..3 {
         let (u, v) = ((axis + 1) % 3, (axis + 2) % 3);
@@ -910,6 +995,18 @@ fn neighbourhood(
         lo.1 + mesh::CHUNK + 1,
         lo.2 + mesh::CHUNK + 1,
     );
+    if cells.len() < ((mesh::CHUNK + 2).pow(3) - mesh::CHUNK.pow(3)) as usize {
+        return cells
+            .iter()
+            .filter(|(cell, _)| {
+                (lo.0..=hi.0).contains(&cell.0)
+                    && (lo.1..=hi.1).contains(&cell.1)
+                    && (lo.2..=hi.2).contains(&cell.2)
+                    && mesh::chunk_key(**cell) != key
+            })
+            .map(|(&cell, &slot)| (cell, [slot, 0, 0]))
+            .collect();
+    }
     let mut ring = Vec::new();
     for z in lo.2..=hi.2 {
         for y in lo.1..=hi.1 {

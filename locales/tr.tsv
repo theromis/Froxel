@@ -64,6 +64,7 @@
 	Add Noise	Gürültü ekle
 	Add Recolor	Yeniden renklendirme ekle
 	Add Smooth	Yumuşatma ekle
+	Add a linked copy beside this object; the first one makes it a template	Nesnenin yanına bağlı bir kopya ekle; ilki onu şablon yapar
 	Add an ellipsoid over the selection's box, in the active slot.	Seçimin kutusu üzerine etkin yuvada bir elipsoit ekler.
 	Add at selection	Seçime ekle
 	Add bone	Kemik ekle
@@ -102,6 +103,7 @@
 	Angle	Açı
 	Another seed flips other teeth.	Başka bir tohum başka dişleri çevirir.
 	Another seed gives every face another step	Başka bir tohum her yüze başka bir adım verir
+	Another seed gives other hills	Başka bir tohum başka tepeler verir
 	Another seed lays the bricks out anew	Başka bir tohum tuğlaları yeniden dizer
 	Any	Herhangi
 	Aperture	Diyafram
@@ -188,6 +190,7 @@
 	Brush	Fırça
 	Brush size in cells	Fırça boyutu, hücre cinsinden
 	Build collision	Çarpışma oluştur
+	Build terrain	Arazi oluştur
 	Building the sheet…	Sayfa oluşturuluyor…
 	Bump size in cells	Tümsek boyutu, hücre cinsinden
 	Bump size in cells.	Tümsek boyutu, hücre cinsinden.
@@ -214,6 +217,7 @@
 	Cells / px	Hücre / px
 	Cells a plate's slot reaches in along the normal.	Bir plakanın yuvasının normal boyunca içeri uzandığı hücreler.
 	Cells across along the surface; the height follows the picture.	Yüzey boyunca genişlikte hücreler; yükseklik resmi izler.
+	Cells across one hill	Bir tepedeki hücre sayısı
 	Cells along the longest axis, at most 256.	En uzun eksen boyunca hücreler, en fazla 256.
 	Cells around the point scaled as one rigid piece.	Noktanın çevresinde tek bir katı parça olarak ölçeklenen hücreler.
 	Cells from one copy to the next	Bir kopyadan diğerine hücreler
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Her nesneyi boş, gizli veya kopuk geometri açısından denetler. Vokselleri seçmek için bir bulgu seçin.
 	Check scene	Sahneyi denetle
 	Checking…	Denetleniyor…
+	Children: {0}	Alt öğeler: {0}
 	Chip	Yonga
 	Chip size	Yonga boyutu
 	Choose a folder of VOX files or a generated library containing library.json	Bir VOX dosyaları klasörü veya library.json içeren oluşturulmuş bir kütüphane seçin
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Taca göre sütun üstü aralığı: negatif ondan önce biter, pozitif üstüne çıkar.
 	Column width range along the face, in cells.	Yüz boyunca sütun genişliği aralığı, hücre cinsinden.
 	Columns	Sütunlar
+	Columns along x and y	x ve y boyunca sütunlar
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Sütunlar: yatak derzli rastgele genişlikte dikey sütunlar. Sıralar: şaşırtmalı bağda bloklar. Çatlaklar: düzensiz bir çatlak ağı.
 	Compare	Karşılaştır
 	Compare silhouette	Silueti karşılaştır
@@ -304,6 +310,7 @@
 	Connector	Bağlayıcı
 	Constant	Sabit
 	Copies in all, the input first	Toplam kopya, ilki girdi
+	Copies that share these voxels: editing one changes them all.	Bu vokselleri paylaşan kopyalar: birini düzenlemek hepsini değiştirir.
 	Copy	Kopyala
 	Copy color	Rengi kopyala
 	Copy the Sweep panel's points and curve.	Süpürme panelinin noktalarını ve eğrisini kopyalar.
@@ -410,7 +417,9 @@
 	Drag a box.	Bir kutu sürükleyin.
 	Drag a rectangle.	Bir dikdörtgen sürükleyin.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Seçmek için boş alanı sürükleyin. X Y Z seçimi döndürür. Shift çevirir.
+	Drag onto another object to make it the parent; drop below the list to unparent	Üst öğe yapmak için başka bir nesnenin üzerine sürükleyin; üst öğeyi kaldırmak için listenin altına bırakın
 	Drapes	Örtüler
+	Draw a new seed	Yeni tohum
 	Draw a new seed within the script's range	Betiğin aralığında yeni bir tohum çeker
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Çarpışma kutularını, noktaları ve bağlayıcıları adlarıyla Önizlemeyi kaydet ve önizleme sayfaları üzerine çizer; modelin gizlediği kısımlar soluk ve kesikli çizilir (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Hücreleri ve telleri Dışa aktar bölümündeki Pah'ın yazdığı gibi pahlı çizer
@@ -469,6 +478,7 @@
 	Falloff	Azalma
 	Fast	Hızlı
 	Favorites	Favoriler
+	Feature	Özellik
 	Features	Özellikler
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Özellikler: çevresinden ayrışan her küçük bölge (gözler, göz bebekleri, dişler, burun delikleri, benekler) en az bir hücre korur. İnce: bir hücreden ince bir parçanın (yüzgeç, bacak) orta çizgisindeki hücre mürekkepli kalır. Benek temizle: tek başına hücreler üzerinde çoğunluk filtresi geçişleri.
 	Fewest cells between two cushions.	İki minder arasındaki en az hücre.
@@ -535,6 +545,7 @@
 	Geodesic	Jeodezik
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Jeodezik: her hücre katının içinden en yakın tohuma gider, böylece bir çene ağzın karşısındaki yanağı almaz. Kapalı: düz çizgi mesafesi.
 	Geometry	Geometri
+	Give the children to this object's parent and remove it when empty	Alt öğeleri bu nesnenin üst öğesine ver ve boşsa nesneyi kaldır
 	Give the length	Uzunluğu verin
 	Give the origin	Orijini verin
 	Give the strand the active palette slot	Tele etkin palet yuvasını verir
@@ -546,8 +557,13 @@
 	Gradient	Degrade
 	Grant Folder Access…	Klasör erişimi ver…
 	Greedy-merge coplanar faces of one palette slot.	Aynı palet yuvasının eş düzlemli yüzlerini açgözlü yöntemle birleştirir.
+	Grid	Izgara
 	Groove	Oluk
 	Groove between bricks, in cells	Tuğlalar arasındaki oluk, hücre cinsinden
+	Ground	Zemin
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Bu nesnede bir seviyenin zemini: tepeler veya ada, su, kıyı, kaya ve yollar.
+	Group selection	Seçimi grupla
+	Group the selected objects under a new empty object	Seçili nesneleri yeni boş bir nesnenin altında grupla
 	Grow	Büyüt
 	Grow algae on object	Nesnede su yosunu büyüt
 	Grow algae on selection	Seçimde su yosunu büyüt
@@ -559,9 +575,11 @@
 	Growth	Büyüme
 	Guard	Koruma
 	Half cells	Yarım hücreler
+	Half the side of the square around this object's base the copies stand in	Kopyaların durduğu, nesnenin tabanı etrafındaki karenin kenarının yarısı
 	Hang vines from object	Nesneden sarmaşık sarkıt
 	Hang vines from selection	Seçimden sarmaşık sarkıt
 	Height	Yükseklik
+	Height above the floor the water fills to	Suyun dolduğu, tabanın üstündeki yükseklik
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Sütun üstlerinin çevresine dağıldığı yükseklik. Kapalı: kutunun en yüksek dolu hücresi.
 	Helix	Sarmal
 	Hidden objects	Gizli nesneler
@@ -570,7 +588,10 @@
 	Hide Others	Diğerlerini gizle
 	Hide overlay	Kaplamayı gizle
 	Hide the tree	Ağacı gizle
+	Hierarchy	Hiyerarşi
 	High	Yüksek
+	Highest ground above the floor	Tabanın üstündeki en yüksek zemin
+	Hills	Tepeler
 	Hole size	Delik boyutu
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Oyuk: {1} hücrelik {0} kapalı iç boşluk, büyük olasılıkla bilinçli.
 	Horizon	Ufuk
@@ -597,6 +618,7 @@
 	How many pieces fall.	Kaç parçanın düştüğü.
 	How metallic the surface is	Yüzeyin ne kadar metalik olduğu
 	How much a fully blocked texel darkens, 0..1.	Tamamen kapalı bir tekselin ne kadar koyulaştığı, 0..1.
+	How much finer detail adds to the hills	Tepelere ne kadar ince ayrıntı eklenir
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	x, y ve z boyunca ne kadar büyük, 0.25..4: 1.5 1.5 1.5 parçayı yarı yarıya büyütür; 1'in altı küçültür.
 	How much more often and longer splinters are near the rim.	Kıymıkların kenara yakın ne kadar daha sık ve uzun olduğu.
 	How much the top narrows to a crown	Üstün bir taca doğru ne kadar daraldığı
@@ -613,6 +635,7 @@
 	Import Mesh…	Mesh içe aktar…
 	Import into a new object, or into the active one.	Yeni bir nesneye veya etkin olana içe aktarır.
 	Import mesh	Mesh içe aktar
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Nesne kipinde, vuruş boyunca Aralık kadar arayla bağlı kopyalar boyamak için görünümde sürükleyin; vuruş bitince tek geri alma adımında yerleştirilirler
 	Include hidden objects.	Gizli nesneleri dahil eder.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Dahil kutular x0 y0 z0 x1 y1 z1, satır başına bir tane, etkin nesnenin yerel hücrelerinde veya Dünya ile dünya hücrelerinde. Herhangi birinin içindeki hücre alınır. Boş ise yalnızca yuvaya göre alır.
 	Index of refraction	Kırılma indisi
@@ -622,6 +645,7 @@
 	Insert voxels	Voksel ekle
 	Inset	İçe kayma
 	Inspector	Denetçi
+	Instances: {0}	Örnekler: {0}
 	Intensity	Yoğunluk
 	Intersect	Kesişim
 	Into	İçine
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Ters çevir, kutuların ve yuvaların seçmediği her hücreyi alır. Kopyala, hücreleri etkin nesnede de bırakır.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   eksik %{1}   fazla %{2}
+	Island	Ada
 	Isolate	Yalıt
 	JSON	JSON
 	Jitter	Titreşim
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Geçerli vokselleri kaynak olarak tutar ve üzerlerine değiştiriciler ekler
 	Keep the scale, or scale to these cells on the longest axis or up.	Ölçeği korur veya en uzun eksende ya da yukarıda bu kadar hücreye ölçekler.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Gördüğünüz vokselleri elle düzenlemeler dahil korur ve yığını atar: değiştiricileri artık değiştirilemez. Geri alma yığını geri getirir
+	Keep these voxels and stop following the template	Bu vokselleri koru ve şablonu izlemeyi bırak
 	Keep thin	İnceleri koru
 	Keep this variation with its script and values as a template in My models	Bu varyasyonu betiği ve değerleriyle Modellerim'de şablon olarak saklar
 	Key	Anahtar
@@ -672,6 +698,7 @@
 	Leaf color	Yaprak rengi
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	En koyudan en açığa yaprak yuvaları: gölge, orta, açık, güneş alan uçlar. Her küme tek parça olarak gölgelenir, üstü açık ve altı koyu. Boş, etkin yuvadır.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Her kümenin yapraklı dış hat gürültüsü; 0 düzgün bir elipsoittir.
+	Least distance between two copies' bases, counting the copies already standing	Zaten duranlar dahil, iki kopyanın tabanları arasındaki en kısa mesafe
 	Least weight a new live frame gets	Yeni bir canlı karenin aldığı en düşük ağırlık
 	Leave out	Dışarıda bırak
 	Leave the last key out: the first frame follows it	Son anahtarı dışarıda bırakır: ilk kare onu izler
@@ -691,6 +718,8 @@
 	Linear	Doğrusal
 	Lines	Çizgiler
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Çizgiler: bir hücreden ince çizilmiş bir çizgi (gözün halkası, ağız), her hücrenin oyunu dolguya kaptırmak yerine kendi renginde bir hücre çizgisi korur (MCP lines). Dış hat: siluet boyunca dış hat da bir hücre kenarı olarak korunur (MCP outline; kapalıyken pikselleri yalnızca başka hiçbir şeyin oy vermediği yerde oy verir). Birleştir: en yaygın olana yakın çizgi renkleri, örneğin gölgeye karışmış bir dış hat, tek bir dış hat rengine dönüşür (MCP mergeLines). Delikleri doldur: beyaz sayfadaki, arka plan olarak ayıklanan beyaz gözler ve dişler kendi renklerinde yeniden mürekkeplenir (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Bu nesnenin bağlı kopyaları, bir tohumdan, çevresinde rastgele yerlerde.
+	Linked instance	Bağlı örnek
 	List	Liste
 	Loading…	Yükleniyor…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Kümelerin gruplandığı, daha derin oluklarla ayrılan loblar; 0 hiçbiridir.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Simetrik bir yaratık için eksik bir sağ görünümü yansıtılmış sol görünümden oluşturur (ve tersi).
 	Make active	Etkin yap
 	Make gradient	Degrade oluştur
+	Make independent	Bağımsız yap
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Renkleri paleti değiştirmeden yalnızca bu palet dizinlerine eşler. Boş ise palete nicemler.
 	Markers	İşaretçiler
 	Markers on preview	Önizlemede işaretçiler
@@ -780,6 +810,7 @@
 	Max tilt	Maks. eğiklik
 	Measure	Ölç
 	Measure sheet	Sayfayı ölç
+	Meet	Birleştir
 	Melt bumps and pits under the drag	Sürüklemenin altındaki tümsekleri ve çukurları eritir
 	Merge	Birleştir
 	Merge faces	Yüzleri birleştir
@@ -826,6 +857,8 @@
 	Motion strength	Hareket gücü
 	Move	Taşı
 	Move shifts the part by these whole cells.	Taşı, parçayı bu tam hücreler kadar kaydırır.
+	Move this object and everything below it so its lowest corner lands on the grid	Bu nesneyi ve altındaki her şeyi en alt köşesi ızgaraya oturacak şekilde taşı
+	Move this object so its connector meets the connector of another object	Bu nesneyi bağlayıcısı başka bir nesnenin bağlayıcısıyla buluşacak şekilde taşı
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Bu pivotu, kemiğin parçasının ebeveyninin parçasıyla buluştuğu yere taşır (MCP set_bone joint), Kemikler listesinin yapışmasıyla
 	Moves	Hamleler
 	Mutator	Mutator
@@ -872,6 +905,7 @@
 	Number of splinters.	Kıymık sayısı.
 	Object	Nesne
 	Objects	Nesneler
+	Objects below this one move, turn, and snap with it.	Bunun altındaki nesneler onunla birlikte taşınır, döner ve hizalanır.
 	Occlusion	Kapanma
 	Occlusion rays per cell face; more is smoother and slower.	Hücre yüzü başına kapanma ışını; daha fazlası daha yumuşak ve daha yavaştır.
 	Octaves	Oktavlar
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Satır başına bir tane, sırayla: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Ardından isteğe bağlı sözcükler: sub (yumuşakça oyar) veya int (yalnızca içini korur), k=N (bu şeklin yumuşatması), slot=N (rengi; varsayılan olarak etkin yuva), rot=x,y,z (derece). Tam sayı bir hücre merkezidir.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Satır başına bir tane: x y z, ardından isteğe bağlı rx ry roll flatTop noise frequency. Verilmeyen değer aşağıdaki varsayılanları alır.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Satır başına bir x y z noktası, etkin nesnenin yerel hücrelerinde (veya Dünya ile dünya hücrelerinde). Yüzeyin üstünde süzülebilir veya altına batabilirler: her örnek en yakın yüzey hücresine yapışır.
+	One road per line: x y, x y, …	Satır başına bir yol: x y, x y, …
 	Only	Yalnızca
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Yalnızca bu yuvaların hücreleri deseni alır, örneğin 2. Boş, tüm yuvalardır.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Yalnızca bu yuvaların hücreleri, örneğin 3 4. Boş, tüm yuvalardır.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Renklerin alabileceği palet yuvaları, örneğin 3 4 7. Boş, nesnenin zaten tuttuğu yuvalardır.
 	Palette slots the cut and the skin may touch; empty is every slot.	Kesimin ve derinin dokunabileceği palet yuvaları; boş, tüm yuvalardır.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Görünüm renklerinin düştüğü palet yuvaları, en yakını önce, örneğin 3 4 7. Boş ise görünüm rengi başına bir yuva oluşturur.
+	Palette slots; 0 leaves one out.	Palet yuvaları; 0 birini atlar.
 	Palettes	Paletler
 	Parallel projection in the viewport, the tracer, and saved images.	Görüntü alanında, izleyicide ve kaydedilen görüntülerde paralel izdüşüm.
 	Parametric	Parametrik
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Anahtar renge yakın pikseller arka plandır.
 	Pixels with alpha below 128 are background.	Alfası 128'in altındaki pikseller arka plandır.
 	Place joints	Eklemleri yerleştir
+	Place linked copy	Bağlı kopya
+	Place the planned copies, as one undo step	Planlanan kopyaları tek geri alma adımında yerleştir
 	Placement turn	Yerleşim dönüşü
 	Plane	Düzlem
 	Planks	Tahtalar
+	Planned: {0}	Planlanan: {0}
 	Plant	Bitki
 	Plate length range in cells along the grain.	Lif boyunca plaka uzunluğu aralığı, hücre cinsinden.
 	Plate slots	Plaka yuvaları
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	{0} nokta yerleştirildi
 	Polygon	Çokgen
 	Polyline	Çoklu çizgi
+	Polylines the ground is levelled along	Zeminin boyunca düzlendiği çoklu çizgiler
 	Pose	Poz
 	Position	Konum
 	Power	Güç
 	Power-weighted NEE	Güç ağırlıklı NEE
 	Prefix	Önek
+	Preview	Önizleme
 	Preview failed	Önizleme başarısız
 	Preview failed.	Önizleme başarısız oldu.
 	Preview light	Önizleme ışığı
@@ -1089,6 +1130,7 @@
 	Render frame	Kareyi render et
 	Replace	Değiştir
 	Replace manifest	Manifesti değiştir
+	Replace the ground in this box, as one undo step	Bu kutudaki zemini tek bir geri alma adımında değiştirir
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir, bir dokuyu forma yansıtmak için.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir; Kesişim harmanın dışındaki dolu hücreleri siler.
@@ -1110,7 +1152,13 @@
 	Rings	Halkalar
 	Rings along the length, stripes around it, or random cells.	Uzunluk boyunca halkalar, çevresinde şeritler veya rastgele hücreler.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Halkalar her halkayı halkadan halkaya şaşırtmalı dilimlere böler; Voronoi her hücreye halkalara dizilmiş tohumların en yakınını verir, daha yuvarlak ve düzensiz plakalar için.
+	Road	Yol
+	Road width	Yol genişliği
+	Road width in cells	Yol genişliği, hücre cinsinden
+	Roads	Yollar
+	Rock	Kaya
 	Roll	Yuvarlanma
+	Rolling hills, or an island that falls to the floor at the edge	Yumuşak tepeler veya kenarda tabana inen bir ada
 	Root	Kök
 	Rotate 90°	90° döndür
 	Rotation	Dönüş
@@ -1141,6 +1189,7 @@
 	Samples	Örnekler
 	Samples every pixel takes before it may stop	Her pikselin durabilmeden önce aldığı örnekler
 	Sampling seed: the same seed gives the same noise, frame after frame	Örnekleme tohumu: aynı tohum kareden kareye aynı gürültüyü verir
+	Sand	Kum
 	Sapwood	Diri odun
 	Save	Kaydet
 	Save As…	Farklı kaydet…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Orijinde eksen boyunca ölçek.
 	Scale at the end of the length.	Uzunluğun sonundaki ölçek.
 	Scatter	Saç
+	Scatter copies	Kopyaları dağıt
 	Scatter over object	Nesne üzerine saç
 	Scatter over selection	Seçim üzerine saç
 	Scene	Sahne
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Rastgele desenin tohumu.
 	Select a bone to pose it.	Poz vermek için bir kemik seçin.
 	Select connected cells.	Bağlı hücreleri seçer.
+	Select every instance of this template	Bu şablonun tüm örneklerini seç
+	Select instances	Örnekleri seç
 	Select the object and pick the voxels this is about	Nesneyi seçer ve bunun ilgili olduğu vokselleri seçer
 	Select the preview to rotate	Döndürülecek önizlemeyi seçin
 	Select voxels by color	Vokselleri renge göre seçer
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	En kısa ve en uzun tuğla, hücre cinsinden
 	Show	Göster
 	Show All	Tümünü göster
+	Show a template slot as another slot in this instance only	Şablonun bir yuvasını yalnızca bu örnekte başka bir yuva olarak göster
+	Show the planned copies as boxes before placing them	Planlanan kopyaları yerleştirmeden önce kutu olarak göster
 	Show the tree	Ağacı göster
 	Shuffles the order rays are visited in; the same seed gives the same result.	Işınların ziyaret edilme sırasını karıştırır; aynı tohum aynı sonucu verir.
 	Side	Yan
@@ -1268,6 +1322,7 @@
 	Smooth selection	Seçimi yumuşat
 	Smooth weight	Yumuşatma ağırlığı
 	Snap	Yapış
+	Snap to grid	Izgaraya hizala
 	Snapshot check	Anlık görüntü denetimi
 	Soft	Yumuşak
 	Solid	Dolu
@@ -1291,6 +1346,7 @@
 	Start	Başlangıç
 	Starter	Temel
 	Statistics	İstatistikler
+	Steep tops and sides	Dik tepeler ve yamaçlar
 	Step	Adım
 	Steps	Adımlar
 	Stochastic Sampling GI	Stokastik örneklemeli GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Dokunun: kapalı, Hızlı, Yüksek (Open Image Denoise kalitesi); Hızlı yaklaşık yarı süre alır
 	Taper	Daralt
 	Target	Hedef
+	Template	Şablon
 	Temporal smooth	Zamansal yumuşatma
+	Terrain	Arazi
 	Texture	Doku
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Doku: yüzeyin en yakın noktasında temel renk dokusu çarpı çarpanı çarpı köşe renkleri. Köşe: yalnızca köşe renkleri.
 	That name is taken. Choose another name.	Bu ad alınmış. Başka bir ad seçin.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Güneş diskinin yarım açısı, derece cinsinden; 0 sert bir gölgedir.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Tolerans: hiçbir kutu her eksende bu genişlikte boş bir blok içermez, böylece en az bu genişlikte bir ambar, kapak veya delik açık kalır. Daha büyüğü daha az kutu ve daha çok doldurulmuş boş hacim demektir; 1 hiçbir şey doldurmaz.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Tahtaların üst katmanı. Kapalı: seçimin kutusunun veya nesnenin üstü.
+	The top of the ground	Zeminin üstü
+	The top of the roads	Yolların üstü
+	The top of the shore	Kıyının üstü
 	The view changed. A new frame starts once it holds still.	Görünüm değişti. Sabitlendiğinde yeni bir kare başlar.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Görünümün konseptteki dikdörtgeni, piksel cinsinden: x y width height. Boş, tüm görüntüdür.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Görünümün görüntüdeki dikdörtgeni, piksel cinsinden: x y width height. Boş, tüm görüntüdür.
+	The water cells	Su hücreleri
 	The way the boards run.	Tahtaların uzanma yönü.
 	The way the cells curl, across the axis.	Hücrelerin eksen boyunca kıvrılma yönü.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Lifin yönü: ahşabın ortasından geçen bir eksen veya onu oluşturan tüpün ya da süpürmenin noktaları, böylece plakalar kıvrımını izler.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Yarıçapın oranı olarak tüp kalınlığı
 	Turn	Döndür
 	Turn 90°	90° döndür
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Z etrafında derece cinsinden dönüş sınırları; içindeki her 90 katı çekilebilir
 	Turn bricks toward the surface	Tuğlaları yüzeye doğru döndür
 	Turns	Dönüşler
 	Turns along the axis	Eksen boyunca dönüşler
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	#rrggbb veya #rrggbbaa yazıp Return'e basın: etkin yuvada MCP set_palette color.
 	U	U
 	Undo	Geri al
+	Ungroup	Grubu çöz
+	Unparent	Üst öğeyi kaldır
 	Untitled	Adsız
 	Up	Yukarı
 	Up from the path.	Yoldan yukarı.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	{0} voksel · {1} nesne
 	Wait for the sheet to finish	Sayfanın bitmesini bekleyin
 	Wall	Duvar
+	Water	Su
+	Water level	Su seviyesi
 	Weather	Aşınma
 	Weather object	Nesneyi aşındır
 	Weather selection	Seçimi aşındır
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Görünümlerden oyma'nın hangi görünümlerinin (satır sırasıyla) renklere oy verdiği; burada kapatılan bir görünüm yine de nesneyi şekillendirir.
 	Whole multiplier of the emission	Işımanın genel çarpanı
 	Whole object	Tüm nesne
+	Whole-number scale bounds, min and max	Tam sayı ölçek sınırları, en az ve en çok
 	Width	Genişlik
 	Width across the surface in cells; 1 is a one-cell line.	Yüzey boyunca genişlik, hücre cinsinden; 1 tek hücrelik bir çizgidir.
 	Width in cells and depth into the solid.	Hücre cinsinden genişlik ve katının içine derinlik.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ayrık parça ({2} ayrı ayrıntı, {3} başıboş grup), en büyüğün dışındaki voksel: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {2} ekseninde {1} vokselin aynası yok, {3} ayna çiftinin rengi farklı.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-sürükleme onu taşır. Yapıştırma imlecin altındaki yüze yapılır.
-	Linked instance	Bağlı örnek
-	Copies that share these voxels: editing one changes them all.	Bu vokselleri paylaşan kopyalar: birini düzenlemek hepsini değiştirir.
-	Template	Şablon
-	Instances: {0}	Örnekler: {0}
-	Show a template slot as another slot in this instance only	Şablonun bir yuvasını yalnızca bu örnekte başka bir yuva olarak göster
-	Place linked copy	Bağlı kopya
-	Add a linked copy beside this object; the first one makes it a template	Nesnenin yanına bağlı bir kopya ekle; ilki onu şablon yapar
-	Select instances	Örnekleri seç
-	Select every instance of this template	Bu şablonun tüm örneklerini seç
-	Make independent	Bağımsız yap
-	Keep these voxels and stop following the template	Bu vokselleri koru ve şablonu izlemeyi bırak
-	Hierarchy	Hiyerarşi
-	Objects below this one move, turn, and snap with it.	Bunun altındaki nesneler onunla birlikte taşınır, döner ve hizalanır.
-	Children: {0}	Alt öğeler: {0}
-	Group selection	Seçimi grupla
-	Group the selected objects under a new empty object	Seçili nesneleri yeni boş bir nesnenin altında grupla
-	Ungroup	Grubu çöz
-	Give the children to this object's parent and remove it when empty	Alt öğeleri bu nesnenin üst öğesine ver ve boşsa nesneyi kaldır
-	Grid	Izgara
-	Snap to grid	Izgaraya hizala
-	Move this object and everything below it so its lowest corner lands on the grid	Bu nesneyi ve altındaki her şeyi en alt köşesi ızgaraya oturacak şekilde taşı
-	Meet	Birleştir
-	Move this object so its connector meets the connector of another object	Bu nesneyi bağlayıcısı başka bir nesnenin bağlayıcısıyla buluşacak şekilde taşı

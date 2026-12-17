@@ -1,0 +1,463 @@
+//! Seeded scattering (`state/scatter.rs`, MCP `scatter_instances`): the
+//! same seed gives the same placement, bounds and spacing hold, a scatter
+//! is one undo step, scaled copies stay linked, and the `.vox` round trip.
+
+use std::collections::HashMap;
+
+use serde_json::json;
+
+use super::{Placement, ScatterSpec};
+use crate::remote::apply;
+use crate::state::{Cell, Session};
+
+/// A small tree: a trunk of slot 1 and a crown of slot 2, off centre so a
+/// turn shows.
+fn tree() -> HashMap<Cell, u8> {
+    let mut cells = HashMap::new();
+    for z in 0..3 {
+        cells.insert((0, 0, z), 1);
+    }
+    for x in -1..=1 {
+        for y in -1..=1 {
+            cells.insert((x, y, 3), 2);
+        }
+    }
+    cells.insert((1, 0, 4), 2);
+    cells
+}
+
+fn grove() -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].name = "Tree".into();
+    doc.objects[0].cells = tree().into();
+    doc.commit();
+    doc
+}
+
+fn spec() -> ScatterSpec {
+    ScatterSpec {
+        count: 12,
+        min: (10, -20, 0),
+        max: (60, 20, 0),
+        spacing: 6.0,
+        scale: (1, 2),
+        rotation: (0, 270),
+        seed: 7,
+    }
+}
+
+fn world(doc: &Session, index: usize) -> HashMap<Cell, u8> {
+    let o = &doc.objects[index];
+    o.cells
+        .iter()
+        .map(|(c, s)| {
+            (
+                (
+                    c.0 + o.translation.0,
+                    c.1 + o.translation.1,
+                    c.2 + o.translation.2,
+                ),
+                *s,
+            )
+        })
+        .collect()
+}
+
+fn base(doc: &Session, index: usize) -> Cell {
+    let cells = world(doc, index);
+    let min = (
+        cells.keys().map(|c| c.0).min().unwrap(),
+        cells.keys().map(|c| c.1).min().unwrap(),
+        cells.keys().map(|c| c.2).min().unwrap(),
+    );
+    let max = (
+        cells.keys().map(|c| c.0).max().unwrap(),
+        cells.keys().map(|c| c.1).max().unwrap(),
+    );
+    (
+        (min.0 + max.0).div_euclid(2),
+        (min.1 + max.1).div_euclid(2),
+        min.2,
+    )
+}
+
+#[test]
+fn a_seed_gives_the_same_placement_inside_its_bounds() {
+    let doc = grove();
+    let plan = doc.scatter_plan(0, &spec()).unwrap();
+    assert_eq!(plan.len(), 12);
+    assert_eq!(plan, grove().scatter_plan(0, &spec()).unwrap());
+    let other = ScatterSpec { seed: 8, ..spec() };
+    assert_ne!(plan, doc.scatter_plan(0, &other).unwrap());
+    for p in &plan {
+        assert!((10..=60).contains(&p.base.0) && (-20..=20).contains(&p.base.1));
+        assert_eq!(p.base.2, 0);
+        assert!((0..4).contains(&p.turns));
+        assert!((1..=2).contains(&p.scale));
+    }
+    let turns: std::collections::HashSet<i32> = plan.iter().map(|p| p.turns).collect();
+    let scales: std::collections::HashSet<i32> = plan.iter().map(|p| p.scale).collect();
+    assert!(turns.len() > 1 && scales.len() == 2, "{plan:?}");
+    for (i, a) in plan.iter().enumerate() {
+        for b in &plan[i + 1..] {
+            let (dx, dy) = (a.base.0 - b.base.0, a.base.1 - b.base.1);
+            assert!(dx * dx + dy * dy >= 36, "{a:?} {b:?}");
+        }
+    }
+    // Rotation bounds of one quarter turn give that turn only.
+    let fixed = ScatterSpec {
+        rotation: (90, 90),
+        scale: (3, 3),
+        ..spec()
+    };
+    let plan = doc.scatter_plan(0, &fixed).unwrap();
+    assert!(plan.iter().all(|p| p.turns == 1 && p.scale == 3));
+}
+
+#[test]
+fn a_scatter_is_one_undo_step_of_linked_copies_on_their_points() {
+    let mut doc = grove();
+    let steps = doc.undo_mark();
+    let plan = doc.scatter_plan(0, &spec()).unwrap();
+    let made = doc.scatter_instances(0, &spec(), true).unwrap();
+    assert_eq!(made.len(), plan.len());
+    assert_eq!(doc.undo_mark(), steps + 1);
+    let id = doc.objects[0].link.as_ref().unwrap().template.id.clone();
+    assert_eq!(doc.instances_of(&id).len(), 13);
+    for (index, placement) in made.iter().zip(&plan) {
+        assert_eq!(base(&doc, *index), placement.base, "object {index}");
+        let link = doc.objects[*index].link.as_ref().unwrap();
+        assert_eq!(link.scale, placement.scale);
+        assert_eq!(link.materialize(), *doc.objects[*index].cells);
+        let voxels = tree().len() * (placement.scale.pow(3) as usize);
+        assert_eq!(doc.objects[*index].cells.len(), voxels);
+    }
+    assert_eq!(doc.selected, *made.last().unwrap());
+    doc.undo();
+    assert_eq!(doc.objects.len(), 1);
+    assert!(doc.objects[0].link.is_none());
+    doc.redo();
+    assert_eq!(doc.objects.len(), 13);
+}
+
+#[test]
+fn a_second_scatter_keeps_its_spacing_from_the_first() {
+    let mut doc = grove();
+    let tight = ScatterSpec {
+        count: 200,
+        min: (0, 0, 0),
+        max: (30, 30, 0),
+        spacing: 8.0,
+        scale: (1, 1),
+        rotation: (0, 0),
+        seed: 3,
+    };
+    let first = doc.scatter_instances(0, &tight, false).unwrap();
+    assert!(!first.is_empty() && first.len() < 200, "{}", first.len());
+    // The same seed again finds the area full.
+    let again = doc.scatter_plan(0, &tight).unwrap();
+    assert!(again.is_empty(), "{again:?}");
+    let steps = doc.undo_mark();
+    assert!(doc.scatter_instances(0, &tight, false).unwrap().is_empty());
+    assert_eq!(doc.undo_mark(), steps, "an empty scatter records no step");
+}
+
+#[test]
+fn an_edit_reaches_scaled_and_turned_copies() {
+    let mut doc = grove();
+    let fixed = ScatterSpec {
+        count: 2,
+        min: (20, 0, 0),
+        max: (40, 0, 0),
+        spacing: 10.0,
+        scale: (2, 2),
+        rotation: (90, 90),
+        seed: 1,
+    };
+    let made = doc.scatter_instances(0, &fixed, false).unwrap();
+    assert_eq!(made.len(), 2);
+    // A voxel on the source tree: a 2x2x2 block in each scaled copy.
+    doc.checkpoint();
+    doc.objects[0].cells.insert((0, 0, 5), 4);
+    doc.commit();
+    for &index in &made {
+        let link = doc.objects[index].link.clone().unwrap();
+        assert_eq!(link.template.cells.get(&(0, 0, 5)), Some(&4));
+        let painted = doc.objects[index]
+            .cells
+            .values()
+            .filter(|s| **s == 4)
+            .count();
+        assert_eq!(painted, 8, "object {index}");
+    }
+    // Painting one cell of a scaled block paints its template cell.
+    let index = made[0];
+    let cell = *doc.objects[index]
+        .cells
+        .iter()
+        .find(|(_, s)| **s == 1)
+        .unwrap()
+        .0;
+    doc.checkpoint();
+    doc.objects[index].cells.insert(cell, 6);
+    doc.commit();
+    let link = doc.objects[index].link.clone().unwrap();
+    assert_eq!(link.template.cells.values().filter(|s| **s == 6).count(), 1);
+    assert_eq!(
+        doc.objects[0].cells.values().filter(|s| **s == 6).count(),
+        1
+    );
+    assert_eq!(
+        doc.objects[index]
+            .cells
+            .values()
+            .filter(|s| **s == 6)
+            .count(),
+        8
+    );
+}
+
+fn reopen(doc: &Session) -> Session {
+    let bytes = doc.vox_bytes().unwrap();
+    let mut back = Session::new();
+    back.import_bytes(&bytes).unwrap();
+    back
+}
+
+#[test]
+fn scaled_copies_reopen_linked_and_unscaled_files_stay_version_one() {
+    let mut doc = grove();
+    doc.scatter_instances(0, &spec(), false).unwrap();
+    let back = reopen(&doc);
+    assert!(back.load_warnings.is_empty(), "{:?}", back.load_warnings);
+    assert_eq!(back.objects.len(), doc.objects.len());
+    for (a, b) in doc.objects.iter().zip(&back.objects) {
+        let (la, lb) = (a.link.as_ref().unwrap(), b.link.as_ref().unwrap());
+        assert_eq!((la.scale, la.rot), (lb.scale, lb.rot), "{}", a.name);
+    }
+    assert_eq!(
+        back.vox_bytes().unwrap(),
+        reopen(&back).vox_bytes().unwrap()
+    );
+    // Without scaled copies the chunk stays version 1.
+    let mut plain = grove();
+    let unscaled = ScatterSpec {
+        scale: (1, 1),
+        ..spec()
+    };
+    plain.scatter_instances(0, &unscaled, false).unwrap();
+    let bytes = plain.vox_bytes().unwrap();
+    let at = bytes.windows(4).position(|w| w == b"MVLK").unwrap();
+    assert_eq!(&bytes[at + 12..at + 16], &1u32.to_le_bytes());
+    let bytes = doc.vox_bytes().unwrap();
+    let at = bytes.windows(4).position(|w| w == b"MVLK").unwrap();
+    assert_eq!(&bytes[at + 12..at + 16], &2u32.to_le_bytes());
+}
+
+#[test]
+fn bad_scatters_are_refused_without_a_change() {
+    let mut doc = grove();
+    for bad in [
+        ScatterSpec { count: 0, ..spec() },
+        ScatterSpec {
+            min: (5, 0, 0),
+            max: (0, 0, 0),
+            ..spec()
+        },
+        ScatterSpec {
+            spacing: -1.0,
+            ..spec()
+        },
+        ScatterSpec {
+            scale: (0, 2),
+            ..spec()
+        },
+        ScatterSpec {
+            scale: (3, 2),
+            ..spec()
+        },
+        ScatterSpec {
+            rotation: (10, 80),
+            ..spec()
+        },
+    ] {
+        assert!(doc.scatter_instances(0, &bad, false).is_err(), "{bad:?}");
+    }
+    assert_eq!(doc.objects.len(), 1);
+    let _ = Placement {
+        base: (0, 0, 0),
+        turns: 0,
+        scale: 1,
+    };
+}
+
+#[test]
+fn scatter_instances_over_mcp() {
+    let mut doc = grove();
+    let reply = apply(
+        &mut doc,
+        "object.scatter",
+        &json!({"object": 0, "count": 5, "min": [10, 0, 0], "max": [40, 30, 0],
+                "spacing": 5, "scale": [1, 2], "rotation": [0, 270], "seed": 4}),
+    )
+    .unwrap();
+    assert_eq!(reply["placed"], json!(5), "{reply}");
+    assert_eq!(reply["created"].as_array().unwrap().len(), 5);
+    assert_eq!(doc.objects.len(), 6);
+    // previewOnly plans without placing.
+    let preview = apply(
+        &mut doc,
+        "object.scatter",
+        &json!({"object": 0, "count": 3, "min": [-40, 0, 0], "max": [-20, 10, 0],
+                "seed": 9, "previewOnly": true}),
+    )
+    .unwrap();
+    assert_eq!(
+        preview["placements"].as_array().unwrap().len(),
+        3,
+        "{preview}"
+    );
+    assert_eq!(doc.objects.len(), 6);
+    for bad in [
+        json!({"count": 0}),
+        json!({"scale": [0, 1]}),
+        json!({"rotation": [10, 20]}),
+        json!({"min": [0, 0], "max": [1, 1, 1]}),
+    ] {
+        assert!(apply(&mut doc, "object.scatter", &bad).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn a_script_scatters_its_own_object_once() {
+    let mut doc = Session::new();
+    doc.set_script(
+        0,
+        "let h = param_int(\"h\", 3, 1, 9);\n\
+         for z in 0..h { set(0, 0, z, 1); }\n\
+         if instance_count() == 0 {\n\
+             scatter_instances(#{count: 6, min: [10, 0, 0], max: [40, 30, 0], spacing: 4,\n\
+                                 rotation: [0, 270], seed: 5});\n\
+         }",
+    )
+    .unwrap();
+    doc.regenerate_script(0).unwrap();
+    assert_eq!(doc.objects.len(), 7);
+    let first: Vec<Cell> = doc.objects.iter().map(|o| o.translation).collect();
+    // A rerun reshapes every copy and scatters none.
+    doc.write_script_int(0, "h", 5);
+    doc.regenerate_script(0).unwrap();
+    assert_eq!(doc.objects.len(), 7);
+    assert!(doc.objects.iter().all(|o| o.cells.len() == 5));
+    // The same seed in a fresh document gives the same places.
+    let mut again = Session::new();
+    again
+        .set_script(0, doc.objects[0].script.source.as_str())
+        .unwrap();
+    again.regenerate_script(0).unwrap();
+    let places: Vec<Cell> = again.objects.iter().map(|o| o.translation).collect();
+    assert_eq!(places, first);
+}
+
+#[test]
+fn the_panel_previews_then_places_the_same_copies() {
+    let mut doc = grove();
+    doc.instance_scatter.count = 5;
+    doc.instance_scatter.spacing = 4.0;
+    doc.instance_scatter.rotation = (0, 270);
+    doc.refresh_scatter_preview();
+    assert!(
+        doc.instance_scatter.preview_boxes().is_empty(),
+        "off draws nothing"
+    );
+    doc.instance_scatter.preview = true;
+    doc.refresh_scatter_preview();
+    let boxes = doc.instance_scatter.preview_boxes().to_vec();
+    assert_eq!(boxes.len(), 5);
+    assert_eq!(doc.objects.len(), 1, "a preview places nothing");
+    let steps = doc.undo_mark();
+    doc.scatter_copies_from_panel();
+    assert_eq!(doc.undo_mark(), steps + 1);
+    assert_eq!(doc.objects.len(), 6);
+    // Each preview box is the world box of the copy placed there.
+    for (index, (lo, hi)) in (1..6).zip(&boxes) {
+        let cells = world(&doc, index);
+        let min = (
+            cells.keys().map(|c| c.0).min().unwrap(),
+            cells.keys().map(|c| c.1).min().unwrap(),
+            cells.keys().map(|c| c.2).min().unwrap(),
+        );
+        let max = (
+            cells.keys().map(|c| c.0).max().unwrap() + 1,
+            cells.keys().map(|c| c.1).max().unwrap() + 1,
+            cells.keys().map(|c| c.2).max().unwrap() + 1,
+        );
+        assert_eq!((min, max), (*lo, *hi), "copy {index}");
+    }
+}
+
+/// A ray straight down onto world cell (x, y).
+fn down(x: i32, y: i32) -> Option<(glam::Vec3, glam::Vec3)> {
+    Some((
+        glam::Vec3::new(x as f32 + 0.5, y as f32 + 0.5, 50.0),
+        glam::Vec3::new(0.0, 0.0, -1.0),
+    ))
+}
+
+#[test]
+fn an_object_brush_stroke_paints_spaced_copies_in_one_undo_step() {
+    let mut doc = grove();
+    doc.instance_scatter.spacing = 5.0;
+    doc.instance_scatter.rotation = (0, 270);
+    doc.instance_scatter.scale = (1, 2);
+    let steps = doc.undo_mark();
+    assert!(doc.brush_press(down(10, 0)));
+    for x in 11..=40 {
+        doc.brush_drag(down(x, 0));
+    }
+    // Drawn while the stroke lasts, placed only when it ends.
+    let boxes = doc.instance_scatter.preview_boxes().len();
+    assert_eq!(boxes, 7, "x = 10, 15, ..., 40");
+    assert_eq!(doc.objects.len(), 1);
+    assert!(doc.brushing());
+    doc.brush_release();
+    assert!(!doc.brushing());
+    assert_eq!(doc.undo_mark(), steps + 1);
+    assert_eq!(doc.objects.len(), 8);
+    let mut bases: Vec<Cell> = (1..8).map(|i| base(&doc, i)).collect();
+    bases.sort();
+    let want: Vec<Cell> = (0..7).map(|k| (10 + 5 * k, 0, 0)).collect();
+    assert_eq!(bases, want);
+    // The same stroke and seed give the same copies.
+    let poses: Vec<(i32, [[i32; 3]; 3])> = (1..8)
+        .map(|i| {
+            let link = doc.objects[i].link.as_ref().unwrap();
+            (link.scale, link.rot)
+        })
+        .collect();
+    doc.undo();
+    assert_eq!(doc.objects.len(), 1);
+    assert!(doc.brush_press(down(10, 0)));
+    for x in 11..=40 {
+        doc.brush_drag(down(x, 0));
+    }
+    doc.brush_release();
+    let again: Vec<(i32, [[i32; 3]; 3])> = (1..8)
+        .map(|i| {
+            let link = doc.objects[i].link.as_ref().unwrap();
+            (link.scale, link.rot)
+        })
+        .collect();
+    assert_eq!(poses, again);
+    // A stroke over the painted copies adds none (spacing from standing
+    // instances), and a cancelled stroke places nothing.
+    let steps = doc.undo_mark();
+    assert!(doc.brush_press(down(10, 0)));
+    doc.brush_drag(down(20, 0));
+    doc.brush_release();
+    assert_eq!(doc.undo_mark(), steps);
+    assert!(doc.brush_press(down(10, 30)));
+    doc.brush_drag(down(20, 30));
+    doc.brush_cancel();
+    assert_eq!(doc.objects.len(), 8);
+}

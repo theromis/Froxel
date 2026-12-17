@@ -64,6 +64,7 @@
 	Add Noise	Adaugă Zgomot
 	Add Recolor	Adaugă Recolorare
 	Add Smooth	Adaugă Netezire
+	Add a linked copy beside this object; the first one makes it a template	Adaugă o copie legată lângă obiect; prima îl face șablon
 	Add an ellipsoid over the selection's box, in the active slot.	Adaugă un elipsoid peste cutia selecției, în slotul activ.
 	Add at selection	Adaugă la selecție
 	Add bone	Adaugă os
@@ -102,6 +103,7 @@
 	Angle	Unghi
 	Another seed flips other teeth.	Altă sămânță întoarce alți dinți.
 	Another seed gives every face another step	Altă sămânță dă fiecărei fețe alt pas
+	Another seed gives other hills	Altă sămânță dă alte dealuri
 	Another seed lays the bricks out anew	Altă sămânță așază cărămizile din nou
 	Any	Oricare
 	Aperture	Diafragmă
@@ -188,6 +190,7 @@
 	Brush	Pensulă
 	Brush size in cells	Mărimea pensulei, în celule
 	Build collision	Construiește coliziunea
+	Build terrain	Construiește terenul
 	Building the sheet…	Se construiește planșa…
 	Bump size in cells	Mărimea umflăturii, în celule
 	Bump size in cells.	Mărimea umflăturii, în celule.
@@ -214,6 +217,7 @@
 	Cells / px	Celule / px
 	Cells a plate's slot reaches in along the normal.	Câte celule pătrunde slotul unei plăci de-a lungul normalei.
 	Cells across along the surface; the height follows the picture.	Celule pe lățime de-a lungul suprafeței; înălțimea urmează imaginea.
+	Cells across one hill	Celule pe un deal
 	Cells along the longest axis, at most 256.	Celule de-a lungul celei mai lungi axe, cel mult 256.
 	Cells around the point scaled as one rigid piece.	Celulele din jurul punctului scalate ca o singură piesă rigidă.
 	Cells from one copy to the next	Celule de la o copie la următoarea
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Verifică fiecare obiect pentru geometrie goală, ascunsă sau deconectată. Selectați o constatare pentru a-i alege voxelii.
 	Check scene	Verifică scena
 	Checking…	Se verifică…
+	Children: {0}	Copii: {0}
 	Chip	Așchie
 	Chip size	Mărime așchie
 	Choose a folder of VOX files or a generated library containing library.json	Alegeți un folder cu fișiere VOX sau o bibliotecă generată care conține library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Intervalul vârfului coloanei față de coroană: negativ se oprește sub ea, pozitiv se ridică deasupra.
 	Column width range along the face, in cells.	Intervalul lățimii coloanei de-a lungul feței, în celule.
 	Columns	Coloane
+	Columns along x and y	Coloane pe x și y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Coloane: coloane verticale de lățimi aleatorii cu rosturi orizontale. Asize: blocuri în legătură alternată. Crăpături: o rețea neregulată de crăpături.
 	Compare	Comparare
 	Compare silhouette	Comparare siluetă
@@ -304,6 +310,7 @@
 	Connector	Conector
 	Constant	Constant
 	Copies in all, the input first	Copii în total, prima fiind intrarea
+	Copies that share these voxels: editing one changes them all.	Copii care împart acești voxeli: editarea uneia le schimbă pe toate.
 	Copy	Copiere
 	Copy color	Copiază culoarea
 	Copy the Sweep panel's points and curve.	Copiază punctele și curba din panoul Măturare.
@@ -410,7 +417,9 @@
 	Drag a box.	Trageți o cutie.
 	Drag a rectangle.	Trageți un dreptunghi.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Trageți în spațiul gol pentru a selecta. X Y Z rotesc selecția. Shift o răstoarnă.
+	Drag onto another object to make it the parent; drop below the list to unparent	Trageți peste alt obiect pentru a-l face părinte; plasați sub listă pentru a elimina părintele
 	Drapes	Draperii
+	Draw a new seed	Sămânță nouă
 	Draw a new seed within the script's range	Alege o sămânță nouă în intervalul scriptului
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Desenează cutiile de coliziune, punctele și conectorii cu numele lor peste Salvare previzualizare și planșele de miniaturi; ce ascunde modelul apare estompat și punctat (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Desenează celulele și firele teșite așa cum le scrie Teșire din secțiunea Export
@@ -469,6 +478,7 @@
 	Falloff	Atenuare
 	Fast	Rapid
 	Favorites	Favorite
+	Feature	Element
 	Features	Trăsături
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Trăsături: fiecare regiune mică ce iese în evidență față de împrejurimi (ochi, pupile, dinți, nări, pete) păstrează cel puțin o celulă. Subțire: o celulă pe linia mediană a unei părți mai subțiri de o celulă (o înotătoare, un picior) rămâne colorată. Curățare pete: treceri ale unui filtru de majoritate peste celulele izolate.
 	Fewest cells between two cushions.	Cel mai mic număr de celule între două perne.
@@ -535,6 +545,7 @@
 	Geodesic	Geodezic
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodezic: fiecare celulă merge la sămânța cea mai apropiată prin solid, astfel încât o falcă nu ia obrazul de peste gură. Oprit: distanță în linie dreaptă.
 	Geometry	Geometrie
+	Give the children to this object's parent and remove it when empty	Dă copiii părintelui acestui obiect și elimină-l când e gol
 	Give the length	Indicați lungimea
 	Give the origin	Indicați originea
 	Give the strand the active palette slot	Dă firului slotul de paletă activ
@@ -546,8 +557,13 @@
 	Gradient	Degrade
 	Grant Folder Access…	Acordă acces la folder…
 	Greedy-merge coplanar faces of one palette slot.	Combină greedy fețele coplanare ale aceluiași slot de paletă.
+	Grid	Grilă
 	Groove	Șanț
 	Groove between bricks, in cells	Șanțul dintre cărămizi, în celule
+	Ground	Sol
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Sol pentru un nivel în acest obiect: dealuri sau o insulă, apă, mal, rocă și drumuri.
+	Group selection	Grupează selecția
+	Group the selected objects under a new empty object	Grupează obiectele selectate sub un obiect gol nou
 	Grow	Creștere
 	Grow algae on object	Crește alge pe obiect
 	Grow algae on selection	Crește alge pe selecție
@@ -559,9 +575,11 @@
 	Growth	Creștere
 	Guard	Protecție
 	Half cells	Jumătăți de celulă
+	Half the side of the square around this object's base the copies stand in	Jumătate din latura pătratului din jurul bazei obiectului în care stau copiile
 	Hang vines from object	Atârnă viță de pe obiect
 	Hang vines from selection	Atârnă viță de pe selecție
 	Height	Înălțime
+	Height above the floor the water fills to	Înălțimea peste podea până la care urcă apa
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Înălțimea în jurul căreia se împrăștie vârfurile coloanelor. Oprit: cea mai înaltă celulă solidă a cutiei.
 	Helix	Elice
 	Hidden objects	Obiecte ascunse
@@ -570,7 +588,10 @@
 	Hide Others	Ascunde celelalte
 	Hide overlay	Ascunde suprapunerea
 	Hide the tree	Ascunde arborele
+	Hierarchy	Ierarhie
 	High	Ridicat
+	Highest ground above the floor	Cel mai înalt sol peste podea
+	Hills	Dealuri
 	Hole size	Mărime gaură
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Gol: {0} interioare închise de {1} celule, probabil intenționat.
 	Horizon	Orizont
@@ -597,6 +618,7 @@
 	How many pieces fall.	Câte piese cad.
 	How metallic the surface is	Cât de metalică este suprafața
 	How much a fully blocked texel darkens, 0..1.	Cât de mult se întunecă un texel complet blocat, 0..1.
+	How much finer detail adds to the hills	Cât detaliu fin se adaugă dealurilor
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Cu cât mai mare pe x, y și z, 0.25..4: 1.5 1.5 1.5 mărește partea cu jumătate; sub 1 o micșorează.
 	How much more often and longer splinters are near the rim.	Cu cât mai des și mai lungi sunt așchiile lângă margine.
 	How much the top narrows to a crown	Cât de mult se îngustează vârful spre o coroană
@@ -613,6 +635,7 @@
 	Import Mesh…	Import mesh…
 	Import into a new object, or into the active one.	Importă într-un obiect nou sau în cel activ.
 	Import mesh	Import mesh
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	În modul obiect, trageți în vizualizare pentru a picta copii legate de-a lungul trăsăturii, la Distanțare una de alta; sunt plasate ca un pas de anulare când trăsătura se termină
 	Include hidden objects.	Include obiectele ascunse.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Cutii inclusive x0 y0 z0 x1 y1 z1, câte una pe linie, în celulele locale ale obiectului activ sau, cu Lume, în celule din lume. O celulă din oricare dintre ele este preluată. Gol preia doar după slot.
 	Index of refraction	Indice de refracție
@@ -622,6 +645,7 @@
 	Insert voxels	Inserează voxeli
 	Inset	Retragere
 	Inspector	Inspector
+	Instances: {0}	Instanțe: {0}
 	Intensity	Intensitate
 	Intersect	Intersecție
 	Into	În
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inversare preia fiecare celulă pe care cutiile și sloturile nu o selectează. Copiere lasă celulele și în obiectul activ.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   lipsă {1}%   exces {2}%
+	Island	Insulă
 	Isolate	Izolare
 	JSON	JSON
 	Jitter	Fluctuație
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Păstrează voxelii actuali ca sursă și adaugă modificatori peste ei
 	Keep the scale, or scale to these cells on the longest axis or up.	Păstrează scara sau scalează la atâtea celule pe cea mai lungă axă sau pe verticală.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Păstrează voxelii pe care îi vedeți, inclusiv editările manuale, și renunță la stivă: modificatorii ei nu mai pot fi schimbați. Anularea aduce stiva înapoi
+	Keep these voxels and stop following the template	Păstrează acești voxeli și nu mai urma șablonul
 	Keep thin	Păstrează subțiri
 	Keep this variation with its script and values as a template in My models	Păstrează această variație cu scriptul și valorile ei ca șablon în Modelele mele
 	Key	Cheie
@@ -672,6 +698,7 @@
 	Leaf color	Culoare frunze
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Sloturile frunzelor de la cel mai întunecat la cel mai deschis: umbră, mijloc, lumină, vârfuri însorite. Fiecare smoc e umbrit ca o singură piesă, luminos sus și întunecat dedesubt. Gol înseamnă slotul activ.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Zgomotul conturului frunzos al fiecărui smoc; 0 este un elipsoid neted.
+	Least distance between two copies' bases, counting the copies already standing	Distanța minimă între bazele a două copii, socotindu-le și pe cele existente
 	Least weight a new live frame gets	Ponderea minimă pe care o primește un nou cadru live
 	Leave out	Omite
 	Leave the last key out: the first frame follows it	Omite ultima cheie: primul cadru o urmează
@@ -691,6 +718,8 @@
 	Linear	Liniar
 	Lines	Linii
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Linii: o linie desenată mai subțire de o celulă (inelul unui ochi, o gură) păstrează o linie de celule în culoarea ei, în loc să piardă votul fiecărei celule în favoarea umplerii (MCP lines). Contur: se păstrează și conturul de-a lungul siluetei, ca o bordură de celule (MCP outline; oprit, pixelii săi votează doar unde nimic altceva nu votează). Combinare: culorile de tușă apropiate de cea mai frecventă, de exemplu un contur amestecat într-o umbră, devin o singură culoare de contur (MCP mergeLines). Umple găurile: ochii și dinții albi pe o foaie albă, eliminați ca fundal, sunt colorați din nou în culoarea lor (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Copii legate ale acestui obiect în locuri aleatorii în jurul lui, după o sămânță.
+	Linked instance	Instanță legată
 	List	Listă
 	Loading…	Se încarcă…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobii în care sunt grupate smocurile, despărțiți de șanțuri mai adânci; 0 înseamnă niciunul.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Creează o vedere dreaptă lipsă din cea stângă oglindită (și invers), pentru o creatură simetrică.
 	Make active	Fă activ
 	Make gradient	Creează degrade
+	Make independent	Fă independent
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Mapează culorile doar la acești indici de paletă, lăsând paleta neschimbată. Gol cuantizează în paletă.
 	Markers	Marcaje
 	Markers on preview	Marcaje în previzualizare
@@ -780,6 +810,7 @@
 	Max tilt	Înclinare max
 	Measure	Măsurare
 	Measure sheet	Măsurare planșă
+	Meet	Unește
 	Melt bumps and pits under the drag	Topește umflăturile și gropile de sub tragere
 	Merge	Combinare
 	Merge faces	Combină fețele
@@ -826,6 +857,8 @@
 	Motion strength	Intensitate mișcare
 	Move	Mutare
 	Move shifts the part by these whole cells.	Mutare deplasează partea cu aceste celule întregi.
+	Move this object and everything below it so its lowest corner lands on the grid	Mută acest obiect și tot ce e sub el astfel încât colțul cel mai de jos să cadă pe grilă
+	Move this object so its connector meets the connector of another object	Mută acest obiect astfel încât conectorul său să întâlnească conectorul altui obiect
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Mută acest pivot acolo unde partea osului întâlnește partea părintelui (MCP set_bone joint), cu alinierea din lista Oase
 	Moves	Mutări
 	Mutator	Mutator
@@ -872,6 +905,7 @@
 	Number of splinters.	Numărul de așchii.
 	Object	Obiect
 	Objects	Obiecte
+	Objects below this one move, turn, and snap with it.	Obiectele de sub acesta se mută, se rotesc și se aliniază odată cu el.
 	Occlusion	Ocluzie
 	Occlusion rays per cell face; more is smoother and slower.	Raze de ocluzie per față de celulă; mai multe înseamnă mai neted și mai lent.
 	Octaves	Octave
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Câte una pe linie, în ordine: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Apoi cuvinte opționale: sub (o sculptează lin) sau int (păstrează doar interiorul ei), k=N (netezirea acestei forme), slot=N (culoarea ei; implicit slotul activ), rot=x,y,z (grade). Un număr întreg este centrul unei celule.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Câte una pe linie: x y z, apoi opțional rx ry roll flatTop noise frequency. O valoare omisă ia valorile implicite de mai jos.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Un punct x y z pe linie, în celulele locale ale obiectului activ (sau celule din lume cu Lume). Pot pluti deasupra sau coborî sub suprafață: fiecare eșantion se aliniază la cea mai apropiată celulă de suprafață.
+	One road per line: x y, x y, …	Un drum pe linie: x y, x y, …
 	Only	Doar
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Doar celulele acestor sloturi primesc modelul, de exemplu 2. Gol înseamnă toate sloturile.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Doar celulele acestor sloturi, de exemplu 3 4. Gol înseamnă toate sloturile.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Sloturile de paletă pe care le pot lua culorile, de exemplu 3 4 7. Gol înseamnă sloturile pe care obiectul le are deja.
 	Palette slots the cut and the skin may touch; empty is every slot.	Sloturile de paletă pe care tăietura și pielea le pot atinge; gol înseamnă toate sloturile.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Sloturile de paletă în care ajung culorile vederii, cel mai apropiat întâi, de exemplu 3 4 7. Gol creează un slot per culoare de vedere.
+	Palette slots; 0 leaves one out.	Sloturi de paletă; 0 omite unul.
 	Palettes	Palete
 	Parallel projection in the viewport, the tracer, and saved images.	Proiecție paralelă în viewport, în trasor și în imaginile salvate.
 	Parametric	Parametric
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Pixelii apropiați de culoarea cheie sunt fundal.
 	Pixels with alpha below 128 are background.	Pixelii cu alfa sub 128 sunt fundal.
 	Place joints	Plasează îmbinările
+	Place linked copy	Copie legată
+	Place the planned copies, as one undo step	Plasează copiile planificate ca un singur pas de anulare
 	Placement turn	Rotire la plasare
 	Plane	Plan
 	Planks	Scânduri
+	Planned: {0}	Planificate: {0}
 	Plant	Plantă
 	Plate length range in cells along the grain.	Intervalul lungimii plăcilor, în celule, de-a lungul fibrei.
 	Plate slots	Sloturi plăci
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Puncte plasate: {0}
 	Polygon	Poligon
 	Polyline	Linie frântă
+	Polylines the ground is levelled along	Polilinii de-a lungul cărora solul e nivelat
 	Pose	Poză
 	Position	Poziție
 	Power	Putere
 	Power-weighted NEE	NEE ponderat după putere
 	Prefix	Prefix
+	Preview	Previzualizare
 	Preview failed	Previzualizarea a eșuat
 	Preview failed.	Previzualizarea a eșuat.
 	Preview light	Lumină previzualizare
@@ -1089,6 +1130,7 @@
 	Render frame	Randează cadrul
 	Replace	Înlocuire
 	Replace manifest	Înlocuiește manifestul
+	Replace the ground in this box, as one undo step	Înlocuiește solul din această cutie, ca un singur pas de anulare
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide, pentru a proiecta o textură pe o formă.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide; Intersecție șterge celulele solide din afara amestecului.
@@ -1110,7 +1152,13 @@
 	Rings	Inele
 	Rings along the length, stripes around it, or random cells.	Inele de-a lungul lungimii, dungi în jurul ei sau celule aleatorii.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Inele taie fiecare inel în sectoare, decalate de la un inel la altul; Voronoi dă fiecărei celule cea mai apropiată dintre semințele dispuse în inele, pentru plăci mai rotunde și neregulate.
+	Road	Drum
+	Road width	Lățimea drumului
+	Road width in cells	Lățimea drumului, în celule
+	Roads	Drumuri
+	Rock	Rocă
 	Roll	Ruliu
+	Rolling hills, or an island that falls to the floor at the edge	Dealuri line sau o insulă care coboară la podea pe margine
 	Root	Rădăcină
 	Rotate 90°	Rotire 90°
 	Rotation	Rotație
@@ -1141,6 +1189,7 @@
 	Samples	Eșantioane
 	Samples every pixel takes before it may stop	Eșantioanele pe care le ia fiecare pixel înainte de a se putea opri
 	Sampling seed: the same seed gives the same noise, frame after frame	Sămânța eșantionării: aceeași sămânță dă același zgomot, cadru după cadru
+	Sand	Nisip
 	Sapwood	Alburn
 	Save	Salvare
 	Save As…	Salvare ca…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Scara transversal pe axă la origine.
 	Scale at the end of the length.	Scara la capătul lungimii.
 	Scatter	Împrăștiere
+	Scatter copies	Împrăștie copii
 	Scatter over object	Împrăștie peste obiect
 	Scatter over selection	Împrăștie peste selecție
 	Scene	Scenă
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Sămânța modelului aleatoriu.
 	Select a bone to pose it.	Selectați un os pentru a-l poza.
 	Select connected cells.	Selectează celulele conectate.
+	Select every instance of this template	Selectează toate instanțele acestui șablon
+	Select instances	Selectează instanțele
 	Select the object and pick the voxels this is about	Selectează obiectul și alege voxelii la care se referă
 	Select the preview to rotate	Selectați previzualizarea de rotit
 	Select voxels by color	Selectează voxelii după culoare
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Cea mai scurtă și cea mai lungă cărămidă, în celule
 	Show	Afișare
 	Show All	Afișează tot
+	Show a template slot as another slot in this instance only	Arată un slot al șablonului ca alt slot doar în această instanță
+	Show the planned copies as boxes before placing them	Arată copiile planificate ca niște cutii înainte de plasare
 	Show the tree	Afișează arborele
 	Shuffles the order rays are visited in; the same seed gives the same result.	Amestecă ordinea în care sunt parcurse razele; aceeași sămânță dă același rezultat.
 	Side	Lateral
@@ -1268,6 +1322,7 @@
 	Smooth selection	Netezește selecția
 	Smooth weight	Pondere netezire
 	Snap	Aliniere
+	Snap to grid	Aliniază la grilă
 	Snapshot check	Verificare instantaneu
 	Soft	Moale
 	Solid	Plin
@@ -1291,6 +1346,7 @@
 	Start	Început
 	Starter	De bază
 	Statistics	Statistici
+	Steep tops and sides	Vârfuri și pante abrupte
 	Step	Pas
 	Steps	Pași
 	Stochastic Sampling GI	GI cu eșantionare stocastică
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Atingere: oprit, Rapid, Ridicat (calitatea Open Image Denoise); Rapid durează cam jumătate din timp
 	Taper	Îngustare
 	Target	Țintă
+	Template	Șablon
 	Temporal smooth	Netezire temporală
+	Terrain	Teren
 	Texture	Textură
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textură: textura de culoare de bază înmulțită cu factorul ei și cu culorile vârfurilor, în cel mai apropiat punct al suprafeței. Vârf: doar culorile vârfurilor.
 	That name is taken. Choose another name.	Numele este ocupat. Alegeți alt nume.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Semiunghiul discului solar, în grade; 0 este o umbră dură.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleranța: nicio cutie nu conține un bloc gol atât de lat pe fiecare axă, astfel încât o cală, o trapă sau o gaură cel puțin atât de lată rămâne deschisă. Mai mare înseamnă mai puține cutii și mai mult volum gol umplut; 1 nu umple nimic.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Stratul de sus al scândurilor. Oprit: partea de sus a cutiei selecției sau a obiectului.
+	The top of the ground	Partea de sus a solului
+	The top of the roads	Partea de sus a drumurilor
+	The top of the shore	Partea de sus a malului
 	The view changed. A new frame starts once it holds still.	Vederea s-a schimbat. Un cadru nou începe când rămâne nemișcată.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Dreptunghiul vederii în concept, în pixeli: x y width height. Gol înseamnă toată imaginea.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Dreptunghiul vederii în imagine, în pixeli: x y width height. Gol înseamnă toată imaginea.
+	The water cells	Celulele de apă
 	The way the boards run.	Direcția în care merg scândurile.
 	The way the cells curl, across the axis.	Direcția în care se curbează celulele, transversal pe axă.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Direcția fibrei: o axă prin mijlocul lemnului sau punctele tubului ori ale măturării care l-a creat, astfel încât plăcile îi urmează curbura.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Grosimea tubului ca proporție din rază
 	Turn	Rotire
 	Turn 90°	Rotire 90°
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Limitele rotirii în jurul lui Z în grade; se alege orice multiplu de 90 dinăuntru
 	Turn bricks toward the surface	Rotește cărămizile spre suprafață
 	Turns	Spire
 	Turns along the axis	Spire de-a lungul axei
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Tastați #rrggbb sau #rrggbbaa și apăsați Return: MCP set_palette color pe slotul activ.
 	U	U
 	Undo	Anulare
+	Ungroup	Degrupează
+	Unparent	Elimină părintele
 	Untitled	Fără titlu
 	Up	Sus
 	Up from the path.	În sus de la traseu.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Voxeli: {0} · obiecte: {1}
 	Wait for the sheet to finish	Așteptați finalizarea planșei
 	Wall	Perete
+	Water	Apă
+	Water level	Nivelul apei
 	Weather	Intemperii
 	Weather object	Erodează obiectul
 	Weather selection	Erodează selecția
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Ce vederi din Sculptare din vederi (în ordinea rândurilor) votează culorile; o vedere dezactivată aici tot modelează obiectul.
 	Whole multiplier of the emission	Multiplicatorul total al emisiei
 	Whole object	Tot obiectul
+	Whole-number scale bounds, min and max	Limitele scării întregi, min. și max.
 	Width	Lățime
 	Width across the surface in cells; 1 is a one-cell line.	Lățimea pe suprafață, în celule; 1 este o linie de o celulă.
 	Width in cells and depth into the solid.	Lățimea în celule și adâncimea în solid.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} părți separate ({2} detalii distincte, {3} grupuri răzlețe), voxeli în afara celei mai mari: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxeli fără pereche în oglindă pe {2}, {3} perechi în oglindă cu altă culoare.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-tragere îl mută. Lipirea ajunge pe fața de sub cursor.
-	Linked instance	Instanță legată
-	Copies that share these voxels: editing one changes them all.	Copii care împart acești voxeli: editarea uneia le schimbă pe toate.
-	Template	Șablon
-	Instances: {0}	Instanțe: {0}
-	Show a template slot as another slot in this instance only	Arată un slot al șablonului ca alt slot doar în această instanță
-	Place linked copy	Copie legată
-	Add a linked copy beside this object; the first one makes it a template	Adaugă o copie legată lângă obiect; prima îl face șablon
-	Select instances	Selectează instanțele
-	Select every instance of this template	Selectează toate instanțele acestui șablon
-	Make independent	Fă independent
-	Keep these voxels and stop following the template	Păstrează acești voxeli și nu mai urma șablonul
-	Hierarchy	Ierarhie
-	Objects below this one move, turn, and snap with it.	Obiectele de sub acesta se mută, se rotesc și se aliniază odată cu el.
-	Children: {0}	Copii: {0}
-	Group selection	Grupează selecția
-	Group the selected objects under a new empty object	Grupează obiectele selectate sub un obiect gol nou
-	Ungroup	Degrupează
-	Give the children to this object's parent and remove it when empty	Dă copiii părintelui acestui obiect și elimină-l când e gol
-	Grid	Grilă
-	Snap to grid	Aliniază la grilă
-	Move this object and everything below it so its lowest corner lands on the grid	Mută acest obiect și tot ce e sub el astfel încât colțul cel mai de jos să cadă pe grilă
-	Meet	Unește
-	Move this object so its connector meets the connector of another object	Mută acest obiect astfel încât conectorul său să întâlnească conectorul altui obiect

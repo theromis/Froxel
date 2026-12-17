@@ -64,6 +64,7 @@
 	Add Noise	Zaj hozzáadása
 	Add Recolor	Átszínezés hozzáadása
 	Add Smooth	Simítás hozzáadása
+	Add a linked copy beside this object; the first one makes it a template	Csatolt másolat az objektum mellé; az első sablonná teszi
 	Add an ellipsoid over the selection's box, in the active slot.	Ellipszoid hozzáadása a kijelölés dobozára, az aktív helyen.
 	Add at selection	Hozzáadás a kijelölésnél
 	Add bone	Csont hozzáadása
@@ -102,6 +103,7 @@
 	Angle	Szög
 	Another seed flips other teeth.	Másik mag más fogakat fordít meg.
 	Another seed gives every face another step	Másik mag minden lapnak más lépcsőt ad
+	Another seed gives other hills	Másik mag más dombokat ad
 	Another seed lays the bricks out anew	Másik mag újra elrendezi a téglákat
 	Any	Bármely
 	Aperture	Rekesz
@@ -188,6 +190,7 @@
 	Brush	Ecset
 	Brush size in cells	Ecsetméret cellákban
 	Build collision	Ütközők építése
+	Build terrain	Terep építése
 	Building the sheet…	A lap készül…
 	Bump size in cells	Dudorméret cellákban
 	Bump size in cells.	Dudorméret cellákban.
@@ -214,6 +217,7 @@
 	Cells / px	Cella / px
 	Cells a plate's slot reaches in along the normal.	Ahány cellányira egy lemez helye befelé ér a normális mentén.
 	Cells across along the surface; the height follows the picture.	Cellák keresztben a felület mentén; a magasság a képet követi.
+	Cells across one hill	Cellák egy dombra
 	Cells along the longest axis, at most 256.	Cellák a leghosszabb tengely mentén, legfeljebb 256.
 	Cells around the point scaled as one rigid piece.	A pont körüli cellák, egyetlen merev darabként méretezve.
 	Cells from one copy to the next	Cellák az egyik másolattól a következőig
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Minden objektum ellenőrzése üres, rejtett vagy nem összefüggő geometriára. Egy találat kiválasztása kijelöli a voxeleit.
 	Check scene	Jelenet ellenőrzése
 	Checking…	Ellenőrzés…
+	Children: {0}	Gyermekek: {0}
 	Chip	Csorba
 	Chip size	Csorbaméret
 	Choose a folder of VOX files or a generated library containing library.json	Válasszon VOX fájlokat tartalmazó mappát vagy library.json-t tartalmazó generált könyvtárat
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Oszloptető-tartomány a koronához képest: a negatív előtte végződik, a pozitív fölé emelkedik.
 	Column width range along the face, in cells.	Oszlopszélesség-tartomány a lap mentén, cellákban.
 	Columns	Oszlopok
+	Columns along x and y	Oszlopok x és y mentén
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Oszlopok: véletlen szélességű függőleges oszlopok fekvőhézagokkal. Kötéssorok: futókötéses blokkok. Repedések: szabálytalan repedéshálózat.
 	Compare	Összevetés
 	Compare silhouette	Sziluett összevetése
@@ -304,6 +310,7 @@
 	Connector	Csatlakozó
 	Constant	Állandó
 	Copies in all, the input first	Másolatok összesen, az eredetivel együtt
+	Copies that share these voxels: editing one changes them all.	Közös voxelű másolatok: az egyik szerkesztése mindet módosítja.
 	Copy	Másolás
 	Copy color	Szín másolása
 	Copy the Sweep panel's points and curve.	A Söprés panel pontjainak és görbéjének másolása.
@@ -410,7 +417,9 @@
 	Drag a box.	Húzzon egy dobozt.
 	Drag a rectangle.	Húzzon egy téglalapot.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Üres területen húzva jelöl ki. X Y Z forgatja a kijelölést. A Shift átfordít.
+	Drag onto another object to make it the parent; drop below the list to unparent	Húzza egy másik objektumra, hogy az legyen a szülő; engedje el a lista alatt a szülő eltávolításához
 	Drapes	Lelógások
+	Draw a new seed	Új mag
 	Draw a new seed within the script's range	Új mag sorsolása a szkript tartományán belül
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Ütköződobozok, pontok és csatlakozók rajzolása a nevükkel az Előnézet mentése és a kontaktlapok fölé; amit a modell eltakar, halványított és szaggatott (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	A cellák és szálak letörve rajzolása, ahogy az Export szakasz Letörése írja őket
@@ -469,6 +478,7 @@
 	Falloff	Lecsengés
 	Fast	Gyors
 	Favorites	Kedvencek
+	Feature	Jellemző
 	Features	Jellemzők
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Jellemzők: minden kis tartomány, amely kiemelkedik a környezetéből (szemek, pupillák, fogak, orrlyukak, foltok), legalább egy cellát megtart. Vékony: egy cellánál vékonyabb rész (uszony, láb) középvonalán lévő cella tintás marad. Folttalanítás: többségi szűrő menetei a magányos cellákon.
 	Fewest cells between two cushions.	A legkevesebb cella két párna között.
@@ -535,6 +545,7 @@
 	Geodesic	Geodéziai
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodéziai: minden cella a tömör testen át legközelebbi maghoz kerül, így az állkapocs nem veszi el az arcot a szájon át. Ki: egyenes vonalú távolság.
 	Geometry	Geometria
+	Give the children to this object's parent and remove it when empty	A gyermekek átadása az objektum szülőjének, és az objektum törlése, ha üres
 	Give the length	Adja meg a hosszt
 	Give the origin	Adja meg az origót
 	Give the strand the active palette slot	A szál az aktív palettahelyet kapja
@@ -546,8 +557,13 @@
 	Gradient	Színátmenet
 	Grant Folder Access…	Mappahozzáférés megadása…
 	Greedy-merge coplanar faces of one palette slot.	Egy palettahely egysíkú lapjainak mohó összevonása.
+	Grid	Rács
 	Groove	Horony
 	Groove between bricks, in cells	Horony a téglák között, cellákban
+	Ground	Talaj
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Egy pálya talaja ebben az objektumban: dombok vagy sziget, víz, part, szikla és utak.
+	Group selection	Kijelölés csoportosítása
+	Group the selected objects under a new empty object	A kijelölt objektumok csoportosítása egy új üres objektum alá
 	Grow	Növesztés
 	Grow algae on object	Alga növesztése az objektumon
 	Grow algae on selection	Alga növesztése a kijelölésen
@@ -559,9 +575,11 @@
 	Growth	Növekedés
 	Guard	Óvás
 	Half cells	Félcellák
+	Half the side of the square around this object's base the copies stand in	Az objektum alapja körüli négyzet oldalának fele, amelyben a másolatok állnak
 	Hang vines from object	Indák lógatása az objektumról
 	Hang vines from selection	Indák lógatása a kijelölésről
 	Height	Magasság
+	Height above the floor the water fills to	Magasság a padló felett, ameddig a víz ér
 	Height the column tops scatter around. Off: the highest solid cell of the box.	A magasság, amely körül az oszloptetők szóródnak. Ki: a doboz legmagasabb tömör cellája.
 	Helix	Csavarvonal
 	Hidden objects	Rejtett objektumok
@@ -570,7 +588,10 @@
 	Hide Others	Többi elrejtése
 	Hide overlay	Átfedés elrejtése
 	Hide the tree	Fa elrejtése
+	Hierarchy	Hierarchia
 	High	Magas
+	Highest ground above the floor	Legmagasabb talaj a padló felett
+	Hills	Dombok
 	Hole size	Lyukméret
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Üreges: {0} zárt belső tér {1} cellával, valószínűleg szándékos.
 	Horizon	Horizont
@@ -597,6 +618,7 @@
 	How many pieces fall.	Hány darab hull le.
 	How metallic the surface is	Mennyire fémes a felület
 	How much a fully blocked texel darkens, 0..1.	Mennyire sötétül egy teljesen takart texel, 0..1.
+	How much finer detail adds to the hills	Mennyi finomabb részlet kerül a dombokra
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Mennyivel nagyobb x, y és z mentén, 0.25..4: 1.5 1.5 1.5 a felével növeli a részt; 1 alatt zsugorítja.
 	How much more often and longer splinters are near the rim.	Mennyivel gyakoribbak és hosszabbak a szilánkok a perem közelében.
 	How much the top narrows to a crown	Mennyire keskenyedik a teteje koronává
@@ -613,6 +635,7 @@
 	Import Mesh…	Háló importálása…
 	Import into a new object, or into the active one.	Importálás új objektumba vagy az aktívba.
 	Import mesh	Háló importálása
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Objektum módban húzzon a nézetben, hogy összekapcsolt másolatokat fessen a vonás mentén Térköz távolságra; a vonás végén egyetlen visszavonási lépésként kerülnek a helyükre
 	Include hidden objects.	Rejtett objektumok bevonása.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Zárt dobozok x0 y0 z0 x1 y1 z1, soronként egy, az aktív objektum helyi celláiban, vagy a Világ opcióval világcellákban. Bármelyikükön belüli cella kiválasztódik. Üresen csak hely szerint választ.
 	Index of refraction	Törésmutató
@@ -622,6 +645,7 @@
 	Insert voxels	Voxelek beszúrása
 	Inset	Behúzás
 	Inspector	Felügyelő
+	Instances: {0}	Példányok: {0}
 	Intensity	Intenzitás
 	Intersect	Metszet
 	Into	Ebbe
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Az Invertálás minden cellát kiválaszt, amelyet a dobozok és helyek nem. A Másolás a cellákat az aktív objektumban is meghagyja.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   hiányzik {1}%   többlet {2}%
+	Island	Sziget
 	Isolate	Izolálás
 	JSON	JSON
 	Jitter	Remegés
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	A jelenlegi voxelek megtartása forrásként és módosítók hozzáadása föléjük
 	Keep the scale, or scale to these cells on the longest axis or up.	A lépték megtartása, vagy méretezés ennyi cellára a leghosszabb vagy a felfelé tengelyen.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	A látott voxelek megtartása a kézi szerkesztésekkel együtt, és a verem elvetése: módosítói többé nem változtathatók. A visszavonás visszahozza a vermet
+	Keep these voxels and stop following the template	Ezek a voxelek maradnak, és nem követi tovább a sablont
 	Keep thin	Vékony megtartása
 	Keep this variation with its script and values as a template in My models	E variáció megtartása a szkriptjével és értékeivel sablonként a Saját modellekben
 	Key	Kulcs
@@ -672,6 +698,7 @@
 	Leaf color	Levélszín
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Levélhelyek a legsötétebbtől a legvilágosabbig: árnyék, közép, fény, napsütötte csúcsok. Minden csomó egy darabként árnyékolódik, a teteje világos, az alja sötét. Üresen az aktív hely.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Az egyes csomók leveles körvonalzaja; 0 sima ellipszoid.
+	Least distance between two copies' bases, counting the copies already standing	Két másolat alapja közötti legkisebb távolság, a már állókat is számítva
 	Least weight a new live frame gets	Egy új élő képkocka legkisebb súlya
 	Leave out	Kihagyás
 	Leave the last key out: the first frame follows it	Az utolsó kulcs kihagyása: az első képkocka követi
@@ -691,6 +718,8 @@
 	Linear	Lineáris
 	Lines	Vonalak
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Vonalak: egy cellánál vékonyabb rajzolt vonal (szemgyűrű, száj) a saját színében megtart egy cellavonalat ahelyett, hogy minden cella szavazatát elveszítené a kitöltéssel szemben (MCP lines). Körvonal: a sziluett menti körvonal is megmarad cellaperemként (MCP outline; kikapcsolva pixelei csak ott szavaznak, ahol semmi más). Összevonás: a leggyakoribbhoz közeli vonásszínek, például az árnyékba olvadt körvonal, egyetlen körvonalszínné válnak (MCP mergeLines). Lyukak kitöltése: a fehér lapon háttérként kiszűrt fehér szemek és fogak a saját színükkel újratintázódnak (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Ennek az objektumnak összekapcsolt másolatai véletlen helyeken körülötte, egy magból.
+	Linked instance	Csatolt példány
 	List	Lista
 	Loading…	Betöltés…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lebenyek, amelyekbe a csomók csoportosulnak, mélyebb hornyokkal elválasztva; 0 nincs.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Hiányzó jobb nézet készítése a bal tükrözésével (és fordítva), szimmetrikus lényhez.
 	Make active	Aktiválás
 	Make gradient	Színátmenet készítése
+	Make independent	Önállóvá tétel
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Színek leképezése csak ezekre a palettaindexekre, a palettát érintetlenül hagyva. Üresen a palettába kvantál.
 	Markers	Jelölők
 	Markers on preview	Jelölők az előnézeten
@@ -780,6 +810,7 @@
 	Max tilt	Max dőlés
 	Measure	Mérés
 	Measure sheet	Lap mérése
+	Meet	Összeillesztés
 	Melt bumps and pits under the drag	Dudorok és gödrök elolvasztása a húzás alatt
 	Merge	Összevonás
 	Merge faces	Lapok összevonása
@@ -826,6 +857,8 @@
 	Motion strength	Mozgás erőssége
 	Move	Mozgatás
 	Move shifts the part by these whole cells.	A Mozgatás ennyi egész cellával tolja el a részt.
+	Move this object and everything below it so its lowest corner lands on the grid	Az objektum és minden alatta lévő mozgatása, hogy a legalsó sarka a rácsra essen
+	Move this object so its connector meets the connector of another object	Az objektum mozgatása, hogy a csatlakozója találkozzon egy másik objektum csatlakozójával
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	E forgáspont áthelyezése oda, ahol a csont része találkozik a szülője részével (MCP set_bone joint), a Csontok lista tapadásával
 	Moves	Mozgatások
 	Mutator	Mutátor
@@ -872,6 +905,7 @@
 	Number of splinters.	Szilánkok száma.
 	Object	Objektum
 	Objects	Objektumok
+	Objects below this one move, turn, and snap with it.	Az alatta lévő objektumok vele együtt mozognak, fordulnak és illeszkednek.
 	Occlusion	Takarás
 	Occlusion rays per cell face; more is smoother and slower.	Takarási sugarak cellalaponként; több simább és lassabb.
 	Octaves	Oktávok
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Soronként egy, sorrendben: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Majd opcionális szavak: sub (lágyan kifaragja) vagy int (csak a belsejét tartja meg), k=N (az alakzat simítása), slot=N (a színe; alapból az aktív hely), rot=x,y,z (fok). Egy egész szám cellaközéppont.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Soronként egy: x y z, majd opcionálisan rx ry roll flatTop noise frequency. A kihagyott érték az alábbi alapértelmezést veszi fel.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Soronként egy x y z pont, az aktív objektum helyi celláiban (vagy a Világ opcióval világcellákban). Lebeghetnek a felület fölött vagy süllyedhetnek alá: minden minta a legközelebbi felszíni cellához illeszkedik.
+	One road per line: x y, x y, …	Soronként egy út: x y, x y, …
 	Only	Csak
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Csak ezen helyek cellái kapják a mintát, például 2. Üresen minden hely.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Csak ezen helyek cellái, például 3 4. Üresen minden hely.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	A színek által felvehető palettahelyek, például 3 4 7. Üresen az objektumban már meglévő helyek.
 	Palette slots the cut and the skin may touch; empty is every slot.	A vágás és a bőr által érinthető palettahelyek; üresen minden hely.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Palettahelyek, amelyekbe a nézetszínek kerülnek, a legközelebbi elöl, például 3 4 7. Üresen minden nézetszínhez helyet készít.
+	Palette slots; 0 leaves one out.	Palettahelyek; a 0 egyet kihagy.
 	Palettes	Paletták
 	Parallel projection in the viewport, the tracer, and saved images.	Párhuzamos vetítés a nézetablakban, a követőben és a mentett képeken.
 	Parametric	Parametrikus
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	A kulcsszínhez közeli pixelek háttérnek számítanak.
 	Pixels with alpha below 128 are background.	A 128 alatti alfájú pixelek háttérnek számítanak.
 	Place joints	Ízületek elhelyezése
+	Place linked copy	Csatolt másolat
+	Place the planned copies, as one undo step	A tervezett másolatok elhelyezése egyetlen visszavonási lépésként
 	Placement turn	Elhelyezési elfordulás
 	Plane	Sík
 	Planks	Deszkák
+	Planned: {0}	Tervezett: {0}
 	Plant	Növény
 	Plate length range in cells along the grain.	Lemezhossz-tartomány cellákban a rostirány mentén.
 	Plate slots	Lemezhelyek
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	{0} pont elhelyezve
 	Polygon	Sokszög
 	Polyline	Töröttvonal
+	Polylines the ground is levelled along	Törött vonalak, amelyek mentén a talaj elsimul
 	Pose	Póz
 	Position	Pozíció
 	Power	Teljesítmény
 	Power-weighted NEE	Teljesítménnyel súlyozott NEE
 	Prefix	Előtag
+	Preview	Előnézet
 	Preview failed	Az előnézet sikertelen
 	Preview failed.	Az előnézet sikertelen.
 	Preview light	Előnézeti fény
@@ -1089,6 +1130,7 @@
 	Render frame	Képkocka renderelése
 	Replace	Csere
 	Replace manifest	Manifeszt cseréje
+	Replace the ground in this box, as one undo step	A talaj cseréje ebben a dobozban, egy visszavonási lépésként
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át, textúra formára vetítéséhez.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át; a Metszet törli a keverésen kívüli tömör cellákat.
@@ -1110,7 +1152,13 @@
 	Rings	Gyűrűk
 	Rings along the length, stripes around it, or random cells.	Gyűrűk a hossz mentén, csíkok körülötte vagy véletlen cellák.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	A Gyűrűk minden gyűrűt cikkekre vágnak, gyűrűről gyűrűre eltolva; a Voronoi minden cellának a gyűrűkben elrendezett magok közül a legközelebbit adja, kerekebb, szabálytalan lemezekhez.
+	Road	Út
+	Road width	Útszélesség
+	Road width in cells	Útszélesség cellákban
+	Roads	Utak
+	Rock	Szikla
 	Roll	Bólintás
+	Rolling hills, or an island that falls to the floor at the edge	Lankás dombok, vagy sziget, amely a szélén a padlóig ereszkedik
 	Root	Gyökér
 	Rotate 90°	Forgatás 90°-kal
 	Rotation	Forgatás
@@ -1141,6 +1189,7 @@
 	Samples	Minták
 	Samples every pixel takes before it may stop	Minták, amelyeket minden pixel vesz, mielőtt leállhat
 	Sampling seed: the same seed gives the same noise, frame after frame	Mintavételi mag: azonos mag azonos zajt ad, képkockáról képkockára
+	Sand	Homok
 	Sapwood	Szíjács
 	Save	Mentés
 	Save As…	Mentés másként…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Lépték a tengelyen keresztben az origónál.
 	Scale at the end of the length.	Lépték a hossz végén.
 	Scatter	Szórás
+	Scatter copies	Másolatok szórása
 	Scatter over object	Szórás az objektumra
 	Scatter over selection	Szórás a kijelölésre
 	Scene	Jelenet
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	A véletlen minta magja.
 	Select a bone to pose it.	Válasszon csontot a pózoláshoz.
 	Select connected cells.	Összefüggő cellák kijelölése.
+	Select every instance of this template	A sablon összes példányának kijelölése
+	Select instances	Példányok kijelölése
 	Select the object and pick the voxels this is about	Az objektum kijelölése és az érintett voxelek kiválasztása
 	Select the preview to rotate	Válassza ki a forgatandó előnézetet
 	Select voxels by color	Voxelek kijelölése szín szerint
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	A legrövidebb és leghosszabb tégla, cellákban
 	Show	Megjelenítés
 	Show All	Összes megjelenítése
+	Show a template slot as another slot in this instance only	A sablon egy helyét csak ebben a példányban más helyként mutatja
+	Show the planned copies as boxes before placing them	A tervezett másolatok megjelenítése dobozként elhelyezés előtt
 	Show the tree	Fa megjelenítése
 	Shuffles the order rays are visited in; the same seed gives the same result.	Megkeveri a sugarak bejárási sorrendjét; azonos mag azonos eredményt ad.
 	Side	Oldal
@@ -1268,6 +1322,7 @@
 	Smooth selection	Kijelölés simítása
 	Smooth weight	Simasági súly
 	Snap	Tapadás
+	Snap to grid	Rácshoz illesztés
 	Snapshot check	Pillanatkép-ellenőrzés
 	Soft	Lágy
 	Solid	Tömör
@@ -1291,6 +1346,7 @@
 	Start	Kezdet
 	Starter	Kezdő
 	Statistics	Statisztika
+	Steep tops and sides	Meredek csúcsok és oldalak
 	Step	Lépés
 	Steps	Lépések
 	Stochastic Sampling GI	Sztochasztikus mintavételezésű GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Koppintás: ki, Gyors, Magas (az Open Image Denoise minősége); a Gyors nagyjából fele annyi ideig tart
 	Taper	Szűkítés
 	Target	Cél
+	Template	Sablon
 	Temporal smooth	Időbeli simítás
+	Terrain	Terep
 	Texture	Textúra
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textúra: az alapszín-textúra szorozva a tényezőjével és a csúcsszínekkel, a felület legközelebbi pontjában. Csúcs: csak csúcsszínek.
 	That name is taken. Choose another name.	Ez a név foglalt. Válasszon másik nevet.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	A napkorong félszöge fokban; 0 éles árnyék.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	A tűrés: egyetlen doboz sem tartalmaz ilyen széles üres blokkot egyik tengelyen sem, így a legalább ilyen széles raktér, nyílás vagy lyuk nyitva marad. Nagyobb érték kevesebb dobozt és több kitöltött üres térfogatot jelent; 1 semmit sem tölt ki.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	A deszkák felső rétege. Ki: a kijelölés vagy az objektum dobozának teteje.
+	The top of the ground	A talaj teteje
+	The top of the roads	Az utak teteje
+	The top of the shore	A part teteje
 	The view changed. A new frame starts once it holds still.	A nézet megváltozott. Új képkocka indul, amint megáll.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	A nézet téglalapja a koncepcióban, pixelben: x y szélesség magasság. Üresen az egész kép.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	A nézet téglalapja a képen, pixelben: x y szélesség magasság. Üresen az egész kép.
+	The water cells	A vízcellák
 	The way the boards run.	A deszkák futásiránya.
 	The way the cells curl, across the axis.	Az irány, amerre a cellák görbülnek, a tengelyen keresztben.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	A rostirány: a fa közepén átmenő tengely, vagy az azt létrehozó cső vagy söprés pontjai, így a lemezek követik a hajlatát.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Csővastagság a sugár hányadaként
 	Turn	Fordulat
 	Turn 90°	Forgatás 90°-kal
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Z körüli forgatás határai fokban; a benne lévő bármely 90 többszöröse sorsolható
 	Turn bricks toward the surface	Téglák fordítása a felület felé
 	Turns	Fordulatok
 	Turns along the axis	Fordulatok a tengely mentén
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Írjon be #rrggbb vagy #rrggbbaa értéket, és nyomja meg a Return billentyűt: MCP set_palette color az aktív helyen.
 	U	U
 	Undo	Visszavonás
+	Ungroup	Csoport bontása
+	Unparent	Szülő eltávolítása
 	Untitled	Névtelen
 	Up	Fel
 	Up from the path.	Felfelé az útvonaltól.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objektum
 	Wait for the sheet to finish	Várja meg, amíg a lap elkészül
 	Wall	Fal
+	Water	Víz
+	Water level	Vízszint
 	Weather	Mállás
 	Weather object	Objektum mállasztása
 	Weather selection	Kijelölés mállasztása
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	A Faragás nézetekből mely nézetei (sorrendjük szerint) szavaznak a színekre; az itt kikapcsolt nézet továbbra is formálja az objektumot.
 	Whole multiplier of the emission	A kibocsátás teljes szorzója
 	Whole object	Teljes objektum
+	Whole-number scale bounds, min and max	Egész méretarány határai, min. és max.
 	Width	Szélesség
 	Width across the surface in cells; 1 is a one-cell line.	Szélesség a felületen keresztben, cellákban; 1 egycellás vonal.
 	Width in cells and depth into the solid.	Szélesség cellákban és mélység a tömör testbe.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} különálló rész ({2} önálló részlet, {3} kósza csoport), voxelek a legnagyobbon kívül: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxelnek nincs tükörpárja a(z) {2} mentén, {3} tükrözött pár színe eltér.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-húzás mozgatja. A beillesztés a mutató alatti lapra kerül.
-	Linked instance	Csatolt példány
-	Copies that share these voxels: editing one changes them all.	Közös voxelű másolatok: az egyik szerkesztése mindet módosítja.
-	Template	Sablon
-	Instances: {0}	Példányok: {0}
-	Show a template slot as another slot in this instance only	A sablon egy helyét csak ebben a példányban más helyként mutatja
-	Place linked copy	Csatolt másolat
-	Add a linked copy beside this object; the first one makes it a template	Csatolt másolat az objektum mellé; az első sablonná teszi
-	Select instances	Példányok kijelölése
-	Select every instance of this template	A sablon összes példányának kijelölése
-	Make independent	Önállóvá tétel
-	Keep these voxels and stop following the template	Ezek a voxelek maradnak, és nem követi tovább a sablont
-	Hierarchy	Hierarchia
-	Objects below this one move, turn, and snap with it.	Az alatta lévő objektumok vele együtt mozognak, fordulnak és illeszkednek.
-	Children: {0}	Gyermekek: {0}
-	Group selection	Kijelölés csoportosítása
-	Group the selected objects under a new empty object	A kijelölt objektumok csoportosítása egy új üres objektum alá
-	Ungroup	Csoport bontása
-	Give the children to this object's parent and remove it when empty	A gyermekek átadása az objektum szülőjének, és az objektum törlése, ha üres
-	Grid	Rács
-	Snap to grid	Rácshoz illesztés
-	Move this object and everything below it so its lowest corner lands on the grid	Az objektum és minden alatta lévő mozgatása, hogy a legalsó sarka a rácsra essen
-	Meet	Összeillesztés
-	Move this object so its connector meets the connector of another object	Az objektum mozgatása, hogy a csatlakozója találkozzon egy másik objektum csatlakozójával

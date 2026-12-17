@@ -81,9 +81,10 @@ impl SceneChunks {
     pub(crate) fn sync(&mut self, session: &Session) -> (f64, usize, usize) {
         let started = std::time::Instant::now();
         let mut rebuilt = 0;
+        let mut shaped = ShapedMeshes::default();
         for index in 0..session.objects.len() {
             let object = &session.objects[index];
-            let (buckets, hashes) = self.index.update(session, index);
+            let (buckets, hashes, shapes) = self.index.update_shapes(session, index);
             let base = motion_base(session, index);
             for key in self.kept.dirty(index, hashes) {
                 rebuilt += 1;
@@ -91,13 +92,15 @@ impl SceneChunks {
                     self.kept.remove(index, key);
                     continue;
                 };
-                let built = mesh::mesh_listed(
-                    &object.cells,
-                    listed,
-                    base,
-                    |slot| session.color(slot),
-                    |slot| session.motion_uv(slot),
-                );
+                let built = shaped.get(key, shapes.get(&key).copied(), || {
+                    mesh::mesh_listed(
+                        &object.cells,
+                        listed,
+                        base,
+                        |slot| session.color(slot),
+                        |slot| session.motion_uv(slot),
+                    )
+                });
                 let quads = built.indices.len() / 6;
                 self.kept
                     .put(index, key, hash, (quads > 0).then_some(quads));
@@ -326,4 +329,77 @@ fn the_first_edit_after_opening_rebuilds_only_its_chunks() {
     fresh.sync(&session);
     assert_eq!(kept.quads(), fresh.quads());
     drop(opened);
+}
+
+/// Two objects with the same cells in different places share each chunk's
+/// shape hash, so one sync meshes it once; a recoloured copy does not.
+#[test]
+fn copies_in_different_places_share_chunk_shapes() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let cells: HashMap<_, _> = (0..40).map(|i| ((i % 5, i / 5 % 4, i / 20), 1u8)).collect();
+    session.objects[0].cells = cells.clone().into();
+    let second = session
+        .add_object(Some("Copy"), [30, -7, 2], None, false)
+        .unwrap();
+    session.objects[second].cells = cells.clone().into();
+    let third = session
+        .add_object(Some("Recoloured"), [60, 0, 0], None, false)
+        .unwrap();
+    session.objects[third].cells = cells
+        .keys()
+        .map(|&c| (c, 2u8))
+        .collect::<HashMap<_, _>>()
+        .into();
+    let mut index = ChunkIndex::default();
+    let shapes = |index: &mut ChunkIndex, i| index.update_shapes(&session, i).2.clone();
+    let (a, b, c) = (
+        shapes(&mut index, 0),
+        shapes(&mut index, second),
+        shapes(&mut index, third),
+    );
+    assert_eq!(a, b);
+    assert_ne!(a, c);
+    let hashes = |index: &mut ChunkIndex, i| index.update(&session, i).1.clone();
+    assert_ne!(hashes(&mut index, 0), hashes(&mut index, second));
+
+    // The shared mesh, placed, is what meshing the copy itself gives.
+    let mut shaped = ShapedMeshes::default();
+    let mut builds = 0;
+    let mut placed = Vec::new();
+    for i in [0, second] {
+        let (buckets, _, shapes) = index.update_shapes(&session, i);
+        for (key, listed) in buckets {
+            let mut built = shaped.get(*key, shapes.get(key).copied(), || {
+                builds += 1;
+                mesh::mesh_listed(
+                    &session.objects[i].cells,
+                    listed,
+                    0,
+                    |slot| session.color(slot),
+                    |slot| session.motion_uv(slot),
+                )
+            });
+            mesh::translate_mesh(&mut built, session.objects[i].translation);
+            placed.push(built);
+        }
+    }
+    assert_eq!(builds, placed.len() / 2);
+    let (_, _, _) = index.update_shapes(&session, second);
+    let mut direct = mesh::mesh_listed(
+        &session.objects[second].cells,
+        &index
+            .update(&session, second)
+            .0
+            .values()
+            .next()
+            .unwrap()
+            .clone(),
+        0,
+        |slot| session.color(slot),
+        |slot| session.motion_uv(slot),
+    );
+    mesh::translate_mesh(&mut direct, session.objects[second].translation);
+    let positions = |m: &Mesh| m.verts.iter().map(|v| v.pos).collect::<Vec<_>>();
+    assert_eq!(positions(placed.last().unwrap()), positions(&direct));
 }

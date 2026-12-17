@@ -55,6 +55,12 @@ impl Session {
                 if self.render_mode != RenderMode::Edit {
                     self.grab = Grab::None;
                     self.status = self.blocked_reason();
+                } else if self.instance_scatter.brush {
+                    self.grab = if self.brush_press(world_ray) {
+                        Grab::ObjectBrush
+                    } else {
+                        Grab::None
+                    };
                 } else {
                     match self.begin_object_move(world_ray, drag.shift) {
                         ObjectPress::Drag => self.grab = Grab::Object,
@@ -104,7 +110,13 @@ impl Session {
             Grab::Move if primary_down => self.drag_move(ray),
             Grab::Object if primary_down => self.drag_object(world_ray),
             Grab::Strand if primary_down => self.strand_drag(world_ray),
+            Grab::ObjectBrush if primary_down => self.brush_drag(world_ray),
             _ => {}
+        }
+        if primary_released && self.grab == Grab::ObjectBrush {
+            self.brush_drag(world_ray);
+            self.brush_release();
+            self.grab = Grab::None;
         }
 
         if primary_released && self.grab == Grab::Paint {
@@ -221,6 +233,9 @@ impl Session {
             }
             self.stroke = None;
             self.sculpt_stroke = None;
+        }
+        if self.grab == Grab::ObjectBrush {
+            self.brush_cancel();
         }
         self.grab = Grab::None;
     }

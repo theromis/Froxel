@@ -164,6 +164,11 @@ pub(super) const BINDINGS: &[Binding] = &[
     // instance_object([[x, y, z], ...]) places linked copies of the object
     // being written; instance_object([...], #{object, makeActive}).
     Binding::new("instance_object", "instance_object", &[List("positions")]),
+    // scatter_instances(#{count, min, max, spacing, scale, rotation, seed})
+    // scatters linked copies of the object being written; () uses the
+    // defaults.
+    Binding::new("scatter_instances", "scatter_instances", &[]).with_options_only(),
+    Binding::new("scatter_instances", "scatter_instances", &[]).without_options(),
     Binding::new("set_instance", "set_instance", &[]).with_options_only(),
     Binding::new("make_independent", "make_independent", &[]).with_options_only(),
     Binding::new("make_independent", "make_independent", &[]).without_options(),
@@ -299,8 +304,9 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
                     "split_parts" => check_object(&state, &args["object"], None)?,
                     // Without an object they act on the one being written,
                     // not on whichever is active when the run is replayed.
-                    "set_modifiers" | "clear_modifiers" | "instance_object" | "set_instance"
-                    | "make_independent" | "set_parent" | "ungroup" | "snap_object" => {
+                    "set_modifiers" | "clear_modifiers" | "instance_object"
+                    | "scatter_instances" | "set_instance" | "make_independent" | "set_parent"
+                    | "ungroup" | "snap_object" => {
                         let moves_own = name == "snap_object" && args.contains_key("connector");
                         if moves_own {
                             // A connector snap moves the connector's object.

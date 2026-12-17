@@ -78,6 +78,23 @@ fn parenting_keeps_the_world_and_refuses_cycles() {
 }
 
 #[test]
+fn the_object_tree_lists_children_under_their_parents() {
+    let mut doc = street();
+    let (house, door, lamp) = (0, index_of(&doc, "Door"), index_of(&doc, "Lamp"));
+    assert_eq!(doc.object_tree(), vec![(house, 0), (door, 0), (lamp, 0)]);
+    doc.set_parent(house, Some(lamp)).unwrap();
+    doc.set_parent(door, Some(house)).unwrap();
+    assert_eq!(doc.object_tree(), vec![(lamp, 0), (house, 1), (door, 2)]);
+    // A cycle a damaged file carries still lists every object once.
+    doc.objects[lamp].parent = Some("Door".into());
+    let tree = doc.object_tree();
+    assert_eq!(tree.len(), 3);
+    let mut listed: Vec<usize> = tree.iter().map(|(index, _)| *index).collect();
+    listed.sort();
+    assert_eq!(listed, vec![0, 1, 2]);
+}
+
+#[test]
 fn a_shared_name_cannot_be_a_parent() {
     let mut doc = street();
     doc.objects[2].name = "Door".into();

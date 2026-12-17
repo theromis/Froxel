@@ -534,6 +534,43 @@ list. Options:
 It returns `#{changed, pieces, skipped}`; `skipped` counts pieces that met a
 solid cell at the top of the box or would rest in an `exclude` box. Other objects do not stop a falling piece.
 
+
+### Terrain
+
+```rhai
+let report = terrain();
+let report = terrain(#{kind: "island", size: [96, 96], height: 20, waterLevel: 4,
+                      palette: 2, sand: 3, rock: 4, water: 5, road: 6,
+                      roads: [[[10, 48], [86, 48]]], seed: 7});
+```
+
+Builds ground in the object being written, MCP `terrain`: a heightfield of
+columns over the box whose floor is `origin` and whose columns are `size`.
+Cells already in the box are cleared first, so a rerun with other options
+reshapes the same ground. Options:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `kind` | `"hills"` | `"hills"` or `"island"` (falls to the floor at the edge). |
+| `origin` | `[0, 0, 0]` | The box's lowest corner, the floor. |
+| `size` | `[64, 64]` | Columns in x and y, each 1..=256. |
+| `height` | `16` | Highest ground above the floor, 1..=128. |
+| `feature` | `24` | Cells across one hill, 2..=512. |
+| `roughness` | `0.5` | How much finer detail adds, 0..=1. |
+| `seed` | `1` | A whole number of at least 0. |
+| `waterLevel` | `0` | Water fills empty cells up to this height (with `water`). |
+| `depth` | to the floor | Cells under each column's top, 1..=129. |
+| `palette` | `1` | The ground's top. |
+| `soil` | `palette` | Under the top. |
+| `sand` | none | The top of columns at most one cell above the water. |
+| `rock` | none | The top and sides of steep columns. |
+| `water` | none | Water cells; none are written without it. |
+| `road` | `palette` | The top of road columns. |
+| `roads` | none | Polylines of `[x, y]` points the ground is levelled along. |
+| `roadWidth` | `3` | Road width in cells, 1..=32. |
+
+It returns `#{changed, ground, water, roadColumns, peak}`.
+
 ### Sweep
 
 ```rhai
@@ -1497,7 +1534,11 @@ written at those world positions, MCP `instance_object` ([Scenes](scenes.md));
 `instance_object([...], #{object, makeActive})` places another object's.
 `set_instance(#{recolor: [#{from: 2, to: 7}]})` and
 `set_instance(#{templateName: "Oak"})` change an instance's overrides, and
-`make_independent()` or `make_independent(#{object})` unlinks one. The calls
+`make_independent()` or `make_independent(#{object})` unlinks one.
+`scatter_instances(#{count: 20, min: [0, 0, 0], max: [40, 40, 0], spacing: 5,
+scale: [1, 2], rotation: [0, 270], seed: 3})` scatters linked copies of the
+object being written, MCP `scatter_instances` (`scatter_instances()` uses
+the defaults: ten copies within 16 cells of the object's base). The calls
 run after the voxels are written, so the copies show this run's voxels; a
 rerun places another set, so guard it. `host_position()` returns the script host’s world position as `[x, y, z]` at the start of the run. `instance_count()` is the number of
 objects that shared the template of the object being written when the run

@@ -6,6 +6,7 @@ use serde_json::{json, Value};
 use super::edit::object_arg;
 use super::{opt_bool, opt_str};
 use crate::state::links::MAX_PLACEMENTS;
+use crate::state::scatter::ScatterSpec;
 use crate::state::Session;
 
 /// An object's link as the replies show it: the template, the pose, the
@@ -34,6 +35,7 @@ pub(crate) fn link_json(session: &Session, index: usize) -> Value {
             "voxels": link.template.cells.len(),
         },
         "turn": link.rot,
+        "scale": link.scale,
         "recolor": link
             .recolor
             .iter()
@@ -158,4 +160,89 @@ pub(super) fn list(session: &mut Session, _params: &Value) -> Result<Value, Stri
         })
         .collect();
     Ok(json!({ "templates": templates }))
+}
+
+/// MCP `scatter_instances`: seeded linked copies in a world box
+/// (`state/scatter.rs`). `previewOnly` replies with the placements and
+/// changes nothing.
+pub(super) fn scatter(session: &mut Session, params: &Value) -> Result<Value, String> {
+    let object = object_arg(session, params, "object")?.unwrap_or(session.selected);
+    if object >= session.objects.len() {
+        return Err(format!("object index {object} is out of range"));
+    }
+    let spec = scatter_spec(session, object, params)?;
+    let make_active = opt_bool(params, "makeActive")?.unwrap_or(false);
+    let preview = opt_bool(params, "previewOnly")?.unwrap_or(false);
+    let plan = session.scatter_plan(object, &spec)?;
+    let placements: Vec<Value> = plan
+        .iter()
+        .map(|p| {
+            json!({
+                "base": [p.base.0, p.base.1, p.base.2],
+                "rotation": p.turns * 90,
+                "scale": p.scale,
+            })
+        })
+        .collect();
+    let mut reply = if preview {
+        json!({"object": object, "name": session.objects[object].name})
+    } else {
+        let made = session.scatter_instances(object, &spec, make_active)?;
+        let mut reply = link_json(session, object);
+        reply["created"] = json!(made
+            .iter()
+            .map(|&i| json!({"object": i, "name": session.objects[i].name}))
+            .collect::<Vec<_>>());
+        reply
+    };
+    reply["requested"] = json!(spec.count);
+    reply["placed"] = json!(plan.len());
+    reply["seed"] = json!(spec.seed);
+    reply["placements"] = json!(placements);
+    Ok(reply)
+}
+
+/// The scatter arguments, with the box defaulting to 16 cells around the
+/// object's base in X and Y, at its base height.
+pub(crate) fn scatter_spec(
+    session: &Session,
+    object: usize,
+    params: &Value,
+) -> Result<ScatterSpec, String> {
+    let defaults = ScatterSpec::default();
+    let around = session.scatter_box(object);
+    let min = super::opt_ivec3(params, "min")?.map_or(around.0, |v| (v[0], v[1], v[2]));
+    let max = super::opt_ivec3(params, "max")?.map_or(around.1, |v| (v[0], v[1], v[2]));
+    let count = super::opt_i32_or(params, "count", defaults.count as i32)?;
+    if count < 1 || count as usize > MAX_PLACEMENTS {
+        return Err(format!("count is 1..={MAX_PLACEMENTS}"));
+    }
+    let pair = |key: &str, fallback: (i32, i32)| -> Result<(i32, i32), String> {
+        match params.get(key) {
+            None | Some(Value::Null) => Ok(fallback),
+            Some(found) => {
+                let items = found
+                    .as_array()
+                    .filter(|v| v.len() == 2)
+                    .and_then(|v| v.iter().map(super::as_i32).collect::<Option<Vec<_>>>())
+                    .ok_or_else(|| format!("{key} must be [min, max] whole numbers"))?;
+                Ok((items[0], items[1]))
+            }
+        }
+    };
+    let seed = match params.get("seed") {
+        None | Some(Value::Null) => defaults.seed,
+        Some(found) => found
+            .as_u64()
+            .ok_or("seed must be a whole number of at least 0")?,
+    };
+    Ok(ScatterSpec {
+        count: count as usize,
+        min,
+        max,
+        spacing: super::opt_f64(params, "spacing")?.unwrap_or(defaults.spacing),
+        scale: pair("scale", defaults.scale)?,
+        rotation: pair("rotation", defaults.rotation)?,
+        seed,
+    })
 }

@@ -1,6 +1,7 @@
 //! Greedy face merge and T-junction splits.
 
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
 
 use super::occlusion::Occlusion;
 use super::*;
@@ -870,72 +871,77 @@ pub(super) fn split_origin(quad: &GreedyQuad) -> [i32; 3] {
 /// plane or a different slot still cuts, or the seam cracks. Each cut adds
 /// vertices on the shared edge, so this repeats until a pass adds nothing.
 pub(super) fn split_junctions(quads: Vec<GreedyQuad>) -> Vec<GreedyQuad> {
+    // Pass by pass as before, but incremental: corners only ever join a line
+    // (a split quad's pieces keep its corners), so a quad whose four edge
+    // lines gained nothing in the last pass cannot split now and is not
+    // looked at again. Each pass reads the corners as they stood when it
+    // began, so the pieces, and their order, are the same as rebuilding
+    // every corner every pass.
     let limit = (quads.len() * 4).max(8);
-    let mut quads = quads;
+    // Every quad so far; a split one points at its pieces, in order.
+    let mut slab: Vec<GreedyQuad> = quads;
+    let roots = slab.len();
+    let mut children: Vec<Option<Vec<usize>>> = vec![None; roots];
+    let mut on_line: LineVertices = LineVertices::default();
+    // Leaf quads by the lines of their four edges.
+    let mut by_edge: EdgeQuads = EdgeQuads::default();
+    for (id, quad) in slab.iter().enumerate() {
+        add_corners(&mut on_line, quad, None);
+        add_edges(&mut by_edge, quad, id);
+    }
+    for corners in on_line.values_mut() {
+        corners.sort_unstable_by_key(|(along, _, _)| *along);
+    }
+    let mut dirty: Vec<usize> = (0..roots).collect();
     for _ in 0..limit {
-        // Corners by the line they sit on: (plane axis, plane coordinate,
-        // line axis, line coordinate) to the coordinate along the line,
-        // sorted. A quad then looks up only its own four edges, instead of
-        // every corner on its plane.
-        type LineVertices = HashMap<(usize, i32, usize, i32), Vec<(i32, usize, u8)>>;
-        let mut on_line: LineVertices = HashMap::new();
-        for quad in &quads {
-            for corner in quad_corners(quad.face, quad.cell, quad.w, quad.h) {
-                for plane in 0..3 {
-                    for line in 0..3 {
-                        if line == plane {
-                            continue;
-                        }
-                        let along = 3 - plane - line;
-                        on_line
-                            .entry((plane, corner[plane], line, corner[line]))
-                            .or_default()
-                            .push((corner[along], quad.face, quad.slot));
-                    }
-                }
-            }
-        }
-        for corners in on_line.values_mut() {
-            corners.sort_unstable_by_key(|(along, _, _)| *along);
-        }
-        // The positions strictly inside `lo..hi` along the line `key` where
-        // a corner of another face or slot than `quad` lands.
-        let inside = |key, lo: i32, hi: i32, quad: &GreedyQuad, out: &mut Vec<i32>| {
-            let Some(corners) = on_line.get(&key) else {
-                return;
-            };
-            let start = corners.partition_point(|(along, _, _)| *along <= lo);
-            for (along, face, slot) in &corners[start..] {
-                if *along >= hi {
-                    break;
-                }
-                if *face == quad.face && *slot == quad.slot {
-                    continue;
-                }
-                out.push(*along - lo);
-            }
-        };
-        let mut next = Vec::with_capacity(quads.len());
-        let mut grew = false;
-        for quad in &quads {
+        // This pass's cuts, read against the corners as they stand now.
+        let mut cuts: Vec<(usize, Vec<i32>, Vec<i32>)> = Vec::new();
+        for &id in &dirty {
+            let quad = &slab[id];
             let (normal, u_axis, v_axis) = face_axes(quad.face);
             let origin = split_origin(quad);
             let mut u_splits = vec![0, quad.w];
             let mut v_splits = vec![0, quad.h];
             let (n, u0, v0) = (origin[normal], origin[u_axis], origin[v_axis]);
             for v in [v0, v0 + quad.h] {
-                inside((normal, n, v_axis, v), u0, u0 + quad.w, quad, &mut u_splits);
+                corners_inside(
+                    &on_line,
+                    (normal, n, v_axis, v),
+                    u0,
+                    u0 + quad.w,
+                    quad,
+                    &mut u_splits,
+                );
             }
             for u in [u0, u0 + quad.w] {
-                inside((normal, n, u_axis, u), v0, v0 + quad.h, quad, &mut v_splits);
+                corners_inside(
+                    &on_line,
+                    (normal, n, u_axis, u),
+                    v0,
+                    v0 + quad.h,
+                    quad,
+                    &mut v_splits,
+                );
             }
             u_splits.sort_unstable();
             u_splits.dedup();
             v_splits.sort_unstable();
             v_splits.dedup();
             if u_splits.len() > 2 || v_splits.len() > 2 {
-                grew = true;
+                cuts.push((id, u_splits, v_splits));
             }
+        }
+        if cuts.is_empty() {
+            break;
+        }
+        let mut touched: LineSet = LineSet::default();
+        let mut next_dirty = Vec::new();
+        for (id, u_splits, v_splits) in cuts {
+            let quad = slab[id];
+            remove_edges(&mut by_edge, &quad, id);
+            let (normal, u_axis, v_axis) = face_axes(quad.face);
+            let origin = split_origin(&quad);
+            let mut pieces = Vec::new();
             for pair_v in v_splits.windows(2) {
                 for pair_u in u_splits.windows(2) {
                     let (u0, du) = (pair_u[0], pair_u[1] - pair_u[0]);
@@ -946,26 +952,171 @@ pub(super) fn split_junctions(quads: Vec<GreedyQuad>) -> Vec<GreedyQuad> {
                     let mut cell = origin;
                     cell[u_axis] += u0;
                     cell[v_axis] += v0;
-                    if quad.face % 2 == 0 {
+                    if quad.face.is_multiple_of(2) {
                         cell[normal] -= 1;
                     }
-                    next.push(GreedyQuad {
+                    let piece = GreedyQuad {
                         face: quad.face,
                         cell: (cell[0], cell[1], cell[2]),
                         w: du,
                         h: dv,
                         slot: quad.slot,
                         bone: quad.bone,
-                    });
+                    };
+                    let piece_id = slab.len();
+                    slab.push(piece);
+                    children.push(None);
+                    add_corners(&mut on_line, &piece, Some(&mut touched));
+                    add_edges(&mut by_edge, &piece, piece_id);
+                    pieces.push(piece_id);
+                    next_dirty.push(piece_id);
+                }
+            }
+            children[id] = Some(pieces);
+        }
+        // Keep every line that gained corners sorted, and look again at the
+        // leaves along it.
+        let mut seen = vec![false; slab.len()];
+        for &id in &next_dirty {
+            seen[id] = true;
+        }
+        for key in &touched {
+            if let Some(corners) = on_line.get_mut(key) {
+                corners.sort_unstable_by_key(|(along, _, _)| *along);
+            }
+            if let Some(ids) = by_edge.get(key) {
+                for &id in ids {
+                    if !seen[id] {
+                        seen[id] = true;
+                        next_dirty.push(id);
+                    }
                 }
             }
         }
-        quads = next;
-        if !grew {
-            break;
+        next_dirty.sort_unstable();
+        dirty = next_dirty;
+    }
+    // The leaves in order: each quad where it stood, a split one as its
+    // pieces.
+    let mut out = Vec::with_capacity(slab.len());
+    let mut stack: Vec<usize> = (0..roots).rev().collect();
+    while let Some(id) = stack.pop() {
+        match &children[id] {
+            None => out.push(slab[id]),
+            Some(pieces) => stack.extend(pieces.iter().rev()),
         }
     }
-    quads
+    out
+}
+
+/// A corner line: (plane axis, plane coordinate, line axis, line coordinate).
+type LineKey = (usize, i32, usize, i32);
+/// Corners by the line they sit on, to the coordinate along it, the face,
+/// and the slot; sorted along the line.
+type LineVertices = HashMap<LineKey, Vec<(i32, usize, u8)>, BuildHasherDefault<LineHasher>>;
+type EdgeQuads = HashMap<LineKey, Vec<usize>, BuildHasherDefault<LineHasher>>;
+type LineSet = std::collections::HashSet<LineKey, BuildHasherDefault<LineHasher>>;
+
+/// Multiply-and-rotate over a line key: the default hash was most of a
+/// large scene's export. The maps' order is never seen.
+#[derive(Default)]
+struct LineHasher(u64);
+
+impl Hasher for LineHasher {
+    fn write(&mut self, bytes: &[u8]) {
+        for &byte in bytes {
+            self.write_u64(u64::from(byte));
+        }
+    }
+
+    fn write_u64(&mut self, value: u64) {
+        self.0 = (self.0.rotate_left(5) ^ value).wrapping_mul(0x517c_c1b7_2722_0a95);
+    }
+
+    fn write_usize(&mut self, value: usize) {
+        self.write_u64(value as u64);
+    }
+
+    fn write_i32(&mut self, value: i32) {
+        self.write_u64(u64::from(value as u32));
+    }
+
+    fn finish(&self) -> u64 {
+        self.0
+    }
+}
+
+fn add_corners(on_line: &mut LineVertices, quad: &GreedyQuad, mut touched: Option<&mut LineSet>) {
+    for corner in quad_corners(quad.face, quad.cell, quad.w, quad.h) {
+        for plane in 0..3 {
+            for line in 0..3 {
+                if line == plane {
+                    continue;
+                }
+                let along = 3 - plane - line;
+                let key = (plane, corner[plane], line, corner[line]);
+                on_line
+                    .entry(key)
+                    .or_default()
+                    .push((corner[along], quad.face, quad.slot));
+                if let Some(touched) = touched.as_deref_mut() {
+                    touched.insert(key);
+                }
+            }
+        }
+    }
+}
+
+/// The lines of a quad's four edges, as `corners_inside` looks them up.
+fn edge_keys(quad: &GreedyQuad) -> [LineKey; 4] {
+    let (normal, u_axis, v_axis) = face_axes(quad.face);
+    let origin = split_origin(quad);
+    let (n, u0, v0) = (origin[normal], origin[u_axis], origin[v_axis]);
+    [
+        (normal, n, v_axis, v0),
+        (normal, n, v_axis, v0 + quad.h),
+        (normal, n, u_axis, u0),
+        (normal, n, u_axis, u0 + quad.w),
+    ]
+}
+
+fn add_edges(by_edge: &mut EdgeQuads, quad: &GreedyQuad, id: usize) {
+    for key in edge_keys(quad) {
+        by_edge.entry(key).or_default().push(id);
+    }
+}
+
+fn remove_edges(by_edge: &mut EdgeQuads, quad: &GreedyQuad, id: usize) {
+    for key in edge_keys(quad) {
+        if let Some(ids) = by_edge.get_mut(&key) {
+            ids.retain(|&other| other != id);
+        }
+    }
+}
+
+/// The positions strictly inside `lo..hi` along the line `key` where a
+/// corner of another face or slot than `quad` lands.
+fn corners_inside(
+    on_line: &LineVertices,
+    key: LineKey,
+    lo: i32,
+    hi: i32,
+    quad: &GreedyQuad,
+    out: &mut Vec<i32>,
+) {
+    let Some(corners) = on_line.get(&key) else {
+        return;
+    };
+    let start = corners.partition_point(|(along, _, _)| *along <= lo);
+    for (along, face, slot) in &corners[start..] {
+        if *along >= hi {
+            break;
+        }
+        if *face == quad.face && *slot == quad.slot {
+            continue;
+        }
+        out.push(*along - lo);
+    }
 }
 
 /// Split T-junctions inside one bone. A single bone keeps the input order

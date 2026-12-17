@@ -78,6 +78,13 @@ so runs on another commit or machine compare directly:
 - **objects**: 512 objects of 8³ cells on a grid.
 - **stroke**: a 256 × 256 floor, then one 2,000-stamp stroke of a radius-8
   round 3D brush along a rising helix, as one undo step.
+- **level**: a 128 × 128 island (MCP `terrain`, with water, sand, rock, and a
+  road) and 1,000 linked trees (`scatter_instances`, four quarter turns).
+  It also reports the forest edit: one voxel on the tree carried to every
+  copy (`forestEditMs`) and the chunk sync after it (`forestSyncMs`).
+
+Every scene also reports the menu's glTF export (`exportMs`, greedy merge
+and palette texture), its size (`glbBytes`), and its triangles.
 
 Save and load are the `.vox` bytes in memory. Full mesh is the viewport's CPU
 chunk meshing of every object from nothing (no bevel, no GPU upload). Preview
@@ -313,6 +320,45 @@ the mode a run landed in, the phone's CPU clock rather than the build. The
 Mac's sub-millisecond frames are about twice the 0.27 ms of the earlier
 table in both builds, from other load on the machine that day; compare
 rows within this table only.
+
+### Scenes and export, 2026-12-16
+
+Apple M4 under other builds' load, the optimized test profile, one run each
+(`FROXEL_BENCH_SCENE=<scene>`), times in milliseconds. Export before is the
+same build without the two export changes below.
+
+| Scene | Cells | Objects | Save | Load | Full mesh | Export before | Export | Triangles | glb MiB | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| level | 147,854 | 1,001 | 6.07 | 17.2 | 93.6 | 3,285 | 296 | 111,910 | 4.9 | 163 |
+| objects | 262,144 | 512 | 4.96 | 22.8 | 37.8 | 634 | 273 | 393,216 | 23.9 | 379 |
+| dense | 2,097,152 | 1 | 99.6 | 213 | 494 | 1,642 | 783 | 768 | 0.04 | 496 |
+| sparse | 250,000 | 1 | 10.2 | 24.0 | 105 | — | 3,781 | 2,890,596 | 208.8 | 2,178 |
+| stroke | 65,536 | 1 | 2.29 | 5.84 | 13.8 | — | 47.0 | 12 | 0.002 | 139 |
+
+The level's forest edit took 0.09 ms and its chunk sync 77.5 ms (the 1,000
+trees' chunks rebuilt). Two changes made the export faster with the same
+file: `split_junctions` (`export/quads.rs`) no longer rebuilds every
+corner of the scene on every pass, only looks again at the pieces of a
+split and the quads whose edge lines gained corners, and hashes its line
+keys with a multiply-and-rotate hash; and `export_with` counts the rigid
+file's triangles instead of building the mesh a second time. The junction
+split stays checked against the plane-scan reference
+(`indexed_junction_split_matches_the_plane_scan`). Sparse, a worst case of
+isolated cells, still writes a 209 MiB file at a 2.2 GiB peak.
+
+The level's 78 ms chunk sync after a forest edit was the chunk index, not
+meshing: each tree's chunks read their face layer (1,536 places), and the
+incremental path its chunk (4,096 places), one map lookup per place. An
+object with fewer cells than that now filters its own cells instead (the
+chunk hash ignores order, and listed cells keep the z, y, x order). One sync
+also meshes a chunk shape once and moves copies of it, keyed by a shape hash
+that leaves out the placement (`ShapedMeshes`, `ChunkIndex::update_shapes`),
+so linked copies in one turn share the work. After both:
+
+| Scene | Full mesh before | Full mesh | Forest sync before | Forest sync |
+| --- | ---: | ---: | ---: | ---: |
+| level | 93.6 | 20.9 | 77.5 | 3.9 |
+| objects | 37.8 | 14.7 | — | — |
 
 ## Frame times on a device
 

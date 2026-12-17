@@ -64,6 +64,7 @@
 	Add Noise	Legg til Støy
 	Add Recolor	Legg til Omfarging
 	Add Smooth	Legg til Utjevning
+	Add a linked copy beside this object; the first one makes it a template	Legg til en koblet kopi ved siden av objektet; den første gjør det til en mal
 	Add an ellipsoid over the selection's box, in the active slot.	Legg til en ellipsoide over utvalgets boks, i den aktive plassen.
 	Add at selection	Legg til ved utvalg
 	Add bone	Legg til bein
@@ -102,6 +103,7 @@
 	Angle	Vinkel
 	Another seed flips other teeth.	Et annet frø snur andre tenner.
 	Another seed gives every face another step	Et annet frø gir hver side et annet trinn
+	Another seed gives other hills	Et annet frø gir andre åser
 	Another seed lays the bricks out anew	Et annet frø legger mursteinene ut på nytt
 	Any	Hvilken som helst
 	Aperture	Blender
@@ -188,6 +190,7 @@
 	Brush	Pensel
 	Brush size in cells	Penselstørrelse i celler
 	Build collision	Bygg kollisjon
+	Build terrain	Bygg terreng
 	Building the sheet…	Bygger arket…
 	Bump size in cells	Ujevnhetsstørrelse i celler
 	Bump size in cells.	Ujevnhetsstørrelse i celler.
@@ -214,6 +217,7 @@
 	Cells / px	Celler / px
 	Cells a plate's slot reaches in along the normal.	Celler en plates plass når inn langs normalen.
 	Cells across along the surface; the height follows the picture.	Celler på tvers langs overflaten; høyden følger bildet.
+	Cells across one hill	Celler per ås
 	Cells along the longest axis, at most 256.	Celler langs den lengste aksen, høyst 256.
 	Cells around the point scaled as one rigid piece.	Celler rundt punktet skalert som ett stivt stykke.
 	Cells from one copy to the next	Celler fra én kopi til neste
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Sjekk alle objekter for tom, skjult eller frakoblet geometri. Velg et funn for å velge vokslene.
 	Check scene	Sjekk scene
 	Checking…	Sjekker…
+	Children: {0}	Barn: {0}
 	Chip	Flis
 	Chip size	Flisstørrelse
 	Choose a folder of VOX files or a generated library containing library.json	Velg en mappe med VOX-filer eller et generert bibliotek med library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Søyletoppområde i forhold til kronen: negativ slutter før den, positiv stiger over den.
 	Column width range along the face, in cells.	Søylebreddeområde langs siden, i celler.
 	Columns	Søyler
+	Columns along x and y	Kolonner langs x og y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Søyler: loddrette søyler med tilfeldig bredde og liggefuger. Skift: blokker i løpende forband. Sprekker: et uregelmessig sprekknett.
 	Compare	Sammenlign
 	Compare silhouette	Sammenlign silhuett
@@ -304,6 +310,7 @@
 	Connector	Kobling
 	Constant	Konstant
 	Copies in all, the input first	Antall kopier i alt, inndata først
+	Copies that share these voxels: editing one changes them all.	Kopier som deler disse vokslene: redigerer du én, endres alle.
 	Copy	Kopier
 	Copy color	Kopier farge
 	Copy the Sweep panel's points and curve.	Kopier Sveip-panelets punkter og kurve.
@@ -410,7 +417,9 @@
 	Drag a box.	Dra en boks.
 	Drag a rectangle.	Dra et rektangel.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Dra i tomt rom for å velge. X Y Z roterer utvalget. Shift speilvender.
+	Drag onto another object to make it the parent; drop below the list to unparent	Dra over på et annet objekt for å gjøre det til forelder; slipp under listen for å fjerne forelderen
 	Drapes	Draperinger
+	Draw a new seed	Nytt seed
 	Draw a new seed within the script's range	Trekk et nytt frø innenfor skriptets område
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Tegn kollisjonsbokser, punkter og koblinger med navn over Lagre forhåndsvisning og kontaktarkene; det modellen skjuler tones ned og stiples (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Tegn cellene og trådene avfaset slik Eksport-delens Avfasing skriver dem
@@ -469,6 +478,7 @@
 	Falloff	Avtagning
 	Fast	Rask
 	Favorites	Favoritter
+	Feature	Trekk
 	Features	Trekk
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Trekk: hvert lite område som skiller seg ut fra omgivelsene (øyne, pupiller, tenner, nesebor, flekker) beholder minst én celle. Tynn: en celle på midtlinjen til en del tynnere enn en celle (en finne, et bein) forblir farget. Fjern prikker: pass med et majoritetsfilter over ensomme celler.
 	Fewest cells between two cushions.	Færrest celler mellom to puter.
@@ -535,6 +545,7 @@
 	Geodesic	Geodetisk
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisk: hver celle går til frøet nærmest gjennom det faste, så en kjeve ikke tar kinnet over munnen. Av: rettlinjet avstand.
 	Geometry	Geometri
+	Give the children to this object's parent and remove it when empty	Gi barna til dette objektets forelder og fjern det når det er tomt
 	Give the length	Angi lengden
 	Give the origin	Angi origo
 	Give the strand the active palette slot	Gi tråden den aktive palettplassen
@@ -546,8 +557,13 @@
 	Gradient	Gradient
 	Grant Folder Access…	Gi mappetilgang…
 	Greedy-merge coplanar faces of one palette slot.	Slå sammen koplanære sider i samme palettplass.
+	Grid	Rutenett
 	Groove	Rille
 	Groove between bricks, in cells	Rille mellom mursteiner, i celler
+	Ground	Grunn
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Grunn til et nivå i dette objektet: åser eller en øy, vann, strand, fjell og veier.
+	Group selection	Grupper utvalget
+	Group the selected objects under a new empty object	Grupper de valgte objektene under et nytt tomt objekt
 	Grow	Gro
 	Grow algae on object	Gro alger på objekt
 	Grow algae on selection	Gro alger på utvalg
@@ -559,9 +575,11 @@
 	Growth	Vekst
 	Guard	Vern
 	Half cells	Halve celler
+	Half the side of the square around this object's base the copies stand in	Halve siden av kvadratet rundt objektets base som kopiene står i
 	Hang vines from object	Heng slyngplanter fra objekt
 	Hang vines from selection	Heng slyngplanter fra utvalg
 	Height	Høyde
+	Height above the floor the water fills to	Høyde over gulvet som vannet når opp til
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Høyden søyletoppene spres rundt. Av: boksens høyeste faste celle.
 	Helix	Spiral
 	Hidden objects	Skjulte objekter
@@ -570,7 +588,10 @@
 	Hide Others	Skjul andre
 	Hide overlay	Skjul overlegg
 	Hide the tree	Skjul treet
+	Hierarchy	Hierarki
 	High	Høy
+	Highest ground above the floor	Høyeste grunn over gulvet
+	Hills	Åser
 	Hole size	Hullstørrelse
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Hult: {0} lukkede hulrom med {1} celler, trolig tilsiktet.
 	Horizon	Horisont
@@ -597,6 +618,7 @@
 	How many pieces fall.	Hvor mange biter som faller.
 	How metallic the surface is	Hvor metallisk overflaten er
 	How much a fully blocked texel darkens, 0..1.	Hvor mye en helt blokkert teksel mørkner, 0..1.
+	How much finer detail adds to the hills	Hvor mye finere detalj åsene får
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Hvor mye større langs x, y og z, 0.25..4: 1.5 1.5 1.5 øker delen med halvparten; under 1 krymper den.
 	How much more often and longer splinters are near the rim.	Hvor mye oftere og lengre fliser er nær kanten.
 	How much the top narrows to a crown	Hvor mye toppen smalner til en krone
@@ -613,6 +635,7 @@
 	Import Mesh…	Importer mesh…
 	Import into a new object, or into the active one.	Importer til et nytt objekt, eller til det aktive.
 	Import mesh	Importer mesh
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	I objektmodus dra i visningen for å male lenkede kopier langs strøket med Avstand mellom; de plasseres som ett angresteg når strøket slutter
 	Include hidden objects.	Ta med skjulte objekter.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inkluderende bokser x0 y0 z0 x1 y1 z1, én per linje, i det aktive objektets lokale celler eller, med Verden, i verdensceller. En celle inne i noen av dem tas. Tom tar bare etter plass.
 	Index of refraction	Brytningsindeks
@@ -622,6 +645,7 @@
 	Insert voxels	Sett inn voksler
 	Inset	Innfelling
 	Inspector	Inspektør
+	Instances: {0}	Forekomster: {0}
 	Intensity	Intensitet
 	Intersect	Snitt
 	Into	Inn i
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverter tar alle celler boksene og plassene ikke velger. Kopier lar cellene også bli i det aktive objektet.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mangler {1}%   overskudd {2}%
+	Island	Øy
 	Isolate	Isoler
 	JSON	JSON
 	Jitter	Variasjon
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Behold de gjeldende vokslene som kilde og legg modifikatorer over dem
 	Keep the scale, or scale to these cells on the longest axis or up.	Behold skalaen, eller skaler til så mange celler på den lengste aksen eller opp.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Behold vokslene du ser, med håndendringer, og forkast stabelen: modifikatorene kan ikke lenger endres. Angre henter stabelen tilbake
+	Keep these voxels and stop following the template	Behold disse vokslene og slutt å følge malen
 	Keep thin	Behold tynne
 	Keep this variation with its script and values as a template in My models	Behold denne variasjonen med skript og verdier som mal i Mine modeller
 	Key	Nøkkel
@@ -672,6 +698,7 @@
 	Leaf color	Bladfarge
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Bladplasser fra mørkest til lysest: skygge, mellom, lys, solbelyste tupper. Hver klase skyggelegges som ett stykke, lys topp og mørk underside. Tom er den aktive plassen.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Løvaktig omrisstøy på hver klase; 0 er en glatt ellipsoide.
+	Least distance between two copies' bases, counting the copies already standing	Minste avstand mellom to kopiers baser, medregnet dem som allerede står
 	Least weight a new live frame gets	Minste vekt et nytt levende bilde får
 	Leave out	Utelat
 	Leave the last key out: the first frame follows it	Utelat siste nøkkel: første bilde følger den
@@ -691,6 +718,8 @@
 	Linear	Lineær
 	Lines	Linjer
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Linjer: en tegnet linje tynnere enn en celle (en ring rundt et øye, en munn) beholder en linje av celler i sin farge i stedet for å tape alle cellenes stemmer til fyllet (MCP lines). Omriss: omrisset langs silhuetten beholdes også, som en kant av celler (MCP outline; av, pikslene stemmer bare der ingenting annet gjør). Slå sammen: strøkfarger nær den vanligste, som et omriss blandet inn i en skygge, blir én omrissfarge (MCP mergeLines). Fyll hull: hvite øyne og tenner på et hvitt ark, nøklet ut som bakgrunn, farges igjen i sin egen farge (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Lenkede kopier av dette objektet på tilfeldige steder rundt det, fra et seed.
+	Linked instance	Koblet forekomst
 	List	Liste
 	Loading…	Laster…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lober klasene grupperes i, delt av dypere riller; 0 er ingen.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Lag en manglende høyrevisning fra den venstre speilet (og omvendt), for et symmetrisk vesen.
 	Make active	Gjør aktiv
 	Make gradient	Lag gradient
+	Make independent	Gjør uavhengig
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Tilordne farger bare til disse palettindeksene, og la paletten være. Tom kvantiserer inn i paletten.
 	Markers	Markører
 	Markers on preview	Markører på forhåndsvisning
@@ -780,6 +810,7 @@
 	Max tilt	Maks helling
 	Measure	Mål
 	Measure sheet	Mål ark
+	Meet	Koble
 	Melt bumps and pits under the drag	Smelt ujevnheter og groper under dragningen
 	Merge	Slå sammen
 	Merge faces	Slå sammen sider
@@ -826,6 +857,8 @@
 	Motion strength	Bevegelsesstyrke
 	Move	Flytt
 	Move shifts the part by these whole cells.	Flytt forskyver delen med så mange hele celler.
+	Move this object and everything below it so its lowest corner lands on the grid	Flytt dette objektet og alt under det slik at det laveste hjørnet havner på rutenettet
+	Move this object so its connector meets the connector of another object	Flytt dette objektet slik at koblingen møter koblingen til et annet objekt
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Flytt dette pivotpunktet dit beinets del møter forelderens del (MCP set_bone joint), med Bein-listens festing
 	Moves	Trekk
 	Mutator	Mutator
@@ -872,6 +905,7 @@
 	Number of splinters.	Antall fliser.
 	Object	Objekt
 	Objects	Objekter
+	Objects below this one move, turn, and snap with it.	Objekter under dette flytter, dreier og festes sammen med det.
 	Occlusion	Okklusjon
 	Occlusion rays per cell face; more is smoother and slower.	Okklusjonsstråler per celleside; flere er jevnere og tregere.
 	Octaves	Oktaver
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	Én per linje, i rekkefølge: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Så valgfrie ord: sub (skjær den mykt) eller int (behold bare innsiden), k=N (denne formens utjevning), slot=N (fargen; den aktive plassen som standard), rot=x,y,z (grader). Et heltall er et cellesentrum.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	Én per linje: x y z, så valgfritt rx ry roll flatTop noise frequency. En utelatt verdi tar standardene nedenfor.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Ett punkt x y z per linje, i det aktive objektets lokale celler (eller verdensceller med Verden). De kan sveve over eller synke under overflaten: hver prøve festes til nærmeste overflatecelle.
+	One road per line: x y, x y, …	Én vei per linje: x y, x y, …
 	Only	Bare
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Bare celler i disse plassene får mønsteret, som 2. Tom er alle plasser.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Bare celler i disse plassene, som 3 4. Tom er alle plasser.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Palettplasser fargene kan ta, som 3 4 7. Tom er plassene objektet allerede har.
 	Palette slots the cut and the skin may touch; empty is every slot.	Palettplasser kuttet og huden kan berøre; tom er alle plasser.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Palettplasser visningsfargene havner i, nærmeste først, som 3 4 7. Tom lager en plass per visningsfarge.
+	Palette slots; 0 leaves one out.	Palettplasser; 0 utelater én.
 	Palettes	Paletter
 	Parallel projection in the viewport, the tracer, and saved images.	Parallellprojeksjon i visningsporten, sporeren og lagrede bilder.
 	Parametric	Parametrisk
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Piksler nær nøkkelfargen er bakgrunn.
 	Pixels with alpha below 128 are background.	Piksler med alfa under 128 er bakgrunn.
 	Place joints	Plasser ledd
+	Place linked copy	Koblet kopi
+	Place the planned copies, as one undo step	Plasser de planlagte kopiene som ett angresteg
 	Placement turn	Plasseringsvending
 	Plane	Plan
 	Planks	Planker
+	Planned: {0}	Planlagt: {0}
 	Plant	Plante
 	Plate length range in cells along the grain.	Platelengdeområde i celler langs fibrene.
 	Plate slots	Plateplasser
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Plasserte punkter: {0}
 	Polygon	Polygon
 	Polyline	Polylinje
+	Polylines the ground is levelled along	Polylinjer grunnen jevnes langs
 	Pose	Positur
 	Position	Posisjon
 	Power	Effekt
 	Power-weighted NEE	Effektvektet NEE
 	Prefix	Prefiks
+	Preview	Forhåndsvisning
 	Preview failed	Forhåndsvisning mislyktes
 	Preview failed.	Forhåndsvisning mislyktes.
 	Preview light	Forhåndsvis lys
@@ -1089,6 +1130,7 @@
 	Render frame	Render bilde
 	Replace	Erstatt
 	Replace manifest	Erstatt manifest
+	Replace the ground in this box, as one undo step	Erstatt grunnen i denne boksen, som ett angresteg
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Erstatt skriver alle celler; Tom legger bare til i tomme celler; Mal farger om faste celler, for å projisere en tekstur på en form.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Erstatt skriver alle celler; Tom legger bare til i tomme celler; Mal farger om faste celler.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Erstatt skriver alle celler; Tom legger bare til i tomme celler; Mal farger om faste celler; Snitt sletter de faste cellene utenfor blandingen.
@@ -1110,7 +1152,13 @@
 	Rings	Ringer
 	Rings along the length, stripes around it, or random cells.	Ringer langs lengden, striper rundt den, eller tilfeldige celler.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Ringer deler hver ring i sektorer, forskjøvet fra ring til ring; Voronoi gir hver celle det nærmeste av frø lagt ut i ringene, for rundere, uregelmessige plater.
+	Road	Vei
+	Road width	Veibredde
+	Road width in cells	Veibredde i celler
+	Roads	Veier
+	Rock	Fjell
 	Roll	Rull
+	Rolling hills, or an island that falls to the floor at the edge	Bølgende åser, eller en øy som faller til gulvet ved kanten
 	Root	Rot
 	Rotate 90°	Roter 90°
 	Rotation	Rotasjon
@@ -1141,6 +1189,7 @@
 	Samples	Prøver
 	Samples every pixel takes before it may stop	Prøver hver piksel tar før den kan stoppe
 	Sampling seed: the same seed gives the same noise, frame after frame	Samplingsfrø: samme frø gir samme støy, bilde etter bilde
+	Sand	Sand
 	Sapwood	Yteved
 	Save	Lagre
 	Save As…	Lagre som…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Skala på tvers av aksen ved origo.
 	Scale at the end of the length.	Skala ved slutten av lengden.
 	Scatter	Spre
+	Scatter copies	Spre kopier
 	Scatter over object	Spre over objekt
 	Scatter over selection	Spre over utvalg
 	Scene	Scene
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Frø for det tilfeldige mønsteret.
 	Select a bone to pose it.	Velg et bein for å posere det.
 	Select connected cells.	Velg sammenhengende celler.
+	Select every instance of this template	Velg alle forekomster av denne malen
+	Select instances	Velg forekomster
 	Select the object and pick the voxels this is about	Velg objektet og vokslene dette gjelder
 	Select the preview to rotate	Velg forhåndsvisningen som skal roteres
 	Select voxels by color	Velg voksler etter farge
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Korteste og lengste murstein, i celler
 	Show	Vis
 	Show All	Vis alle
+	Show a template slot as another slot in this instance only	Vis en plass i malen som en annen plass bare i denne forekomsten
+	Show the planned copies as boxes before placing them	Vis de planlagte kopiene som bokser før plassering
 	Show the tree	Vis treet
 	Shuffles the order rays are visited in; the same seed gives the same result.	Stokker rekkefølgen strålene besøkes i; samme frø gir samme resultat.
 	Side	Side
@@ -1268,6 +1322,7 @@
 	Smooth selection	Jevn ut utvalg
 	Smooth weight	Glatthetsvekt
 	Snap	Fest
+	Snap to grid	Fest til rutenett
 	Snapshot check	Øyeblikksbilde-sjekk
 	Soft	Myk
 	Solid	Massiv
@@ -1291,6 +1346,7 @@
 	Start	Start
 	Starter	Startmal
 	Statistics	Statistikk
+	Steep tops and sides	Bratte topper og sider
 	Step	Trinn
 	Steps	Trinn
 	Stochastic Sampling GI	Stokastisk sampling-GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Trykk: av, Rask, Høy (Open Image Denoises kvalitet); Rask tar omtrent halve tiden
 	Taper	Avsmalning
 	Target	Mål
+	Template	Mal
 	Temporal smooth	Temporal utjevning
+	Terrain	Terreng
 	Texture	Tekstur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstur: grunnfarge-teksturen ganger faktoren ganger vertexfarger, ved overflatens nærmeste punkt. Vertex: bare vertexfarger.
 	That name is taken. Choose another name.	Det navnet er tatt. Velg et annet navn.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Solskivens halve vinkel i grader; 0 er en hard skygge.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleransen: ingen boks rommer en tom blokk så bred på hver akse, så et lasterom, en luke eller et hull minst så bredt forblir åpent. Større gir færre bokser og mer tomt volum fylt; 1 fyller ingenting.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Bordenes øverste lag. Av: toppen av utvalgets boks, eller objektets.
+	The top of the ground	Toppen av grunnen
+	The top of the roads	Toppen av veiene
+	The top of the shore	Toppen av stranden
 	The view changed. A new frame starts once it holds still.	Visningen er endret. Et nytt bilde starter når den står stille.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Visningens rektangel i konseptet, i piksler: x y bredde høyde. Tom er hele bildet.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Visningens rektangel i bildet, i piksler: x y bredde høyde. Tom er hele bildet.
+	The water cells	Vanncellene
 	The way the boards run.	Retningen bordene går.
 	The way the cells curl, across the axis.	Retningen cellene krøller, på tvers av aksen.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Retningen fibrene går: en akse gjennom midten av treverket, eller punktene til røret eller sveipet som laget det, så platene følger bøyningen.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Rørtykkelse som andel av radien
 	Turn	Vend
 	Turn 90°	Vend 90°
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Dreiegrenser om Z i grader; hvert multiplum av 90 innenfor trekkes
 	Turn bricks toward the surface	Vend mursteiner mot overflaten
 	Turns	Omdreininger
 	Turns along the axis	Omdreininger langs aksen
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Skriv #rrggbb eller #rrggbbaa og trykk Retur: MCP set_palette color på den aktive plassen.
 	U	U
 	Undo	Angre
+	Ungroup	Løs opp gruppe
+	Unparent	Fjern forelder
 	Untitled	Uten navn
 	Up	Opp
 	Up from the path.	Opp fra banen.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Voksler: {0} · objekter: {1}
 	Wait for the sheet to finish	Vent til arket er ferdig
 	Wall	Vegg
+	Water	Vann
+	Water level	Vannstand
 	Weather	Forvitre
 	Weather object	Forvitre objekt
 	Weather selection	Forvitre utvalg
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Hvilke visninger fra Skjær fra visninger (i radrekkefølge) som stemmer over farger; en visning slått av her former fortsatt objektet.
 	Whole multiplier of the emission	Samlet multiplikator for emisjonen
 	Whole object	Hele objektet
+	Whole-number scale bounds, min and max	Grenser for hel skala, min. og maks.
 	Width	Bredde
 	Width across the surface in cells; 1 is a one-cell line.	Bredde over overflaten i celler; 1 er en linje på én celle.
 	Width in cells and depth into the solid.	Bredde i celler og dybde inn i det faste.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte deler ({2} separate detaljer, {3} løse grupper), voksler utenfor den største: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksler uten speilbilde over {2}, {3} speilede par med annen farge.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flytter den. Lim inn havner på siden under pekeren.
-	Linked instance	Koblet forekomst
-	Copies that share these voxels: editing one changes them all.	Kopier som deler disse vokslene: redigerer du én, endres alle.
-	Template	Mal
-	Instances: {0}	Forekomster: {0}
-	Show a template slot as another slot in this instance only	Vis en plass i malen som en annen plass bare i denne forekomsten
-	Place linked copy	Koblet kopi
-	Add a linked copy beside this object; the first one makes it a template	Legg til en koblet kopi ved siden av objektet; den første gjør det til en mal
-	Select instances	Velg forekomster
-	Select every instance of this template	Velg alle forekomster av denne malen
-	Make independent	Gjør uavhengig
-	Keep these voxels and stop following the template	Behold disse vokslene og slutt å følge malen
-	Hierarchy	Hierarki
-	Objects below this one move, turn, and snap with it.	Objekter under dette flytter, dreier og festes sammen med det.
-	Children: {0}	Barn: {0}
-	Group selection	Grupper utvalget
-	Group the selected objects under a new empty object	Grupper de valgte objektene under et nytt tomt objekt
-	Ungroup	Løs opp gruppe
-	Give the children to this object's parent and remove it when empty	Gi barna til dette objektets forelder og fjern det når det er tomt
-	Grid	Rutenett
-	Snap to grid	Fest til rutenett
-	Move this object and everything below it so its lowest corner lands on the grid	Flytt dette objektet og alt under det slik at det laveste hjørnet havner på rutenettet
-	Meet	Koble
-	Move this object so its connector meets the connector of another object	Flytt dette objektet slik at koblingen møter koblingen til et annet objekt

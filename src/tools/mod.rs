@@ -50,6 +50,7 @@ mod stroke;
 mod surface;
 mod sweep;
 pub(crate) mod terrace;
+mod terrain;
 mod thin;
 mod trim;
 mod upright;
@@ -135,6 +136,7 @@ pub use stroke::{
 pub use surface::{Exclude, Region, MAX_EXCLUDE};
 pub use sweep::{sweep, Profile, SweepPoint};
 pub use terrace::{deterrace, TerraceMode, TerraceSpec};
+pub use terrain::{terrain, TerrainKind, TerrainSpec};
 pub use thin::{thin_parts, ThinReport, MAX_MIN_FEATURE};
 pub use trim::{trim_outline, TrimSkin, TrimSpec};
 pub use upright::upright;

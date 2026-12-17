@@ -64,6 +64,7 @@
 	Add Noise	Добавить шум
 	Add Recolor	Добавить перекраску
 	Add Smooth	Добавить сглаживание
+	Add a linked copy beside this object; the first one makes it a template	Добавить связанную копию рядом с объектом; первая делает его шаблоном
 	Add an ellipsoid over the selection's box, in the active slot.	Добавить эллипсоид по коробке выделения в активном слоте.
 	Add at selection	Добавить у выделения
 	Add bone	Добавить кость
@@ -102,6 +103,7 @@
 	Angle	Угол
 	Another seed flips other teeth.	Другой сид переворачивает другие зубцы.
 	Another seed gives every face another step	Другой сид даёт каждой грани другой шаг
+	Another seed gives other hills	Другой сид даёт другие холмы
 	Another seed lays the bricks out anew	Другой сид раскладывает кирпичи заново
 	Any	Любой
 	Aperture	Апертура
@@ -188,6 +190,7 @@
 	Brush	Кисть
 	Brush size in cells	Размер кисти в ячейках
 	Build collision	Собрать коллизию
+	Build terrain	Построить рельеф
 	Building the sheet…	Сборка листа…
 	Bump size in cells	Размер бугра в ячейках
 	Bump size in cells.	Размер бугра в ячейках.
@@ -214,6 +217,7 @@
 	Cells / px	Ячеек / пикс.
 	Cells a plate's slot reaches in along the normal.	На сколько ячеек слот пластины уходит вглубь по нормали.
 	Cells across along the surface; the height follows the picture.	Ширина в ячейках вдоль поверхности; высота следует картинке.
+	Cells across one hill	Ячеек на один холм
 	Cells along the longest axis, at most 256.	Ячеек по самой длинной оси, не больше 256.
 	Cells around the point scaled as one rigid piece.	Ячейки вокруг точки, масштабируемые как один жёсткий кусок.
 	Cells from one copy to the next	Ячеек от одной копии до следующей
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Проверить все объекты на пустую, скрытую или несвязную геометрию. Выберите находку, чтобы выделить её воксели.
 	Check scene	Проверить сцену
 	Checking…	Проверка…
+	Children: {0}	Дочерних: {0}
 	Chip	Скол
 	Chip size	Размер скола
 	Choose a folder of VOX files or a generated library containing library.json	Выберите папку файлов VOX или сгенерированную библиотеку с library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Диапазон верха столбцов относительно гребня: отрицательный не доходит до него, положительный поднимается выше.
 	Column width range along the face, in cells.	Диапазон ширины столбцов вдоль грани, в ячейках.
 	Columns	Столбцы
+	Columns along x and y	Столбцы по x и y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Столбцы: вертикальные столбцы случайной ширины с горизонтальными швами. Ряды: блоки в перевязку. Трещины: неровная сеть трещин.
 	Compare	Сравнить
 	Compare silhouette	Сравнить силуэт
@@ -304,6 +310,7 @@
 	Connector	Соединитель
 	Constant	Константа
 	Copies in all, the input first	Всего копий, вход первый
+	Copies that share these voxels: editing one changes them all.	Копии с общими вокселями: правка одной меняет все.
 	Copy	Копировать
 	Copy color	Копировать цвет
 	Copy the Sweep panel's points and curve.	Скопировать точки и кривую панели Протяжка.
@@ -410,7 +417,9 @@
 	Drag a box.	Протяните коробку.
 	Drag a rectangle.	Протяните прямоугольник.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Тяните по пустому месту для выделения. X Y Z вращают выделение. Shift отражает.
+	Drag onto another object to make it the parent; drop below the list to unparent	Перетащите на другой объект, чтобы сделать его родителем; отпустите под списком, чтобы убрать родителя
 	Drapes	Свесы
+	Draw a new seed	Взять новый сид
 	Draw a new seed within the script's range	Взять новый сид в диапазоне скрипта
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Рисовать коробки коллизии, точки и соединители с именами поверх Сохранить предпросмотр и контактных листов; скрытое моделью бледнее и пунктиром (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Рисовать ячейки и пряди со скосом, как их записывает Фаска раздела Экспорт
@@ -469,6 +478,7 @@
 	Falloff	Спад
 	Fast	Быстро
 	Favorites	Избранное
+	Feature	Деталь
 	Features	Черты
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Черты: каждая малая область, выделяющаяся на фоне окружения (глаза, зрачки, зубы, ноздри, пятна), сохраняет хотя бы ячейку. Тонкие: ячейка на средней линии части тоньше ячейки (плавник, нога) остаётся окрашенной. Очистка крапа: проходы фильтра большинства по одиночным ячейкам.
 	Fewest cells between two cushions.	Минимум ячеек между двумя подушками.
@@ -535,6 +545,7 @@
 	Geodesic	Геодезическое
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезическое: каждая ячейка уходит к ближайшему через тело сиду, так что челюсть не захватит щёку через рот. Выкл.: расстояние по прямой.
 	Geometry	Геометрия
+	Give the children to this object's parent and remove it when empty	Передать дочерние объекты родителю этого объекта и удалить его, если он пуст
 	Give the length	Укажите длину
 	Give the origin	Укажите начало
 	Give the strand the active palette slot	Дать пряди активный слот палитры
@@ -546,8 +557,13 @@
 	Gradient	Градиент
 	Grant Folder Access…	Дать доступ к папке…
 	Greedy-merge coplanar faces of one palette slot.	Жадно объединять копланарные грани одного слота палитры.
+	Grid	Сетка
 	Groove	Канавка
 	Groove between bricks, in cells	Канавка между кирпичами, в ячейках
+	Ground	Земля
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Земля уровня в этом объекте: холмы или остров, вода, берег, скалы и дороги.
+	Group selection	Сгруппировать выбранное
+	Group the selected objects under a new empty object	Сгруппировать выбранные объекты под новым пустым объектом
 	Grow	Нарастить
 	Grow algae on object	Вырастить водоросли на объекте
 	Grow algae on selection	Вырастить водоросли на выделении
@@ -559,9 +575,11 @@
 	Growth	Рост
 	Guard	Защита
 	Half cells	Полуячейки
+	Half the side of the square around this object's base the copies stand in	Половина стороны квадрата вокруг основания объекта, в котором стоят копии
 	Hang vines from object	Свесить лианы с объекта
 	Hang vines from selection	Свесить лианы с выделения
 	Height	Высота
+	Height above the floor the water fills to	Высота над полом, до которой доходит вода
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Высота, вокруг которой разбросаны верхи столбцов. Выкл.: самая высокая заполненная ячейка коробки.
 	Helix	Спираль
 	Hidden objects	Скрытые объекты
@@ -570,7 +588,10 @@
 	Hide Others	Скрыть остальные
 	Hide overlay	Скрыть оверлей
 	Hide the tree	Скрыть дерево
+	Hierarchy	Иерархия
 	High	Высокое
+	Highest ground above the floor	Самая высокая земля над полом
+	Hills	Холмы
 	Hole size	Размер отверстия
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Полые места: {0} закрытых полостей, ячеек: {1}; скорее всего, задумано.
 	Horizon	Горизонт
@@ -597,6 +618,7 @@
 	How many pieces fall.	Сколько кусков падает.
 	How metallic the surface is	Насколько металлическая поверхность
 	How much a fully blocked texel darkens, 0..1.	Насколько темнеет полностью закрытый тексель, 0..1.
+	How much finer detail adds to the hills	Насколько мелкие детали добавляются к холмам
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	Во сколько раз больше по x, y и z, 0.25..4: 1.5 1.5 1.5 увеличивает часть в полтора раза; меньше 1 — уменьшает.
 	How much more often and longer splinters are near the rim.	Насколько чаще и длиннее занозы у края.
 	How much the top narrows to a crown	Насколько верх сужается к вершине
@@ -613,6 +635,7 @@
 	Import Mesh…	Импорт меша…
 	Import into a new object, or into the active one.	Импортировать в новый объект или в активный.
 	Import mesh	Импорт меша
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	В режиме объектов проведите во вьюпорте, чтобы нарисовать связанные копии вдоль штриха на расстоянии Интервала; они размещаются одним шагом отмены, когда штрих заканчивается
 	Include hidden objects.	Включать скрытые объекты.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Коробки включительно x0 y0 z0 x1 y1 z1, по одной на строку, в локальных ячейках активного объекта или, с Мир, в мировых. Берётся ячейка внутри любой из них. Пусто — только по слоту.
 	Index of refraction	Показатель преломления
@@ -622,6 +645,7 @@
 	Insert voxels	Вставить воксели
 	Inset	Отступ
 	Inspector	Инспектор
+	Instances: {0}	Экземпляров: {0}
 	Intensity	Интенсивность
 	Intersect	Пересечение
 	Into	В
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Инвертировать берёт все ячейки, не выбранные коробками и слотами. Копировать оставляет ячейки и в активном объекте.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   нехватка {1}%   избыток {2}%
+	Island	Остров
 	Isolate	Изолировать
 	JSON	JSON
 	Jitter	Разброс
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Оставить текущие воксели как источник и добавить модификаторы поверх
 	Keep the scale, or scale to these cells on the longest axis or up.	Сохранить масштаб или масштабировать до стольких ячеек по самой длинной оси или по вертикали.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Оставить видимые воксели, включая ручные правки, и сбросить стек: его модификаторы больше нельзя менять. Отмена вернёт стек
+	Keep these voxels and stop following the template	Оставить эти воксели и больше не следовать шаблону
 	Keep thin	Сохранять тонкое
 	Keep this variation with its script and values as a template in My models	Сохранить эту вариацию со скриптом и значениями как шаблон в Моих моделях
 	Key	Ключ
@@ -672,6 +698,7 @@
 	Leaf color	Цвет листвы
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Слоты листвы от самого тёмного к самому светлому: тень, середина, свет, освещённые кончики. Каждый пучок затеняется целиком: верх светлый, низ тёмный. Пусто — активный слот.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Лиственный шум контура каждого пучка; 0 — гладкий эллипсоид.
+	Least distance between two copies' bases, counting the copies already standing	Наименьшее расстояние между основаниями двух копий, считая уже стоящие
 	Least weight a new live frame gets	Минимальный вес нового живого кадра
 	Leave out	Исключить
 	Leave the last key out: the first frame follows it	Исключить последний ключ: за ним следует первый кадр
@@ -691,6 +718,8 @@
 	Linear	Линейно
 	Lines	Линии
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Линии: нарисованная линия тоньше ячейки (кольцо глаза, рот) сохраняет линию ячеек своего цвета, вместо того чтобы проиграть все голоса заливке (MCP lines). Контур: контур по силуэту тоже сохраняется, ободом ячеек (MCP outline; выкл. — его пиксели голосуют только там, где больше никто). Слить: цвета штрихов около самого частого, например контур, смешанный с тенью, становятся одним цветом контура (MCP mergeLines). Заполнить дыры: белые глаза и зубы на белом листе, вырезанные как фон, снова закрашиваются своим цветом (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Связанные копии этого объекта в случайных местах вокруг него, по сиду.
+	Linked instance	Связанный экземпляр
 	List	Список
 	Loading…	Загрузка…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Доли, на которые группируются пучки, разделённые более глубокими бороздами; 0 — нет.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Сделать недостающий вид справа из зеркального левого (и наоборот), для симметричного существа.
 	Make active	Сделать активным
 	Make gradient	Создать градиент
+	Make independent	Сделать независимым
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Сопоставлять цвета только этим индексам палитры, не меняя палитру. Пусто — квантовать в палитру.
 	Markers	Маркеры
 	Markers on preview	Маркеры на предпросмотре
@@ -780,6 +810,7 @@
 	Max tilt	Макс. наклон
 	Measure	Измерить
 	Measure sheet	Измерить лист
+	Meet	Соединить
 	Melt bumps and pits under the drag	Растопить бугры и ямки под мазком
 	Merge	Слить
 	Merge faces	Слить грани
@@ -826,6 +857,8 @@
 	Motion strength	Сила движения
 	Move	Переместить
 	Move shifts the part by these whole cells.	Переместить сдвигает часть на эти целые ячейки.
+	Move this object and everything below it so its lowest corner lands on the grid	Сдвинуть этот объект и всё под ним так, чтобы его нижний угол лёг на сетку
+	Move this object so its connector meets the connector of another object	Сдвинуть этот объект так, чтобы его соединитель встретился с соединителем другого объекта
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Переместить эту опорную точку туда, где часть кости встречает часть родителя (MCP set_bone joint), с привязкой списка Кости
 	Moves	Ходы
 	Mutator	Мутатор
@@ -872,6 +905,7 @@
 	Number of splinters.	Число заноз.
 	Object	Объект
 	Objects	Объекты
+	Objects below this one move, turn, and snap with it.	Объекты под этим двигаются, поворачиваются и привязываются вместе с ним.
 	Occlusion	Затенение
 	Occlusion rays per cell face; more is smoother and slower.	Лучей затенения на грань ячейки; больше — глаже и медленнее.
 	Octaves	Октавы
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	По одной на строку, по порядку: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Затем необязательные слова: sub (мягко вырезать) или int (оставить только внутри), k=N (сглаживание этой формы), slot=N (её цвет; по умолчанию активный слот), rot=x,y,z (градусы). Целое число — центр ячейки.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По одной на строку: x y z, затем необязательные rx ry roll flatTop noise frequency. Пропущенное значение берётся из умолчаний ниже.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Одна точка x y z на строку, в локальных ячейках активного объекта (или мировых с Мир). Они могут парить над поверхностью или уходить под неё: каждый сэмпл привязывается к ближайшей ячейке поверхности.
+	One road per line: x y, x y, …	Одна дорога на строку: x y, x y, …
 	Only	Только
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Узор получают только ячейки этих слотов, например 2. Пусто — все слоты.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Только ячейки этих слотов, например 3 4. Пусто — все слоты.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Слоты палитры, которые могут занять цвета, например 3 4 7. Пусто — слоты, уже используемые объектом.
 	Palette slots the cut and the skin may touch; empty is every slot.	Слоты палитры, которых могут касаться срез и оболочка; пусто — все слоты.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Слоты палитры, в которые попадают цвета видов, ближайшие первыми, например 3 4 7. Пусто — по слоту на цвет вида.
+	Palette slots; 0 leaves one out.	Слоты палитры; 0 пропускает слой.
 	Palettes	Палитры
 	Parallel projection in the viewport, the tracer, and saved images.	Параллельная проекция во вьюпорте, трассировщике и сохраняемых изображениях.
 	Parametric	Параметрический
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Пиксели около ключевого цвета — фон.
 	Pixels with alpha below 128 are background.	Пиксели с альфой ниже 128 — фон.
 	Place joints	Расставить суставы
+	Place linked copy	Связанная копия
+	Place the planned copies, as one undo step	Разместить запланированные копии одним шагом отмены
 	Placement turn	Поворот размещения
 	Plane	Плоскость
 	Planks	Доски
+	Planned: {0}	Запланировано: {0}
 	Plant	Растение
 	Plate length range in cells along the grain.	Диапазон длины пластины в ячейках вдоль волокон.
 	Plate slots	Слоты пластин
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Поставлено точек: {0}
 	Polygon	Многоугольник
 	Polyline	Ломаная
+	Polylines the ground is levelled along	Ломаные, вдоль которых выравнивается земля
 	Pose	Поза
 	Position	Позиция
 	Power	Мощность
 	Power-weighted NEE	NEE по мощности
 	Prefix	Префикс
+	Preview	Предпросмотр
 	Preview failed	Ошибка предпросмотра
 	Preview failed.	Ошибка предпросмотра.
 	Preview light	Свет предпросмотра
@@ -1089,6 +1130,7 @@
 	Render frame	Рендер кадра
 	Replace	Заменить
 	Replace manifest	Заменить манифест
+	Replace the ground in this box, as one undo step	Заменить землю в этой коробке одним шагом отмены
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные, чтобы спроецировать текстуру на форму.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные; Пересечение стирает заполненные ячейки вне смешения.
@@ -1110,7 +1152,13 @@
 	Rings	Кольца
 	Rings along the length, stripes around it, or random cells.	Кольца по длине, полосы вокруг или случайные ячейки.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Кольца режут каждое кольцо на секторы со смещением от кольца к кольцу; Вороной даёт каждой ячейке ближайший из сидов, разложенных по кольцам, для более круглых неровных пластин.
+	Road	Дорога
+	Road width	Ширина дороги
+	Road width in cells	Ширина дороги в ячейках
+	Roads	Дороги
+	Rock	Скала
 	Roll	Крен
+	Rolling hills, or an island that falls to the floor at the edge	Пологие холмы или остров, спадающий к полу у края
 	Root	Корень
 	Rotate 90°	Повернуть на 90°
 	Rotation	Поворот
@@ -1141,6 +1189,7 @@
 	Samples	Сэмплы
 	Samples every pixel takes before it may stop	Сэмплы на каждый пиксель до возможной остановки
 	Sampling seed: the same seed gives the same noise, frame after frame	Сид сэмплирования: тот же сид даёт тот же шум кадр за кадром
+	Sand	Песок
 	Sapwood	Заболонь
 	Save	Сохранить
 	Save As…	Сохранить как…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Масштаб поперёк оси в начале.
 	Scale at the end of the length.	Масштаб в конце длины.
 	Scatter	Разброс
+	Scatter copies	Разбросать копии
 	Scatter over object	Разбросать по объекту
 	Scatter over selection	Разбросать по выделению
 	Scene	Сцена
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Сид случайного узора.
 	Select a bone to pose it.	Выберите кость, чтобы задать позу.
 	Select connected cells.	Выделить связанные ячейки.
+	Select every instance of this template	Выбрать все экземпляры этого шаблона
+	Select instances	Выбрать экземпляры
 	Select the object and pick the voxels this is about	Выбрать объект и выделить воксели, к которым это относится
 	Select the preview to rotate	Выберите предпросмотр для поворота
 	Select voxels by color	Выделить воксели по цвету
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Самый короткий и самый длинный кирпич, в ячейках
 	Show	Показать
 	Show All	Показать все
+	Show a template slot as another slot in this instance only	Показывать слот шаблона другим слотом только в этом экземпляре
+	Show the planned copies as boxes before placing them	Показать запланированные копии рамками до размещения
 	Show the tree	Показать дерево
 	Shuffles the order rays are visited in; the same seed gives the same result.	Перемешивает порядок обхода лучей; тот же сид даёт тот же результат.
 	Side	Сбоку
@@ -1268,6 +1322,7 @@
 	Smooth selection	Сгладить выделение
 	Smooth weight	Вес гладкости
 	Snap	Привязка
+	Snap to grid	Привязать к сетке
 	Snapshot check	Проверка снимка
 	Soft	Мягко
 	Solid	Сплошное
@@ -1291,6 +1346,7 @@
 	Start	Начало
 	Starter	Заготовка
 	Statistics	Статистика
+	Steep tops and sides	Крутые вершины и склоны
 	Step	Шаг
 	Steps	Шаги
 	Stochastic Sampling GI	Стохастический сэмплинг GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Касание: выкл., Быстро, Высокое (качество Open Image Denoise); Быстро занимает около половины времени
 	Taper	Сужение
 	Target	Цель
+	Template	Шаблон
 	Temporal smooth	Временное сглаживание
+	Terrain	Рельеф
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: базовая текстура цвета, умноженная на коэффициент и вершинные цвета, в ближайшей точке поверхности. Вершины: только вершинные цвета.
 	That name is taken. Choose another name.	Это имя занято. Выберите другое.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинный угол диска солнца в градусах; 0 — резкая тень.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допуск: ни одна коробка не содержит пустой блок такой ширины по каждой оси, так что трюм, люк или дыра хотя бы такой ширины остаются открытыми. Больше — меньше коробок и больше заполненного пустого объёма; 1 ничего не заполняет.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Верхний слой досок. Выкл.: верх коробки выделения или объекта.
+	The top of the ground	Верх земли
+	The top of the roads	Верх дорог
+	The top of the shore	Верх берега
 	The view changed. A new frame starts once it holds still.	Вид изменился. Новый кадр начнётся, когда он замрёт.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Прямоугольник вида в концепте, в пикселях: x y ширина высота. Пусто — всё изображение.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Прямоугольник вида в изображении, в пикселях: x y ширина высота. Пусто — всё изображение.
+	The water cells	Ячейки воды
 	The way the boards run.	Направление укладки досок.
 	The way the cells curl, across the axis.	Направление завивания ячеек, поперёк оси.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Направление волокон: ось через середину древесины или точки трубы или протяжки, из которых она сделана, чтобы пластины следовали её изгибу.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Толщина трубы как доля радиуса
 	Turn	Поворот
 	Turn 90°	Повернуть на 90°
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Границы поворота вокруг Z в градусах; выбирается любое кратное 90 внутри
 	Turn bricks toward the surface	Поворачивать кирпичи к поверхности
 	Turns	Витки
 	Turns along the axis	Витков вдоль оси
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Введите #rrggbb или #rrggbbaa и нажмите Return: MCP set_palette color для активного слота.
 	U	U
 	Undo	Отменить
+	Ungroup	Разгруппировать
+	Unparent	Убрать родителя
 	Untitled	Без имени
 	Up	Вверх
 	Up from the path.	Вверх от пути.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Вокселей: {0} · объектов: {1}
 	Wait for the sheet to finish	Дождитесь завершения листа
 	Wall	Стена
+	Water	Вода
+	Water level	Уровень воды
 	Weather	Выветривание
 	Weather object	Состарить объект
 	Weather selection	Состарить выделение
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Какие виды Вырезать по видам (в порядке рядов) голосуют за цвета; выключенный здесь вид всё равно формирует объект.
 	Whole multiplier of the emission	Общий множитель излучения
 	Whole object	Весь объект
+	Whole-number scale bounds, min and max	Границы целого масштаба, мин. и макс.
 	Width	Ширина
 	Width across the surface in cells; 1 is a one-cell line.	Ширина по поверхности в ячейках; 1 — линия в одну ячейку.
 	Width in cells and depth into the solid.	Ширина в ячейках и глубина в тело.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: несвязных частей: {1} (отдельных деталей: {2}, мелких обрывков: {3}), вокселей вне самой большой: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: вокселей без зеркальной пары по {2}: {1}, пар другого цвета: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-перетаскивание перемещает. Вставка попадает на грань под курсором.
-	Linked instance	Связанный экземпляр
-	Copies that share these voxels: editing one changes them all.	Копии с общими вокселями: правка одной меняет все.
-	Template	Шаблон
-	Instances: {0}	Экземпляров: {0}
-	Show a template slot as another slot in this instance only	Показывать слот шаблона другим слотом только в этом экземпляре
-	Place linked copy	Связанная копия
-	Add a linked copy beside this object; the first one makes it a template	Добавить связанную копию рядом с объектом; первая делает его шаблоном
-	Select instances	Выбрать экземпляры
-	Select every instance of this template	Выбрать все экземпляры этого шаблона
-	Make independent	Сделать независимым
-	Keep these voxels and stop following the template	Оставить эти воксели и больше не следовать шаблону
-	Hierarchy	Иерархия
-	Objects below this one move, turn, and snap with it.	Объекты под этим двигаются, поворачиваются и привязываются вместе с ним.
-	Children: {0}	Дочерних: {0}
-	Group selection	Сгруппировать выбранное
-	Group the selected objects under a new empty object	Сгруппировать выбранные объекты под новым пустым объектом
-	Ungroup	Разгруппировать
-	Give the children to this object's parent and remove it when empty	Передать дочерние объекты родителю этого объекта и удалить его, если он пуст
-	Grid	Сетка
-	Snap to grid	Привязать к сетке
-	Move this object and everything below it so its lowest corner lands on the grid	Сдвинуть этот объект и всё под ним так, чтобы его нижний угол лёг на сетку
-	Meet	Соединить
-	Move this object so its connector meets the connector of another object	Сдвинуть этот объект так, чтобы его соединитель встретился с соединителем другого объекта

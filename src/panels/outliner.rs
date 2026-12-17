@@ -53,6 +53,12 @@ fn axis_button(ui: &mut Ui, session: &mut Session, id: &str, label: &str, action
     run_action(session, id, label, resp, action);
 }
 
+/// Indent of one level in the Objects and Bones trees.
+const TREE_INDENT: f32 = 12.0;
+
+/// The object a row drag carries in the Objects tree.
+struct ObjectDrag(usize);
+
 #[derive(Clone, Copy, PartialEq)]
 enum TreeTab {
     Objects,
@@ -159,11 +165,13 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
     });
     let mut select = None;
     let mut frame = false;
+    let mut reparent: Option<(usize, Option<usize>)> = None;
+    let parents = session.parent_indices();
     egui::ScrollArea::vertical()
         .id_salt("object-list")
         .auto_shrink([false, false])
         .show(ui, |ui| {
-            for i in 0..session.objects.len() {
+            for (i, depth) in session.object_tree() {
                 let chosen = session.object_selection.contains(&i);
                 let name = session.objects[i].name.clone();
                 let label = if i == session.selected {
@@ -173,6 +181,7 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
                 };
                 let resp = ui
                     .horizontal(|ui| {
+                        ui.add_space(depth as f32 * TREE_INDENT);
                         let hidden = session.objects[i].hidden;
                         action_checkbox(
                             ui,
@@ -184,7 +193,27 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
                         );
                         ui.selectable_label(chosen, label)
                     })
-                    .inner;
+                    .inner
+                    .interact(egui::Sense::drag())
+                    .on_hover_text(tr!(
+                        "Drag onto another object to make it the parent; drop below \
+                         the list to unparent"
+                    ));
+                resp.dnd_set_drag_payload(ObjectDrag(i));
+                let hovered = resp.dnd_hover_payload::<ObjectDrag>();
+                if hovered.is_some_and(|dragged| dragged.0 != i) {
+                    ui.painter().rect_stroke(
+                        resp.rect,
+                        2.0,
+                        ui.visuals().selection.stroke,
+                        egui::StrokeKind::Inside,
+                    );
+                }
+                if let Some(dragged) = resp.dnd_release_payload::<ObjectDrag>() {
+                    if dragged.0 != i {
+                        reparent = Some((dragged.0, Some(i)));
+                    }
+                }
                 if resp.clicked() {
                     select = Some(i);
                 }
@@ -197,9 +226,27 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
                         select = Some(i);
                         ui.close();
                     }
+                    if parents[i].is_some() && ui.button(tr!("Unparent")).clicked() {
+                        reparent = Some((i, None));
+                        ui.close();
+                    }
                 });
             }
+            // The space under the rows takes a dropped object out of its parent.
+            let rest = ui.available_rect_before_wrap();
+            let below = ui.allocate_rect(rest, egui::Sense::hover());
+            if let Some(dragged) = below.dnd_release_payload::<ObjectDrag>() {
+                if parents.get(dragged.0).copied().flatten().is_some() {
+                    reparent = Some((dragged.0, None));
+                }
+            }
         });
+    if let Some((child, parent)) = reparent {
+        match session.set_parent(child, parent) {
+            Ok(()) => select = Some(child),
+            Err(err) => session.status = err,
+        }
+    }
     if let Some(i) = select {
         session.select_object(i);
     }
@@ -382,7 +429,7 @@ fn bone_list(ui: &mut Ui, session: &mut Session) {
         .show(ui, |ui| {
             for (index, depth) in bone_tree(&session.skeleton) {
                 ui.horizontal(|ui| {
-                    ui.add_space(depth as f32 * 12.0);
+                    ui.add_space(depth as f32 * TREE_INDENT);
                     let name = &session.skeleton.bones[index].name;
                     if ui
                         .selectable_label(session.selected_bone == Some(index), name)

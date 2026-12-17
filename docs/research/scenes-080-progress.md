@@ -212,14 +212,161 @@ Parents keep unique names, and ungrouping retains scripts, skins, bone
 bindings and markers. The combined Clippy check uses the rustup toolchain
 for both cargo and clippy-driver.
 
+## Window: the Objects tree (2026-12-16)
+
+- `Session::object_tree` (`src/state/hierarchy.rs`): objects in tree order
+  with their depth, roots in object order, each child right under its
+  parent; an object on a cycle a damaged file carries is listed as a root,
+  so no object disappears from the list.
+- The Objects tree (`src/panels/outliner.rs`) indents children. A row drags
+  (egui drag and drop, payload `ObjectDrag`): dropped on another row it
+  parents the dragged object there, dropped in the space under the rows it
+  unparents; the row under the pointer is outlined while dragging. The row
+  menu gains **Unparent**. All go through `set_parent` (one undo step, the
+  refusals shown in the status line). Two new strings in all 22 catalogs.
+- Docs: `docs/scenes.md`, the window table of `docs/mcp.md`, `CHANGELOG.md`.
+
+Test: `the_object_tree_lists_children_under_their_parents`
+(`tests/hierarchy.rs`). Full suite 1080 passed, 0 failed, 5 ignored
+(`target/vision-integrated`, the `froxel` crate built without debug info to
+fit the disk); `cargo fmt --check` clean. The drag itself was not checked
+by hand in the window.
+
+## Milestone 5 — scattering and the object brush (2026-12-16)
+
+- **Scale in links.** `Link.scale` (1..=8): each template cell is shown as
+  a block, `rot * (scale * cell + d) + offset`; an edit anywhere in a block
+  maps back by floor division and writes that template cell (a removal in a
+  block removes the cell). `PoseKey` includes the scale, so copies in one
+  pose and scale still share one map. `MVLK` version 2 adds a scale byte per
+  instance and is written only when a copy is scaled; an unscaled scene
+  stays version 1 byte for byte, and `CHUNK_VERSIONS` reads up to 2.
+- **Scatter** (`src/state/scatter.rs`). `ScatterSpec` (count, world box,
+  spacing, scale and rotation bounds, seed); `scatter_plan` draws the same
+  numbers for every candidate (SplitMix64), so a seed's sequence does not
+  depend on which candidates were kept, and keeps spacing from standing
+  instances of the template; `scatter_instances` places the plan as one
+  undo step (`place_planned`, one map per turn and scale). A copy's base,
+  the middle of its footprint at its lowest cell, lands on its point.
+  `instance_object` now shares `check_linkable`, `ensure_template`, and
+  `fresh_instance_names` with it.
+- **Object brush.** `brush_press`, `brush_drag`, `brush_release`,
+  `brush_cancel`, `Grab::ObjectBrush`: Object mode drags with Brush on plan
+  a copy where the ray meets the source's base plane, at least Spacing (and
+  one cell) from every kept base; turn and scale come from
+  `brush_pose(seed, k)`. The stroke's boxes are drawn by
+  `paint_scatter_preview` (`viewport.rs`) and placed on release as one undo
+  step; a second finger cancels it.
+- **MCP / CLI / Rhai / window.** `scatter_instances` (`remote/links.rs`,
+  `ops`, `schema`, with `previewOnly`); replies now carry each instance's
+  `scale`. Rhai `scatter_instances(#{...})` and `scatter_instances()`,
+  recorded and replayed on the object being written. Inspector section
+  Scatter copies (`panels/instances.rs`): Brush, Count, Reach, Spacing,
+  Seed and its dice, Scale and Rotation bounds, Preview with the planned
+  count, Scatter. Thirteen new strings in all 22 catalogs.
+- **Docs.** `docs/scenes.md` (Scattering), `docs/mcp.md`,
+  `docs/scripting.md`, the skill, `CHANGELOG.md`, the plan.
+
+Tests (`tests/scatter.rs`, 10): a seed's placement is the same and inside
+its bounds, spacing held, turns and scales vary; one undo step of linked
+copies on their points; a second scatter keeps spacing from the first and
+records no step when empty; an edit reaches scaled and turned copies (a
+template cell as a 2×2×2 block, a painted block cell back to one template
+cell); scaled copies reopen linked with a byte-identical second save, and
+`MVLK` stays version 1 without them; bad specs refused; MCP with
+`previewOnly` and bad arguments; a script scattering once and rerunning
+without new copies, reproducible in a fresh document; the panel's preview
+boxes equal the placed copies' boxes; a brush stroke paints spaced copies
+in one step, the same stroke and seed repeat it, a stroke over standing
+copies adds none, and a cancelled stroke places nothing.
+
+Results: full suite 1090 passed, 0 failed, 5 ignored; `cargo fmt --check`
+clean.
+
+Limits: the brush paints on the source's base plane, not on other objects'
+surfaces; the scatter box is flat or a slab (no terrain following yet);
+scaled copies' blocks take the whole template cell on a partial edit; the
+brush and preview were not checked by hand in the window.
+
+## Milestone 6 — terrain prototype (2026-12-16)
+
+- **Generator** (`src/tools/terrain.rs`): `TerrainSpec` (kind hills or
+  island, origin, size up to 256 × 256, height up to 128, feature,
+  roughness, seed, water level, depth, and the ground, soil, sand, rock,
+  water, and road slots, roads and their width). Heights are four octaves
+  of seeded value noise; an island multiplies in a radial fall-off with a
+  noisy coast. Roads take, within half their width, the height along the
+  line between their points' natural heights (never below the water), and
+  blend over two cells beside them. Cells already in the box are cleared
+  first, so a rerun replaces the ground. At most 2 000 000 cells.
+- **MCP / CLI / Rhai / window.** `terrain` (`remote/shapes.rs`
+  `terrain_spec`, `ops`, `schema` with panel labels), Rhai `terrain(#{...})`
+  and `terrain()` on the same parser and generator, and the Inspector's
+  Terrain section (`panels/terrain.rs`) over the tool's `op_args`, with a
+  roads text box (`state/edit.rs` `parse_roads`) and Build terrain
+  (`terrain_from_panel`). Thirty-one strings in all 22 catalogs (drafted
+  translations; "Feature" in particular would gain from native review).
+- **Docs.** `docs/scenes.md` (Terrain), `docs/mcp.md`,
+  `docs/scripting.md`, the skill, `CHANGELOG.md`, the plan.
+
+Tests (`tests/terrain.rs`, 6): the same arguments give the same ground and
+another seed other ground; an island has a sea-floor rim, water on every
+low column up to the level, sand, rock, and soil; a road is level across,
+steps at most one cell per column along, and smoother than the bare row;
+building again replaces the box in one undo step and refuses bad
+arguments; a script builds the same cells as MCP; the panel's roads parse
+and Build terrain writes road cells. Full suite 1096 passed, 0 failed, 5
+ignored; `cargo fmt --check` clean.
+
+Limits: columns are solid stacks (no caves, overhangs, or road bridges);
+scattering and the object brush still place on a plane, not on the
+terrain's surface; not checked by hand in the window.
+
+## Milestone 7 — scene measurements and a faster export (2026-12-16)
+
+The scene benchmark (`tests/scene_benchmark.rs`, `tools/scene_benchmark.py`)
+gained the **level** scene (a 128 × 128 island with water, sand, rock, and a
+road, plus 1,000 linked trees) and, for every scene, the glTF export time,
+size, and triangles, and the level's forest edit. Numbers:
+`docs/editor-benchmark.md` (Scenes and export, 2026-12-16).
+
+The first run found the export the slowest step of a level: 3.3 s for
+112,000 triangles. `split_junctions` rebuilt the hash of every corner of
+the scene on every pass. It now keeps the corner index, re-examines only the
+pieces of split quads and the quads whose edge lines gained corners (the
+corner sets only grow, so the others cannot split), and hashes line keys
+with a multiply-and-rotate hash; `export_with` also counts the written
+file's triangles instead of building the rigid mesh twice. The level's
+export went from 3,285 to 296 ms with the same triangles and bytes; the
+512-object scene from 634 to 273 ms, dense from 1,642 to 783 ms.
+`indexed_junction_split_matches_the_plane_scan` still compares the split
+with the reference piece for piece, and the full suite passes.
+
+The 78 ms chunk sync after a forest edit turned out to be the chunk index
+reading every place of each small tree's face layer and chunk by map lookup;
+small objects now filter their own cells, and one sync meshes each chunk
+shape once and moves copies (`ShapedMeshes`). Forest sync 78 → 3.9 ms, the
+level's full mesh 94 → 21 ms, the 512 objects' 38 → 15 ms
+(`copies_in_different_places_share_chunk_shapes`).
+
+Still open before levels of detail: the window's GPU upload and draw of a
+large scene (one buffer per chunk per copy), the tracer, and the silhouette,
+triangles, and memory per level the plan asks to compare.
+
 ## Remaining work and next steps
 
-1. Window: an indented Objects tree for the hierarchy, and drag-to-parent.
-2. Object brush and seeded scattering of library models with bounds for
-   spacing, scale, and rotation (the next plan item), reusing
-   `instance_object` for linked placement.
-3. Scene performance: mesh and draw timings for 1000+ objects, export
-   size, memory; then levels of detail.
+1. Window: check the Objects tree drag, the Scatter copies brush, and the
+   Terrain section by hand.
+2. The object brush and the scatter following a terrain's surface instead
+   of a plane.
+3. Scene performance: GPU upload and draw for 1000+ objects (instanced
+   chunk buffers per template pose), then levels of detail compared by
+   silhouette, triangles, and memory.
 4. Library: more buildings and props, documentation preview images, and the
    acceptance exercise (a small playable location baked into Godot).
-5. Check the Linked instance and Hierarchy sections by hand in the window.
+5. `cargo clippy --all-targets` ran on 2026-12-16 after milestone 5: no
+   findings in the scene code (two test loops in `tests/hierarchy.rs` were
+   fixed); it stops on the tabletop track's `not_unsafe_ptr_arg_deref`
+   errors in `src/tabletop/ffi.rs` and warns on three complex types in
+   `src/tabletop`, left for that track.
+6. Check the Linked instance and Hierarchy sections by hand in the window.

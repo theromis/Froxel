@@ -64,6 +64,7 @@
 	Add Noise	Додати шум
 	Add Recolor	Додати перефарбування
 	Add Smooth	Додати згладжування
+	Add a linked copy beside this object; the first one makes it a template	Додати пов'язану копію поруч з об'єктом; перша робить його шаблоном
 	Add an ellipsoid over the selection's box, in the active slot.	Додати еліпсоїд за коробкою виділення в активному слоті.
 	Add at selection	Додати біля виділення
 	Add bone	Додати кістку
@@ -102,6 +103,7 @@
 	Angle	Кут
 	Another seed flips other teeth.	Інший сід перевертає інші зубці.
 	Another seed gives every face another step	Інший сід дає кожній грані інший крок
+	Another seed gives other hills	Інший сід дає інші пагорби
 	Another seed lays the bricks out anew	Інший сід розкладає цеглини наново
 	Any	Будь-який
 	Aperture	Апертура
@@ -188,6 +190,7 @@
 	Brush	Пензель
 	Brush size in cells	Розмір пензля в комірках
 	Build collision	Зібрати колізію
+	Build terrain	Побудувати рельєф
 	Building the sheet…	Збирання аркуша…
 	Bump size in cells	Розмір горба в комірках
 	Bump size in cells.	Розмір горба в комірках.
@@ -214,6 +217,7 @@
 	Cells / px	Комірок / пікс.
 	Cells a plate's slot reaches in along the normal.	На скільки комірок слот пластини заходить углиб за нормаллю.
 	Cells across along the surface; the height follows the picture.	Ширина в комірках уздовж поверхні; висота йде за картинкою.
+	Cells across one hill	Комірок на один пагорб
 	Cells along the longest axis, at most 256.	Комірок по найдовшій осі, не більше 256.
 	Cells around the point scaled as one rigid piece.	Комірки навколо точки, що масштабуються як один жорсткий шматок.
 	Cells from one copy to the next	Комірок від однієї копії до наступної
@@ -241,6 +245,7 @@
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Перевірити всі об'єкти на порожню, приховану чи незв'язну геометрію. Виберіть знахідку, щоб виділити її вокселі.
 	Check scene	Перевірити сцену
 	Checking…	Перевірка…
+	Children: {0}	Дочірніх: {0}
 	Chip	Скол
 	Chip size	Розмір сколу
 	Choose a folder of VOX files or a generated library containing library.json	Виберіть теку файлів VOX або згенеровану бібліотеку з library.json
@@ -292,6 +297,7 @@
 	Column top range relative to the crown: negative ends short of it, positive rises above it.	Діапазон верху стовпців відносно гребеня: від'ємний не сягає його, додатний піднімається вище.
 	Column width range along the face, in cells.	Діапазон ширини стовпців уздовж грані, у комірках.
 	Columns	Стовпці
+	Columns along x and y	Стовпці по x і y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Стовпці: вертикальні стовпці випадкової ширини з горизонтальними швами. Ряди: блоки в перев'язку. Тріщини: нерівна сітка тріщин.
 	Compare	Порівняти
 	Compare silhouette	Порівняти силует
@@ -304,6 +310,7 @@
 	Connector	З'єднувач
 	Constant	Константа
 	Copies in all, the input first	Усього копій, вхід перший
+	Copies that share these voxels: editing one changes them all.	Копії зі спільними вокселями: правка однієї змінює всі.
 	Copy	Копіювати
 	Copy color	Копіювати колір
 	Copy the Sweep panel's points and curve.	Скопіювати точки й криву панелі Протягування.
@@ -410,7 +417,9 @@
 	Drag a box.	Протягніть коробку.
 	Drag a rectangle.	Протягніть прямокутник.
 	Drag empty space to select. X Y Z rotate the selection. Shift flips.	Тягніть порожнім місцем для виділення. X Y Z обертають виділення. Shift віддзеркалює.
+	Drag onto another object to make it the parent; drop below the list to unparent	Перетягніть на інший об'єкт, щоб зробити його батьком; відпустіть під списком, щоб прибрати батька
 	Drapes	Звиси
+	Draw a new seed	Взяти новий сід
 	Draw a new seed within the script's range	Узяти новий сід у діапазоні скрипту
 	Draw collision boxes, points, and connectors with their names over Save preview and the contact sheets; what the model hides is faded and dashed (MCP preview overlay)	Малювати коробки колізії, точки і з'єднувачі з іменами поверх Зберегти перегляд і контактних аркушів; приховане моделлю блідіше й пунктиром (MCP preview overlay)
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Малювати комірки й пасма зі скосом, як їх записує Фаска розділу Експорт
@@ -469,6 +478,7 @@
 	Falloff	Спад
 	Fast	Швидко
 	Favorites	Обране
+	Feature	Деталь
 	Features	Риси
 	Features: every small region that stands out from its surroundings (eyes, pupils, teeth, nostrils, spots) keeps at least a cell. Thin: a cell on the midline of a part thinner than a cell (a fin, a leg) stays inked. Despeckle: passes of a majority filter over lone cells.	Риси: кожна мала область, що вирізняється з оточення (очі, зіниці, зуби, ніздрі, плями), зберігає хоча б комірку. Тонкі: комірка на середній лінії частини, тоншої за комірку (плавець, нога), лишається зафарбованою. Очищення ряботиння: проходи фільтра більшості по поодиноких комірках.
 	Fewest cells between two cushions.	Мінімум комірок між двома подушками.
@@ -535,6 +545,7 @@
 	Geodesic	Геодезична
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезична: кожна комірка відходить до найближчого крізь тіло сіда, тож щелепа не захопить щоку через рот. Вимк.: відстань по прямій.
 	Geometry	Геометрія
+	Give the children to this object's parent and remove it when empty	Передати дочірні обʼєкти батькові цього обʼєкта й видалити його, якщо він порожній
 	Give the length	Вкажіть довжину
 	Give the origin	Вкажіть початок
 	Give the strand the active palette slot	Дати пасму активний слот палітри
@@ -546,8 +557,13 @@
 	Gradient	Градієнт
 	Grant Folder Access…	Надати доступ до теки…
 	Greedy-merge coplanar faces of one palette slot.	Жадібно об'єднувати компланарні грані одного слота палітри.
+	Grid	Сітка
 	Groove	Канавка
 	Groove between bricks, in cells	Канавка між цеглинами, у комірках
+	Ground	Земля
+	Ground for a level in this object: hills or an island, water, shore, rock, and roads.	Земля рівня в цьому об'єкті: пагорби або острів, вода, берег, скелі й дороги.
+	Group selection	Згрупувати вибране
+	Group the selected objects under a new empty object	Згрупувати вибрані обʼєкти під новим порожнім обʼєктом
 	Grow	Наростити
 	Grow algae on object	Виростити водорості на об'єкті
 	Grow algae on selection	Виростити водорості на виділенні
@@ -559,9 +575,11 @@
 	Growth	Ріст
 	Guard	Захист
 	Half cells	Півкомірки
+	Half the side of the square around this object's base the copies stand in	Половина сторони квадрата навколо основи об'єкта, у якому стоять копії
 	Hang vines from object	Звісити ліани з об'єкта
 	Hang vines from selection	Звісити ліани з виділення
 	Height	Висота
+	Height above the floor the water fills to	Висота над підлогою, до якої сягає вода
 	Height the column tops scatter around. Off: the highest solid cell of the box.	Висота, навколо якої розкидані верхи стовпців. Вимк.: найвища заповнена комірка коробки.
 	Helix	Спіраль
 	Hidden objects	Приховані об'єкти
@@ -570,7 +588,10 @@
 	Hide Others	Сховати інші
 	Hide overlay	Сховати оверлей
 	Hide the tree	Сховати дерево
+	Hierarchy	Ієрархія
 	High	Висока
+	Highest ground above the floor	Найвища земля над підлогою
+	Hills	Пагорби
 	Hole size	Розмір отвору
 	Hollow: {0} sealed interiors of {1} cells, likely intentional.	Порожнини: {0} закритих, клітинок: {1}; найімовірніше, задумано.
 	Horizon	Горизонт
@@ -597,6 +618,7 @@
 	How many pieces fall.	Скільки шматків падає.
 	How metallic the surface is	Наскільки металева поверхня
 	How much a fully blocked texel darkens, 0..1.	Наскільки темніє повністю закритий тексель, 0..1.
+	How much finer detail adds to the hills	Наскільки дрібні деталі додаються до пагорбів
 	How much larger along x, y, and z, 0.25..4: 1.5 1.5 1.5 grows the part by half; below 1 shrinks it.	У скільки разів більше по x, y і z, 0.25..4: 1.5 1.5 1.5 збільшує частину в півтора раза; менше 1 — зменшує.
 	How much more often and longer splinters are near the rim.	Наскільки частіші й довші скалки біля краю.
 	How much the top narrows to a crown	Наскільки верх звужується до верхівки
@@ -613,6 +635,7 @@
 	Import Mesh…	Імпорт меша…
 	Import into a new object, or into the active one.	Імпортувати в новий об'єкт або в активний.
 	Import mesh	Імпорт меша
+	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	У режимі об'єктів проведіть у в'юпорті, щоб намалювати пов'язані копії вздовж штриха на відстані Інтервалу; вони розміщуються одним кроком скасування, коли штрих закінчується
 	Include hidden objects.	Включати приховані об'єкти.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Коробки включно x0 y0 z0 x1 y1 z1, по одній на рядок, у локальних комірках активного об'єкта або, зі Світ, у світових. Береться комірка всередині будь-якої з них. Порожньо — лише за слотом.
 	Index of refraction	Показник заломлення
@@ -622,6 +645,7 @@
 	Insert voxels	Вставити вокселі
 	Inset	Відступ
 	Inspector	Інспектор
+	Instances: {0}	Екземплярів: {0}
 	Intensity	Інтенсивність
 	Intersect	Перетин
 	Into	У
@@ -630,6 +654,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Інвертувати бере всі комірки, не вибрані коробками й слотами. Копіювати лишає комірки і в активному об'єкті.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   нестача {1}%   надлишок {2}%
+	Island	Острів
 	Isolate	Ізолювати
 	JSON	JSON
 	Jitter	Розкид
@@ -650,6 +675,7 @@
 	Keep the current voxels as the source and add modifiers over them	Лишити поточні вокселі як джерело й додати модифікатори поверх
 	Keep the scale, or scale to these cells on the longest axis or up.	Зберегти масштаб або масштабувати до стількох комірок по найдовшій осі чи по вертикалі.
 	Keep the voxels you see, hand edits included, and drop the stack: its modifiers can no longer be changed. Undo brings the stack back	Лишити видимі вокселі, включно з ручними правками, і скинути стек: його модифікатори більше не можна змінити. Відміна поверне стек
+	Keep these voxels and stop following the template	Залишити ці вокселі й більше не слідувати шаблону
 	Keep thin	Зберігати тонке
 	Keep this variation with its script and values as a template in My models	Зберегти цю варіацію зі скриптом і значеннями як шаблон у Моїх моделях
 	Key	Ключ
@@ -672,6 +698,7 @@
 	Leaf color	Колір листя
 	Leaf slots from the darkest to the lightest: shade, mid, light, sunlit tips. Each clump is shaded as one piece, top light and underside dark. Empty is the active slot.	Слоти листя від найтемнішого до найсвітлішого: тінь, середина, світло, освітлені кінчики. Кожен жмут затінюється цілком: верх світлий, низ темний. Порожньо — активний слот.
 	Leafy outline noise of each clump; 0 is a smooth ellipsoid.	Листяний шум контуру кожного жмута; 0 — гладкий еліпсоїд.
+	Least distance between two copies' bases, counting the copies already standing	Найменша відстань між основами двох копій, враховуючи вже наявні
 	Least weight a new live frame gets	Мінімальна вага нового живого кадру
 	Leave out	Виключити
 	Leave the last key out: the first frame follows it	Виключити останній ключ: за ним іде перший кадр
@@ -691,6 +718,8 @@
 	Linear	Лінійно
 	Lines	Лінії
 	Lines: a drawn line thinner than a cell (an eye's ring, a mouth) keeps a line of cells in its colour instead of losing every cell's vote to the fill (MCP lines). Outline: the outline along the silhouette is kept too, as a rim of cells (MCP outline; off, its pixels vote only where nothing else does). Merge: stroke colours near the commonest one, such as an outline blended into a shadow, become one outline colour (MCP mergeLines). Fill holes: white eyes and teeth on a white sheet, keyed out as background, are inked again in their own colour (MCP fillHoles).	Лінії: намальована лінія, тонша за комірку (кільце ока, рот), зберігає лінію комірок свого кольору, замість того щоб програти всі голоси заливці (MCP lines). Контур: контур по силуету теж зберігається, ободом комірок (MCP outline; вимк. — його пікселі голосують лише там, де більше ніхто). Злити: кольори штрихів біля найчастішого, наприклад контур, змішаний з тінню, стають одним кольором контуру (MCP mergeLines). Заповнити діри: білі очі й зуби на білому аркуші, вирізані як тло, знову зафарбовуються своїм кольором (MCP fillHoles).
+	Linked copies of this object at random places around it, from a seed.	Пов'язані копії цього об'єкта у випадкових місцях навколо нього, за сідом.
+	Linked instance	Пов'язаний екземпляр
 	List	Список
 	Loading…	Завантаження…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Частки, на які групуються жмути, розділені глибшими борознами; 0 — немає.
@@ -766,6 +795,7 @@
 	Make a missing right view from the left one mirrored (and the other way), for a symmetric creature.	Зробити відсутній вид справа з віддзеркаленого лівого (і навпаки), для симетричної істоти.
 	Make active	Зробити активним
 	Make gradient	Створити градієнт
+	Make independent	Зробити незалежним
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Зіставляти кольори лише цим індексам палітри, не змінюючи палітру. Порожньо — квантувати в палітру.
 	Markers	Маркери
 	Markers on preview	Маркери на перегляді
@@ -780,6 +810,7 @@
 	Max tilt	Макс. нахил
 	Measure	Виміряти
 	Measure sheet	Виміряти аркуш
+	Meet	Зʼєднати
 	Melt bumps and pits under the drag	Розтопити горби й ямки під мазком
 	Merge	Злити
 	Merge faces	Злити грані
@@ -826,6 +857,8 @@
 	Motion strength	Сила руху
 	Move	Перемістити
 	Move shifts the part by these whole cells.	Перемістити зсуває частину на ці цілі комірки.
+	Move this object and everything below it so its lowest corner lands on the grid	Зсунути цей обʼєкт і все під ним так, щоб його нижній кут ліг на сітку
+	Move this object so its connector meets the connector of another object	Зсунути цей обʼєкт так, щоб його зʼєднувач зустрівся зі зʼєднувачем іншого обʼєкта
 	Move this pivot to where the bone's part meets its parent's part (MCP set_bone joint), with the Bones list's snap	Перемістити цю опорну точку туди, де частина кістки зустрічає частину батька (MCP set_bone joint), з прив'язкою списку Кістки
 	Moves	Ходи
 	Mutator	Мутатор
@@ -872,6 +905,7 @@
 	Number of splinters.	Кількість скалок.
 	Object	Об'єкт
 	Objects	Об'єкти
+	Objects below this one move, turn, and snap with it.	Обʼєкти під цим рухаються, повертаються й привʼязуються разом із ним.
 	Occlusion	Затінення
 	Occlusion rays per cell face; more is smoother and slower.	Променів затінення на грань комірки; більше — гладше й повільніше.
 	Octaves	Октави
@@ -894,6 +928,7 @@
 	One per line, in order: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Then optional words: sub (carve it softly) or int (keep only inside it), k=N (this shape's smoothing), slot=N (its colour; the active slot by default), rot=x,y,z (degrees). A whole number is a cell centre.	По одній на рядок, по порядку: sphere x y z r, ellipsoid x y z rx ry rz, box x y z sx sy sz [round], capsule x0 y0 z0 x1 y1 z1 r0 [r1], torus x y z radius thickness. Далі необов'язкові слова: sub (м'яко вирізати) або int (лишити лише всередині), k=N (згладжування цієї форми), slot=N (її колір; типово активний слот), rot=x,y,z (градуси). Ціле число — центр комірки.
 	One per line: x y z, then optional rx ry roll flatTop noise frequency. A value left out takes the defaults below.	По одній на рядок: x y z, далі необов'язкові rx ry roll flatTop noise frequency. Пропущене значення береться з типових нижче.
 	One point x y z per line, in the active object's local cells (or world cells with World). They may float above or sink below the surface: each sample snaps to the nearest surface cell.	Одна точка x y z на рядок, у локальних комірках активного об'єкта (або світових зі Світ). Вони можуть висіти над поверхнею чи заходити під неї: кожен семпл прив'язується до найближчої комірки поверхні.
+	One road per line: x y, x y, …	Одна дорога на рядок: x y, x y, …
 	Only	Лише
 	Only cells of these slots take the pattern, such as 2. Empty is every slot.	Візерунок отримують лише комірки цих слотів, наприклад 2. Порожньо — усі слоти.
 	Only cells of these slots, such as 3 4. Empty is every slot.	Лише комірки цих слотів, наприклад 3 4. Порожньо — усі слоти.
@@ -955,6 +990,7 @@
 	Palette slots the colours may take, such as 3 4 7. Empty is the slots the object already holds.	Слоти палітри, які можуть зайняти кольори, наприклад 3 4 7. Порожньо — слоти, що вже має об'єкт.
 	Palette slots the cut and the skin may touch; empty is every slot.	Слоти палітри, яких можуть торкатися зріз і оболонка; порожньо — усі слоти.
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Слоти палітри, у які потрапляють кольори видів, найближчі першими, наприклад 3 4 7. Порожньо — по слоту на колір виду.
+	Palette slots; 0 leaves one out.	Слоти палітри; 0 пропускає шар.
 	Palettes	Палітри
 	Parallel projection in the viewport, the tracer, and saved images.	Паралельна проєкція у в'юпорті, трасувальнику й збережених зображеннях.
 	Parametric	Параметричний
@@ -995,9 +1031,12 @@
 	Pixels near the key colour are background.	Пікселі біля ключового кольору — тло.
 	Pixels with alpha below 128 are background.	Пікселі з альфою нижче 128 — тло.
 	Place joints	Розставити суглоби
+	Place linked copy	Пов'язана копія
+	Place the planned copies, as one undo step	Розмістити заплановані копії одним кроком скасування
 	Placement turn	Поворот розміщення
 	Plane	Площина
 	Planks	Дошки
+	Planned: {0}	Заплановано: {0}
 	Plant	Рослина
 	Plate length range in cells along the grain.	Діапазон довжини пластини в комірках уздовж волокон.
 	Plate slots	Слоти пластин
@@ -1012,11 +1051,13 @@
 	Points placed: {0}	Поставлено точок: {0}
 	Polygon	Багатокутник
 	Polyline	Ламана
+	Polylines the ground is levelled along	Ламані, уздовж яких вирівнюється земля
 	Pose	Поза
 	Position	Позиція
 	Power	Потужність
 	Power-weighted NEE	NEE за потужністю
 	Prefix	Префікс
+	Preview	Попередній перегляд
 	Preview failed	Помилка перегляду
 	Preview failed.	Помилка перегляду.
 	Preview light	Світло перегляду
@@ -1089,6 +1130,7 @@
 	Render frame	Рендер кадру
 	Replace	Замінити
 	Replace manifest	Замінити маніфест
+	Replace the ground in this box, as one undo step	Замінити землю в цій коробці одним кроком відміни
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Замінити пише кожну комірку; Порожньо додає лише в порожні комірки; Пофарбувати перефарбовує заповнені, щоб спроєктувати текстуру на форму.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Замінити пише кожну комірку; Порожньо додає лише в порожні комірки; Пофарбувати перефарбовує заповнені.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Замінити пише кожну комірку; Порожньо додає лише в порожні комірки; Пофарбувати перефарбовує заповнені; Перетин стирає заповнені комірки поза змішуванням.
@@ -1110,7 +1152,13 @@
 	Rings	Кільця
 	Rings along the length, stripes around it, or random cells.	Кільця по довжині, смуги навколо або випадкові комірки.
 	Rings cuts each ring into sectors, staggered ring to ring; Voronoi gives each cell the nearest of seeds laid out in the rings, for rounder, irregular plates.	Кільця ріжуть кожне кільце на сектори зі зсувом від кільця до кільця; Вороний дає кожній комірці найближчий із сідів, розкладених по кільцях, для кругліших нерівних пластин.
+	Road	Дорога
+	Road width	Ширина дороги
+	Road width in cells	Ширина дороги в комірках
+	Roads	Дороги
+	Rock	Скеля
 	Roll	Крен
+	Rolling hills, or an island that falls to the floor at the edge	Пологі пагорби або острів, що спадає до підлоги біля краю
 	Root	Корінь
 	Rotate 90°	Повернути на 90°
 	Rotation	Обертання
@@ -1141,6 +1189,7 @@
 	Samples	Семпли
 	Samples every pixel takes before it may stop	Семпли на кожен піксель до можливої зупинки
 	Sampling seed: the same seed gives the same noise, frame after frame	Сід семплювання: той самий сід дає той самий шум кадр за кадром
+	Sand	Пісок
 	Sapwood	Заболонь
 	Save	Зберегти
 	Save As…	Зберегти як…
@@ -1159,6 +1208,7 @@
 	Scale across the axis at the origin.	Масштаб поперек осі на початку.
 	Scale at the end of the length.	Масштаб у кінці довжини.
 	Scatter	Розкид
+	Scatter copies	Розкидати копії
 	Scatter over object	Розкидати по об'єкту
 	Scatter over selection	Розкидати по виділенню
 	Scene	Сцена
@@ -1183,6 +1233,8 @@
 	Seed of the random pattern.	Сід випадкового візерунка.
 	Select a bone to pose it.	Виберіть кістку, щоб задати позу.
 	Select connected cells.	Виділити зв'язані комірки.
+	Select every instance of this template	Вибрати всі екземпляри цього шаблону
+	Select instances	Вибрати екземпляри
 	Select the object and pick the voxels this is about	Вибрати об'єкт і виділити вокселі, яких це стосується
 	Select the preview to rotate	Виберіть перегляд для обертання
 	Select voxels by color	Виділити вокселі за кольором
@@ -1223,6 +1275,8 @@
 	Shortest and longest brick, in cells	Найкоротша й найдовша цеглина, у комірках
 	Show	Показати
 	Show All	Показати всі
+	Show a template slot as another slot in this instance only	Показувати слот шаблону іншим слотом лише в цьому екземплярі
+	Show the planned copies as boxes before placing them	Показати заплановані копії рамками до розміщення
 	Show the tree	Показати дерево
 	Shuffles the order rays are visited in; the same seed gives the same result.	Перемішує порядок обходу променів; той самий сід дає той самий результат.
 	Side	Збоку
@@ -1268,6 +1322,7 @@
 	Smooth selection	Згладити виділення
 	Smooth weight	Вага гладкості
 	Snap	Прив'язка
+	Snap to grid	Привʼязати до сітки
 	Snapshot check	Перевірка знімка
 	Soft	М'яко
 	Solid	Суцільне
@@ -1291,6 +1346,7 @@
 	Start	Початок
 	Starter	Заготовка
 	Statistics	Статистика
+	Steep tops and sides	Круті вершини й схили
 	Step	Крок
 	Steps	Кроки
 	Stochastic Sampling GI	Стохастичне семплювання GI
@@ -1339,7 +1395,9 @@
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Дотик: вимк., Швидко, Висока (якість Open Image Denoise); Швидко займає близько половини часу
 	Taper	Звуження
 	Target	Ціль
+	Template	Шаблон
 	Temporal smooth	Часове згладжування
+	Terrain	Рельєф
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: базова текстура кольору, помножена на коефіцієнт і вершинні кольори, у найближчій точці поверхні. Вершини: лише вершинні кольори.
 	That name is taken. Choose another name.	Це ім'я зайняте. Виберіть інше.
@@ -1402,9 +1460,13 @@
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинний кут диска сонця в градусах; 0 — різка тінь.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допуск: жодна коробка не містить порожній блок такої ширини по кожній осі, тож трюм, люк чи діра щонайменше такої ширини лишаються відкритими. Більше — менше коробок і більше заповненого порожнього об'єму; 1 нічого не заповнює.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Верхній шар дошок. Вимк.: верх коробки виділення або об'єкта.
+	The top of the ground	Верх землі
+	The top of the roads	Верх доріг
+	The top of the shore	Верх берега
 	The view changed. A new frame starts once it holds still.	Вид змінився. Новий кадр почнеться, коли він завмре.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Прямокутник виду в концепті, у пікселях: x y ширина висота. Порожньо — усе зображення.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Прямокутник виду в зображенні, у пікселях: x y ширина висота. Порожньо — усе зображення.
+	The water cells	Комірки води
 	The way the boards run.	Напрямок укладання дошок.
 	The way the cells curl, across the axis.	Напрямок завивання комірок, поперек осі.
 	The way the grain runs: an axis through the middle of the wood, or the points of the tube or sweep that made it, so the plates follow its bend.	Напрямок волокон: вісь через середину деревини або точки труби чи протягування, з яких її зроблено, щоб пластини йшли за її згином.
@@ -1456,6 +1518,7 @@
 	Tube thickness as a share of the radius	Товщина труби як частка радіуса
 	Turn	Поворот
 	Turn 90°	Повернути на 90°
+	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Межі повороту навколо Z у градусах; обирається будь-яке кратне 90 всередині
 	Turn bricks toward the surface	Повертати цеглини до поверхні
 	Turns	Витки
 	Turns along the axis	Витків уздовж осі
@@ -1464,6 +1527,8 @@
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Введіть #rrggbb або #rrggbbaa і натисніть Return: MCP set_palette color для активного слота.
 	U	U
 	Undo	Відмінити
+	Ungroup	Розгрупувати
+	Unparent	Прибрати батька
 	Untitled	Без назви
 	Up	Угору
 	Up from the path.	Угору від шляху.
@@ -1496,6 +1561,8 @@
 	Voxels: {0} · objects: {1}	Вокселів: {0} · об'єктів: {1}
 	Wait for the sheet to finish	Дочекайтеся завершення аркуша
 	Wall	Стіна
+	Water	Вода
+	Water level	Рівень води
 	Weather	Вивітрювання
 	Weather object	Зістарити об'єкт
 	Weather selection	Зістарити виділення
@@ -1519,6 +1586,7 @@
 	Which views of Carve from views (in their row order) vote on colours; a view turned off here still shapes the object.	Які види Вирізати за видами (у порядку рядів) голосують за кольори; вимкнений тут вид однаково формує об'єкт.
 	Whole multiplier of the emission	Загальний множник випромінювання
 	Whole object	Увесь об'єкт
+	Whole-number scale bounds, min and max	Межі цілого масштабу, мін. і макс.
 	Width	Ширина
 	Width across the surface in cells; 1 is a one-cell line.	Ширина по поверхні в комірках; 1 — лінія в одну комірку.
 	Width in cells and depth into the solid.	Ширина в комірках і глибина в тіло.
@@ -1652,26 +1720,3 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: незв'язних частин: {1} (окремих деталей: {2}, дрібних уламків: {3}), вокселів поза найбільшою: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: вокселів без дзеркальної пари по {2}: {1}, пар іншого кольору: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-перетягування переміщує. Вставлення потрапляє на грань під курсором.
-	Linked instance	Пов'язаний екземпляр
-	Copies that share these voxels: editing one changes them all.	Копії зі спільними вокселями: правка однієї змінює всі.
-	Template	Шаблон
-	Instances: {0}	Екземплярів: {0}
-	Show a template slot as another slot in this instance only	Показувати слот шаблону іншим слотом лише в цьому екземплярі
-	Place linked copy	Пов'язана копія
-	Add a linked copy beside this object; the first one makes it a template	Додати пов'язану копію поруч з об'єктом; перша робить його шаблоном
-	Select instances	Вибрати екземпляри
-	Select every instance of this template	Вибрати всі екземпляри цього шаблону
-	Make independent	Зробити незалежним
-	Keep these voxels and stop following the template	Залишити ці вокселі й більше не слідувати шаблону
-	Hierarchy	Ієрархія
-	Objects below this one move, turn, and snap with it.	Обʼєкти під цим рухаються, повертаються й привʼязуються разом із ним.
-	Children: {0}	Дочірніх: {0}
-	Group selection	Згрупувати вибране
-	Group the selected objects under a new empty object	Згрупувати вибрані обʼєкти під новим порожнім обʼєктом
-	Ungroup	Розгрупувати
-	Give the children to this object's parent and remove it when empty	Передати дочірні обʼєкти батькові цього обʼєкта й видалити його, якщо він порожній
-	Grid	Сітка
-	Snap to grid	Привʼязати до сітки
-	Move this object and everything below it so its lowest corner lands on the grid	Зсунути цей обʼєкт і все під ним так, щоб його нижній кут ліг на сітку
-	Meet	Зʼєднати
-	Move this object so its connector meets the connector of another object	Зсунути цей обʼєкт так, щоб його зʼєднувач зустрівся зі зʼєднувачем іншого обʼєкта

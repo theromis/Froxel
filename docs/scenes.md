@@ -42,6 +42,67 @@ template: painting a leaf on any of them paints it on all of them.
   object: the template holds voxels only. Copies do not take the source's
   script, so a script reruns into its own object only.
 
+## Scattering
+
+`scatter_instances` (or the Inspector's **Scatter copies** section) places
+linked copies of an object at seeded places, as one undo step:
+
+- **Where.** Base points are drawn in a world box (`min`..`max`; in the
+  window a square of **Reach** cells around the active object's base). Each
+  copy's base, the middle of its footprint at its lowest cell, lands on its
+  point.
+- **Spacing.** A point closer than `spacing` in X and Y to a point already
+  kept, or to an instance of the template already standing, is skipped, so
+  a second scatter over a full area places nothing. A scatter that runs out
+  of room places fewer than `count` and says so.
+- **Rotation.** Each copy is turned a random multiple of 90° about Z inside
+  the `rotation` bounds (`[0, 270]` for any quarter turn, `[90, 90]` for one).
+- **Scale.** Each copy gets a whole-number scale inside the `scale` bounds,
+  1 to 8: every template cell is shown as a block of that size. An edit
+  anywhere in a block changes the template cell, so the block, and the same
+  cell in every other copy, follows. Scaled copies stay linked; the file
+  writes their scale in `MVLK` version 2, and a scene without scaled copies
+  stays version 1, byte for byte.
+- **Seed.** The same seed in the same document gives the same placement;
+  **Preview** (or `previewOnly`) shows the planned copies, as boxes in the
+  viewport, before anything is placed.
+
+**Object brush.** With **Brush** on in the Scatter copies section, a drag
+in Object mode paints linked copies of the active object instead of moving
+objects: where the pointer meets the plane of the object's base, a copy is
+planned whenever it is at least **Spacing** (and one cell) from every
+planned copy and every standing instance. The planned copies show as boxes
+while the stroke is drawn and are placed as one undo step when it ends.
+Each copy's turn and scale come from the seed and its order in the stroke,
+so the same stroke with the same seed paints the same copies. A second
+finger cancels the stroke. Scripts and MCP place the same copies with
+`instance_object` or `scatter_instances`.
+
+## Terrain
+
+`terrain` (or the Inspector's **Terrain** section, or Rhai `terrain`) builds
+the ground of a level in the active object, as one undo step:
+
+- **Shape.** `hills` is rolling noise over the whole box; `island` is a
+  mound whose coast the noise roughens, falling to the floor toward the
+  box's edge. `height`, `feature` (cells across one hill), `roughness`, and
+  `seed` shape it; the same arguments give the same ground.
+- **Water and shore.** With a `water` slot, empty cells up to `waterLevel`
+  fill with water (a glass or emissive slot reads as water in Render mode);
+  `sand` tops the columns at most one cell above it.
+- **Rock.** `rock` tops and faces the columns two or more cells above a
+  neighbour, so cliffs read apart from grass.
+- **Roads.** Each road is a polyline of `[x, y]` local cells. Columns
+  within `roadWidth / 2` of it take the height along the line between its
+  points' ground heights (never below the water) and the `road` slot; two
+  cells beside it blend into the slope.
+- **Rerun.** Cells already in the box are cleared first, so building again
+  with other arguments reshapes the same ground; scatter linked trees or
+  paint them with the object brush afterwards.
+
+Limits: a column is a solid stack (no caves or overhangs); the brush and
+`scatter_instances` place copies on a plane, not on the terrain's surface.
+
 ## Library scene kit
 
 The [Model Library](asset-library.md) holds editable, seeded starters for
@@ -64,6 +125,10 @@ it along; moving a child leaves the parent alone.
 - `set_parent` (or the Hierarchy section's **Parent**) refuses the object
   itself, a parent inside the object (a cycle), and a name two objects
   share. `null` (**None**) unparents.
+- The Objects tree lists every child indented under its parent. Dragging a
+  row onto another object makes that object its parent; dropping it below
+  the rows, or **Unparent** in the row's menu, unparents it. Each is one
+  undo step, and a refusal is shown in the status line.
 - `group_objects` (**Group selection**) adds an object without voxels at the
   lowest corner of the members' cells and parents the members to it. A
   member whose parent is another member keeps it, and the group takes the

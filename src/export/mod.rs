@@ -1425,12 +1425,23 @@ pub(crate) fn gltf_json(bytes: &[u8]) -> Result<Value, String> {
 /// Write a `.glb` and return the quad count. An empty scene is an error
 /// and does not create the file.
 pub fn export_with(session: &Session, path: &Path, options: &MeshExport) -> Result<u32, String> {
-    let built = build_with(session, &without_bake(options));
-    let quads = (built.indices.len() / 6) as u32;
-    if quads == 0 {
+    let rigid = !options.split_objects && session.skeleton.bones.is_empty();
+    let quads = if rigid {
+        // The rigid file holds the same mesh: count it there instead of
+        // building it a second time (a bake changes texels, not triangles).
+        None
+    } else {
+        let built = build_with(session, &without_bake(options));
+        Some((built.indices.len() / 6) as u32)
+    };
+    if quads == Some(0) {
         return Err("Nothing to export.".into());
     }
     let bytes = encode(session, options)?;
+    let quads = match quads {
+        Some(quads) => quads,
+        None => (glb_triangles(&bytes)? / 2) as u32,
+    };
     crate::state::storage::replace(path, &bytes)
         .map_err(|err| format!("Could not write {}: {err}", path.display()))?;
     Ok(quads)

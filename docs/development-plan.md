@@ -139,12 +139,28 @@ rules. Commit verified steps on main. Push and release only on request.
     `group_objects`, `ungroup`, `snap_object` (grid or connector), Rhai, and
     the Inspector's Hierarchy section.
   - Tests: `tests/hierarchy.rs` (11).
-- [ ] Add an object brush and seeded scattering with bounds for spacing,
+- [x] Add an object brush and seeded scattering with bounds for spacing,
   scale and rotation. Preview a stroke, undo it in one step and reproduce
   the same placement from its seed.
+  - Done (2026-12-16, `src/state/scatter.rs`, [scenes.md](scenes.md)).
+    `scatter_instances` draws base points in a world box from a seed, keeps
+    a least spacing (also from standing instances), turns copies by quarter
+    turns inside the rotation bounds, and scales them by whole numbers
+    inside the scale bounds; scaled copies stay linked (`MVLK` version 2,
+    written only when one is scaled). `previewOnly` and the panel's Preview
+    show the plan first. The Scatter copies section's Brush paints linked
+    copies along an Object mode stroke, drawn as boxes, placed as one undo
+    step. MCP, Rhai, and the Inspector.
+  - Tests: `tests/scatter.rs` (10).
 - [ ] Prototype terrain tools for islands, hills, roads and water. Measure
   scene performance before adding levels of detail for engine export.
   Compare silhouette, triangle count and memory at each level.
+  - Terrain prototype done (2026-12-16, `src/tools/terrain.rs`,
+    [scenes.md](scenes.md#terrain)): MCP and Rhai `terrain` and the
+    Inspector's Terrain section build hills or an island with water, sand,
+    rock, and roads, deterministic from a seed, replacing its box as one
+    undo step. Tests: `tests/terrain.rs` (6). Open: performance
+    measurements and levels of detail.
 
 Acceptance exercise: assemble a small playable location using linked assets,
 save it, reopen it and bake it into Godot. Check collisions and placement

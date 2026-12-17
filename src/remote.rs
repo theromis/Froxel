@@ -55,7 +55,7 @@ use render::*;
 use shapes::*;
 pub(crate) use shapes::{
     break_spec, carve_writes, exclude_boxes, fill_writes_mirrored, generate_cells, scatter_spec,
-    smooth_args, tube_writes,
+    smooth_args, terrain_spec, tube_writes,
 };
 pub(crate) use silhouette::{
     decal_writes, fit_writes, hull_writes, optimize_writes, orient_writes, paint_writes,
@@ -431,6 +431,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "voxel.smooth" => smooth(session, &params),
         "voxel.break" => break_end(session, &params),
         "voxel.scatter" => scatter(session, &params),
+        "voxel.terrain" => terrain(session, &params),
         "voxel.joints" => stone::apply_stone(session, &params, Stone::Joints),
         "voxel.column_relief" => stone::apply_stone(session, &params, Stone::Relief),
         "voxel.weather" => stone::apply_stone(session, &params, Stone::Weather),
@@ -711,6 +712,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "modifiers.clear" => modifiers::clear(session, &params),
         "modifiers.get" => modifiers::get(session, &params),
         "object.instance" => links::instance(session, &params),
+        "object.scatter" => links::scatter(session, &params),
         "object.set_instance" => links::set(session, &params),
         "object.make_independent" => links::independent(session, &params),
         "object.templates" => links::list(session, &params),

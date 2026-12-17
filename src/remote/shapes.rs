@@ -768,3 +768,115 @@ pub(super) fn rounded_inside(
     ];
     crate::tools::rounded_inside(point, min, max, radius)
 }
+
+pub(super) fn terrain(session: &mut Session, params: &Value) -> Result<Value, String> {
+    let spec = terrain_spec(params)?;
+    let done = crate::tools::terrain(&session.active().cells, &spec)?;
+    session.write_cells(&done.writes)?;
+    Ok(json!({
+        "ground": done.ground,
+        "water": done.water,
+        "roadColumns": done.road_columns,
+        "peak": done.peak,
+        "voxels": session.voxel_count()
+    }))
+}
+
+/// MCP `terrain` arguments as a spec. Rhai scripts call this too.
+pub(crate) fn terrain_spec(params: &Value) -> Result<crate::tools::TerrainSpec, String> {
+    let defaults = crate::tools::TerrainSpec::default();
+    let kind = match params.get("kind") {
+        None | Some(Value::Null) => defaults.kind,
+        Some(found) => found
+            .as_str()
+            .and_then(crate::tools::TerrainKind::parse)
+            .ok_or("kind is hills or island")?,
+    };
+    let pair = |key: &str, fallback: (i32, i32)| -> Result<(i32, i32), String> {
+        match params.get(key) {
+            None | Some(Value::Null) => Ok(fallback),
+            Some(found) => {
+                let items = found
+                    .as_array()
+                    .filter(|v| v.len() == 2)
+                    .and_then(|v| v.iter().map(as_i32).collect::<Option<Vec<_>>>())
+                    .ok_or_else(|| format!("{key} must be [x, y] whole numbers"))?;
+                Ok((items[0], items[1]))
+            }
+        }
+    };
+    let slot = |key: &str| -> Result<Option<u8>, String> {
+        match params.get(key) {
+            None | Some(Value::Null) => Ok(None),
+            Some(found) => found
+                .as_u64()
+                .filter(|n| (1..=255).contains(n))
+                .map(|n| Some(n as u8))
+                .ok_or_else(|| format!("{key} is a palette index 1..=255")),
+        }
+    };
+    let roads = match params.get("roads") {
+        None | Some(Value::Null) => Vec::new(),
+        Some(Value::Array(list)) => list
+            .iter()
+            .map(|road| {
+                road.as_array()
+                    .ok_or("each road is a list of [x, y] points")?
+                    .iter()
+                    .map(|point| {
+                        point
+                            .as_array()
+                            .filter(|v| v.len() == 2)
+                            .and_then(|v| Some((v[0].as_f64()?, v[1].as_f64()?)))
+                            .filter(|(x, y)| x.is_finite() && y.is_finite())
+                            .ok_or_else(|| "each road point is [x, y]".to_string())
+                    })
+                    .collect::<Result<Vec<_>, String>>()
+            })
+            .collect::<Result<Vec<_>, String>>()?,
+        Some(_) => return Err("roads is a list of roads, each a list of [x, y] points".into()),
+    };
+    let origin = match params.get("origin") {
+        None | Some(Value::Null) => defaults.origin,
+        Some(found) => {
+            let v = super::ivec3(found, "origin")?;
+            (v[0], v[1], v[2])
+        }
+    };
+    let seed = match params.get("seed") {
+        None | Some(Value::Null) => defaults.seed,
+        Some(found) => found
+            .as_u64()
+            .ok_or("seed must be a whole number of at least 0")?,
+    };
+    let int = |key: &str, fallback: i32| -> Result<i32, String> {
+        match params.get(key) {
+            None | Some(Value::Null) => Ok(fallback),
+            Some(found) => as_i32(found).ok_or_else(|| format!("{key} must be a whole number")),
+        }
+    };
+    let spec = crate::tools::TerrainSpec {
+        kind,
+        origin,
+        size: pair("size", defaults.size)?,
+        height: int("height", defaults.height)?,
+        feature: opt_f64(params, "feature")?.unwrap_or(defaults.feature),
+        roughness: opt_f64(params, "roughness")?.unwrap_or(defaults.roughness),
+        seed,
+        water_level: int("waterLevel", defaults.water_level)?,
+        depth: match params.get("depth") {
+            None | Some(Value::Null) => None,
+            Some(found) => Some(as_i32(found).ok_or("depth must be a whole number")?),
+        },
+        palette: slot("palette")?.unwrap_or(defaults.palette),
+        soil: slot("soil")?,
+        sand: slot("sand")?,
+        rock: slot("rock")?,
+        water: slot("water")?,
+        road: slot("road")?,
+        roads,
+        road_width: opt_f64(params, "roadWidth")?.unwrap_or(defaults.road_width),
+    };
+    spec.check()?;
+    Ok(spec)
+}
