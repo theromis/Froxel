@@ -360,6 +360,39 @@ so linked copies in one turn share the work. After both:
 | level | 93.6 | 20.9 | 77.5 | 3.9 |
 | objects | 37.8 | 14.7 | — | — |
 
+### CPU tracer on the scenes, 2026-12-17
+
+With `FROXEL_BENCH_TRACE=1` the benchmark also builds the CPU tracer's
+world (`trace::StillWorld`) and traces a 256² still at 4 samples from the
+document camera (`traceWorldMs`, `traceStillMs`). Same machine and profile
+as above, one run each:
+
+| Scene | Cells | Objects | Tracer world | Still 256², 4 samples | Preview 512² |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| level | 147,854 | 1,001 | 6.4 | 11.9 | 104 |
+| objects | 262,144 | 512 | 12.5 | 11.5 | 178 |
+| dense | 2,097,152 | 1 | 103 | 8.3 | 855 |
+
+A level of 1,000 linked trees is not a tracer problem: its world builds in
+6 ms and a still costs about what a single object's does.
+
+The slow path was `preview`'s mesh, the same `mesh::mesh_listed` the
+viewport's chunks use: six hashed neighbour lookups per cell, 12 million
+for the dense block. It now sets the listed cells as bits over their box
+and looks up only a neighbour missing from it (an exposed face), so a
+solid's inside costs no hash. Same quads:
+
+| Scene | Preview before | Preview | Full mesh before | Full mesh |
+| --- | ---: | ---: | ---: | ---: |
+| dense | 855 | 204 | 494 | 183 |
+| level | 104 | 95 | 20.9 | 12.8 |
+| objects | 178 | 165 | 14.7 | 6.0 |
+| sparse | 715 | 722 | 105 | 129 |
+| stroke | 77 | 74 | 13.8 | 13.5 |
+
+Sparse is isolated cells, every face exposed, so the bits save nothing
+there (its full mesh is within run-to-run spread).
+
 ## Frame times on a device
 
 The benchmark has no window. To time the window itself on a phone, start

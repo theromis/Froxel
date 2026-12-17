@@ -204,6 +204,19 @@ fn scene_benchmark() {
         None
     };
 
+    // The CPU tracer: building its world, then a 256² still at 4 samples.
+    let (trace_world, trace_still) = if std::env::var("FROXEL_BENCH_TRACE").is_ok() && cells > 0 {
+        let started = Instant::now();
+        let world = crate::trace::StillWorld::new(&s);
+        let built = started.elapsed().as_secs_f64();
+        let started = Instant::now();
+        let image = crate::trace::render_still_in(&world, &s, 256, 256, 4, 1);
+        std::hint::black_box(&image);
+        (Some(ms(built)), Some(ms(started.elapsed().as_secs_f64())))
+    } else {
+        (None, None)
+    };
+
     // The menu's glTF export (greedy merge, palette texture).
     let started = Instant::now();
     let dir = tempfile::tempdir().unwrap();
@@ -329,6 +342,8 @@ fn scene_benchmark() {
         "undoSyncMs": ms(undo_sync),
         "undoChunks": undo_chunks,
         "redoMs": ms(redo),
+        "traceWorldMs": trace_world,
+        "traceStillMs": trace_still,
         "exportMs": ms(export),
         "glbBytes": glb.len(),
         "triangles": triangles,

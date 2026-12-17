@@ -157,12 +157,17 @@ pub fn mesh_listed(
 ) -> Mesh {
     let base = base as f32;
     let mut mesh = Mesh::default();
+    // The listed cells as bits over their box: a neighbour found there is
+    // occupied without hashing. Only a neighbour missing from it (an
+    // exposed face, or a cell of `cells` that is not listed) is looked up,
+    // so a solid's interior costs no hash at all.
+    let listed_bits = ListedBits::new(listed);
     for &(cell, slot) in listed {
         let rgb = color(slot);
         let motion = motion(slot);
         for (face, &(dx, dy, dz)) in OFFSETS.iter().enumerate() {
             let neighbor = (cell.0 + dx, cell.1 + dy, cell.2 + dz);
-            if cells.contains_key(&neighbor) {
+            if listed_bits.has(neighbor) || cells.contains_key(&neighbor) {
                 continue;
             }
             push_quad(
@@ -177,6 +182,64 @@ pub fn mesh_listed(
         }
     }
     mesh
+}
+
+/// Listed cells as one bit each over their bounding box, when the box is
+/// small enough (at most 2^28 places, 32 MiB).
+struct ListedBits {
+    lo: Cell,
+    size: (i64, i64, i64),
+    bits: Vec<u64>,
+}
+
+impl ListedBits {
+    fn new(listed: &[(Cell, u8)]) -> Self {
+        let mut lo = (i32::MAX, i32::MAX, i32::MAX);
+        let mut hi = (i32::MIN, i32::MIN, i32::MIN);
+        for &(c, _) in listed {
+            lo = (lo.0.min(c.0), lo.1.min(c.1), lo.2.min(c.2));
+            hi = (hi.0.max(c.0), hi.1.max(c.1), hi.2.max(c.2));
+        }
+        let size = (
+            i64::from(hi.0) - i64::from(lo.0) + 1,
+            i64::from(hi.1) - i64::from(lo.1) + 1,
+            i64::from(hi.2) - i64::from(lo.2) + 1,
+        );
+        let places = size.0.saturating_mul(size.1).saturating_mul(size.2);
+        // Too few cells to pay for the bits, or too large a box: none.
+        if listed.len() < 64 || places <= 0 || places > 1 << 28 {
+            return Self {
+                lo,
+                size: (0, 0, 0),
+                bits: Vec::new(),
+            };
+        }
+        let mut out = Self {
+            lo,
+            size,
+            bits: vec![0; (places as usize).div_ceil(64)],
+        };
+        for &(c, _) in listed {
+            let i = out.index(c).expect("inside its own box");
+            out.bits[i / 64] |= 1 << (i % 64);
+        }
+        out
+    }
+
+    fn index(&self, c: Cell) -> Option<usize> {
+        let x = i64::from(c.0) - i64::from(self.lo.0);
+        let y = i64::from(c.1) - i64::from(self.lo.1);
+        let z = i64::from(c.2) - i64::from(self.lo.2);
+        if x < 0 || y < 0 || z < 0 || x >= self.size.0 || y >= self.size.1 || z >= self.size.2 {
+            return None;
+        }
+        Some(((z * self.size.1 + y) * self.size.0 + x) as usize)
+    }
+
+    fn has(&self, c: Cell) -> bool {
+        self.index(c)
+            .is_some_and(|i| self.bits[i / 64] & (1 << (i % 64)) != 0)
+    }
 }
 
 /// The six faces of every strand box, in the object's local geometric

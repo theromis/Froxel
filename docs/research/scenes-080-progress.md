@@ -405,7 +405,8 @@ plus the ignored `lod_table`).
 
 1. Window: check the Objects tree drag, the Scatter copies brush, and the
    Terrain section by hand.
-2. Scene performance: tracer profiling; levels of detail for strands,
-   skin, and rigged models.
+2. Scene performance: levels of detail for strands, skin, and rigged
+   models. The tracer is not a problem and `preview` of the dense block went
+   from 855 to 204 ms (docs/editor-benchmark.md).
 3. Library: more buildings and props and documentation preview images.
 4. Check the Linked instance and Hierarchy sections by hand in the window.

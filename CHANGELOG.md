@@ -24,6 +24,8 @@
 
 ### Changed
 
+- Faster meshing of solid models: a mesh finds a neighbour among its own cells in a bit set instead of a hash lookup, so `preview` of a solid 128³ block takes 0.2 s instead of 0.86 s and the viewport meshes it in 0.18 s instead of 0.49 s; the CPU tracer on a level of 1,000 linked trees was measured and needs nothing ([docs/editor-benchmark.md](docs/editor-benchmark.md)).
+
 - Faster mesh export and scene meshing: the junction split of a glTF export only re-examines quads whose edges gained corners (a level of an island and 1,000 linked trees exports in 0.3 s instead of 3.3 s, the same file), the export no longer builds the mesh twice, and the viewport meshes a chunk shape once for linked copies and reads a small object's own cells instead of every place of its chunk (the level's full mesh 94 → 21 ms, an edit carried to 1,000 trees 78 → 4 ms). The scene benchmark gained the level scene and the export's time, size, and triangles ([docs/editor-benchmark.md](docs/editor-benchmark.md)).
 
 - A file named on the command line that cannot be opened is an error: `froxel missing.vox` prints `Could not read missing.vox: …` on stderr and exits with status 1, instead of opening the default scene with the error in the status bar (#8).
