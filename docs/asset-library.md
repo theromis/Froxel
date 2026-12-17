@@ -8,6 +8,11 @@ On touch devices, open the file sheet and tap the books icon (**Library**).
 Return with the back arrow (**Back to editor**) or Escape. The built-in collection works offline without
 Python, a catalog build or a browser.
 
+![The built-in models at their default parameters](images/model-library.jpg)
+
+The built-in models at their default parameters, path traced from the same
+angle (`froxel run render` on each one's `.vox`).
+
 - Click a preview to turn it 90 degrees. The editor renders visible cards
   in the background. Search matches all words across names and categories.
 - Search for **Rhai** or **Parametric**, or tick **Parametric**, to find the

@@ -422,6 +422,5 @@ copy is linked and stands one cell over the terrain top under its base.
 2. Scene performance: levels of detail for strands, skin, and rigged
    models. The tracer is not a problem and `preview` of the dense block went
    from 855 to 204 ms (docs/editor-benchmark.md).
-3. Library: more buildings and props, and preview images of the other
-   starters in the docs.
+3. Library: more buildings and props.
 4. Check the Linked instance and Hierarchy sections by hand in the window.
