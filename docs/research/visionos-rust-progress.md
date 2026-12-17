@@ -682,6 +682,8 @@ release workflow runs, covers them. 0.7.0 builds as `CFBundleShortVersionString`
    changing the hand polling adapter.
 5. Isolate chunk indexing from the desktop GPU dependencies.
 6. Confirm R7 with real clicks in the simulator.
-7. Localise the remaining shell texts: the grab, export, library and
-   recovery status lines through more `froxel_tt_*` text calls, and the
-   SwiftUI labels of `TabletopViews.swift` (a String Catalog or the core).
+7. Done 2026-12-17: every SwiftUI label and status line goes through
+   `L(...)` and `froxel_tt_text` into the core's catalogs
+   (`src/tabletop/shell.rs`, `tests/tabletop_shell.rs`); library
+   categories are translated as on the desktop. Errors the core passes on
+   as `"\(error)"` are still English.

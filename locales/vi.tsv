@@ -198,13 +198,17 @@
 	Browse models and add the current document	Duyệt mô hình và thêm tài liệu hiện tại
 	Brush	Cọ
 	Brush size in cells	Kích thước cọ tính bằng ô
+	Brush size: {0}	Cỡ cọ: {0}
 	Budget	Ngân sách
 	Build collision	Dựng va chạm
 	Build every output again (MCP build_project all)	Dựng lại mọi đầu ra (MCP build_project all)
+	Build on a table	Dựng trên bàn
 	Build terrain	Tạo địa hình
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Dựng các đầu ra có nguồn, công thức hoặc tệp đã đổi (MCP build_project)
+	Build with my hands	Dựng bằng tay
 	Build {0} stale	Dựng các mục cũ: {0}
 	Building the sheet…	Đang dựng bảng…
+	Building {0}…	Đang dựng {0}…
 	Bump size in cells	Kích thước u tính bằng ô
 	Bump size in cells.	Kích thước u tính bằng ô.
 	Bytes	Byte
@@ -227,6 +231,7 @@
 	Carve's views	Góc nhìn của Khoét
 	Catalog	Danh mục
 	Cavity	Hốc
+	Cell	Ô
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Ô ở góc nhỏ nhất của hộp: cục bộ theo đối tượng hoạt động, hoặc ô thế giới khi chọn Thế giới.
 	Cells / px	Ô / px
 	Cells a plate's slot reaches in along the normal.	Số ô mà ô màu của tấm ăn vào theo pháp tuyến.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Số ô mỗi pixel ảnh.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Các ô chung mặt, cạnh hoặc góc (26 lân cận) tính là một phần.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Ô: ô bề mặt nằm ngoài nét mực của góc nhìn nhận nét mực gần nhất trong phạm vi này.
+	Cells: {0}	Số ô: {0}
 	Center	Giữa
 	Central	Trung tâm
 	Centre	Tâm
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Màu của ánh sáng môi trường được bake.
 	Colour of the baked sun.	Màu của mặt trời được bake.
 	Colour weight	Trọng số màu
+	Colour {0}	Màu {0}
 	Colours	Màu
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Màu của phép pixel hóa dùng chung cho mọi góc nhìn (pixelate_views colors), giữ mắt và con ngươi làm điểm nhấn.
 	Colours of the shared palette, plus kept accents such as eyes.	Màu của bảng màu chung, cộng các điểm nhấn được giữ như mắt.
@@ -323,6 +330,7 @@
 	Concept	Ý tưởng
 	Cone	Hình nón
 	Confirm delete	Xác nhận xóa
+	Confirm placement	Xác nhận vị trí
 	Conifer	Cây lá kim
 	Connectivity	Kết nối
 	Connector	Đầu nối
@@ -425,6 +433,7 @@
 	Directions	Hướng
 	Dirt	Bụi bẩn
 	Disc size	Kích thước đĩa
+	Discard changes	Bỏ thay đổi
 	Disconnect	Ngắt kết nối
 	Dismiss	Bỏ qua
 	Displace	Dịch chuyển
@@ -482,6 +491,7 @@
 	Export Mesh…	Xuất lưới…
 	Export Models…	Xuất mô hình…
 	Export PNG…	Xuất PNG…
+	Export USDZ	Xuất USDZ
 	Export animation…	Xuất hoạt ảnh…
 	Export mesh…	Xuất lưới…
 	Export models…	Xuất mô hình…
@@ -491,6 +501,7 @@
 	Export tileset…	Xuất bộ ô…
 	Export variants…	Xuất biến thể…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Xuất biến thể… ghi manifest mới chỉ với các bộ đã xuất thay vì gộp vào manifest trong thư mục (MCP export_variants replace)
+	Exported {0}.	Đã xuất {0}.
 	Exposure	Phơi sáng
 	Extra cells between neighbouring clumps; larger shows more dark core.	Thêm ô giữa các cụm lân cận; lớn hơn thì lộ nhiều lõi tối hơn.
 	Extrude	Đùn
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Từ góc nhìn: mỗi ô lấy pixel của góc nhìn có bề mặt gần nhất, lượng tử hóa theo bảng màu. Tắt thì lấp bằng ô màu đang dùng.
 	From views	Từ góc nhìn
 	Front	Trước
+	Front–back	Trước–sau
+	Froxel core	Lõi Froxel
 	Full	Đầy đủ
 	Game	Game
 	Game view	Chế độ xem Game
@@ -733,6 +746,7 @@
 	Largest only	Chỉ lớn nhất
 	Last	Cuối
 	Last depth along the extrusion axis	Độ sâu cuối dọc trục đùn
+	Later	Để sau
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Phủ lớp da mới dọc bề mặt nơi vết cắt tới: ô đặc cạnh đó được tô lại, và khoảng rỗng do vết cắt mở ra được bịt kín.
 	Lay decal	Dán decal
 	Lay planks on object	Lát ván trên đối tượng
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Trọng số tối thiểu khung hình trực tiếp mới nhận
 	Leave out	Bỏ ra
 	Leave the last key out: the first frame follows it	Bỏ khóa cuối: khung đầu theo sau nó
+	Leave the table	Rời bàn
 	Left	Trái
 	Left (side)	Trái (cạnh)
 	Left foot	Bàn chân trái
+	Left–right	Trái–phải
 	Length	Chiều dài
 	Lens aperture; 0 keeps everything in focus.	Khẩu độ ống kính; 0 giữ mọi thứ rõ nét.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Mức chi tiết cho Export mesh và Export models: mô hình trên lưới thô hơn 2, 4 hoặc 8 lần, đưa về lại kích thước; dòng trạng thái cho biết đường viền khớp đến đâu.
@@ -771,6 +787,7 @@
 	Loading…	Đang tải…
 	Load…	Tải…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Số thùy mà các cụm được nhóm vào, chia bởi rãnh sâu hơn; 0 là không có.
+	Lock	Khóa
 	Loft	Loft
 	Long-press to redo	Nhấn giữ để làm lại
 	Longest	Dài nhất
@@ -1002,7 +1019,10 @@
 	Open project…	Mở dự án…
 	Open the full model, including its rig, as an unsaved copy	Mở toàn bộ mô hình, kể cả rig, thành bản sao chưa lưu
 	Open this variation as an unsaved copy that keeps its script and parameters	Mở biến thể này thành bản sao chưa lưu, giữ script và tham số
+	Opened a copy of {0}.	Đã mở một bản sao của {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Đã mở một bản sao của {0}. Chụm bằng cả hai tay để di chuyển, xoay hoặc đổi tỉ lệ.
 	Opened {0}.	Đã mở {0}.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Mở một bản sao trên đế. Chụm bằng cả hai tay để di chuyển, xoay hoặc đổi tỉ lệ.
 	Open…	Mở…
 	Optimize	Tối ưu
 	Optimize to views	Tối ưu theo góc nhìn
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Kích thước mảnh [min, max] tính bằng ô, 1..=16, hoặc một số.
 	Pieces	Mảnh
 	Pieces fall from the top of the box and rest on what is below.	Các mảnh rơi từ đỉnh hộp và nằm lên vật bên dưới.
+	Pinch a table to place the base, then confirm.	Chụm vào một chiếc bàn để đặt đế, rồi xác nhận.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Chụm bằng mắt và ngón tay, hoặc bật tay để chạm vào các ô.
 	Pit depth	Độ sâu hố
 	Pits	Hố
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Số pixel để trống bên trong mép mỗi khung hình
 	Pixels near the key colour are background.	Pixel gần màu khóa là nền.
 	Pixels with alpha below 128 are background.	Pixel có alpha dưới 128 là nền.
+	Place again	Đặt lại
+	Place in front of me	Đặt trước mặt tôi
 	Place joints	Đặt khớp
 	Place linked copy	Bản sao liên kết
+	Place the base in front of you, or pinch a highlighted table.	Đặt đế trước mặt bạn, hoặc chụm vào một chiếc bàn được làm nổi bật.
 	Place the planned copies, as one undo step	Đặt các bản sao dự kiến trong một bước hoàn tác
+	Place {0} on the table	Đặt {0} lên bàn
+	Placement	Vị trí
 	Placement turn	Hướng xoay khi đặt
 	Plane	Mặt phẳng
 	Planks	Ván
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Tô lại bề mặt thay vì thêm lớp lên trên.
 	Recover	Khôi phục
 	Recover unsaved work	Khôi phục công việc chưa lưu
+	Recover unsaved work?	Khôi phục phần việc chưa lưu?
+	Recovered unsaved work.	Đã khôi phục phần việc chưa lưu.
 	Rectangle	Hình chữ nhật
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Các hình chữ nhật cần bỏ, như người cưỡi: x y width height mỗi dòng, tính bằng pixel ảnh như Cắt khung (MCP erase).
 	Redo	Làm lại
@@ -1203,6 +1231,7 @@
 	Replace	Thay thế
 	Replace manifest	Thay manifest
 	Replace the ground in this box, as one undo step	Thay mặt đất trong hộp này, thành một bước hoàn tác
+	Replace the unsaved model?	Thay mô hình chưa lưu?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Thay thế ghi mọi ô; Rỗng chỉ thêm vào ô rỗng; Tô thì tô lại ô đặc, để chiếu texture lên khối.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Thay thế ghi mọi ô; Rỗng chỉ thêm vào ô rỗng; Tô thì tô lại ô đặc.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Thay thế ghi mọi ô; Rỗng chỉ thêm vào ô rỗng; Tô thì tô lại ô đặc; Giao xóa các ô đặc ngoài vùng pha trộn.
@@ -1270,6 +1299,7 @@
 	Save a new model	Lưu mô hình mới
 	Save changes to {0}?	Lưu thay đổi cho {0}?
 	Save copy	Lưu bản sao
+	Save first	Lưu trước
 	Save model view…	Lưu chế độ xem mô hình…
 	Save preview…	Lưu xem trước…
 	Save render…	Lưu render…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Lưu bảng với định dạng siêu dữ liệu đã chọn
 	Save these export options and budget as a profile .json file, for export_mesh profile	Lưu các tùy chọn xuất và ngân sách này thành tệp hồ sơ .json, cho profile của export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lưu hướng xoay này làm Nghỉ của xương, để phần giữ góc trong tệp và bản xuất glTF (MCP set_bone restFromPose)
+	Save to Documents	Lưu vào Tài liệu
 	Save to My models	Lưu vào Mô hình của tôi
 	Saved {0}.	Đã lưu {0}.
 	Save…	Lưu…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Tỉ lệ bán kính mà dải ngoài trải ra, và số tấm của nó (0 là một dải liền).
 	Share of top edge cells a strand starts from.	Tỉ lệ ô mép trên mà sợi bắt đầu từ đó.
 	Share of top edges a curtain runs down from.	Tỉ lệ mép trên mà rèm chạy xuống từ đó.
+	Share {0}	Chia sẻ {0}
 	Sharpness	Độ sắc
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Độ sắc: lũy thừa của trọng số hướng; cao hơn thì gần Gần nhất hơn.
 	Sheet	Bảng
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Số ô đặc được tô dưới bề mặt nhìn thấy dọc mỗi tia; 1 là chỉ bề mặt.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Đặc lấp mọi thứ mà phép loang từ viền hộp không tới được, nên lưới rỗng hoặc hai lớp vỏ ra đặc; lưới hở (lỗ, đường nối, đáy hở) được bịt kín các lỗ tại mép trước. Chẵn lẻ là cách cũ bỏ phiếu chẵn lẻ tia theo X, Y và Z. Vỏ chỉ ghi các ô mà bề mặt chạm tới.
 	Source	Nguồn
+	Space	Không gian
 	Spacing	Khoảng cách
 	Splinter length [min, max] in cells, 1..=64.	Chiều dài dăm [min, max] tính bằng ô, 1..=64.
 	Splinter radius at its base.	Bán kính dăm ở gốc.
@@ -1485,6 +1518,7 @@
 	Texture	Texture
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture: texture màu gốc nhân hệ số nhân màu đỉnh, tại điểm gần nhất của bề mặt. Đỉnh: chỉ màu đỉnh.
 	That name is taken. Choose another name.	Tên đó đã được dùng. Hãy chọn tên khác.
+	The Froxel core did not start: {0}	Lõi Froxel không khởi động: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Bản Mac App Store chạy trong sandbox: công cụ MCP chỉ truy cập tệp bạn đã mở hoặc lưu ở đây và các thư mục bạn cấp quyền. Thư mục đã cấp quyền vẫn giữ sau khi mở lại.
 	The PNG of this view. Several views can be crops of one sheet.	PNG của góc nhìn này. Nhiều góc nhìn có thể là vùng cắt của một bảng.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG để tô: một họa tiết, hoặc vùng cắt của bảng xoay vòng. Pixel nền để nguyên bề mặt.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Bề mặt dịch chuyển tối đa, tính bằng ô
 	The most the surface moves, in cells.	Bề mặt dịch chuyển tối đa, tính bằng ô.
 	The most triangles the glb may have; 0 is no limit	Số tam giác nhiều nhất trong glb; 0 là không giới hạn
+	The move was cancelled.	Đã hủy di chuyển.
 	The needles' slot	Ô màu của lá kim
 	The outline's plane; it is extruded along the other axis	Mặt phẳng của đường viền; nó được đùn theo trục còn lại
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Hình để dán lên bề mặt: mắt, miệng, vằn. Pixel nền để nguyên bề mặt.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Các ô màu mà màu được lượng tử hóa vào, như 3 4 7.
 	The sprite build stopped unexpectedly.	Việc dựng sprite dừng bất ngờ.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Nửa góc đĩa mặt trời tính bằng độ; 0 là bóng sắc.
+	The table has changes that are not saved.	Bàn có thay đổi chưa được lưu.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Dung sai: không hộp nào chứa khối rỗng rộng chừng này trên mỗi trục, nên khoang, cửa sập hoặc lỗ ít nhất rộng chừng này vẫn để mở. Lớn hơn thì ít hộp hơn và lấp nhiều thể tích rỗng hơn; 1 không lấp gì.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lớp trên cùng của ván. Tắt: đỉnh hộp vùng chọn, hoặc của đối tượng.
 	The top of the ground	Lớp trên của mặt đất
@@ -1612,6 +1648,8 @@
 	Turn 90°	Xoay 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Giới hạn xoay quanh Z theo độ; mọi bội số của 90 bên trong đều có thể được chọn
 	Turn bricks toward the surface	Xoay gạch hướng về bề mặt
+	Turn left	Xoay trái
+	Turn right	Xoay phải
 	Turn the parents of this bone so its joint reaches the target	Xoay các xương cha của xương này để khớp của nó chạm tới mục tiêu
 	Turns	Số vòng xoay
 	Turns along the axis	Số vòng xoay dọc trục
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Độ dày dây theo tỉ lệ của hộp
 	With	Với
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Với Gần nhất: hòa sắc ranh giới giữa hai ô màu trên chừng này ô; 0 giữ sắc nét.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Khi bật tay, xoay lòng bàn tay kia về phía bạn để chọn màu, cỡ và đối xứng.
 	With masses: how many cells deeper the grooves between lobes go.	Với khối lớn: rãnh giữa các thùy sâu hơn bao nhiêu ô.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Không có cặp: sắc tối và sáng hơn theo hệ số của màu ô màu.
 	World	Thế giới
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: hướng lên của hình, đặt lên bề mặt tại điểm. 0 0 1 giữ mặt đứng thẳng.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, mỗi dòng một hộp
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	Không thể kiểm tra {0}: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} hốc kín gồm {1} ô trống.
 	{0} is empty.	{0} trống.

@@ -198,13 +198,17 @@
 	Browse models and add the current document	Modellek böngészése és a jelenlegi dokumentum hozzáadása
 	Brush	Ecset
 	Brush size in cells	Ecsetméret cellákban
+	Brush size: {0}	Ecsetméret: {0}
 	Budget	Keret
 	Build collision	Ütközők építése
 	Build every output again (MCP build_project all)	Minden kimenet újraépítése (MCP build_project all)
+	Build on a table	Építés asztalon
 	Build terrain	Terep építése
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Azon kimenetek építése, amelyek forrása, receptje vagy fájlja változott (MCP build_project)
+	Build with my hands	Építés a kezemmel
 	Build {0} stale	Elavultak építése: {0}
 	Building the sheet…	A lap készül…
+	Building {0}…	{0} épül…
 	Bump size in cells	Dudorméret cellákban
 	Bump size in cells.	Dudorméret cellákban.
 	Bytes	Bájt
@@ -227,6 +231,7 @@
 	Carve's views	A faragás nézetei
 	Catalog	Katalógus
 	Cavity	Üregek
+	Cell	Cella
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	A doboz minimális sarkának cellája: az aktív objektumhoz képest helyi, vagy a Világ opcióval világcella.
 	Cells / px	Cella / px
 	Cells a plate's slot reaches in along the normal.	Ahány cellányira egy lemez helye befelé ér a normális mentén.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Cellák képpixelenként.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	A lapon, élen vagy sarkon osztozó cellák (26 szomszéd) egy résznek számítanak.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellák: egy nézet tintáján kívüli felszíni cella az ezen belüli legközelebbi tintát veszi fel.
+	Cells: {0}	Cellák: {0}
 	Center	Közép
 	Central	Középső
 	Centre	Közép
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	A sütött környezeti fény színe.
 	Colour of the baked sun.	A sütött nap színe.
 	Colour weight	Színsúly
+	Colour {0}	{0}. szín
 	Colours	Színek
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	A pixelesítés minden nézet által közös színei (pixelate_views colors), a szemek és pupillák kiemelésként megtartva.
 	Colours of the shared palette, plus kept accents such as eyes.	A közös paletta színei, plusz megtartott kiemelések, például szemek.
@@ -323,6 +330,7 @@
 	Concept	Koncepció
 	Cone	Kúp
 	Confirm delete	Törlés megerősítése
+	Confirm placement	Elhelyezés megerősítése
 	Conifer	Tűlevelű
 	Connectivity	Összefüggőség
 	Connector	Csatlakozó
@@ -425,6 +433,7 @@
 	Directions	Irányok
 	Dirt	Kosz
 	Disc size	Korongméret
+	Discard changes	Változások elvetése
 	Disconnect	Leválasztás
 	Dismiss	Elvetés
 	Displace	Elmozdítás
@@ -482,6 +491,7 @@
 	Export Mesh…	Háló exportálása…
 	Export Models…	Modellek exportálása…
 	Export PNG…	PNG exportálása…
+	Export USDZ	USDZ exportálása
 	Export animation…	Animáció exportálása…
 	Export mesh…	Háló exportálása…
 	Export models…	Modellek exportálása…
@@ -491,6 +501,7 @@
 	Export tileset…	Csempekészlet exportálása…
 	Export variants…	Variánsok exportálása…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	A Variánsok exportálása… új manifesztet ír csak az exportált készletekkel ahelyett, hogy a mappában lévőbe olvasztaná (MCP export_variants replace)
+	Exported {0}.	{0} exportálva.
 	Exposure	Expozíció
 	Extra cells between neighbouring clumps; larger shows more dark core.	Extra cellák a szomszédos csomók között; nagyobb érték több sötét magot mutat.
 	Extrude	Kihúzás
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Nézetekből: minden cella annak a nézetnek a pixelét kapja, amelynek felülete a legközelebb van, a palettára kvantálva. Kikapcsolva az aktív hellyel tölt ki.
 	From views	Nézetekből
 	Front	Elöl
+	Front–back	Elöl–hátul
+	Froxel core	Froxel-mag
 	Full	Teljes
 	Game	Játék
 	Game view	Játéknézet
@@ -733,6 +746,7 @@
 	Largest only	Csak a legnagyobb
 	Last	Utolsó
 	Last depth along the extrusion axis	Utolsó mélység a kihúzás tengelye mentén
+	Later	Később
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Új bőr fektetése a felületre, ameddig a vágás ért: a mellette lévő tömör cellák átszíneződnek, a vágás által nyitott üreg pedig lezárul.
 	Lay decal	Matrica felhelyezése
 	Lay planks on object	Deszkák fektetése az objektumra
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Egy új élő képkocka legkisebb súlya
 	Leave out	Kihagyás
 	Leave the last key out: the first frame follows it	Az utolsó kulcs kihagyása: az első képkocka követi
+	Leave the table	Asztal elhagyása
 	Left	Bal
 	Left (side)	Bal (oldal)
 	Left foot	Bal láb
+	Left–right	Bal–jobb
 	Length	Hossz
 	Lens aperture; 0 keeps everything in focus.	Objektívrekesz; 0 mindent élesen tart.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Részletességi szint az Export mesh és Export models számára: a modell 2, 4 vagy 8-szor durvább rácson, visszaméretezve; az állapotsor jelzi, mennyire egyezik a körvonala.
@@ -771,6 +787,7 @@
 	Loading…	Betöltés…
 	Load…	Betöltés…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lebenyek, amelyekbe a csomók csoportosulnak, mélyebb hornyokkal elválasztva; 0 nincs.
+	Lock	Zárolás
 	Loft	Loft
 	Long-press to redo	Hosszan nyomva újra
 	Longest	Leghosszabb
@@ -1002,7 +1019,10 @@
 	Open project…	Projekt megnyitása…
 	Open the full model, including its rig, as an unsaved copy	A teljes modell megnyitása a rigjével együtt, mentetlen másolatként
 	Open this variation as an unsaved copy that keeps its script and parameters	E variáció megnyitása mentetlen másolatként, amely megtartja a szkriptjét és paramétereit
+	Opened a copy of {0}.	Megnyílt {0} másolata.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Megnyílt {0} másolata. Csípj mindkét kézzel a mozgatáshoz, forgatáshoz vagy méretezéshez.
 	Opened {0}.	{0} megnyitva.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Másolatot nyit az alapon. Csípj mindkét kézzel a mozgatáshoz, forgatáshoz vagy méretezéshez.
 	Open…	Megnyitás…
 	Optimize	Optimalizálás
 	Optimize to views	Optimalizálás nézetekhez
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Darabméret [min, max] cellákban, 1..=16, vagy egyetlen szám.
 	Pieces	Darabok
 	Pieces fall from the top of the box and rest on what is below.	A darabok a doboz tetejéről hullanak, és megállnak azon, ami alattuk van.
+	Pinch a table to place the base, then confirm.	Csípj egy asztalra az alap lerakásához, majd erősítsd meg.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Csippentsen szemmel és ujjal, vagy kapcsolja be a kezeket a cellák érintéséhez.
 	Pit depth	Gödörmélység
 	Pits	Gödrök
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Az egyes képkockák szélén belül szabadon hagyott pixelek
 	Pixels near the key colour are background.	A kulcsszínhez közeli pixelek háttérnek számítanak.
 	Pixels with alpha below 128 are background.	A 128 alatti alfájú pixelek háttérnek számítanak.
+	Place again	Újra elhelyezés
+	Place in front of me	Elhelyezés előttem
 	Place joints	Ízületek elhelyezése
 	Place linked copy	Csatolt másolat
+	Place the base in front of you, or pinch a highlighted table.	Tedd magad elé az alapot, vagy csípj egy kiemelt asztalra.
 	Place the planned copies, as one undo step	A tervezett másolatok elhelyezése egyetlen visszavonási lépésként
+	Place {0} on the table	{0} az asztalra
+	Placement	Elhelyezés
 	Placement turn	Elhelyezési elfordulás
 	Plane	Sík
 	Planks	Deszkák
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	A felület átszínezése réteg hozzáadása helyett.
 	Recover	Helyreállítás
 	Recover unsaved work	Mentetlen munka helyreállítása
+	Recover unsaved work?	Visszaállítod a mentetlen munkát?
+	Recovered unsaved work.	A mentetlen munka visszaállt.
 	Rectangle	Téglalap
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Elvetendő téglalapok, például egy lovas: x y szélesség magasság soronként, képpixelben, mint a Kivágás (MCP erase).
 	Redo	Újra
@@ -1203,6 +1231,7 @@
 	Replace	Csere
 	Replace manifest	Manifeszt cseréje
 	Replace the ground in this box, as one undo step	A talaj cseréje ebben a dobozban, egy visszavonási lépésként
+	Replace the unsaved model?	Lecseréled a mentetlen modellt?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át, textúra formára vetítéséhez.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át; a Metszet törli a keverésen kívüli tömör cellákat.
@@ -1270,6 +1299,7 @@
 	Save a new model	Új modell mentése
 	Save changes to {0}?	Menti a(z) {0} módosításait?
 	Save copy	Másolat mentése
+	Save first	Előbb mentés
 	Save model view…	Modellnézet mentése…
 	Save preview…	Előnézet mentése…
 	Save render…	Render mentése…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	A lap mentése a kiválasztott metaadat-formátummal
 	Save these export options and budget as a profile .json file, for export_mesh profile	Ezen exportbeállítások és a keret mentése .json profilfájlként, az export_mesh profile-hoz
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	E forgatás mentése a csont Nyugalmaként, hogy a rész megtartsa a szöget a fájlban és a glTF-exportban (MCP set_bone restFromPose)
+	Save to Documents	Mentés a Dokumentumokba
 	Save to My models	Mentés a Saját modellekbe
 	Saved {0}.	{0} mentve.
 	Save…	Mentés…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	A sugár hányada, amelyet a külső sáv átfog, és lemezei (0 egyetlen megszakítatlan sáv).
 	Share of top edge cells a strand starts from.	A felső élcellák aránya, amelyekből szál indul.
 	Share of top edges a curtain runs down from.	A felső élek aránya, amelyekről függöny fut le.
+	Share {0}	{0} megosztása
 	Sharpness	Élesség
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Élesség: az irányultsági súly kitevője; nagyobb közelebb áll a Legközelebbihez.
 	Sheet	Nézetlap
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	A látható felület alá festett tömör cellák minden sugár mentén; 1 csak a felület.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	A Tömör mindent kitölt, amit a doboz széléről induló elárasztás nem ér el, így az üreges vagy kettős falú háló tömörnek adódik; a nyitott háló (lyukak, varratok, nyitott alj) nyílásai előbb a peremüknél lezáródnak. A Paritás a sugárparitás régebbi szavazása X, Y és Z mentén. A Héj csak a felület által érintett cellákat írja.
 	Source	Forrás
+	Space	Tér
 	Spacing	Térköz
 	Splinter length [min, max] in cells, 1..=64.	Szilánkhossz [min, max] cellákban, 1..=64.
 	Splinter radius at its base.	Szilánksugár a tövénél.
@@ -1485,6 +1518,7 @@
 	Texture	Textúra
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textúra: az alapszín-textúra szorozva a tényezőjével és a csúcsszínekkel, a felület legközelebbi pontjában. Csúcs: csak csúcsszínek.
 	That name is taken. Choose another name.	Ez a név foglalt. Válasszon másik nevet.
+	The Froxel core did not start: {0}	A Froxel-mag nem indult el: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	A Mac App Store-os build homokozóban fut: az MCP eszközök csak az itt megnyitott vagy mentett fájlokat és a megadott mappákat érik el. A megadott mappa újraindítás után is elérhető marad.
 	The PNG of this view. Several views can be crops of one sheet.	E nézet PNG-je. Több nézet is lehet egyetlen lap kivágása.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	A festendő PNG: minta vagy a körbefordulós lap kivágása. A háttérpixelek a felületet érintetlenül hagyják.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	A felület legnagyobb elmozdulása, cellákban
 	The most the surface moves, in cells.	A felület legnagyobb elmozdulása, cellákban.
 	The most triangles the glb may have; 0 is no limit	A legtöbb háromszög a glb-ben; 0 nincs korlát
+	The move was cancelled.	A mozgatás megszakadt.
 	The needles' slot	A tűlevelek helye
 	The outline's plane; it is extruded along the other axis	A körvonal síkja; a másik tengely mentén húzódik ki
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	A felületre helyezendő kép: szem, száj, jelölés. A háttérpixelek a felületet érintetlenül hagyják.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	A helyek, amelyekbe a színek kvantálódnak, például 3 4 7.
 	The sprite build stopped unexpectedly.	A sprite-készítés váratlanul leállt.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	A napkorong félszöge fokban; 0 éles árnyék.
+	The table has changes that are not saved.	Az asztalon mentetlen változások vannak.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	A tűrés: egyetlen doboz sem tartalmaz ilyen széles üres blokkot egyik tengelyen sem, így a legalább ilyen széles raktér, nyílás vagy lyuk nyitva marad. Nagyobb érték kevesebb dobozt és több kitöltött üres térfogatot jelent; 1 semmit sem tölt ki.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	A deszkák felső rétege. Ki: a kijelölés vagy az objektum dobozának teteje.
 	The top of the ground	A talaj teteje
@@ -1612,6 +1648,8 @@
 	Turn 90°	Forgatás 90°-kal
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Z körüli forgatás határai fokban; a benne lévő bármely 90 többszöröse sorsolható
 	Turn bricks toward the surface	Téglák fordítása a felület felé
+	Turn left	Forgatás balra
+	Turn right	Forgatás jobbra
 	Turn the parents of this bone so its joint reaches the target	A csont szülőinek forgatása, hogy az ízülete elérje a célt
 	Turns	Fordulatok
 	Turns along the axis	Fordulatok a tengely mentén
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Drótvastagság a doboz hányadaként
 	With	Ezzel
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Legközelebbivel: a két hely közötti határ ditherelése ennyi cellán át; 0 élesen hagyja.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Bekapcsolt kezekkel fordítsd a másik tenyered magad felé: színek, méret és tükrözés.
 	With masses: how many cells deeper the grooves between lobes go.	Tömegekkel: hány cellával mélyebbek a lebenyek közötti hornyok.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Párok nélkül: a sötétebb és világosabb árnyalat a hely színének tényezőiként.
 	World	Világ
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: a kép felfelé iránya, a pontban a felületre fektetve. A 0 0 1 egy lapot függőlegesen tart.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, soronként egy doboz
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} nem ellenőrizhető: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} zárt üreg {1} üres cellával.
 	{0} is empty.	{0} üres.

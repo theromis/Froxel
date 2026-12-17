@@ -198,13 +198,17 @@
 	Browse models and add the current document	Răsfoiește modelele și adaugă documentul curent
 	Brush	Pensulă
 	Brush size in cells	Mărimea pensulei, în celule
+	Brush size: {0}	Mărimea pensulei: {0}
 	Budget	Buget
 	Build collision	Construiește coliziunea
 	Build every output again (MCP build_project all)	Construiește din nou toate ieșirile (MCP build_project all)
+	Build on a table	Construiește pe o masă
 	Build terrain	Construiește terenul
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Construiește ieșirile a căror sursă, rețetă sau fișier s-a schimbat (MCP build_project)
+	Build with my hands	Construiește cu mâinile
 	Build {0} stale	Construiește învechitele: {0}
 	Building the sheet…	Se construiește planșa…
+	Building {0}…	Se construiește {0}…
 	Bump size in cells	Mărimea umflăturii, în celule
 	Bump size in cells.	Mărimea umflăturii, în celule.
 	Bytes	Octeți
@@ -227,6 +231,7 @@
 	Carve's views	Vederile sculptării
 	Catalog	Catalog
 	Cavity	Cavitate
+	Cell	Celulă
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Celula colțului minim al cutiei: locală obiectului activ sau o celulă din lume cu Lume.
 	Cells / px	Celule / px
 	Cells a plate's slot reaches in along the normal.	Câte celule pătrunde slotul unei plăci de-a lungul normalei.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Celule per pixel de imagine.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Celulele care au în comun o față, o muchie sau un colț (26 de vecini) contează ca o singură parte.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celule: o celulă de suprafață din afara cernelii unei vederi ia cea mai apropiată cerneală în această distanță.
+	Cells: {0}	Celule: {0}
 	Center	Centru
 	Central	Central
 	Centre	Centru
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Culoarea luminii ambientale coapte.
 	Colour of the baked sun.	Culoarea soarelui copt.
 	Colour weight	Pondere culoare
+	Colour {0}	Culoarea {0}
 	Colours	Culori
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Culorile pixelării comune tuturor vederilor (pixelate_views colors), cu ochii și pupilele păstrate ca accente.
 	Colours of the shared palette, plus kept accents such as eyes.	Culorile paletei comune, plus accentele păstrate precum ochii.
@@ -323,6 +330,7 @@
 	Concept	Concept
 	Cone	Con
 	Confirm delete	Confirmă ștergerea
+	Confirm placement	Confirmă plasarea
 	Conifer	Conifer
 	Connectivity	Conectivitate
 	Connector	Conector
@@ -425,6 +433,7 @@
 	Directions	Direcții
 	Dirt	Murdărie
 	Disc size	Mărime disc
+	Discard changes	Renunță la modificări
 	Disconnect	Deconectare
 	Dismiss	Închide
 	Displace	Deplasare
@@ -482,6 +491,7 @@
 	Export Mesh…	Export mesh…
 	Export Models…	Export modele…
 	Export PNG…	Export PNG…
+	Export USDZ	Exportă USDZ
 	Export animation…	Exportă animația…
 	Export mesh…	Export mesh…
 	Export models…	Export modele…
@@ -491,6 +501,7 @@
 	Export tileset…	Exportă setul de dale…
 	Export variants…	Export variante…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Export variante… scrie un manifest nou doar cu seturile exportate în loc să-l combine cu cel din folder (MCP export_variants replace)
+	Exported {0}.	{0} exportat.
 	Exposure	Expunere
 	Extra cells between neighbouring clumps; larger shows more dark core.	Celule suplimentare între smocurile vecine; mai mare arată mai mult din miezul întunecat.
 	Extrude	Extrudare
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Din vederi: fiecare celulă ia pixelul vederii a cărei suprafață este cea mai apropiată, cuantizat la paletă. Oprit umple slotul activ.
 	From views	Din vederi
 	Front	Față
+	Front–back	Față–spate
+	Froxel core	Nucleul Froxel
 	Full	Complet
 	Game	Joc
 	Game view	Vedere Joc
@@ -733,6 +746,7 @@
 	Largest only	Doar cea mai mare
 	Last	Ultimul
 	Last depth along the extrusion axis	Ultima adâncime de-a lungul axei de extrudare
+	Later	Mai târziu
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Așază o piele nouă de-a lungul suprafeței unde a ajuns tăietura: celulele solide de lângă ea sunt recolorate, iar un gol deschis de tăietură este sigilat.
 	Lay decal	Aplică decal
 	Lay planks on object	Așază scânduri pe obiect
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Ponderea minimă pe care o primește un nou cadru live
 	Leave out	Omite
 	Leave the last key out: the first frame follows it	Omite ultima cheie: primul cadru o urmează
+	Leave the table	Părăsește masa
 	Left	Stânga
 	Left (side)	Stânga (lateral)
 	Left foot	Laba stângă
+	Left–right	Stânga–dreapta
 	Length	Lungime
 	Lens aperture; 0 keeps everything in focus.	Diafragma obiectivului; 0 păstrează totul în focus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Nivel de detaliu pentru Export mesh și Export models: modelul pe o grilă de 2, 4 sau 8 ori mai grosieră, readus la mărime; bara de stare arată cât de bine se potrivește conturul.
@@ -771,6 +787,7 @@
 	Loading…	Se încarcă…
 	Load…	Încarcă…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobii în care sunt grupate smocurile, despărțiți de șanțuri mai adânci; 0 înseamnă niciunul.
+	Lock	Blocare
 	Loft	Loft
 	Long-press to redo	Apăsați lung pentru refacere
 	Longest	Cea mai lungă
@@ -1002,7 +1019,10 @@
 	Open project…	Deschide proiect…
 	Open the full model, including its rig, as an unsaved copy	Deschide modelul complet, inclusiv rigul, ca o copie nesalvată
 	Open this variation as an unsaved copy that keeps its script and parameters	Deschide această variație ca o copie nesalvată care își păstrează scriptul și parametrii
+	Opened a copy of {0}.	S-a deschis o copie a {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	S-a deschis o copie a {0}. Ciupește cu ambele mâini ca s-o muți, s-o rotești sau s-o scalezi.
 	Opened {0}.	S-a deschis {0}.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Deschide o copie pe bază. Ciupește cu ambele mâini ca s-o muți, s-o rotești sau s-o scalezi.
 	Open…	Deschidere…
 	Optimize	Optimizare
 	Optimize to views	Optimizare după vederi
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Mărimea piesei [min, max] în celule, 1..=16, sau un singur număr.
 	Pieces	Piese
 	Pieces fall from the top of the box and rest on what is below.	Piesele cad din partea de sus a cutiei și se opresc pe ce este dedesubt.
+	Pinch a table to place the base, then confirm.	Ciupește o masă ca să așezi baza, apoi confirmă.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Ciupiți cu ochii și degetele sau porniți mâinile ca să atingeți celulele.
 	Pit depth	Adâncime groapă
 	Pits	Gropi
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Pixelii lăsați liberi în interiorul marginii fiecărui cadru
 	Pixels near the key colour are background.	Pixelii apropiați de culoarea cheie sunt fundal.
 	Pixels with alpha below 128 are background.	Pixelii cu alfa sub 128 sunt fundal.
+	Place again	Plasează din nou
+	Place in front of me	Plasează în fața mea
 	Place joints	Plasează îmbinările
 	Place linked copy	Copie legată
+	Place the base in front of you, or pinch a highlighted table.	Așază baza în fața ta sau ciupește o masă evidențiată.
 	Place the planned copies, as one undo step	Plasează copiile planificate ca un singur pas de anulare
+	Place {0} on the table	Pune {0} pe masă
+	Placement	Plasare
 	Placement turn	Rotire la plasare
 	Plane	Plan
 	Planks	Scânduri
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Recolorează suprafața în loc să adauge un strat pe ea.
 	Recover	Recuperare
 	Recover unsaved work	Recuperează munca nesalvată
+	Recover unsaved work?	Recuperezi lucrul nesalvat?
+	Recovered unsaved work.	Lucrul nesalvat a fost recuperat.
 	Rectangle	Dreptunghi
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Dreptunghiuri de eliminat, de exemplu un călăreț: x y width height pe linie, în pixeli de imagine ca Decupare (MCP erase).
 	Redo	Refacere
@@ -1203,6 +1231,7 @@
 	Replace	Înlocuire
 	Replace manifest	Înlocuiește manifestul
 	Replace the ground in this box, as one undo step	Înlocuiește solul din această cutie, ca un singur pas de anulare
+	Replace the unsaved model?	Înlocuiești modelul nesalvat?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide, pentru a proiecta o textură pe o formă.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Înlocuire scrie fiecare celulă; Gol adaugă doar în celulele goale; Pictare recolorează celulele solide; Intersecție șterge celulele solide din afara amestecului.
@@ -1270,6 +1299,7 @@
 	Save a new model	Salvează un model nou
 	Save changes to {0}?	Salvați modificările în {0}?
 	Save copy	Salvează copia
+	Save first	Salvează întâi
 	Save model view…	Salvare vedere model…
 	Save preview…	Salvare previzualizare…
 	Save render…	Salvare randare…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Salvează foaia cu formatul de metadate selectat
 	Save these export options and budget as a profile .json file, for export_mesh profile	Salvează aceste opțiuni de export și bugetul ca fișier de profil .json, pentru profile din export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salvează această rotire ca Repaus al osului, astfel încât partea își păstrează unghiul în fișier și în exportul glTF (MCP set_bone restFromPose)
+	Save to Documents	Salvează în Documente
 	Save to My models	Salvează în Modelele mele
 	Saved {0}.	S-a salvat {0}.
 	Save…	Salvează…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Proporția din rază pe care o acoperă banda exterioară și plăcile ei (0 este o bandă neîntreruptă).
 	Share of top edge cells a strand starts from.	Proporția celulelor de pe muchiile de sus din care pornește un fir.
 	Share of top edges a curtain runs down from.	Proporția muchiilor de sus de pe care coboară o perdea.
+	Share {0}	Partajează {0}
 	Sharpness	Claritate
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Claritate: puterea ponderii de orientare; mai mare este mai aproape de Cel mai apropiat.
 	Sheet	Planșă
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Celule solide pictate sub suprafața vizibilă de-a lungul fiecărei raze; 1 este doar suprafața.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Plin umple tot ce nu poate atinge o inundare de la marginea cutiei, astfel încât un mesh gol sau cu pereți dubli iese plin; la un mesh deschis (găuri, îmbinări, o parte de jos deschisă) deschiderile sunt mai întâi sigilate la margini. Paritate este votul mai vechi al parității razelor pe X, Y și Z. Carapace scrie doar celulele atinse de suprafață.
 	Source	Sursă
+	Space	Spațiu
 	Spacing	Distanțare
 	Splinter length [min, max] in cells, 1..=64.	Lungimea așchiei [min, max] în celule, 1..=64.
 	Splinter radius at its base.	Raza așchiei la bază.
@@ -1485,6 +1518,7 @@
 	Texture	Textură
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textură: textura de culoare de bază înmulțită cu factorul ei și cu culorile vârfurilor, în cel mai apropiat punct al suprafeței. Vârf: doar culorile vârfurilor.
 	That name is taken. Choose another name.	Numele este ocupat. Alegeți alt nume.
+	The Froxel core did not start: {0}	Nucleul Froxel nu a pornit: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Versiunea din Mac App Store rulează în sandbox: uneltele MCP ajung doar la fișierele deschise sau salvate aici și la folderele cărora le acordați acces. Un folder cu acces acordat rămâne așa și după o relansare.
 	The PNG of this view. Several views can be crops of one sheet.	PNG-ul acestei vederi. Mai multe vederi pot fi decupări dintr-o singură planșă.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG-ul de pictat: un model sau o decupare din planșa de rotație. Pixelii de fundal lasă suprafața neatinsă.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Cel mai mult cu cât se mută suprafața, în celule
 	The most the surface moves, in cells.	Cel mai mult cu cât se mută suprafața, în celule.
 	The most triangles the glb may have; 0 is no limit	Cele mai multe triunghiuri în glb; 0 înseamnă fără limită
+	The move was cancelled.	Mutarea a fost anulată.
 	The needles' slot	Slotul acelor
 	The outline's plane; it is extruded along the other axis	Planul conturului; este extrudat de-a lungul celeilalte axe
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Imaginea de așezat pe suprafață: un ochi, o gură, un marcaj. Pixelii de fundal lasă suprafața neatinsă.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Sloturile în care sunt cuantizate culorile, de exemplu 3 4 7.
 	The sprite build stopped unexpectedly.	Construirea sprite-urilor s-a oprit neașteptat.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Semiunghiul discului solar, în grade; 0 este o umbră dură.
+	The table has changes that are not saved.	Masa are modificări nesalvate.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleranța: nicio cutie nu conține un bloc gol atât de lat pe fiecare axă, astfel încât o cală, o trapă sau o gaură cel puțin atât de lată rămâne deschisă. Mai mare înseamnă mai puține cutii și mai mult volum gol umplut; 1 nu umple nimic.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Stratul de sus al scândurilor. Oprit: partea de sus a cutiei selecției sau a obiectului.
 	The top of the ground	Partea de sus a solului
@@ -1612,6 +1648,8 @@
 	Turn 90°	Rotire 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Limitele rotirii în jurul lui Z în grade; se alege orice multiplu de 90 dinăuntru
 	Turn bricks toward the surface	Rotește cărămizile spre suprafață
+	Turn left	Rotește la stânga
+	Turn right	Rotește la dreapta
 	Turn the parents of this bone so its joint reaches the target	Rotește părinții acestui os ca articulația lui să atingă ținta
 	Turns	Spire
 	Turns along the axis	Spire de-a lungul axei
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Grosimea firului ca proporție din cutie
 	With	Cu
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Cu Cel mai apropiat: amestecă prin dithering granița dintre două sloturi pe atâtea celule; 0 o păstrează clară.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Cu mâinile active, întoarce cealaltă palmă spre tine pentru culori, mărime și oglindă.
 	With masses: how many cells deeper the grooves between lobes go.	Cu mase: cu câte celule mai adânc merg șanțurile dintre lobi.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Fără perechi: nuanța mai închisă și cea mai deschisă ca factori ai culorii slotului.
 	World	Lume
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: direcția sus a imaginii, așezată pe suprafață în punct. 0 0 1 păstrează o față verticală.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, o cutie pe linie
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} nu a putut fi verificat: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} goluri închise de {1} celule goale.
 	{0} is empty.	{0} este gol.

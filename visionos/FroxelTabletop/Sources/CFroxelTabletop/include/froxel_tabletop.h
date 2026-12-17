@@ -350,6 +350,9 @@ int32_t froxel_tt_set_language(const char *locale);
 int32_t froxel_tt_outcome_text(FxTabletop *tabletop, int32_t outcome, char *buffer, size_t capacity);
 int32_t froxel_tt_hands_note(uint32_t status, char *buffer, size_t capacity);
 int32_t froxel_tt_file_text(uint32_t kind, const char *name, char *buffer, size_t capacity);
+/* A text of the shell by its English (the core's list, src/tabletop/shell.rs),
+ * {0} filled with arg (NULL: empty); FX_ERR_RANGE for a text not listed. */
+int32_t froxel_tt_text(const char *english, const char *arg, char *buffer, size_t capacity);
 
 /* Hands: the shell polls ARKit hand tracking once per frame and passes the
  * raw skeletons; cursors, targets, pinches and edits are the core's. */

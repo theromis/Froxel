@@ -4,3 +4,10 @@
 // or file work of its own. Every other file in this target is compiled only
 // for visionOS; on the macOS host the module is empty.
 @_exported import FroxelRuntime
+
+/// A text of the shell in the language shown, from the core's catalogs:
+/// every one is listed in `src/tabletop/shell.rs` (`tests/tabletop_shell.rs`
+/// checks), `{0}` filled with `arg`.
+func L(_ english: String, _ arg: String = "") -> String {
+    FroxelCore.text(english, arg)
+}

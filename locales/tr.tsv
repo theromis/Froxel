@@ -198,13 +198,17 @@
 	Browse models and add the current document	Modellere göz at ve geçerli belgeyi ekle
 	Brush	Fırça
 	Brush size in cells	Fırça boyutu, hücre cinsinden
+	Brush size: {0}	Fırça boyutu: {0}
 	Budget	Bütçe
 	Build collision	Çarpışma oluştur
 	Build every output again (MCP build_project all)	Tüm çıktıları yeniden derle (MCP build_project all)
+	Build on a table	Bir masada inşa et
 	Build terrain	Arazi oluştur
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Kaynağı, tarifi veya dosyası değişen çıktıları derle (MCP build_project)
+	Build with my hands	Ellerimle inşa et
 	Build {0} stale	Eskimişleri derle: {0}
 	Building the sheet…	Sayfa oluşturuluyor…
+	Building {0}…	{0} inşa ediliyor…
 	Bump size in cells	Tümsek boyutu, hücre cinsinden
 	Bump size in cells.	Tümsek boyutu, hücre cinsinden.
 	Bytes	Bayt
@@ -227,6 +231,7 @@
 	Carve's views	Oymanın görünümleri
 	Catalog	Katalog
 	Cavity	Oyuk
+	Cell	Hücre
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Kutunun en küçük köşesinin hücresi: etkin nesneye yerel veya Dünya ile bir dünya hücresi.
 	Cells / px	Hücre / px
 	Cells a plate's slot reaches in along the normal.	Bir plakanın yuvasının normal boyunca içeri uzandığı hücreler.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Görüntü pikseli başına hücre.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Bir yüz, kenar veya köşe paylaşan hücreler (26 komşu) tek parça sayılır.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Hücre: bir görünümün mürekkebi dışındaki bir yüzey hücresi, bu mesafe içindeki en yakın mürekkebi alır.
+	Cells: {0}	Hücre: {0}
 	Center	Merkez
 	Central	Merkezi
 	Centre	Orta
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Pişirilmiş ortam ışığının rengi.
 	Colour of the baked sun.	Pişirilmiş güneşin rengi.
 	Colour weight	Renk ağırlığı
+	Colour {0}	Renk {0}
 	Colours	Renkler
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Tüm görünümlerin paylaştığı pikselleştirme renkleri (pixelate_views colors); gözler ve göz bebekleri vurgu olarak korunur.
 	Colours of the shared palette, plus kept accents such as eyes.	Paylaşılan paletin renkleri, artı gözler gibi korunan vurgular.
@@ -323,6 +330,7 @@
 	Concept	Konsept
 	Cone	Koni
 	Confirm delete	Silmeyi onayla
+	Confirm placement	Yerleşimi onayla
 	Conifer	Kozalaklı
 	Connectivity	Bağlantı
 	Connector	Bağlayıcı
@@ -425,6 +433,7 @@
 	Directions	Yönler
 	Dirt	Kir
 	Disc size	Disk boyutu
+	Discard changes	Değişiklikleri at
 	Disconnect	Bağlantıyı kes
 	Dismiss	Kapat
 	Displace	Kaydır
@@ -482,6 +491,7 @@
 	Export Mesh…	Mesh'i dışa aktar…
 	Export Models…	Modelleri dışa aktar…
 	Export PNG…	PNG dışa aktar…
+	Export USDZ	USDZ olarak dışa aktar
 	Export animation…	Animasyonu dışa aktar…
 	Export mesh…	Mesh'i dışa aktar…
 	Export models…	Modelleri dışa aktar…
@@ -491,6 +501,7 @@
 	Export tileset…	Karo setini dışa aktar…
 	Export variants…	Varyantları dışa aktar…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varyantları dışa aktar…, klasördekiyle birleştirmek yerine yalnızca dışa aktarılan setleri içeren yeni bir manifest yazar (MCP export_variants replace)
+	Exported {0}.	{0} dışa aktarıldı.
 	Exposure	Pozlama
 	Extra cells between neighbouring clumps; larger shows more dark core.	Komşu kümeler arasında ek hücreler; daha büyüğü koyu çekirdeği daha çok gösterir.
 	Extrude	Ekstrüzyon
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Görünümlerden: her hücre, yüzeyi en yakın olan görünümün pikselini alır, palete nicemlenir. Kapalıyken etkin yuvayı doldurur.
 	From views	Görünümlerden
 	Front	Ön
+	Front–back	Ön–arka
+	Froxel core	Froxel çekirdeği
 	Full	Tam
 	Game	Oyun
 	Game view	Oyun görünümü
@@ -733,6 +746,7 @@
 	Largest only	Yalnızca en büyük
 	Last	Son
 	Last depth along the extrusion axis	Ekstrüzyon ekseni boyunca son derinlik
+	Later	Sonra
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Kesimin ulaştığı yüzey boyunca yeni bir deri serer: yanındaki dolu hücreler yeniden renklendirilir ve kesimin açtığı bir boşluk kapatılır.
 	Lay decal	Çıkartma uygula
 	Lay planks on object	Nesneye tahta döşe
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Yeni bir canlı karenin aldığı en düşük ağırlık
 	Leave out	Dışarıda bırak
 	Leave the last key out: the first frame follows it	Son anahtarı dışarıda bırakır: ilk kare onu izler
+	Leave the table	Masadan ayrıl
 	Left	Sol
 	Left (side)	Sol (yan)
 	Left foot	Sol ayak
+	Left–right	Sol–sağ
 	Length	Uzunluk
 	Lens aperture; 0 keeps everything in focus.	Mercek diyaframı; 0 her şeyi odakta tutar.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Export mesh ve Export models için ayrıntı düzeyi: model 2, 4 veya 8 kat daha kaba bir ızgarada, boyutuna geri ölçeklenmiş; durum satırı ana hattın ne kadar örtüştüğünü bildirir.
@@ -771,6 +787,7 @@
 	Loading…	Yükleniyor…
 	Load…	Yükle…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Kümelerin gruplandığı, daha derin oluklarla ayrılan loblar; 0 hiçbiridir.
+	Lock	Kilitle
 	Loft	Loft
 	Long-press to redo	Yinelemek için uzun basın
 	Longest	En uzun
@@ -1002,7 +1019,10 @@
 	Open project…	Proje aç…
 	Open the full model, including its rig, as an unsaved copy	Rig dahil tam modeli kaydedilmemiş bir kopya olarak açar
 	Open this variation as an unsaved copy that keeps its script and parameters	Bu varyasyonu betiğini ve parametrelerini koruyan kaydedilmemiş bir kopya olarak açar
+	Opened a copy of {0}.	{0} kopyası açıldı.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	{0} kopyası açıldı. Taşımak, döndürmek veya ölçeklemek için iki elinizle kıstırın.
 	Opened {0}.	{0} açıldı.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Tabanda bir kopya açar. Taşımak, döndürmek veya ölçeklemek için iki elinizle kıstırın.
 	Open…	Aç…
 	Optimize	Optimize et
 	Optimize to views	Görünümlere göre optimize et
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Parça boyutu [min, max] hücre cinsinden, 1..=16, veya tek bir sayı.
 	Pieces	Parçalar
 	Pieces fall from the top of the box and rest on what is below.	Parçalar kutunun üstünden düşer ve altlarındakinin üzerinde durur.
+	Pinch a table to place the base, then confirm.	Tabanı yerleştirmek için bir masayı kıstırın, sonra onaylayın.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Gözlerinizle ve parmaklarınızla çimdikleyin ya da hücrelere dokunmak için elleri açın.
 	Pit depth	Çukur derinliği
 	Pits	Çukurlar
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Her karenin kenarının içinde boş bırakılan pikseller
 	Pixels near the key colour are background.	Anahtar renge yakın pikseller arka plandır.
 	Pixels with alpha below 128 are background.	Alfası 128'in altındaki pikseller arka plandır.
+	Place again	Yeniden yerleştir
+	Place in front of me	Önüme yerleştir
 	Place joints	Eklemleri yerleştir
 	Place linked copy	Bağlı kopya
+	Place the base in front of you, or pinch a highlighted table.	Tabanı önünüze koyun veya vurgulanan bir masayı kıstırın.
 	Place the planned copies, as one undo step	Planlanan kopyaları tek geri alma adımında yerleştir
+	Place {0} on the table	{0} masaya koy
+	Placement	Yerleşim
 	Placement turn	Yerleşim dönüşü
 	Plane	Düzlem
 	Planks	Tahtalar
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Üzerine katman eklemek yerine yüzeyi yeniden renklendirir.
 	Recover	Kurtar
 	Recover unsaved work	Kaydedilmemiş çalışmayı kurtar
+	Recover unsaved work?	Kaydedilmemiş iş kurtarılsın mı?
+	Recovered unsaved work.	Kaydedilmemiş iş kurtarıldı.
 	Rectangle	Dikdörtgen
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Atılacak dikdörtgenler, örneğin bir binici: satır başına x y width height, Kırp gibi görüntü pikselinde (MCP erase).
 	Redo	Yinele
@@ -1203,6 +1231,7 @@
 	Replace	Değiştir
 	Replace manifest	Manifesti değiştir
 	Replace the ground in this box, as one undo step	Bu kutudaki zemini tek bir geri alma adımında değiştirir
+	Replace the unsaved model?	Kaydedilmemiş model değiştirilsin mi?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir, bir dokuyu forma yansıtmak için.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir; Kesişim harmanın dışındaki dolu hücreleri siler.
@@ -1270,6 +1299,7 @@
 	Save a new model	Yeni bir model kaydet
 	Save changes to {0}?	{0} dosyasındaki değişiklikler kaydedilsin mi?
 	Save copy	Kopyayı kaydet
+	Save first	Önce kaydet
 	Save model view…	Model görünümünü kaydet…
 	Save preview…	Önizlemeyi kaydet…
 	Save render…	Render'ı kaydet…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Sayfayı seçili meta veri biçimiyle kaydeder
 	Save these export options and budget as a profile .json file, for export_mesh profile	Bu dışa aktarma seçeneklerini ve bütçeyi export_mesh profile için bir .json profil dosyası olarak kaydet
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Bu dönüşü kemiğin Dinlenme'si olarak kaydeder, böylece parça açıyı dosyada ve glTF dışa aktarımında korur (MCP set_bone restFromPose)
+	Save to Documents	Belgeler'e kaydet
 	Save to My models	Modellerim'e kaydet
 	Saved {0}.	{0} kaydedildi.
 	Save…	Kaydet…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Dış bandın kapsadığı yarıçap oranı ve plakaları (0 tek parça bir banttır).
 	Share of top edge cells a strand starts from.	Bir telin başladığı üst kenar hücrelerinin oranı.
 	Share of top edges a curtain runs down from.	Bir perdenin aşağı indiği üst kenarların oranı.
+	Share {0}	{0} paylaş
 	Sharpness	Keskinlik
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Keskinlik: bakış ağırlığının üssü; daha yükseği En yakın'a daha yakındır.
 	Sheet	Sayfa
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Her ışın boyunca görünür yüzeyin altına boyanan dolu hücreler; 1 yalnızca yüzeydir.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Dolu, kutu kenarından başlayan bir taşmanın ulaşamadığı her şeyi doldurur, böylece içi boş veya çift duvarlı bir mesh dolu çıkar; açık bir mesh'in (delikler, dikişler, açık bir alt) açıklıkları önce kenarlarından kapatılır. Eşlik, X, Y ve Z boyunca ışın eşliğinin eski oylamasıdır. Kabuk yalnızca yüzeyin dokunduğu hücreleri yazar.
 	Source	Kaynak
+	Space	Alan
 	Spacing	Aralık
 	Splinter length [min, max] in cells, 1..=64.	Kıymık uzunluğu [min, max] hücre cinsinden, 1..=64.
 	Splinter radius at its base.	Kıymığın tabanındaki yarıçapı.
@@ -1485,6 +1518,7 @@
 	Texture	Doku
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Doku: yüzeyin en yakın noktasında temel renk dokusu çarpı çarpanı çarpı köşe renkleri. Köşe: yalnızca köşe renkleri.
 	That name is taken. Choose another name.	Bu ad alınmış. Başka bir ad seçin.
+	The Froxel core did not start: {0}	Froxel çekirdeği başlamadı: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store sürümü korumalı alanda çalışır: MCP araçları yalnızca burada açtığınız veya kaydettiğiniz dosyalara ve erişim verdiğiniz klasörlere ulaşır. Erişim verilen bir klasör yeniden başlatmadan sonra da erişimli kalır.
 	The PNG of this view. Several views can be crops of one sheet.	Bu görünümün PNG'si. Birkaç görünüm tek bir sayfanın kırpmaları olabilir.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	Boyanacak PNG: bir desen veya çevre görünüm sayfasından bir kırpma. Arka plan pikselleri yüzeye dokunmaz.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Yüzeyin en fazla ne kadar hareket ettiği, hücre cinsinden
 	The most the surface moves, in cells.	Yüzeyin en fazla ne kadar hareket ettiği, hücre cinsinden.
 	The most triangles the glb may have; 0 is no limit	glb'deki en fazla üçgen; 0 sınırsız
+	The move was cancelled.	Taşıma iptal edildi.
 	The needles' slot	İğnelerin yuvası
 	The outline's plane; it is extruded along the other axis	Dış hattın düzlemi; diğer eksen boyunca ekstrüde edilir
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Yüzeye serilecek resim: bir göz, bir ağız, bir işaret. Arka plan pikselleri yüzeye dokunmaz.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Renklerin nicemlendiği yuvalar, örneğin 3 4 7.
 	The sprite build stopped unexpectedly.	Sprite oluşturma beklenmedik şekilde durdu.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Güneş diskinin yarım açısı, derece cinsinden; 0 sert bir gölgedir.
+	The table has changes that are not saved.	Masada kaydedilmemiş değişiklikler var.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Tolerans: hiçbir kutu her eksende bu genişlikte boş bir blok içermez, böylece en az bu genişlikte bir ambar, kapak veya delik açık kalır. Daha büyüğü daha az kutu ve daha çok doldurulmuş boş hacim demektir; 1 hiçbir şey doldurmaz.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Tahtaların üst katmanı. Kapalı: seçimin kutusunun veya nesnenin üstü.
 	The top of the ground	Zeminin üstü
@@ -1612,6 +1648,8 @@
 	Turn 90°	90° döndür
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Z etrafında derece cinsinden dönüş sınırları; içindeki her 90 katı çekilebilir
 	Turn bricks toward the surface	Tuğlaları yüzeye doğru döndür
+	Turn left	Sola döndür
+	Turn right	Sağa döndür
 	Turn the parents of this bone so its joint reaches the target	Bu kemiğin üst kemiklerini eklemi hedefe ulaşacak şekilde döndür
 	Turns	Dönüşler
 	Turns along the axis	Eksen boyunca dönüşler
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Kutunun oranı olarak tel kalınlığı
 	With	İle
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	En yakın ile: iki yuva arasındaki sınırı bu kadar hücre boyunca titreştirir (dithering); 0 keskin tutar.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Eller açıkken renkler, boyut ve ayna için diğer avucunuzu kendinize çevirin.
 	With masses: how many cells deeper the grooves between lobes go.	Kütleler ile: loblar arasındaki olukların kaç hücre daha derine indiği.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Çiftler olmadan: daha koyu ve daha açık ton, yuvanın renginin çarpanları olarak.
 	World	Dünya
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: resmin yukarı yönü, noktada yüzeye serilir. 0 0 1 bir yüzü dik tutar.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, satır başına bir kutu
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} denetlenemedi: {1}
 	{0} enclosed pockets of {1} empty cells.	{1} boş hücrelik {0} kapalı cep.
 	{0} is empty.	{0} boş.

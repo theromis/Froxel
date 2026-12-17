@@ -26,6 +26,7 @@ pub mod hands;
 pub mod library;
 pub mod meshes;
 pub mod placement;
+pub mod shell;
 pub mod spatial;
 pub mod usdz;
 

@@ -38,7 +38,7 @@ impl Tabletop {
             _ => super::placement::snap_cell(fitted),
         };
         self.placement_epoch = self.placement_epoch.wrapping_add(1);
-        self.status = format!("Opened a copy of {}.", entry.name);
+        self.status = trf!("Opened a copy of {0}.", entry.name);
         Ok(())
     }
 }

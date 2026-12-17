@@ -105,7 +105,7 @@ struct ControlPanel: View {
         NavigationStack {
             Form {
                 if !model.available {
-                    Section("Froxel core") {
+                    Section(L("Froxel core")) {
                         Text(model.status).foregroundStyle(.red)
                     }
                 } else {
@@ -125,20 +125,20 @@ struct ControlPanel: View {
         .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "vox") ?? .data]) { result in
             if case .success(let url) = result { model.replace(.file(url)) }
         }
-        .alert("Recover unsaved work?", isPresented: .constant(model.offeredRecovery > 0)) {
-            Button("Recover") { model.recover() }
-            Button("Later", role: .cancel) { model.keepRecoveryForLater() }
+        .alert(L("Recover unsaved work?"), isPresented: .constant(model.offeredRecovery > 0)) {
+            Button(L("Recover")) { model.recover() }
+            Button(L("Later"), role: .cancel) { model.keepRecoveryForLater() }
         }
-        .alert("Replace the unsaved model?", isPresented: Binding(
+        .alert(L("Replace the unsaved model?"), isPresented: Binding(
             get: { model.pendingReplacement != nil && model.offeredRecovery == 0 },
             set: { if !$0 { model.pendingReplacement = nil } }), presenting: model.pendingReplacement) { action in
-            Button("Save first") {
+            Button(L("Save first")) {
                 if model.save() != nil { model.replace(action) }
             }
-            Button("Discard changes", role: .destructive) { model.replace(action, discard: true) }
-            Button("Cancel", role: .cancel) {}
+            Button(L("Discard changes"), role: .destructive) { model.replace(action, discard: true) }
+            Button(L("Cancel"), role: .cancel) {}
         } message: { _ in
-            Text("The table has changes that are not saved.")
+            Text(L("The table has changes that are not saved."))
         }
         .task {
             // The simulator's scripted pass (SelfTest.swift).
@@ -153,78 +153,78 @@ struct ControlPanel: View {
     private var stage: Stage { model.state?.stage ?? .unplaced }
 
     private var space: some View {
-        Section("Space") {
+        Section(L("Space")) {
             if model.immersiveOpen {
-                Button("Leave the table") { Task { await dismissSpace() } }
+                Button(L("Leave the table")) { Task { await dismissSpace() } }
             } else {
-                Button("Build on a table") { Task { _ = await openSpace(id: TabletopScenes.immersiveID) } }
+                Button(L("Build on a table")) { Task { _ = await openSpace(id: TabletopScenes.immersiveID) } }
             }
         }
     }
 
     @ViewBuilder
     private var placement: some View {
-        Section("Placement") {
+        Section(L("Placement")) {
             switch stage {
             case .unplaced, .candidate:
                 Text(model.worldSensingDenied || (model.state?.tableCount ?? 0) == 0
-                     ? "Place the base in front of you, or pinch a highlighted table."
-                     : "Pinch a table to place the base, then confirm.")
+                     ? L("Place the base in front of you, or pinch a highlighted table.")
+                     : L("Pinch a table to place the base, then confirm."))
                     .font(.footnote)
-                Button("Place in front of me") { model.placeInFront() }
+                Button(L("Place in front of me")) { model.placeInFront() }
                 HStack {
                     // Borderless, or the Form row fires both buttons on
                     // every click and the turns cancel out.
-                    Button("Turn left") { model.turn(-1) }
+                    Button(L("Turn left")) { model.turn(-1) }
                         .buttonStyle(.borderless)
-                    Button("Turn right") { model.turn(1) }
+                    Button(L("Turn right")) { model.turn(1) }
                         .buttonStyle(.borderless)
                 }
                 .disabled(stage != .candidate)
-                Picker("Cell", selection: Binding(
+                Picker(L("Cell"), selection: Binding(
                     get: { model.state?.cellSize ?? 0.02 },
                     set: { model.setCellSize($0) })) {
-                    Text("1 cm").tag(Float(0.01))
-                    Text("2 cm").tag(Float(0.02))
-                    Text("4 cm").tag(Float(0.04))
+                    Text(L("{0} cm", "1")).tag(Float(0.01))
+                    Text(L("{0} cm", "2")).tag(Float(0.02))
+                    Text(L("{0} cm", "4")).tag(Float(0.04))
                 }
                 .pickerStyle(.segmented)
-                Button("Confirm placement") { model.confirm() }
+                Button(L("Confirm placement")) { model.confirm() }
                     .disabled(stage != .candidate)
             case .placed:
-                Button("Place again") { model.replace() }
+                Button(L("Place again")) { model.replace() }
             case .lost:
-                Text("Hold still, finding your table.")
+                Text(L("Hold still, finding your table."))
             }
         }
     }
 
     private var editing: some View {
-        Section("Edit") {
-            Picker("Mode", selection: Binding(
+        Section(L("Edit")) {
+            Picker(L("Mode"), selection: Binding(
                 get: { model.state?.mode ?? .add },
                 set: { model.setMode($0) })) {
-                Text("Add").tag(EditMode.add)
-                Text("Paint").tag(EditMode.paint)
-                Text("Erase").tag(EditMode.erase)
+                Text(L("Add")).tag(EditMode.add)
+                Text(L("Paint")).tag(EditMode.paint)
+                Text(L("Erase")).tag(EditMode.erase)
             }
             .pickerStyle(.segmented)
             palette
             HStack {
                 // Borderless: a Form row with several plain buttons sends
                 // every tap to its first one.
-                Button("Undo") { model.undo() }
+                Button(L("Undo")) { model.undo() }
                     .buttonStyle(.borderless)
                     .disabled((model.state?.undoCount ?? 0) == 0)
-                Button("Redo") { model.redo() }
+                Button(L("Redo")) { model.redo() }
                     .buttonStyle(.borderless)
                     .disabled((model.state?.redoCount ?? 0) == 0)
-                Toggle("Lock", isOn: Binding(
+                Toggle(L("Lock"), isOn: Binding(
                     get: { model.state?.locked ?? false },
                     set: { model.setLocked($0) }))
             }
-            Text("\(model.state?.cellCount ?? 0) cells").font(.footnote)
-            Toggle("Build with my hands", isOn: Binding(
+            Text(L("Cells: {0}", "\(model.state?.cellCount ?? 0)")).font(.footnote)
+            Toggle(L("Build with my hands"), isOn: Binding(
                 get: { model.handsWanted },
                 set: { model.setHandsWanted($0) }))
             Text(model.handsNote).font(.footnote)
@@ -248,35 +248,35 @@ struct ControlPanel: View {
                         }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Colour \(slot)")
+                .accessibilityLabel(L("Colour {0}", "\(slot)"))
             }
         }
     }
 
     private var brush: some View {
-        Section("Brush") {
+        Section(L("Brush")) {
             Stepper(
-                "Size \(model.state?.brushSize ?? 1) \((model.state?.brushSize ?? 1) == 1 ? "cell" : "cells")",
+                L("Brush size: {0}", "\(model.state?.brushSize ?? 1)"),
                 value: Binding(
                     get: { model.state?.brushSize ?? 1 },
                     set: { model.setBrushSize($0) }),
                 in: 1...8)
-            Picker("Mirror", selection: Binding(
+            Picker(L("Mirror"), selection: Binding(
                 get: { model.state?.mirror ?? .off },
                 set: { model.setMirror($0) })) {
-                Text("Off").tag(Mirror.off)
-                Text("Left–right").tag(Mirror.x)
-                Text("Front–back").tag(Mirror.y)
+                Text(L("Off")).tag(Mirror.off)
+                Text(L("Left–right")).tag(Mirror.x)
+                Text(L("Front–back")).tag(Mirror.y)
             }
             .pickerStyle(.segmented)
-            Text("With hands on, turn your other palm toward you for colours, size and mirror.")
+            Text(L("With hands on, turn your other palm toward you for colours, size and mirror."))
                 .font(.footnote)
         }
     }
 
     /// The editor's bundled models, opened as unsaved copies.
     private var library: some View {
-        Section("Library") {
+        Section(L("Library")) {
             ForEach(model.library) { entry in
                 Button {
                     model.replace(.library(entry))
@@ -287,22 +287,22 @@ struct ControlPanel: View {
                         Text(entry.category).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
-                .accessibilityLabel("Place \(entry.name) on the table")
+                .accessibilityLabel(L("Place {0} on the table", entry.name))
             }
-            Text("Opens a copy on the base. Pinch with both hands to move, turn or scale it.")
+            Text(L("Opens a copy on the base. Pinch with both hands to move, turn or scale it."))
                 .font(.footnote)
         }
     }
 
     private var files: some View {
-        Section("File") {
-            Button("Save to Documents") { model.save() }
-            Button("Open…") { importing = true }
-            Button("New") { model.replace(.blank) }
-            Button("Export USDZ") { model.exportUSDZ() }
+        Section(L("File")) {
+            Button(L("Save to Documents")) { model.save() }
+            Button(L("Open…")) { importing = true }
+            Button(L("New")) { model.replace(.blank) }
+            Button(L("Export USDZ")) { model.exportUSDZ() }
                 .disabled((model.state?.cellCount ?? 0) == 0)
             if let url = model.exported {
-                ShareLink(item: url) { Label("Share \(url.lastPathComponent)", systemImage: "square.and.arrow.up") }
+                ShareLink(item: url) { Label(L("Share {0}", url.lastPathComponent), systemImage: "square.and.arrow.up") }
             }
         }
     }

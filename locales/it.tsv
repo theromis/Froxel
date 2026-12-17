@@ -198,13 +198,17 @@
 	Browse models and add the current document	Sfoglia i modelli e aggiungi il documento corrente
 	Brush	Pennello
 	Brush size in cells	Dimensione del pennello in celle
+	Brush size: {0}	Dimensione pennello: {0}
 	Budget	Budget
 	Build collision	Crea collisioni
 	Build every output again (MCP build_project all)	Ricostruisci tutti gli output (MCP build_project all)
+	Build on a table	Costruisci su un tavolo
 	Build terrain	Crea terreno
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Costruisci gli output la cui sorgente, ricetta o file è cambiato (MCP build_project)
+	Build with my hands	Costruisci con le mani
 	Build {0} stale	Costruisci obsoleti: {0}
 	Building the sheet…	Creazione del foglio…
+	Building {0}…	Costruzione di {0}…
 	Bump size in cells	Dimensione dei bozzi in celle
 	Bump size in cells.	Dimensione dei bozzi in celle.
 	Bytes	Byte
@@ -227,6 +231,7 @@
 	Carve's views	Viste di Intaglia
 	Catalog	Catalogo
 	Cavity	Cavità
+	Cell	Cella
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Cella dell'angolo minimo del box: locale all'oggetto attivo, o una cella del mondo con Mondo.
 	Cells / px	Celle / px
 	Cells a plate's slot reaches in along the normal.	Celle che lo slot di una placca raggiunge verso l'interno lungo la normale.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Celle per pixel dell'immagine.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Le celle che condividono una faccia, uno spigolo o un angolo (26 vicine) contano come una sola parte.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celle: una cella di superficie fuori dall'inchiostro di una vista prende l'inchiostro più vicino entro questa distanza.
+	Cells: {0}	Celle: {0}
 	Center	Centro
 	Central	Centrale
 	Centre	Centro
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Colore della luce ambiente precalcolata.
 	Colour of the baked sun.	Colore del sole precalcolato.
 	Colour weight	Peso del colore
+	Colour {0}	Colore {0}
 	Colours	Colori
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Colori della pixelizzazione condivisi da tutte le viste (pixelate_views colors), occhi e pupille mantenuti come accenti.
 	Colours of the shared palette, plus kept accents such as eyes.	Colori della palette condivisa, più gli accenti mantenuti come gli occhi.
@@ -323,6 +330,7 @@
 	Concept	Concept
 	Cone	Cono
 	Confirm delete	Conferma eliminazione
+	Confirm placement	Conferma posizione
 	Conifer	Conifera
 	Connectivity	Connettività
 	Connector	Connettore
@@ -425,6 +433,7 @@
 	Directions	Direzioni
 	Dirt	Sporco
 	Disc size	Dimensione del disco
+	Discard changes	Scarta modifiche
 	Disconnect	Scollega
 	Dismiss	Ignora
 	Displace	Disloca
@@ -482,6 +491,7 @@
 	Export Mesh…	Esporta mesh…
 	Export Models…	Esporta modelli…
 	Export PNG…	Esporta PNG…
+	Export USDZ	Esporta USDZ
 	Export animation…	Esporta animazione…
 	Export mesh…	Esporta mesh…
 	Export models…	Esporta modelli…
@@ -491,6 +501,7 @@
 	Export tileset…	Esporta set di tasselli…
 	Export variants…	Esporta varianti…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Esporta varianti… scrive un nuovo manifest con solo i set esportati invece di unirlo a quello nella cartella (MCP export_variants replace)
+	Exported {0}.	{0} esportato.
 	Exposure	Esposizione
 	Extra cells between neighbouring clumps; larger shows more dark core.	Celle extra tra ciuffi vicini; più grande mostra più nucleo scuro.
 	Extrude	Estrudi
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Dalle viste: ogni cella prende il pixel della vista la cui superficie è più vicina, quantizzato sulla palette. Disattivato riempie lo slot attivo.
 	From views	Dalle viste
 	Front	Fronte
+	Front–back	Avanti–indietro
+	Froxel core	Motore di Froxel
 	Full	Completo
 	Game	Gioco
 	Game view	Vista Gioco
@@ -733,6 +746,7 @@
 	Largest only	Solo la più grande
 	Last	Ultimo
 	Last depth along the extrusion axis	Ultima profondità lungo l'asse di estrusione
+	Later	Più tardi
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Stende una nuova pelle lungo la superficie raggiunta dal taglio: le celle piene vicine vengono ricolorate, e una cavità aperta dal taglio viene sigillata.
 	Lay decal	Applica decalcomania
 	Lay planks on object	Posa assi sull'oggetto
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Peso minimo di un nuovo fotogramma live
 	Leave out	Escludi
 	Leave the last key out: the first frame follows it	Escludi l'ultima chiave: il primo fotogramma la segue
+	Leave the table	Lascia il tavolo
 	Left	Sinistra
 	Left (side)	Sinistra (lato)
 	Left foot	Piede sinistro
+	Left–right	Sinistra–destra
 	Length	Lunghezza
 	Lens aperture; 0 keeps everything in focus.	Apertura dell'obiettivo; 0 mantiene tutto a fuoco.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Livello di dettaglio per Export mesh ed Export models: il modello su una griglia 2, 4 o 8 volte più grossolana, riportato alla sua scala; la barra di stato indica quanto combacia il contorno.
@@ -771,6 +787,7 @@
 	Loading…	Caricamento…
 	Load…	Carica…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobi in cui sono raggruppati i ciuffi, separati da solchi più profondi; 0 è nessuno.
+	Lock	Blocca
 	Loft	Loft
 	Long-press to redo	Pressione lunga per ripetere
 	Longest	Più lungo
@@ -1002,7 +1019,10 @@
 	Open project…	Apri progetto…
 	Open the full model, including its rig, as an unsaved copy	Apre il modello completo, rig incluso, come copia non salvata
 	Open this variation as an unsaved copy that keeps its script and parameters	Apre questa variante come copia non salvata che mantiene script e parametri
+	Opened a copy of {0}.	Aperta una copia di {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Aperta una copia di {0}. Pizzica con entrambe le mani per spostarla, ruotarla o ridimensionarla.
 	Opened {0}.	{0} aperto.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Apre una copia sulla base. Pizzica con entrambe le mani per spostarla, ruotarla o ridimensionarla.
 	Open…	Apri…
 	Optimize	Ottimizza
 	Optimize to views	Ottimizza sulle viste
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Dimensione dei pezzi [min, max] in celle, 1..=16, o un solo numero.
 	Pieces	Pezzi
 	Pieces fall from the top of the box and rest on what is below.	I pezzi cadono dalla cima del box e si posano su ciò che sta sotto.
+	Pinch a table to place the base, then confirm.	Pizzica un tavolo per posare la base, poi conferma.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Pizzica con occhi e dita, o attiva le mani per toccare le celle.
 	Pit depth	Profondità delle buche
 	Pits	Buche
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Pixel lasciati liberi dentro il bordo di ogni fotogramma
 	Pixels near the key colour are background.	I pixel vicini al colore chiave sono sfondo.
 	Pixels with alpha below 128 are background.	I pixel con alfa sotto 128 sono sfondo.
+	Place again	Riposiziona
+	Place in front of me	Posiziona davanti a me
 	Place joints	Posiziona giunti
 	Place linked copy	Copia collegata
+	Place the base in front of you, or pinch a highlighted table.	Posa la base davanti a te o pizzica un tavolo evidenziato.
 	Place the planned copies, as one undo step	Posiziona le copie previste in un solo passo di annullamento
+	Place {0} on the table	Metti {0} sul tavolo
+	Placement	Posizione
 	Placement turn	Rotazione di posizionamento
 	Plane	Piano
 	Planks	Assi
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Ricolora la superficie invece di aggiungervi uno strato.
 	Recover	Recupera
 	Recover unsaved work	Recupera il lavoro non salvato
+	Recover unsaved work?	Recuperare il lavoro non salvato?
+	Recovered unsaved work.	Lavoro non salvato recuperato.
 	Rectangle	Rettangolo
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rettangoli da scartare, come un cavaliere: x y larghezza altezza per riga, in pixel dell'immagine come Ritaglio (MCP erase).
 	Redo	Ripeti
@@ -1203,6 +1231,7 @@
 	Replace	Sostituisci
 	Replace manifest	Sostituisci manifest
 	Replace the ground in this box, as one undo step	Sostituisci il suolo in questo box, in un solo passo di annullamento
+	Replace the unsaved model?	Sostituire il modello non salvato?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene, per proiettare una texture su una forma.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Sostituisci scrive ogni cella; Vuoto aggiunge solo nelle celle vuote; Dipingi ricolora le celle piene; Interseca cancella le celle piene fuori dalla fusione.
@@ -1270,6 +1299,7 @@
 	Save a new model	Salva un nuovo modello
 	Save changes to {0}?	Salvare le modifiche a {0}?
 	Save copy	Salva copia
+	Save first	Salva prima
 	Save model view…	Salva vista del modello…
 	Save preview…	Salva anteprima…
 	Save render…	Salva render…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Salva il foglio con il formato di metadati selezionato
 	Save these export options and budget as a profile .json file, for export_mesh profile	Salva queste opzioni di esportazione e il budget come file di profilo .json, per profile di export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salva questa rotazione come Riposo dell'osso, così la parte mantiene l'angolo nel file e nell'esportazione glTF (MCP set_bone restFromPose)
+	Save to Documents	Salva in Documenti
 	Save to My models	Salva in I miei modelli
 	Saved {0}.	{0} salvato.
 	Save…	Salva…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Quota del raggio coperta dalla fascia esterna, e le sue placche (0 è una fascia continua).
 	Share of top edge cells a strand starts from.	Quota delle celle dei bordi superiori da cui parte un filamento.
 	Share of top edges a curtain runs down from.	Quota dei bordi superiori da cui scende una tenda.
+	Share {0}	Condividi {0}
 	Sharpness	Nitidezza
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Nitidezza: la potenza del peso di orientamento; più alta si avvicina a Più vicino.
 	Sheet	Foglio
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Celle piene dipinte sotto la superficie visibile lungo ogni raggio; 1 è solo la superficie.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Pieno riempie tutto ciò che un riempimento dal bordo del box non raggiunge, così una mesh cava o a doppia parete esce piena; una mesh aperta (buchi, cuciture, fondo aperto) ha prima le aperture sigillate ai bordi. Parità è il vecchio voto di parità dei raggi lungo X, Y e Z. Guscio scrive solo le celle toccate dalla superficie.
 	Source	Sorgente
+	Space	Spazio
 	Spacing	Spaziatura
 	Splinter length [min, max] in cells, 1..=64.	Lunghezza delle schegge [min, max] in celle, 1..=64.
 	Splinter radius at its base.	Raggio di una scheggia alla base.
@@ -1485,6 +1518,7 @@
 	Texture	Texture
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture: la texture del colore base per il suo fattore per i colori dei vertici, nel punto più vicino della superficie. Vertice: solo colori dei vertici.
 	That name is taken. Choose another name.	Quel nome è già usato. Scegli un altro nome.
+	The Froxel core did not start: {0}	Il motore di Froxel non si è avviato: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	La versione Mac App Store è in sandbox: gli strumenti MCP raggiungono solo i file aperti o salvati qui e le cartelle a cui concedi l'accesso. Una cartella autorizzata resta tale dopo un riavvio.
 	The PNG of this view. Several views can be crops of one sheet.	Il PNG di questa vista. Più viste possono essere ritagli di uno stesso foglio.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	Il PNG da dipingere: un motivo, o un ritaglio del foglio di rotazione. I pixel di sfondo lasciano intatta la superficie.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Il massimo spostamento della superficie, in celle
 	The most the surface moves, in cells.	Il massimo spostamento della superficie, in celle.
 	The most triangles the glb may have; 0 is no limit	Il massimo di triangoli nel glb; 0 è nessun limite
+	The move was cancelled.	Lo spostamento è stato annullato.
 	The needles' slot	Lo slot degli aghi
 	The outline's plane; it is extruded along the other axis	Il piano del contorno; viene estruso lungo l'altro asse
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	L'immagine da applicare sulla superficie: un occhio, una bocca, un segno. I pixel di sfondo lasciano intatta la superficie.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Gli slot in cui vengono quantizzati i colori, ad esempio 3 4 7.
 	The sprite build stopped unexpectedly.	La creazione degli sprite si è interrotta inaspettatamente.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Il semiangolo del disco solare in gradi; 0 è un'ombra netta.
+	The table has changes that are not saved.	Il tavolo ha modifiche non salvate.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	La tolleranza: nessun box contiene un blocco vuoto così largo su ogni asse, quindi una stiva, un boccaporto o un foro almeno così largo resta aperto. Più grande significa meno box e più volume vuoto riempito; 1 non riempie nulla.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lo strato superiore delle assi. Disattivato: la cima del box della selezione, o dell'oggetto.
 	The top of the ground	La cima del suolo
@@ -1612,6 +1648,8 @@
 	Turn 90°	Ruota di 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Limiti di rotazione attorno a Z in gradi; viene estratto ogni multiplo di 90 interno
 	Turn bricks toward the surface	Orienta i mattoni verso la superficie
+	Turn left	Ruota a sinistra
+	Turn right	Ruota a destra
 	Turn the parents of this bone so its joint reaches the target	Ruota i genitori di questo osso perché la sua articolazione raggiunga il bersaglio
 	Turns	Giri
 	Turns along the axis	Giri lungo l'asse
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Spessore del filo come quota del box
 	With	Con
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Con Più vicino: retina il confine tra due slot su questo numero di celle; 0 lo mantiene netto.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Con le mani attive, gira l'altro palmo verso di te per colori, dimensione e specchio.
 	With masses: how many cells deeper the grooves between lobes go.	Con masse: di quante celle i solchi tra i lobi sono più profondi.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Senza coppie: la tonalità più scura e più chiara come fattori del colore dello slot.
 	World	Mondo
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: l'alto dell'immagine, applicato sulla superficie nel punto. 0 0 1 mantiene dritto un volto.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, un box per riga
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	Impossibile controllare {0}: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} sacche chiuse di {1} celle vuote.
 	{0} is empty.	{0} è vuoto.

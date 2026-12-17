@@ -198,13 +198,17 @@
 	Browse models and add the current document	Обзор моделей и добавление текущего документа
 	Brush	Кисть
 	Brush size in cells	Размер кисти в ячейках
+	Brush size: {0}	Размер кисти: {0}
 	Budget	Бюджет
 	Build collision	Собрать коллизию
 	Build every output again (MCP build_project all)	Собрать все выходные файлы заново (MCP build_project all)
+	Build on a table	Строить на столе
 	Build terrain	Построить рельеф
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Собрать выходные файлы, у которых изменился исходник, рецепт или файл (MCP build_project)
+	Build with my hands	Строить руками
 	Build {0} stale	Собрать устаревшие: {0}
 	Building the sheet…	Сборка листа…
+	Building {0}…	Строится {0}…
 	Bump size in cells	Размер бугра в ячейках
 	Bump size in cells.	Размер бугра в ячейках.
 	Bytes	Байты
@@ -227,6 +231,7 @@
 	Carve's views	Виды Вырезать
 	Catalog	Каталог
 	Cavity	Впадины
+	Cell	Клетка
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Ячейка минимального угла коробки: локальная для активного объекта или мировая с Мир.
 	Cells / px	Ячеек / пикс.
 	Cells a plate's slot reaches in along the normal.	На сколько ячеек слот пластины уходит вглубь по нормали.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Ячеек на пиксель изображения.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Ячейки, имеющие общую грань, ребро или угол (26 соседей), считаются одной частью.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Ячейки: ячейка поверхности вне краски вида берёт ближайшую краску в этих пределах.
+	Cells: {0}	Клеток: {0}
 	Center	Центр
 	Central	Центральный
 	Centre	Центр
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Цвет запечённого окружающего света.
 	Colour of the baked sun.	Цвет запечённого солнца.
 	Colour weight	Вес цвета
+	Colour {0}	Цвет {0}
 	Colours	Цвета
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Цвета пикселизации, общие для всех видов (pixelate_views colors), глаза и зрачки сохраняются как акценты.
 	Colours of the shared palette, plus kept accents such as eyes.	Цвета общей палитры плюс сохранённые акценты вроде глаз.
@@ -323,6 +330,7 @@
 	Concept	Концепт
 	Cone	Конус
 	Confirm delete	Подтвердить удаление
+	Confirm placement	Подтвердить размещение
 	Conifer	Хвойное
 	Connectivity	Связность
 	Connector	Соединитель
@@ -425,6 +433,7 @@
 	Directions	Направления
 	Dirt	Грязь
 	Disc size	Размер диска
+	Discard changes	Отменить изменения
 	Disconnect	Отключить
 	Dismiss	Скрыть
 	Displace	Смещение
@@ -482,6 +491,7 @@
 	Export Mesh…	Экспорт меша…
 	Export Models…	Экспорт моделей…
 	Export PNG…	Экспорт PNG…
+	Export USDZ	Экспорт USDZ
 	Export animation…	Экспорт анимации…
 	Export mesh…	Экспорт меша…
 	Export models…	Экспорт моделей…
@@ -491,6 +501,7 @@
 	Export tileset…	Экспорт тайлсета…
 	Export variants…	Экспорт вариантов…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Экспорт вариантов… пишет новый манифест только с экспортированными наборами вместо слияния с манифестом в папке (MCP export_variants replace)
+	Exported {0}.	Экспортирован {0}.
 	Exposure	Экспозиция
 	Extra cells between neighbouring clumps; larger shows more dark core.	Доп. ячейки между соседними пучками; больше — виднее тёмное ядро.
 	Extrude	Выдавить
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Из видов: каждая ячейка берёт пиксель вида, чья поверхность ближе всего, квантованный к палитре. Выкл. — заливает активным слотом.
 	From views	Из видов
 	Front	Спереди
+	Front–back	Спереди–сзади
+	Froxel core	Ядро Froxel
 	Full	Полный
 	Game	Игра
 	Game view	Вид игры
@@ -733,6 +746,7 @@
 	Largest only	Только крупнейшая
 	Last	Последний
 	Last depth along the extrusion axis	Конечная глубина вдоль оси выдавливания
+	Later	Позже
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Наложить новую оболочку по поверхности, куда дошёл срез: соседние заполненные ячейки перекрашиваются, а вскрытая полость запечатывается.
 	Lay decal	Наложить декаль
 	Lay planks on object	Уложить доски на объект
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Минимальный вес нового живого кадра
 	Leave out	Исключить
 	Leave the last key out: the first frame follows it	Исключить последний ключ: за ним следует первый кадр
+	Leave the table	Покинуть стол
 	Left	Влево
 	Left (side)	Слева (сбоку)
 	Left foot	Левая ступня
+	Left–right	Слева–справа
 	Length	Длина
 	Lens aperture; 0 keeps everything in focus.	Апертура объектива; 0 — всё в фокусе.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Уровень детализации для Export mesh и Export models: модель на сетке в 2, 4 или 8 раз крупнее, возвращённая к своему размеру; строка состояния показывает, насколько совпадает её контур.
@@ -771,6 +787,7 @@
 	Loading…	Загрузка…
 	Load…	Загрузить…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Доли, на которые группируются пучки, разделённые более глубокими бороздами; 0 — нет.
+	Lock	Блокировка
 	Loft	Лофт
 	Long-press to redo	Долгое нажатие — повтор
 	Longest	Самая длинная
@@ -1002,7 +1019,10 @@
 	Open project…	Открыть проект…
 	Open the full model, including its rig, as an unsaved copy	Открыть всю модель вместе с ригом как несохранённую копию
 	Open this variation as an unsaved copy that keeps its script and parameters	Открыть эту вариацию как несохранённую копию со скриптом и параметрами
+	Opened a copy of {0}.	Открыта копия {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Открыта копия {0}. Сведите пальцы обеих рук, чтобы двигать, поворачивать или масштабировать её.
 	Opened {0}.	Открыт {0}.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Открывает копию на основании. Сведите пальцы обеих рук, чтобы двигать, поворачивать или масштабировать её.
 	Open…	Открыть…
 	Optimize	Оптимизировать
 	Optimize to views	Оптимизировать по видам
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Размер куска [мин, макс] в ячейках, 1..=16, или одно число.
 	Pieces	Куски
 	Pieces fall from the top of the box and rest on what is below.	Куски падают с верха коробки и ложатся на то, что внизу.
+	Pinch a table to place the base, then confirm.	Сведите пальцы на столе, чтобы поставить основание, затем подтвердите.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Сводите пальцы, глядя на клетку, или включите руки, чтобы касаться клеток.
 	Pit depth	Глубина ямок
 	Pits	Ямки
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Пиксели, оставляемые свободными у края каждого кадра
 	Pixels near the key colour are background.	Пиксели около ключевого цвета — фон.
 	Pixels with alpha below 128 are background.	Пиксели с альфой ниже 128 — фон.
+	Place again	Разместить заново
+	Place in front of me	Разместить передо мной
 	Place joints	Расставить суставы
 	Place linked copy	Связанная копия
+	Place the base in front of you, or pinch a highlighted table.	Поставьте основание перед собой или сведите пальцы на подсвеченном столе.
 	Place the planned copies, as one undo step	Разместить запланированные копии одним шагом отмены
+	Place {0} on the table	Поставить {0} на стол
+	Placement	Размещение
 	Placement turn	Поворот размещения
 	Plane	Плоскость
 	Planks	Доски
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Перекрашивать поверхность вместо добавления слоя на неё.
 	Recover	Восстановить
 	Recover unsaved work	Восстановить несохранённую работу
+	Recover unsaved work?	Восстановить несохранённую работу?
+	Recovered unsaved work.	Несохранённая работа восстановлена.
 	Rectangle	Прямоугольник
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Прямоугольники для удаления, например всадник: x y ширина высота на строку, в пикселях изображения, как Обрезка (MCP erase).
 	Redo	Повторить
@@ -1203,6 +1231,7 @@
 	Replace	Заменить
 	Replace manifest	Заменить манифест
 	Replace the ground in this box, as one undo step	Заменить землю в этой коробке одним шагом отмены
+	Replace the unsaved model?	Заменить несохранённую модель?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные, чтобы спроецировать текстуру на форму.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные; Пересечение стирает заполненные ячейки вне смешения.
@@ -1270,6 +1299,7 @@
 	Save a new model	Сохранить новую модель
 	Save changes to {0}?	Сохранить изменения в {0}?
 	Save copy	Сохранить копию
+	Save first	Сначала сохранить
 	Save model view…	Сохранить вид модели…
 	Save preview…	Сохранить предпросмотр…
 	Save render…	Сохранить рендер…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Сохранить лист в выбранном формате метаданных
 	Save these export options and budget as a profile .json file, for export_mesh profile	Сохранить эти параметры экспорта и бюджет как файл профиля .json, для profile в export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Сохранить этот поворот как Покой кости, чтобы часть сохраняла угол в файле и экспорте glTF (MCP set_bone restFromPose)
+	Save to Documents	Сохранить в Документы
 	Save to My models	Сохранить в Мои модели
 	Saved {0}.	Сохранён {0}.
 	Save…	Сохранить…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Доля радиуса, занимаемая внешней полосой, и её пластины (0 — одна сплошная полоса).
 	Share of top edge cells a strand starts from.	Доля ячеек верхнего края, с которых начинается прядь.
 	Share of top edges a curtain runs down from.	Доля верхних краёв, с которых спускается завеса.
+	Share {0}	Поделиться {0}
 	Sharpness	Резкость
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Резкость: степень веса обращённости; больше — ближе к Ближайший.
 	Sheet	Лист
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Заполненные ячейки, окрашиваемые под видимой поверхностью вдоль каждого луча; 1 — только поверхность.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Сплошное заполняет всё, куда не доходит заливка от границы коробки, так что полый или двустенный меш выходит сплошным; у открытого меша (дыры, швы, открытый низ) отверстия сначала запечатываются по краям. Чётность — старый подсчёт чётности лучей по X, Y и Z. Оболочка пишет только ячейки, которых касается поверхность.
 	Source	Источник
+	Space	Пространство
 	Spacing	Интервал
 	Splinter length [min, max] in cells, 1..=64.	Длина занозы [мин, макс] в ячейках, 1..=64.
 	Splinter radius at its base.	Радиус занозы у основания.
@@ -1485,6 +1518,7 @@
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: базовая текстура цвета, умноженная на коэффициент и вершинные цвета, в ближайшей точке поверхности. Вершины: только вершинные цвета.
 	That name is taken. Choose another name.	Это имя занято. Выберите другое.
+	The Froxel core did not start: {0}	Ядро Froxel не запустилось: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Сборка Mac App Store работает в песочнице: инструменты MCP видят только файлы, открытые или сохранённые здесь, и папки, к которым вы дали доступ. Доступ к папке сохраняется после перезапуска.
 	The PNG of this view. Several views can be crops of one sheet.	PNG этого вида. Несколько видов могут быть обрезками одного листа.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG для покраски: узор или обрезка листа разворота. Пиксели фона не трогают поверхность.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Наибольшее смещение поверхности, в ячейках
 	The most the surface moves, in cells.	Наибольшее смещение поверхности, в ячейках.
 	The most triangles the glb may have; 0 is no limit	Наибольшее число треугольников в glb; 0 — без лимита
+	The move was cancelled.	Перемещение отменено.
 	The needles' slot	Слот хвои
 	The outline's plane; it is extruded along the other axis	Плоскость контура; он выдавливается вдоль другой оси
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Картинка для наложения на поверхность: глаз, рот, отметина. Пиксели фона не трогают поверхность.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Слоты, в которые квантуются цвета, например 3 4 7.
 	The sprite build stopped unexpectedly.	Сборка спрайтов неожиданно остановилась.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинный угол диска солнца в градусах; 0 — резкая тень.
+	The table has changes that are not saved.	На столе есть несохранённые изменения.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допуск: ни одна коробка не содержит пустой блок такой ширины по каждой оси, так что трюм, люк или дыра хотя бы такой ширины остаются открытыми. Больше — меньше коробок и больше заполненного пустого объёма; 1 ничего не заполняет.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Верхний слой досок. Выкл.: верх коробки выделения или объекта.
 	The top of the ground	Верх земли
@@ -1612,6 +1648,8 @@
 	Turn 90°	Повернуть на 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Границы поворота вокруг Z в градусах; выбирается любое кратное 90 внутри
 	Turn bricks toward the surface	Поворачивать кирпичи к поверхности
+	Turn left	Повернуть влево
+	Turn right	Повернуть вправо
 	Turn the parents of this bone so its joint reaches the target	Повернуть родителей этой кости, чтобы её сустав достал до цели
 	Turns	Витки
 	Turns along the axis	Витков вдоль оси
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Толщина проволоки как доля коробки
 	With	С
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	С Ближайший: дизеринг границы между двумя слотами на стольких ячейках; 0 — резкая граница.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Когда руки включены, поверните другую ладонь к себе — там цвета, размер и зеркало.
 	With masses: how many cells deeper the grooves between lobes go.	С массами: на сколько ячеек глубже идут борозды между долями.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без пар: более тёмный и светлый оттенки как множители цвета слота.
 	World	Мир
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: верх картинки, наложенный на поверхность в точке. 0 0 1 держит лицо вертикально.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по коробке на строку
 	yz	yz
+	{0} cm	{0} см
 	{0} could not be checked: {1}	{0}: проверить не удалось: {1}
 	{0} enclosed pockets of {1} empty cells.	Замкнутых пустот: {0}, пустых ячеек: {1}.
 	{0} is empty.	{0}: пусто.

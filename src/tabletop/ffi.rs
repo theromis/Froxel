@@ -1054,6 +1054,42 @@ pub unsafe extern "C" fn froxel_tt_hands_note(
     }
 }
 
+/// A text of the shell (`shell::TEXTS`, by its English) in the language
+/// shown, `{0}` filled with `arg` (NULL: empty), copied as
+/// `froxel_tt_last_error` copies. `FX_ERR_RANGE` for a text not in the list.
+///
+/// # Safety
+/// `english` and `arg` are NULL or NUL-terminated strings; `buffer` is NULL
+/// or valid for `capacity` bytes of writes.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_text(
+    english: *const c_char,
+    arg: *const c_char,
+    buffer: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    if english.is_null() {
+        return FX_ERR_NULL;
+    }
+    // SAFETY: see above.
+    let Ok(english) = unsafe { CStr::from_ptr(english) }.to_str() else {
+        return FX_ERR_ARG;
+    };
+    let arg = if arg.is_null() {
+        ""
+    } else {
+        // SAFETY: see above.
+        match unsafe { CStr::from_ptr(arg) }.to_str() {
+            Ok(arg) => arg,
+            Err(_) => return FX_ERR_ARG,
+        }
+    };
+    match super::shell::text(english, arg) {
+        Some(text) => copy_text(&text, buffer, capacity),
+        None => FX_ERR_RANGE,
+    }
+}
+
 /// The status line after a save (`FX_FILE_SAVED`) or an open
 /// (`FX_FILE_OPENED`) of the file named `name`.
 ///
@@ -1246,7 +1282,11 @@ pub unsafe extern "C" fn froxel_tt_library_entry(
         return FX_ERR_RANGE;
     };
     copy_text(&entry.name, name, name_capacity);
-    copy_text(&entry.category, category, category_capacity);
+    copy_text(
+        crate::i18n::tr(&entry.category),
+        category,
+        category_capacity,
+    );
     i32::from(entry.parametric())
 }
 

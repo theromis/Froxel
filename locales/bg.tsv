@@ -198,13 +198,17 @@
 	Browse models and add the current document	Разглеждане на модели и добавяне на текущия документ
 	Brush	Четка
 	Brush size in cells	Размер на четката в клетки
+	Brush size: {0}	Размер на четката: {0}
 	Budget	Бюджет
 	Build collision	Изгради колизия
 	Build every output again (MCP build_project all)	Изгради отново всички изходи (MCP build_project all)
+	Build on a table	Строй на маса
 	Build terrain	Създай терен
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Изгради изходите, чийто източник, рецепта или файл са променени (MCP build_project)
+	Build with my hands	Строй с ръцете си
 	Build {0} stale	Изгради остарелите: {0}
 	Building the sheet…	Изграждане на листа…
+	Building {0}…	Изгражда се {0}…
 	Bump size in cells	Размер на издутината в клетки
 	Bump size in cells.	Размер на издутината в клетки.
 	Bytes	Байтове
@@ -227,6 +231,7 @@
 	Carve's views	Изгледи на Изрязване
 	Catalog	Каталог
 	Cavity	Кухини
+	Cell	Клетка
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Клетка на минималния ъгъл на кутията: локална за активния обект или световна клетка със Свят.
 	Cells / px	Клетки / px
 	Cells a plate's slot reaches in along the normal.	Колко клетки навлиза слотът на плочата по нормалата.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Клетки на пиксел от изображението.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Клетки, които споделят стена, ръб или ъгъл (26 съседа), се броят за една част.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Клетки: повърхностна клетка извън мастилото на изглед взема най-близкото мастило в този обхват.
+	Cells: {0}	Клетки: {0}
 	Center	Център
 	Central	Централно
 	Centre	Център
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Цвят на изпечената околна светлина.
 	Colour of the baked sun.	Цвят на изпеченото слънце.
 	Colour weight	Тежест на цвета
+	Colour {0}	Цвят {0}
 	Colours	Цветове
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Цветове на пикселизацията, общи за всички изгледи (pixelate_views colors), с очите и зениците запазени като акценти.
 	Colours of the shared palette, plus kept accents such as eyes.	Цветове на общата палитра, плюс запазени акценти като очите.
@@ -323,6 +330,7 @@
 	Concept	Концепт
 	Cone	Конус
 	Confirm delete	Потвърдете изтриването
+	Confirm placement	Потвърди поставянето
 	Conifer	Иглолистно
 	Connectivity	Свързаност
 	Connector	Съединител
@@ -425,6 +433,7 @@
 	Directions	Посоки
 	Dirt	Мръсотия
 	Disc size	Размер на диска
+	Discard changes	Отхвърли промените
 	Disconnect	Прекъсване на връзката
 	Dismiss	Затвори
 	Displace	Изместване
@@ -482,6 +491,7 @@
 	Export Mesh…	Експорт на мрежа…
 	Export Models…	Експорт на модели…
 	Export PNG…	Експорт на PNG…
+	Export USDZ	Експорт на USDZ
 	Export animation…	Изнасяне на анимация…
 	Export mesh…	Експорт на мрежа…
 	Export models…	Експорт на модели…
@@ -491,6 +501,7 @@
 	Export tileset…	Експорт на плочки…
 	Export variants…	Експорт на варианти…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Експорт на варианти… записва нов манифест само с експортираните набори, вместо да ги слива с този в папката (MCP export_variants replace)
+	Exported {0}.	Експортиран {0}.
 	Exposure	Експозиция
 	Extra cells between neighbouring clumps; larger shows more dark core.	Допълнителни клетки между съседни туфи; повече показва повече тъмна сърцевина.
 	Extrude	Екструдиране
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	От изгледите: всяка клетка взема пиксела от изгледа, чиято повърхност е най-близо, квантуван до палитрата. Изключено запълва с активния слот.
 	From views	От изгледи
 	Front	Отпред
+	Front–back	Отпред–отзад
+	Froxel core	Ядро на Froxel
 	Full	Пълен
 	Game	Игра
 	Game view	Изглед Game
@@ -733,6 +746,7 @@
 	Largest only	Само най-голямата
 	Last	Последен
 	Last depth along the extrusion axis	Последна дълбочина по оста на екструдиране
+	Later	По-късно
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Полага нова обвивка по повърхността, докъдето е стигнал разрезът: съседните плътни клетки се преоцветяват, а кухина, отворена от разреза, се запечатва.
 	Lay decal	Положи стикер
 	Lay planks on object	Положи дъски върху обекта
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Най-малка тежест, която получава нов кадър на живо
 	Leave out	Изпускане
 	Leave the last key out: the first frame follows it	Изпуска последния ключ: първият кадър го следва
+	Leave the table	Напусни масата
 	Left	Наляво
 	Left (side)	Отляво (страна)
 	Left foot	Ляво стъпало
+	Left–right	Ляво–дясно
 	Length	Дължина
 	Lens aperture; 0 keeps everything in focus.	Апертура на обектива; 0 държи всичко на фокус.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Ниво на детайлност за Export mesh и Export models: моделът върху мрежа 2, 4 или 8 пъти по-груба, върнат към размера си; лентата на състоянието показва доколко съвпада контурът му.
@@ -771,6 +787,7 @@
 	Loading…	Зареждане…
 	Load…	Зареди…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Дялове, на които са групирани туфите, разделени с по-дълбоки канали; 0 е никакви.
+	Lock	Заключване
 	Loft	Лофт
 	Long-press to redo	Задръжте за повтаряне
 	Longest	Най-дългата
@@ -1002,7 +1019,10 @@
 	Open project…	Отвори проект…
 	Open the full model, including its rig, as an unsaved copy	Отваря целия модел, включително рига му, като незаписано копие
 	Open this variation as an unsaved copy that keeps its script and parameters	Отваря този вариант като незаписано копие, което пази скрипта и параметрите му
+	Opened a copy of {0}.	Отворено е копие на {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Отворено е копие на {0}. Щипнете с двете ръце, за да го местите, завъртате или мащабирате.
 	Opened {0}.	Отворено {0}.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Отваря копие върху основата. Щипнете с двете ръце, за да го местите, завъртате или мащабирате.
 	Open…	Отваряне…
 	Optimize	Оптимизиране
 	Optimize to views	Оптимизиране по изгледи
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Размер на парчето [min, max] в клетки, 1..=16, или едно число.
 	Pieces	Парчета
 	Pieces fall from the top of the box and rest on what is below.	Парчетата падат от горната част на кутията и лягат върху това, което е отдолу.
+	Pinch a table to place the base, then confirm.	Щипнете маса, за да поставите основата, после потвърдете.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Щипнете с поглед и пръсти или включете ръцете, за да докосвате клетките.
 	Pit depth	Дълбочина на ямите
 	Pits	Ями
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Пиксели, оставени празни навътре от ръба на всеки кадър
 	Pixels near the key colour are background.	Пикселите близо до ключовия цвят са фон.
 	Pixels with alpha below 128 are background.	Пикселите с алфа под 128 са фон.
+	Place again	Постави отново
+	Place in front of me	Постави пред мен
 	Place joints	Постави стави
 	Place linked copy	Свързано копие
+	Place the base in front of you, or pinch a highlighted table.	Поставете основата пред себе си или щипнете осветена маса.
 	Place the planned copies, as one undo step	Постави планираните копия като една стъпка за отмяна
+	Place {0} on the table	Постави {0} на масата
+	Placement	Поставяне
 	Placement turn	Завъртане при поставяне
 	Plane	Равнина
 	Planks	Дъски
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Преоцветява повърхността, вместо да добавя слой върху нея.
 	Recover	Възстановяване
 	Recover unsaved work	Възстановяване на незаписана работа
+	Recover unsaved work?	Да се възстанови ли незапазената работа?
+	Recovered unsaved work.	Незапазената работа е възстановена.
 	Rectangle	Правоъгълник
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Правоъгълници за премахване, например ездач: x y width height на ред, в пиксели на изображението като Изрязване на кадъра (MCP erase).
 	Redo	Повторение
@@ -1203,6 +1231,7 @@
 	Replace	Замяна
 	Replace manifest	Замяна на манифеста
 	Replace the ground in this box, as one undo step	Заменя земята в тази кутия, като една стъпка за отмяна
+	Replace the unsaved model?	Да се замени ли незапазеният модел?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки, за проектиране на текстура върху форма.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Замяна записва всяка клетка; Празно добавя само в празни клетки; Боядисване преоцветява плътни клетки; Сечение изтрива плътните клетки извън смесването.
@@ -1270,6 +1299,7 @@
 	Save a new model	Запиши нов модел
 	Save changes to {0}?	Да се запишат ли промените в {0}?
 	Save copy	Запиши копие
+	Save first	Първо запази
 	Save model view…	Запис на изглед на модела…
 	Save preview…	Запис на преглед…
 	Save render…	Запис на рендер…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Записва листа с избрания формат на метаданните
 	Save these export options and budget as a profile .json file, for export_mesh profile	Запази тези настройки за експорт и бюджет като файл с профил .json, за profile в export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Записва това завъртане като Покой на костта, така че частта пази ъгъла във файла и в експорта на glTF (MCP set_bone restFromPose)
+	Save to Documents	Запази в Документи
 	Save to My models	Запиши в Моите модели
 	Saved {0}.	Запазено {0}.
 	Save…	Запази…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Дял от радиуса, който обхваща външната ивица, и плочите ѝ (0 е една непрекъсната ивица).
 	Share of top edge cells a strand starts from.	Дял от клетките на горните ръбове, от които започва нишка.
 	Share of top edges a curtain runs down from.	Дял от горните ръбове, от които се спуска завеса.
+	Share {0}	Сподели {0}
 	Sharpness	Острота
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Острота: степента на тежестта по посока; по-висока е по-близо до Най-близко.
 	Sheet	Лист
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Плътни клетки, боядисани под видимата повърхност по всеки лъч; 1 е само повърхността.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Плътно запълва всичко, до което наводняване от рамката на кутията не може да стигне, така че куха мрежа или с двойни стени излиза плътна; отворена мрежа (дупки, шевове, отворено дъно) първо получава запечатани отвори по ръбовете им. Четност е по-старото гласуване по четност на лъчите по X, Y и Z. Черупка записва само клетките, които повърхността докосва.
 	Source	Източник
+	Space	Пространство
 	Spacing	Разстояние
 	Splinter length [min, max] in cells, 1..=64.	Дължина на треските [min, max] в клетки, 1..=64.
 	Splinter radius at its base.	Радиус на треската в основата ѝ.
@@ -1485,6 +1518,7 @@
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: текстурата на основния цвят по коефициента ѝ по цветовете на върховете, в най-близката точка на повърхността. Върхове: само цветовете на върховете.
 	That name is taken. Choose another name.	Това име е заето. Изберете друго име.
+	The Froxel core did not start: {0}	Ядрото на Froxel не стартира: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Версията от Mac App Store е в пясъчник: инструментите на MCP достигат само файловете, които сте отворили или записали тук, и папките, до които дадете достъп. Достъпът до папка се запазва и след рестартиране.
 	The PNG of this view. Several views can be crops of one sheet.	PNG на този изглед. Няколко изгледа може да са изрязвания от един лист.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG за боядисване: шарка или изрязване от листа с обиколни изгледи. Пикселите на фона не пипат повърхността.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Най-многото, с което повърхността се мести, в клетки
 	The most the surface moves, in cells.	Най-многото, с което повърхността се мести, в клетки.
 	The most triangles the glb may have; 0 is no limit	Най-много триъгълници в glb; 0 е без лимит
+	The move was cancelled.	Преместването е отменено.
 	The needles' slot	Слотът на иглите
 	The outline's plane; it is extruded along the other axis	Равнината на контура; той се екструдира по другата ос
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Картината за полагане върху повърхността: око, уста, белег. Пикселите на фона не пипат повърхността.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Слотовете, в които се квантуват цветовете, например 3 4 7.
 	The sprite build stopped unexpectedly.	Изграждането на спрайтовете спря неочаквано.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинният ъгъл на слънчевия диск в градуси; 0 е рязка сянка.
+	The table has changes that are not saved.	Масата има незапазени промени.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допускът: никоя кутия не съдържа празен блок с тази ширина по всяка ос, така че трюм, люк или дупка поне толкова широки остават отворени. По-голямо означава по-малко кутии и повече запълнен празен обем; 1 не запълва нищо.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Горният слой на дъските. Изкл.: горната част на кутията на селекцията или на обекта.
 	The top of the ground	Горният слой на земята
@@ -1612,6 +1648,8 @@
 	Turn 90°	Завърти на 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Граници на завъртане около Z в градуси; избира се всяко кратно на 90 вътре
 	Turn bricks toward the surface	Обръща тухлите към повърхността
+	Turn left	Завърти наляво
+	Turn right	Завърти надясно
 	Turn the parents of this bone so its joint reaches the target	Завърти родителите на тази кост, за да стигне ставата ѝ целта
 	Turns	Обороти
 	Turns along the axis	Обороти по оста
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Дебелина на жицата като дял от кутията
 	With	С
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	С Най-близко: разсейва границата между два слота в толкова клетки; 0 я държи рязка.
+	With hands on, turn your other palm toward you for colours, size and mirror.	С включени ръце обърнете другата си длан към себе си за цветове, размер и огледало.
 	With masses: how many cells deeper the grooves between lobes go.	С маси: с колко клетки по-дълбоко стигат каналите между дяловете.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без двойки: по-тъмният и по-светлият нюанс като коефициенти на цвета на слота.
 	World	Свят
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: посоката нагоре на картината, положена върху повърхността в точката. 0 0 1 държи лицето изправено.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по една кутия на ред
 	yz	yz
+	{0} cm	{0} см
 	{0} could not be checked: {1}	{0}: проверката не бе възможна: {1}
 	{0} enclosed pockets of {1} empty cells.	Затворени празнини: {0}, празни клетки: {1}.
 	{0} is empty.	{0}: празно.

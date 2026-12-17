@@ -198,13 +198,17 @@
 	Browse models and add the current document	Gennemse modeller og tilføj det aktuelle dokument
 	Brush	Pensel
 	Brush size in cells	Penselstørrelse i celler
+	Brush size: {0}	Penselstørrelse: {0}
 	Budget	Budget
 	Build collision	Byg kollision
 	Build every output again (MCP build_project all)	Byg alle output igen (MCP build_project all)
+	Build on a table	Byg på et bord
 	Build terrain	Byg terræn
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Byg de output, hvis kilde, opskrift eller fil er ændret (MCP build_project)
+	Build with my hands	Byg med mine hænder
 	Build {0} stale	Byg forældede: {0}
 	Building the sheet…	Bygger arket…
+	Building {0}…	Bygger {0}…
 	Bump size in cells	Bulestørrelse i celler
 	Bump size in cells.	Bulestørrelse i celler.
 	Bytes	Bytes
@@ -227,6 +231,7 @@
 	Carve's views	Udskærs visninger
 	Catalog	Katalog
 	Cavity	Hulrum
+	Cell	Celle
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Celle i boksens mindste hjørne: lokal for det aktive objekt, eller en verdenscelle med Verden.
 	Cells / px	Celler / px
 	Cells a plate's slot reaches in along the normal.	Celler, en plades plads når ind langs normalen.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Celler pr. billedpixel.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Celler, der deler en flade, en kant eller et hjørne (26 naboer), tæller som én del.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Celler: en overfladecelle uden for en visnings blæk tager nærmeste blæk inden for dette.
+	Cells: {0}	Celler: {0}
 	Center	Midte
 	Central	Central
 	Centre	Midte
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Farve på det bagte omgivende lys.
 	Colour of the baked sun.	Farve på den bagte sol.
 	Colour weight	Farvevægt
+	Colour {0}	Farve {0}
 	Colours	Farver
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Pixeleringens farver, som alle visninger deler (pixelate_views colors), øjne og pupiller bevaret som accenter.
 	Colours of the shared palette, plus kept accents such as eyes.	Den delte palets farver, plus bevarede accenter som øjne.
@@ -323,6 +330,7 @@
 	Concept	Koncept
 	Cone	Kegle
 	Confirm delete	Bekræft sletning
+	Confirm placement	Bekræft placering
 	Conifer	Nåletræ
 	Connectivity	Forbundethed
 	Connector	Forbinder
@@ -425,6 +433,7 @@
 	Directions	Retninger
 	Dirt	Snavs
 	Disc size	Skivestørrelse
+	Discard changes	Kassér ændringer
 	Disconnect	Afbryd forbindelse
 	Dismiss	Afvis
 	Displace	Forskyd
@@ -482,6 +491,7 @@
 	Export Mesh…	Eksportér mesh…
 	Export Models…	Eksportér modeller…
 	Export PNG…	Eksportér PNG…
+	Export USDZ	Eksportér USDZ
 	Export animation…	Eksportér animation…
 	Export mesh…	Eksportér mesh…
 	Export models…	Eksportér modeller…
@@ -491,6 +501,7 @@
 	Export tileset…	Eksportér flisesæt…
 	Export variants…	Eksportér varianter…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Eksportér varianter… skriver et nyt manifest med kun de eksporterede sæt i stedet for at flette med det i mappen (MCP export_variants replace)
+	Exported {0}.	{0} eksporteret.
 	Exposure	Eksponering
 	Extra cells between neighbouring clumps; larger shows more dark core.	Ekstra celler mellem naboklumper; større viser mere mørk kerne.
 	Extrude	Ekstrudér
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Fra visningerne: hver celle tager pixlen fra den visning, hvis flade er nærmest, kvantiseret til paletten. Slået fra fylder den aktive plads.
 	From views	Fra visninger
 	Front	Front
+	Front–back	For–bag
+	Froxel core	Froxel-kerne
 	Full	Fuld
 	Game	Spil
 	Game view	Spilvisning
@@ -733,6 +746,7 @@
 	Largest only	Kun største
 	Last	Sidste
 	Last depth along the extrusion axis	Sidste dybde langs ekstruderingsaksen
+	Later	Senere
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Læg en ny hud langs overfladen, hvor snittet nåede: faste celler ved siden af omfarves, og et hulrum, snittet åbnede, forsegles.
 	Lay decal	Læg dekal
 	Lay planks on object	Læg planker på objekt
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Mindste vægt, et nyt levende billede får
 	Leave out	Udelad
 	Leave the last key out: the first frame follows it	Udelad sidste nøgle: første billede følger den
+	Leave the table	Forlad bordet
 	Left	Venstre
 	Left (side)	Venstre (side)
 	Left foot	Venstre fod
+	Left–right	Venstre–højre
 	Length	Længde
 	Lens aperture; 0 keeps everything in focus.	Objektivblænde; 0 holder alt i fokus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detaljeniveau for Export mesh og Export models: modellen på et gitter 2, 4 eller 8 gange grovere, skaleret tilbage til størrelse; statuslinjen viser, hvor godt omridset passer.
@@ -771,6 +787,7 @@
 	Loading…	Indlæser…
 	Load…	Indlæs…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lapper, klumperne grupperes i, adskilt af dybere riller; 0 er ingen.
+	Lock	Lås
 	Loft	Loft
 	Long-press to redo	Tryk længe for at gentage
 	Longest	Længste
@@ -1002,7 +1019,10 @@
 	Open project…	Åbn projekt…
 	Open the full model, including its rig, as an unsaved copy	Åbn hele modellen, inklusive dens rig, som en ikke-gemt kopi
 	Open this variation as an unsaved copy that keeps its script and parameters	Åbn denne variation som en ikke-gemt kopi, der beholder dens script og parametre
+	Opened a copy of {0}.	Åbnede en kopi af {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Åbnede en kopi af {0}. Knib med begge hænder for at flytte, dreje eller skalere den.
 	Opened {0}.	{0} åbnet.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Åbner en kopi på pladen. Knib med begge hænder for at flytte, dreje eller skalere den.
 	Open…	Åbn…
 	Optimize	Optimér
 	Optimize to views	Optimér mod visninger
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Stykkestørrelse [min, max] i celler, 1..=16, eller ét tal.
 	Pieces	Stykker
 	Pieces fall from the top of the box and rest on what is below.	Stykker falder fra boksens top og hviler på det, der ligger under.
+	Pinch a table to place the base, then confirm.	Knib på et bord for at placere pladen, og bekræft derefter.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Knib med øjne og fingre, eller slå hænder til for at røre cellerne.
 	Pit depth	Huldybde
 	Pits	Huller
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Pixels, der holdes fri inden for hvert billedes kant
 	Pixels near the key colour are background.	Pixels nær nøglefarven er baggrund.
 	Pixels with alpha below 128 are background.	Pixels med alfa under 128 er baggrund.
+	Place again	Placer igen
+	Place in front of me	Placer foran mig
 	Place joints	Placér led
 	Place linked copy	Sammenkædet kopi
+	Place the base in front of you, or pinch a highlighted table.	Placer pladen foran dig, eller knib på et fremhævet bord.
 	Place the planned copies, as one undo step	Placer de planlagte kopier som ét fortryd-trin
+	Place {0} on the table	Stil {0} på bordet
+	Placement	Placering
 	Placement turn	Placeringsdrejning
 	Plane	Plan
 	Planks	Planker
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Omfarv overfladen i stedet for at lægge et lag på den.
 	Recover	Gendan
 	Recover unsaved work	Gendan ikke-gemt arbejde
+	Recover unsaved work?	Gendan ikke-gemt arbejde?
+	Recovered unsaved work.	Ikke-gemt arbejde er gendannet.
 	Rectangle	Rektangel
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rektangler at fjerne, f.eks. en rytter: x y bredde højde pr. linje, i billedpixels som Beskær (MCP erase).
 	Redo	Gentag
@@ -1203,6 +1231,7 @@
 	Replace	Erstat
 	Replace manifest	Erstat manifest
 	Replace the ground in this box, as one undo step	Erstat jorden i denne boks, som ét fortryd-trin
+	Replace the unsaved model?	Erstat den ikke-gemte model?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Erstat skriver hver celle; Tom tilføjer kun i tomme celler; Mal omfarver faste celler, for at projicere en tekstur på en form.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Erstat skriver hver celle; Tom tilføjer kun i tomme celler; Mal omfarver faste celler.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Erstat skriver hver celle; Tom tilføjer kun i tomme celler; Mal omfarver faste celler; Skæring sletter de faste celler uden for blandingen.
@@ -1270,6 +1299,7 @@
 	Save a new model	Gem en ny model
 	Save changes to {0}?	Gem ændringer i {0}?
 	Save copy	Gem kopi
+	Save first	Gem først
 	Save model view…	Gem modelvisning…
 	Save preview…	Gem forhåndsvisning…
 	Save render…	Gem rendering…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Gem arket med det valgte metadataformat
 	Save these export options and budget as a profile .json file, for export_mesh profile	Gem disse eksportindstillinger og budget som en profilfil .json til export_mesh profile
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Gem denne drejning som knoglens Hvile, så delen beholder vinklen i filen og glTF-eksporten (MCP set_bone restFromPose)
+	Save to Documents	Gem i Dokumenter
 	Save to My models	Gem i Mine modeller
 	Saved {0}.	{0} gemt.
 	Save…	Gem…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Andel af radius, det ydre bånd spænder over, og dets plader (0 er ét ubrudt bånd).
 	Share of top edge cells a strand starts from.	Andel af øvre kantceller, en streng starter fra.
 	Share of top edges a curtain runs down from.	Andel af øvre kanter, et gardin løber ned fra.
+	Share {0}	Del {0}
 	Sharpness	Skarphed
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Skarphed: potensen af vendingsvægten; højere er tættere på Nærmeste.
 	Sheet	Ark
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Faste celler malet under den synlige overflade langs hver stråle; 1 er kun overfladen.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Massiv fylder alt, som en oversvømmelse fra boksens kant ikke kan nå, så et hult eller dobbeltvægget mesh bliver massivt; et åbent mesh (huller, sømme, en åben underside) får først sine åbninger forseglet ved kanterne. Paritet er den ældre afstemning af strålparitet langs X, Y og Z. Skal skriver kun de celler, overfladen rører.
 	Source	Kilde
+	Space	Rum
 	Spacing	Afstand
 	Splinter length [min, max] in cells, 1..=64.	Splintlængde [min, max] i celler, 1..=64.
 	Splinter radius at its base.	Splintens radius ved basen.
@@ -1485,6 +1518,7 @@
 	Texture	Tekstur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstur: basisfarveteksturen gange dens faktor gange vertexfarver, ved overfladens nærmeste punkt. Vertex: kun vertexfarver.
 	That name is taken. Choose another name.	Det navn er optaget. Vælg et andet navn.
+	The Froxel core did not start: {0}	Froxel-kernen startede ikke: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store-versionen kører i sandkasse: MCP-værktøjer når kun filer, du har åbnet eller gemt her, og de mapper, du giver adgang til. En mappe med adgang beholder den efter genstart.
 	The PNG of this view. Several views can be crops of one sheet.	PNG-filen til denne visning. Flere visninger kan være udsnit af ét ark.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	PNG-filen, der skal males: et mønster, eller et udsnit af turnaround-arket. Baggrundspixels lader overfladen være.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Det meste, overfladen flytter sig, i celler
 	The most the surface moves, in cells.	Det meste, overfladen flytter sig, i celler.
 	The most triangles the glb may have; 0 is no limit	Flest trekanter i glb; 0 er ingen grænse
+	The move was cancelled.	Flytningen blev annulleret.
 	The needles' slot	Nålenes plads
 	The outline's plane; it is extruded along the other axis	Omridsets plan; det ekstruderes langs den anden akse
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Billedet, der skal lægges på overfladen: et øje, en mund, en aftegning. Baggrundspixels lader overfladen være.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	De pladser, farverne kvantiseres til, f.eks. 3 4 7.
 	The sprite build stopped unexpectedly.	Sprite-bygningen stoppede uventet.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Solskivens halve vinkel i grader; 0 er en hård skygge.
+	The table has changes that are not saved.	Bordet har ændringer, der ikke er gemt.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Tolerancen: ingen boks rummer en tom blok så bred på hver akse, så et lastrum, en luge eller et hul mindst så bredt forbliver åbent. Større giver færre bokse og mere tom volumen fyldt; 1 fylder intet.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Plankernes øverste lag. Slået fra: toppen af markeringens boks, eller af objektet.
 	The top of the ground	Toppen af jorden
@@ -1612,6 +1648,8 @@
 	Turn 90°	Drej 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Drejegrænser om Z i grader; hvert multiplum af 90 indenfor trækkes
 	Turn bricks toward the surface	Drej mursten mod overfladen
+	Turn left	Drej til venstre
+	Turn right	Drej til højre
 	Turn the parents of this bone so its joint reaches the target	Drej denne knogles forældre, så dens led når målet
 	Turns	Omdrejninger
 	Turns along the axis	Omdrejninger langs aksen
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Trådtykkelse som andel af boksen
 	With	Med
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Med Nærmeste: dither grænsen mellem to pladser over så mange celler; 0 holder den skarp.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Med hænder slået til: vend den anden håndflade mod dig for farver, størrelse og spejling.
 	With masses: how many cells deeper the grooves between lobes go.	Med masser: hvor mange celler dybere rillerne mellem lapperne går.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Uden par: den mørkere og lysere nuance som faktorer af pladsens farve.
 	World	Verden
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: billedets op, lagt på overfladen ved punktet. 0 0 1 holder en flade oprejst.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, én boks pr. linje
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kunne ikke kontrolleres: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} lukkede lommer med {1} tomme celler.
 	{0} is empty.	{0} er tom.

@@ -622,6 +622,16 @@ public final class FroxelCore {
         text { froxel_tt_hands_note(status.rawValue, $0, $1) }
     }
 
+    /// A shell text (the core's list, src/tabletop/shell.rs) in the language
+    /// shown, `{0}` filled with `arg`. A text the list lacks shows in English
+    /// and fails `tests/tabletop_shell.rs`.
+    public static func text(_ english: String, _ arg: String = "") -> String {
+        let shown = english.withCString { cEnglish in
+            arg.withCString { cArg in text { froxel_tt_text(cEnglish, cArg, $0, $1) } }
+        }
+        return shown.isEmpty ? english.replacingOccurrences(of: "{0}", with: arg) : shown
+    }
+
     /// The status line after saving (`opened` false) or opening `name`.
     public static func fileText(opened: Bool, name: String) -> String {
         name.withCString { cName in

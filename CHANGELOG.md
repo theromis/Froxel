@@ -4,6 +4,9 @@
 
 ### Added
 
+- Froxel Space (Apple Vision Pro) shows its whole interface in Froxel's
+  22 languages, and the release workflow builds, self-tests, signs, and
+  uploads it as an App Store app of its own.
 - Projects: a `froxel-project.json` of output recipes with paths relative
   to it, MCP `project_status` and `build_project`, and the Project section.
   Outputs are fresh or stale by content hashes, so a project moved to

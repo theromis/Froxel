@@ -72,7 +72,7 @@ public final class TabletopModel {
             core = try FroxelCore()
         } catch {
             core = nil
-            status = "The Froxel core did not start: \(error)"
+            status = L("The Froxel core did not start: {0}", "\(error)")
             return
         }
         run { core in
@@ -276,7 +276,7 @@ public final class TabletopModel {
                     if let line = core.outcomeText(event) { status = line }
                 }
                 if events.contains(.moved) || events.contains(.picked) { status = "" }
-                if events.contains(.cancelled), !next.grabbing, state?.grabbing == true { status = "The move was cancelled." }
+                if events.contains(.cancelled), !next.grabbing, state?.grabbing == true { status = L("The move was cancelled.") }
                 refresh()
             } else if next.grabbing {
                 // The model follows the hands every frame.
@@ -415,7 +415,7 @@ public final class TabletopModel {
             let url = try core.exportUSDZ(in: Self.documentsFolder())
             written = url
             exported = url
-            status = "Exported \(url.lastPathComponent)."
+            status = L("Exported {0}.", url.lastPathComponent)
         }
         return written
     }
@@ -426,13 +426,13 @@ public final class TabletopModel {
         guard let core else { return }
         trace("library \(entry.name) discard=\(discard)")
         do {
-            if entry.parametric { status = "Building \(entry.name)…" }
+            if entry.parametric { status = L("Building {0}…", entry.name) }
             try core.openLibrary(entry.index, discard: discard)
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()
             pendingReplacement = nil
-            status = "Opened a copy of \(entry.name). Pinch with both hands to move, turn or scale it."
+            status = L("Opened a copy of {0}. Pinch with both hands to move, turn or scale it.", entry.name)
         } catch let error as FroxelError where error.refusedInState {
             pendingReplacement = .library(entry)
         } catch {
@@ -456,7 +456,7 @@ public final class TabletopModel {
     public func recover() {
         run { core in
             try core.recover(index: 0)
-            status = "Recovered unsaved work."
+            status = L("Recovered unsaved work.")
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()

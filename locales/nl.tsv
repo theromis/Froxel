@@ -198,13 +198,17 @@
 	Browse models and add the current document	Modellen bladeren en het huidige document toevoegen
 	Brush	Penseel
 	Brush size in cells	Penseelgrootte in cellen
+	Brush size: {0}	Penseelgrootte: {0}
 	Budget	Budget
 	Build collision	Botsing bouwen
 	Build every output again (MCP build_project all)	Alle uitvoer opnieuw bouwen (MCP build_project all)
+	Build on a table	Bouwen op een tafel
 	Build terrain	Terrein bouwen
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	De uitvoer bouwen waarvan de bron, het recept of het bestand is veranderd (MCP build_project)
+	Build with my hands	Bouwen met mijn handen
 	Build {0} stale	Verouderde bouwen: {0}
 	Building the sheet…	Blad wordt gemaakt…
+	Building {0}…	{0} wordt gebouwd…
 	Bump size in cells	Bultgrootte in cellen
 	Bump size in cells.	Bultgrootte in cellen.
 	Bytes	Bytes
@@ -227,6 +231,7 @@
 	Carve's views	Aanzichten van Uitsnijden
 	Catalog	Catalogus
 	Cavity	Holtes
+	Cell	Cel
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Cel van de minimumhoek van de box: lokaal voor het actieve object, of een wereldcel met Wereld.
 	Cells / px	Cellen / px
 	Cells a plate's slot reaches in along the normal.	Cellen die de slot van een plaat langs de normaal naar binnen reikt.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Cellen per beeldpixel.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Cellen die een vlak, rand of hoek delen (26 buren) tellen als één deel.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Cellen: een oppervlaktecel buiten de inkt van een aanzicht neemt de dichtstbijzijnde inkt binnen deze afstand.
+	Cells: {0}	Cellen: {0}
 	Center	Midden
 	Central	Centraal
 	Centre	Midden
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Kleur van het gebakken omgevingslicht.
 	Colour of the baked sun.	Kleur van de gebakken zon.
 	Colour weight	Kleurgewicht
+	Colour {0}	Kleur {0}
 	Colours	Kleuren
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Kleuren van de pixelatie die elk aanzicht deelt (pixelate_views colors), ogen en pupillen behouden als accenten.
 	Colours of the shared palette, plus kept accents such as eyes.	Kleuren van het gedeelde palet, plus behouden accenten zoals ogen.
@@ -323,6 +330,7 @@
 	Concept	Concept
 	Cone	Kegel
 	Confirm delete	Verwijderen bevestigen
+	Confirm placement	Plaatsing bevestigen
 	Conifer	Naaldboom
 	Connectivity	Connectiviteit
 	Connector	Connector
@@ -425,6 +433,7 @@
 	Directions	Richtingen
 	Dirt	Vuil
 	Disc size	Schijfgrootte
+	Discard changes	Wijzigingen weggooien
 	Disconnect	Ontkoppelen
 	Dismiss	Negeren
 	Displace	Verplaatsing
@@ -482,6 +491,7 @@
 	Export Mesh…	Mesh exporteren…
 	Export Models…	Modellen exporteren…
 	Export PNG…	PNG exporteren…
+	Export USDZ	USDZ exporteren
 	Export animation…	Animatie exporteren…
 	Export mesh…	Mesh exporteren…
 	Export models…	Modellen exporteren…
@@ -491,6 +501,7 @@
 	Export tileset…	Tegelset exporteren…
 	Export variants…	Varianten exporteren…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varianten exporteren… schrijft een nieuw manifest met alleen de geëxporteerde sets in plaats van samen te voegen met dat in de map (MCP export_variants replace)
+	Exported {0}.	{0} geëxporteerd.
 	Exposure	Belichting
 	Extra cells between neighbouring clumps; larger shows more dark core.	Extra cellen tussen naburige plukken; groter toont meer donkere kern.
 	Extrude	Extruderen
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Uit de aanzichten: elke cel neemt de pixel van het aanzicht waarvan het oppervlak het dichtstbij is, gekwantiseerd naar het palet. Uit vult de actieve slot.
 	From views	Uit aanzichten
 	Front	Voor
+	Front–back	Voor–achter
+	Froxel core	Froxel-kern
 	Full	Volledig
 	Game	Spel
 	Game view	Spelaanzicht
@@ -733,6 +746,7 @@
 	Largest only	Alleen grootste
 	Last	Laatste
 	Last depth along the extrusion axis	Laatste diepte langs de extrusie-as
+	Later	Later
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Een nieuwe huid langs het oppervlak leggen waar de snede kwam: volle cellen ernaast worden herkleurd, en een holte die de snede opende wordt gedicht.
 	Lay decal	Decal leggen
 	Lay planks on object	Planken leggen op object
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Minste gewicht dat een nieuw live-frame krijgt
 	Leave out	Weglaten
 	Leave the last key out: the first frame follows it	De laatste key weglaten: het eerste frame volgt erop
+	Leave the table	Tafel verlaten
 	Left	Links
 	Left (side)	Links (zij)
 	Left foot	Linkervoet
+	Left–right	Links–rechts
 	Length	Lengte
 	Lens aperture; 0 keeps everything in focus.	Lensdiafragma; 0 houdt alles scherp.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detailniveau voor Export mesh en Export models: het model op een raster dat 2, 4 of 8 keer grover is, terug op grootte geschaald; de statusregel meldt hoe goed de omtrek overeenkomt.
@@ -771,6 +787,7 @@
 	Loading…	Laden…
 	Load…	Laden…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobben waarin de plukken zijn gegroepeerd, gescheiden door diepere groeven; 0 is geen.
+	Lock	Vergrendelen
 	Loft	Loft
 	Long-press to redo	Lang drukken voor opnieuw
 	Longest	Langste
@@ -1002,7 +1019,10 @@
 	Open project…	Project openen…
 	Open the full model, including its rig, as an unsaved copy	Het volledige model, inclusief rig, openen als niet-opgeslagen kopie
 	Open this variation as an unsaved copy that keeps its script and parameters	Deze variatie openen als niet-opgeslagen kopie die script en parameters behoudt
+	Opened a copy of {0}.	Kopie van {0} geopend.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Kopie van {0} geopend. Knijp met beide handen om haar te verplaatsen, draaien of schalen.
 	Opened {0}.	{0} geopend.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Opent een kopie op de basis. Knijp met beide handen om haar te verplaatsen, draaien of schalen.
 	Open…	Openen…
 	Optimize	Optimaliseren
 	Optimize to views	Optimaliseren op aanzichten
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Stukgrootte [min, max] in cellen, 1..=16, of één getal.
 	Pieces	Stukken
 	Pieces fall from the top of the box and rest on what is below.	Stukken vallen van de bovenkant van de box en blijven liggen op wat eronder is.
+	Pinch a table to place the base, then confirm.	Knijp op een tafel om de basis te plaatsen en bevestig dan.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Knijp met je ogen en vingers, of zet handen aan om de cellen aan te raken.
 	Pit depth	Putdiepte
 	Pits	Putten
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Pixels vrij gehouden binnen de rand van elk frame
 	Pixels near the key colour are background.	Pixels dicht bij de key-kleur zijn achtergrond.
 	Pixels with alpha below 128 are background.	Pixels met alfa onder 128 zijn achtergrond.
+	Place again	Opnieuw plaatsen
+	Place in front of me	Voor mij plaatsen
 	Place joints	Gewrichten plaatsen
 	Place linked copy	Gekoppelde kopie
+	Place the base in front of you, or pinch a highlighted table.	Plaats de basis voor je of knijp op een gemarkeerde tafel.
 	Place the planned copies, as one undo step	De geplande kopieën plaatsen als één ongedaan-maakstap
+	Place {0} on the table	{0} op de tafel zetten
+	Placement	Plaatsing
 	Placement turn	Plaatsingsdraaiing
 	Plane	Vlak
 	Planks	Planken
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Het oppervlak herkleuren in plaats van er een laag op te leggen.
 	Recover	Herstellen
 	Recover unsaved work	Niet-opgeslagen werk herstellen
+	Recover unsaved work?	Niet-bewaard werk herstellen?
+	Recovered unsaved work.	Niet-bewaard werk hersteld.
 	Rectangle	Rechthoek
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rechthoeken om te laten vallen, zoals een berijder: x y breedte hoogte per regel, in beeldpixels zoals Bijsnijden (MCP erase).
 	Redo	Opnieuw
@@ -1203,6 +1231,7 @@
 	Replace	Vervangen
 	Replace manifest	Manifest vervangen
 	Replace the ground in this box, as one undo step	De grond in deze box vervangen, als één ongedaan-maakstap
+	Replace the unsaved model?	Het niet-bewaarde model vervangen?
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen, om een textuur op een vorm te projecteren.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen; Doorsnijden wist de volle cellen buiten de menging.
@@ -1270,6 +1299,7 @@
 	Save a new model	Een nieuw model opslaan
 	Save changes to {0}?	Wijzigingen in {0} opslaan?
 	Save copy	Kopie opslaan
+	Save first	Eerst bewaren
 	Save model view…	Modelaanzicht opslaan…
 	Save preview…	Voorbeeld opslaan…
 	Save render…	Render opslaan…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Het blad opslaan met het gekozen metadataformaat
 	Save these export options and budget as a profile .json file, for export_mesh profile	Deze exportopties en het budget opslaan als profielbestand .json, voor export_mesh profile
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Deze draaiing opslaan als Rust van het bot, zodat het deel de hoek in het bestand en de glTF-export houdt (MCP set_bone restFromPose)
+	Save to Documents	Bewaren in Documenten
 	Save to My models	Opslaan in Mijn modellen
 	Saved {0}.	{0} bewaard.
 	Save…	Opslaan…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Aandeel van de straal dat de buitenband beslaat, en zijn platen (0 is één ononderbroken band).
 	Share of top edge cells a strand starts from.	Aandeel bovenrandcellen waar een streng van uitgaat.
 	Share of top edges a curtain runs down from.	Aandeel bovenranden waar een gordijn van afloopt.
+	Share {0}	{0} delen
 	Sharpness	Scherpte
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Scherpte: de macht van het richtingsgewicht; hoger ligt dichter bij Dichtstbij.
 	Sheet	Blad
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Volle cellen die onder het zichtbare oppervlak langs elke straal worden geschilderd; 1 is alleen het oppervlak.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Massief vult alles wat een vloedvulling vanaf de boxrand niet bereikt, zodat een holle of dubbelwandige mesh massief wordt; bij een open mesh (gaten, naden, open onderkant) worden de openingen eerst aan hun randen gedicht. Pariteit is de oudere stemming van straalpariteit langs X, Y en Z. Schil schrijft alleen de cellen die het oppervlak raakt.
 	Source	Bron
+	Space	Ruimte
 	Spacing	Tussenafstand
 	Splinter length [min, max] in cells, 1..=64.	Splinterlengte [min, max] in cellen, 1..=64.
 	Splinter radius at its base.	Splinterstraal aan de basis.
@@ -1485,6 +1518,7 @@
 	Texture	Textuur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textuur: de basiskleurtextuur maal de factor maal de vertexkleuren, op het dichtstbijzijnde punt van het oppervlak. Vertex: alleen vertexkleuren.
 	That name is taken. Choose another name.	Die naam is bezet. Kies een andere naam.
+	The Froxel core did not start: {0}	De Froxel-kern is niet gestart: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	De Mac App Store-versie draait in een sandbox: MCP-gereedschap bereikt alleen bestanden die je hier hebt geopend of opgeslagen en de mappen die je toegang geeft. Een map met toegang houdt die na een herstart.
 	The PNG of this view. Several views can be crops of one sheet.	De PNG van dit aanzicht. Meerdere aanzichten kunnen uitsneden van één blad zijn.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	De PNG om te schilderen: een patroon of een uitsnede van het turnaround-blad. Achtergrondpixels laten het oppervlak ongemoeid.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	De grootste verplaatsing van het oppervlak, in cellen
 	The most the surface moves, in cells.	De grootste verplaatsing van het oppervlak, in cellen.
 	The most triangles the glb may have; 0 is no limit	De meeste driehoeken in de glb; 0 is geen limiet
+	The move was cancelled.	Het verplaatsen is geannuleerd.
 	The needles' slot	De slot van de naalden
 	The outline's plane; it is extruded along the other axis	Het vlak van de omtrek; hij wordt langs de andere as geëxtrudeerd
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Het beeld om op het oppervlak te leggen: een oog, een mond, een markering. Achtergrondpixels laten het oppervlak ongemoeid.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	De slots waarin kleuren worden gekwantiseerd, zoals 3 4 7.
 	The sprite build stopped unexpectedly.	Het maken van de sprites is onverwacht gestopt.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	De halve hoek van de zonneschijf in graden; 0 is een harde schaduw.
+	The table has changes that are not saved.	De tafel heeft wijzigingen die niet bewaard zijn.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	De tolerantie: geen box bevat een leeg blok van deze breedte op elke as, zodat een ruim, een luik of een gat van minstens deze breedte open blijft. Groter betekent minder boxen en meer gevuld leeg volume; 1 vult niets.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	De bovenste laag van de planken. Uit: de bovenkant van de selectiebox, of van het object.
 	The top of the ground	De bovenkant van de grond
@@ -1612,6 +1648,8 @@
 	Turn 90°	90° draaien
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Draaigrenzen om Z in graden; elk veelvoud van 90 daarbinnen wordt getrokken
 	Turn bricks toward the surface	Stenen naar het oppervlak draaien
+	Turn left	Naar links draaien
+	Turn right	Naar rechts draaien
 	Turn the parents of this bone so its joint reaches the target	Draai de ouders van dit bot zodat zijn gewricht het doel bereikt
 	Turns	Windingen
 	Turns along the axis	Windingen langs de as
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Draaddikte als aandeel van de box
 	With	Met
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Met Dichtstbij: de grens tussen twee slots over zoveel cellen ditheren; 0 houdt hem scherp.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Met handen aan: draai je andere handpalm naar je toe voor kleuren, grootte en spiegelen.
 	With masses: how many cells deeper the grooves between lobes go.	Met massa's: hoeveel cellen dieper de groeven tussen lobben gaan.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Zonder paren: de donkerdere en lichtere tint als factoren van de slotkleur.
 	World	Wereld
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: de bovenkant van het beeld, bij het punt op het oppervlak gelegd. 0 0 1 houdt een gezicht rechtop.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, één box per regel
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kon niet worden gecontroleerd: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} ingesloten holtes van {1} lege cellen.
 	{0} is empty.	{0} is leeg.

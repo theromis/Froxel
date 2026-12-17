@@ -198,13 +198,17 @@
 	Browse models and add the current document	Περιήγηση στα μοντέλα και προσθήκη του τρέχοντος εγγράφου
 	Brush	Πινέλο
 	Brush size in cells	Μέγεθος πινέλου σε κελιά
+	Brush size: {0}	Μέγεθος πινέλου: {0}
 	Budget	Προϋπολογισμός
 	Build collision	Κατασκευή σύγκρουσης
 	Build every output again (MCP build_project all)	Δημιουργία όλων των εξόδων ξανά (MCP build_project all)
+	Build on a table	Κατασκευή σε τραπέζι
 	Build terrain	Δημιουργία εδάφους
 	Build the outputs whose source, recipe, or file changed (MCP build_project)	Δημιουργία των εξόδων των οποίων η πηγή, η συνταγή ή το αρχείο άλλαξε (MCP build_project)
+	Build with my hands	Κατασκευή με τα χέρια μου
 	Build {0} stale	Δημιουργία παρωχημένων: {0}
 	Building the sheet…	Κατασκευή φύλλου…
+	Building {0}…	Κατασκευάζεται {0}…
 	Bump size in cells	Μέγεθος εξογκώματος σε κελιά
 	Bump size in cells.	Μέγεθος εξογκώματος σε κελιά.
 	Bytes	Byte
@@ -227,6 +231,7 @@
 	Carve's views	Όψεις του Σκαλίσματος
 	Catalog	Κατάλογος
 	Cavity	Κοιλότητες
+	Cell	Κελί
 	Cell of the box's minimum corner: local to the active object, or a world cell with World.	Κελί της ελάχιστης γωνίας του κουτιού: τοπικό στο ενεργό αντικείμενο ή κελί κόσμου με το Κόσμος.
 	Cells / px	Κελιά / px
 	Cells a plate's slot reaches in along the normal.	Κελιά που φτάνει προς τα μέσα η θέση μιας πλάκας κατά την κάθετο.
@@ -246,6 +251,7 @@
 	Cells per image pixel.	Κελιά ανά pixel εικόνας.
 	Cells that share a face, an edge or a corner (26 neighbours) count as one part.	Κελιά που μοιράζονται έδρα, ακμή ή γωνία (26 γείτονες) μετρούν ως ένα τμήμα.
 	Cells: a surface cell off a view's ink takes the nearest ink within this.	Κελιά: ένα κελί επιφάνειας εκτός του μελανιού μιας όψης παίρνει το πλησιέστερο μελάνι εντός αυτής της απόστασης.
+	Cells: {0}	Κελιά: {0}
 	Center	Κέντρο
 	Central	Κεντρικό
 	Centre	Κέντρο
@@ -308,6 +314,7 @@
 	Colour of the baked ambient light.	Χρώμα του ψημένου φωτός περιβάλλοντος.
 	Colour of the baked sun.	Χρώμα του ψημένου ήλιου.
 	Colour weight	Βάρος χρώματος
+	Colour {0}	Χρώμα {0}
 	Colours	Χρώματα
 	Colours of the pixelation shared by every view (pixelate_views colors), eyes and pupils kept as accents.	Χρώματα της εικονοστοιχειοποίησης κοινά σε όλες τις όψεις (pixelate_views colors), με μάτια και κόρες να διατηρούνται ως τόνοι έμφασης.
 	Colours of the shared palette, plus kept accents such as eyes.	Χρώματα της κοινής παλέτας, συν διατηρημένους τόνους έμφασης όπως τα μάτια.
@@ -323,6 +330,7 @@
 	Concept	Σχέδιο
 	Cone	Κώνος
 	Confirm delete	Επιβεβαίωση διαγραφής
+	Confirm placement	Επιβεβαίωση θέσης
 	Conifer	Κωνοφόρο
 	Connectivity	Συνδεσιμότητα
 	Connector	Σύνδεσμος
@@ -425,6 +433,7 @@
 	Directions	Κατευθύνσεις
 	Dirt	Χώμα
 	Disc size	Μέγεθος δίσκου
+	Discard changes	Απόρριψη αλλαγών
 	Disconnect	Αποσύνδεση
 	Dismiss	Απόρριψη
 	Displace	Μετατόπιση
@@ -482,6 +491,7 @@
 	Export Mesh…	Εξαγωγή πλέγματος…
 	Export Models…	Εξαγωγή μοντέλων…
 	Export PNG…	Εξαγωγή PNG…
+	Export USDZ	Εξαγωγή USDZ
 	Export animation…	Εξαγωγή κίνησης…
 	Export mesh…	Εξαγωγή πλέγματος…
 	Export models…	Εξαγωγή μοντέλων…
@@ -491,6 +501,7 @@
 	Export tileset…	Εξαγωγή σετ πλακιδίων…
 	Export variants…	Εξαγωγή παραλλαγών…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Η Εξαγωγή παραλλαγών… γράφει νέο manifest μόνο με τα εξαγόμενα σύνολα αντί να τα συγχωνεύει σε αυτό του φακέλου (MCP export_variants replace)
+	Exported {0}.	Εξήχθη {0}.
 	Exposure	Έκθεση
 	Extra cells between neighbouring clumps; larger shows more dark core.	Επιπλέον κελιά μεταξύ γειτονικών θυσάνων· περισσότερα δείχνουν περισσότερο σκούρο πυρήνα.
 	Extrude	Εξώθηση
@@ -564,6 +575,8 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Από τις όψεις: κάθε κελί παίρνει το pixel της όψης της οποίας η επιφάνεια είναι πλησιέστερη, κβαντισμένο στην παλέτα. Ανενεργό γεμίζει με την ενεργή θέση.
 	From views	Από όψεις
 	Front	Μπροστά
+	Front–back	Μπρος–πίσω
+	Froxel core	Πυρήνας Froxel
 	Full	Πλήρες
 	Game	Παιχνίδι
 	Game view	Όψη Game
@@ -733,6 +746,7 @@
 	Largest only	Μόνο το μεγαλύτερο
 	Last	Τελευταίο
 	Last depth along the extrusion axis	Τελευταίο βάθος κατά τον άξονα εξώθησης
+	Later	Αργότερα
 	Lay a new skin along the surface where the cut reached: solid cells next to it are recoloured, and a hollow the cut opened is sealed.	Στρώνει νέα επιδερμίδα κατά μήκος της επιφάνειας όπου έφτασε η τομή: τα συμπαγή κελιά δίπλα της επαναχρωματίζονται και ένα κοίλωμα που άνοιξε η τομή σφραγίζεται.
 	Lay decal	Τοποθέτηση χαλκομανίας
 	Lay planks on object	Στρώσιμο σανίδων στο αντικείμενο
@@ -747,9 +761,11 @@
 	Least weight a new live frame gets	Ελάχιστο βάρος που παίρνει ένα νέο ζωντανό καρέ
 	Leave out	Παράλειψη
 	Leave the last key out: the first frame follows it	Παραλείπει το τελευταίο κλειδί: το πρώτο καρέ το ακολουθεί
+	Leave the table	Έξοδος από το τραπέζι
 	Left	Αριστερά
 	Left (side)	Αριστερά (πλάι)
 	Left foot	Αριστερό πόδι
+	Left–right	Αριστερά–δεξιά
 	Length	Μήκος
 	Lens aperture; 0 keeps everything in focus.	Διάφραγμα φακού· 0 κρατά τα πάντα εστιασμένα.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Επίπεδο λεπτομέρειας για Export mesh και Export models: το μοντέλο σε πλέγμα 2, 4 ή 8 φορές πιο αδρό, κλιμακωμένο πίσω στο μέγεθός του· η γραμμή κατάστασης δείχνει πόσο ταιριάζει το περίγραμμα.
@@ -771,6 +787,7 @@
 	Loading…	Φόρτωση…
 	Load…	Φόρτωση…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Λοβοί στους οποίους ομαδοποιούνται οι θύσανοι, χωρισμένοι με βαθύτερα αυλάκια· 0 σημαίνει κανένας.
+	Lock	Κλείδωμα
 	Loft	Loft
 	Long-press to redo	Πατήστε παρατεταμένα για επανάληψη
 	Longest	Μακρύτερος
@@ -1002,7 +1019,10 @@
 	Open project…	Άνοιγμα έργου…
 	Open the full model, including its rig, as an unsaved copy	Ανοίγει ολόκληρο το μοντέλο, μαζί με τον σκελετό του, ως μη αποθηκευμένο αντίγραφο
 	Open this variation as an unsaved copy that keeps its script and parameters	Ανοίγει αυτή την παραλλαγή ως μη αποθηκευμένο αντίγραφο που κρατά το σενάριο και τις παραμέτρους της
+	Opened a copy of {0}.	Άνοιξε αντίγραφο του {0}.
+	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Άνοιξε αντίγραφο του {0}. Τσιμπήστε με τα δύο χέρια για μετακίνηση, περιστροφή ή αλλαγή μεγέθους.
 	Opened {0}.	Άνοιξε το {0}.
+	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Ανοίγει αντίγραφο στη βάση. Τσιμπήστε με τα δύο χέρια για μετακίνηση, περιστροφή ή αλλαγή μεγέθους.
 	Open…	Άνοιγμα…
 	Optimize	Βελτιστοποίηση
 	Optimize to views	Βελτιστοποίηση στις όψεις
@@ -1081,6 +1101,7 @@
 	Piece size [min, max] in cells, 1..=16, or one number.	Μέγεθος κομματιού [min, max] σε κελιά, 1..=16, ή ένας αριθμός.
 	Pieces	Κομμάτια
 	Pieces fall from the top of the box and rest on what is below.	Τα κομμάτια πέφτουν από την κορυφή του κουτιού και ακουμπούν σε ό,τι υπάρχει από κάτω.
+	Pinch a table to place the base, then confirm.	Τσιμπήστε ένα τραπέζι για να βάλετε τη βάση και μετά επιβεβαιώστε.
 	Pinch with your eyes and fingers, or turn on hands to touch the cells you build.	Τσιμπήστε με τα μάτια και τα δάχτυλα ή ενεργοποιήστε τα χέρια για να αγγίζετε τα κελιά.
 	Pit depth	Βάθος λάκκων
 	Pits	Λάκκοι
@@ -1093,9 +1114,14 @@
 	Pixels kept clear inside each frame's edge	Pixel που μένουν κενά μέσα από την ακμή κάθε καρέ
 	Pixels near the key colour are background.	Τα pixel κοντά στο χρώμα κλειδί είναι φόντο.
 	Pixels with alpha below 128 are background.	Τα pixel με άλφα κάτω από 128 είναι φόντο.
+	Place again	Τοποθέτηση ξανά
+	Place in front of me	Τοποθέτηση μπροστά μου
 	Place joints	Τοποθέτηση αρθρώσεων
 	Place linked copy	Νέο συνδεδεμένο αντίγραφο
+	Place the base in front of you, or pinch a highlighted table.	Βάλτε τη βάση μπροστά σας ή τσιμπήστε ένα επισημασμένο τραπέζι.
 	Place the planned copies, as one undo step	Τοποθέτηση των σχεδιασμένων αντιγράφων ως ένα βήμα αναίρεσης
+	Place {0} on the table	Τοποθέτηση {0} στο τραπέζι
+	Placement	Τοποθέτηση
 	Placement turn	Στροφή τοποθέτησης
 	Plane	Επίπεδο
 	Planks	Σανίδες
@@ -1173,6 +1199,8 @@
 	Recolour the surface instead of adding a layer on it.	Επαναχρωματίζει την επιφάνεια αντί να προσθέτει στρώση πάνω της.
 	Recover	Ανάκτηση
 	Recover unsaved work	Ανάκτηση μη αποθηκευμένης εργασίας
+	Recover unsaved work?	Ανάκτηση μη αποθηκευμένης εργασίας;
+	Recovered unsaved work.	Η μη αποθηκευμένη εργασία ανακτήθηκε.
 	Rectangle	Ορθογώνιο
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Ορθογώνια προς αφαίρεση, όπως ένας αναβάτης: x y width height ανά γραμμή, σε pixel εικόνας όπως η Περικοπή (MCP erase).
 	Redo	Επανάληψη
@@ -1203,6 +1231,7 @@
 	Replace	Αντικατάσταση
 	Replace manifest	Αντικατάσταση manifest
 	Replace the ground in this box, as one undo step	Αντικαθιστά το έδαφος σε αυτό το κουτί, ως ένα βήμα αναίρεσης
+	Replace the unsaved model?	Αντικατάσταση του μη αποθηκευμένου μοντέλου;
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells, to project a texture onto a form.	Η Αντικατάσταση γράφει κάθε κελί· το Κενό προσθέτει μόνο σε κενά κελιά· το Βάψιμο επαναχρωματίζει συμπαγή κελιά, για προβολή υφής πάνω σε μορφή.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Η Αντικατάσταση γράφει κάθε κελί· το Κενό προσθέτει μόνο σε κενά κελιά· το Βάψιμο επαναχρωματίζει συμπαγή κελιά.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Η Αντικατάσταση γράφει κάθε κελί· το Κενό προσθέτει μόνο σε κενά κελιά· το Βάψιμο επαναχρωματίζει συμπαγή κελιά· η Τομή σβήνει τα συμπαγή κελιά έξω από την ανάμειξη.
@@ -1270,6 +1299,7 @@
 	Save a new model	Αποθήκευση νέου μοντέλου
 	Save changes to {0}?	Αποθήκευση αλλαγών στο {0};
 	Save copy	Αποθήκευση αντιγράφου
+	Save first	Πρώτα αποθήκευση
 	Save model view…	Αποθήκευση όψης μοντέλου…
 	Save preview…	Αποθήκευση προεπισκόπησης…
 	Save render…	Αποθήκευση απόδοσης…
@@ -1278,6 +1308,7 @@
 	Save the sheet with the selected metadata format	Αποθηκεύει το φύλλο με την επιλεγμένη μορφή μεταδεδομένων
 	Save these export options and budget as a profile .json file, for export_mesh profile	Αποθήκευση αυτών των επιλογών εξαγωγής και του προϋπολογισμού ως αρχείο προφίλ .json, για το profile του export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Αποθηκεύει αυτή την περιστροφή ως Ηρεμία του οστού, ώστε το τμήμα να κρατά τη γωνία στο αρχείο και στην εξαγωγή glTF (MCP set_bone restFromPose)
+	Save to Documents	Αποθήκευση στα Έγγραφα
 	Save to My models	Αποθήκευση στα Μοντέλα μου
 	Saved {0}.	Αποθηκεύτηκε το {0}.
 	Save…	Αποθήκευση…
@@ -1344,6 +1375,7 @@
 	Share of the radius the outer band spans, and its plates (0 is one unbroken band).	Μερίδιο της ακτίνας που καλύπτει η εξωτερική ζώνη, και οι πλάκες της (0 είναι μία αδιάσπαστη ζώνη).
 	Share of top edge cells a strand starts from.	Μερίδιο κελιών πάνω ακμών από τα οποία ξεκινά ένα νήμα.
 	Share of top edges a curtain runs down from.	Μερίδιο πάνω ακμών από τις οποίες κατεβαίνει μια κουρτίνα.
+	Share {0}	Κοινοποίηση {0}
 	Sharpness	Οξύτητα
 	Sharpness: the power of the facing weight; higher is closer to Nearest.	Οξύτητα: η δύναμη του βάρους προσανατολισμού· υψηλότερη είναι πιο κοντά στο Πλησιέστερο.
 	Sheet	Φύλλο
@@ -1410,6 +1442,7 @@
 	Solid cells painted below the visible surface along each ray; 1 is the surface alone.	Συμπαγή κελιά που βάφονται κάτω από την ορατή επιφάνεια κατά κάθε ακτίνα· 1 είναι μόνο η επιφάνεια.
 	Solid fills everything a flood from the box border cannot reach, so a hollow or double-walled mesh comes out solid; an open mesh (holes, seams, an open underside) first has its openings sealed at their rims. Parity is the older vote of ray parity along X, Y, and Z. Shell writes only the cells the surface touches.	Το Συμπαγές γεμίζει ό,τι δεν μπορεί να φτάσει μια πλημμύρα από το περίγραμμα του κουτιού, ώστε ένα κούφιο πλέγμα ή με διπλά τοιχώματα να βγαίνει συμπαγές· σε ανοιχτό πλέγμα (οπές, ραφές, ανοιχτή κάτω πλευρά) σφραγίζονται πρώτα τα ανοίγματα στα χείλη τους. Η Ισοτιμία είναι η παλαιότερη ψηφοφορία ισοτιμίας ακτίνων κατά X, Y και Z. Το Κέλυφος γράφει μόνο τα κελιά που αγγίζει η επιφάνεια.
 	Source	Πηγή
+	Space	Χώρος
 	Spacing	Απόσταση
 	Splinter length [min, max] in cells, 1..=64.	Μήκος σχίζας [min, max] σε κελιά, 1..=64.
 	Splinter radius at its base.	Ακτίνα σχίζας στη βάση της.
@@ -1485,6 +1518,7 @@
 	Texture	Υφή
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Υφή: η υφή βασικού χρώματος επί τον συντελεστή της επί τα χρώματα κορυφών, στο πλησιέστερο σημείο της επιφάνειας. Κορυφή: μόνο χρώματα κορυφών.
 	That name is taken. Choose another name.	Αυτό το όνομα είναι πιασμένο. Επιλέξτε άλλο όνομα.
+	The Froxel core did not start: {0}	Ο πυρήνας Froxel δεν ξεκίνησε: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Η έκδοση του Mac App Store εκτελείται σε sandbox: τα εργαλεία MCP φτάνουν μόνο αρχεία που ανοίξατε ή αποθηκεύσατε εδώ και τους φακέλους στους οποίους δίνετε πρόσβαση. Η πρόσβαση σε φάκελο διατηρείται και μετά από επανεκκίνηση.
 	The PNG of this view. Several views can be crops of one sheet.	Το PNG αυτής της όψης. Πολλές όψεις μπορούν να είναι περικοπές ενός φύλλου.
 	The PNG to paint: a pattern, or a crop of the turnaround sheet. Background pixels leave the surface alone.	Το PNG για βάψιμο: ένα μοτίβο ή μια περικοπή του φύλλου περιστροφής. Τα pixel του φόντου αφήνουν την επιφάνεια ανέγγιχτη.
@@ -1518,6 +1552,7 @@
 	The most the surface moves, in cells	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά
 	The most the surface moves, in cells.	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά.
 	The most triangles the glb may have; 0 is no limit	Τα περισσότερα τρίγωνα στο glb· 0 χωρίς όριο
+	The move was cancelled.	Η μετακίνηση ακυρώθηκε.
 	The needles' slot	Η θέση των βελονών
 	The outline's plane; it is extruded along the other axis	Το επίπεδο του περιγράμματος· εξωθείται κατά τον άλλο άξονα
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Η εικόνα που τοποθετείται στην επιφάνεια: μάτι, στόμα, σημάδι. Τα pixel του φόντου αφήνουν την επιφάνεια ανέγγιχτη.
@@ -1548,6 +1583,7 @@
 	The slots colours quantise into, such as 3 4 7.	Οι θέσεις στις οποίες κβαντίζονται τα χρώματα, όπως 3 4 7.
 	The sprite build stopped unexpectedly.	Η κατασκευή των sprite σταμάτησε απροσδόκητα.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Η μισή γωνία του ηλιακού δίσκου σε μοίρες· 0 είναι σκληρή σκιά.
+	The table has changes that are not saved.	Το τραπέζι έχει μη αποθηκευμένες αλλαγές.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Η ανοχή: κανένα κουτί δεν περιέχει κενό μπλοκ τόσο φαρδύ σε κάθε άξονα, ώστε αμπάρι, καταπακτή ή οπή τουλάχιστον τόσο φαρδιά να μένουν ανοιχτά. Μεγαλύτερη σημαίνει λιγότερα κουτιά και περισσότερο γεμισμένο κενό όγκο· 1 δεν γεμίζει τίποτα.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Η πάνω στρώση των σανίδων. Ανενεργό: η κορυφή του κουτιού της επιλογής ή του αντικειμένου.
 	The top of the ground	Η επιφάνεια του εδάφους
@@ -1612,6 +1648,8 @@
 	Turn 90°	Στροφή 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Όρια περιστροφής γύρω από τον Z σε μοίρες· κληρώνεται κάθε πολλαπλάσιο του 90 μέσα
 	Turn bricks toward the surface	Στρέφει τα τούβλα προς την επιφάνεια
+	Turn left	Περιστροφή αριστερά
+	Turn right	Περιστροφή δεξιά
 	Turn the parents of this bone so its joint reaches the target	Στρέψε τους γονείς αυτού του οστού ώστε η άρθρωσή του να φτάσει τον στόχο
 	Turns	Στροφές
 	Turns along the axis	Στροφές κατά τον άξονα
@@ -1692,6 +1730,7 @@
 	Wire thickness as a share of the box	Πάχος σύρματος ως μερίδιο του κουτιού
 	With	Με
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Με το Πλησιέστερο: διασπείρει το όριο μεταξύ δύο θέσεων σε τόσα κελιά· 0 το κρατά αιχμηρό.
+	With hands on, turn your other palm toward you for colours, size and mirror.	Με τα χέρια ενεργά, γυρίστε την άλλη παλάμη προς εσάς για χρώματα, μέγεθος και καθρέφτη.
 	With masses: how many cells deeper the grooves between lobes go.	Με μάζες: πόσα κελιά βαθύτερα πηγαίνουν τα αυλάκια μεταξύ των λοβών.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Χωρίς ζεύγη: η σκουρότερη και η ανοιχτότερη απόχρωση ως συντελεστές του χρώματος της θέσης.
 	World	Κόσμος
@@ -1803,6 +1842,7 @@
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: το πάνω της εικόνας, τοποθετημένο στην επιφάνεια στο σημείο. Το 0 0 1 κρατά ένα πρόσωπο όρθιο.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, ένα κουτί ανά γραμμή
 	yz	yz
+	{0} cm	{0} cm
 	{0} could not be checked: {1}	Το {0} δεν ελέγχθηκε: {1}
 	{0} enclosed pockets of {1} empty cells.	{0} κλειστοί θύλακες {1} κενών κελιών.
 	{0} is empty.	Το {0} είναι κενό.
