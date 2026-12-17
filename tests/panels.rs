@@ -269,3 +269,228 @@ fn every_tool_has_its_own_key() {
         seen.push(key);
     }
 }
+
+/// One frame of the whole window with the given pointer events.
+fn pointer_frame(ctx: &egui::Context, session: &mut Session, events: Vec<egui::Event>) {
+    window_frame(ctx, session, 800.0, events);
+}
+
+/// One frame of the window `height` points tall; returns its AccessKit
+/// nodes when the context has AccessKit on.
+fn window_frame(
+    ctx: &egui::Context,
+    session: &mut Session,
+    height: f32,
+    events: Vec<egui::Event>,
+) -> Vec<(egui::accesskit::NodeId, egui::accesskit::Node)> {
+    session.clear_ui();
+    let mut raw = input(1280.0, height);
+    raw.events = events;
+    let mut output = ctx.run_ui(raw, |ui| {
+        desktop(ui, session, |ui, _| {
+            ui.allocate_space(ui.available_size());
+        });
+    });
+    output.textures_delta.clear();
+    output
+        .platform_output
+        .accesskit_update
+        .map(|update| update.nodes)
+        .unwrap_or_default()
+}
+
+/// The middle of the name in object `index`'s row of the Objects tree.
+fn row_point(session: &Session, index: usize) -> egui::Pos2 {
+    let id = format!("object.visible.{index}");
+    let check = session
+        .ui_regions
+        .iter()
+        .find(|region| region.id == id)
+        .unwrap_or_else(|| panic!("no row for object {index}"));
+    egui::pos2(check.x + check.w + 30.0, check.y + check.h / 2.0)
+}
+
+/// Press at `from`, move to `to` over several frames, and release there, as
+/// a mouse drag does.
+fn drag_in_window(ctx: &egui::Context, session: &mut Session, from: egui::Pos2, to: egui::Pos2) {
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    pointer_frame(ctx, session, vec![egui::Event::PointerMoved(from)]);
+    pointer_frame(ctx, session, vec![button(from, true)]);
+    for step in 1..=8 {
+        let at = from + (to - from) * (step as f32 / 8.0);
+        pointer_frame(ctx, session, vec![egui::Event::PointerMoved(at)]);
+    }
+    pointer_frame(ctx, session, vec![button(to, false)]);
+    for _ in 0..FRAMES {
+        pointer_frame(ctx, session, vec![]);
+    }
+}
+
+#[test]
+fn dragging_a_row_of_the_objects_tree_reparents_and_dropping_below_unparents() {
+    let mut session = Session::new();
+    session.objects[0].name = "House".into();
+    session.objects[0].cells = [((0, 0, 0), 1u8)].into_iter().collect();
+    for name in ["Door", "Lamp"] {
+        session
+            .add_object(Some(name), [4, 0, 0], None, false)
+            .unwrap();
+    }
+    session.editor_mode = EditorMode::Object;
+    let ctx = themed();
+    for _ in 0..FRAMES {
+        pointer_frame(&ctx, &mut session, vec![]);
+    }
+    let steps = session.undo_mark();
+    // Lamp onto House: House becomes its parent, in one undo step.
+    let (lamp, house) = (row_point(&session, 2), row_point(&session, 0));
+    drag_in_window(&ctx, &mut session, lamp, house);
+    assert_eq!(session.parent_indices(), vec![None, None, Some(0)]);
+    assert_eq!(session.undo_mark(), steps + 1);
+    // The tree now lists Lamp under House; dropping it below the rows
+    // takes it out again.
+    let lamp = row_point(&session, 2);
+    let below = egui::pos2(lamp.x, row_point(&session, 1).y.max(lamp.y) + 60.0);
+    drag_in_window(&ctx, &mut session, lamp, below);
+    assert_eq!(session.parent_indices(), vec![None, None, None]);
+    // A drag onto its own row changes nothing.
+    let door = row_point(&session, 1);
+    drag_in_window(&ctx, &mut session, door, door + egui::vec2(10.0, 2.0));
+    assert_eq!(session.parent_indices(), vec![None, None, None]);
+    assert_eq!(session.undo_mark(), steps + 2);
+}
+
+/// A window tall enough that the whole Inspector shows without scrolling.
+const TALL: f32 = 6000.0;
+
+/// Click the enabled button labelled `label` in the Inspector as a mouse
+/// does, then let the window settle. Fails when no such button is drawn.
+fn click_button(ctx: &egui::Context, session: &mut Session, label: &str) {
+    use egui::accesskit::Role;
+    ctx.enable_accesskit();
+    let nodes = window_frame(ctx, session, TALL, vec![]);
+    let bounds = nodes
+        .iter()
+        .find(|(_, node)| {
+            matches!(node.role(), Role::Button | Role::CheckBox | Role::Switch)
+                && node.label() == Some(label)
+                && !node.is_disabled()
+        })
+        .and_then(|(_, node)| node.bounds())
+        .unwrap_or_else(|| panic!("no enabled button {label:?}"));
+    let at = egui::pos2(
+        ((bounds.x0 + bounds.x1) / 2.0) as f32,
+        ((bounds.y0 + bounds.y1) / 2.0) as f32,
+    );
+    let button = |pressed| egui::Event::PointerButton {
+        pos: at,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    window_frame(ctx, session, TALL, vec![egui::Event::PointerMoved(at)]);
+    window_frame(ctx, session, TALL, vec![button(true)]);
+    window_frame(ctx, session, TALL, vec![button(false)]);
+    for _ in 0..FRAMES {
+        window_frame(ctx, session, TALL, vec![]);
+    }
+}
+
+/// Settle the window before the first click.
+fn settle_tall(ctx: &egui::Context, session: &mut Session) {
+    for _ in 0..FRAMES {
+        window_frame(ctx, session, TALL, vec![]);
+    }
+}
+
+#[test]
+fn the_terrain_section_builds_the_ground_in_one_undo_step() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    let steps = session.undo_mark();
+    click_button(&ctx, &mut session, "Build terrain");
+    assert!(!session.active().cells.is_empty(), "{}", session.status);
+    assert_eq!(session.undo_mark(), steps + 1);
+    session.undo();
+    assert!(session.active().cells.is_empty());
+}
+
+#[test]
+fn the_linked_instance_section_places_selects_and_frees_copies() {
+    let mut session = Session::new();
+    session.objects[0].cells = [((0, 0, 0), 3u8), ((0, 0, 1), 4)].into_iter().collect();
+    session.editor_mode = EditorMode::Object;
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    click_button(&ctx, &mut session, "Place linked copy");
+    assert_eq!(session.objects.len(), 2, "{}", session.status);
+    assert!(session.objects.iter().all(|o| o.link.is_some()));
+    click_button(&ctx, &mut session, "Select instances");
+    let mut chosen = session.object_selection.clone();
+    chosen.sort();
+    assert_eq!(chosen, vec![0, 1]);
+    let active = session.selected;
+    click_button(&ctx, &mut session, "Make independent");
+    assert!(session.objects[active].link.is_none(), "{}", session.status);
+    assert_eq!(session.objects[active].cells.len(), 2, "keeps its voxels");
+}
+
+#[test]
+fn the_hierarchy_section_groups_and_snaps_the_selection() {
+    let mut session = Session::new();
+    session.objects[0].name = "House".into();
+    session.objects[0].cells = [((1, 2, 3), 1u8)].into_iter().collect();
+    session.editor_mode = EditorMode::Object;
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    let steps = session.undo_mark();
+    click_button(&ctx, &mut session, "Group selection");
+    assert_eq!(session.objects.len(), 2, "{}", session.status);
+    let group = session.parent_indices()[0].expect("House is grouped");
+    assert!(session.objects[group].cells.is_empty());
+    assert_eq!(session.undo_mark(), steps + 1);
+    // Snap the house to the default grid of 4: its lowest corner lands on
+    // a multiple of 4.
+    session.select_object(0);
+    click_button(&ctx, &mut session, "Snap to grid");
+    let lowest = session.world_bounds().expect("house has cells").0;
+    assert!(
+        [lowest.0, lowest.1, lowest.2]
+            .iter()
+            .all(|v| v.rem_euclid(4) == 0),
+        "{lowest:?}: {}",
+        session.status
+    );
+    // Ungroup on the group gives the house back and removes the empty group.
+    let group = session.parent_indices()[0].expect("still grouped");
+    session.select_object(group);
+    click_button(&ctx, &mut session, "Ungroup");
+    assert_eq!(session.objects.len(), 1, "{}", session.status);
+    assert_eq!(session.parent_indices(), vec![None]);
+}
+
+#[test]
+fn the_scatter_copies_section_previews_and_places_copies_in_one_undo_step() {
+    let mut session = Session::new();
+    session.objects[0].cells = [((0, 0, 0), 3u8), ((0, 0, 1), 4)].into_iter().collect();
+    session.editor_mode = EditorMode::Object;
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    click_button(&ctx, &mut session, "Preview");
+    assert!(session.instance_scatter.preview);
+    let planned = session.instance_scatter.preview_boxes().len();
+    assert!(planned > 0, "{}", session.status);
+    let steps = session.undo_mark();
+    click_button(&ctx, &mut session, "Scatter");
+    assert_eq!(session.objects.len(), 1 + planned, "{}", session.status);
+    assert_eq!(session.undo_mark(), steps + 1);
+    click_button(&ctx, &mut session, "Brush");
+    assert!(session.instance_scatter.brush);
+}

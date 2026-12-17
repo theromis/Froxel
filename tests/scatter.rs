@@ -593,3 +593,62 @@ fn the_brush_and_mcp_stand_copies_on_a_surface() {
         assert!(apply(&mut doc, "object.scatter", &bad).is_err(), "{bad}");
     }
 }
+
+/// One frame of the window's pointer over the viewport, as `viewport.rs`
+/// sends it.
+fn pointer_frame(doc: &mut Session, pressed: bool, down: bool, released: bool, x: i32) {
+    doc.pointer(
+        crate::state::PointerInput {
+            inside: true,
+            primary_down: down,
+            primary_pressed: pressed,
+            primary_released: released,
+            secondary_down: false,
+            secondary_pressed: false,
+            middle_down: false,
+            middle_pressed: false,
+            space: false,
+            delta: glam::Vec2::ZERO,
+            scroll: 0.0,
+            ray: self::down(x, 0),
+        },
+        &crate::state::ToolDrag {
+            rays: Vec::new(),
+            face_steps: 1,
+            marquee: None,
+            shift: false,
+            object_band: None,
+        },
+        false,
+        false,
+    );
+}
+
+#[test]
+fn the_window_pointer_paints_copies_with_the_brush_on_in_object_mode() {
+    let mut doc = grove();
+    doc.editor_mode = crate::state::EditorMode::Object;
+    doc.instance_scatter.brush = true;
+    doc.instance_scatter.spacing = 10.0;
+    let steps = doc.undo_mark();
+    pointer_frame(&mut doc, true, true, false, 20);
+    for x in 21..=40 {
+        pointer_frame(&mut doc, false, true, false, x);
+    }
+    assert!(doc.brushing());
+    assert_eq!(doc.objects.len(), 1, "nothing placed before the release");
+    pointer_frame(&mut doc, false, false, true, 40);
+    assert!(!doc.brushing());
+    assert_eq!(doc.objects.len(), 4, "x = 20, 30, 40");
+    assert_eq!(doc.undo_mark(), steps + 1);
+    assert!(doc.objects[1..].iter().all(|o| o.link.is_some()));
+    doc.undo();
+    assert_eq!(doc.objects.len(), 1);
+
+    // In Render mode the press is refused and nothing is painted.
+    doc.render_mode = crate::state::RenderMode::Render;
+    pointer_frame(&mut doc, true, true, false, 20);
+    pointer_frame(&mut doc, false, false, true, 30);
+    assert_eq!(doc.objects.len(), 1);
+    assert!(!doc.brushing());
+}

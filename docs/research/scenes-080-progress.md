@@ -417,13 +417,24 @@ standing on the terrain off sand, water, and road. Test:
 `the_island_hamlet_scene_stands_linked_copies_on_its_terrain` checks every
 copy is linked and stands one cell over the terrain top under its base.
 
+## Window checks (2026-12-17)
+
+The window's own input is now under test, not only the session calls behind
+it. `tests/panels.rs` lays out the whole window (`panels::desktop`) and sends
+egui pointer events: `drag_in_window` drags a row of the Objects tree onto
+another (reparent, one undo step), below the rows (unparent), and onto
+itself (no change); `click_button` finds a button by its AccessKit label and
+clicks it, in a window tall enough to show the whole Inspector: Terrain's
+Build terrain, Linked instance's Place linked copy, Select instances, and
+Make independent, Hierarchy's Group selection, Snap to grid, and Ungroup,
+and Scatter copies' Preview, Scatter, and Brush. `tests/scatter.rs` paints a
+brush stroke through `Session::pointer`, the call the viewport makes each
+frame, and checks Render mode refuses it. The Island Hamlet recipe also ran
+in a live window over the control port (`ui_inspect`, `ui_click`,
+`screenshot`).
+
 ## Remaining work and next steps
 
-1. Window: check the Objects tree drag, the Scatter copies brush, and the
-   Terrain section by hand.
-2. Scene performance: done. Levels of detail take every model, rigs,
-   strands, and skin included (2026-12-17). The tracer is not a problem and `preview` of the dense block went
-   from 855 to 204 ms (docs/editor-benchmark.md).
-3. Library: Stone Well, Oak Barrel, and Picket Fence added (2026-12-17);
-   more as levels need them.
-4. Check the Linked instance and Hierarchy sections by hand in the window.
+1. Library: more props as levels need them.
+2. A look by eye at the window on a real display: the tests check what the
+   controls do, not how they read.

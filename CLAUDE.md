@@ -213,6 +213,8 @@ names the section. A row of buttons or toggles in the Inspector is
 `horizontal_wrapped`, never `horizontal`; groups that must wrap as one go
 through `panels::row`. A new Inspector section goes into
 `INSPECTOR_SECTIONS`.
+`click_button` (by AccessKit label) and `drag_in_window` there drive the
+window with egui pointer events, for a control's effect, not only its layout.
 
 The tests named `ping_round_trips_*` (`tests/control.rs`) need a socket the
 sandbox does not allow; a new socket test takes that prefix.
