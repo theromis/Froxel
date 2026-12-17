@@ -565,6 +565,25 @@ Hands (real ARKit hand tracking):
 Files: Save, Open, New, and the recovery prompt after a forced quit, with
 cells built by hand.
 
+Release build (the `store-<version>-visionos` ipa through TestFlight,
+`docs/releasing.md`, Froxel Space):
+- [ ] TestFlight installs Froxel Space; the home view and the App Store show
+      the name Froxel Space and the layered icon; About shows Froxel's version.
+- [ ] The first launch asks for world sensing with the usage text; Don't
+      Allow leaves manual placement working and says why.
+- [ ] A model built by hand is saved, opened in Froxel on a Mac and on an
+      iPad (through Files or iCloud Drive), edited there, and reopened in
+      Froxel Space with the same cells.
+- [ ] A library model, a USDZ export opened in Quick Look, and a forced quit
+      with the recovery prompt on relaunch.
+- [ ] Ten minutes of editing a dense library model: no dropped frames
+      visible, no thermal warning, memory stays flat (Xcode's gauges on a
+      development build of the same version).
+- [ ] The interface is shown in a second language (Settings, Apps, Froxel
+      Space, Language) with no English left in it.
+- [ ] Screenshots for the listing are taken on the device (visionOS asks for
+      3840x2160) from the same build.
+
 ## Gaps after R6
 
 - Real hand input has not run anywhere: the simulator has no hand

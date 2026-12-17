@@ -31,6 +31,9 @@ def build(args):
     profile = "release" if "--release" in args else "debug"
     if args[:2] == ["apk", "build"]:
         output = target / profile / "apk" / "froxel.apk"
+    elif "staticlib" in args:
+        # The visionOS core (packaging/visionos/bundle.sh): `cargo rustc --crate-type staticlib`.
+        output = target / triple / profile / "libfroxel.a"
     else:
         suffix = ".exe" if "windows" in triple or (not triple and os.name == "nt") else ""
         output = target / triple / profile / ("froxel" + suffix)

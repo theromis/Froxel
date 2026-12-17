@@ -31,6 +31,10 @@ on:
         description: "With upload-stores: submit to App Store review and Google Play production"
         type: boolean
         default: false
+      vision-store:
+        description: "Upload Froxel Space (Apple Vision Pro) to App Store Connect; with submit-review, send it for review"
+        type: boolean
+        default: false
       mobile-oidn:
         description: "Put Open Image Denoise into the Android and iOS apps (about 50 MB each; off: the edge filter only)"
         type: boolean
@@ -925,6 +929,132 @@ jobs:
           security delete-keychain "$IOS_SIGN_KEYCHAIN" || true
           rm -f "$IOS_PROFILE" "$RUNNER_TEMP/profile.plist" "$RUNNER_TEMP/entitlements.plist"
 
+  # Froxel Space, the Apple Vision Pro app (visionos/): an App Store app of its own,
+  # com.lonje.froxel.tabletop, with Froxel's version. The simulator app is an artifact;
+  # the device app is signed with the iOS distribution certificate and
+  # VISIONOS_PROVISIONING_PROFILE, and is a store artifact only. It is not part of the
+  # GitHub Release.
+  visionos:
+    name: Apple Vision Pro
+    needs: version
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+      IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+      VISIONOS_PROVISIONING_PROFILE: ${{ secrets.VISIONOS_PROVISIONING_PROFILE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: stable
+          targets: aarch64-apple-visionos, aarch64-apple-visionos-sim
+      - name: Import the certificate and the Vision Pro profile
+        if: env.IOS_CERTIFICATE != '' && env.VISIONOS_PROVISIONING_PROFILE != ''
+        run: |
+          set -euo pipefail
+          keychain="$RUNNER_TEMP/visionos-signing.keychain-db"
+          password=$(openssl rand -hex 24)
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          printf '%s' "$IOS_CERTIFICATE" | base64 --decode >"$RUNNER_TEMP/visionos.p12"
+          security import "$RUNNER_TEMP/visionos.p12" -k "$keychain" \
+            -P "$IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/visionos.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          # shellcheck disable=SC2046
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          identity=$(security find-identity -v -p codesigning "$keychain" \
+            | sed -En 's/.*"((Apple|iPhone) (Development|Distribution|Developer): .*)"/\1/p' \
+            | head -n 1)
+          if [ -z "$identity" ]; then
+            echo "::error::IOS_CERTIFICATE has no Apple Development or Distribution identity"
+            exit 1
+          fi
+          profile="$RUNNER_TEMP/froxel-space.mobileprovision"
+          printf '%s' "$VISIONOS_PROVISIONING_PROFILE" | base64 --decode >"$profile"
+          security cms -D -i "$profile" >"$RUNNER_TEMP/space-profile.plist"
+          plutil -extract Entitlements xml1 -o "$RUNNER_TEMP/space-entitlements.plist" "$RUNNER_TEMP/space-profile.plist"
+          app_id=$(plutil -extract Entitlements.application-identifier raw "$RUNNER_TEMP/space-profile.plist")
+          case "$app_id" in
+            *.com.lonje.froxel.tabletop) ;;
+            *)
+              echo "::error::VISIONOS_PROVISIONING_PROFILE is for $app_id, not com.lonje.froxel.tabletop"
+              exit 1
+              ;;
+          esac
+          store=true
+          if plutil -extract ProvisionedDevices raw "$RUNNER_TEMP/space-profile.plist" >/dev/null 2>&1 ||
+            plutil -extract ProvisionsAllDevices raw "$RUNNER_TEMP/space-profile.plist" >/dev/null 2>&1; then
+            store=false
+          fi
+          echo "Signing as $identity with the profile $(plutil -extract Name raw "$RUNNER_TEMP/space-profile.plist") (App Store: $store)"
+          {
+            echo "SPACE_SIGN_IDENTITY=$identity"
+            echo "SPACE_SIGN_KEYCHAIN=$keychain"
+            echo "SPACE_PROFILE=$profile"
+            echo "SPACE_APP_STORE=$store"
+          } >>"$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: release-visionos
+          workspaces: ". -> target/visionos"
+      - name: Build the simulator app
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          mkdir -p dist/space dist/store
+          sim=$(packaging/visionos/bundle.sh simulator)
+          ditto -c -k --keepParent "$sim" "dist/space/froxel-space-$VERSION-visionos-simulator.zip"
+      # The scripted pass in a simulator of its own, when the runner has a visionOS
+      # runtime; the release does not wait on a runtime download.
+      - name: Self-test in the simulator
+        run: |
+          set -euo pipefail
+          if xcrun simctl list runtimes available | grep -q visionOS; then
+            python3 -u tools/visionos_selftest.py | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No visionOS simulator runtime on this runner: the self-test did not run"
+          fi
+      - name: Build and sign the device app
+        run: |
+          set -euo pipefail
+          app=$(packaging/visionos/bundle.sh device)
+          mkdir -p dist/stage/Payload
+          if [ -n "${SPACE_SIGN_IDENTITY:-}" ]; then
+            cp "$SPACE_PROFILE" "$app/embedded.mobileprovision"
+            codesign --force --keychain "$SPACE_SIGN_KEYCHAIN" --sign "$SPACE_SIGN_IDENTITY" \
+              --entitlements "$RUNNER_TEMP/space-entitlements.plist" "$app"
+            codesign --verify --strict --verbose=2 "$app"
+            ipa="froxel-space-$VERSION-visionos.ipa"
+            echo "Froxel Space: signed as $SPACE_SIGN_IDENTITY, build $(plutil -extract CFBundleVersion raw "$app/Info.plist")" >>"$GITHUB_STEP_SUMMARY"
+          else
+            ipa="froxel-space-$VERSION-visionos-unsigned.ipa"
+            echo "Froxel Space: no VISIONOS_PROVISIONING_PROFILE, the device app is unsigned" >>"$GITHUB_STEP_SUMMARY"
+          fi
+          ditto "$app" dist/stage/Payload/FroxelTabletop.app
+          out=space
+          if [ "${SPACE_APP_STORE:-false}" = true ]; then out=store; fi
+          (cd dist/stage && zip -qr -X "../$out/$ipa" Payload)
+          unzip -l "dist/$out/$ipa" | tail -n 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: space-${{ env.VERSION }}-visionos
+          path: dist/space/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-${{ env.VERSION }}-visionos
+          path: dist/store/*
+          if-no-files-found: ignore
+      - name: Remove the signing keychain
+        if: always() && env.SPACE_SIGN_KEYCHAIN != ''
+        run: |
+          security delete-keychain "$SPACE_SIGN_KEYCHAIN" || true
+          rm -f "$SPACE_PROFILE" "$RUNNER_TEMP/space-profile.plist" "$RUNNER_TEMP/space-entitlements.plist"
+
   # The sandboxed Mac App Store app and its pkg, a store artifact only. Built on macos-26:
   # App Store Connect takes builds made with Xcode 26 and its SDKs or later, while the
   # Developer ID build above stays on macos-15. Not run with Apple credentials yet.
@@ -1218,6 +1348,65 @@ jobs:
           python3 -u tools/release_notes.py "$VERSION" >"$RUNNER_TEMP/notes.txt"
           python3 -u tools/asc_release.py --version "$VERSION" --build "$BUILD" \
             --notes-file "$RUNNER_TEMP/notes.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$HOME/.appstoreconnect"
+
+  # Froxel Space to App Store Connect, with vision-store. Its app record
+  # (com.lonje.froxel.tabletop) is made by hand once (docs/releasing.md).
+  vision-store:
+    name: App Store (Apple Vision Pro)
+    needs: [version, visionos]
+    if: inputs.vision-store
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-${{ env.VERSION }}-visionos
+          path: dist/store
+        continue-on-error: true
+      - name: Upload to TestFlight
+        run: |
+          set -euo pipefail
+          ipa="dist/store/froxel-space-$VERSION-visionos.ipa"
+          if [ ! -f "$ipa" ]; then
+            echo "::error::vision-store needs IOS_CERTIFICATE and an App Store VISIONOS_PROVISIONING_PROFILE"
+            exit 1
+          fi
+          if [ -z "$APPLE_API_KEY" ] || [ -z "$APPLE_API_KEY_ID" ] || [ -z "$APPLE_API_ISSUER_ID" ]; then
+            echo "::error::vision-store needs APPLE_API_KEY, APPLE_API_KEY_ID and APPLE_API_ISSUER_ID"
+            exit 1
+          fi
+          keys="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$keys"
+          printf '%s' "$APPLE_API_KEY" >"$keys/AuthKey_$APPLE_API_KEY_ID.p8"
+          xcrun altool --validate-app "$ipa" -t visionos \
+            --api-key "$APPLE_API_KEY_ID" --api-issuer "$APPLE_API_ISSUER_ID"
+          xcrun altool --upload-package "$ipa" -t visionos \
+            --api-key "$APPLE_API_KEY_ID" --api-issuer "$APPLE_API_ISSUER_ID"
+          echo "Froxel Space: uploaded to App Store Connect; it shows in TestFlight once processed" >>"$GITHUB_STEP_SUMMARY"
+      - name: Submit for App Store review
+        if: inputs.submit-review
+        env:
+          ASC_KEY: ${{ secrets.ASC_RELEASE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_RELEASE_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          BUILD: ${{ needs.version.outputs.build }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ASC_KEY" ] || [ -z "$ASC_KEY_ID" ]; then
+            echo "::error::submit-review needs ASC_RELEASE_KEY and ASC_RELEASE_KEY_ID"
+            exit 1
+          fi
+          python3 -u tools/asc_release.py --version "$VERSION" --build "$BUILD" \
+            --platform VISION_OS --bundle com.lonje.froxel.tabletop | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove the API key
         if: always()
         run: rm -rf "$HOME/.appstoreconnect"

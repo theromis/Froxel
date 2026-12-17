@@ -306,6 +306,64 @@ ties a container to the signature that created it, so delete it after local
 tests (`rm -rf ~/Library/Containers/com.lonje.froxel`) before installing the
 store build.
 
+## Froxel Space (Apple Vision Pro)
+
+Froxel Space, the Apple Vision Pro app in `visionos/`, is an App Store app of
+its own (the user, 2026-12-17): bundle id `com.lonje.froxel.tabletop`, its own
+record, listing, ratings, and review, free, with Froxel's version and build
+number (`tools/sync_versions.py`). Its store name is Froxel Space. The iPad
+Froxel stays available on Apple Vision Pro beside it. Apple asks visionOS
+apps not to call themselves AR, VR, XR, or MR, nor the device a headset:
+the listing says "spatial" and "Apple Vision Pro".
+
+The `Apple Vision Pro` job of every release run builds it with
+`packaging/visionos/bundle.sh`: the Rust core as a static library through
+`tools/public_build.py`, then the Xcode project, stripped in Release, with the
+privacy check on the app's binary. It uploads the simulator app as the
+`space-<version>-visionos` artifact (not part of the GitHub Release), runs
+`tools/visionos_selftest.py` when the runner has a visionOS simulator runtime,
+and signs the device app when the secrets below are set; with an App Store
+profile the ipa is the `store-<version>-visionos` artifact.
+
+| Secret | Value |
+| --- | --- |
+| `IOS_CERTIFICATE`, `IOS_CERTIFICATE_PASSWORD` | The Apple Distribution certificate the iOS app uses; it signs any app of the team |
+| `VISIONOS_PROVISIONING_PROFILE` | An App Store Connect profile (Distribution, visionOS) for `com.lonje.froxel.tabletop`, base64 |
+
+`vision-store` uploads that ipa to App Store Connect with `altool -t
+visionos` and the `APPLE_API_KEY` secrets; with `submit-review` it also runs
+`tools/asc_release.py --platform VISION_OS --bundle com.lonje.froxel.tabletop`.
+It is a separate input from `upload-stores`, so Froxel's own uploads never
+wait on it:
+
+```sh
+gh workflow run release.yml -f vision-store=true
+```
+
+Set up once (not done yet; each step needs the user's go-ahead):
+
+1. Certificates, Identifiers & Profiles: register the explicit App ID
+   `com.lonje.froxel.tabletop`. World sensing and hand tracking need only
+   the usage texts in `Info.plist`, no capability.
+2. Profiles: create an App Store Connect profile (Distribution, visionOS) for
+   it with the Apple Distribution certificate, and store it base64 as
+   `VISIONOS_PROVISIONING_PROFILE`.
+3. App Store Connect: New App, platform visionOS, name Froxel Space, bundle
+   id `com.lonje.froxel.tabletop`, price free. Fill in the listing from
+   `packaging/visionos/store/`, App Privacy (no data collected: room and hand
+   data stay on the device, `PrivacyInfo.xcprivacy`), and screenshots.
+4. Run `gh workflow run release.yml -f vision-store=true`; the build appears
+   in TestFlight. Go through the [hardware checklist](research/visionos-rust-progress.md#hardware-checklist)
+   on a Vision Pro with that build before `submit-review`.
+
+Locally, under the machine's build lock and with rustup's `cargo`:
+
+```sh
+PATH="$HOME/.cargo/bin:$PATH" packaging/visionos/bundle.sh simulator
+python3 tools/visionos_selftest.py      # a simulator of its own, deleted after
+PATH="$HOME/.cargo/bin:$PATH" packaging/visionos/bundle.sh device    # unsigned
+```
+
 ## Android signing
 
 The APK and the Play App Bundle (`com.lonje.froxel`) are signed with the
