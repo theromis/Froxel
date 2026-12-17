@@ -597,9 +597,10 @@ Release build (the `store-<version>-visionos` ipa through TestFlight,
 - The aim is through the eyes; there is no "under the fingertip" mode, and
   placing the candidate base with a hand is not supported (system pinches
   place it).
-- `cargo fmt` could not run in this session (permission); the new Rust
-  files need it before a commit.
-- No device build: `aarch64-apple-visionos`, signing and the device itself.
+- The device build links (2026-12-17: `packaging/visionos/bundle.sh device`,
+  arm64 `xros`, 16 MB stripped, visionOS 26.0 or later) but is unsigned
+  here and has not run on a device; signing waits for the App ID and its
+  profile (`docs/releasing.md`, Froxel Space).
 
 ## Launch on the simulator
 
