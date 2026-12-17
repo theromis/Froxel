@@ -438,6 +438,7 @@ tracer. A file with no scene graph still loads its first model.
 | `set_clip_interpolation` | `name`, `interpolation`, optional `bone` | How a clip's bones (or `bone`) move between keys: `linear` (default; rotations slerped, the rest straight), `step` (each key held until the next), or `smooth` (a curve through the keys, flat at the first and last). The preview, `pose_at_clip`, sprite sheets, and the glTF export (`LINEAR`, `STEP`, `CUBICSPLINE`) sample it alike. One undo step. `list_clips` shows each bone's |
 | `solve_ik` | `bone`, `target`, optional `chain` (default 2), `pole` | Inverse kinematics: turn the `chain` parents of `bone` in the preview pose so its joint reaches world point `target`, the middle joint bent toward `pole`. Out of reach stretches toward it. One undo step. Replies with `chain`, `end`, `distance`, `reached` |
 | `walk_cycle` | `name`, `feet` `[left, right]`, optional `hips`, `chain`, `forward`, `stride`, `lift`, `bob`, `duration`, `keys` | A looping walk in place: feet slide back on the ground, then swing forward; hips drop and bob. Every key is an IK solve; defaults scale with the leg length. Makes the clip if missing. One undo step. Replies with `leg`, `stride`, `lift`, `drop`, `bob`, `hips`, `bones`, `error` |
+| `retarget_clip` | `clip`, optional `path`, `name`, `bones`, `scale` | Key a clip of another `.vox` (or of this document, under a new `name`) onto this rig. Bones pair by name or the `bones` map; turns carry over on top of each bind and rest, translation moves grow by `scale` (default: this rig's size over the source's). One undo step. Replies with `name`, `bones`, `skipped`, `scale` |
 | `pose_at_clip` | `name`, optional `time`, `loop` | Pose the preview as clip `name` has it at `time` seconds (default 0), as the Clips timeline's playhead does: keys interpolated, held before the first and after the last; `loop` wraps the time into the clip's length. Selects the clip. One undo step. Replies with `name`, `time` shown, `length`, and `bones` posed |
 | `add_clip` | `name` | Empty named clip. One undo step. Saved in the `.vox` `MVAN` chunk |
 | `set_clip_keys` | `name`, `bone`, `keys` | Replace one bone's keys. Each key is `time`, optional `rotation`, `translation`, `scale`. One undo step |
@@ -2455,6 +2456,23 @@ the bones keyed, and `error`, the farthest a foot landed from its path at a
 key. In the window it is the Clips section's Walk cycle (Left foot, Right
 foot, guessed as the two lowest end bones; Duration; Keys; Generate walk).
 
+`retarget_clip` reuses a motion: it keys clip `clip` of the rig in the
+`.vox` at `path` (or of this document) onto this rig as a new clip `name`
+(by default the same name; a name already taken is refused). Bones pair
+by name, or through `bones`, a map from the source's bone names to this
+rig's; source bones with no pair are left out and listed in `skipped`, and
+a clip with no pair at all is refused. A rotation key carries over as the
+turn on top of the source bone's bind rotation and rest, put on top of the
+target bone's, so a knee bends the same on both. A translation key carries
+over as the joint's move from its bind place, turned from the source
+parent's bind frame into the target's and grown by `scale`. By default
+`scale` is the height the paired joints span on this rig over that on the
+source (a character's hips over its feet), or for a flat rig the summed
+lengths between paired joints, so a walk made on a small character keeps a
+large one's feet on the ground. Interpolation carries over. It is one undo
+step. In the window, the Clips section's Import clips… brings every clip
+of a chosen `.vox` by bone name, renaming a clash with a number.
+
 `pose_at_clip` poses the preview as a clip has it at a time, the pose the
 Clips timeline shows under its playhead: each bone's keys interpolated as
 `set_clip_interpolation` says (linear by default), the first key held before it and the last after it, translation
@@ -3671,6 +3689,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `set_pose`, `clear_pose` | Pose section |
 | `solve_ik` | Pose section: Reach, with Target, Chain, and Pole |
 | `walk_cycle` | Clips section: Walk cycle, Generate walk |
+| `retarget_clip` | Clips section: Import clips… |
 | `pose_at_clip` | Clips section: the timeline's playhead (click or drag), Time, Play, Loop |
 | `move_clip_key`, `remove_clip_key` | Clips section: drag a key mark on the timeline; pick one and Delete key |
 | `set_clip_interpolation` | Clips section: the Linear, Step, Smooth choice on each bone row |

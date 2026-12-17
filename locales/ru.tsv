@@ -188,6 +188,7 @@
 	Break	Разлом
 	Bricks	Кирпичи
 	Bricks: {0}	Кирпичей: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Перенести клипы другого .vox на этот скелет по именам костей, со сдвигами под его размер
 	Broken	Сломанный
 	Browse models and add the current document	Обзор моделей и добавление текущего документа
 	Brush	Кисть
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Игнорировать детали, тонкие по двум осям, например лианы и верёвки: ячейке нужен полный квадрат такой ширины в плоскости осей. Палуба или стена, тонкие по одной оси, остаются. 1 сохраняет всё.
 	Image	Изображение
 	Import Mesh…	Импорт меша…
+	Import clips…	Импорт клипов…
 	Import into a new object, or into the active one.	Импортировать в новый объект или в активный.
 	Import mesh	Импорт меша
+	Imported clips: {0}	Импортированы клипы: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	В режиме объектов проведите во вьюпорте, чтобы нарисовать связанные копии вдоль штриха на расстоянии Интервала; они размещаются одним шагом отмены, когда штрих заканчивается
 	Include hidden objects.	Включать скрытые объекты.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Коробки включительно x0 y0 z0 x1 y1 z1, по одной на строку, в локальных ячейках активного объекта или, с Мир, в мировых. Берётся ячейка внутри любой из них. Пусто — только по слоту.

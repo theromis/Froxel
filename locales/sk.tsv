@@ -188,6 +188,7 @@
 	Break	Zlomiť
 	Bricks	Tehly
 	Bricks: {0}	Tehly: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Preniesť klipy iného .vox na túto kostru podľa mien kostí, posuny zväčšené na jej veľkosť
 	Broken	Rozbité
 	Browse models and add the current document	Prehľadávať modely a pridať aktuálny dokument
 	Brush	Štetec
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorovať detaily tenké v dvoch osiach, ako popínavé rastliny a laná: bunka potrebuje plný štvorec tejto šírky v rovine osí. Paluba alebo stena tenká v jednej osi zostane. 1 ponechá všetko.
 	Image	Obrázok
 	Import Mesh…	Importovať sieť…
+	Import clips…	Importovať klipy…
 	Import into a new object, or into the active one.	Importovať do nového objektu alebo do aktívneho.
 	Import mesh	Importovať sieť
+	Imported clips: {0}	Importované klipy: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	V režime objektov ťahajte vo výreze a kreslite prepojené kópie pozdĺž ťahu vo vzdialenosti Rozostupu; umiestnia sa ako jeden krok späť, keď ťah skončí
 	Include hidden objects.	Zahrnúť skryté objekty.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Uzavreté kvádre x0 y0 z0 x1 y1 z1, jeden na riadok, v lokálnych bunkách aktívneho objektu alebo so Svet v bunkách sveta. Bunka vnútri ktoréhokoľvek z nich sa vezme. Prázdne berie iba podľa slotu.

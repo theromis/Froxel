@@ -1121,6 +1121,7 @@ mod organic;
 mod pick;
 mod pointer;
 pub(crate) mod recovery;
+pub(crate) mod retarget;
 pub(crate) mod scatter;
 
 /// Button transitions, motion and picking ray from one viewport update.

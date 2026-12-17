@@ -169,6 +169,8 @@ pub(super) const BINDINGS: &[Binding] = &[
     ),
     // walk_cycle("walk", ["l_foot", "r_foot"]) or with #{stride: 6, duration: 1.2}.
     Binding::new("walk_cycle", "walk_cycle", &[Str("name"), List("feet")]),
+    // retarget_clip("walk", #{path: "small.vox", bones: #{pelvis: "Hips"}}).
+    Binding::new("retarget_clip", "retarget_clip", &[Str("clip")]),
     // set_clip_interpolation("walk", "smooth") or with #{bone: "arm"}.
     Binding::new(
         "set_clip_interpolation",

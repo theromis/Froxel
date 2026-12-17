@@ -206,7 +206,7 @@ layout, not a player controller or animated collisions.
     skeleton at up to 4 keys before (red) and after (green) the playhead,
     in the edit viewport; the Clips section and MCP `set_view`. Tests:
     `tests/timeline.rs` (17 in all).
-- [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
+- [x] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
   - Inverse kinematics (2026-12-17): MCP and Rhai `solve_ik`, the Pose
     section's Reach (`state/ik.rs`): a two-bone chain by the law of cosines,
@@ -217,7 +217,11 @@ layout, not a player controller or animated collisions.
   - Walk cycle (2026-12-17): MCP and Rhai `walk_cycle`, the Clips section's
     Walk cycle (`state/walk.rs`). Foot placement checked on two characters
     (legs of 8 and 30 cells) at every key and between keys
-    (`tests/walk.rs`). Open: reusable motions and retargeting.
+    (`tests/walk.rs`).
+  - Reusable motions and retargeting (2026-12-17): MCP and Rhai
+    `retarget_clip`, the Clips section's Import clips… (`state/retarget.rs`).
+    A walk made on an 8-cell biped keeps a 30-cell biped's feet on the
+    ground (`tests/retarget.rs`).
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and
   animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
   Compare pivots, frame timing and direction order with an imported clip.

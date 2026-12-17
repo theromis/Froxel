@@ -977,6 +977,20 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         );
         action_button(ui, session, "clip.add", tr!("Add"), UiAction::AddClip);
     });
+    if !session.skeleton.bones.is_empty()
+        && ui
+            .button(tr!("Import clips…"))
+            .on_hover_text(format!(
+                "{} (MCP retarget_clip)",
+                tr!(
+                    "Bring the clips of another .vox onto this rig, by bone name, \
+                     moves grown to this rig's size"
+                )
+            ))
+            .clicked()
+    {
+        session.import_clips_dialog();
+    }
     walk_cycle(ui, session);
     let Some(index) = session
         .selected_clip

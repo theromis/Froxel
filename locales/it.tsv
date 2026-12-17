@@ -188,6 +188,7 @@
 	Break	Rompi
 	Bricks	Mattoni
 	Bricks: {0}	Mattoni: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Porta le clip di un altro .vox su questo scheletro per nome dell'osso, con gli spostamenti alla sua scala
 	Broken	Rotto
 	Browse models and add the current document	Sfoglia i modelli e aggiungi il documento corrente
 	Brush	Pennello
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignora i dettagli sottili su due assi, come rampicanti e corde: una cella richiede un quadrato pieno di questa larghezza in un piano di assi. Un ponte o un muro sottile su un solo asse resta. 1 mantiene tutto.
 	Image	Immagine
 	Import Mesh…	Importa mesh…
+	Import clips…	Importa clip…
 	Import into a new object, or into the active one.	Importa in un nuovo oggetto, o in quello attivo.
 	Import mesh	Importa mesh
+	Imported clips: {0}	Clip importate: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	In modalità oggetto, trascina nella vista per dipingere copie collegate lungo il tratto, distanti Spaziatura; vengono posizionate in un passo di annullamento quando il tratto finisce
 	Include hidden objects.	Includi gli oggetti nascosti.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Box inclusivi x0 y0 z0 x1 y1 z1, uno per riga, in celle locali dell'oggetto attivo o, con Mondo, in celle del mondo. Una cella dentro uno di essi viene presa. Vuoto prende solo per slot.

@@ -188,6 +188,7 @@
 	Break	Розлом
 	Bricks	Цеглини
 	Bricks: {0}	Цеглин: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Перенести кліпи іншого .vox на цей скелет за іменами кісток, зі зсувами під його розмір
 	Broken	Зламаний
 	Browse models and add the current document	Огляд моделей і додавання поточного документа
 	Brush	Пензель
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ігнорувати деталі, тонкі по двох осях, наприклад ліани й мотузки: комірці потрібен повний квадрат такої ширини в площині осей. Палуба чи стіна, тонкі по одній осі, лишаються. 1 зберігає все.
 	Image	Зображення
 	Import Mesh…	Імпорт меша…
+	Import clips…	Імпорт кліпів…
 	Import into a new object, or into the active one.	Імпортувати в новий об'єкт або в активний.
 	Import mesh	Імпорт меша
+	Imported clips: {0}	Імпортовано кліпи: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	У режимі об'єктів проведіть у в'юпорті, щоб намалювати пов'язані копії вздовж штриха на відстані Інтервалу; вони розміщуються одним кроком скасування, коли штрих закінчується
 	Include hidden objects.	Включати приховані об'єкти.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Коробки включно x0 y0 z0 x1 y1 z1, по одній на рядок, у локальних комірках активного об'єкта або, зі Світ, у світових. Береться комірка всередині будь-якої з них. Порожньо — лише за слотом.

@@ -188,6 +188,7 @@
 	Break	Patahkan
 	Bricks	Bata
 	Bricks: {0}	{0} bata
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Bawa klip dari .vox lain ke rig ini menurut nama tulang, gerakan diperbesar ke ukuran rig
 	Broken	Patah
 	Browse models and add the current document	Jelajahi model dan tambahkan dokumen saat ini
 	Brush	Kuas
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Abaikan detail yang tipis di dua sumbu, seperti sulur dan tali: sel membutuhkan persegi penuh selebar ini di bidang sumbu. Dek atau dinding yang tipis di satu sumbu tetap ada. 1 mempertahankan semuanya.
 	Image	Gambar
 	Import Mesh…	Impor Mesh…
+	Import clips…	Impor klip…
 	Import into a new object, or into the active one.	Impor ke objek baru, atau ke objek aktif.
 	Import mesh	Impor mesh
+	Imported clips: {0}	Klip diimpor: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Dalam mode objek, seret di viewport untuk melukis salinan tertaut di sepanjang goresan, berjarak Jarak; salinan ditempatkan sebagai satu langkah urungkan saat goresan berakhir
 	Include hidden objects.	Sertakan objek tersembunyi.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Kotak inklusif x0 y0 z0 x1 y1 z1, satu per baris, dalam sel lokal objek aktif atau, dengan Dunia, dalam sel dunia. Sel di dalam salah satunya diambil. Kosong mengambil menurut slot saja.

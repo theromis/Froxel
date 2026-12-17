@@ -389,7 +389,7 @@ pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 10] = [
     (b"MVLK", super::links::MVLK_VERSION),
     (b"MVHR", super::hierarchy::MVHR_VERSION),
     (b"MVRG", 2),
-    (b"MVAN", 3),
+    (b"MVAN", crate::rig::MVAN_VERSION),
     (b"MVSC", crate::script::MVSC_VERSION),
     (b"MVMK", 1),
     (b"MVST", super::strands::MVST_VERSION),

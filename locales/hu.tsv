@@ -188,6 +188,7 @@
 	Break	Törés
 	Bricks	Téglák
 	Bricks: {0}	{0} tégla
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Egy másik .vox klipjeinek átvitele erre a csontvázra csontnév szerint, a mozgások a méretéhez igazítva
 	Broken	Törött
 	Browse models and add the current document	Modellek böngészése és a jelenlegi dokumentum hozzáadása
 	Brush	Ecset
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Két tengelyen vékony részletek, például indák és kötelek figyelmen kívül hagyása: egy cellának ilyen széles teljes négyzet kell egy tengelysíkban. Az egy tengelyen vékony fedélzet vagy fal megmarad. 1 mindent megtart.
 	Image	Kép
 	Import Mesh…	Háló importálása…
+	Import clips…	Klipek importálása…
 	Import into a new object, or into the active one.	Importálás új objektumba vagy az aktívba.
 	Import mesh	Háló importálása
+	Imported clips: {0}	Importált klipek: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Objektum módban húzzon a nézetben, hogy összekapcsolt másolatokat fessen a vonás mentén Térköz távolságra; a vonás végén egyetlen visszavonási lépésként kerülnek a helyükre
 	Include hidden objects.	Rejtett objektumok bevonása.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Zárt dobozok x0 y0 z0 x1 y1 z1, soronként egy, az aktív objektum helyi celláiban, vagy a Világ opcióval világcellákban. Bármelyikükön belüli cella kiválasztódik. Üresen csak hely szerint választ.

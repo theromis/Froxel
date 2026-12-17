@@ -188,6 +188,7 @@
 	Break	Przełam
 	Bricks	Cegły
 	Bricks: {0}	Cegły: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Przenieś klipy z innego .vox na ten szkielet według nazw kości, przesunięcia w jego skali
 	Broken	Uszkodzony
 	Browse models and add the current document	Przeglądaj modele i dodaj bieżący dokument
 	Brush	Pędzel
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignoruj detale cienkie w dwóch osiach, jak pnącza i liny: komórka potrzebuje pełnego kwadratu o tej szerokości w płaszczyźnie osi. Pokład lub ściana cienka w jednej osi zostaje. 1 zachowuje wszystko.
 	Image	Obraz
 	Import Mesh…	Importuj siatkę…
+	Import clips…	Importuj klipy…
 	Import into a new object, or into the active one.	Importuj do nowego obiektu lub do aktywnego.
 	Import mesh	Importuj siatkę
+	Imported clips: {0}	Zaimportowane klipy: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	W trybie obiektów przeciągnij w widoku, aby malować połączone kopie wzdłuż pociągnięcia w odstępie „Odstępy”; zostaną umieszczone jako jeden krok cofania po zakończeniu pociągnięcia
 	Include hidden objects.	Uwzględnij ukryte obiekty.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Pudełka włącznie x0 y0 z0 x1 y1 z1, jedno na wiersz, w komórkach lokalnych aktywnego obiektu lub, ze Światem, w komórkach świata. Komórka w którymkolwiek z nich jest brana. Puste bierze tylko według slotu.

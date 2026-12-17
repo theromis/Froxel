@@ -188,6 +188,7 @@
 	Break	Разчупване
 	Bricks	Тухли
 	Bricks: {0}	Тухли: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Пренеси клиповете от друг .vox върху този скелет по имена на костите, с движения, увеличени до размера на скелета
 	Broken	Счупено
 	Browse models and add the current document	Разглеждане на модели и добавяне на текущия документ
 	Brush	Четка
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Пренебрегва детайли, тънки по две оси, като лиани и въже: клетката се нуждае от пълен квадрат с тази ширина в равнина на оста. Палуба или стена, тънка по една ос, остава. 1 запазва всичко.
 	Image	Изображение
 	Import Mesh…	Внасяне на мрежа…
+	Import clips…	Внасяне на клипове…
 	Import into a new object, or into the active one.	Внася в нов обект или в активния.
 	Import mesh	Внасяне на мрежа
+	Imported clips: {0}	Внесени клипове: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	В режим на обекти плъзнете в изгледа, за да рисувате свързани копия по щриха на разстояние «Разстояние»; поставят се като една стъпка за отмяна, когато щрихът свърши
 	Include hidden objects.	Включва скритите обекти.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Включващи кутии x0 y0 z0 x1 y1 z1, по една на ред, в локалните клетки на активния обект или, със Свят, в световни клетки. Взема се клетка във всяка от тях. Празно взема само по слот.

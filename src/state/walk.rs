@@ -297,26 +297,23 @@ impl Session {
             .collect();
         let bones = names.len();
         let hips_name = hips.map(|hips| skeleton.bones[hips].name.clone());
-        self.begin_gesture();
-        let result = (|| {
-            if !self.clips.iter().any(|clip| clip.name == spec.name) {
-                self.add_clip(&spec.name)?;
+        self.transaction(|doc| {
+            if !doc.clips.iter().any(|clip| clip.name == spec.name) {
+                doc.add_clip(&spec.name)?;
             }
             for (bone, keys) in names {
-                self.set_clip_keys(&spec.name, &bone, keys)?;
+                doc.set_clip_keys(&spec.name, &bone, keys)?;
+                let clip = doc
+                    .clips
+                    .iter_mut()
+                    .find(|clip| clip.name == spec.name)
+                    .expect("made above");
+                if let Some(track) = clip.tracks.iter_mut().find(|track| track.bone == bone) {
+                    track.interpolation = Interpolation::Smooth;
+                }
             }
-            let clip = self
-                .clips
-                .iter_mut()
-                .find(|clip| clip.name == spec.name)
-                .expect("made above");
-            for track in &mut clip.tracks {
-                track.interpolation = Interpolation::Smooth;
-            }
-            Ok::<(), String>(())
-        })();
-        self.end_gesture();
-        result?;
+            Ok(())
+        })?;
         self.selected_clip = self.clips.iter().position(|clip| clip.name == spec.name);
         self.reshow_clip_time();
         Ok(WalkReport {

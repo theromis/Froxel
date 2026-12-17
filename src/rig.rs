@@ -62,6 +62,10 @@ pub struct ClipKey {
     pub scale: [f32; 3],
 }
 
+/// The newest `MVAN` version: 4 stores each track's interpolation. The
+/// reader's chunk table (`state/vox/read.rs`) reads up to it.
+pub const MVAN_VERSION: u32 = 4;
+
 /// How a track moves between its keys. The preview and the glTF export
 /// sample it the same way: `Linear` slerps rotations and lerps the rest,
 /// `Step` holds each key until the next, and `Smooth` is a cubic Hermite
@@ -998,6 +1002,20 @@ pub fn bind_offsets(skeleton: &Skeleton) -> Result<Vec<Vec3>, String> {
     Ok(out)
 }
 
+/// Each joint's world bind rotation: its own bind rotation after its
+/// parents'. Rest turns are left out, as in [`bind_offsets`].
+pub fn bind_rotations(skeleton: &Skeleton) -> Result<Vec<Quat>, String> {
+    let mut out = vec![Quat::IDENTITY; skeleton.bones.len()];
+    for index in parent_first(skeleton)? {
+        let local = quat(skeleton.bones[index].rotation)?;
+        out[index] = match skeleton.parent_index(index) {
+            Some(parent) => out[parent] * local,
+            None => local,
+        };
+    }
+    Ok(out)
+}
+
 pub fn checked_rotation(rotation: [f32; 4]) -> Result<[f32; 4], String> {
     check_rotation(rotation)
 }
@@ -1057,7 +1075,7 @@ pub fn encode_clips(clips: &[Clip]) -> Result<Option<Vec<u8>>, String> {
         .iter()
         .flat_map(|clip| &clip.tracks)
         .any(|track| track.interpolation != Interpolation::Linear);
-    push_u32(&mut body, if curved { 4 } else { 3 });
+    push_u32(&mut body, if curved { MVAN_VERSION } else { 3 });
     push_u32(&mut body, clips.len() as u32);
     for clip in clips {
         let name = check_name(&clip.name)?;
@@ -1092,7 +1110,7 @@ pub fn encode_clips(clips: &[Clip]) -> Result<Option<Vec<u8>>, String> {
 pub fn decode_clips(body: &[u8]) -> Result<Vec<Clip>, String> {
     let mut cursor = 0;
     let version = read_u32(body, &mut cursor)?;
-    if !(1..=4).contains(&version) {
+    if !(1..=MVAN_VERSION).contains(&version) {
         return Err(format!("MVAN version {version} is not supported"));
     }
     let count = read_u32(body, &mut cursor)? as usize;

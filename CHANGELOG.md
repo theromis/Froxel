@@ -20,6 +20,8 @@
   the Pose section's Offset take an `offset` per bone, clips' translation
   keys are drawn in the viewport, `pose_at_clip`, and sprite sheets, and Key
   pose keys a moved joint's place.
+- A file with a smooth or step clip (`MVAN` version 4) now opens with its
+  clips; the reader took version 3 as the newest and dropped them.
 - Inverse kinematics: the Pose section's Reach and MCP and Rhai `solve_ik`
   turn a bone's parents (2 by default) so its joint reaches a world point,
   bent toward an optional pole; a two-bone chain is solved exactly, a
@@ -28,6 +30,11 @@
   `walk_cycle` key a looping walk in place for two feet, every key an IK
   solve: feet slide on the ground and swing over an arc, the hips drop and
   bob, and the sizes follow the leg length.
+- Reusable motions and retargeting: MCP and Rhai `retarget_clip` and the
+  Clips section's Import clips… key a clip made on another rig (another
+  `.vox`, or this document under a new name) onto this one, bones paired by
+  name or a map, turns kept on top of each bind and rest, and moves grown to
+  this rig's size.
 - Onion skinning: the Clips section's Onion skin outlines the parts and the
   skeleton at the clip's keys before (red) and after (green) the playhead,
   1 to 4 each way; MCP `set_view` `onionSkin`, `onionBefore`, `onionAfter`.

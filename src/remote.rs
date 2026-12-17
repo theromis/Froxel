@@ -797,6 +797,32 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                 "error": report.error,
             }))
         }
+        "clip.retarget" => {
+            let clip = req_str(&params, "clip")?;
+            let path = opt_str(&params, "path")?.map(std::path::PathBuf::from);
+            let name = opt_str(&params, "name")?;
+            let mut map = std::collections::HashMap::new();
+            if let Some(bones) = params.get("bones").filter(|bones| !bones.is_null()) {
+                let bones = bones
+                    .as_object()
+                    .ok_or("bones must be an object of source bone to target bone")?;
+                for (from, to) in bones {
+                    let to = to
+                        .as_str()
+                        .ok_or_else(|| format!("bones `{from}` must name a bone"))?;
+                    map.insert(from.clone(), to.to_string());
+                }
+            }
+            let scale = opt_f64(&params, "scale")?.map(|scale| scale as f32);
+            let made =
+                session.retarget_clip(&clip, path.as_deref(), name.as_deref(), &map, scale)?;
+            Ok(json!({
+                "name": made.clip.name,
+                "bones": made.clip.tracks.len(),
+                "skipped": made.skipped,
+                "scale": made.scale,
+            }))
+        }
         "clip.interpolation" => {
             let name = req_str(&params, "name")?;
             let kind = req_str(&params, "interpolation")?;

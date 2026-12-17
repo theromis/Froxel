@@ -188,6 +188,7 @@
 	Break	Casser
 	Bricks	Briques
 	Bricks: {0}	Briques : {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Reporter les clips d'un autre .vox sur ce squelette par nom d'os, les déplacements mis à sa taille
 	Broken	Cassé
 	Browse models and add the current document	Parcourir les modèles et ajouter le document actuel
 	Brush	Pinceau
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorer les détails fins sur deux axes, comme lianes et cordes : une cellule a besoin d'un carré plein de cette largeur dans un plan d'axes. Un pont ou un mur fin sur un seul axe reste. 1 garde tout.
 	Image	Image
 	Import Mesh…	Importer un maillage…
+	Import clips…	Importer des clips…
 	Import into a new object, or into the active one.	Importer dans un nouvel objet, ou dans l'objet actif.
 	Import mesh	Importer un maillage
+	Imported clips: {0}	Clips importés : {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	En mode objet, faites glisser dans la vue pour peindre des copies liées le long du trait, à Espacement les unes des autres ; elles sont placées en une étape d'annulation à la fin du trait
 	Include hidden objects.	Inclure les objets masqués.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Boîtes inclusives x0 y0 z0 x1 y1 z1, une par ligne, en cellules locales de l'objet actif ou, avec Monde, en cellules du monde. Une cellule dans l'une d'elles est prise. Vide prend par emplacement seulement.

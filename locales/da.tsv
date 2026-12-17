@@ -188,6 +188,7 @@
 	Break	Bræk
 	Bricks	Mursten
 	Bricks: {0}	Mursten: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Overfør klippene fra en anden .vox til denne rig efter knoglenavn, med bevægelser skaleret til riggens størrelse
 	Broken	Brudt
 	Browse models and add the current document	Gennemse modeller og tilføj det aktuelle dokument
 	Brush	Pensel
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorér detaljer, der er tynde på to akser, som slyngplanter og reb: en celle behøver et helt kvadrat så bredt i et akseplan. Et dæk eller en væg, der er tynd på én akse, bliver. 1 beholder alt.
 	Image	Billede
 	Import Mesh…	Importér mesh…
+	Import clips…	Importér klip…
 	Import into a new object, or into the active one.	Importér i et nyt objekt, eller i det aktive.
 	Import mesh	Importér mesh
+	Imported clips: {0}	Importerede klip: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	I objekttilstand træk i visningen for at male linkede kopier langs strøget med Afstand imellem; de placeres som ét fortryd-trin, når strøget slutter
 	Include hidden objects.	Medtag skjulte objekter.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inkluderende bokse x0 y0 z0 x1 y1 z1, én pr. linje, i det aktive objekts lokale celler eller, med Verden, i verdensceller. En celle inde i nogen af dem tages. Tom tager kun efter plads.

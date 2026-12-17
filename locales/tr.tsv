@@ -188,6 +188,7 @@
 	Break	Kır
 	Bricks	Tuğlalar
 	Bricks: {0}	{0} tuğla
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Başka bir .vox'un kliplerini kemik adına göre bu iskelete aktar, hareketler iskeletin boyutuna göre
 	Broken	Kırık
 	Browse models and add the current document	Modellere göz at ve geçerli belgeyi ekle
 	Brush	Fırça
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Sarmaşık ve halat gibi iki eksende ince ayrıntıları yok sayar: bir hücre, bir eksen düzleminde bu genişlikte tam bir kare gerektirir. Tek eksende ince bir güverte veya duvar kalır. 1 her şeyi korur.
 	Image	Görüntü
 	Import Mesh…	Mesh içe aktar…
+	Import clips…	Klipleri içe aktar…
 	Import into a new object, or into the active one.	Yeni bir nesneye veya etkin olana içe aktarır.
 	Import mesh	Mesh içe aktar
+	Imported clips: {0}	İçe aktarılan klipler: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Nesne kipinde, vuruş boyunca Aralık kadar arayla bağlı kopyalar boyamak için görünümde sürükleyin; vuruş bitince tek geri alma adımında yerleştirilirler
 	Include hidden objects.	Gizli nesneleri dahil eder.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Dahil kutular x0 y0 z0 x1 y1 z1, satır başına bir tane, etkin nesnenin yerel hücrelerinde veya Dünya ile dünya hücrelerinde. Herhangi birinin içindeki hücre alınır. Boş ise yalnızca yuvaya göre alır.

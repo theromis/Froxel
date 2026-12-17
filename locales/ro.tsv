@@ -188,6 +188,7 @@
 	Break	Rupere
 	Bricks	Cărămizi
 	Bricks: {0}	Cărămizi: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Adu clipurile altui .vox pe acest schelet după numele oaselor, cu mișcările la mărimea lui
 	Broken	Spart
 	Browse models and add the current document	Răsfoiește modelele și adaugă documentul curent
 	Brush	Pensulă
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignoră detaliile subțiri pe două axe, precum vița și frânghia: o celulă are nevoie de un pătrat complet de această lățime într-un plan de axă. O punte sau un perete subțire pe o singură axă rămâne. 1 păstrează totul.
 	Image	Imagine
 	Import Mesh…	Import mesh…
+	Import clips…	Importă clipuri…
 	Import into a new object, or into the active one.	Importă într-un obiect nou sau în cel activ.
 	Import mesh	Import mesh
+	Imported clips: {0}	Clipuri importate: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	În modul obiect, trageți în vizualizare pentru a picta copii legate de-a lungul trăsăturii, la Distanțare una de alta; sunt plasate ca un pas de anulare când trăsătura se termină
 	Include hidden objects.	Include obiectele ascunse.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Cutii inclusive x0 y0 z0 x1 y1 z1, câte una pe linie, în celulele locale ale obiectului activ sau, cu Lume, în celule din lume. O celulă din oricare dintre ele este preluată. Gol preia doar după slot.

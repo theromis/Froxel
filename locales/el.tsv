@@ -188,6 +188,7 @@
 	Break	Θραύση
 	Bricks	Τούβλα
 	Bricks: {0}	Τούβλα: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Μεταφορά των κλιπ άλλου .vox σε αυτόν τον σκελετό ανά όνομα οστού, με κινήσεις στο μέγεθός του
 	Broken	Σπασμένο
 	Browse models and add the current document	Περιήγηση στα μοντέλα και προσθήκη του τρέχοντος εγγράφου
 	Brush	Πινέλο
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Αγνοεί λεπτομέρειες λεπτές σε δύο άξονες, όπως αναρριχητικά και σχοινί: ένα κελί χρειάζεται πλήρες τετράγωνο αυτού του πλάτους σε επίπεδο άξονα. Ένα κατάστρωμα ή τοίχος λεπτός σε έναν άξονα μένει. 1 κρατά τα πάντα.
 	Image	Εικόνα
 	Import Mesh…	Εισαγωγή πλέγματος…
+	Import clips…	Εισαγωγή κλιπ…
 	Import into a new object, or into the active one.	Εισάγει σε νέο αντικείμενο ή στο ενεργό.
 	Import mesh	Εισαγωγή πλέγματος
+	Imported clips: {0}	Εισήχθησαν κλιπ: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Σε λειτουργία αντικειμένων, σύρετε στην προβολή για να ζωγραφίσετε συνδεδεμένα αντίγραφα κατά μήκος της πινελιάς, σε Απόσταση μεταξύ τους· τοποθετούνται ως ένα βήμα αναίρεσης όταν τελειώσει η πινελιά
 	Include hidden objects.	Περιλαμβάνει τα κρυφά αντικείμενα.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Κουτιά συμπεριλαμβανομένων ορίων x0 y0 z0 x1 y1 z1, ένα ανά γραμμή, σε τοπικά κελιά του ενεργού αντικειμένου ή, με το Κόσμος, σε κελιά κόσμου. Λαμβάνεται κάθε κελί μέσα σε οποιοδήποτε από αυτά. Κενό λαμβάνει μόνο κατά θέση.

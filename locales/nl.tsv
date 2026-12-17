@@ -188,6 +188,7 @@
 	Break	Breken
 	Bricks	Stenen
 	Bricks: {0}	Stenen: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	De clips van een andere .vox op deze rig zetten op botnaam, verplaatsingen geschaald naar zijn grootte
 	Broken	Gebroken
 	Browse models and add the current document	Modellen bladeren en het huidige document toevoegen
 	Brush	Penseel
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Details negeren die op twee assen dun zijn, zoals ranken en touw: een cel heeft een vol vierkant van deze breedte in een asvlak nodig. Een dek of muur die op één as dun is, blijft. 1 houdt alles.
 	Image	Beeld
 	Import Mesh…	Mesh importeren…
+	Import clips…	Clips importeren…
 	Import into a new object, or into the active one.	Importeren in een nieuw object, of in het actieve.
 	Import mesh	Mesh importeren
+	Imported clips: {0}	Geïmporteerde clips: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Sleep in objectmodus in de viewport om gekoppelde kopieën langs de streek te tekenen, Tussenafstand uit elkaar; ze worden als één ongedaan-maakstap geplaatst wanneer de streek eindigt
 	Include hidden objects.	Verborgen objecten meenemen.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inclusieve boxen x0 y0 z0 x1 y1 z1, één per regel, in lokale cellen van het actieve object of, met Wereld, in wereldcellen. Een cel binnen een ervan wordt genomen. Leeg neemt alleen op slot.

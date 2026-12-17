@@ -188,6 +188,7 @@
 	Break	Brechen
 	Bricks	Ziegel
 	Bricks: {0}	Ziegel: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Die Clips einer anderen .vox nach Knochennamen auf dieses Rig übertragen, Bewegungen auf seine Größe skaliert
 	Broken	Gebrochen
 	Browse models and add the current document	Modelle durchsuchen und das aktuelle Dokument hinzufügen
 	Brush	Pinsel
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Details ignorieren, die auf zwei Achsen dünn sind, etwa Ranken und Seile: eine Zelle braucht ein volles Quadrat dieser Breite in einer Achsenebene. Ein Deck oder eine Wand, dünn auf einer Achse, bleibt. 1 behält alles.
 	Image	Bild
 	Import Mesh…	Mesh importieren…
+	Import clips…	Clips importieren…
 	Import into a new object, or into the active one.	In ein neues Objekt importieren oder in das aktive.
 	Import mesh	Mesh importieren
+	Imported clips: {0}	Importierte Clips: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Im Objektmodus im Ansichtsfenster ziehen, um verknüpfte Kopien im Abstand „Zwischenraum“ entlang des Strichs zu malen; sie werden am Ende des Strichs in einem Rückgängig-Schritt platziert
 	Include hidden objects.	Versteckte Objekte einschließen.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inklusive Boxen x0 y0 z0 x1 y1 z1, eine pro Zeile, in lokalen Zellen des aktiven Objekts oder, mit Welt, in Weltzellen. Eine Zelle in einer davon wird genommen. Leer nimmt allein nach Slot.

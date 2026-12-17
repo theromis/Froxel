@@ -188,6 +188,7 @@
 	Break	Quebrar
 	Bricks	Tijolos
 	Bricks: {0}	Tijolos: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Trazer os clipes de outro .vox para este rig pelo nome do osso, com deslocamentos no tamanho do rig
 	Broken	Quebrado
 	Browse models and add the current document	Navegar pelos modelos e adicionar o documento atual
 	Brush	Pincel
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ignorar detalhes finos em dois eixos, como trepadeiras e cordas: uma célula precisa de um quadrado completo desta largura em um plano de eixos. Um deque ou uma parede fina em um eixo permanece. 1 mantém tudo.
 	Image	Imagem
 	Import Mesh…	Importar malha…
+	Import clips…	Importar clipes…
 	Import into a new object, or into the active one.	Importar em um objeto novo, ou no ativo.
 	Import mesh	Importar malha
+	Imported clips: {0}	Clipes importados: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	No modo objeto, arraste na vista para pintar cópias vinculadas ao longo do traço, a Espaçamento umas das outras; elas são posicionadas em um passo de desfazer quando o traço termina
 	Include hidden objects.	Incluir objetos ocultos.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Caixas inclusivas x0 y0 z0 x1 y1 z1, uma por linha, em células locais do objeto ativo ou, com Mundo, em células do mundo. Uma célula dentro de qualquer uma delas é pega. Vazio pega só pelo slot.

@@ -224,6 +224,7 @@ pub(crate) const OPS: &[Op] = &[
     op("remove_clip_key", "clip.remove_key", Write, 0),
     op("set_clip_interpolation", "clip.interpolation", Write, 0),
     op("walk_cycle", "clip.walk", Write, 0),
+    op("retarget_clip", "clip.retarget", Add, 0),
     op("remove_clip", "clip.remove", Write, 0),
     op("undo", "edit.undo", Replace, 0),
     op("redo", "edit.redo", Replace, 0),

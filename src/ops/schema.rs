@@ -1318,6 +1318,13 @@ fn build() -> Vec<Value> {
             "duration": with_default(hard(num_prop("Seconds for one cycle (two steps). Defaults to 1."), 0.05, 60.0), json!(1)),
             "keys": with_default(hard(int_prop("Keys per cycle, an even number from 2 to 64. Defaults to 8."), 2.0, 64.0), json!(8))
         }), &["name", "feet"]),
+        define("retarget_clip", "Key a clip made on one rig onto this one, as the Clips section's Import clips does: a reusable motion from another .vox (path) or a copy of a clip of this document under a new name. Bones pair by name, or by the bones map from the source's names to this rig's. A turn carries over as the turn on top of each bone's bind rotation and rest; a translation key as the joint's move from its bind place, turned into the target parent's frame and grown by scale, by default how much longer this rig's paired bones are than the source's, so a hip drop fits a taller character. Interpolation carries over. One undo step. Replies with the new clip's name, the bones keyed, the source bones left out, and the scale.", json!({
+            "clip": str_prop("The clip to copy."),
+            "path": str_prop("A .vox holding the clip and its rig. Omit for this document."),
+            "name": str_prop("The new clip's name. Defaults to clip; give another when copying within this document."),
+            "bones": {"type": "object", "description": "Source bone name to this rig's bone name. Bones not in it pair by the same name.", "additionalProperties": {"type": "string"}},
+            "scale": num_prop("How much to grow translation moves. Defaults to this rig's size over the source's, from the paired bones.")
+        }), &["clip"]),
         define("remove_clip", "Remove a clip. One undo step.", json!({
             "name": str_prop("Clip name")
         }), &["name"]),

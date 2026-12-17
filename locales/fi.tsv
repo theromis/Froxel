@@ -188,6 +188,7 @@
 	Break	Murra
 	Bricks	Tiilet
 	Bricks: {0}	Tiiliä: {0}
+	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Tuo toisen .vox-tiedoston klipit tähän rigiin luiden nimillä, siirrot skaalattuina rigin kokoon
 	Broken	Rikkinäinen
 	Browse models and add the current document	Selaa malleja ja lisää nykyinen dokumentti
 	Brush	Sivellin
@@ -650,8 +651,10 @@
 	Ignore details thin on two axes, such as vines and rope: a cell needs a full square this wide in an axis plane. A deck or a wall thin on one axis stays. 1 keeps everything.	Ohita kahdella akselilla ohuet yksityiskohdat, kuten köynnökset ja köydet: solu tarvitsee täyden näin leveän neliön akselitasossa. Yhdellä akselilla ohut kansi tai seinä säilyy. 1 pitää kaiken.
 	Image	Kuva
 	Import Mesh…	Tuo verkko…
+	Import clips…	Tuo klipit…
 	Import into a new object, or into the active one.	Tuo uuteen objektiin tai aktiiviseen.
 	Import mesh	Tuo verkko
+	Imported clips: {0}	Tuodut klipit: {0}
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Objektitilassa vedä näkymässä maalataksesi linkitettyjä kopioita vedon varrelle Välin päähän toisistaan; ne sijoitetaan yhtenä kumousaskeleena, kun veto päättyy
 	Include hidden objects.	Sisällytä piilotetut objektit.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Sisältävät laatikot x0 y0 z0 x1 y1 z1, yksi riviä kohti, aktiivisen objektin paikallisina soluina tai Maailma-asetuksella maailman soluina. Minkä tahansa sisällä oleva solu otetaan. Tyhjä ottaa pelkän paikan mukaan.
