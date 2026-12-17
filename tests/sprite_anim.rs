@@ -235,3 +235,99 @@ fn an_imported_clip_keeps_one_pivot_its_timing_and_the_direction_order() {
     let animation = cut(&sheet, "walk", 5, 1).unwrap();
     assert_eq!(animation.delays_ms, vec![100; 10]);
 }
+
+/// The floats of glb accessor `index`.
+fn accessor(bytes: &[u8], gltf: &serde_json::Value, index: usize) -> Vec<f32> {
+    let accessor = &gltf["accessors"][index];
+    let view = &gltf["bufferViews"][accessor["bufferView"].as_u64().unwrap() as usize];
+    let json_len = u32::from_le_bytes(bytes[12..16].try_into().unwrap()) as usize;
+    let bin = &bytes[20 + json_len + 8..];
+    let start = view["byteOffset"].as_u64().unwrap() as usize;
+    let len = view["byteLength"].as_u64().unwrap() as usize;
+    bin[start..start + len]
+        .chunks(4)
+        .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+        .collect()
+}
+
+/// The 0.9.0 acceptance exercise: one walk, made once, drives a glTF
+/// animation for a 3D scene and a sprite sheet, with no frame adjusted by
+/// hand. Both read the clip's own keys: the glb's samplers hold them, and
+/// the sheet's frames on a key time are drawn in that key's pose.
+#[test]
+fn one_walk_drives_a_gltf_animation_and_a_sprite_sheet() {
+    let mut doc = walker(12.0);
+    let glb = temp("walker.glb");
+    apply(
+        &mut doc,
+        "mesh.export",
+        &json!({"path": glb, "splitObjects": true}),
+    )
+    .unwrap();
+    let bytes = std::fs::read(&glb).unwrap();
+    let _ = std::fs::remove_file(&glb);
+    let json_len = u32::from_le_bytes(bytes[12..16].try_into().unwrap()) as usize;
+    let gltf: serde_json::Value = serde_json::from_slice(&bytes[20..20 + json_len]).unwrap();
+    let animation = &gltf["animations"][0];
+    assert_eq!(animation["name"], "walk");
+    let clip = doc.clips[0].clone();
+    let knee = clip.tracks.iter().find(|t| t.bone == "l_knee").unwrap();
+    // The knee's rotation channel: a cubic spline whose values are the keys.
+    let node = gltf["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .position(|n| n["name"] == "l_knee")
+        .unwrap();
+    let channel = animation["channels"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["target"]["node"] == node && c["target"]["path"] == "rotation")
+        .unwrap();
+    let sampler = &animation["samplers"][channel["sampler"].as_u64().unwrap() as usize];
+    assert_eq!(sampler["interpolation"], "CUBICSPLINE");
+    let times = accessor(&bytes, &gltf, sampler["input"].as_u64().unwrap() as usize);
+    let values = accessor(&bytes, &gltf, sampler["output"].as_u64().unwrap() as usize);
+    assert_eq!(times.len(), knee.keys.len());
+    assert!(
+        (times.last().unwrap() - 1.0).abs() < 1e-6,
+        "one second a loop"
+    );
+    for (k, key) in knee.keys.iter().enumerate() {
+        // In-tangent, value, out-tangent per key: the value is the middle.
+        let value = &values[(k * 3 + 1) * 4..(k * 3 + 2) * 4];
+        let want = crate::rig::gltf_rotation(key.rotation.unwrap());
+        let dot: f32 = (0..4).map(|i| value[i] * want[i]).sum();
+        assert!(dot.abs() > 0.9999, "key {k}: {value:?} vs {want:?}");
+    }
+    // The sheet draws the same clip: its frame at 0.5 s is the key there.
+    let spec = crate::remote::sprites::spec(&doc, &json!({"preset": "rpg8"})).unwrap();
+    let plan = crate::sprites::plan(&doc, &spec).unwrap();
+    let half = plan
+        .iter()
+        .find(|f| f.source == "walk" && (f.time - 0.5).abs() < 1e-6)
+        .unwrap();
+    let pose = crate::sprites::clip_pose(&doc.skeleton, &clip, half.time);
+    let key = knee
+        .keys
+        .iter()
+        .find(|k| (k.time - 0.5).abs() < 1e-6)
+        .unwrap();
+    let bone = &doc.skeleton.bones[doc.skeleton.index_of("l_knee").unwrap()];
+    let drawn = glam::Quat::from_array(bone.rotation)
+        * glam::Quat::from_array(bone.rest)
+        * glam::Quat::from_array(pose["l_knee"].rotation);
+    assert!(
+        drawn
+            .dot(glam::Quat::from_array(key.rotation.unwrap()))
+            .abs()
+            > 0.9999
+    );
+    // And its timing is the loop's: ten 100 ms frames a direction.
+    let walk: Vec<_> = plan
+        .iter()
+        .filter(|f| f.source == "walk" && f.direction == 0)
+        .collect();
+    assert_eq!(walk.iter().map(|f| f.duration_ms).sum::<u32>(), 1000);
+}

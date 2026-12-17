@@ -236,6 +236,10 @@ layout, not a player controller or animated collisions.
 Acceptance exercise: animate a character once and use the same loop in a
 3D scene and a sprite sheet without hand-adjusting individual frames.
 
+Checked (2026-12-17): `one_walk_drives_a_gltf_animation_and_a_sprite_sheet`
+in `tests/sprite_anim.rs` makes one walk with `walk_cycle` and finds its keys
+in the glb's cubic spline samplers and its poses and timing in the sheet.
+
 ## 1.0 — Game engine workflows
 
 [Godot and Blender](bridges.md) already ship as add-ons. Keep both working.
