@@ -1131,3 +1131,7 @@ mod vendor_tests;
 #[cfg(test)]
 #[path = "../tests/args.rs"]
 mod args_tests;
+
+#[cfg(test)]
+#[path = "../tests/store_listing.rs"]
+mod store_listing_tests;

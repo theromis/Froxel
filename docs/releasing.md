@@ -352,6 +352,13 @@ Set up once (not done yet; each step needs the user's go-ahead):
    id `com.lonje.froxel.tabletop`, price free. Fill in the listing from
    `packaging/visionos/store/`, App Privacy (no data collected: room and hand
    data stay on the device, `PrivacyInfo.xcprivacy`), and screenshots.
+
+`packaging/visionos/store/<locale>.json` is the listing in each App Store
+locale Froxel's catalogs cover (Bulgarian has none): `name`, `subtitle`,
+`promotionalText`, `description`, and `keywords`. `tests/store_listing.rs`
+checks App Store Connect's lengths, that every locale is there, that no text
+says AR, VR, XR, MR, headset, or another platform, and that Apple Vision Pro
+is always named in full with no ending on it.
 4. Run `gh workflow run release.yml -f vision-store=true`; the build appears
    in TestFlight. Go through the [hardware checklist](research/visionos-rust-progress.md#hardware-checklist)
    on a Vision Pro with that build before `submit-review`.

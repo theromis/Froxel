@@ -347,6 +347,16 @@ input, hardware gaze and pinch, and the store build remain unverified.
   and release notes. Validate a signed build through TestFlight, address
   feedback, then submit for review and verify installation from the App
   Store on Apple Vision Pro. Obtain approval for each delivery and submission.
+  - Done without a device (2026-12-17): `packaging/visionos/bundle.sh` and
+    the release workflow's Apple Vision Pro job (stripped Release, privacy
+    check, signing, `vision-store` upload, `asc_release.py --platform
+    VISION_OS`); `tools/visionos_selftest.py` in a simulator of its own;
+    the release-build checks in the [hardware checklist](research/visionos-rust-progress.md#hardware-checklist);
+    the whole interface in 22 languages (`src/tabletop/shell.rs`); the
+    listing in 22 App Store locales (`packaging/visionos/store/`); App
+    Privacy is "no data collected". Open: the App ID, profile, and App
+    Store Connect record (the user's go-ahead), screenshots from a device,
+    TestFlight, and review.
 
 ## Further experiments
 
