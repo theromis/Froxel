@@ -48,7 +48,14 @@ fn row(item: &Value, at: usize) -> Result<Row, String> {
 
 /// The sheet's settings from MCP arguments; the Sprite Studio's defaults.
 pub(crate) fn spec(session: &Session, params: &Value) -> Result<Spec, String> {
-    let defaults = Spec::default();
+    let mut defaults = Spec::default();
+    if let Some(name) = opt_str(params, "preset")? {
+        let preset = crate::sprites::Preset::named(&name).ok_or_else(|| {
+            let names: Vec<&str> = crate::sprites::PRESETS.iter().map(|p| p.name).collect();
+            format!("preset must be one of {}", names.join(", "))
+        })?;
+        preset.apply(&mut defaults, &session.clips);
+    }
     let rows = match params.get("rows") {
         None | Some(Value::Null) => defaults.rows.clone(),
         Some(Value::Array(items)) => items

@@ -70,6 +70,24 @@ impl Default for Settings {
 }
 
 impl Settings {
+    /// A character export preset: its camera and frame, the rest pose, and
+    /// every clip at its rate.
+    fn apply_preset(&mut self, preset: &crate::sprites::Preset, session: &Session) {
+        self.directions = preset.directions;
+        self.yaw = preset.first_yaw;
+        self.pitch = preset.pitch;
+        self.cell = preset.cell;
+        self.fit = true;
+        let clips = !session.clips.is_empty();
+        self.current = !clips;
+        self.rest = clips;
+        for clip in &mut self.clips {
+            clip.on = true;
+            clip.fps = preset.fps;
+            clip.looped = true;
+        }
+    }
+
     fn spec(&self, session: &Session) -> Result<Spec, String> {
         let mut rows = Vec::new();
         if self.current {
@@ -338,8 +356,29 @@ impl SpriteStudio {
     }
 
     fn settings_ui(&mut self, ui: &mut Ui, session: &Session) {
-        let s = &mut self.settings;
         ui.heading(tr!("Sprite Studio"));
+        let mut chosen = None;
+        egui::ComboBox::from_id_salt("sprite-preset")
+            .selected_text(tr!("Preset…"))
+            .show_ui(ui, |ui| {
+                for preset in &crate::sprites::PRESETS {
+                    if ui
+                        .selectable_label(false, crate::i18n::tr(preset.label))
+                        .clicked()
+                    {
+                        chosen = Some(preset);
+                    }
+                }
+            })
+            .response
+            .on_hover_text(format!(
+                "{} (MCP export_sprites preset)",
+                tr!("Set the directions, camera, frame, and rows a kind of game uses")
+            ));
+        if let Some(preset) = chosen {
+            self.settings.apply_preset(preset, session);
+        }
+        let s = &mut self.settings;
         ui.label(RichText::new(tr!("Directions")).strong());
         ui.horizontal_wrapped(|ui| {
             for n in DIRECTION_CHOICES {

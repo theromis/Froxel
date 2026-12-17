@@ -8,7 +8,18 @@ editor**) or Escape returns.
 
 ## Settings
 
-- **Directions**: 4, 8 or 16 columns, evenly spaced from **first yaw**
+**Preset…** sets the studio for a kind of game in one choice: its
+directions, camera, and frame, the rest pose as the first row, and every
+clip looping at its rate. Any setting can be changed after it.
+
+| Preset | Directions | First yaw | Pitch | Frame | fps |
+| --- | --- | --- | --- | --- | --- |
+| RPG, 8 directions (`rpg8`) | 8 | −90 | 30 | 64 × 64 | 10 |
+| Top-down, 4 directions (`topdown4`) | 4 | −90 | 60 | 48 × 48 | 8 |
+| Isometric, 8 directions (`isometric8`) | 8 | −45 | 26.565 (2:1) | 64 × 64 | 10 |
+| Side view, 2 directions (`side2`) | 2 | 0 | 0 | 64 × 64 | 12 |
+
+- **Directions**: 2, 4, 8 or 16 columns, evenly spaced from **first yaw**
   (−90 is face-on for a model that faces −Y). **Pitch** is degrees above
   level; 90 looks straight down.
 - **Rows**: **Current pose** (the editor's preview pose), **Rest pose**, and
@@ -56,7 +67,8 @@ With `none` the reply contains `"metadata": null`.
 froxel run export_sprites --input examples/frog.vox --json '{"path":"frog.png","metadataFormat":"none"}'
 ```
 
-`export_sprites` uses the same settings as the studio. Its `rows` also take a pose map, `{"pose": {bone: [x, y,
+`export_sprites` uses the same settings as the studio, and `preset` names
+one of the presets above; arguments given beside it win. Its `rows` also take a pose map, `{"pose": {bone: [x, y,
 z, w]}}` as `preview` takes it, for a row in a pose the document does not
 hold; the offline library builder draws its catalogue sheets that way.
 

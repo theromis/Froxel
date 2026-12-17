@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   lipsă {1}%   exces {2}%
 	Island	Insulă
 	Isolate	Izolare
+	Isometric, 8 directions	Izometric, 8 direcții
 	JSON	JSON
 	Jitter	Fluctuație
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Fluctuație mută granițele și semințele; Simetric le oglindește de la stânga la dreapta; Sămânță le schimbă, la fel și alegerile de slot.
@@ -1099,6 +1100,7 @@
 	Power	Putere
 	Power-weighted NEE	NEE ponderat după putere
 	Prefix	Prefix
+	Preset…	Presetare…
 	Preview	Previzualizare
 	Preview failed	Previzualizarea a eșuat
 	Preview failed.	Previzualizarea a eșuat.
@@ -1122,6 +1124,7 @@
 	Quit	Ieșire
 	Quit Froxel	Ieșire din Froxel
 	RIS samples	Eșantioane RIS
+	RPG, 8 directions	RPG, 8 direcții
 	Radial relief	Relief radial
 	Radii	Raze
 	Radius	Rază
@@ -1288,6 +1291,7 @@
 	Semantic	Semantic
 	Set	Setare
 	Set Bevel in the Export section to preview it here, in the edit view.	Setați Teșire în secțiunea Export pentru a o previzualiza aici, în vederea de editare.
+	Set the directions, camera, frame, and rows a kind of game uses	Setează direcțiile, camera, cadrul și rândurile folosite de un tip de joc
 	Shade	Umbră
 	Shade cavities on object	Umbrește cavitățile pe obiect
 	Shade cavities on selection	Umbrește cavitățile pe selecție
@@ -1326,6 +1330,7 @@
 	Show the tree	Afișează arborele
 	Shuffles the order rays are visited in; the same seed gives the same result.	Amestecă ordinea în care sunt parcurse razele; aceeași sămânță dă același rezultat.
 	Side	Lateral
+	Side view, 2 directions	Vedere laterală, 2 direcții
 	Sides	Laturi
 	Sides of the prism's polygon	Laturile poligonului prismei
 	Size	Mărime
@@ -1551,6 +1556,7 @@
 	Tool	Unealtă
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Uneltele editează o parte pozată acolo unde este desenată; celulele ei rămân pe propria grilă.
 	Top	Sus
+	Top-down, 4 directions	De sus, 4 direcții
 	Torus	Tor
 	Touching	Atingere
 	Toward	Spre

@@ -375,3 +375,39 @@ fn failed_png_publish_rolls_back_new_and_existing_metadata() {
         );
     }
 }
+
+#[test]
+fn a_preset_sets_the_camera_frame_and_rows_and_arguments_beside_it_win() {
+    let doc = figure();
+    let spec = crate::remote::sprites::spec(&doc, &serde_json::json!({"preset": "side2"})).unwrap();
+    assert_eq!(spec.directions, 2);
+    assert_eq!((spec.first_yaw, spec.pitch), (0.0, 0.0));
+    assert_eq!(spec.cell, [64, 64]);
+    assert_eq!(
+        spec.rows,
+        vec![
+            Row::Rest,
+            Row::Clip {
+                name: "wave".into(),
+                fps: 12.0,
+                looped: true
+            }
+        ]
+    );
+    let spec = crate::remote::sprites::spec(
+        &doc,
+        &serde_json::json!({"preset": "isometric8", "width": 96, "directions": 4}),
+    )
+    .unwrap();
+    assert_eq!(spec.cell, [96, 64]);
+    assert_eq!(spec.directions, 4);
+    assert!((spec.pitch - 26.565).abs() < 1e-3 && spec.first_yaw == -45.0);
+    let err =
+        crate::remote::sprites::spec(&doc, &serde_json::json!({"preset": "mmo"})).unwrap_err();
+    assert!(err.contains("rpg8"), "{err}");
+    // Without clips a preset draws the current pose.
+    let plain = Session::new();
+    let spec =
+        crate::remote::sprites::spec(&plain, &serde_json::json!({"preset": "rpg8"})).unwrap();
+    assert_eq!(spec.rows, vec![Row::Current]);
+}

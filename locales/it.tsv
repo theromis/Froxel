@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mancante {1}%   in eccesso {2}%
 	Island	Isola
 	Isolate	Isola
+	Isometric, 8 directions	Isometrico, 8 direzioni
 	JSON	JSON
 	Jitter	Variazione
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Variazione sposta confini e semi; Simmetrico li specchia da sinistra a destra; Seme li cambia insieme alla scelta degli slot.
@@ -1099,6 +1100,7 @@
 	Power	Potenza
 	Power-weighted NEE	NEE pesato per potenza
 	Prefix	Prefisso
+	Preset…	Preimpostazione…
 	Preview	Anteprima
 	Preview failed	Anteprima non riuscita
 	Preview failed.	Anteprima non riuscita.
@@ -1122,6 +1124,7 @@
 	Quit	Esci
 	Quit Froxel	Esci da Froxel
 	RIS samples	Campioni RIS
+	RPG, 8 directions	RPG, 8 direzioni
 	Radial relief	Rilievo radiale
 	Radii	Raggi
 	Radius	Raggio
@@ -1288,6 +1291,7 @@
 	Semantic	Semantico
 	Set	Imposta
 	Set Bevel in the Export section to preview it here, in the edit view.	Imposta Smusso nella sezione Esporta per vederlo in anteprima qui, nella vista di modifica.
+	Set the directions, camera, frame, and rows a kind of game uses	Imposta direzioni, camera, fotogramma e righe usati da un tipo di gioco
 	Shade	Tonalità
 	Shade cavities on object	Ombreggia cavità dell'oggetto
 	Shade cavities on selection	Ombreggia cavità della selezione
@@ -1326,6 +1330,7 @@
 	Show the tree	Mostra l'albero
 	Shuffles the order rays are visited in; the same seed gives the same result.	Mescola l'ordine in cui vengono visitati i raggi; lo stesso seme dà lo stesso risultato.
 	Side	Lato
+	Side view, 2 directions	Vista laterale, 2 direzioni
 	Sides	Lati
 	Sides of the prism's polygon	Lati del poligono del prisma
 	Size	Dimensione
@@ -1551,6 +1556,7 @@
 	Tool	Strumento
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Gli strumenti modificano una parte in posa dove è disegnata; le sue celle restano sulla sua griglia.
 	Top	Alto
+	Top-down, 4 directions	Dall'alto, 4 direzioni
 	Torus	Toro
 	Touching	A contatto
 	Toward	Verso

@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   puuttuu {1} %   ylimäärä {2} %
 	Island	Saari
 	Isolate	Eristä
+	Isometric, 8 directions	Isometrinen, 8 suuntaa
 	JSON	JSON
 	Jitter	Värinä
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Värinä siirtää rajoja ja siemeniä; Symmetrinen peilaa ne vasemmalta oikealle; Siemen muuttaa niitä ja paikkojen valintoja.
@@ -1099,6 +1100,7 @@
 	Power	Teho
 	Power-weighted NEE	Tehopainotettu NEE
 	Prefix	Etuliite
+	Preset…	Esiasetus…
 	Preview	Esikatselu
 	Preview failed	Esikatselu epäonnistui
 	Preview failed.	Esikatselu epäonnistui.
@@ -1122,6 +1124,7 @@
 	Quit	Lopeta
 	Quit Froxel	Lopeta Froxel
 	RIS samples	RIS-näytteet
+	RPG, 8 directions	RPG, 8 suuntaa
 	Radial relief	Säteittäinen kohokuvio
 	Radii	Säteet
 	Radius	Säde
@@ -1288,6 +1291,7 @@
 	Semantic	Semanttinen
 	Set	Aseta
 	Set Bevel in the Export section to preview it here, in the edit view.	Aseta Viiste Vienti-osiossa esikatsellaksesi sitä täällä muokkausnäkymässä.
+	Set the directions, camera, frame, and rows a kind of game uses	Aseta suunnat, kamera, kehys ja rivit, joita jokin pelityyppi käyttää
 	Shade	Varjo
 	Shade cavities on object	Varjosta kolot objektissa
 	Shade cavities on selection	Varjosta kolot valinnassa
@@ -1326,6 +1330,7 @@
 	Show the tree	Näytä puu
 	Shuffles the order rays are visited in; the same seed gives the same result.	Sekoittaa säteiden käyntijärjestyksen; sama siemen antaa saman tuloksen.
 	Side	Sivu
+	Side view, 2 directions	Sivukuva, 2 suuntaa
 	Sides	Sivut
 	Sides of the prism's polygon	Prisman monikulmion sivut
 	Size	Koko
@@ -1551,6 +1556,7 @@
 	Tool	Työkalu
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Työkalut muokkaavat asetettua osaa siinä, mihin se piirretään; sen solut pysyvät omassa ruudukossaan.
 	Top	Ylä
+	Top-down, 4 directions	Ylhäältä, 4 suuntaa
 	Torus	Torus
 	Touching	Koskettava
 	Toward	Kohti

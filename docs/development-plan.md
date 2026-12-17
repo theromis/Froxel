@@ -225,6 +225,9 @@ layout, not a player controller or animated collisions.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and
   animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
   Compare pivots, frame timing and direction order with an imported clip.
+  - Character presets (2026-12-17): `rpg8`, `topdown4`, `isometric8`,
+    `side2`, the studio's Preset… and `export_sprites` `preset`. Open: the
+    animated previews and the comparison with an imported clip.
 
 Acceptance exercise: animate a character once and use the same loop in a
 3D scene and a sprite sheet without hand-adjusting individual frames.

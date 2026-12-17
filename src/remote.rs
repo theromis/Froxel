@@ -23,7 +23,7 @@ mod modifiers;
 mod organic;
 mod preview;
 mod render;
-mod sprites;
+pub(crate) mod sprites;
 pub(crate) use preview::{export_counts_json, overlay_json, MESH_OPTION_KEYS};
 use preview::{preview, preview_camera, preview_lighting, preview_object};
 mod sequence;

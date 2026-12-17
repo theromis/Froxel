@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   нехватка {1}%   избыток {2}%
 	Island	Остров
 	Isolate	Изолировать
+	Isometric, 8 directions	Изометрия, 8 направлений
 	JSON	JSON
 	Jitter	Разброс
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Разброс двигает границы и сиды; Симметрично отражает их слева направо; Сид меняет их и выбор слотов.
@@ -1099,6 +1100,7 @@
 	Power	Мощность
 	Power-weighted NEE	NEE по мощности
 	Prefix	Префикс
+	Preset…	Пресет…
 	Preview	Предпросмотр
 	Preview failed	Ошибка предпросмотра
 	Preview failed.	Ошибка предпросмотра.
@@ -1122,6 +1124,7 @@
 	Quit	Выход
 	Quit Froxel	Завершить Froxel
 	RIS samples	Сэмплы RIS
+	RPG, 8 directions	RPG, 8 направлений
 	Radial relief	Радиальный рельеф
 	Radii	Радиусы
 	Radius	Радиус
@@ -1288,6 +1291,7 @@
 	Semantic	Семантический
 	Set	Задать
 	Set Bevel in the Export section to preview it here, in the edit view.	Задайте Фаска в разделе Экспорт, чтобы видеть её здесь, в виде правки.
+	Set the directions, camera, frame, and rows a kind of game uses	Задать направления, камеру, кадр и строки, как в играх такого вида
 	Shade	Тень
 	Shade cavities on object	Затенить впадины на объекте
 	Shade cavities on selection	Затенить впадины на выделении
@@ -1326,6 +1330,7 @@
 	Show the tree	Показать дерево
 	Shuffles the order rays are visited in; the same seed gives the same result.	Перемешивает порядок обхода лучей; тот же сид даёт тот же результат.
 	Side	Сбоку
+	Side view, 2 directions	Вид сбоку, 2 направления
 	Sides	Стороны
 	Sides of the prism's polygon	Стороны многоугольника призмы
 	Size	Размер
@@ -1551,6 +1556,7 @@
 	Tool	Инструмент
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Инструменты правят часть в позе там, где она нарисована; её ячейки остаются на своей сетке.
 	Top	Сверху
+	Top-down, 4 directions	Вид сверху, 4 направления
 	Torus	Тор
 	Touching	Касание
 	Toward	К

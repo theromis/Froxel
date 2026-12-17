@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mangler {1}%   overskudd {2}%
 	Island	Øy
 	Isolate	Isoler
+	Isometric, 8 directions	Isometrisk, 8 retninger
 	JSON	JSON
 	Jitter	Variasjon
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Variasjon flytter grenser og frø; Symmetrisk speiler dem fra venstre til høyre; Frø endrer dem og plassvalgene.
@@ -1099,6 +1100,7 @@
 	Power	Effekt
 	Power-weighted NEE	Effektvektet NEE
 	Prefix	Prefiks
+	Preset…	Forhåndsinnstilling…
 	Preview	Forhåndsvisning
 	Preview failed	Forhåndsvisning mislyktes
 	Preview failed.	Forhåndsvisning mislyktes.
@@ -1122,6 +1124,7 @@
 	Quit	Avslutt
 	Quit Froxel	Avslutt Froxel
 	RIS samples	RIS-prøver
+	RPG, 8 directions	RPG, 8 retninger
 	Radial relief	Radialt relieff
 	Radii	Radier
 	Radius	Radius
@@ -1288,6 +1291,7 @@
 	Semantic	Semantisk
 	Set	Sett
 	Set Bevel in the Export section to preview it here, in the edit view.	Sett Avfasing i Eksport-delen for å forhåndsvise den her, i redigeringsvisningen.
+	Set the directions, camera, frame, and rows a kind of game uses	Sett retninger, kamera, bilde og rader en type spill bruker
 	Shade	Skygge
 	Shade cavities on object	Skyggelegg hulrom på objekt
 	Shade cavities on selection	Skyggelegg hulrom på utvalg
@@ -1326,6 +1330,7 @@
 	Show the tree	Vis treet
 	Shuffles the order rays are visited in; the same seed gives the same result.	Stokker rekkefølgen strålene besøkes i; samme frø gir samme resultat.
 	Side	Side
+	Side view, 2 directions	Sidevisning, 2 retninger
 	Sides	Sider
 	Sides of the prism's polygon	Sider i prismets polygon
 	Size	Størrelse
@@ -1551,6 +1556,7 @@
 	Tool	Verktøy
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Verktøy redigerer en poseret del der den tegnes; cellene blir på sitt eget rutenett.
 	Top	Topp
+	Top-down, 4 directions	Ovenfra, 4 retninger
 	Torus	Torus
 	Touching	Berørende
 	Toward	Mot

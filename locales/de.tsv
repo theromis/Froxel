@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   fehlend {1}%   Überschuss {2}%
 	Island	Insel
 	Isolate	Isolieren
+	Isometric, 8 directions	Isometrisch, 8 Richtungen
 	JSON	JSON
 	Jitter	Zittern
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Zittern verschiebt Grenzen und Seeds; Symmetrisch spiegelt sie von links nach rechts; Seed ändert sie und die Slotwahl.
@@ -1099,6 +1100,7 @@
 	Power	Leistung
 	Power-weighted NEE	Leistungsgewichtetes NEE
 	Prefix	Präfix
+	Preset…	Vorgabe…
 	Preview	Vorschau
 	Preview failed	Vorschau fehlgeschlagen
 	Preview failed.	Vorschau fehlgeschlagen.
@@ -1122,6 +1124,7 @@
 	Quit	Beenden
 	Quit Froxel	Froxel beenden
 	RIS samples	RIS-Samples
+	RPG, 8 directions	RPG, 8 Richtungen
 	Radial relief	Radialrelief
 	Radii	Radien
 	Radius	Radius
@@ -1288,6 +1291,7 @@
 	Semantic	Semantisch
 	Set	Setzen
 	Set Bevel in the Export section to preview it here, in the edit view.	Abschrägung im Abschnitt Export setzen, um sie hier in der Bearbeitungsansicht zu sehen.
+	Set the directions, camera, frame, and rows a kind of game uses	Richtungen, Kamera, Bild und Zeilen setzen, die eine Spielart nutzt
 	Shade	Schattierung
 	Shade cavities on object	Mulden am Objekt schattieren
 	Shade cavities on selection	Mulden an Auswahl schattieren
@@ -1326,6 +1330,7 @@
 	Show the tree	Baum zeigen
 	Shuffles the order rays are visited in; the same seed gives the same result.	Mischt die Reihenfolge, in der Strahlen besucht werden; derselbe Seed gibt dasselbe Ergebnis.
 	Side	Seite
+	Side view, 2 directions	Seitenansicht, 2 Richtungen
 	Sides	Seiten
 	Sides of the prism's polygon	Seiten des Prismenpolygons
 	Size	Größe
@@ -1551,6 +1556,7 @@
 	Tool	Werkzeug
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Werkzeuge bearbeiten einen posierten Teil dort, wo er gezeichnet wird; seine Zellen bleiben auf seinem eigenen Raster.
 	Top	Oben
+	Top-down, 4 directions	Von oben, 4 Richtungen
 	Torus	Torus
 	Touching	Berührend
 	Toward	Hin zu

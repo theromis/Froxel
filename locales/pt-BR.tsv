@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   faltando {1}%   sobrando {2}%
 	Island	Ilha
 	Isolate	Isolar
+	Isometric, 8 directions	Isométrico, 8 direções
 	JSON	JSON
 	Jitter	Variação
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Variação move limites e sementes; Simétrico os espelha da esquerda para a direita; Semente os altera junto com a escolha dos slots.
@@ -1099,6 +1100,7 @@
 	Power	Potência
 	Power-weighted NEE	NEE ponderado por potência
 	Prefix	Prefixo
+	Preset…	Predefinição…
 	Preview	Pré-visualização
 	Preview failed	Falha na pré-visualização
 	Preview failed.	Falha na pré-visualização.
@@ -1122,6 +1124,7 @@
 	Quit	Sair
 	Quit Froxel	Sair do Froxel
 	RIS samples	Amostras RIS
+	RPG, 8 directions	RPG, 8 direções
 	Radial relief	Relevo radial
 	Radii	Raios
 	Radius	Raio
@@ -1288,6 +1291,7 @@
 	Semantic	Semântico
 	Set	Definir
 	Set Bevel in the Export section to preview it here, in the edit view.	Defina Chanfro na seção Exportar para pré-visualizá-lo aqui, na vista de edição.
+	Set the directions, camera, frame, and rows a kind of game uses	Definir as direções, a câmera, o quadro e as linhas que um tipo de jogo usa
 	Shade	Sombrear
 	Shade cavities on object	Sombrear cavidades no objeto
 	Shade cavities on selection	Sombrear cavidades na seleção
@@ -1326,6 +1330,7 @@
 	Show the tree	Mostrar a árvore
 	Shuffles the order rays are visited in; the same seed gives the same result.	Embaralha a ordem em que os raios são visitados; a mesma semente dá o mesmo resultado.
 	Side	Lado
+	Side view, 2 directions	Vista lateral, 2 direções
 	Sides	Lados
 	Sides of the prism's polygon	Lados do polígono do prisma
 	Size	Tamanho
@@ -1551,6 +1556,7 @@
 	Tool	Ferramenta
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	As ferramentas editam uma parte posicionada onde ela é desenhada; suas células ficam em sua própria grade.
 	Top	Topo
+	Top-down, 4 directions	Visão de cima, 4 direções
 	Torus	Toro
 	Touching	Encostado
 	Toward	Em direção a

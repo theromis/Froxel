@@ -35,6 +35,10 @@
   `.vox`, or this document under a new name) onto this one, bones paired by
   name or a map, turns kept on top of each bind and rest, and moves grown to
   this rig's size.
+- Sprite Studio character presets: Preset… and MCP `export_sprites`
+  `preset` set an RPG (8 directions), top-down (4), 2:1 isometric (8), or
+  side view (2) camera, frame, and rate, with the rest pose and every clip
+  as rows. The studio offers 2 directions.
 - Onion skinning: the Clips section's Onion skin outlines the parts and the
   skeleton at the clip's keys before (red) and after (green) the playhead,
   1 to 4 each way; MCP `set_view` `onionSkin`, `onionBefore`, `onionAfter`.

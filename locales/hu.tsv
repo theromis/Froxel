@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   hiányzik {1}%   többlet {2}%
 	Island	Sziget
 	Isolate	Izolálás
+	Isometric, 8 directions	Izometrikus, 8 irány
 	JSON	JSON
 	Jitter	Remegés
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	A Remegés a határokat és magokat mozgatja; a Szimmetrikus balról jobbra tükrözi őket; a Mag megváltoztatja őket és a helyválasztást.
@@ -1099,6 +1100,7 @@
 	Power	Teljesítmény
 	Power-weighted NEE	Teljesítménnyel súlyozott NEE
 	Prefix	Előtag
+	Preset…	Előbeállítás…
 	Preview	Előnézet
 	Preview failed	Az előnézet sikertelen
 	Preview failed.	Az előnézet sikertelen.
@@ -1122,6 +1124,7 @@
 	Quit	Kilépés
 	Quit Froxel	Kilépés a Froxelből
 	RIS samples	RIS minták
+	RPG, 8 directions	RPG, 8 irány
 	Radial relief	Sugaras dombormű
 	Radii	Sugarak
 	Radius	Sugár
@@ -1288,6 +1291,7 @@
 	Semantic	Szemantikus
 	Set	Beállítás
 	Set Bevel in the Export section to preview it here, in the edit view.	Állítsa be a Letörést az Export szakaszban, hogy itt, a szerkesztőnézetben lássa.
+	Set the directions, camera, frame, and rows a kind of game uses	Egy játéktípus irányainak, kamerájának, képkockájának és sorainak beállítása
 	Shade	Árnyék
 	Shade cavities on object	Üregek árnyékolása az objektumon
 	Shade cavities on selection	Üregek árnyékolása a kijelölésen
@@ -1326,6 +1330,7 @@
 	Show the tree	Fa megjelenítése
 	Shuffles the order rays are visited in; the same seed gives the same result.	Megkeveri a sugarak bejárási sorrendjét; azonos mag azonos eredményt ad.
 	Side	Oldal
+	Side view, 2 directions	Oldalnézet, 2 irány
 	Sides	Oldalak
 	Sides of the prism's polygon	A hasáb sokszögének oldalai
 	Size	Méret
@@ -1551,6 +1556,7 @@
 	Tool	Eszköz
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Az eszközök a pózolt részt ott szerkesztik, ahol megjelenik; cellái a saját rácsukon maradnak.
 	Top	Felül
+	Top-down, 4 directions	Felülnézet, 4 irány
 	Torus	Tórusz
 	Touching	Érintkező
 	Toward	Felé

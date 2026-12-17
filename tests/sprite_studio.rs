@@ -149,3 +149,32 @@ fn cancel_keeps_the_last_sheet_and_writes_nothing() {
     );
     assert_eq!(studio.built.as_ref().unwrap().sheet.width, first);
 }
+
+#[test]
+fn a_preset_sets_the_studio_for_every_clip() {
+    let mut doc = Session::new();
+    crate::remote::apply(
+        &mut doc,
+        "rig.add",
+        &serde_json::json!({"name": "arm", "pivot": [0, 0, 0]}),
+    )
+    .unwrap();
+    doc.add_clip("wave").unwrap();
+    doc.add_clip("idle").unwrap();
+    let mut studio = SpriteStudio::default();
+    studio.sync_clips(&doc);
+    studio.settings.clips[1].on = false;
+    let preset = crate::sprites::Preset::named("topdown4").unwrap();
+    studio.settings.apply_preset(preset, &doc);
+    let spec = studio.settings.spec(&doc).unwrap();
+    assert_eq!(spec.directions, 4);
+    assert_eq!(spec.pitch, 60.0);
+    assert_eq!(spec.cell, [48, 48]);
+    assert_eq!(spec.rows.len(), 3, "rest and both clips: {:?}", spec.rows);
+    assert_eq!(spec.rows[0], Row::Rest);
+    assert!(spec
+        .rows
+        .iter()
+        .skip(1)
+        .all(|row| matches!(row, Row::Clip { fps, looped: true, .. } if *fps == 8.0)));
+}

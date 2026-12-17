@@ -16,7 +16,7 @@ use crate::rig::{BonePose, Clip, Pose, Skeleton};
 use crate::state::Session;
 
 /// The direction counts the Sprite Studio offers.
-pub const DIRECTION_CHOICES: [u32; 3] = [4, 8, 16];
+pub const DIRECTION_CHOICES: [u32; 4] = [2, 4, 8, 16];
 pub const MAX_DIRECTIONS: u32 = 32;
 pub const MAX_CELL: u32 = 1024;
 pub const MAX_PADDING: u32 = 64;
@@ -81,6 +81,94 @@ impl Default for Spec {
             lighting: None,
             object: None,
         }
+    }
+}
+
+/// A character export preset: a camera, a frame size, and a frame rate a
+/// kind of game draws its characters with. Its rows are the rest pose, then
+/// every clip, looping, at `fps`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Preset {
+    /// The MCP name.
+    pub name: &'static str,
+    /// The Sprite Studio's English label.
+    pub label: &'static str,
+    pub directions: u32,
+    pub first_yaw: f32,
+    pub pitch: f32,
+    pub cell: [u32; 2],
+    pub fps: f32,
+}
+
+/// Character export presets, as the Sprite Studio's Preset and MCP
+/// `export_sprites` `preset` name them.
+pub const PRESETS: [Preset; 4] = [
+    Preset {
+        name: "rpg8",
+        label: tr_mark!("RPG, 8 directions"),
+        directions: 8,
+        first_yaw: -90.0,
+        pitch: 30.0,
+        cell: [64, 64],
+        fps: 10.0,
+    },
+    Preset {
+        name: "topdown4",
+        label: tr_mark!("Top-down, 4 directions"),
+        directions: 4,
+        first_yaw: -90.0,
+        pitch: 60.0,
+        cell: [48, 48],
+        fps: 8.0,
+    },
+    Preset {
+        // A 2:1 dimetric camera: a quarter turn of 45 degrees and a pitch
+        // whose tangent is one half, so a cell's top is twice as wide as tall.
+        name: "isometric8",
+        label: tr_mark!("Isometric, 8 directions"),
+        directions: 8,
+        first_yaw: -45.0,
+        pitch: 26.565,
+        cell: [64, 64],
+        fps: 10.0,
+    },
+    Preset {
+        // Level, from the right and the left of a model facing -Y.
+        name: "side2",
+        label: tr_mark!("Side view, 2 directions"),
+        directions: 2,
+        first_yaw: 0.0,
+        pitch: 0.0,
+        cell: [64, 64],
+        fps: 12.0,
+    },
+];
+
+impl Preset {
+    pub fn named(name: &str) -> Option<&'static Preset> {
+        PRESETS.iter().find(|preset| preset.name == name)
+    }
+
+    /// `spec` with this preset's camera, frame, and rows for `clips`: the
+    /// rest pose, then each clip looping at the preset's rate (the current
+    /// pose when there is no clip).
+    pub fn apply(&self, spec: &mut Spec, clips: &[Clip]) {
+        spec.directions = self.directions;
+        spec.first_yaw = self.first_yaw;
+        spec.pitch = self.pitch;
+        spec.cell = self.cell;
+        spec.pixels_per_voxel = None;
+        spec.rows = if clips.is_empty() {
+            vec![Row::Current]
+        } else {
+            std::iter::once(Row::Rest)
+                .chain(clips.iter().map(|clip| Row::Clip {
+                    name: clip.name.clone(),
+                    fps: self.fps,
+                    looped: true,
+                }))
+                .collect()
+        };
     }
 }
 

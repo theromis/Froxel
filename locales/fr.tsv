@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   manquant {1}%   excédent {2}%
 	Island	Île
 	Isolate	Isoler
+	Isometric, 8 directions	Isométrique, 8 directions
 	JSON	JSON
 	Jitter	Variation
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Variation déplace limites et graines ; Symétrique les reflète de gauche à droite ; Graine les modifie ainsi que le choix des emplacements.
@@ -1099,6 +1100,7 @@
 	Power	Puissance
 	Power-weighted NEE	NEE pondéré par la puissance
 	Prefix	Préfixe
+	Preset…	Préréglage…
 	Preview	Aperçu
 	Preview failed	Échec de l'aperçu
 	Preview failed.	Échec de l'aperçu.
@@ -1122,6 +1124,7 @@
 	Quit	Quitter
 	Quit Froxel	Quitter Froxel
 	RIS samples	Échantillons RIS
+	RPG, 8 directions	RPG, 8 directions
 	Radial relief	Relief radial
 	Radii	Rayons
 	Radius	Rayon
@@ -1288,6 +1291,7 @@
 	Semantic	Sémantique
 	Set	Définir
 	Set Bevel in the Export section to preview it here, in the edit view.	Réglez Biseau dans la section Export pour le prévisualiser ici, dans la vue d'édition.
+	Set the directions, camera, frame, and rows a kind of game uses	Régler les directions, la caméra, l'image et les rangées qu'utilise un genre de jeu
 	Shade	Teinte
 	Shade cavities on object	Ombrer les cavités de l'objet
 	Shade cavities on selection	Ombrer les cavités de la sélection
@@ -1326,6 +1330,7 @@
 	Show the tree	Afficher l'arbre
 	Shuffles the order rays are visited in; the same seed gives the same result.	Mélange l'ordre de parcours des rayons ; la même graine donne le même résultat.
 	Side	Côté
+	Side view, 2 directions	Vue de côté, 2 directions
 	Sides	Côtés
 	Sides of the prism's polygon	Côtés du polygone du prisme
 	Size	Taille
@@ -1551,6 +1556,7 @@
 	Tool	Outil
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Les outils modifient une partie posée là où elle est dessinée ; ses cellules restent sur sa propre grille.
 	Top	Dessus
+	Top-down, 4 directions	Vue de dessus, 4 directions
 	Torus	Tore
 	Touching	En contact
 	Toward	Vers

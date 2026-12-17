@@ -676,6 +676,7 @@
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   thiếu {1}%   thừa {2}%
 	Island	Đảo
 	Isolate	Cô lập
+	Isometric, 8 directions	Isometric, 8 hướng
 	JSON	JSON
 	Jitter	Nhiễu lệch
 	Jitter moves boundaries and seeds; Symmetric mirrors them left to right; Seed changes them and the slot picks.	Nhiễu lệch dời ranh giới và seed; Đối xứng phản chiếu chúng từ trái sang phải; Seed thay đổi chúng và lựa chọn ô màu.
@@ -1099,6 +1100,7 @@
 	Power	Công suất
 	Power-weighted NEE	NEE theo công suất
 	Prefix	Tiền tố
+	Preset…	Thiết lập sẵn…
 	Preview	Xem trước
 	Preview failed	Xem trước thất bại
 	Preview failed.	Xem trước thất bại.
@@ -1122,6 +1124,7 @@
 	Quit	Thoát
 	Quit Froxel	Thoát Froxel
 	RIS samples	Số mẫu RIS
+	RPG, 8 directions	RPG, 8 hướng
 	Radial relief	Phù điêu xuyên tâm
 	Radii	Các bán kính
 	Radius	Bán kính
@@ -1288,6 +1291,7 @@
 	Semantic	Ngữ nghĩa
 	Set	Đặt
 	Set Bevel in the Export section to preview it here, in the edit view.	Đặt Vát cạnh trong mục Xuất để xem trước tại đây, trong khung nhìn chỉnh sửa.
+	Set the directions, camera, frame, and rows a kind of game uses	Đặt hướng, camera, khung hình và các hàng mà một loại game dùng
 	Shade	Đổ bóng
 	Shade cavities on object	Đổ bóng hốc trên đối tượng
 	Shade cavities on selection	Đổ bóng hốc trên vùng chọn
@@ -1326,6 +1330,7 @@
 	Show the tree	Hiện cây
 	Shuffles the order rays are visited in; the same seed gives the same result.	Xáo trộn thứ tự duyệt tia; cùng seed cho cùng kết quả.
 	Side	Cạnh
+	Side view, 2 directions	Nhìn ngang, 2 hướng
 	Sides	Số cạnh
 	Sides of the prism's polygon	Số cạnh của đa giác lăng trụ
 	Size	Kích thước
@@ -1551,6 +1556,7 @@
 	Tool	Công cụ
 	Tools edit a posed part where it is drawn; its cells stay on its own grid.	Công cụ sửa phần đã tạo tư thế tại nơi nó được vẽ; ô của nó vẫn ở trên lưới riêng.
 	Top	Trên
+	Top-down, 4 directions	Nhìn từ trên, 4 hướng
 	Torus	Hình xuyến
 	Touching	Tiếp xúc
 	Toward	Về phía
