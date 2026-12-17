@@ -528,6 +528,8 @@
 	Follow	İzle
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Küçük bir yaratık için (20 ile 60 hücre): Görünümlerden oyma'nın görünümleri, nesnenin kutusunda pikselleştirilmiş.
 	Frame	Kare
+	Frame All	Tümünü çerçevele
+	Frame Selected	Seçimi çerçevele
 	Frames a second, sampled from 0 to the last key	Saniyedeki kare, 0'dan son anahtara kadar örneklenir
 	From	Kaynak
 	From Sweep	Süpürmeden
@@ -912,6 +914,8 @@
 	None	Hiçbiri
 	Normal	Normal
 	Normal limit	Normal sınırı
+	Nothing to frame: the scene is empty.	Çerçevelenecek bir şey yok: sahne boş.
+	Nothing to frame: the selection is empty.	Çerçevelenecek bir şey yok: seçim boş.
 	Number of splinters.	Kıymık sayısı.
 	Object	Nesne
 	Objects	Nesneler

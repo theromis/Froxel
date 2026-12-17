@@ -528,6 +528,8 @@
 	Follow	Følg
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Til et lille væsen (20 til 60 celler): visningerne fra Udskær fra visninger, pixeleret til objektets boks.
 	Frame	Billede
+	Frame All	Vis alt
+	Frame Selected	Vis det valgte
 	Frames a second, sampled from 0 to the last key	Billeder pr. sekund, samplet fra 0 til sidste nøgle
 	From	Fra
 	From Sweep	Fra Sweep
@@ -912,6 +914,8 @@
 	None	Ingen
 	Normal	Normal
 	Normal limit	Normalgrænse
+	Nothing to frame: the scene is empty.	Intet at vise: scenen er tom.
+	Nothing to frame: the selection is empty.	Intet at vise: markeringen er tom.
 	Number of splinters.	Antal splinter.
 	Object	Objekt
 	Objects	Objekter

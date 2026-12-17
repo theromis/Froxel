@@ -528,6 +528,8 @@
 	Follow	Seguir
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Para una criatura pequeña (20 a 60 celdas): las vistas de Tallar desde vistas, pixeladas a la caja del objeto.
 	Frame	Fotograma
+	Frame All	Encuadrar todo
+	Frame Selected	Encuadrar selección
 	Frames a second, sampled from 0 to the last key	Fotogramas por segundo, muestreados desde 0 hasta la última clave
 	From	Desde
 	From Sweep	Desde Barrido
@@ -912,6 +914,8 @@
 	None	Ninguno
 	Normal	Normal
 	Normal limit	Límite de normal
+	Nothing to frame: the scene is empty.	Nada que encuadrar: la escena está vacía.
+	Nothing to frame: the selection is empty.	Nada que encuadrar: la selección está vacía.
 	Number of splinters.	Número de astillas.
 	Object	Objeto
 	Objects	Objetos

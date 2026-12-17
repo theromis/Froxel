@@ -90,7 +90,11 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
         // With no angle given this would turn further on every call.
         yaw = Some(yaw.ok_or("placementYaw needs yaw, view, or preset")? - turn);
     }
-    let frame = opt_bool(params, "frame")?.unwrap_or(true);
+    let frame_selection = opt_bool(params, "frameSelection")?.unwrap_or(false);
+    let frame = frame_selection || opt_bool(params, "frame")?.unwrap_or(true);
+    if frame_selection && opt_bool(params, "frame")? == Some(false) {
+        return Err("frameSelection frames the selection and needs frame".into());
+    }
     let distance = opt_f64(params, "distance")?;
     if let Some(distance) = distance {
         if !frame {
@@ -106,7 +110,14 @@ fn set_view(session: &mut Session, params: &Value) -> Result<Value, String> {
     let one_frame = opt_bool(params, "oneFrame")?;
     let temporal = opt_f64(params, "temporalSmooth")?;
     let (old_yaw, old_pitch) = (session.yaw, session.pitch);
-    if frame {
+    if frame_selection {
+        let (min, max) = session
+            .selection_bounds()
+            .ok_or("Nothing to frame: the selection is empty.")?;
+        session.frame_camera();
+        session.aim_box(min, max);
+        session.distance *= distance.unwrap_or(1.0) as f32;
+    } else if frame {
         session.frame_camera();
         session.distance *= distance.unwrap_or(1.0) as f32;
     }

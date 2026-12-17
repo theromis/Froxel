@@ -528,6 +528,8 @@
 	Follow	Podążaj
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Dla małego stworzenia (20 do 60 komórek): widoki z Rzeźbienia z widoków, spikselizowane do pudełka obiektu.
 	Frame	Klatka
+	Frame All	Pokaż wszystko
+	Frame Selected	Pokaż zaznaczenie
 	Frames a second, sampled from 0 to the last key	Klatki na sekundę, próbkowane od 0 do ostatniego klucza
 	From	Od
 	From Sweep	Z Przeciągania
@@ -912,6 +914,8 @@
 	None	Brak
 	Normal	Normalny
 	Normal limit	Limit normalnej
+	Nothing to frame: the scene is empty.	Nie ma czego pokazać: scena jest pusta.
+	Nothing to frame: the selection is empty.	Nie ma czego pokazać: zaznaczenie jest puste.
 	Number of splinters.	Liczba drzazg.
 	Object	Obiekt
 	Objects	Obiekty

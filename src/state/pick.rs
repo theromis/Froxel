@@ -35,10 +35,12 @@ impl Session {
         let menu_shortcuts = !crate::menu::native();
         ctx.input_mut(|i| {
             let command = i.modifiers.command;
-            if let Some(action) = menu_shortcuts
-                .then(|| crate::menu::consume_shortcut(i))
-                .flatten()
-            {
+            let action = if menu_shortcuts {
+                crate::menu::consume_shortcut(i)
+            } else {
+                crate::menu::consume_window_key(i)
+            };
+            if let Some(action) = action {
                 cmd = Some(Cmd::Menu(action));
             } else if i.key_pressed(egui::Key::Tab) {
                 cmd = Some(Cmd::Tab);

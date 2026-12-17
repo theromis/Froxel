@@ -528,6 +528,8 @@
 	Follow	Bám theo
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Cho sinh vật nhỏ (20 đến 60 ô): các góc nhìn của Khoét từ góc nhìn, pixel hóa theo hộp của đối tượng.
 	Frame	Khung hình
+	Frame All	Khung tất cả
+	Frame Selected	Khung vùng chọn
 	Frames a second, sampled from 0 to the last key	Số khung hình mỗi giây, lấy mẫu từ 0 đến khóa cuối
 	From	Từ
 	From Sweep	Từ Quét
@@ -912,6 +914,8 @@
 	None	Không
 	Normal	Pháp tuyến
 	Normal limit	Giới hạn pháp tuyến
+	Nothing to frame: the scene is empty.	Không có gì để khung: cảnh trống.
+	Nothing to frame: the selection is empty.	Không có gì để khung: vùng chọn trống.
 	Number of splinters.	Số dăm gỗ.
 	Object	Đối tượng
 	Objects	Các đối tượng

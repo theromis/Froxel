@@ -174,6 +174,10 @@ Changes since the last completed copy can be lost.
   **K** box select, **W** flood select. Each tool's tooltip names its key.
 - **T** add, **R** remove, **G** paint. These three apply in Model mode.
 - **Tab** switches Model and Object mode.
+- **.** frames the selection (View > Frame Selected): the picked voxels, the
+  chosen objects, or the active one. **Home** frames every shown object (View >
+  Frame All); on a Mac laptop keyboard Home is **Fn+←**. A double click on a row
+  of the Objects list frames that object.
 - In Object mode, **X / Y / Z** rotates the active object. **Shift** flips it.
 - **⌘Z / ⇧⌘Z** undo and redo. **⌘C / ⌘X / ⌘V** copy, cut, and paste.
 - **⌘N / ⌘O / ⌘S / ⇧⌘S** new, open, save, and save as.

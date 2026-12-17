@@ -528,6 +528,8 @@
 	Follow	Segui
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Per una piccola creatura (da 20 a 60 celle): le viste di Intaglia dalle viste, pixelizzate al box dell'oggetto.
 	Frame	Fotogramma
+	Frame All	Inquadra tutto
+	Frame Selected	Inquadra selezione
 	Frames a second, sampled from 0 to the last key	Fotogrammi al secondo, campionati da 0 all'ultima chiave
 	From	Da
 	From Sweep	Da Sweep
@@ -912,6 +914,8 @@
 	None	Nessuno
 	Normal	Normale
 	Normal limit	Limite di normale
+	Nothing to frame: the scene is empty.	Niente da inquadrare: la scena è vuota.
+	Nothing to frame: the selection is empty.	Niente da inquadrare: la selezione è vuota.
 	Number of splinters.	Numero di schegge.
 	Object	Oggetto
 	Objects	Oggetti

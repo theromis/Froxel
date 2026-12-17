@@ -528,6 +528,8 @@
 	Follow	Suivre
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pour une petite créature (20 à 60 cellules) : les vues de Creuser depuis les vues, pixellisées à la boîte de l'objet.
 	Frame	Image
+	Frame All	Tout cadrer
+	Frame Selected	Cadrer la sélection
 	Frames a second, sampled from 0 to the last key	Images par seconde, échantillonnées de 0 à la dernière clé
 	From	Depuis
 	From Sweep	Depuis Balayage
@@ -912,6 +914,8 @@
 	None	Aucun
 	Normal	Normal
 	Normal limit	Limite de normale
+	Nothing to frame: the scene is empty.	Rien à cadrer : la scène est vide.
+	Nothing to frame: the selection is empty.	Rien à cadrer : la sélection est vide.
 	Number of splinters.	Nombre d'échardes.
 	Object	Objet
 	Objects	Objets

@@ -528,6 +528,8 @@
 	Follow	Следване
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	За малко същество (20 до 60 клетки): изгледите от Изрязване от изгледи, пикселизирани по кутията на обекта.
 	Frame	Кадър
+	Frame All	Покажи всичко
+	Frame Selected	Покажи избраното
 	Frames a second, sampled from 0 to the last key	Кадри в секунда, взети от 0 до последния ключ
 	From	От
 	From Sweep	От Изтегляне
@@ -912,6 +914,8 @@
 	None	Няма
 	Normal	Нормално
 	Normal limit	Макс. ъгъл
+	Nothing to frame: the scene is empty.	Няма какво да се покаже: сцената е празна.
+	Nothing to frame: the selection is empty.	Няма какво да се покаже: изборът е празен.
 	Number of splinters.	Брой трески.
 	Object	Обект
 	Objects	Обекти

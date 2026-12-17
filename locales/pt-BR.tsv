@@ -528,6 +528,8 @@
 	Follow	Seguir
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Para uma criatura pequena (20 a 60 células): as vistas de Entalhar a partir das vistas, pixelizadas na caixa do objeto.
 	Frame	Quadro
+	Frame All	Enquadrar tudo
+	Frame Selected	Enquadrar seleção
 	Frames a second, sampled from 0 to the last key	Quadros por segundo, amostrados de 0 até a última chave
 	From	De
 	From Sweep	Da Varredura
@@ -912,6 +914,8 @@
 	None	Nenhum
 	Normal	Normal
 	Normal limit	Limite da normal
+	Nothing to frame: the scene is empty.	Nada para enquadrar: a cena está vazia.
+	Nothing to frame: the selection is empty.	Nada para enquadrar: a seleção está vazia.
 	Number of splinters.	Número de farpas.
 	Object	Objeto
 	Objects	Objetos

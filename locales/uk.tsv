@@ -528,6 +528,8 @@
 	Follow	Слідувати
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Для маленької істоти (20–60 комірок): види Вирізати за видами, пікселізовані за коробкою об'єкта.
 	Frame	Кадр
+	Frame All	Показати все
+	Frame Selected	Показати виділене
 	Frames a second, sampled from 0 to the last key	Кадрів за секунду, від 0 до останнього ключа
 	From	Від
 	From Sweep	З Протягування
@@ -912,6 +914,8 @@
 	None	Немає
 	Normal	Звичайний
 	Normal limit	Межа нормалі
+	Nothing to frame: the scene is empty.	Нічого показати: сцена порожня.
+	Nothing to frame: the selection is empty.	Нічого показати: виділення порожнє.
 	Number of splinters.	Кількість скалок.
 	Object	Об'єкт
 	Objects	Об'єкти

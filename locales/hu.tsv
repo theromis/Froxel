@@ -528,6 +528,8 @@
 	Follow	Követés
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Kis lényhez (20–60 cella): a Faragás nézetekből nézetei, az objektum dobozára pixelesítve.
 	Frame	Képkocka
+	Frame All	Minden mutatása
+	Frame Selected	Kijelölés mutatása
 	Frames a second, sampled from 0 to the last key	Képkocka másodpercenként, 0-tól az utolsó kulcsig mintavételezve
 	From	Honnan
 	From Sweep	Söprésből
@@ -912,6 +914,8 @@
 	None	Nincs
 	Normal	Normális
 	Normal limit	Normáliskorlát
+	Nothing to frame: the scene is empty.	Nincs mit mutatni: a jelenet üres.
+	Nothing to frame: the selection is empty.	Nincs mit mutatni: a kijelölés üres.
 	Number of splinters.	Szilánkok száma.
 	Object	Objektum
 	Objects	Objektumok

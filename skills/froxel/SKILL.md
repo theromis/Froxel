@@ -604,7 +604,7 @@ refused.
 ## Window
 
 When the server runs with `--connect`, edits appear in the open editor.
-`set_view` moves its camera, `screenshot` (`region: "viewport"`) captures it, and
+`set_view` moves its camera (`frameSelection: true` aims at the selection, as the `.` key does), `screenshot` (`region: "viewport"`) captures it, and
 `set_tool` picks the window's tool, mode, slot, and brush size before a
 `ui_click` on the viewport stamps with it. `ui_inspect` with `ui_click` drive the controls: click a listed control (a
 tool, a slider, a Tube toggle such as `op.fill_tube.caps`) by its `id`

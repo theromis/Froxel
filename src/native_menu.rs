@@ -57,6 +57,9 @@ pub struct NativeMenu {
 }
 
 fn accel(action: Action) -> Option<Accelerator> {
+    if action.window_key() {
+        return None;
+    }
     let shortcut = action.shortcut();
     let mut text = String::new();
     if shortcut.modifiers.command {
@@ -70,12 +73,18 @@ fn accel(action: Action) -> Option<Accelerator> {
 }
 
 fn item(action: Action) -> MenuItem {
-    MenuItem::with_id(
-        format!("mv-{}", action.id()),
-        action.shown_label(),
-        true,
-        accel(action),
-    )
+    // A modifier-free key is the window's (`Action::window_key`); the
+    // label names it.
+    let label = if action.window_key() {
+        format!(
+            "{} ({})",
+            action.shown_label(),
+            action.shortcut().logical_key.symbol_or_name()
+        )
+    } else {
+        action.shown_label().to_owned()
+    };
+    MenuItem::with_id(format!("mv-{}", action.id()), label, true, accel(action))
 }
 
 fn recent_empty() -> MenuItem {

@@ -4,6 +4,10 @@
 
 ### Added
 
+- View > Frame Selected (**.**) and Frame All (**Home**, Fn+← on a Mac
+  laptop) aim the camera at the selection or at every shown object and keep
+  the angle; a double click on an Objects row frames that object; MCP
+  `set_view` `frameSelection`.
 - The asset library docs list every built-in model's parameters with their
   defaults and ranges; a test keeps the table in step with the scripts.
 - Model Library: **Stone Well** (stone courses shaded from a seed, posts, a roof, and a bucket), **Oak Barrel** (bulging staves, iron hoops, a board lid), and **Picket Fence** (posts, rails, and weathered pickets from a seed), each a parametric script; docs/asset-library.md opens with a sheet of every built-in model.
@@ -30,6 +34,9 @@
 
 ### Changed
 
+- Framing on opening a file and MCP `set_view` `frame` leave hidden objects
+  out, such as a scene's templates; a double click on an Objects row frames
+  that object instead of the whole scene.
 - Faster meshing of solid models: a mesh finds a neighbour among its own cells in a bit set instead of a hash lookup, so `preview` of a solid 128³ block takes 0.2 s instead of 0.86 s and the viewport meshes it in 0.18 s instead of 0.49 s; the CPU tracer on a level of 1,000 linked trees was measured and needs nothing ([docs/editor-benchmark.md](docs/editor-benchmark.md)).
 
 - Faster mesh export and scene meshing: the junction split of a glTF export only re-examines quads whose edges gained corners (a level of an island and 1,000 linked trees exports in 0.3 s instead of 3.3 s, the same file), the export no longer builds the mesh twice, and the viewport meshes a chunk shape once for linked copies and reads a small object's own cells instead of every place of its chunk (the level's full mesh 94 → 21 ms, an edit carried to 1,000 trees 78 → 4 ms). The scene benchmark gained the level scene and the export's time, size, and triangles ([docs/editor-benchmark.md](docs/editor-benchmark.md)).

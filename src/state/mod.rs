@@ -1104,6 +1104,7 @@ mod drag;
 pub(crate) mod edit;
 mod files;
 mod foliage;
+mod framing;
 mod geom;
 pub(crate) mod hierarchy;
 mod history;

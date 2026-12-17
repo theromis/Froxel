@@ -528,6 +528,8 @@
 	Follow	Ikuti
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Untuk makhluk kecil (20 sampai 60 sel): tampilan Pahat dari tampilan, dipikselkan pada kotak objek.
 	Frame	Bingkai
+	Frame All	Bingkai semua
+	Frame Selected	Bingkai pilihan
 	Frames a second, sampled from 0 to the last key	Bingkai per detik, disampel dari 0 hingga kunci terakhir
 	From	Dari
 	From Sweep	Dari Sapuan
@@ -912,6 +914,8 @@
 	None	Tidak ada
 	Normal	Normal
 	Normal limit	Batas normal
+	Nothing to frame: the scene is empty.	Tidak ada yang dibingkai: adegan kosong.
+	Nothing to frame: the selection is empty.	Tidak ada yang dibingkai: pilihan kosong.
 	Number of splinters.	Jumlah serpihan.
 	Object	Objek
 	Objects	Objek

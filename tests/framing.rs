@@ -1,0 +1,142 @@
+//! Frame Selected and Frame All (`state/framing.rs`): what each aims at,
+//! that they keep the angle, that hidden objects stay out, and the keys.
+
+use glam::Vec3;
+use serde_json::json;
+
+use crate::state::{EditorMode, Session};
+
+/// Two one-cell objects far apart: "Near" at the origin, "Far" at x = 100.
+fn two_apart() -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].name = "Near".into();
+    doc.objects[0].cells = [((0, 0, 0), 1u8)].into_iter().collect();
+    let far = doc
+        .add_object(Some("Far"), [100, 0, 0], None, false)
+        .unwrap();
+    doc.objects[far].cells = [((0, 0, 0), 2u8)].into_iter().collect();
+    doc.select_object(0);
+    doc
+}
+
+#[test]
+fn frame_all_covers_every_shown_object_and_keeps_the_angle() {
+    let mut doc = two_apart();
+    doc.yaw = 1.0;
+    doc.pitch = 0.2;
+    assert!(doc.frame_all());
+    assert_eq!(doc.target, Vec3::new(50.5, 0.5, 0.5));
+    assert!((doc.distance - 101.0 * 2.4).abs() < 1e-3);
+    assert_eq!((doc.yaw, doc.pitch), (1.0, 0.2));
+    // A hidden object is left out, as it is not drawn.
+    doc.objects[1].hidden = true;
+    assert!(doc.frame_all());
+    assert_eq!(doc.target, Vec3::new(0.5, 0.5, 0.5));
+    // With everything hidden, everything counts.
+    doc.objects[0].hidden = true;
+    assert!(doc.frame_all());
+    assert_eq!(doc.target, Vec3::new(50.5, 0.5, 0.5));
+}
+
+#[test]
+fn frame_all_on_an_empty_scene_says_so_and_leaves_the_camera() {
+    let mut doc = Session::new();
+    doc.replace_empty();
+    let target = doc.target;
+    assert!(!doc.frame_all());
+    assert_eq!(doc.target, target);
+    assert!(doc.status.contains("empty"), "{}", doc.status);
+}
+
+#[test]
+fn frame_selected_aims_at_picked_voxels_chosen_objects_or_the_active_one() {
+    let mut doc = two_apart();
+    // The active object when nothing else is chosen.
+    doc.select_object(1);
+    assert!(doc.frame_selection());
+    assert_eq!(doc.target, Vec3::new(100.5, 0.5, 0.5));
+    assert_eq!(
+        doc.distance, 6.0,
+        "a small box stands at the least distance"
+    );
+    // Both chosen in Object mode.
+    doc.editor_mode = EditorMode::Object;
+    doc.object_selection = vec![0, 1];
+    assert!(doc.frame_selection());
+    assert_eq!(doc.target, Vec3::new(50.5, 0.5, 0.5));
+    // Picked voxels in Model mode, in world cells.
+    doc.editor_mode = EditorMode::Model;
+    doc.select_object(1);
+    doc.objects[1].cells.insert((0, 0, 9), 2);
+    doc.set_picked([(0, 0, 9)].into_iter().collect());
+    assert!(doc.frame_selection());
+    assert_eq!(doc.target, Vec3::new(100.5, 0.5, 9.5));
+}
+
+#[test]
+fn frame_object_makes_it_active_and_aims_at_it_alone() {
+    let mut doc = two_apart();
+    doc.yaw = 0.3;
+    doc.frame_object(1);
+    assert_eq!(doc.selected, 1);
+    assert_eq!(doc.target, Vec3::new(100.5, 0.5, 0.5));
+    assert_eq!(doc.yaw, 0.3);
+}
+
+#[test]
+fn set_view_frames_the_selection_on_request() {
+    let mut doc = two_apart();
+    doc.select_object(1);
+    crate::remote::apply(&mut doc, "view.set", &json!({"frameSelection": true})).unwrap();
+    assert_eq!(doc.target, Vec3::new(100.5, 0.5, 0.5));
+    crate::remote::apply(
+        &mut doc,
+        "view.set",
+        &json!({"frameSelection": true, "distance": 2}),
+    )
+    .unwrap();
+    assert_eq!(doc.distance, 12.0);
+    let err = crate::remote::apply(
+        &mut doc,
+        "view.set",
+        &json!({"frameSelection": true, "frame": false}),
+    )
+    .unwrap_err();
+    assert!(err.contains("needs frame"), "{err}");
+    // frame alone covers every shown object.
+    doc.objects[1].hidden = true;
+    crate::remote::apply(&mut doc, "view.set", &json!({})).unwrap();
+    assert_eq!(doc.target, Vec3::new(0.5, 0.5, 0.5));
+}
+
+/// One frame of the window's key handling with `key` pressed.
+fn press(doc: &mut Session, ctx: &egui::Context, key: egui::Key) {
+    let raw = egui::RawInput {
+        events: vec![egui::Event::Key {
+            key,
+            physical_key: Some(key),
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        }],
+        ..Default::default()
+    };
+    ctx.run_ui(raw, |ui| doc.take_keys(ui.ctx()))
+        .textures_delta
+        .clear();
+}
+
+#[test]
+fn the_period_and_home_keys_frame_the_selection_and_the_scene() {
+    let mut doc = two_apart();
+    doc.select_object(1);
+    let ctx = egui::Context::default();
+    press(&mut doc, &ctx, egui::Key::Period);
+    assert_eq!(doc.target, Vec3::new(100.5, 0.5, 0.5));
+    press(&mut doc, &ctx, egui::Key::Home);
+    assert_eq!(doc.target, Vec3::new(50.5, 0.5, 0.5));
+    assert!(
+        doc.tool == crate::state::Tool::Brush,
+        "no tool took the key"
+    );
+}

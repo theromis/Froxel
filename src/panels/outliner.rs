@@ -248,10 +248,12 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
         }
     }
     if let Some(i) = select {
-        session.select_object(i);
-    }
-    if frame {
-        session.frame_camera();
+        if frame {
+            // A double click aims at that object, keeping the angle.
+            session.frame_object(i);
+        } else {
+            session.select_object(i);
+        }
     }
 }
 

@@ -528,6 +528,8 @@
 	Follow	Nasledovať
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pre malé stvorenie (20 až 60 buniek): pohľady z Vyrezať z pohľadov, pixelizované na kváder objektu.
 	Frame	Snímka
+	Frame All	Zobraziť všetko
+	Frame Selected	Zobraziť výber
 	Frames a second, sampled from 0 to the last key	Snímky za sekundu, vzorkované od 0 po posledný kľúč
 	From	Od
 	From Sweep	Z vlečenia
@@ -912,6 +914,8 @@
 	None	Žiadne
 	Normal	Normála
 	Normal limit	Limit normály
+	Nothing to frame: the scene is empty.	Nie je čo zobraziť: scéna je prázdna.
+	Nothing to frame: the selection is empty.	Nie je čo zobraziť: výber je prázdny.
 	Number of splinters.	Počet triesok.
 	Object	Objekt
 	Objects	Objekty

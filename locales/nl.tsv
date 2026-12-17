@@ -528,6 +528,8 @@
 	Follow	Volgen
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Voor een klein wezen (20 tot 60 cellen): de aanzichten van Uitsnijden uit aanzichten, gepixeld op de box van het object.
 	Frame	Frame
+	Frame All	Alles in beeld
+	Frame Selected	Selectie in beeld
 	Frames a second, sampled from 0 to the last key	Frames per seconde, gesampled van 0 tot de laatste key
 	From	Van
 	From Sweep	Uit Sweep
@@ -912,6 +914,8 @@
 	None	Geen
 	Normal	Normaal
 	Normal limit	Normaalgrens
+	Nothing to frame: the scene is empty.	Niets om in beeld te brengen: de scène is leeg.
+	Nothing to frame: the selection is empty.	Niets om in beeld te brengen: de selectie is leeg.
 	Number of splinters.	Aantal splinters.
 	Object	Object
 	Objects	Objecten

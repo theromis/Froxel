@@ -528,6 +528,8 @@
 	Follow	Следовать
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Для маленького существа (20–60 ячеек): виды Вырезать по видам, пикселизированные по коробке объекта.
 	Frame	Кадр
+	Frame All	Показать всё
+	Frame Selected	Показать выделенное
 	Frames a second, sampled from 0 to the last key	Кадров в секунду, от 0 до последнего ключа
 	From	От
 	From Sweep	Из Протяжки
@@ -912,6 +914,8 @@
 	None	Нет
 	Normal	Обычный
 	Normal limit	Предел нормали
+	Nothing to frame: the scene is empty.	Нечего показать: сцена пуста.
+	Nothing to frame: the selection is empty.	Нечего показать: выделение пусто.
 	Number of splinters.	Число заноз.
 	Object	Объект
 	Objects	Объекты

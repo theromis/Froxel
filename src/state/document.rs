@@ -257,10 +257,18 @@ impl Session {
     }
 
     pub fn world_bounds(&self) -> Option<(Cell, Cell)> {
+        self.objects_bounds(0..self.objects.len())
+    }
+
+    /// The world box of the cells and strands of the objects `indices`.
+    pub fn objects_bounds(&self, indices: impl IntoIterator<Item = usize>) -> Option<(Cell, Cell)> {
         let mut min = (i32::MAX, i32::MAX, i32::MAX);
         let mut max = (i32::MIN, i32::MIN, i32::MIN);
         let mut any = false;
-        for object in &self.objects {
+        for index in indices {
+            let Some(object) = self.objects.get(index) else {
+                continue;
+            };
             for cell in object.cells.keys() {
                 any = true;
                 let world = (
@@ -275,8 +283,6 @@ impl Session {
                 max.1 = max.1.max(world.1);
                 max.2 = max.2.max(world.2);
             }
-        }
-        for index in 0..self.objects.len() {
             for b in self.strand_world_boxes(index) {
                 let (lo, hi) = b.aabb();
                 any = true;
@@ -644,18 +650,15 @@ impl Session {
             ) * self.distance
     }
 
+    /// Frame every shown object from the starting angle, as on opening a
+    /// file (`state/framing.rs`).
     pub fn frame_camera(&mut self) {
-        if let Some((min, max)) = self.world_bounds() {
-            self.target = Vec3::new(
-                (min.0 + max.0 + 1) as f32 * 0.5,
-                (min.1 + max.1 + 1) as f32 * 0.5,
-                (min.2 + max.2 + 1) as f32 * 0.5,
-            );
-            let ext = (max.0 - min.0).max(max.1 - min.1).max(max.2 - min.2) as f32 + 1.0;
-            self.distance = (ext * 2.4).clamp(6.0, 800.0);
-        } else {
-            self.target = Vec3::ZERO;
-            self.distance = 24.0;
+        match self.shown_bounds() {
+            Some((min, max)) => self.aim_box(min, max),
+            None => {
+                self.target = Vec3::ZERO;
+                self.distance = 24.0;
+            }
         }
         self.yaw = -0.8;
         self.pitch = 0.55;

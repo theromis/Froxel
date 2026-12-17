@@ -528,6 +528,8 @@
 	Follow	Seuraa
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pienelle olennolle (20–60 solua): Kaiverra näkymistä -toiminnon näkymät pikselöitynä objektin laatikkoon.
 	Frame	Kuva
+	Frame All	Kohdista kaikkiin
+	Frame Selected	Kohdista valintaan
 	Frames a second, sampled from 0 to the last key	Kuvaa sekunnissa, näytteistettynä 0:sta viimeiseen avaimeen
 	From	Mistä
 	From Sweep	Pyyhkäisystä
@@ -912,6 +914,8 @@
 	None	Ei mitään
 	Normal	Normaali
 	Normal limit	Normaalin raja
+	Nothing to frame: the scene is empty.	Ei kohdistettavaa: näkymä on tyhjä.
+	Nothing to frame: the selection is empty.	Ei kohdistettavaa: valinta on tyhjä.
 	Number of splinters.	Säleiden määrä.
 	Object	Objekti
 	Objects	Objektit

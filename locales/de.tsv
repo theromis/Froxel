@@ -528,6 +528,8 @@
 	Follow	Folgen
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Für eine kleine Kreatur (20 bis 60 Zellen): die Ansichten von Aus Ansichten schnitzen, auf die Objektbox gepixelt.
 	Frame	Bild
+	Frame All	Alles einpassen
+	Frame Selected	Auswahl einpassen
 	Frames a second, sampled from 0 to the last key	Bilder pro Sekunde, abgetastet von 0 bis zum letzten Key
 	From	Von
 	From Sweep	Aus Sweep
@@ -912,6 +914,8 @@
 	None	Keine
 	Normal	Normal
 	Normal limit	Normalengrenze
+	Nothing to frame: the scene is empty.	Nichts einzupassen: Die Szene ist leer.
+	Nothing to frame: the selection is empty.	Nichts einzupassen: Die Auswahl ist leer.
 	Number of splinters.	Anzahl der Splitter.
 	Object	Objekt
 	Objects	Objekte

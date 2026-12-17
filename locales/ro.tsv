@@ -528,6 +528,8 @@
 	Follow	Urmărire
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pentru o creatură mică (20 până la 60 de celule): vederile din Sculptare din vederi, pixelate la cutia obiectului.
 	Frame	Cadru
+	Frame All	Încadrează tot
+	Frame Selected	Încadrează selecția
 	Frames a second, sampled from 0 to the last key	Cadre pe secundă, eșantionate de la 0 la ultima cheie
 	From	De la
 	From Sweep	Din Măturare
@@ -912,6 +914,8 @@
 	None	Niciunul
 	Normal	Normal
 	Normal limit	Limită normală
+	Nothing to frame: the scene is empty.	Nimic de încadrat: scena este goală.
+	Nothing to frame: the selection is empty.	Nimic de încadrat: selecția este goală.
 	Number of splinters.	Numărul de așchii.
 	Object	Obiect
 	Objects	Obiecte

@@ -196,7 +196,9 @@ Every tool has a key (`Tool::key`, also its strip tooltip): **V** **L** **C**
 line, circle, square, box, face, generator, tube, strand, sculpt, mutator,
 marquee, box select, and flood select. **T** **R** **G** select Add, Remove, and Paint, in Model mode only.
 **Tab** switches Model and Object mode. In Object mode **X** **Y** **Z** rotate
-and Shift flips.
+and Shift flips. **.** and **Home** (View > Frame Selected and Frame All,
+`state/framing.rs`) are window keys with no modifier: `take_keys` takes them,
+not the macOS menu, so a text field keeps them.
 
 ## Tests
 

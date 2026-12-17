@@ -31,6 +31,8 @@ pub enum Action {
     NewObject,
     Duplicate,
     Deselect,
+    FrameSelected,
+    FrameAll,
 }
 
 pub enum Entry {
@@ -94,9 +96,16 @@ pub const MENUS: &[Menu] = &[
             Entry::Item(Action::Deselect),
         ],
     },
+    Menu {
+        title: tr_mark!("View"),
+        entries: &[
+            Entry::Item(Action::FrameSelected),
+            Entry::Item(Action::FrameAll),
+        ],
+    },
 ];
 
-const ALL: [Action; 20] = [
+const ALL: [Action; 22] = [
     Action::New,
     Action::Open,
     Action::Library,
@@ -117,6 +126,8 @@ const ALL: [Action; 20] = [
     Action::NewObject,
     Action::Duplicate,
     Action::Deselect,
+    Action::FrameSelected,
+    Action::FrameAll,
 ];
 
 /// True when the macOS application menu carries these commands. It then
@@ -150,6 +161,8 @@ impl Action {
             Action::NewObject => "new-object",
             Action::Duplicate => "duplicate",
             Action::Deselect => "deselect",
+            Action::FrameSelected => "frame-selected",
+            Action::FrameAll => "frame-all",
         }
     }
 
@@ -181,7 +194,17 @@ impl Action {
             Action::NewObject => tr_mark!("New Object"),
             Action::Duplicate => tr_mark!("Duplicate"),
             Action::Deselect => tr_mark!("Deselect"),
+            Action::FrameSelected => tr_mark!("Frame Selected"),
+            Action::FrameAll => tr_mark!("Frame All"),
         }
+    }
+
+    /// A key with no modifier, which the window takes only while no text
+    /// field has the keyboard (`Session::take_keys`). The macOS menu shows
+    /// it in the label instead of as a key equivalent, since AppKit would
+    /// take it from a field being typed in.
+    pub fn window_key(self) -> bool {
+        self.shortcut().modifiers.is_none()
     }
 
     /// The label in the interface language.
@@ -211,6 +234,9 @@ impl Action {
             Action::NewObject => (CMD_SHIFT, Key::N),
             Action::Duplicate => (CMD, Key::D),
             Action::Deselect => (CMD_SHIFT, Key::D),
+            // Home is Fn+Left Arrow on a Mac laptop keyboard.
+            Action::FrameSelected => (Modifiers::NONE, Key::Period),
+            Action::FrameAll => (Modifiers::NONE, Key::Home),
         };
         KeyboardShortcut::new(modifiers, key)
     }
@@ -243,6 +269,12 @@ impl Action {
             Action::NewObject => session.new_object(),
             Action::Duplicate => session.duplicate_object(),
             Action::Deselect => session.deselect(),
+            Action::FrameSelected => {
+                session.frame_selection();
+            }
+            Action::FrameAll => {
+                session.frame_all();
+            }
         }
         ctx.request_repaint();
     }
@@ -280,5 +312,13 @@ pub fn consume_shortcut(input: &mut egui::InputState) -> Option<Action> {
     actions.sort_by_key(|action| std::cmp::Reverse(action.shortcut().modifiers.shift));
     actions
         .into_iter()
+        .find(|action| input.consume_shortcut(&action.shortcut()))
+}
+
+/// Consumes the first modifier-free menu key ([`Action::window_key`])
+/// pressed this frame, for the macOS menu, which does not own them.
+pub fn consume_window_key(input: &mut egui::InputState) -> Option<Action> {
+    ALL.into_iter()
+        .filter(|action| action.window_key())
         .find(|action| input.consume_shortcut(&action.shortcut()))
 }
