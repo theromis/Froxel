@@ -214,9 +214,11 @@ struct ControlPanel: View {
                 // Borderless: a Form row with several plain buttons sends
                 // every tap to its first one.
                 Button(L("Undo")) { model.undo() }
+                    .keyboardShortcut("z", modifiers: .command)
                     .buttonStyle(.borderless)
                     .disabled((model.state?.undoCount ?? 0) == 0)
                 Button(L("Redo")) { model.redo() }
+                    .keyboardShortcut("z", modifiers: [.command, .shift])
                     .buttonStyle(.borderless)
                     .disabled((model.state?.redoCount ?? 0) == 0)
                 Toggle(L("Lock"), isOn: Binding(
@@ -296,9 +298,13 @@ struct ControlPanel: View {
 
     private var files: some View {
         Section(L("File")) {
+            // A connected keyboard's usual file keys.
             Button(L("Save to Documents")) { model.save() }
+                .keyboardShortcut("s", modifiers: .command)
             Button(L("Open…")) { importing = true }
+                .keyboardShortcut("o", modifiers: .command)
             Button(L("New")) { model.replace(.blank) }
+                .keyboardShortcut("n", modifiers: .command)
             Button(L("Export USDZ")) { model.exportUSDZ() }
                 .disabled((model.state?.cellCount ?? 0) == 0)
             if let url = model.exported {

@@ -581,6 +581,9 @@ Release build (the `store-<version>-visionos` ipa through TestFlight,
       development build of the same version).
 - [ ] The interface is shown in a second language (Settings, Apps, Froxel
       Space, Language) with no English left in it.
+- [ ] With a keyboard connected, Command-Z and Shift-Command-Z undo and redo
+      a stroke, Command-S saves, Command-O opens the file picker, and
+      Command-N asks before replacing unsaved work.
 - [ ] Screenshots for the listing are taken on the device (visionOS asks for
       3840x2160) from the same build.
 
