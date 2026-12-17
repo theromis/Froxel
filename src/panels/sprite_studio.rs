@@ -326,6 +326,18 @@ impl SpriteStudio {
                 {
                     self.export_dialog(session);
                 }
+                if ui
+                    .add_enabled(ready, egui::Button::new(tr!("Export animation…")))
+                    .on_hover_text(format!(
+                        "{} (MCP export_sprite_animation)",
+                        tr!("Save the player's row and direction as an animated GIF, \
+                             WebP, or PNG, or an MP4 video through ffmpeg")
+                    ))
+                    .on_disabled_hover_text(tr!("Wait for the sheet to finish"))
+                    .clicked()
+                {
+                    self.animation_dialog(session);
+                }
                 if let Some(job) = &self.job {
                     let done = job.done.load(Ordering::Relaxed);
                     ui.add(
@@ -651,6 +663,58 @@ impl SpriteStudio {
             Ok(message) => session.status = message,
             Err(e) => self.message = e,
         }
+    }
+
+    /// The row source the player shows, by name.
+    fn shown_source(&self) -> Option<String> {
+        let sheet = &self.built.as_ref()?.sheet;
+        let mut sources: Vec<&str> = Vec::new();
+        for frame in &sheet.frames {
+            if !sources.contains(&frame.source.as_str()) {
+                sources.push(&frame.source);
+            }
+        }
+        sources
+            .get(self.source.min(sources.len().saturating_sub(1)))
+            .map(|name| name.to_string())
+    }
+
+    fn animation_dialog(&mut self, session: &mut Session) {
+        let name = format!("{}-sprite.gif", session.active().name);
+        let Some(path) = crate::state::dialog::pick_save(
+            Some(tr!("Export sprite animation")),
+            "GIF, WebP, PNG, MP4",
+            &["gif", "webp", "png", "mp4", "webm"],
+            &name,
+        ) else {
+            return;
+        };
+        match self.export_animation_to(&path) {
+            Ok(message) => session.status = message,
+            Err(e) => self.message = e,
+        }
+    }
+
+    /// Write the player's row and direction as an animation; the format is
+    /// the path's extension.
+    pub(crate) fn export_animation_to(&self, path: &std::path::Path) -> Result<String, String> {
+        if self.busy() {
+            return Err("Wait for the sheet to finish.".into());
+        }
+        let built = self.built.as_ref().ok_or("No sheet yet.")?;
+        let source = self.shown_source().ok_or("No sheet yet.")?;
+        let direction = self.direction.min(built.sheet.directions - 1);
+        let animation = crate::sprite_anim::cut(&built.sheet, &source, direction, 1)?;
+        let backdrop = match self.settings.background {
+            [r, g, b, _] if !self.settings.transparent => [r, g, b],
+            _ => [22, 24, 28],
+        };
+        crate::sprite_anim::write(&animation, path, backdrop)?;
+        Ok(format!(
+            "Exported {} frames of {source} to {}.",
+            animation.frames.len(),
+            path.display()
+        ))
     }
 
     /// Write the shown sheet. Refused while a newer one builds.

@@ -146,3 +146,63 @@ pub(super) fn export(session: &mut Session, params: &Value) -> Result<Value, Str
         "pivot": sheet.pivot,
     }))
 }
+
+/// MCP `export_sprite_animation`: one row source in one direction of the
+/// sheet `export_sprites` would draw, as an animated GIF, WebP, or PNG, or a
+/// video through ffmpeg.
+pub(super) fn animate(session: &mut Session, params: &Value) -> Result<Value, String> {
+    let path = req_str(params, "path")?;
+    let format = crate::sprite_anim::Format::of(Path::new(&path))?;
+    let spec = spec(session, params)?;
+    let source = match opt_str(params, "source")? {
+        Some(source) => source,
+        None => spec
+            .rows
+            .iter()
+            .find_map(|row| match row {
+                Row::Clip { name, .. } => Some(name.clone()),
+                _ => None,
+            })
+            .or_else(|| {
+                spec.rows.first().map(|row| match row {
+                    Row::Current => "current".to_string(),
+                    Row::Rest => "rest".to_string(),
+                    Row::Pose(_) => "pose".to_string(),
+                    Row::Clip { name, .. } => name.clone(),
+                })
+            })
+            .ok_or("the sheet has no rows")?,
+    };
+    let direction = whole(
+        params,
+        "direction",
+        0,
+        0,
+        crate::sprites::MAX_DIRECTIONS - 1,
+    )?;
+    let scale = whole(params, "scale", 1, 1, crate::sprite_anim::MAX_SCALE)?;
+    let backdrop = match spec.background {
+        [r, g, b, a] if a > 0 => [r, g, b],
+        _ => [22, 24, 28],
+    };
+    let sheet = crate::sprites::build(session, &spec, &mut ())?;
+    let animation = crate::sprite_anim::cut(&sheet, &source, direction, scale)?;
+    crate::sprite_anim::write(&animation, Path::new(&path), backdrop)?;
+    let yaw = sheet
+        .frames
+        .iter()
+        .find(|frame| frame.direction == direction)
+        .map_or(0.0, |frame| frame.yaw);
+    Ok(json!({
+        "path": path,
+        "format": format.name(),
+        "source": source,
+        "direction": direction,
+        "yaw": yaw,
+        "frames": animation.frames.len(),
+        "width": animation.width,
+        "height": animation.height,
+        "durations": animation.delays_ms,
+        "pivot": [sheet.pivot[0] * scale as f32, sheet.pivot[1] * scale as f32],
+    }))
+}

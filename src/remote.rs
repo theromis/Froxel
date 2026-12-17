@@ -965,6 +965,7 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         }
         "mesh.export" => export_mesh(session, &params),
         "sprites.export" => sprites::export(session, &params),
+        "sprites.animate" => sprites::animate(session, &params),
         "mesh.export_batch" => export_batch(session, &params),
         "mesh.bake_scene" => bake_scene(&params),
         "mesh.export_variants" => crate::variants::export_variants(session, &params),

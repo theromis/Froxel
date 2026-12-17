@@ -222,12 +222,16 @@ layout, not a player controller or animated collisions.
     `retarget_clip`, the Clips section's Import clips… (`state/retarget.rs`).
     A walk made on an 8-cell biped keeps a 30-cell biped's feet on the
     ground (`tests/retarget.rs`).
-- [ ] Extend [Sprite Studio](sprites.md) with character export presets and
+- [x] Extend [Sprite Studio](sprites.md) with character export presets and
   animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
   Compare pivots, frame timing and direction order with an imported clip.
   - Character presets (2026-12-17): `rpg8`, `topdown4`, `isometric8`,
-    `side2`, the studio's Preset… and `export_sprites` `preset`. Open: the
-    animated previews and the comparison with an imported clip.
+    `side2`, the studio's Preset… and `export_sprites` `preset`.
+  - Animated previews (2026-12-17): GIF, WebP, APNG, MP4/WebM through
+    ffmpeg (`sprite_anim.rs`, MCP `export_sprite_animation`, the studio's
+    Export animation…). PNG and JSON output unchanged. A walk imported from
+    a smaller rig keeps one pivot, 100 ms frames, and the direction order
+    (`tests/sprite_anim.rs`).
 
 Acceptance exercise: animate a character once and use the same loop in a
 3D scene and a sprite sheet without hand-adjusting individual frames.

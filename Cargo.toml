@@ -17,6 +17,7 @@ bytemuck = { version = "1.7", features = ["derive"] }
 png = "0.18"
 zune-jpeg = "0.5"
 image-webp = "0.2"
+gif = "0.14"
 serde_json = "1"
 rhai = "1.27.0"
 # Open Image Denoise is loaded at run time (src/denoise.rs), not linked.

@@ -126,6 +126,9 @@ server is still running. A server started with `--watch` reloads by itself.
   `emptyFilledPercent`, and `dropped` in the reply, and look at `preview` with
   `overlay: "boxes"`. Call it last, once the cells are final.
 - **Sprites**: `export_sprites` writes a sheet PNG. Use the returned `metadata` path.
+  `preset` (`rpg8`, `topdown4`, `isometric8`, `side2`) sets a game's camera and
+  rows; `export_sprite_animation` writes one row and direction as a GIF, WebP,
+  APNG, or MP4 to look at the motion.
   `metadataFormat` selects `json` (default, `.sprites.json`) or `none`
   (PNG only, null metadata). Set
   `directions` (8) from `yaw` (−90, face-on) at `pitch` (30), `rows` of

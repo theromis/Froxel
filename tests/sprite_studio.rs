@@ -68,6 +68,7 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
     let shown = texts(&output);
     for label in [
         "Export PNG…",
+        "Export animation…",
         "Metadata",
         "JSON",
         "None",
@@ -97,6 +98,12 @@ fn the_studio_builds_a_sheet_fits_the_window_and_exports_it() {
     let message = studio.export_to(&png).unwrap();
     assert!(message.contains("8 frames"), "{message}");
     assert!(png.is_file() && dir.path().join("sheet.sprites.json").is_file());
+    // Export animation writes the player's row and direction; a pose row
+    // is one held frame.
+    let gif = dir.path().join("pose.gif");
+    let message = studio.export_animation_to(&gif).unwrap();
+    assert!(message.contains("1 frames of current"), "{message}");
+    assert!(std::fs::read(&gif).unwrap().starts_with(b"GIF89a"));
     // The document is untouched.
     assert!((doc.vox_bytes().unwrap(), doc.mesh_epoch) == before && !doc.can_undo());
     // Escape goes back to the editor.

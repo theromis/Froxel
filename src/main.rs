@@ -53,6 +53,7 @@ mod sandbox;
 mod script;
 mod sheet;
 mod silhouette;
+mod sprite_anim;
 mod sprites;
 mod state;
 mod still;

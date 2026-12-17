@@ -39,6 +39,10 @@
   `preset` set an RPG (8 directions), top-down (4), 2:1 isometric (8), or
   side view (2) camera, frame, and rate, with the rest pose and every clip
   as rows. The studio offers 2 directions.
+- Animated sprite previews: the Sprite Studio's Export animation… and MCP
+  `export_sprite_animation` write the player's row and direction as an
+  animated GIF, a lossless animated WebP or PNG, or an MP4 or WebM video
+  through ffmpeg, frame for frame the sheet's pixels at its durations.
 - Onion skinning: the Clips section's Onion skin outlines the parts and the
   skeleton at the clip's keys before (red) and after (green) the playhead,
   1 to 4 each way; MCP `set_view` `onionSkin`, `onionBefore`, `onionAfter`.

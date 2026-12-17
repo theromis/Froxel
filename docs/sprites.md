@@ -72,6 +72,34 @@ one of the presets above; arguments given beside it win. Its `rows` also take a 
 z, w]}}` as `preview` takes it, for a row in a pose the document does not
 hold; the offline library builder draws its catalogue sheets that way.
 
+## Animated previews
+
+**Export animation…** writes the row and direction the player shows as
+an animation, looping forever, at the sheet's frame durations: the frames
+are cut from the sheet itself, so the preview plays exactly what a game
+loading the PNG and JSON draws. The file name's extension picks the
+format:
+
+- `.gif`: an animated GIF. A pixel is opaque or clear (alpha at half or
+  more is opaque), and delays round to hundredths of a second.
+- `.webp`: an animated WebP, lossless, with alpha.
+- `.png`: an animated PNG (APNG), lossless, with alpha; viewers that do not
+  play APNG show the first frame.
+- `.mp4` or `.webm`: a video through `ffmpeg` on the PATH, laid over the
+  solid background (or a dark grey when it is transparent), its sides
+  rounded up to even. A video needs frames of one duration, as a clip row
+  has.
+
+A pose row is one frame held for half a second. MCP `export_sprite_animation`
+writes the same file from the `export_sprites` arguments plus `source` (a
+clip's name, `current`, `rest`, or `pose`; by default the first clip row),
+`direction` (the column, from 0), and `scale` (1 to 8, each pixel grown to a
+square with hard edges):
+
+```sh
+froxel run export_sprite_animation --input walker.vox --json '{"path":"walk.gif","preset":"rpg8","direction":2,"scale":2}'
+```
+
 The JSON follows Aseprite's array layout, which Godot and Unity sprite
 importers read:
 
