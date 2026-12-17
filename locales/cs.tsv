@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Jak daleko, v buňkách, paprsek ještě najde překážku.
 	How many colours the object keeps, plus accents.	Kolik barev si objekt ponechá, plus akcenty.
 	How many new colours, plus kept accents.	Kolik nových barev, plus zachované akcenty.
+	How many parents turn: 2 for a hip and knee	Kolik rodičů se otáčí: 2 pro kyčel a koleno
 	How many pieces fall.	Kolik kusů spadne.
 	How metallic the surface is	Jak kovový je povrch
 	How much a fully blocked texel darkens, 0..1.	Jak moc ztmavne zcela zakrytý texel, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Počátek x y z a velikost x y z buněk, které lze malovat. Prázdné jsou hranice objektu.
 	Orthographic	Ortografický
 	Out	Ven
+	Out of reach by {0} cells	Mimo dosah o {0} buněk
 	Out of the wood, toward the part that breaks off.	Ze dřeva, směrem k části, která se odlomí.
 	Outline	Obrys
 	Outline from selection	Obrys z výběru
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Bod: střed vršku výběru. Kvádr: kolizní kvádr přes výběr. Konektor: spojovací konec ve středu výběru.
 	Points	Body
 	Points placed: {0}	Umístěné body: {0}
+	Pole	Pól
 	Polygon	Mnohoúhelník
 	Polyline	Lomená čára
 	Polylines the ground is levelled along	Lomené čáry, podél kterých se země srovná
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Souřadnice roviny podél osy v lokálních buňkách, násobek 0.5; prázdné je střed hranic objektu.
 	The playhead; the viewport shows the clip's pose there	Ukazatel času; výřez ukazuje pózu klipu v tomto čase
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Bod kvádru sítě umístěný na Pozici: dolní roh, střed, nebo střed spodku.
+	The point the chain's middle joint bends toward	Bod, ke kterému se ohýbá prostřední kloub řetězu
 	The preview is still loading.	Náhled se stále načítá.
 	The preview pose as it is in the editor	Náhledová póza, jak je v editoru
 	The same seed gives the same voxels	Stejné semínko dává stejné voxely
@@ -1557,6 +1561,7 @@
 	Turn 90°	Otočit o 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Meze otočení kolem Z ve stupních; vybírá se každý násobek 90 uvnitř
 	Turn bricks toward the surface	Natáčet cihly k povrchu
+	Turn the parents of this bone so its joint reaches the target	Otočit rodiče této kosti, aby její kloub dosáhl cíle
 	Turns	Otáčky
 	Turns along the axis	Otáčky podél osy
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Pootočí vzor, ve stupních: pro kanelury podíl délky obrysu, pro klíny úhel. 0 umístí hřbet nebo žebro na 0.

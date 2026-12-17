@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Wie weit, in Zellen, ein Strahl noch einen Verdecker findet.
 	How many colours the object keeps, plus accents.	Wie viele Farben das Objekt behält, plus Akzente.
 	How many new colours, plus kept accents.	Wie viele neue Farben, plus erhaltene Akzente.
+	How many parents turn: 2 for a hip and knee	Wie viele Eltern sich drehen: 2 für Hüfte und Knie
 	How many pieces fall.	Wie viele Teile fallen.
 	How metallic the surface is	Wie metallisch die Oberfläche ist
 	How much a fully blocked texel darkens, 0..1.	Wie stark ein voll verdecktes Texel abdunkelt, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Ursprung x y z und Größe x y z der Zellen, die bemalt werden dürfen. Leer sind die Objektgrenzen.
 	Orthographic	Orthografisch
 	Out	Hinaus
+	Out of reach by {0} cells	Außer Reichweite um {0} Zellen
 	Out of the wood, toward the part that breaks off.	Aus dem Holz, zum Teil hin, der abbricht.
 	Outline	Kontur
 	Outline from selection	Umriss aus Auswahl
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: die obere Mitte der Auswahl. Box: eine Kollisionsbox über der Auswahl. Verbinder: ein Verbindungsende in der Auswahlmitte.
 	Points	Punkte
 	Points placed: {0}	Gesetzte Punkte: {0}
+	Pole	Pol
 	Polygon	Polygon
 	Polyline	Polylinie
 	Polylines the ground is levelled along	Polylinien, entlang derer der Boden geebnet wird
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Die Koordinate der Ebene entlang der Achse in lokalen Zellen, ein Vielfaches von 0.5; leer ist die Mitte der Objektgrenzen.
 	The playhead; the viewport shows the clip's pose there	Der Abspielkopf; das Ansichtsfenster zeigt dort die Pose des Clips
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Der Punkt der Mesh-Box, der bei Position liegt: die untere Ecke, die Mitte oder die Mitte der Unterseite.
+	The point the chain's middle joint bends toward	Der Punkt, zu dem sich das mittlere Gelenk der Kette beugt
 	The preview is still loading.	Die Vorschau lädt noch.
 	The preview pose as it is in the editor	Die Vorschaupose wie im Editor
 	The same seed gives the same voxels	Derselbe Seed gibt dieselben Voxel
@@ -1557,6 +1561,7 @@
 	Turn 90°	90° drehen
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Drehgrenzen um Z in Grad; jedes Vielfache von 90 darin wird gezogen
 	Turn bricks toward the surface	Ziegel zur Oberfläche drehen
+	Turn the parents of this bone so its joint reaches the target	Die Eltern dieses Knochens drehen, damit sein Gelenk das Ziel erreicht
 	Turns	Windungen
 	Turns along the axis	Windungen entlang der Achse
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Dreht das Muster, in Grad: für Kanneluren ein Anteil der Umrisslänge, für Segmente ein Winkel. 0 setzt einen Grat oder eine Rippe auf 0.

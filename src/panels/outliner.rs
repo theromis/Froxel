@@ -762,6 +762,7 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
                 session.status = err;
             }
         }
+        reach(ui, session, index);
     } else {
         ui.label(
             RichText::new(tr!("Select a bone to pose it."))
@@ -778,6 +779,71 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
             UiAction::ClearPose,
         );
     });
+}
+
+/// Reach: inverse kinematics for the selected bone (MCP `solve_ik`). The
+/// target starts at the bone's joint; Reach turns its parents so the joint
+/// gets there, bent toward the pole when one is on.
+fn reach(ui: &mut Ui, session: &mut Session, index: usize) {
+    if session.skeleton.parent_index(index).is_none() {
+        return;
+    }
+    if session.reach.bone != Some(index) {
+        let joint = crate::rig::posed_joints(&session.skeleton, &session.pose)
+            .ok()
+            .and_then(|joints| joints.get(index).map(|(point, _)| point.to_array()))
+            .unwrap_or(session.skeleton.bones[index].pivot);
+        session.reach.bone = Some(index);
+        session.reach.target = joint;
+        session.reach.pole = joint;
+    }
+    let mut panel = session.reach;
+    let point_fields = |ui: &mut Ui, point: &mut [f32; 3]| {
+        axis_row(ui, |ui| {
+            for value in point.iter_mut() {
+                axis_field(ui, egui::DragValue::new(value).speed(0.1).max_decimals(2));
+            }
+        });
+    };
+    inspector(ui, "reach-inspector", |ui| {
+        prop_label(ui, tr!("Target"));
+        point_fields(ui, &mut panel.target);
+        ui.end_row();
+        prop_label(ui, tr!("Chain"));
+        ui.add(egui::DragValue::new(&mut panel.chain).range(1..=crate::state::ik::MAX_CHAIN as u8))
+            .on_hover_text(tr!("How many parents turn: 2 for a hip and knee"));
+        ui.end_row();
+        ui.checkbox(&mut panel.use_pole, tr!("Pole"))
+            .on_hover_text(tr!("The point the chain's middle joint bends toward"));
+        if panel.use_pole {
+            point_fields(ui, &mut panel.pole);
+        }
+        ui.end_row();
+    });
+    session.reach = panel;
+    let response = ui.button(tr!("Reach")).on_hover_text(format!(
+        "{} (MCP solve_ik)",
+        tr!("Turn the parents of this bone so its joint reaches the target")
+    ));
+    if response.clicked() {
+        let name = session.skeleton.bones[index].name.clone();
+        let pole = panel.use_pole.then(|| glam::Vec3::from_array(panel.pole));
+        match session.solve_ik(
+            &name,
+            panel.chain as usize,
+            glam::Vec3::from_array(panel.target),
+            pole,
+        ) {
+            Ok(reach) if reach.distance >= crate::state::ik::REACHED => {
+                session.status = trf!(
+                    "Out of reach by {0} cells",
+                    format!("{:.2}", reach.distance)
+                );
+            }
+            Ok(_) => {}
+            Err(err) => session.status = err,
+        }
+    }
 }
 
 /// Animation clips: add, delete, and key the current pose at a time.

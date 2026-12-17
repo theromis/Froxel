@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Bir ışının hâlâ engel bulduğu mesafe, hücre cinsinden.
 	How many colours the object keeps, plus accents.	Nesnenin koruduğu renk sayısı, artı vurgular.
 	How many new colours, plus kept accents.	Yeni renk sayısı, artı korunan vurgular.
+	How many parents turn: 2 for a hip and knee	Kaç üst kemik döner: kalça ve diz için 2
 	How many pieces fall.	Kaç parçanın düştüğü.
 	How metallic the surface is	Yüzeyin ne kadar metalik olduğu
 	How much a fully blocked texel darkens, 0..1.	Tamamen kapalı bir tekselin ne kadar koyulaştığı, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Boyanabilecek hücrelerin x y z orijini ve x y z boyutu. Boş, nesnenin sınırlarıdır.
 	Orthographic	Ortografik
 	Out	Dışarı
+	Out of reach by {0} cells	{0} hücre ulaşılamıyor
 	Out of the wood, toward the part that breaks off.	Ahşabın dışına, kopan parçaya doğru.
 	Outline	Dış hat
 	Outline from selection	Seçimden dış hat
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Nokta: seçimin üst merkezi. Kutu: seçim üzerinde bir çarpışma kutusu. Bağlayıcı: seçimin merkezinde bir birleşme ucu.
 	Points	Noktalar
 	Points placed: {0}	{0} nokta yerleştirildi
+	Pole	Kutup
 	Polygon	Çokgen
 	Polyline	Çoklu çizgi
 	Polylines the ground is levelled along	Zeminin boyunca düzlendiği çoklu çizgiler
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Düzlemin eksen boyunca koordinatı, yerel hücrelerde, 0.5'in katı; boş, nesnenin sınırlarının ortasıdır.
 	The playhead; the viewport shows the clip's pose there	Oynatma imleci; görünüm klibin oradaki pozunu gösterir
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Mesh kutusunun Konum'a yerleştirilen noktası: alt köşe, merkez veya tabanın merkezi.
+	The point the chain's middle joint bends toward	Zincirin orta ekleminin büküldüğü nokta
 	The preview is still loading.	Önizleme hâlâ yükleniyor.
 	The preview pose as it is in the editor	Düzenleyicideki haliyle önizleme pozu
 	The same seed gives the same voxels	Aynı tohum aynı vokselleri verir
@@ -1557,6 +1561,7 @@
 	Turn 90°	90° döndür
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Z etrafında derece cinsinden dönüş sınırları; içindeki her 90 katı çekilebilir
 	Turn bricks toward the surface	Tuğlaları yüzeye doğru döndür
+	Turn the parents of this bone so its joint reaches the target	Bu kemiğin üst kemiklerini eklemi hedefe ulaşacak şekilde döndür
 	Turns	Dönüşler
 	Turns along the axis	Eksen boyunca dönüşler
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Deseni döndürür, derece cinsinden: yivler için dış hat uzunluğunun bir oranı, dilimler için bir açı. 0, 0'a bir sırt veya kaburga koyar.

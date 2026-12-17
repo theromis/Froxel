@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Până la ce distanță, în celule, o rază mai găsește un obstacol.
 	How many colours the object keeps, plus accents.	Câte culori păstrează obiectul, plus accentele.
 	How many new colours, plus kept accents.	Câte culori noi, plus accentele păstrate.
+	How many parents turn: 2 for a hip and knee	Câți părinți se rotesc: 2 pentru șold și genunchi
 	How many pieces fall.	Câte piese cad.
 	How metallic the surface is	Cât de metalică este suprafața
 	How much a fully blocked texel darkens, 0..1.	Cât de mult se întunecă un texel complet blocat, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Originea x y z și mărimea x y z a celulelor care pot fi pictate. Gol înseamnă limitele obiectului.
 	Orthographic	Ortografic
 	Out	Afară
+	Out of reach by {0} cells	În afara razei cu {0} celule
 	Out of the wood, toward the part that breaks off.	În afara lemnului, spre partea care se rupe.
 	Outline	Contur
 	Outline from selection	Contur din selecție
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punct: centrul de sus al selecției. Cutie: o cutie de coliziune peste selecție. Conector: un capăt de îmbinare în centrul selecției.
 	Points	Puncte
 	Points placed: {0}	Puncte plasate: {0}
+	Pole	Pol
 	Polygon	Poligon
 	Polyline	Linie frântă
 	Polylines the ground is levelled along	Polilinii de-a lungul cărora solul e nivelat
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Coordonata planului de-a lungul axei, în celule locale, un multiplu de 0.5; gol înseamnă mijlocul limitelor obiectului.
 	The playhead; the viewport shows the clip's pose there	Cursorul de timp; vizualizarea arată acolo poza clipului
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punctul cutiei mesh-ului plasat la Poziție: colțul de jos, centrul sau centrul bazei.
+	The point the chain's middle joint bends toward	Punctul spre care se îndoaie articulația din mijlocul lanțului
 	The preview is still loading.	Previzualizarea încă se încarcă.
 	The preview pose as it is in the editor	Poza de previzualizare așa cum este în editor
 	The same seed gives the same voxels	Aceeași sămânță dă aceiași voxeli
@@ -1557,6 +1561,7 @@
 	Turn 90°	Rotire 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Limitele rotirii în jurul lui Z în grade; se alege orice multiplu de 90 dinăuntru
 	Turn bricks toward the surface	Rotește cărămizile spre suprafață
+	Turn the parents of this bone so its joint reaches the target	Rotește părinții acestui os ca articulația lui să atingă ținta
 	Turns	Spire
 	Turns along the axis	Spire de-a lungul axei
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Rotește modelul, în grade: pentru caneluri o proporție din lungimea conturului, pentru felii un unghi. 0 pune o creastă sau o nervură la 0.

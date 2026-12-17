@@ -436,6 +436,7 @@ tracer. A file with no scene graph still loads its first model.
 | `move_clip_key` | `name`, `time`, `to`, optional `bone` | Move a clip's keys at `time` (every bone's, or `bone`'s) to `to`, as dragging a key mark on the Clips timeline does; refused where that bone already has a key at `to`. One undo step. Replies with `keys` moved |
 | `remove_clip_key` | `name`, `time`, optional `bone` | Remove a clip's keys at `time` (every bone's, or `bone`'s), as Delete key does; a bone left with no key leaves the clip. One undo step. Replies with `keys` removed |
 | `set_clip_interpolation` | `name`, `interpolation`, optional `bone` | How a clip's bones (or `bone`) move between keys: `linear` (default; rotations slerped, the rest straight), `step` (each key held until the next), or `smooth` (a curve through the keys, flat at the first and last). The preview, `pose_at_clip`, sprite sheets, and the glTF export (`LINEAR`, `STEP`, `CUBICSPLINE`) sample it alike. One undo step. `list_clips` shows each bone's |
+| `solve_ik` | `bone`, `target`, optional `chain` (default 2), `pole` | Inverse kinematics: turn the `chain` parents of `bone` in the preview pose so its joint reaches world point `target`, the middle joint bent toward `pole`. Out of reach stretches toward it. One undo step. Replies with `chain`, `end`, `distance`, `reached` |
 | `pose_at_clip` | `name`, optional `time`, `loop` | Pose the preview as clip `name` has it at `time` seconds (default 0), as the Clips timeline's playhead does: keys interpolated, held before the first and after the last; `loop` wraps the time into the clip's length. Selects the clip. One undo step. Replies with `name`, `time` shown, `length`, and `bones` posed |
 | `add_clip` | `name` | Empty named clip. One undo step. Saved in the `.vox` `MVAN` chunk |
 | `set_clip_keys` | `name`, `bone`, `keys` | Replace one bone's keys. Each key is `time`, optional `rotation`, `translation`, `scale`. One undo step |
@@ -2416,6 +2417,19 @@ track that has some repeats the bind offset. `list_clips` shows an omitted
 one as `null`. `scale` is local
 (default `[1, 1, 1]`). A rest key that should match the bind pose sets neither. `list_clips` returns the clips.
 `remove_clip` deletes one. Each of these is one undo step.
+`solve_ik` is inverse kinematics on the preview pose: it turns the `chain`
+parents of `bone` (2 by default: a knee and a hip above a foot, an elbow
+and a shoulder above a hand) so that bone's joint lands on the world point
+`target`. A chain of two is solved exactly (the law of cosines), a longer
+one by cyclic coordinate descent. `pole` is a world point the chain's
+middle joint bends toward, set in front of a knee or behind an elbow;
+without it the chain keeps the side it bends to. A target past the chain's
+length stretches the chain straight at it, and the reply's `distance` and
+`reached` (within 0.001 cells) say how near it got. Bones outside the
+chain keep their pose. It is one undo step, as `set_pose`; Key pose keys
+the result into the selected clip. In the window it is the Pose section's
+Reach: Target (starting at the selected bone's joint), Chain, and Pole.
+
 `pose_at_clip` poses the preview as a clip has it at a time, the pose the
 Clips timeline shows under its playhead: each bone's keys interpolated as
 `set_clip_interpolation` says (linear by default), the first key held before it and the last after it (translation
@@ -3630,6 +3644,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `add_bone`, `set_bone`, `remove_bone`, `bind_object`, `list_bones` | Bones tree, the Bone inspector, the Object inspector's Bone |
 | `place_joints`, `set_bone` `joint` | Bones tree: Place joints and its snap; the Bone inspector's Pivot at joint |
 | `set_pose`, `clear_pose` | Pose section |
+| `solve_ik` | Pose section: Reach, with Target, Chain, and Pole |
 | `pose_at_clip` | Clips section: the timeline's playhead (click or drag), Time, Play, Loop |
 | `move_clip_key`, `remove_clip_key` | Clips section: drag a key mark on the timeline; pick one and Delete key |
 | `set_clip_interpolation` | Clips section: the Linear, Step, Smooth choice on each bone row |

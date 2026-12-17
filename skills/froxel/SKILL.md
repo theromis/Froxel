@@ -495,6 +495,9 @@ straight and symmetrical; show poses with bones instead of sculpting them.
    coordinate stays the part's local cells. To keep a part's angle in the
    file and the glTF, give its bone a `rest` turn (`set_bone` `rest`, or
    `restFromPose: true` after `set_pose`); poses and clips turn on top of it.
+   To place a foot or hand at a point, `solve_ik` with the bone, a world
+   `target`, and a `pole` in front of the knee (behind the elbow) instead
+   of computing joint quaternions by hand.
 4. `add_clip`, then `set_clip_keys` per bone. Keys are local TRS in voxel
    space; `translation` is the full offset from the parent, not a delta.
    Times are increasing and start at 0 or later. Check a clip with

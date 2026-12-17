@@ -208,6 +208,11 @@ layout, not a player controller or animated collisions.
     `tests/timeline.rs` (17 in all).
 - [ ] Add inverse kinematics, reusable motions, retargeting and a walk-cycle
   generator. Check foot placement on two characters of different sizes.
+  - Inverse kinematics (2026-12-17): MCP and Rhai `solve_ik`, the Pose
+    section's Reach (`state/ik.rs`): a two-bone chain by the law of cosines,
+    longer ones by coordinate descent, a pole for the bend; tests in
+    `tests/ik.rs` at two leg sizes and the window's Reach button. Open: the
+    walk cycle, reusable motions, retargeting.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and
   animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
   Compare pivots, frame timing and direction order with an imported clip.

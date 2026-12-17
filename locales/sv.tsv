@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Hur långt, i celler, en stråle fortfarande hittar en skymmare.
 	How many colours the object keeps, plus accents.	Hur många färger objektet behåller, plus accenter.
 	How many new colours, plus kept accents.	Hur många nya färger, plus bevarade accenter.
+	How many parents turn: 2 for a hip and knee	Hur många föräldrar som vrids: 2 för höft och knä
 	How many pieces fall.	Hur många bitar som faller.
 	How metallic the surface is	Hur metallisk ytan är
 	How much a fully blocked texel darkens, 0..1.	Hur mycket en helt blockerad texel mörknar, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Origo x y z och storlek x y z för cellerna som får målas. Tomt är objektets gränser.
 	Orthographic	Ortografisk
 	Out	Ut
+	Out of reach by {0} cells	Utom räckhåll med {0} celler
 	Out of the wood, toward the part that breaks off.	Ut ur träet, mot delen som bryts av.
 	Outline	Kontur
 	Outline from selection	Kontur från markering
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: markeringens toppmitt. Låda: en kollisionslåda över markeringen. Kopplare: en anslutningsände i markeringens mitt.
 	Points	Punkter
 	Points placed: {0}	Placerade punkter: {0}
+	Pole	Pol
 	Polygon	Polygon
 	Polyline	Polylinje
 	Polylines the ground is levelled along	Polylinjer som marken jämnas längs
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Planets koordinat längs axeln i lokala celler, en multipel av 0.5; tomt är mitten av objektets gränser.
 	The playhead; the viewport shows the clip's pose there	Uppspelningshuvudet; vyn visar klippets pose där
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punkten i meshens låda som placeras vid Position: det låga hörnet, mitten eller bottens mitt.
+	The point the chain's middle joint bends toward	Punkten kedjans mittled böjer sig mot
 	The preview is still loading.	Förhandsvisningen laddas fortfarande.
 	The preview pose as it is in the editor	Förhandsposen som den är i redigeraren
 	The same seed gives the same voxels	Samma frö ger samma voxlar
@@ -1557,6 +1561,7 @@
 	Turn 90°	Vrid 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Vridgränser kring Z i grader; varje multipel av 90 inom dem dras
 	Turn bricks toward the surface	Vrid tegel mot ytan
+	Turn the parents of this bone so its joint reaches the target	Vrid benets föräldrar så att dess led når målet
 	Turns	Varv
 	Turns along the axis	Varv längs axeln
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Vrider mönstret, i grader: för räfflor en andel av konturens längd, för kilar en vinkel. 0 lägger en ås eller ett revben vid 0.

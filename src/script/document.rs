@@ -146,6 +146,8 @@ pub(super) const BINDINGS: &[Binding] = &[
         "pose_at_clip",
         &[Str("name"), Number("time")],
     ),
+    // solve_ik("foot", [3, 0, 1]) or with #{chain: 2, pole: [9, 0, 6]}.
+    Binding::new("solve_ik", "solve_ik", &[Str("bone"), List("target")]),
     Binding::new("add_clip", "add_clip", &[Str("name")]).without_options(),
     Binding::new(
         "set_clip_keys",

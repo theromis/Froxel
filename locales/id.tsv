@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Seberapa jauh, dalam sel, sinar masih menemukan penghalang.
 	How many colours the object keeps, plus accents.	Berapa banyak warna yang dipertahankan objek, ditambah aksen.
 	How many new colours, plus kept accents.	Berapa banyak warna baru, ditambah aksen yang dipertahankan.
+	How many parents turn: 2 for a hip and knee	Berapa induk yang berputar: 2 untuk pinggul dan lutut
 	How many pieces fall.	Berapa banyak potongan yang jatuh.
 	How metallic the surface is	Seberapa metalik permukaannya
 	How much a fully blocked texel darkens, 0..1.	Seberapa gelap texel yang terhalang penuh, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Titik asal x y z dan ukuran x y z sel yang boleh diwarnai. Kosong berarti batas objek.
 	Orthographic	Ortografis
 	Out	Keluar
+	Out of reach by {0} cells	Di luar jangkauan sejauh {0} sel
 	Out of the wood, toward the part that breaks off.	Keluar dari kayu, ke arah bagian yang patah.
 	Outline	Garis luar
 	Outline from selection	Garis luar dari seleksi
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Titik: pusat atas seleksi. Kotak: kotak kolisi di atas seleksi. Konektor: ujung sambungan di pusat seleksi.
 	Points	Titik
 	Points placed: {0}	{0} titik ditempatkan
+	Pole	Kutub
 	Polygon	Poligon
 	Polyline	Garis poli
 	Polylines the ground is levelled along	Polyline tempat tanah diratakan
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Koordinat bidang sepanjang sumbu dalam sel lokal, kelipatan 0.5; kosong berarti tengah batas objek.
 	The playhead; the viewport shows the clip's pose there	Penunjuk waktu; viewport menampilkan pose klip di sana
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Titik kotak mesh yang ditempatkan di Posisi: sudut bawah, pusat, atau pusat dasar.
+	The point the chain's middle joint bends toward	Titik tempat sendi tengah rantai menekuk
 	The preview is still loading.	Pratinjau masih dimuat.
 	The preview pose as it is in the editor	Pose pratinjau seperti di editor
 	The same seed gives the same voxels	Seed yang sama memberi voxel yang sama
@@ -1557,6 +1561,7 @@
 	Turn 90°	Putar 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Batas putaran di sekitar Z dalam derajat; setiap kelipatan 90 di dalamnya bisa terpilih
 	Turn bricks toward the surface	Putar bata ke arah permukaan
+	Turn the parents of this bone so its joint reaches the target	Putar induk tulang ini agar sendinya mencapai target
 	Turns	Putaran
 	Turns along the axis	Putaran sepanjang sumbu
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Memutar pola, dalam derajat: untuk alur porsi panjang garis luar, untuk gore sebuah sudut. 0 menaruh punggung atau rusuk di 0.

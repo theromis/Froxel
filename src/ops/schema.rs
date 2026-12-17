@@ -1275,6 +1275,12 @@ fn build() -> Vec<Value> {
             "time": with_default(num_prop("Seconds from the clip's start. Defaults to 0."), json!(0)),
             "loop": with_default(bool_prop("Wrap time into the clip's length, as Loop does, so a time past the end shows the start again; off holds the last pose. Defaults to false."), json!(false))
         }), &["name"]),
+        define("solve_ik", "Inverse kinematics: turn the bones above a joint in the preview pose so the joint reaches a world point, as the Pose section's Reach does. chain counts the parents that turn (2 for a hip and knee reaching with the foot, 2 for a shoulder and elbow with the hand). pole is a world point the chain's middle joint bends toward (in front of a knee, behind an elbow); without it the chain keeps the bend it has. A target out of reach stretches the chain toward it. Other bones keep their pose. One undo step, as set_pose; key it into a clip with the Clips section's Key pose. Replies with the chain, where the joint landed, its distance from the target, and whether it is within 0.001 cells.", json!({
+            "bone": str_prop("The bone whose joint reaches the target (a foot, a hand)."),
+            "target": vec3_prop("World point [x, y, z] the joint reaches."),
+            "chain": with_default(hard(int_prop("How many parents of bone turn, 1 to 8. Defaults to 2."), 1.0, 8.0), json!(2)),
+            "pole": vec3_prop("World point [x, y, z] the chain's middle joint bends toward.")
+        }), &["bone", "target"]),
         define("add_clip", "Add an empty named clip. Keys are local TRS in voxel space: translation is the full offset from the parent, not a delta. One undo step. Saved in the .vox MVAN chunk and written to glTF as an animation.", json!({
             "name": str_prop("Unique clip name")
         }), &["name"]),

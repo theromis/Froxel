@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Tia còn tìm thấy vật che khuất trong bao xa, tính bằng ô.
 	How many colours the object keeps, plus accents.	Số màu đối tượng giữ lại, cộng điểm nhấn.
 	How many new colours, plus kept accents.	Số màu mới, cộng điểm nhấn được giữ.
+	How many parents turn: 2 for a hip and knee	Số xương cha xoay: 2 cho hông và đầu gối
 	How many pieces fall.	Số mảnh rơi.
 	How metallic the surface is	Độ kim loại của bề mặt
 	How much a fully blocked texel darkens, 0..1.	Texel bị che hoàn toàn tối đi bao nhiêu, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Gốc x y z và kích thước x y z của các ô có thể tô. Để trống là giới hạn của đối tượng.
 	Orthographic	Trực giao
 	Out	Ra ngoài
+	Out of reach by {0} cells	Ngoài tầm với {0} ô
 	Out of the wood, toward the part that breaks off.	Ra khỏi gỗ, về phía phần bị gãy ra.
 	Outline	Viền
 	Outline from selection	Viền từ vùng chọn
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Điểm: tâm trên cùng của vùng chọn. Hộp: hộp va chạm trên vùng chọn. Đầu nối: đầu ghép nối tại tâm vùng chọn.
 	Points	Các điểm
 	Points placed: {0}	Đã đặt {0} điểm
+	Pole	Cực
 	Polygon	Đa giác
 	Polyline	Đường gấp khúc
 	Polylines the ground is levelled along	Các đường gấp khúc mà mặt đất được san phẳng theo
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Tọa độ mặt phẳng dọc trục theo ô cục bộ, bội số của 0.5; để trống là giữa giới hạn đối tượng.
 	The playhead; the viewport shows the clip's pose there	Đầu phát; khung nhìn hiển thị tư thế của clip tại đó
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Điểm của hộp lưới đặt tại Vị trí: góc thấp, tâm, hoặc tâm đáy.
+	The point the chain's middle joint bends toward	Điểm mà khớp giữa của chuỗi uốn về phía đó
 	The preview is still loading.	Xem trước vẫn đang tải.
 	The preview pose as it is in the editor	Tư thế xem trước như trong trình chỉnh sửa
 	The same seed gives the same voxels	Cùng seed cho cùng voxel
@@ -1557,6 +1561,7 @@
 	Turn 90°	Xoay 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Giới hạn xoay quanh Z theo độ; mọi bội số của 90 bên trong đều có thể được chọn
 	Turn bricks toward the surface	Xoay gạch hướng về bề mặt
+	Turn the parents of this bone so its joint reaches the target	Xoay các xương cha của xương này để khớp của nó chạm tới mục tiêu
 	Turns	Số vòng xoay
 	Turns along the axis	Số vòng xoay dọc trục
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Xoay họa tiết, tính bằng độ: với rãnh là tỉ lệ chiều dài đường viền, với múi là góc. 0 đặt gờ hoặc gân tại 0.

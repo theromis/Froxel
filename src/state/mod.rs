@@ -1108,6 +1108,7 @@ mod framing;
 mod geom;
 pub(crate) mod hierarchy;
 mod history;
+pub(crate) mod ik;
 mod import;
 mod joints;
 pub(crate) mod library;
@@ -1334,6 +1335,8 @@ pub struct Session {
     pub selected_key: Option<f32>,
     /// Onion skinning of the selected clip. Not part of undo.
     pub onion: timeline::Onion,
+    /// The Pose section's Reach (inverse kinematics). Not part of undo.
+    pub reach: ik::ReachPanel,
     /// Mirror copies the bound bone subtree too.
     pub mirror_bones: bool,
     /// Options for File > Export Mesh.

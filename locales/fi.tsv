@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Kuinka kaukaa soluina säde vielä löytää peittäjän.
 	How many colours the object keeps, plus accents.	Montako väriä objekti säilyttää korostusten lisäksi.
 	How many new colours, plus kept accents.	Montako uutta väriä säilytettyjen korostusten lisäksi.
+	How many parents turn: 2 for a hip and knee	Montako vanhempaa kääntyy: 2 lonkalle ja polvelle
 	How many pieces fall.	Montako kappaletta putoaa.
 	How metallic the surface is	Kuinka metallinen pinta on
 	How much a fully blocked texel darkens, 0..1.	Kuinka paljon täysin peitetty tekseli tummuu, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Maalattavien solujen origo x y z ja koko x y z. Tyhjä on objektin rajat.
 	Orthographic	Ortografinen
 	Out	Ulos
+	Out of reach by {0} cells	Ulottumattomissa {0} solun verran
 	Out of the wood, toward the part that breaks off.	Ulos puusta, kohti irtoavaa osaa.
 	Outline	Ääriviiva
 	Outline from selection	Ääriviiva valinnasta
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Piste: valinnan yläkeskikohta. Laatikko: törmäyslaatikko valinnan päälle. Liitin: liitospää valinnan keskelle.
 	Points	Pisteet
 	Points placed: {0}	Asetettuja pisteitä: {0}
+	Pole	Napa
 	Polygon	Monikulmio
 	Polyline	Murtoviiva
 	Polylines the ground is levelled along	Murtoviivat, joita pitkin maa tasoitetaan
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Tason koordinaatti akselia pitkin paikallisina soluina, 0.5:n monikerta; tyhjä on objektin rajojen keskikohta.
 	The playhead; the viewport shows the clip's pose there	Toistopää; näkymä näyttää leikkeen asennon siinä
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Verkon laatikon piste, joka sijoitetaan Sijaintiin: alakulma, keskipiste tai pohjan keskipiste.
+	The point the chain's middle joint bends toward	Piste, jota kohti ketjun keskimmäinen nivel taipuu
 	The preview is still loading.	Esikatselu latautuu vielä.
 	The preview pose as it is in the editor	Esikatseluasento sellaisena kuin se on editorissa
 	The same seed gives the same voxels	Sama siemen antaa samat vokselit
@@ -1557,6 +1561,7 @@
 	Turn 90°	Käännä 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Kiertorajat Z:n ympäri asteina; jokin 90:n monikerta niiden sisältä arvotaan
 	Turn bricks toward the surface	Käännä tiilet pintaa kohti
+	Turn the parents of this bone so its joint reaches the target	Käännä tämän luun vanhempia, jotta sen nivel yltää kohteeseen
 	Turns	Kierrokset
 	Turns along the axis	Kierrokset akselia pitkin
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Kääntää kuviota asteina: urille osuus ääriviivan pituudesta, kiiloille kulma. 0 asettaa harjanteen tai ripsen kohtaan 0.

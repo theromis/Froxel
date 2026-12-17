@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Колко далеч, в клетки, лъчът още намира препятствие.
 	How many colours the object keeps, plus accents.	Колко цвята запазва обектът, плюс акцентите.
 	How many new colours, plus kept accents.	Колко нови цвята, плюс запазените акценти.
+	How many parents turn: 2 for a hip and knee	Колко родители се завъртат: 2 за тазобедрена става и коляно
 	How many pieces fall.	Колко парчета падат.
 	How metallic the surface is	Колко метална е повърхността
 	How much a fully blocked texel darkens, 0..1.	Колко потъмнява напълно закрит тексел, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Начало x y z и размер x y z на клетките, които може да се боядисат. Празно е границите на обекта.
 	Orthographic	Ортографска
 	Out	Навън
+	Out of reach by {0} cells	Извън обхват с {0} клетки
 	Out of the wood, toward the part that breaks off.	Навън от дървото, към частта, която се отчупва.
 	Outline	Контур
 	Outline from selection	Контур от селекцията
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: горният център на селекцията. Кутия: кутия за колизия върху селекцията. Съединител: свързващ край в центъра на селекцията.
 	Points	Точки
 	Points placed: {0}	Поставени точки: {0}
+	Pole	Полюс
 	Polygon	Многоъгълник
 	Polyline	Начупена линия
 	Polylines the ground is levelled along	Начупени линии, по които земята се изравнява
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координатата на равнината по оста в локални клетки, кратна на 0.5; празно е средата на границите на обекта.
 	The playhead; the viewport shows the clip's pose there	Курсорът за време; визуализацията показва позата на клипа там
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точката от кутията на мрежата, поставена в Позиция: долният ъгъл, центърът или центърът на дъното.
+	The point the chain's middle joint bends toward	Точката, към която се огъва средната става на веригата
 	The preview is still loading.	Прегледът още се зарежда.
 	The preview pose as it is in the editor	Позата за преглед, както е в редактора
 	The same seed gives the same voxels	Едно и също семе дава едни и същи воксели
@@ -1557,6 +1561,7 @@
 	Turn 90°	Завърти на 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Граници на завъртане около Z в градуси; избира се всяко кратно на 90 вътре
 	Turn bricks toward the surface	Обръща тухлите към повърхността
+	Turn the parents of this bone so its joint reaches the target	Завърти родителите на тази кост, за да стигне ставата ѝ целта
 	Turns	Обороти
 	Turns along the axis	Обороти по оста
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Завърта шарката, в градуси: за канелюри — дял от дължината на контура, за сегменти — ъгъл. 0 поставя ръб или ребро при 0.

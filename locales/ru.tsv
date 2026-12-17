@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Как далеко, в ячейках, луч ещё находит заслоняющее.
 	How many colours the object keeps, plus accents.	Сколько цветов сохраняет объект, плюс акценты.
 	How many new colours, plus kept accents.	Сколько новых цветов, плюс сохранённые акценты.
+	How many parents turn: 2 for a hip and knee	Сколько родителей поворачивается: 2 для бедра и колена
 	How many pieces fall.	Сколько кусков падает.
 	How metallic the surface is	Насколько металлическая поверхность
 	How much a fully blocked texel darkens, 0..1.	Насколько темнеет полностью закрытый тексель, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Начало x y z и размер x y z ячеек, которые можно красить. Пусто — границы объекта.
 	Orthographic	Ортографическая
 	Out	Наружу
+	Out of reach by {0} cells	Не достаёт на {0} клеток
 	Out of the wood, toward the part that breaks off.	Из древесины, к отламывающейся части.
 	Outline	Контур
 	Outline from selection	Контур из выделения
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхний центр выделения. Коробка: коробка коллизии по выделению. Соединитель: стыкующий конец в центре выделения.
 	Points	Точки
 	Points placed: {0}	Поставлено точек: {0}
+	Pole	Полюс
 	Polygon	Многоугольник
 	Polyline	Ломаная
 	Polylines the ground is levelled along	Ломаные, вдоль которых выравнивается земля
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координата плоскости по оси в локальных ячейках, кратно 0.5; пусто — середина границ объекта.
 	The playhead; the viewport shows the clip's pose there	Указатель времени; вьюпорт показывает позу клипа в этот момент
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точка коробки меша, ставящаяся в Позицию: нижний угол, центр или центр низа.
+	The point the chain's middle joint bends toward	Точка, к которой сгибается средний сустав цепочки
 	The preview is still loading.	Предпросмотр ещё загружается.
 	The preview pose as it is in the editor	Поза предпросмотра, как в редакторе
 	The same seed gives the same voxels	Тот же сид даёт те же воксели
@@ -1557,6 +1561,7 @@
 	Turn 90°	Повернуть на 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Границы поворота вокруг Z в градусах; выбирается любое кратное 90 внутри
 	Turn bricks toward the surface	Поворачивать кирпичи к поверхности
+	Turn the parents of this bone so its joint reaches the target	Повернуть родителей этой кости, чтобы её сустав достал до цели
 	Turns	Витки
 	Turns along the axis	Витков вдоль оси
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Поворачивает узор, в градусах: для каннелюр — доля длины контура, для клиньев — угол. 0 ставит ребро в 0.

@@ -716,6 +716,24 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                 "bones": session.pose.len(),
             }))
         }
+        "pose.ik" => {
+            let bone = req_str(&params, "bone")?;
+            let target = glam::Vec3::from_array(req_vec3(&params, "target")?);
+            let pole = opt_vec3(&params, "pole")?.map(glam::Vec3::from_array);
+            let chain = opt_f64(&params, "chain")?.unwrap_or(2.0) as usize;
+            let reach = session.solve_ik(&bone, chain, target, pole)?;
+            let names: Vec<String> = crate::state::ik::chain_of(&session.skeleton, &bone, chain)?
+                .into_iter()
+                .map(|index| session.skeleton.bones[index].name.clone())
+                .collect();
+            Ok(json!({
+                "bone": bone,
+                "chain": names,
+                "end": reach.end.to_array(),
+                "distance": reach.distance,
+                "reached": reach.distance < crate::state::ik::REACHED,
+            }))
+        }
         "pose.clear" => {
             session.clear_pose();
             Ok(json!({"bones": 0}))

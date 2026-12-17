@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Як далеко, у комірках, промінь ще знаходить затуляння.
 	How many colours the object keeps, plus accents.	Скільки кольорів зберігає об'єкт, плюс акценти.
 	How many new colours, plus kept accents.	Скільки нових кольорів, плюс збережені акценти.
+	How many parents turn: 2 for a hip and knee	Скільки батьків повертається: 2 для стегна й коліна
 	How many pieces fall.	Скільки шматків падає.
 	How metallic the surface is	Наскільки металева поверхня
 	How much a fully blocked texel darkens, 0..1.	Наскільки темніє повністю закритий тексель, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Початок x y z і розмір x y z комірок, які можна фарбувати. Порожньо — межі об'єкта.
 	Orthographic	Ортографічна
 	Out	Назовні
+	Out of reach by {0} cells	Не дістає на {0} клітинок
 	Out of the wood, toward the part that breaks off.	З деревини, до частини, що відламується.
 	Outline	Контур
 	Outline from selection	Контур з виділення
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхній центр виділення. Коробка: коробка колізії за виділенням. З'єднувач: стикувальний кінець у центрі виділення.
 	Points	Точки
 	Points placed: {0}	Поставлено точок: {0}
+	Pole	Полюс
 	Polygon	Багатокутник
 	Polyline	Ламана
 	Polylines the ground is levelled along	Ламані, уздовж яких вирівнюється земля
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Координата площини по осі в локальних комірках, кратно 0.5; порожньо — середина меж об'єкта.
 	The playhead; the viewport shows the clip's pose there	Вказівник часу; в'юпорт показує позу кліпу в цей момент
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Точка коробки меша, що ставиться в Позицію: нижній кут, центр або центр низу.
+	The point the chain's middle joint bends toward	Точка, до якої згинається середній суглоб ланцюжка
 	The preview is still loading.	Перегляд ще завантажується.
 	The preview pose as it is in the editor	Поза перегляду, як у редакторі
 	The same seed gives the same voxels	Той самий сід дає ті самі вокселі
@@ -1557,6 +1561,7 @@
 	Turn 90°	Повернути на 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Межі повороту навколо Z у градусах; обирається будь-яке кратне 90 всередині
 	Turn bricks toward the surface	Повертати цеглини до поверхні
+	Turn the parents of this bone so its joint reaches the target	Повернути батьків цієї кістки, щоб її суглоб дістав до цілі
 	Turns	Витки
 	Turns along the axis	Витків уздовж осі
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Повертає візерунок, у градусах: для канелюр — частка довжини контуру, для клинів — кут. 0 ставить ребро в 0.

@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Distance, en cellules, jusqu'à laquelle un rayon trouve encore un occultant.
 	How many colours the object keeps, plus accents.	Nombre de couleurs que garde l'objet, plus les accents.
 	How many new colours, plus kept accents.	Nombre de nouvelles couleurs, plus les accents conservés.
+	How many parents turn: 2 for a hip and knee	Combien de parents tournent : 2 pour une hanche et un genou
 	How many pieces fall.	Nombre de pièces qui tombent.
 	How metallic the surface is	Degré de métal de la surface
 	How much a fully blocked texel darkens, 0..1.	Assombrissement d'un texel entièrement bloqué, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Origine x y z et taille x y z des cellules pouvant être peintes. Vide = les limites de l'objet.
 	Orthographic	Orthographique
 	Out	Dehors
+	Out of reach by {0} cells	Hors de portée de {0} cellules
 	Out of the wood, toward the part that breaks off.	Hors du bois, vers la partie qui se détache.
 	Outline	Contour
 	Outline from selection	Contour depuis la sélection
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Point : le centre du haut de la sélection. Boîte : une boîte de collision sur la sélection. Connecteur : une extrémité de jonction au centre de la sélection.
 	Points	Points
 	Points placed: {0}	Points placés : {0}
+	Pole	Pôle
 	Polygon	Polygone
 	Polyline	Polyligne
 	Polylines the ground is levelled along	Polylignes le long desquelles le sol est nivelé
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	La coordonnée du plan le long de l'axe en cellules locales, multiple de 0.5 ; vide = le milieu des limites de l'objet.
 	The playhead; the viewport shows the clip's pose there	La tête de lecture ; la vue montre la pose du clip à cet instant
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Le point de la boîte du maillage placé à Position : le coin bas, le centre ou le centre du dessous.
+	The point the chain's middle joint bends toward	Le point vers lequel se plie l'articulation centrale de la chaîne
 	The preview is still loading.	L'aperçu est encore en chargement.
 	The preview pose as it is in the editor	La pose d'aperçu telle qu'elle est dans l'éditeur
 	The same seed gives the same voxels	La même graine donne les mêmes voxels
@@ -1557,6 +1561,7 @@
 	Turn 90°	Pivoter de 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Bornes de rotation autour de Z en degrés ; chaque multiple de 90 compris est tiré
 	Turn bricks toward the surface	Orienter les briques vers la surface
+	Turn the parents of this bone so its joint reaches the target	Tourner les parents de cet os pour que son articulation atteigne la cible
 	Turns	Tours
 	Turns along the axis	Tours le long de l'axe
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Fait tourner le motif, en degrés : pour les cannelures une part de la longueur du contour, pour les fuseaux un angle. 0 place une arête ou une nervure à 0.

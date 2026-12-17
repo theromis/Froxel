@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Jak daleko, w komórkach, promień nadal znajduje przesłonę.
 	How many colours the object keeps, plus accents.	Ile kolorów zachowuje obiekt, plus akcenty.
 	How many new colours, plus kept accents.	Ile nowych kolorów, plus zachowane akcenty.
+	How many parents turn: 2 for a hip and knee	Ile rodziców się obraca: 2 dla biodra i kolana
 	How many pieces fall.	Ile elementów spada.
 	How metallic the surface is	Jak metaliczna jest powierzchnia
 	How much a fully blocked texel darkens, 0..1.	Jak bardzo ciemnieje całkowicie zasłonięty teksel, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Początek x y z i rozmiar x y z komórek, które mogą być malowane. Puste to granice obiektu.
 	Orthographic	Ortograficzny
 	Out	Na zewnątrz
+	Out of reach by {0} cells	Poza zasięgiem o {0} komórek
 	Out of the wood, toward the part that breaks off.	Z drewna, w stronę części, która się odłamuje.
 	Outline	Kontur
 	Outline from selection	Kontur z zaznaczenia
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: środek góry zaznaczenia. Pudełko: pudełko kolizji na zaznaczeniu. Łącznik: koniec łączący w środku zaznaczenia.
 	Points	Punkty
 	Points placed: {0}	Umieszczone punkty: {0}
+	Pole	Biegun
 	Polygon	Wielokąt
 	Polyline	Łamana
 	Polylines the ground is levelled along	Łamane, wzdłuż których grunt jest wyrównany
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Współrzędna płaszczyzny wzdłuż osi w komórkach lokalnych, wielokrotność 0.5; puste to środek granic obiektu.
 	The playhead; the viewport shows the clip's pose there	Znacznik czasu; widok pokazuje w tym miejscu pozę klipu
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punkt pudełka siatki umieszczany w Pozycji: dolny narożnik, środek lub środek spodu.
+	The point the chain's middle joint bends toward	Punkt, ku któremu zgina się środkowy staw łańcucha
 	The preview is still loading.	Podgląd nadal się wczytuje.
 	The preview pose as it is in the editor	Poza podglądu taka jak w edytorze
 	The same seed gives the same voxels	To samo ziarno daje te same woksele
@@ -1557,6 +1561,7 @@
 	Turn 90°	Obróć o 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Granice obrotu wokół Z w stopniach; losowana jest każda wielokrotność 90 w środku
 	Turn bricks toward the surface	Obracaj cegły ku powierzchni
+	Turn the parents of this bone so its joint reaches the target	Obróć rodziców tej kości, aby jej staw sięgnął celu
 	Turns	Obroty
 	Turns along the axis	Obroty wzdłuż osi
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Obraca wzór, w stopniach: dla żłobków udział długości konturu, dla klińców kąt. 0 umieszcza grzbiet lub żebro w 0.

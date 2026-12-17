@@ -645,3 +645,23 @@ fn a_key_mark_on_the_timeline_is_picked_dragged_and_deleted() {
         session.status
     );
 }
+
+#[test]
+fn the_reach_button_puts_the_selected_foot_on_its_target() {
+    let mut session = crate::state::ik::tests::leg("", 10.0, 0.0);
+    session.selected_bone = session.skeleton.index_of("foot");
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    // A newly selected bone starts with its target at its own joint.
+    assert_eq!(session.reach.bone, session.skeleton.index_of("foot"));
+    assert_eq!(session.reach.target, [0.0, 0.0, 0.0]);
+    session.reach.target = [3.0, 0.0, 2.0];
+    session.reach.use_pole = true;
+    session.reach.pole = [10.0, 0.0, 5.0];
+    let steps = session.undo_mark();
+    click_button(&ctx, &mut session, "Reach");
+    let foot = session.skeleton.index_of("foot").unwrap();
+    let joints = crate::rig::posed_joints(&session.skeleton, &session.pose).unwrap();
+    assert!((joints[foot].0 - glam::Vec3::new(3.0, 0.0, 2.0)).length() < 1e-3);
+    assert_eq!(session.undo_mark(), steps + 1);
+}

@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Hoe ver, in cellen, een straal nog een occluder vindt.
 	How many colours the object keeps, plus accents.	Hoeveel kleuren het object houdt, plus accenten.
 	How many new colours, plus kept accents.	Hoeveel nieuwe kleuren, plus behouden accenten.
+	How many parents turn: 2 for a hip and knee	Hoeveel ouders draaien: 2 voor heup en knie
 	How many pieces fall.	Hoeveel stukken vallen.
 	How metallic the surface is	Hoe metallisch het oppervlak is
 	How much a fully blocked texel darkens, 0..1.	Hoeveel een volledig geblokte texel donkerder wordt, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Oorsprong x y z en grootte x y z van de cellen die geschilderd mogen worden. Leeg zijn de grenzen van het object.
 	Orthographic	Orthografisch
 	Out	Naar buiten
+	Out of reach by {0} cells	Buiten bereik met {0} cellen
 	Out of the wood, toward the part that breaks off.	Uit het hout, naar het deel dat afbreekt.
 	Outline	Contour
 	Outline from selection	Omtrek uit selectie
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punt: het bovenmidden van de selectie. Box: een botsingsbox over de selectie. Connector: een verbindingseinde in het midden van de selectie.
 	Points	Punten
 	Points placed: {0}	Geplaatste punten: {0}
+	Pole	Pool
 	Polygon	Polygoon
 	Polyline	Polylijn
 	Polylines the ground is levelled along	Polylijnen waarlangs de grond geëffend wordt
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	De coördinaat van het vlak langs de as in lokale cellen, een veelvoud van 0.5; leeg is het midden van de objectgrenzen.
 	The playhead; the viewport shows the clip's pose there	De afspeelkop; de weergave toont daar de pose van de clip
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Het punt van de meshbox dat op Positie komt: de lage hoek, het midden of het midden van de onderkant.
+	The point the chain's middle joint bends toward	Het punt waar het middelste gewricht van de keten naartoe buigt
 	The preview is still loading.	Het voorbeeld laadt nog.
 	The preview pose as it is in the editor	De voorbeeldpose zoals in de editor
 	The same seed gives the same voxels	Dezelfde seed geeft dezelfde voxels
@@ -1557,6 +1561,7 @@
 	Turn 90°	90° draaien
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Draaigrenzen om Z in graden; elk veelvoud van 90 daarbinnen wordt getrokken
 	Turn bricks toward the surface	Stenen naar het oppervlak draaien
+	Turn the parents of this bone so its joint reaches the target	Draai de ouders van dit bot zodat zijn gewricht het doel bereikt
 	Turns	Windingen
 	Turns along the axis	Windingen langs de as
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Draait het patroon, in graden: voor cannelures een aandeel van de omtreklengte, voor segmenten een hoek. 0 zet een rug of rib op 0.

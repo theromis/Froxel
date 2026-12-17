@@ -627,6 +627,7 @@
 	How far, in cells, a ray still finds an occluder.	Hvor langt, i celler, en stråle fortsatt finner en okkluder.
 	How many colours the object keeps, plus accents.	Hvor mange farger objektet beholder, pluss aksenter.
 	How many new colours, plus kept accents.	Hvor mange nye farger, pluss beholdte aksenter.
+	How many parents turn: 2 for a hip and knee	Hvor mange foreldre som dreier: 2 for hofte og kne
 	How many pieces fall.	Hvor mange biter som faller.
 	How metallic the surface is	Hvor metallisk overflaten er
 	How much a fully blocked texel darkens, 0..1.	Hvor mye en helt blokkert teksel mørkner, 0..1.
@@ -978,6 +979,7 @@
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Origo x y z og størrelse x y z av cellene som kan males. Tom er objektets grenser.
 	Orthographic	Ortografisk
 	Out	Ut
+	Out of reach by {0} cells	Utenfor rekkevidde med {0} celler
 	Out of the wood, toward the part that breaks off.	Ut av treverket, mot delen som brekker av.
 	Outline	Omriss
 	Outline from selection	Omriss fra utvalg
@@ -1079,6 +1081,7 @@
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: toppsenteret av utvalget. Boks: en kollisjonsboks over utvalget. Kobling: en tilkoblingsende ved utvalgets sentrum.
 	Points	Punkter
 	Points placed: {0}	Plasserte punkter: {0}
+	Pole	Pol
 	Polygon	Polygon
 	Polyline	Polylinje
 	Polylines the ground is levelled along	Polylinjer grunnen jevnes langs
@@ -1474,6 +1477,7 @@
 	The plane's coordinate along the axis in local cells, a multiple of 0.5; empty is the middle of the object's bounds.	Planets koordinat langs aksen i lokale celler, et multiplum av 0.5; tom er midten av objektets grenser.
 	The playhead; the viewport shows the clip's pose there	Avspillingshodet; visningen viser klippets positur der
 	The point of the mesh's box placed at Position: the low corner, the centre, or the centre of the bottom.	Punktet i meshets boks som plasseres ved Posisjon: det lave hjørnet, sentrum eller sentrum av bunnen.
+	The point the chain's middle joint bends toward	Punktet kjedens midtre ledd bøyer seg mot
 	The preview is still loading.	Forhåndsvisningen lastes fortsatt.
 	The preview pose as it is in the editor	Forhåndsvisningsposituren slik den er i editoren
 	The same seed gives the same voxels	Samme frø gir samme voksler
@@ -1557,6 +1561,7 @@
 	Turn 90°	Vend 90°
 	Turn bounds about Z in degrees; every multiple of 90 inside is drawn	Dreiegrenser om Z i grader; hvert multiplum av 90 innenfor trekkes
 	Turn bricks toward the surface	Vend mursteiner mot overflaten
+	Turn the parents of this bone so its joint reaches the target	Drei foreldrene til denne knokkelen så leddet når målet
 	Turns	Omdreininger
 	Turns along the axis	Omdreininger langs aksen
 	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Dreier mønsteret, i grader: for riller en andel av omrissets lengde, for kiler en vinkel. 0 setter en rygg eller ribbe ved 0.
