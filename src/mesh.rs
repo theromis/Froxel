@@ -469,6 +469,7 @@ fn push_ribbon(mesh: &mut Mesh, a: [f32; 3], b: [f32; 3], along_y: bool, rgb: [u
 /// layer past its faces included (`gpu::chunk_hash`), so a neighbour's
 /// edit that hides or shows one of its faces changes its own hash and no
 /// chunk is rebuilt for being next to one.
+#[cfg(any(test, feature = "tabletop"))]
 pub fn dirty_chunks(
     previous: &HashMap<(i32, i32, i32), u64>,
     next: &HashMap<(i32, i32, i32), u64>,

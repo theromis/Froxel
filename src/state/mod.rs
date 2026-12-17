@@ -1534,7 +1534,7 @@ mod tests;
 
 #[cfg(test)]
 #[path = "../../tests/scene_benchmark.rs"]
-mod scene_benchmark;
+pub(crate) mod scene_benchmark;
 
 #[cfg(test)]
 #[path = "../../tests/stateful.rs"]

@@ -349,9 +349,28 @@ shape once and moves copies (`ShapedMeshes`). Forest sync 78 → 3.9 ms, the
 level's full mesh 94 → 21 ms, the 512 objects' 38 → 15 ms
 (`copies_in_different_places_share_chunk_shapes`).
 
-Still open before levels of detail: the window's GPU upload and draw of a
-large scene (one buffer per chunk per copy), the tracer, and the silhouette,
-triangles, and memory per level the plan asks to compare.
+## Viewport instancing and Godot (2026-12-17)
+
+The viewport retains vertex and index buffers by chunk and shape across
+syncs. Translations use one packed instance buffer. A skinned pose keeps
+its baked transform in the key. The CPU benchmark still measures the
+earlier per-object algorithm. Use `viewport_instances_on_device` for the
+actual renderer (see [progress](../progress.md)).
+
+| Scene | Visible chunk instances | Indexed draws | Cold sync |
+| --- | ---: | ---: | ---: |
+| 1,024 copies of a three-chunk object | 3,072 | 3 | 1.40 ms |
+| Island with 1,000 trees | 4,075 | 79 | 21.39 ms |
+
+The old path submitted one draw per visible chunk. The island took
+0.85 ms to sync again without edits. These are single host-side sync
+measurements in the optimized test profile, excluding GPU execution,
+strands, grid and overlays. They do not measure FPS. The device test
+also reads pixels from two separately placed copies and checks hiding,
+moving, editing and removing copies.
+
+Godot 4.8 passed the saved linked corridor test with triangle collisions
+([acceptance check](../development-plan.md)). No manual offsets were needed.
 
 ## Remaining work and next steps
 
@@ -359,14 +378,7 @@ triangles, and memory per level the plan asks to compare.
    Terrain section by hand.
 2. The object brush and the scatter following a terrain's surface instead
    of a plane.
-3. Scene performance: GPU upload and draw for 1000+ objects (instanced
-   chunk buffers per template pose), then levels of detail compared by
+3. Scene performance: tracer profiling and levels of detail compared by
    silhouette, triangles, and memory.
-4. Library: more buildings and props, documentation preview images, and the
-   acceptance exercise (a small playable location baked into Godot).
-5. `cargo clippy --all-targets` ran on 2026-12-16 after milestone 5: no
-   findings in the scene code (two test loops in `tests/hierarchy.rs` were
-   fixed); it stops on the tabletop track's `not_unsafe_ptr_arg_deref`
-   errors in `src/tabletop/ffi.rs` and warns on three complex types in
-   `src/tabletop`, left for that track.
-6. Check the Linked instance and Hierarchy sections by hand in the window.
+4. Library: more buildings and props and documentation preview images.
+5. Check the Linked instance and Hierarchy sections by hand in the window.

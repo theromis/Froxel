@@ -66,9 +66,8 @@ impl ChunkBenchmark {
     }
 }
 
-/// The viewport's chunk sync without a GPU: the same index and the same
-/// kept chunks (`KeptChunks`), holding quad counts for meshes, so the
-/// benchmark rebuilds exactly the chunks the viewport does.
+/// Per-object CPU baseline using the viewport index and quad counts.
+/// The device test below measures the instanced path separately.
 #[derive(Default)]
 pub(crate) struct SceneChunks {
     index: ChunkIndex,
@@ -402,4 +401,145 @@ fn copies_in_different_places_share_chunk_shapes() {
     mesh::translate_mesh(&mut direct, session.objects[second].translation);
     let positions = |m: &Mesh| m.verts.iter().map(|v| v.pos).collect::<Vec<_>>();
     assert_eq!(positions(placed.last().unwrap()), positions(&direct));
+}
+
+#[test]
+fn motion_follows_the_cell_even_when_colours_match() {
+    let mut s = session();
+    s.palette[2] = s.palette[1];
+    s.materials[1].motion = crate::state::Motion::Sway;
+    s.materials[1].motion_amount = 1.0;
+    s.objects[0].cells.insert((0, 1, 0), 2);
+    let before = chunk_hashes(&s, 0).1;
+    s.objects[0].cells.insert((0, 0, 0), 2);
+    s.objects[0].cells.insert((0, 1, 0), 1);
+    assert_ne!(before, chunk_hashes(&s, 0).1);
+}
+
+#[test]
+#[ignore = "requires a GPU adapter"]
+fn viewport_instances_on_device() {
+    use crate::trace_gpu::block_on;
+    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+    let adapter = block_on(instance.request_adapter(&Default::default())).unwrap();
+    let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
+    let mut gpu = SceneGpu::new(&device);
+    gpu.resize(&device, 256, 256);
+    // Read the image back: two cubes must land in different columns,
+    // leaving the centre empty even though their geometry is shared.
+    let mut cubes = session();
+    cubes.objects[0].cells = HashMap::from([((0, 0, 0), 1u8)]).into();
+    let mut right = cubes.objects[0].clone();
+    right.translation = (4, 0, 0);
+    cubes.objects.push(right);
+    let view = Mat4::orthographic_rh(-1.5, 6.5, -3., 5., -10., 10.);
+    let uniforms = Uniforms {
+        view_proj: view.to_cols_array_2d(),
+        sun: [0., 0., 1., 1.],
+        anim: [0.; 4],
+    };
+    queue.write_buffer(&gpu.uniforms, 0, bytemuck::bytes_of(&uniforms));
+    gpu.sync_chunks(&device, &cubes);
+    let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+        label: None,
+        size: 256 * 256 * 4,
+        mapped_at_creation: false,
+        usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+    });
+    let mut encoder = device.create_command_encoder(&Default::default());
+    gpu.encode(&mut encoder);
+    encoder.copy_texture_to_buffer(
+        gpu.color.as_image_copy(),
+        wgpu::TexelCopyBufferInfo {
+            buffer: &buffer,
+            layout: wgpu::TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(1024),
+                rows_per_image: Some(256),
+            },
+        },
+        gpu.color.size(),
+    );
+    queue.submit([encoder.finish()]);
+    buffer
+        .slice(..)
+        .map_async(wgpu::MapMode::Read, |result| result.unwrap());
+    device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+    let pixels = buffer.slice(..).get_mapped_range().unwrap();
+    let mut columns = [0; 3];
+    for (i, pixel) in pixels.chunks_exact(4).enumerate() {
+        if pixel != &pixels[..4] {
+            columns[(i % 256) * 3 / 256] += 1;
+        }
+    }
+    assert_eq!(columns, [1024, 0, 1024]);
+    drop(pixels);
+    buffer.unmap();
+
+    let mut s = session();
+    for x in 1..1024 {
+        let mut copy = s.objects[0].clone();
+        copy.translation = (x, 0, 0);
+        s.objects.push(copy);
+    }
+    let start = std::time::Instant::now();
+    gpu.sync_chunks(&device, &s);
+    eprintln!(
+        "1024 objects, 3072 visible chunks, {} batches, sync {:?}",
+        gpu.chunks.len(),
+        start.elapsed()
+    );
+    assert_eq!(gpu.chunks.len(), 3);
+    for batch in gpu.chunks.values() {
+        assert_eq!(batch.instances.len(), 1024);
+        assert_eq!(batch.offsets[1023], [1023., 0., 0.]);
+    }
+    let mut encoder = device.create_command_encoder(&Default::default());
+    gpu.encode(&mut encoder);
+    queue.submit([encoder.finish()]);
+    device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
+    s.objects[0].hidden = true;
+    s.objects[1].translation = (-1, 2, 3);
+    s.objects[2].cells.insert((1, 0, 0), 1);
+    gpu.sync_chunks(&device, &s);
+    assert_eq!(gpu.chunks.len(), 4);
+    assert_eq!(
+        gpu.chunks
+            .values()
+            .map(|b| b.instances.len())
+            .sum::<usize>(),
+        3069
+    );
+    assert_eq!(
+        gpu.chunks
+            .values()
+            .filter(|b| b.offsets.contains(&[-1., 2., 3.]))
+            .count(),
+        3
+    );
+    s.objects.truncate(1);
+    gpu.sync_chunks(&device, &s);
+    assert!(gpu.chunks.is_empty());
+
+    let level = crate::state::scene_benchmark::scene("level");
+    let start = std::time::Instant::now();
+    gpu.sync_chunks(&device, &level);
+    let elapsed = start.elapsed();
+    let draws = gpu.chunks.values().filter(|b| b.mesh.is_some()).count();
+    let chunks = gpu
+        .chunks
+        .values()
+        .map(|b| b.instances.len())
+        .sum::<usize>();
+    let start = std::time::Instant::now();
+    gpu.sync_chunks(&device, &level);
+    eprintln!(
+        "island: {chunks} visible chunks, {draws} draws, cold {elapsed:?}, warm {:?}",
+        start.elapsed()
+    );
+    assert!(chunks > 1000 && draws < chunks / 4);
+    let mut encoder = device.create_command_encoder(&Default::default());
+    gpu.encode(&mut encoder);
+    queue.submit([encoder.finish()]);
+    device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
 }

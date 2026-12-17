@@ -1226,7 +1226,7 @@ impl Headless {
     }
 }
 
-fn block_on<F: std::future::Future>(future: F) -> F::Output {
+pub(crate) fn block_on<F: std::future::Future>(future: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     fn raw() -> RawWaker {
         fn clone(_: *const ()) -> RawWaker {

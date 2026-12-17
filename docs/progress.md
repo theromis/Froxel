@@ -1,11 +1,20 @@
 # Progress and hand-off
 
-State of the work as of 2026-12-16, for an agent (Codex, Claude Code) that
+State of the work as of 2026-12-17, for an agent (Codex, Claude Code) that
 picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
 formatting, release and Git rules apply to every agent. Update this file
 when the state below changes.
 
 ## Where things stand
+
+- The viewport now instances repeated chunk geometry. Run
+  `cargo test --offline --bin froxel viewport_instances_on_device -- --ignored --nocapture`
+  with a GPU for pixel readback and island draw counts. The CPU scene
+  benchmark retains the previous per-object reference for comparison.
+- The [Godot bridge](bridges.md) supports static triangle collisions. Set
+  `GODOT_PATH` and `FROXEL_BIN` and run `python3 tests/bridge_godot.py` for
+  the linked corridor regression. Godot 4.8 also passed the sprite import.
+- Both tabletop input paths use the translated two-hand movement hint.
 
 - The [scene editor](scenes.md) and [spatial editor](research/spatial-080-progress.md)
   share the same 14 built-in models. Linked edits, hierarchy, grid and

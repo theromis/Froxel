@@ -162,9 +162,12 @@ rules. Commit verified steps on main. Push and release only on request.
     undo step. Tests: `tests/terrain.rs` (6). Open: performance
     measurements and levels of detail.
 
-Acceptance exercise: assemble a small playable location using linked assets,
-save it, reopen it and bake it into Godot. Check collisions and placement
-against the editor. Record any manual corrections the game required.
+Godot acceptance check (2026-12-17, Godot 4.8): `tests/bridge_godot.py`
+saves a floor and two linked walls, reopens the VOX through the bridge and
+bakes a static scene with `--collision trimesh`. With the bridge stopped,
+physics rays hit the floor at 0.25 m and both walls at 3.25 m. The corridor
+is clear at 1 m. No manual corrections were needed. This tests the static
+layout, not a player controller or animated collisions.
 
 ## 0.9.0 — Animation Studio
 

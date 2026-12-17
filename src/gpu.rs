@@ -38,6 +38,29 @@ struct GpuMesh {
     index_count: u32,
 }
 
+// Unposed copies share local geometry. Posed chunks retain their baked
+// transform and use a zero instance offset, just like the overlays.
+#[derive(Hash, PartialEq, Eq)]
+struct BatchKey {
+    chunk: crate::state::Cell,
+    shape: u64,
+    pose: Option<u64>,
+}
+
+struct Batch {
+    mesh: Option<GpuMesh>,
+    offsets: Vec<[f32; 3]>,
+    instances: std::ops::Range<u32>,
+}
+
+fn instance_buffer(device: &wgpu::Device, offsets: &[[f32; 3]]) -> wgpu::Buffer {
+    device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: Some("Froxel chunk offsets"),
+        contents: bytemuck::cast_slice(offsets),
+        usage: wgpu::BufferUsages::VERTEX,
+    })
+}
+
 pub struct SceneGpu {
     size: [u32; 2],
     color: wgpu::Texture,
@@ -49,7 +72,8 @@ pub struct SceneGpu {
     overlay_pipeline: wgpu::RenderPipeline,
     bind_group: wgpu::BindGroup,
     uniforms: wgpu::Buffer,
-    chunks: KeptChunks<GpuMesh>,
+    chunks: HashMap<BatchKey, Batch>,
+    instances: wgpu::Buffer,
     /// Each object's chunks and hashes, kept between syncs.
     index: ChunkIndex,
     /// Each object's strand boxes, keyed by object index.
@@ -132,7 +156,8 @@ impl SceneGpu {
             overlay_pipeline,
             bind_group,
             uniforms,
-            chunks: KeptChunks::default(),
+            chunks: HashMap::new(),
+            instances: instance_buffer(device, &[[0.; 3]]),
             index: ChunkIndex::default(),
             strands: HashMap::new(),
             handles: None,
@@ -268,10 +293,9 @@ impl SceneGpu {
     }
 
     fn sync_chunks(&mut self, device: &wgpu::Device, session: &Session) {
-        let mut live = std::collections::HashSet::new();
-        // Meshes built in this sync by chunk and shape, before placing:
-        // linked copies share them and are only moved.
-        let mut shaped = ShapedMeshes::default();
+        for batch in self.chunks.values_mut() {
+            batch.offsets.clear();
+        }
         for (index, object) in session.objects.iter().enumerate() {
             if object.hidden {
                 continue;
@@ -280,52 +304,64 @@ impl SceneGpu {
             let bevel = session.view_bevel();
             let (buckets, next, shapes) = self.index.update_shapes(session, index);
             let base = motion_base(session, index);
-            for key in self.chunks.dirty(index, next) {
-                match next.get(&key).copied() {
-                    Some(hash) => {
-                        let listed = buckets.get(&key).map(Vec::as_slice).unwrap_or(&[]);
-                        let mut built =
-                            shaped.get(key, shapes.get(&key).copied(), || match bevel {
-                                Some(bevel) => mesh::bevel_listed(
-                                    &object.cells,
-                                    listed,
-                                    bevel,
-                                    base,
-                                    |slot| session.color(slot),
-                                    |slot| session.motion_uv(slot),
-                                ),
-                                None => mesh::mesh_listed(
-                                    &object.cells,
-                                    listed,
-                                    base,
-                                    |slot| session.color(slot),
-                                    |slot| session.motion_uv(slot),
-                                ),
-                            });
+            let (x, y, z) = object.translation;
+            let offset = if delta.is_some() {
+                [0.; 3]
+            } else {
+                [x as f32, y as f32, z as f32]
+            };
+            for (&key, &shape) in shapes {
+                let id = BatchKey {
+                    chunk: key,
+                    shape,
+                    pose: delta.map(|_| next[&key]),
+                };
+                let batch = self.chunks.entry(id).or_insert_with(|| {
+                    let listed = &buckets[&key];
+                    let mut built = match bevel {
+                        Some(bevel) => mesh::bevel_listed(
+                            &object.cells,
+                            listed,
+                            bevel,
+                            base,
+                            |slot| session.color(slot),
+                            |slot| session.motion_uv(slot),
+                        ),
+                        None => mesh::mesh_listed(
+                            &object.cells,
+                            listed,
+                            base,
+                            |slot| session.color(slot),
+                            |slot| session.motion_uv(slot),
+                        ),
+                    };
+                    if let Some(delta) = delta {
                         mesh::translate_mesh(&mut built, object.translation);
-                        if let Some(delta) = delta {
-                            for vert in &mut built.verts {
-                                let point = delta.transform_point3(Vec3::from_array(vert.pos));
-                                vert.pos = point.to_array();
-                                let normal = delta.transform_vector3(Vec3::from_array(vert.normal));
-                                vert.normal = normal.normalize_or_zero().to_array();
-                            }
+                        for vert in &mut built.verts {
+                            let point = delta.transform_point3(Vec3::from_array(vert.pos));
+                            vert.pos = point.to_array();
+                            let normal = delta.transform_vector3(Vec3::from_array(vert.normal));
+                            vert.normal = normal.normalize_or_zero().to_array();
                         }
-                        // An empty mesh is kept as built too, so an interior
-                        // chunk is not built again on every sync.
-                        let gpu = if built.is_empty() {
-                            None
-                        } else {
-                            upload(device, &built, hash)
-                        };
-                        self.chunks.put(index, key, hash, gpu);
                     }
-                    None => self.chunks.remove(index, key),
-                }
+                    Batch {
+                        mesh: upload(device, &built, shape),
+                        offsets: Vec::new(),
+                        instances: 0..0,
+                    }
+                });
+                batch.offsets.push(offset);
             }
-            live.insert(index);
         }
-        self.chunks.retain(|index| live.contains(&index));
+        self.chunks.retain(|_, batch| !batch.offsets.is_empty());
+        // Instance zero is reserved for world-space meshes.
+        let mut offsets = vec![[0.; 3]];
+        for batch in self.chunks.values_mut().filter(|b| b.mesh.is_some()) {
+            let start = offsets.len() as u32;
+            offsets.extend_from_slice(&batch.offsets);
+            batch.instances = start..offsets.len() as u32;
+        }
+        self.instances = instance_buffer(device, &offsets);
         self.index.retain(session.objects.len());
     }
 
@@ -506,8 +542,11 @@ impl SceneGpu {
         });
         pass.set_pipeline(&self.pipeline);
         pass.set_bind_group(0, &self.bind_group, &[]);
-        for chunk in self.chunks.meshes() {
-            draw(&mut pass, chunk);
+        pass.set_vertex_buffer(1, self.instances.slice(..));
+        for batch in self.chunks.values() {
+            if let Some(mesh) = &batch.mesh {
+                draw_instances(&mut pass, mesh, batch.instances.clone());
+            }
         }
         for strands in self.strands.values() {
             draw(&mut pass, strands);
@@ -537,100 +576,13 @@ impl SceneGpu {
     }
 }
 
-/// Chunk meshes of one sync by chunk and shape hash, before they are
-/// placed. A chunk whose shape was already built (a linked copy in the same
-/// turn) is cloned instead of meshed again.
-#[derive(Default)]
-pub(crate) struct ShapedMeshes {
-    built: HashMap<((i32, i32, i32), u64), Mesh>,
-}
-
-impl ShapedMeshes {
-    pub(crate) fn get(
-        &mut self,
-        key: (i32, i32, i32),
-        shape: Option<u64>,
-        build: impl FnOnce() -> Mesh,
-    ) -> Mesh {
-        let Some(shape) = shape else {
-            return build();
-        };
-        self.built.entry((key, shape)).or_insert_with(build).clone()
-    }
-}
-
-/// The chunks built for the viewport, per object, each with the hash it
-/// was built from and its mesh, `None` when it has no faces. A chunk whose
-/// hash is unchanged is not built again, empty or not.
-pub(crate) struct KeptChunks<T> {
-    objects: HashMap<usize, HashMap<ChunkKey, (u64, Option<T>)>>,
-}
-
-type ChunkKey = (i32, i32, i32);
-
-impl<T> Default for KeptChunks<T> {
-    fn default() -> Self {
-        Self {
-            objects: HashMap::new(),
-        }
-    }
-}
-
-impl<T> KeptChunks<T> {
-    /// The chunks of object `index` to build again for these hashes.
-    pub(crate) fn dirty(
-        &self,
-        index: usize,
-        next: &HashMap<(i32, i32, i32), u64>,
-    ) -> Vec<(i32, i32, i32)> {
-        let previous: HashMap<(i32, i32, i32), u64> = self
-            .objects
-            .get(&index)
-            .map(|kept| kept.iter().map(|(key, (hash, _))| (*key, *hash)).collect())
-            .unwrap_or_default();
-        mesh::dirty_chunks(&previous, next)
-    }
-
-    pub(crate) fn put(&mut self, index: usize, key: (i32, i32, i32), hash: u64, built: Option<T>) {
-        self.objects
-            .entry(index)
-            .or_default()
-            .insert(key, (hash, built));
-    }
-
-    pub(crate) fn remove(&mut self, index: usize, key: (i32, i32, i32)) {
-        if let Some(kept) = self.objects.get_mut(&index) {
-            kept.remove(&key);
-        }
-    }
-
-    /// Keep only the objects `keep` accepts.
-    pub(crate) fn retain(&mut self, keep: impl Fn(usize) -> bool) {
-        self.objects.retain(|index, _| keep(*index));
-    }
-
-    pub(crate) fn meshes(&self) -> impl Iterator<Item = &T> {
-        self.objects
-            .values()
-            .flat_map(|kept| kept.values())
-            .filter_map(|(_, built)| built.as_ref())
-    }
-
-    #[cfg(test)]
-    pub(crate) fn built(&self) -> HashMap<(usize, ChunkKey), Option<&T>> {
-        self.objects
-            .iter()
-            .flat_map(|(index, kept)| {
-                kept.iter()
-                    .map(move |(key, (_, built))| ((*index, *key), built.as_ref()))
-            })
-            .collect()
-    }
-}
+// Per-object reference implementation for the CPU benchmark.
+#[cfg(test)]
+include!("../tests/gpu_reference.rs");
 
 /// What every chunk hash of an object shares: the palette colours and
 /// motion of the slots, the motion base, the bevel, and the object's
-/// transform, since the chunk mesh is baked in world space. A change here
+/// transform for consumers that bake in world space. A change here
 /// rehashes every chunk; a cell edit only its own.
 struct ObjectFrame {
     /// Content and placement together.
@@ -697,7 +649,7 @@ fn object_frame(session: &Session, index: usize) -> ObjectFrame {
     ] {
         hash = fold(hash, value as u32 as u64);
     }
-    // The chunk mesh is baked in world space, so the object transform and
+    // For the tabletop and posed meshes, the object transform and
     // its bone's pose belong in the hash.
     for matrix in [session.object_to_world(index)]
         .into_iter()
@@ -736,11 +688,14 @@ fn chunk_hash(
         for (cell, slot) in listed {
             let uv = session.motion_uv(*slot);
             if uv != [0.0, 0.0] {
-                hash = hash.wrapping_add(
-                    (cell.0 as u64).wrapping_mul(0x9E37_79B1)
-                        ^ (uv[0].to_bits() as u64)
-                        ^ (uv[1].to_bits() as u64).wrapping_mul(0xC2B2_AE3D),
-                );
+                // Bind the motion to all three coordinates. Equal-colour
+                // slots can swap motion within the same X column.
+                let mut h = u64::from(uv[0].to_bits()) | (u64::from(uv[1].to_bits()) << 32);
+                for coord in [cell.0, cell.1, cell.2] {
+                    h = fold(h, coord as u32 as u64);
+                    h ^= h >> 29;
+                }
+                hash = hash.wrapping_add(h.wrapping_mul(0x9E37_79B1_85EB_CA87).rotate_left(23));
             }
         }
     }
@@ -1161,9 +1116,16 @@ fn push_quad(mesh: &mut Mesh, corners: [Vec3; 4], normal: Vec3, color: [f32; 3])
 }
 
 fn draw<'a>(pass: &mut wgpu::RenderPass<'a>, mesh: &'a GpuMesh) {
+    draw_instances(pass, mesh, 0..1);
+}
+fn draw_instances<'a>(
+    pass: &mut wgpu::RenderPass<'a>,
+    mesh: &'a GpuMesh,
+    instances: std::ops::Range<u32>,
+) {
     pass.set_vertex_buffer(0, mesh.vertices.slice(..));
     pass.set_index_buffer(mesh.indices.slice(..), wgpu::IndexFormat::Uint32);
-    pass.draw_indexed(0..mesh.index_count, 0, 0..1);
+    pass.draw_indexed(0..mesh.index_count, 0, instances);
 }
 
 fn upload(device: &wgpu::Device, mesh: &Mesh, occupancy: u64) -> Option<GpuMesh> {
@@ -1209,7 +1171,13 @@ fn targets(
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
         format: wgpu::TextureFormat::Rgba8UnormSrgb,
-        usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
+        usage: wgpu::TextureUsages::RENDER_ATTACHMENT
+            | wgpu::TextureUsages::TEXTURE_BINDING
+            | if cfg!(test) {
+                wgpu::TextureUsages::COPY_SRC
+            } else {
+                wgpu::TextureUsages::empty()
+            },
         view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
     });
     let color_view = color.create_view(&wgpu::TextureViewDescriptor::default());
@@ -1256,32 +1224,43 @@ fn make_pipeline(
             module: shader,
             entry_point: Some("vs_main"),
             compilation_options: Default::default(),
-            buffers: &[Some(wgpu::VertexBufferLayout {
-                array_stride: std::mem::size_of::<mesh::Vert>() as u64,
-                step_mode: wgpu::VertexStepMode::Vertex,
-                attributes: &[
-                    wgpu::VertexAttribute {
+            buffers: &[
+                Some(wgpu::VertexBufferLayout {
+                    array_stride: std::mem::size_of::<mesh::Vert>() as u64,
+                    step_mode: wgpu::VertexStepMode::Vertex,
+                    attributes: &[
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x3,
+                            offset: 0,
+                            shader_location: 0,
+                        },
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x3,
+                            offset: 12,
+                            shader_location: 1,
+                        },
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x3,
+                            offset: 24,
+                            shader_location: 2,
+                        },
+                        wgpu::VertexAttribute {
+                            format: wgpu::VertexFormat::Float32x4,
+                            offset: 36,
+                            shader_location: 3,
+                        },
+                    ],
+                }),
+                Some(wgpu::VertexBufferLayout {
+                    array_stride: 12,
+                    step_mode: wgpu::VertexStepMode::Instance,
+                    attributes: &[wgpu::VertexAttribute {
                         format: wgpu::VertexFormat::Float32x3,
                         offset: 0,
-                        shader_location: 0,
-                    },
-                    wgpu::VertexAttribute {
-                        format: wgpu::VertexFormat::Float32x3,
-                        offset: 12,
-                        shader_location: 1,
-                    },
-                    wgpu::VertexAttribute {
-                        format: wgpu::VertexFormat::Float32x3,
-                        offset: 24,
-                        shader_location: 2,
-                    },
-                    wgpu::VertexAttribute {
-                        format: wgpu::VertexFormat::Float32x4,
-                        offset: 36,
-                        shader_location: 3,
-                    },
-                ],
-            })],
+                        shader_location: 4,
+                    }],
+                }),
+            ],
         },
         primitive: wgpu::PrimitiveState {
             topology: wgpu::PrimitiveTopology::TriangleList,
@@ -1333,6 +1312,7 @@ struct Uniforms {
 @group(0) @binding(0) var<uniform> u: Uniforms;
 
 struct In {
+    @location(4) offset: vec3<f32>,
     @location(0) pos: vec3<f32>,
     @location(1) normal: vec3<f32>,
     @location(2) color: vec3<f32>,
@@ -1357,7 +1337,7 @@ fn vs_main(i: In) -> Out {
     // Bob moves the vertex up and down. anim.y is 0 unless preview is on.
     let sway = sin(u.anim.x * 1.8) * i.motion.x * i.motion.z * 0.05 * u.anim.y;
     let bob = sin(u.anim.x * 2.4) * i.motion.y * 0.15 * u.anim.y;
-    let pos = i.pos + vec3<f32>(sway, bob, 0.0);
+    let pos = i.pos + i.offset + vec3<f32>(sway, bob, 0.0);
     o.clip = u.view_proj * vec4<f32>(pos, 1.0);
     o.normal = i.normal;
     o.color = i.color;

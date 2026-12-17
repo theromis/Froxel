@@ -17,7 +17,7 @@ fn hash(i: u64) -> u64 {
     x ^ (x >> 31)
 }
 
-fn scene(name: &str) -> Session {
+pub(crate) fn scene(name: &str) -> Session {
     let mut s = Session::new();
     s.replace_empty();
     s.objects[0].cells.clear();
