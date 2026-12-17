@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Рисовать ячейки и пряди со скосом, как их записывает Фаска раздела Экспорт
 	Drop the points (Esc)	Сбросить точки (Esc)
 	Duplicate	Дублировать
+	Duration	Длительность
 	Each drag adds a point to one tube	Каждое протягивание добавляет точку в одну трубу
 	Each visible object is nonempty, connected and has no enclosed cavity.	Каждый видимый объект непуст, связен и не имеет замкнутых полостей.
 	Edge bevel of the rounded box in cells.	Фаска рёбер скруглённой коробки в ячейках.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Глубина зазора под поверхностью, в ячейках.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Диапазон зазоров между досками, в ячейках: пусто сквозь доски до грязи.
 	Gap width in cells.	Ширина зазора в ячейках.
+	Generate a looping walk for a two-legged rig	Сделать зацикленную ходьбу для двуногого скелета
+	Generate walk	Сделать ходьбу
 	Generator	Генератор
 	Geodesic	Геодезическое
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезическое: каждая ячейка уходит к ближайшему через тело сиду, так что челюсть не захватит щёку через рот. Выкл.: расстояние по прямой.
@@ -693,7 +696,9 @@
 	Keep thin	Сохранять тонкое
 	Keep this variation with its script and values as a template in My models	Сохранить эту вариацию со скриптом и значениями как шаблон в Моих моделях
 	Key	Ключ
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Ключи ходьбы на месте в выбранный клип или в новый клип walk: ступни на земле, колени вперёд, бёдра покачиваются
 	Key pose	Ключевая поза
+	Keys	Ключи
 	Kind	Тип
 	Kinds	Типы
 	Knobbly outline, as a fraction of the radius.	Бугристый контур, как доля радиуса.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Исключить последний ключ: за ним следует первый кадр
 	Left	Влево
 	Left (side)	Слева (сбоку)
+	Left foot	Левая ступня
 	Length	Длина
 	Lens aperture; 0 keeps everything in focus.	Апертура объектива; 0 — всё в фокусе.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Уровень детализации для Export mesh и Export models: модель на сетке в 2, 4 или 8 раз крупнее, возвращённая к своему размеру; строка состояния показывает, насколько совпадает её контур.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Просмотреть заметки ({0})
 	Ribs	Рёбра
 	Right	Вправо
+	Right foot	Правая ступня
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Правая кнопка мыши вращает вид, колесо масштабирует, левая кнопка редактирует активным инструментом. Режим рендера трассирует сцену.
 	Rim	Обод
 	Rim bias	Смещение к ободу
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Вокселей: {0} · объектов: {1}
 	Wait for the sheet to finish	Дождитесь завершения листа
 	Waiting for permission to follow your hands.	Ожидание разрешения следить за руками.
+	Walk cycle	Цикл ходьбы
 	Wall	Стена
 	Water	Вода
 	Water level	Уровень воды

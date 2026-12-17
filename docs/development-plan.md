@@ -211,8 +211,13 @@ layout, not a player controller or animated collisions.
   - Inverse kinematics (2026-12-17): MCP and Rhai `solve_ik`, the Pose
     section's Reach (`state/ik.rs`): a two-bone chain by the law of cosines,
     longer ones by coordinate descent, a pole for the bend; tests in
-    `tests/ik.rs` at two leg sizes and the window's Reach button. Open: the
-    walk cycle, reusable motions, retargeting.
+    `tests/ik.rs` at two leg sizes and the window's Reach button.
+  - Pose offsets (2026-12-17): a pose moves joints (`BonePose::offset`), so
+    clips' translation keys are drawn and Key pose keys them.
+  - Walk cycle (2026-12-17): MCP and Rhai `walk_cycle`, the Clips section's
+    Walk cycle (`state/walk.rs`). Foot placement checked on two characters
+    (legs of 8 and 30 cells) at every key and between keys
+    (`tests/walk.rs`). Open: reusable motions and retargeting.
 - [ ] Extend [Sprite Studio](sprites.md) with character export presets and
   animated GIF, WebP and video previews. Keep PNG and JSON output compatible.
   Compare pivots, frame timing and direction order with an imported clip.

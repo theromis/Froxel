@@ -665,3 +665,20 @@ fn the_reach_button_puts_the_selected_foot_on_its_target() {
     assert!((joints[foot].0 - glam::Vec3::new(3.0, 0.0, 2.0)).length() < 1e-3);
     assert_eq!(session.undo_mark(), steps + 1);
 }
+
+#[test]
+fn the_walk_cycle_button_keys_a_walk_for_the_guessed_feet() {
+    let mut session = crate::state::walk::tests::biped(10.0, 4.0);
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    assert_eq!(session.walk.left, "l_foot");
+    assert_eq!(session.walk.right, "r_foot");
+    click_button(&ctx, &mut session, "Walk cycle");
+    let steps = session.undo_mark();
+    click_button(&ctx, &mut session, "Generate walk");
+    assert_eq!(session.undo_mark(), steps + 1);
+    assert_eq!(session.clips.len(), 1);
+    assert_eq!(session.clips[0].name, "walk");
+    assert_eq!(session.clips[0].tracks.len(), 5);
+    assert_eq!(session.selected_clip, Some(0));
+}

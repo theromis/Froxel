@@ -497,7 +497,9 @@ straight and symmetrical; show poses with bones instead of sculpting them.
    `restFromPose: true` after `set_pose`); poses and clips turn on top of it.
    To place a foot or hand at a point, `solve_ik` with the bone, a world
    `target`, and a `pole` in front of the knee (behind the elbow) instead
-   of computing joint quaternions by hand.
+   of computing joint quaternions by hand. For a two-legged walk,
+   `walk_cycle` with the clip name and `[left, right]` feet keys a looping
+   walk in place sized from the legs; check it with `pose_at_clip`.
 4. `add_clip`, then `set_clip_keys` per bone. Keys are local TRS in voxel
    space; `translation` is the full offset from the parent, not a delta.
    Times are increasing and start at 0 or later. Check a clip with

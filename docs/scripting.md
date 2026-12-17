@@ -1664,6 +1664,7 @@ set_clip_keys(name, bone, [#{time: 0.0, rotation: [0.0, 0.0, 0.0, 1.0]},
 let clips = list_clips();                    // [#{name, bones: [#{bone, keys}]}, …]
 remove_clip(name);
 solve_ik("foot", [3, 0, 1], #{pole: [9, 0, 6]}); // turn knee and hip to put the foot there
+walk_cycle("walk", ["l_foot", "r_foot"]);   // a looping walk; or #{stride: 6, duration: 1.2}
 pose_at_clip(name, 0.25);                    // the clip's pose at 0.25 s
 pose_at_clip(name, 1.25, #{loop: true});     // wrapped: the pose at 0.25 s of a 1 s clip
 move_clip_key(name, 0.5, 0.6);               // every bone's key at 0.5 s, or #{bone: "arm"}

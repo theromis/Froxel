@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Rita cellerna och strängarna avfasade som Export-sektionens Avfasning skriver dem
 	Drop the points (Esc)	Släpp punkterna (Esc)
 	Duplicate	Duplicera
+	Duration	Längd
 	Each drag adds a point to one tube	Varje drag lägger till en punkt i ett rör
 	Each visible object is nonempty, connected and has no enclosed cavity.	Varje synligt objekt är icke-tomt, sammanhängande och har ingen innesluten hålighet.
 	Edge bevel of the rounded box in cells.	Kantavfasning för den rundade lådan i celler.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Mellanrummets djup under ytan, i celler.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Intervall för mellanrum mellan brädor, i celler: tomt ner genom brädorna till jorden.
 	Gap width in cells.	Mellanrummets bredd i celler.
+	Generate a looping walk for a two-legged rig	Skapa en gång i loop för en tvåbent rigg
+	Generate walk	Skapa gång
 	Generator	Generator
 	Geodesic	Geodetisk
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisk: varje cell går till fröet närmast genom det fasta, så en käke inte tar kinden över munnen. Av: rätlinjigt avstånd.
@@ -693,7 +696,9 @@
 	Keep thin	Behåll tunna
 	Keep this variation with its script and values as a template in My models	Behåll denna variation med dess skript och värden som en mall i Mina modeller
 	Key	Nyckel
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Nyckla en gång på stället i valt klipp eller ett nytt klipp walk: fötter på marken, knän framåt, gungande höfter
 	Key pose	Nyckelpose
+	Keys	Nycklar
 	Kind	Typ
 	Kinds	Typer
 	Knobbly outline, as a fraction of the radius.	Knölig kontur, som andel av radien.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Utelämna sista nyckeln: första bildrutan följer den
 	Left	Vänster
 	Left (side)	Vänster (sida)
+	Left foot	Vänster fot
 	Length	Längd
 	Lens aperture; 0 keeps everything in focus.	Objektivbländare; 0 håller allt i fokus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detaljnivå för Export mesh och Export models: modellen på ett rutnät 2, 4 eller 8 gånger grövre, skalad tillbaka till storleken; statusraden visar hur väl konturen stämmer.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Granska anteckningar ({0})
 	Ribs	Revben
 	Right	Höger
+	Right foot	Höger fot
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Högerdra roterar vyn, scrollhjulet zoomar, vänsterdra redigerar med det aktiva verktyget. Renderingsläget strålspårar scenen.
 	Rim	Kant
 	Rim bias	Kantbias
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxlar: {0} · objekt: {1}
 	Wait for the sheet to finish	Vänta tills arket är klart
 	Waiting for permission to follow your hands.	Väntar på tillåtelse att följa dina händer.
+	Walk cycle	Gångcykel
 	Wall	Vägg
 	Water	Vatten
 	Water level	Vattennivå

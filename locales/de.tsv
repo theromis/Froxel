@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Zellen und Stränge abgeschrägt zeichnen, wie die Abschrägung des Abschnitts Export sie schreibt
 	Drop the points (Esc)	Punkte verwerfen (Esc)
 	Duplicate	Duplizieren
+	Duration	Dauer
 	Each drag adds a point to one tube	Jeder Zug fügt einer Röhre einen Punkt hinzu
 	Each visible object is nonempty, connected and has no enclosed cavity.	Jedes sichtbare Objekt ist nicht leer, zusammenhängend und hat keinen eingeschlossenen Hohlraum.
 	Edge bevel of the rounded box in cells.	Kantenabschrägung der abgerundeten Box in Zellen.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Fugentiefe unter der Oberfläche, in Zellen.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Lückenbereich zwischen Brettern, in Zellen: leer durch die Bretter bis zum Schmutz.
 	Gap width in cells.	Fugenbreite in Zellen.
+	Generate a looping walk for a two-legged rig	Einen Lauf in Schleife für ein zweibeiniges Rig erzeugen
+	Generate walk	Gang erzeugen
 	Generator	Generator
 	Geodesic	Geodätisch
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodätisch: jede Zelle geht an den Seed, der durch den Körper am nächsten ist, sodass ein Kiefer nicht die Wange über den Mund nimmt. Aus: Luftlinie.
@@ -693,7 +696,9 @@
 	Keep thin	Dünnes behalten
 	Keep this variation with its script and values as a template in My models	Diese Variation mit Skript und Werten als Vorlage in Meine Modelle behalten
 	Key	Key
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Einen Gang auf der Stelle in den gewählten Clip oder einen neuen Clip walk schlüsseln: Füße am Boden, Knie nach vorn, wippende Hüfte
 	Key pose	Schlüsselpose
+	Keys	Schlüssel
 	Kind	Art
 	Kinds	Arten
 	Knobbly outline, as a fraction of the radius.	Knubbeliger Umriss, als Anteil des Radius.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Den letzten Key weglassen: das erste Bild folgt ihm
 	Left	Links
 	Left (side)	Links (Seite)
+	Left foot	Linker Fuß
 	Length	Länge
 	Lens aperture; 0 keeps everything in focus.	Objektivblende; 0 hält alles scharf.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detailstufe für Export mesh und Export models: das Modell auf einem 2-, 4- oder 8-mal gröberen Raster, zurück auf die Größe skaliert; die Statuszeile meldet, wie gut der Umriss passt.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Hinweise prüfen ({0})
 	Ribs	Rippen
 	Right	Rechts
+	Right foot	Rechter Fuß
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Rechts ziehen dreht die Ansicht, Mausrad zoomt, links ziehen bearbeitet mit dem aktiven Werkzeug. Der Render-Modus berechnet die Szene per Pfadverfolgung.
 	Rim	Rand
 	Rim bias	Randbias
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxel: {0} · Objekte: {1}
 	Wait for the sheet to finish	Warten, bis der Bogen fertig ist
 	Waiting for permission to follow your hands.	Warten auf die Erlaubnis, deine Hände zu verfolgen.
+	Walk cycle	Laufzyklus
 	Wall	Wand
 	Water	Wasser
 	Water level	Wasserstand

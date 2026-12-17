@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Gambar sel dan untai ber-bevel seperti yang ditulis Bevel di bagian Ekspor
 	Drop the points (Esc)	Buang titik (Esc)
 	Duplicate	Duplikat
+	Duration	Durasi
 	Each drag adds a point to one tube	Setiap seretan menambah titik ke satu tabung
 	Each visible object is nonempty, connected and has no enclosed cavity.	Setiap objek terlihat tidak kosong, tersambung, dan tanpa rongga tertutup.
 	Edge bevel of the rounded box in cells.	Bevel tepi kotak membulat dalam sel.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Kedalaman celah di bawah permukaan, dalam sel.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rentang celah antar papan, dalam sel: kosong menembus papan sampai ke tanah.
 	Gap width in cells.	Lebar celah dalam sel.
+	Generate a looping walk for a two-legged rig	Buat siklus berjalan berulang untuk rig berkaki dua
+	Generate walk	Buat jalan
 	Generator	Generator
 	Geodesic	Geodesik
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodesik: setiap sel ikut seed terdekat melalui benda padat, sehingga rahang tidak mengambil pipi menyeberangi mulut. Mati: jarak garis lurus.
@@ -693,7 +696,9 @@
 	Keep thin	Pertahankan tipis
 	Keep this variation with its script and values as a template in My models	Simpan variasi ini dengan skrip dan nilainya sebagai templat di Model saya
 	Key	Kunci
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Kunci jalan di tempat ke klip terpilih atau klip baru walk: kaki di tanah, lutut ke depan, pinggul bergoyang
 	Key pose	Pose kunci
+	Keys	Kunci
 	Kind	Jenis
 	Kinds	Jenis
 	Knobbly outline, as a fraction of the radius.	Garis luar bergerigi, sebagai pecahan radius.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Tinggalkan kunci terakhir: bingkai pertama mengikutinya
 	Left	Kiri
 	Left (side)	Kiri (samping)
+	Left foot	Kaki kiri
 	Length	Panjang
 	Lens aperture; 0 keeps everything in focus.	Apertur lensa; 0 membuat semuanya fokus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Tingkat detail untuk Export mesh dan Export models: model pada kisi 2, 4, atau 8 kali lebih kasar, diskalakan kembali ke ukurannya; baris status melaporkan seberapa cocok garis luarnya.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Tinjau {0} catatan
 	Ribs	Rusuk
 	Right	Kanan
+	Right foot	Kaki kanan
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Seret kanan untuk mengorbit, gulir untuk zoom, seret kiri untuk menyunting dengan alat aktif. Mode Render menelusuri jalur cahaya adegan.
 	Rim	Tepian
 	Rim bias	Bias tepian
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objek
 	Wait for the sheet to finish	Tunggu lembar selesai
 	Waiting for permission to follow your hands.	Menunggu izin untuk mengikuti tangan Anda.
+	Walk cycle	Siklus jalan
 	Wall	Dinding
 	Water	Air
 	Water level	Ketinggian air

@@ -1149,6 +1149,7 @@ pub(crate) mod tabletop;
 pub(crate) mod timeline;
 mod ui;
 mod vox;
+pub(crate) mod walk;
 pub use strands::WorldBox;
 
 use vox::VoxGraph;
@@ -1337,6 +1338,8 @@ pub struct Session {
     pub onion: timeline::Onion,
     /// The Pose section's Reach (inverse kinematics). Not part of undo.
     pub reach: ik::ReachPanel,
+    /// The Clips section's Walk cycle. Not part of undo.
+    pub walk: walk::WalkPanel,
     /// Mirror copies the bound bone subtree too.
     pub mirror_bones: bool,
     /// Options for File > Export Mesh.

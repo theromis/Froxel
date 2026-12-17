@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Σχεδιάζει τα κελιά και τα νήματα με λοξότμηση, όπως τα γράφει η Λοξότμηση της ενότητας Εξαγωγή
 	Drop the points (Esc)	Απορρίπτει τα σημεία (Esc)
 	Duplicate	Διπλασιασμός
+	Duration	Διάρκεια
 	Each drag adds a point to one tube	Κάθε σύρσιμο προσθέτει ένα σημείο σε έναν σωλήνα
 	Each visible object is nonempty, connected and has no enclosed cavity.	Κάθε ορατό αντικείμενο είναι μη κενό, συνδεδεμένο και δεν έχει κλειστή κοιλότητα.
 	Edge bevel of the rounded box in cells.	Λοξότμηση ακμών του στρογγυλεμένου κουτιού σε κελιά.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Βάθος διακένου κάτω από την επιφάνεια, σε κελιά.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Εύρος διακένων μεταξύ σανίδων, σε κελιά: κενό προς τα κάτω μέσα από τις σανίδες ως το χώμα.
 	Gap width in cells.	Πλάτος διακένου σε κελιά.
+	Generate a looping walk for a two-legged rig	Δημιουργία βρόχου βαδίσματος για δίποδο σκελετό
+	Generate walk	Δημιουργία βαδίσματος
 	Generator	Γεννήτρια
 	Geodesic	Γεωδαιτική
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Γεωδαιτική: κάθε κελί πηγαίνει στον πλησιέστερο σπόρο μέσα από το συμπαγές, ώστε το σαγόνι να μην παίρνει το μάγουλο απέναντι από το στόμα. Ανενεργό: απόσταση σε ευθεία.
@@ -693,7 +696,9 @@
 	Keep thin	Διατήρηση λεπτών
 	Keep this variation with its script and values as a template in My models	Κρατά αυτή την παραλλαγή με το σενάριο και τις τιμές της ως πρότυπο στα Μοντέλα μου
 	Key	Κλειδί
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Κλειδιά βαδίσματος επί τόπου στο επιλεγμένο κλιπ ή σε νέο κλιπ walk: πόδια στο έδαφος, γόνατα μπροστά, λεκάνη που ταλαντεύεται
 	Key pose	Πόζα-κλειδί
+	Keys	Κλειδιά
 	Kind	Είδος
 	Kinds	Είδη
 	Knobbly outline, as a fraction of the radius.	Ροζιασμένο περίγραμμα, ως κλάσμα της ακτίνας.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Παραλείπει το τελευταίο κλειδί: το πρώτο καρέ το ακολουθεί
 	Left	Αριστερά
 	Left (side)	Αριστερά (πλάι)
+	Left foot	Αριστερό πόδι
 	Length	Μήκος
 	Lens aperture; 0 keeps everything in focus.	Διάφραγμα φακού· 0 κρατά τα πάντα εστιασμένα.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Επίπεδο λεπτομέρειας για Export mesh και Export models: το μοντέλο σε πλέγμα 2, 4 ή 8 φορές πιο αδρό, κλιμακωμένο πίσω στο μέγεθός του· η γραμμή κατάστασης δείχνει πόσο ταιριάζει το περίγραμμα.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Έλεγχος σημειώσεων ({0})
 	Ribs	Νευρώσεις
 	Right	Δεξιά
+	Right foot	Δεξί πόδι
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Σύρσιμο με δεξί κουμπί περιστρέφει, ο τροχός κάνει ζουμ, σύρσιμο με αριστερό επεξεργάζεται με το ενεργό εργαλείο. Η λειτουργία απόδοσης ιχνηλατεί τη σκηνή.
 	Rim	Χείλος
 	Rim bias	Απόκλιση χείλους
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxel: {0} · αντικείμενα: {1}
 	Wait for the sheet to finish	Αναμονή για ολοκλήρωση του φύλλου
 	Waiting for permission to follow your hands.	Αναμονή άδειας για παρακολούθηση των χεριών σας.
+	Walk cycle	Κύκλος βαδίσματος
 	Wall	Τοίχος
 	Water	Νερό
 	Water level	Στάθμη νερού

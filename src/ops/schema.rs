@@ -1306,6 +1306,18 @@ fn build() -> Vec<Value> {
             "interpolation": {"type": "string", "enum": ["linear", "step", "smooth"], "description": "linear, step, or smooth."},
             "bone": str_prop("Only this bone's track. Omit for every bone's.")
         }), &["name", "interpolation"]),
+        define("walk_cycle", "Generate a looping walk in place for a two-legged rig, as the Clips section's Walk cycle does: each foot slides back along the ground for half the cycle and swings forward over an arc for the other half, the feet half a cycle apart, and the hips drop so a leg reaches both ends of the stride and bob, lowest with both feet down. Every key is a solve_ik with the knee bent forward. Stride, lift, and bob default to fractions of the leg length (0.6, 0.15, 0.03), so the same call fits a small and a large character. Makes the clip if it is missing and replaces the legs' and hips' tracks; the tracks are smooth, and the last key repeats the first. Up is +Z. One undo step. Replies with the leg length, stride, lift, hip drop, bob, the hips bone, the bones keyed, and the farthest a foot landed from its path at a key.", json!({
+            "name": str_prop("Clip name; made if missing."),
+            "feet": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2, "description": "The left and right foot bones."},
+            "hips": str_prop("The bone that drops and bobs. Defaults to the nearest bone above both legs; none when the legs have no common parent."),
+            "chain": with_default(hard(int_prop("How many parents of each foot turn, 1 to 8. Defaults to 2."), 1.0, 8.0), json!(2)),
+            "forward": vec3_prop("The direction the character walks, [x, y, z]; only its level part counts. Omitted, it is -Y, the way a Froxel model faces."),
+            "stride": num_prop("Cells from the front to the back of a step. Defaults to 0.6 of the leg length."),
+            "lift": num_prop("How high a swinging foot rises, in cells. Defaults to 0.15 of the leg length."),
+            "bob": num_prop("How much lower the hips are with both feet down than at mid-stance, in cells. Defaults to 0.03 of the leg length."),
+            "duration": with_default(hard(num_prop("Seconds for one cycle (two steps). Defaults to 1."), 0.05, 60.0), json!(1)),
+            "keys": with_default(hard(int_prop("Keys per cycle, an even number from 2 to 64. Defaults to 8."), 2.0, 64.0), json!(8))
+        }), &["name", "feet"]),
         define("remove_clip", "Remove a clip. One undo step.", json!({
             "name": str_prop("Clip name")
         }), &["name"]),

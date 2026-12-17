@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	De cellen en strengen afgeschuind tekenen zoals de Afschuining van de sectie Export ze schrijft
 	Drop the points (Esc)	De punten laten vallen (Esc)
 	Duplicate	Dupliceren
+	Duration	Duur
 	Each drag adds a point to one tube	Elke sleep voegt een punt toe aan één buis
 	Each visible object is nonempty, connected and has no enclosed cavity.	Elk zichtbaar object is niet leeg, samenhangend en heeft geen ingesloten holte.
 	Edge bevel of the rounded box in cells.	Randafschuining van de afgeronde box in cellen.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Voegdiepte onder het oppervlak, in cellen.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Bereik van de tussenruimte tussen planken, in cellen: leeg door de planken tot op het vuil.
 	Gap width in cells.	Voegbreedte in cellen.
+	Generate a looping walk for a two-legged rig	Een lopende lus maken voor een tweebenige rig
+	Generate walk	Loop maken
 	Generator	Generator
 	Geodesic	Geodetisch
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisch: elke cel gaat naar de seed die door het volume het dichtstbij is, zodat een kaak niet de wang over de mond neemt. Uit: hemelsbrede afstand.
@@ -693,7 +696,9 @@
 	Keep thin	Dun houden
 	Keep this variation with its script and values as a template in My models	Deze variatie met script en waarden als sjabloon in Mijn modellen houden
 	Key	Key
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Sleutels van lopen op de plek in de gekozen clip of een nieuwe clip walk: voeten op de grond, knieën naar voren, deinende heupen
 	Key pose	Keypose
+	Keys	Sleutels
 	Kind	Soort
 	Kinds	Soorten
 	Knobbly outline, as a fraction of the radius.	Knobbelige omtrek, als fractie van de straal.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	De laatste key weglaten: het eerste frame volgt erop
 	Left	Links
 	Left (side)	Links (zij)
+	Left foot	Linkervoet
 	Length	Lengte
 	Lens aperture; 0 keeps everything in focus.	Lensdiafragma; 0 houdt alles scherp.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detailniveau voor Export mesh en Export models: het model op een raster dat 2, 4 of 8 keer grover is, terug op grootte geschaald; de statusregel meldt hoe goed de omtrek overeenkomt.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Opmerkingen bekijken ({0})
 	Ribs	Ribben
 	Right	Rechts
+	Right foot	Rechtervoet
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Rechts slepen draait de weergave, scrollen zoomt, links slepen bewerkt met het actieve gereedschap. De rendermodus rendert de scène met path tracing.
 	Rim	Rand
 	Rim bias	Randbias
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxels: {0} · objecten: {1}
 	Wait for the sheet to finish	Wachten tot het blad klaar is
 	Waiting for permission to follow your hands.	Wachten op toestemming om je handen te volgen.
+	Walk cycle	Loopcyclus
 	Wall	Muur
 	Water	Water
 	Water level	Waterpeil

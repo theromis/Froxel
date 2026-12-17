@@ -759,6 +759,44 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
             let keys = session.move_clip_key(&name, time, to, bone.as_deref())?;
             Ok(json!({"name": name, "time": time, "to": to, "keys": keys}))
         }
+        "clip.walk" => {
+            let name = req_str(&params, "name")?;
+            let feet: Vec<String> = params
+                .get("feet")
+                .and_then(Value::as_array)
+                .map(|feet| {
+                    feet.iter()
+                        .filter_map(|foot| foot.as_str().map(str::to_string))
+                        .collect()
+                })
+                .unwrap_or_default();
+            let [left, right] = &feet[..] else {
+                return Err("feet must be two bone names [left, right]".into());
+            };
+            let mut spec = crate::state::walk::WalkSpec::new(&name, left, right);
+            spec.hips = opt_str(&params, "hips")?;
+            spec.chain = opt_f64(&params, "chain")?.unwrap_or(2.0) as usize;
+            if let Some(forward) = opt_vec3(&params, "forward")? {
+                spec.forward = glam::Vec3::from_array(forward);
+            }
+            spec.stride = opt_f64(&params, "stride")?.map(|value| value as f32);
+            spec.lift = opt_f64(&params, "lift")?.map(|value| value as f32);
+            spec.bob = opt_f64(&params, "bob")?.map(|value| value as f32);
+            spec.duration = opt_f64(&params, "duration")?.unwrap_or(1.0) as f32;
+            spec.keys = opt_f64(&params, "keys")?.unwrap_or(8.0) as usize;
+            let report = session.walk_cycle(&spec)?;
+            Ok(json!({
+                "name": name,
+                "leg": report.leg,
+                "stride": report.stride,
+                "lift": report.lift,
+                "drop": report.drop,
+                "bob": report.bob,
+                "hips": report.hips,
+                "bones": report.bones,
+                "error": report.error,
+            }))
+        }
         "clip.interpolation" => {
             let name = req_str(&params, "name")?;
             let kind = req_str(&params, "interpolation")?;

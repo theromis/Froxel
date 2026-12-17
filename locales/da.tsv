@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Tegn cellerne og strengene affasede, som Eksport-sektionens Affasning skriver dem
 	Drop the points (Esc)	Slip punkterne (Esc)
 	Duplicate	Duplikér
+	Duration	Varighed
 	Each drag adds a point to one tube	Hvert træk tilføjer et punkt til ét rør
 	Each visible object is nonempty, connected and has no enclosed cavity.	Hvert synligt objekt er ikke-tomt, sammenhængende og har intet indesluttet hulrum.
 	Edge bevel of the rounded box in cells.	Kantaffasning af den afrundede boks i celler.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Mellemrummets dybde under overfladen, i celler.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Interval for mellemrum mellem planker, i celler: tomt ned gennem plankerne til jorden.
 	Gap width in cells.	Mellemrummets bredde i celler.
+	Generate a looping walk for a two-legged rig	Lav en gang i løkke til en tobenet rig
+	Generate walk	Lav gang
 	Generator	Generator
 	Geodesic	Geodætisk
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodætisk: hver celle går til det frø, der er nærmest gennem det faste, så en kæbe ikke tager kinden på tværs af munden. Slået fra: retlinet afstand.
@@ -693,7 +696,9 @@
 	Keep thin	Behold tynde
 	Keep this variation with its script and values as a template in My models	Behold denne variation med dens script og værdier som en skabelon i Mine modeller
 	Key	Nøgle
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Nøgl en gang på stedet i det valgte klip eller et nyt klip walk: fødder på jorden, knæ frem, hofter der gynger
 	Key pose	Nøglepositur
+	Keys	Nøgler
 	Kind	Type
 	Kinds	Typer
 	Knobbly outline, as a fraction of the radius.	Knoldet omrids, som brøkdel af radius.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Udelad sidste nøgle: første billede følger den
 	Left	Venstre
 	Left (side)	Venstre (side)
+	Left foot	Venstre fod
 	Length	Længde
 	Lens aperture; 0 keeps everything in focus.	Objektivblænde; 0 holder alt i fokus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Detaljeniveau for Export mesh og Export models: modellen på et gitter 2, 4 eller 8 gange grovere, skaleret tilbage til størrelse; statuslinjen viser, hvor godt omridset passer.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Gennemse noter ({0})
 	Ribs	Ribber
 	Right	Højre
+	Right foot	Højre fod
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Højretræk drejer visningen, rullehjulet zoomer, venstretræk redigerer med det aktive værktøj. Renderingstilstand strålesporer scenen.
 	Rim	Kant
 	Rim bias	Kantbias
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxels: {0} · objekter: {1}
 	Wait for the sheet to finish	Vent, til arket er færdigt
 	Waiting for permission to follow your hands.	Venter på tilladelse til at følge dine hænder.
+	Walk cycle	Gangcyklus
 	Wall	Væg
 	Water	Vand
 	Water level	Vandstand

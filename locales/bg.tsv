@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Рисува клетките и нишките скосени, както ги записва Скосяване в раздел Експорт
 	Drop the points (Esc)	Отхвърля точките (Esc)
 	Duplicate	Дублиране
+	Duration	Продължителност
 	Each drag adds a point to one tube	Всяко плъзгане добавя точка към една тръба
 	Each visible object is nonempty, connected and has no enclosed cavity.	Всеки видим обект е непразен, свързан и няма затворена кухина.
 	Edge bevel of the rounded box in cells.	Скосяване на ръбовете на заоблената кутия в клетки.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Дълбочина на пролуката под повърхността, в клетки.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Диапазон на пролуките между дъските, в клетки: празно надолу през дъските до пръстта.
 	Gap width in cells.	Ширина на пролуката в клетки.
+	Generate a looping walk for a two-legged rig	Създай цикъл на ходене за двукрак скелет
+	Generate walk	Създай ходене
 	Generator	Генератор
 	Geodesic	Геодезично
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезично: всяка клетка отива към най-близкото семе през тялото, така че челюстта не взема бузата през устата. Изкл.: разстояние по права линия.
@@ -693,7 +696,9 @@
 	Keep thin	Запази тънките
 	Keep this variation with its script and values as a template in My models	Запазва този вариант със скрипта и стойностите му като шаблон в Моите модели
 	Key	Ключ
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Ключове за ходене на място в избрания клип или в нов клип walk: стъпала на земята, колена напред, люлеещ се таз
 	Key pose	Ключова поза
+	Keys	Ключове
 	Kind	Вид
 	Kinds	Видове
 	Knobbly outline, as a fraction of the radius.	Буцест контур, като дял от радиуса.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Изпуска последния ключ: първият кадър го следва
 	Left	Наляво
 	Left (side)	Отляво (страна)
+	Left foot	Ляво стъпало
 	Length	Дължина
 	Lens aperture; 0 keeps everything in focus.	Апертура на обектива; 0 държи всичко на фокус.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Ниво на детайлност за Export mesh и Export models: моделът върху мрежа 2, 4 или 8 пъти по-груба, върнат към размера си; лентата на състоянието показва доколко съвпада контурът му.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Преглед на бележките ({0})
 	Ribs	Ребра
 	Right	Надясно
+	Right foot	Дясно стъпало
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Плъзгане с десен бутон върти изгледа, колелцето мащабира, плъзгане с ляв бутон редактира с активния инструмент. Режимът Рендер проследява лъчите на сцената.
 	Rim	Ръб
 	Rim bias	Отклонение към ръба
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Воксели: {0} · обекти: {1}
 	Wait for the sheet to finish	Изчакайте листът да завърши
 	Waiting for permission to follow your hands.	Изчакване на разрешение за следене на ръцете.
+	Walk cycle	Цикъл на ходене
 	Wall	Стена
 	Water	Вода
 	Water level	Ниво на водата

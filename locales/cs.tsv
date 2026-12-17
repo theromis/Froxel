@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Kreslit buňky a prameny zkosené tak, jak je zapisuje Zkosení ze sekce Export
 	Drop the points (Esc)	Zahodit body (Esc)
 	Duplicate	Duplikovat
+	Duration	Délka
 	Each drag adds a point to one tube	Každé tažení přidá bod do jedné trubky
 	Each visible object is nonempty, connected and has no enclosed cavity.	Každý viditelný objekt je neprázdný, souvislý a nemá uzavřenou dutinu.
 	Edge bevel of the rounded box in cells.	Zkosení hran zaobleného kvádru v buňkách.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Hloubka mezery pod povrchem, v buňkách.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rozsah mezer mezi prkny, v buňkách: prázdno skrz prkna až k hlíně.
 	Gap width in cells.	Šířka mezery v buňkách.
+	Generate a looping walk for a two-legged rig	Vytvořit smyčku chůze pro dvounohou kostru
+	Generate walk	Vytvořit chůzi
 	Generator	Generátor
 	Geodesic	Geodetický
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetický: každá buňka připadne semínku nejbližšímu skrz hmotu, takže čelist nevezme tvář přes ústa. Vyp.: vzdálenost vzdušnou čarou.
@@ -693,7 +696,9 @@
 	Keep thin	Ponechat tenké
 	Keep this variation with its script and values as a template in My models	Uložit tuto variaci se skriptem a hodnotami jako šablonu v Mých modelech
 	Key	Klíč
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Klíče chůze na místě do vybraného klipu nebo nového klipu walk: chodidla na zemi, kolena vpřed, houpající se boky
 	Key pose	Klíčová póza
+	Keys	Klíče
 	Kind	Druh
 	Kinds	Druhy
 	Knobbly outline, as a fraction of the radius.	Hrbolatý obrys, jako zlomek poloměru.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Vynechat poslední klíč: první snímek následuje po něm
 	Left	Vlevo
 	Left (side)	Vlevo (bok)
+	Left foot	Levé chodidlo
 	Length	Délka
 	Lens aperture; 0 keeps everything in focus.	Clona objektivu; 0 ponechá vše zaostřené.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Úroveň detailu pro Export mesh a Export models: model na mřížce 2, 4 nebo 8krát hrubší, zvětšený zpět na velikost; stavový řádek ukáže, jak dobře sedí jeho obrys.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Zkontrolovat poznámky ({0})
 	Ribs	Žebra
 	Right	Vpravo
+	Right foot	Pravé chodidlo
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Tažení pravým tlačítkem otáčí pohled, kolečko přibližuje, tažení levým upravuje aktivním nástrojem. Režim Render scénu vykreslí sledováním paprsků.
 	Rim	Lem
 	Rim bias	Důraz na lem
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxely: {0} · objekty: {1}
 	Wait for the sheet to finish	Počkejte na dokončení archu
 	Waiting for permission to follow your hands.	Čekání na povolení sledovat vaše ruce.
+	Walk cycle	Cyklus chůze
 	Wall	Stěna
 	Water	Voda
 	Water level	Hladina vody

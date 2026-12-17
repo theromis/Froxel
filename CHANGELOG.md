@@ -24,6 +24,10 @@
   turn a bone's parents (2 by default) so its joint reaches a world point,
   bent toward an optional pole; a two-bone chain is solved exactly, a
   longer one by coordinate descent. One undo step; Key pose keys it.
+- Walk cycle generator: the Clips section's Walk cycle and MCP and Rhai
+  `walk_cycle` key a looping walk in place for two feet, every key an IK
+  solve: feet slide on the ground and swing over an arc, the hips drop and
+  bob, and the sizes follow the leg length.
 - Onion skinning: the Clips section's Onion skin outlines the parts and the
   skeleton at the clip's keys before (red) and after (green) the playhead,
   1 to 4 each way; MCP `set_view` `onionSkin`, `onionBefore`, `onionAfter`.

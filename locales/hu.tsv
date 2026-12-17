@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	A cellák és szálak letörve rajzolása, ahogy az Export szakasz Letörése írja őket
 	Drop the points (Esc)	Pontok elvetése (Esc)
 	Duplicate	Kettőzés
+	Duration	Időtartam
 	Each drag adds a point to one tube	Minden húzás egy pontot ad egy csőhöz
 	Each visible object is nonempty, connected and has no enclosed cavity.	Minden látható objektum nem üres, összefüggő, és nincs zárt ürege.
 	Edge bevel of the rounded box in cells.	A lekerekített doboz élletörése cellákban.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Résmélység a felület alatt, cellákban.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Réstartomány a deszkák között, cellákban: üres a deszkákon át a földig.
 	Gap width in cells.	Résszélesség cellákban.
+	Generate a looping walk for a two-legged rig	Ismétlődő járás létrehozása kétlábú csontvázhoz
+	Generate walk	Járás létrehozása
 	Generator	Generátor
 	Geodesic	Geodéziai
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodéziai: minden cella a tömör testen át legközelebbi maghoz kerül, így az állkapocs nem veszi el az arcot a szájon át. Ki: egyenes vonalú távolság.
@@ -693,7 +696,9 @@
 	Keep thin	Vékony megtartása
 	Keep this variation with its script and values as a template in My models	E variáció megtartása a szkriptjével és értékeivel sablonként a Saját modellekben
 	Key	Kulcs
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Helyben járás kulcsai a kijelölt klipbe vagy egy új walk klipbe: talp a földön, térd előre, ringó csípő
 	Key pose	Kulcspóz
+	Keys	Kulcsok
 	Kind	Fajta
 	Kinds	Fajták
 	Knobbly outline, as a fraction of the radius.	Göcsörtös körvonal, a sugár hányadaként.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Az utolsó kulcs kihagyása: az első képkocka követi
 	Left	Bal
 	Left (side)	Bal (oldal)
+	Left foot	Bal láb
 	Length	Hossz
 	Lens aperture; 0 keeps everything in focus.	Objektívrekesz; 0 mindent élesen tart.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Részletességi szint az Export mesh és Export models számára: a modell 2, 4 vagy 8-szor durvább rácson, visszaméretezve; az állapotsor jelzi, mennyire egyezik a körvonala.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	{0} megjegyzés átnézése
 	Ribs	Bordák
 	Right	Jobb
+	Right foot	Jobb láb
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Jobb gombos húzás forgat, a görgő nagyít, bal gombos húzás az aktív eszközzel szerkeszt. A renderelési mód sugárkövetéssel rajzolja a jelenetet.
 	Rim	Perem
 	Rim bias	Peremtorzítás
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objektum
 	Wait for the sheet to finish	Várja meg, amíg a lap elkészül
 	Waiting for permission to follow your hands.	Engedélyre vár a kezek követéséhez.
+	Walk cycle	Járásciklus
 	Wall	Fal
 	Water	Víz
 	Water level	Vízszint

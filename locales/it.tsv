@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Disegna celle e filamenti smussati come li scrive lo Smusso della sezione Esporta
 	Drop the points (Esc)	Scarta i punti (Esc)
 	Duplicate	Duplica
+	Duration	Durata
 	Each drag adds a point to one tube	Ogni trascinamento aggiunge un punto a un unico tubo
 	Each visible object is nonempty, connected and has no enclosed cavity.	Ogni oggetto visibile è non vuoto, connesso e senza cavità chiuse.
 	Edge bevel of the rounded box in cells.	Smusso degli spigoli del box arrotondato in celle.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Profondità dello spazio sotto la superficie, in celle.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Intervallo di spazio tra le assi, in celle: vuoto attraverso le assi fino alla terra.
 	Gap width in cells.	Larghezza dello spazio in celle.
+	Generate a looping walk for a two-legged rig	Genera una camminata in ciclo per uno scheletro bipede
+	Generate walk	Genera camminata
 	Generator	Generatore
 	Geodesic	Geodetica
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetica: ogni cella va al seme più vicino attraverso il solido, così una mascella non prende la guancia dall'altra parte della bocca. Disattivato: distanza in linea retta.
@@ -693,7 +696,9 @@
 	Keep thin	Mantieni sottili
 	Keep this variation with its script and values as a template in My models	Mantieni questa variante con il suo script e i valori come modello in I miei modelli
 	Key	Chiave
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Chiavi di una camminata sul posto nella clip scelta o in una nuova clip walk: piedi a terra, ginocchia in avanti, bacino che oscilla
 	Key pose	Posa chiave
+	Keys	Chiavi
 	Kind	Tipo
 	Kinds	Tipi
 	Knobbly outline, as a fraction of the radius.	Contorno nodoso, come frazione del raggio.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Escludi l'ultima chiave: il primo fotogramma la segue
 	Left	Sinistra
 	Left (side)	Sinistra (lato)
+	Left foot	Piede sinistro
 	Length	Lunghezza
 	Lens aperture; 0 keeps everything in focus.	Apertura dell'obiettivo; 0 mantiene tutto a fuoco.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Livello di dettaglio per Export mesh ed Export models: il modello su una griglia 2, 4 o 8 volte più grossolana, riportato alla sua scala; la barra di stato indica quanto combacia il contorno.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Rivedi le note ({0})
 	Ribs	Costole
 	Right	Destra
+	Right foot	Piede destro
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Trascina col tasto destro per orbitare, la rotellina ingrandisce, trascina col sinistro per modificare con lo strumento attivo. La modalità Render traccia la scena.
 	Rim	Bordo
 	Rim bias	Bias del bordo
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxel: {0} · oggetti: {1}
 	Wait for the sheet to finish	Attendi la fine del foglio
 	Waiting for permission to follow your hands.	In attesa del permesso di seguire le tue mani.
+	Walk cycle	Ciclo di camminata
 	Wall	Muro
 	Water	Acqua
 	Water level	Livello dell'acqua

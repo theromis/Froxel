@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Rysuj komórki i pasma sfazowane tak, jak zapisuje je Fazowanie z sekcji Eksport
 	Drop the points (Esc)	Porzuć punkty (Esc)
 	Duplicate	Duplikuj
+	Duration	Czas trwania
 	Each drag adds a point to one tube	Każde przeciągnięcie dodaje punkt do jednej rury
 	Each visible object is nonempty, connected and has no enclosed cavity.	Każdy widoczny obiekt jest niepusty, spójny i nie ma zamkniętej wnęki.
 	Edge bevel of the rounded box in cells.	Fazowanie krawędzi zaokrąglonego pudełka w komórkach.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Głębokość szczeliny pod powierzchnią, w komórkach.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Zakres odstępu między deskami, w komórkach: pusto przez deski aż do ziemi.
 	Gap width in cells.	Szerokość szczeliny w komórkach.
+	Generate a looping walk for a two-legged rig	Wygeneruj zapętlony chód dla dwunożnego szkieletu
+	Generate walk	Generuj chód
 	Generator	Generator
 	Geodesic	Geodezyjny
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodezyjny: każda komórka trafia do ziarna najbliższego przez bryłę, więc szczęka nie zabiera policzka przez usta. Wył.: odległość w linii prostej.
@@ -693,7 +696,9 @@
 	Keep thin	Zachowaj cienkie
 	Keep this variation with its script and values as a template in My models	Zachowaj tę wariację wraz ze skryptem i wartościami jako szablon w Moich modelach
 	Key	Klucz
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Klucze chodu w miejscu w wybranym klipie lub nowym klipie walk: stopy na ziemi, kolana do przodu, kołyszące się biodra
 	Key pose	Poza kluczowa
+	Keys	Klucze
 	Kind	Rodzaj
 	Kinds	Rodzaje
 	Knobbly outline, as a fraction of the radius.	Guzowaty kontur, jako ułamek promienia.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Pomiń ostatni klucz: pierwsza klatka następuje po nim
 	Left	Lewo
 	Left (side)	Lewo (bok)
+	Left foot	Lewa stopa
 	Length	Długość
 	Lens aperture; 0 keeps everything in focus.	Przysłona obiektywu; 0 zachowuje ostrość wszędzie.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Poziom szczegółów dla Export mesh i Export models: model na siatce 2, 4 lub 8 razy rzadszej, przeskalowany z powrotem; pasek stanu podaje, jak dobrze zgadza się jego obrys.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Przejrzyj uwagi ({0})
 	Ribs	Żebra
 	Right	Prawo
+	Right foot	Prawa stopa
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Przeciąganie prawym przyciskiem obraca widok, kółko przybliża, przeciąganie lewym edytuje aktywnym narzędziem. Tryb renderowania śledzi promienie w scenie.
 	Rim	Obrzeże
 	Rim bias	Nacisk na obrzeże
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Woksele: {0} · obiekty: {1}
 	Wait for the sheet to finish	Poczekaj na ukończenie arkusza
 	Waiting for permission to follow your hands.	Oczekiwanie na zgodę na śledzenie dłoni.
+	Walk cycle	Cykl chodu
 	Wall	Ściana
 	Water	Woda
 	Water level	Poziom wody

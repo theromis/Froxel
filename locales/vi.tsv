@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Vẽ ô và sợi đã vát cạnh như Vát cạnh của mục Xuất ghi ra
 	Drop the points (Esc)	Bỏ các điểm (Esc)
 	Duplicate	Nhân bản
+	Duration	Thời lượng
 	Each drag adds a point to one tube	Mỗi lần kéo thêm một điểm vào một ống
 	Each visible object is nonempty, connected and has no enclosed cavity.	Mỗi đối tượng hiển thị không rỗng, liền khối và không có hốc kín.
 	Edge bevel of the rounded box in cells.	Vát cạnh của hộp bo tròn, tính bằng ô.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Độ sâu khe dưới bề mặt, tính bằng ô.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Khoảng khe giữa các ván, tính bằng ô: rỗng xuyên qua ván xuống đất.
 	Gap width in cells.	Độ rộng khe tính bằng ô.
+	Generate a looping walk for a two-legged rig	Tạo vòng đi bộ lặp cho bộ xương hai chân
+	Generate walk	Tạo dáng đi
 	Generator	Trình tạo
 	Geodesic	Trắc địa
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Trắc địa: mỗi ô thuộc về seed gần nhất xuyên qua khối đặc, nên hàm không lấy má băng qua miệng. Tắt: khoảng cách đường thẳng.
@@ -693,7 +696,9 @@
 	Keep thin	Giữ phần mỏng
 	Keep this variation with its script and values as a template in My models	Giữ biến thể này cùng script và giá trị làm mẫu trong Mô hình của tôi
 	Key	Khóa
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Đặt khóa đi tại chỗ vào clip đang chọn hoặc clip mới walk: chân chạm đất, đầu gối hướng trước, hông nhún
 	Key pose	Tư thế khóa
+	Keys	Khóa
 	Kind	Loại
 	Kinds	Các loại
 	Knobbly outline, as a fraction of the radius.	Đường viền u nần, theo tỉ lệ bán kính.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Bỏ khóa cuối: khung đầu theo sau nó
 	Left	Trái
 	Left (side)	Trái (cạnh)
+	Left foot	Bàn chân trái
 	Length	Chiều dài
 	Lens aperture; 0 keeps everything in focus.	Khẩu độ ống kính; 0 giữ mọi thứ rõ nét.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Mức chi tiết cho Export mesh và Export models: mô hình trên lưới thô hơn 2, 4 hoặc 8 lần, đưa về lại kích thước; dòng trạng thái cho biết đường viền khớp đến đâu.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Xem lại {0} ghi chú
 	Ribs	Gân
 	Right	Phải
+	Right foot	Bàn chân phải
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Kéo chuột phải để xoay, cuộn để thu phóng, kéo chuột trái để chỉnh sửa bằng công cụ đang chọn. Chế độ Render dò tia cảnh.
 	Rim	Vành
 	Rim bias	Thiên lệch vành
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	{0} voxel · {1} đối tượng
 	Wait for the sheet to finish	Đợi bảng hoàn tất
 	Waiting for permission to follow your hands.	Đang chờ quyền theo dõi tay của bạn.
+	Walk cycle	Chu kỳ đi
 	Wall	Tường
 	Water	Nước
 	Water level	Mực nước

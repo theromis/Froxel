@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Desenează celulele și firele teșite așa cum le scrie Teșire din secțiunea Export
 	Drop the points (Esc)	Renunță la puncte (Esc)
 	Duplicate	Duplicare
+	Duration	Durată
 	Each drag adds a point to one tube	Fiecare tragere adaugă un punct la un singur tub
 	Each visible object is nonempty, connected and has no enclosed cavity.	Fiecare obiect vizibil este nevid, conectat și nu are cavități închise.
 	Edge bevel of the rounded box in cells.	Teșirea muchiilor cutiei rotunjite, în celule.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Adâncimea spațiului sub suprafață, în celule.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Intervalul spațiului dintre scânduri, în celule: gol până jos prin scânduri, la pământ.
 	Gap width in cells.	Lățimea spațiului, în celule.
+	Generate a looping walk for a two-legged rig	Generează un mers în buclă pentru un schelet biped
+	Generate walk	Generează mers
 	Generator	Generator
 	Geodesic	Geodezic
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodezic: fiecare celulă merge la sămânța cea mai apropiată prin solid, astfel încât o falcă nu ia obrazul de peste gură. Oprit: distanță în linie dreaptă.
@@ -693,7 +696,9 @@
 	Keep thin	Păstrează subțiri
 	Keep this variation with its script and values as a template in My models	Păstrează această variație cu scriptul și valorile ei ca șablon în Modelele mele
 	Key	Cheie
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Chei pentru mers pe loc în clipul ales sau într-un clip nou walk: tălpi pe sol, genunchi înainte, șolduri care se leagănă
 	Key pose	Poză cheie
+	Keys	Chei
 	Kind	Tip
 	Kinds	Tipuri
 	Knobbly outline, as a fraction of the radius.	Contur noduros, ca fracție din rază.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Omite ultima cheie: primul cadru o urmează
 	Left	Stânga
 	Left (side)	Stânga (lateral)
+	Left foot	Laba stângă
 	Length	Lungime
 	Lens aperture; 0 keeps everything in focus.	Diafragma obiectivului; 0 păstrează totul în focus.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Nivel de detaliu pentru Export mesh și Export models: modelul pe o grilă de 2, 4 sau 8 ori mai grosieră, readus la mărime; bara de stare arată cât de bine se potrivește conturul.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Verifică notele ({0})
 	Ribs	Nervuri
 	Right	Dreapta
+	Right foot	Laba dreaptă
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Tragerea cu butonul drept rotește vederea, rotița face zoom, tragerea cu stângul editează cu unealta activă. Modul Randare urmărește razele în scenă.
 	Rim	Bordură
 	Rim bias	Tendință bordură
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Voxeli: {0} · obiecte: {1}
 	Wait for the sheet to finish	Așteptați finalizarea planșei
 	Waiting for permission to follow your hands.	Se așteaptă permisiunea de a urmări mâinile.
+	Walk cycle	Ciclu de mers
 	Wall	Perete
 	Water	Apă
 	Water level	Nivelul apei

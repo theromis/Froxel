@@ -96,6 +96,7 @@ impl Session {
             selected_key: None,
             onion: super::timeline::Onion::default(),
             reach: super::ik::ReachPanel::default(),
+            walk: super::walk::WalkPanel::default(),
             mirror_bones: false,
             export: crate::export::MeshExport {
                 vertex_colors: false,

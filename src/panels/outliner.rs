@@ -799,6 +799,81 @@ pub(super) fn pose(ui: &mut Ui, session: &mut Session) {
     });
 }
 
+/// Walk cycle: a looping walk in place for the chosen feet (MCP
+/// `walk_cycle`), written into the selected clip or a new `walk`.
+fn walk_cycle(ui: &mut Ui, session: &mut Session) {
+    if session.skeleton.bones.len() < 3 {
+        return;
+    }
+    let known = |name: &str| session.skeleton.index_of(name).is_some();
+    if !known(&session.walk.left) || !known(&session.walk.right) {
+        if let Some((left, right)) = crate::state::walk::guess_feet(&session.skeleton) {
+            session.walk.left = left;
+            session.walk.right = right;
+        }
+    }
+    let names: Vec<String> = session
+        .skeleton
+        .bones
+        .iter()
+        .map(|bone| bone.name.clone())
+        .collect();
+    ui.toggle_value(&mut session.walk.open, tr!("Walk cycle"))
+        .on_hover_text(tr!("Generate a looping walk for a two-legged rig"));
+    if session.walk.open {
+        let mut panel = session.walk.clone();
+        inspector(ui, "walk-inspector", |ui| {
+            for (label, foot, salt) in [
+                (tr!("Left foot"), &mut panel.left, "walk-left"),
+                (tr!("Right foot"), &mut panel.right, "walk-right"),
+            ] {
+                prop_label(ui, label);
+                egui::ComboBox::from_id_salt(salt)
+                    .selected_text(foot.as_str())
+                    .show_ui(ui, |ui| {
+                        for name in &names {
+                            ui.selectable_value(foot, name.clone(), name);
+                        }
+                    });
+                ui.end_row();
+            }
+            prop_label(ui, tr!("Duration"));
+            ui.add(
+                egui::DragValue::new(&mut panel.duration)
+                    .range(0.05..=60.0)
+                    .speed(0.05)
+                    .max_decimals(2)
+                    .suffix(" s"),
+            );
+            ui.end_row();
+            prop_label(ui, tr!("Keys"));
+            ui.add(egui::DragValue::new(&mut panel.keys).range(2..=64));
+            ui.end_row();
+        });
+        panel.keys += panel.keys % 2;
+        session.walk = panel.clone();
+        let generate = ui.button(tr!("Generate walk")).on_hover_text(format!(
+            "{} (MCP walk_cycle)",
+            tr!(
+                "Key a walk in place into the selected clip, or a new clip named walk: \
+                     feet on the ground, knees forward, hips bobbing"
+            )
+        ));
+        if generate.clicked() {
+            let name = session
+                .selected_clip
+                .and_then(|index| session.clips.get(index))
+                .map_or_else(|| "walk".to_string(), |clip| clip.name.clone());
+            let mut spec = crate::state::walk::WalkSpec::new(&name, &panel.left, &panel.right);
+            spec.duration = panel.duration;
+            spec.keys = panel.keys as usize;
+            if let Err(err) = session.walk_cycle(&spec) {
+                session.status = err;
+            }
+        }
+    }
+}
+
 /// Reach: inverse kinematics for the selected bone (MCP `solve_ik`). The
 /// target starts at the bone's joint; Reach turns its parents so the joint
 /// gets there, bent toward the pole when one is on.
@@ -902,6 +977,7 @@ pub(super) fn clips(ui: &mut Ui, session: &mut Session) {
         );
         action_button(ui, session, "clip.add", tr!("Add"), UiAction::AddClip);
     });
+    walk_cycle(ui, session);
     let Some(index) = session
         .selected_clip
         .filter(|index| *index < session.clips.len())

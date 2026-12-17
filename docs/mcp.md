@@ -437,6 +437,7 @@ tracer. A file with no scene graph still loads its first model.
 | `remove_clip_key` | `name`, `time`, optional `bone` | Remove a clip's keys at `time` (every bone's, or `bone`'s), as Delete key does; a bone left with no key leaves the clip. One undo step. Replies with `keys` removed |
 | `set_clip_interpolation` | `name`, `interpolation`, optional `bone` | How a clip's bones (or `bone`) move between keys: `linear` (default; rotations slerped, the rest straight), `step` (each key held until the next), or `smooth` (a curve through the keys, flat at the first and last). The preview, `pose_at_clip`, sprite sheets, and the glTF export (`LINEAR`, `STEP`, `CUBICSPLINE`) sample it alike. One undo step. `list_clips` shows each bone's |
 | `solve_ik` | `bone`, `target`, optional `chain` (default 2), `pole` | Inverse kinematics: turn the `chain` parents of `bone` in the preview pose so its joint reaches world point `target`, the middle joint bent toward `pole`. Out of reach stretches toward it. One undo step. Replies with `chain`, `end`, `distance`, `reached` |
+| `walk_cycle` | `name`, `feet` `[left, right]`, optional `hips`, `chain`, `forward`, `stride`, `lift`, `bob`, `duration`, `keys` | A looping walk in place: feet slide back on the ground, then swing forward; hips drop and bob. Every key is an IK solve; defaults scale with the leg length. Makes the clip if missing. One undo step. Replies with `leg`, `stride`, `lift`, `drop`, `bob`, `hips`, `bones`, `error` |
 | `pose_at_clip` | `name`, optional `time`, `loop` | Pose the preview as clip `name` has it at `time` seconds (default 0), as the Clips timeline's playhead does: keys interpolated, held before the first and after the last; `loop` wraps the time into the clip's length. Selects the clip. One undo step. Replies with `name`, `time` shown, `length`, and `bones` posed |
 | `add_clip` | `name` | Empty named clip. One undo step. Saved in the `.vox` `MVAN` chunk |
 | `set_clip_keys` | `name`, `bone`, `keys` | Replace one bone's keys. Each key is `time`, optional `rotation`, `translation`, `scale`. One undo step |
@@ -2435,6 +2436,25 @@ chain keep their pose. It is one undo step, as `set_pose`; Key pose keys
 the result into the selected clip. In the window it is the Pose section's
 Reach: Target (starting at the selected bone's joint), Chain, and Pole.
 
+`walk_cycle` keys a looping walk in place into clip `name` (made if
+missing; the legs' and hips' tracks are replaced). `feet` names the left and
+right foot bones; each leg is the `chain` bones above its foot (2 by
+default). Over one cycle of `duration` seconds each foot slides back along
+the ground from half a `stride` in front of its bind place to half a stride
+behind, then swings forward over an arc `lift` high, the two feet half a
+cycle apart. The `hips` (by default the nearest bone above both legs) drop
+until a leg straightened to 97% of its length reaches both ends of the
+stride, and bob `bob` lower when both feet are down. `stride`, `lift`, and
+`bob` default to 0.6, 0.15, and 0.03 of the leg length, so one call fits a
+small and a large character. `forward` (default `[0, -1, 0]`, the way a
+Froxel model faces) is the walking direction; up is +Z. Each of the
+`keys` keys (an even number, 8 by default, plus a last key equal to the
+first) is a `solve_ik` per foot with the knee bent forward, and the tracks
+are smooth. The reply gives the leg length, the values used, the hip drop,
+the bones keyed, and `error`, the farthest a foot landed from its path at a
+key. In the window it is the Clips section's Walk cycle (Left foot, Right
+foot, guessed as the two lowest end bones; Duration; Keys; Generate walk).
+
 `pose_at_clip` poses the preview as a clip has it at a time, the pose the
 Clips timeline shows under its playhead: each bone's keys interpolated as
 `set_clip_interpolation` says (linear by default), the first key held before it and the last after it, translation
@@ -3650,6 +3670,7 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `place_joints`, `set_bone` `joint` | Bones tree: Place joints and its snap; the Bone inspector's Pivot at joint |
 | `set_pose`, `clear_pose` | Pose section |
 | `solve_ik` | Pose section: Reach, with Target, Chain, and Pole |
+| `walk_cycle` | Clips section: Walk cycle, Generate walk |
 | `pose_at_clip` | Clips section: the timeline's playhead (click or drag), Time, Play, Loop |
 | `move_clip_key`, `remove_clip_key` | Clips section: drag a key mark on the timeline; pick one and Delete key |
 | `set_clip_interpolation` | Clips section: the Linear, Step, Smooth choice on each bone row |

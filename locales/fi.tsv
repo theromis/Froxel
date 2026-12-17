@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Piirrä solut ja säikeet viistettyinä kuten Vienti-osion Viiste ne kirjoittaa
 	Drop the points (Esc)	Hylkää pisteet (Esc)
 	Duplicate	Monista
+	Duration	Kesto
 	Each drag adds a point to one tube	Jokainen veto lisää pisteen yhteen putkeen
 	Each visible object is nonempty, connected and has no enclosed cavity.	Jokainen näkyvä objekti on ei-tyhjä, yhtenäinen eikä sisällä suljettua onteloa.
 	Edge bevel of the rounded box in cells.	Pyöristetyn laatikon särmäviiste soluina.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Raon syvyys pinnan alla soluina.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Lautojen välisen raon väli soluina: tyhjää lautojen läpi multaan asti.
 	Gap width in cells.	Raon leveys soluina.
+	Generate a looping walk for a two-legged rig	Luo kaksijalkaiselle rigille silmukoituva kävely
+	Generate walk	Luo kävely
 	Generator	Generaattori
 	Geodesic	Geodeettinen
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodeettinen: jokainen solu menee kiinteän läpi lähimpään siemeneen, joten leuka ei vie poskea suun yli. Pois: suoraviivainen etäisyys.
@@ -693,7 +696,9 @@
 	Keep thin	Säilytä ohuet
 	Keep this variation with its script and values as a template in My models	Säilytä tämä muunnelma skripteineen ja arvoineen mallipohjana Omissa malleissa
 	Key	Avain
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Avainna paikallaan kävely valittuun klippiin tai uuteen klippiin walk: jalat maassa, polvet eteen, keinuva lantio
 	Key pose	Avainasento
+	Keys	Avaimet
 	Kind	Laji
 	Kinds	Lajit
 	Knobbly outline, as a fraction of the radius.	Kyhmyinen ääriviiva osuutena säteestä.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Jätä viimeinen avain pois: ensimmäinen kuva seuraa sitä
 	Left	Vasen
 	Left (side)	Vasen (sivu)
+	Left foot	Vasen jalka
 	Length	Pituus
 	Lens aperture; 0 keeps everything in focus.	Linssin aukko; 0 pitää kaiken tarkkana.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Yksityiskohtien taso Export mesh- ja Export models -vientiin: malli 2, 4 tai 8 kertaa karkeammassa ruudukossa, skaalattuna takaisin kokoonsa; tilarivi kertoo, kuinka hyvin ääriviiva vastaa.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Tarkista huomautukset ({0})
 	Ribs	Ripset
 	Right	Oikea
+	Right foot	Oikea jalka
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Oikealla vetäminen kiertää näkymää, rulla zoomaa, vasemmalla vetäminen muokkaa aktiivisella työkalulla. Renderöintitila jäljittää näkymän säteillä.
 	Rim	Reunus
 	Rim bias	Reunuksen painotus
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Vokseleita: {0} · objekteja: {1}
 	Wait for the sheet to finish	Odota, että arkki valmistuu
 	Waiting for permission to follow your hands.	Odotetaan lupaa seurata käsiäsi.
+	Walk cycle	Kävelysykli
 	Wall	Seinä
 	Water	Vesi
 	Water level	Vedenpinta

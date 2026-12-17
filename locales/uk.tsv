@@ -430,6 +430,7 @@
 	Draw the cells and strands bevelled as the Export section's Bevel writes them	Малювати комірки й пасма зі скосом, як їх записує Фаска розділу Експорт
 	Drop the points (Esc)	Скинути точки (Esc)
 	Duplicate	Дублювати
+	Duration	Тривалість
 	Each drag adds a point to one tube	Кожне протягування додає точку до однієї труби
 	Each visible object is nonempty, connected and has no enclosed cavity.	Кожен видимий об'єкт непорожній, зв'язний і не має замкнених порожнин.
 	Edge bevel of the rounded box in cells.	Фаска ребер заокругленої коробки в комірках.
@@ -549,6 +550,8 @@
 	Gap depth under the surface, in cells.	Глибина зазору під поверхнею, у комірках.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Діапазон зазорів між дошками, у комірках: порожньо крізь дошки до бруду.
 	Gap width in cells.	Ширина зазору в комірках.
+	Generate a looping walk for a two-legged rig	Зробити зациклену ходу для двоногого скелета
+	Generate walk	Зробити ходу
 	Generator	Генератор
 	Geodesic	Геодезична
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезична: кожна комірка відходить до найближчого крізь тіло сіда, тож щелепа не захопить щоку через рот. Вимк.: відстань по прямій.
@@ -693,7 +696,9 @@
 	Keep thin	Зберігати тонке
 	Keep this variation with its script and values as a template in My models	Зберегти цю варіацію зі скриптом і значеннями як шаблон у Моїх моделях
 	Key	Ключ
+	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Ключі ходи на місці у вибраний кліп або в новий кліп walk: ступні на землі, коліна вперед, стегна погойдуються
 	Key pose	Ключова поза
+	Keys	Ключі
 	Kind	Тип
 	Kinds	Типи
 	Knobbly outline, as a fraction of the radius.	Горбкуватий контур, як частка радіуса.
@@ -720,6 +725,7 @@
 	Leave the last key out: the first frame follows it	Виключити останній ключ: за ним іде перший кадр
 	Left	Ліворуч
 	Left (side)	Зліва (збоку)
+	Left foot	Ліва ступня
 	Length	Довжина
 	Lens aperture; 0 keeps everything in focus.	Апертура об'єктива; 0 — усе у фокусі.
 	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Рівень деталізації для Export mesh і Export models: модель на сітці у 2, 4 або 8 разів грубішій, повернена до свого розміру; рядок стану показує, наскільки збігається її контур.
@@ -1178,6 +1184,7 @@
 	Review notes ({0})	Переглянути нотатки ({0})
 	Ribs	Ребра
 	Right	Праворуч
+	Right foot	Права ступня
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Права кнопка миші обертає вигляд, коліщатко масштабує, ліва кнопка редагує активним інструментом. Режим рендера трасує сцену.
 	Rim	Обід
 	Rim bias	Зміщення до ободу
@@ -1604,6 +1611,7 @@
 	Voxels: {0} · objects: {1}	Вокселів: {0} · об'єктів: {1}
 	Wait for the sheet to finish	Дочекайтеся завершення аркуша
 	Waiting for permission to follow your hands.	Очікування дозволу стежити за руками.
+	Walk cycle	Цикл ходи
 	Wall	Стіна
 	Water	Вода
 	Water level	Рівень води

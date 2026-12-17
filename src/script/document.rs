@@ -167,6 +167,8 @@ pub(super) const BINDINGS: &[Binding] = &[
         "remove_clip_key",
         &[Str("name"), Number("time")],
     ),
+    // walk_cycle("walk", ["l_foot", "r_foot"]) or with #{stride: 6, duration: 1.2}.
+    Binding::new("walk_cycle", "walk_cycle", &[Str("name"), List("feet")]),
     // set_clip_interpolation("walk", "smooth") or with #{bone: "arm"}.
     Binding::new(
         "set_clip_interpolation",

@@ -302,7 +302,7 @@ impl Session {
 
     /// Pose the preview again at the playhead after the selected clip's
     /// keys changed, when the playhead is on it.
-    fn reshow_clip_time(&mut self) {
+    pub(super) fn reshow_clip_time(&mut self) {
         if self.timeline_clip().is_some() {
             self.show_clip_time(self.clip_time);
         }
