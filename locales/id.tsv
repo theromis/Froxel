@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} bagian terpisah ({2} detail tersendiri, {3} kelompok lepas), voksel di luar yang terbesar: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksel tanpa cermin pada {2}, {3} pasangan cermin berbeda warna.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-seret memindahkannya. Tempel mendarat di sisi yang ditunjuk.
+	Linked instance	Instans tertaut
+	Copies that share these voxels: editing one changes them all.	Salinan yang berbagi voxel ini: mengubah satu mengubah semuanya.
+	Template	Templat
+	Instances: {0}	Instans: {0}
+	Show a template slot as another slot in this instance only	Tampilkan slot templat sebagai slot lain hanya di instans ini
+	Place linked copy	Salinan tertaut
+	Add a linked copy beside this object; the first one makes it a template	Tambahkan salinan tertaut di samping objek; yang pertama menjadikannya templat
+	Select instances	Pilih instans
+	Select every instance of this template	Pilih semua instans templat ini
+	Make independent	Jadikan mandiri
+	Keep these voxels and stop following the template	Simpan voxel ini dan berhenti mengikuti templat
+	Hierarchy	Hierarki
+	Objects below this one move, turn, and snap with it.	Objek di bawah objek ini bergerak, berputar, dan menempel bersamanya.
+	Children: {0}	Anak: {0}
+	Group selection	Kelompokkan pilihan
+	Group the selected objects under a new empty object	Kelompokkan objek terpilih di bawah objek kosong baru
+	Ungroup	Pisahkan grup
+	Give the children to this object's parent and remove it when empty	Serahkan anak ke induk objek ini dan hapus objek bila kosong
+	Grid	Kisi
+	Snap to grid	Tempel ke kisi
+	Move this object and everything below it so its lowest corner lands on the grid	Pindahkan objek ini dan semua di bawahnya agar sudut terendahnya jatuh di kisi
+	Meet	Sambungkan
+	Move this object so its connector meets the connector of another object	Pindahkan objek ini agar konektornya bertemu konektor objek lain

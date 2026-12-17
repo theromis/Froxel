@@ -79,6 +79,20 @@ server is still running. A server started with `--watch` reloads by itself.
   `clear_modifiers` bakes (`keep: "result"`) or restores the source, and
   `get_modifiers` replies in `set_modifiers`' shape. A stack refuses to run
   over hand edits until it is cleared.
+- **Linked instances** for scenes that repeat a model (a forest, a row of
+  houses): `instance_object` with `positions` places copies that share the
+  object's template, so an edit to any copy changes all of them in one undo
+  step. Turn single copies in Object mode, give one a `set_instance`
+  `recolor`, and `make_independent` the one that must differ. Every copy is
+  saved with its own voxels too, so MagicaVoxel shows the scene
+  ([docs/scenes.md](../../docs/scenes.md)). In a script, guard the call
+  with `if instance_count() == 0` so a rerun does not place another set.
+- **Hierarchy** to keep a scene's parts together: `set_parent` (nothing
+  moves; cycles are refused), `group_objects` and `ungroup`, then move,
+  turn, or `snap_object` the parent and its children follow. `snap_object`
+  `grid` puts the lowest corner on a multiple of the grid; `connector` and
+  `to` bring two connector markers together (`opposed` says they face each
+  other).
 - **Skin** for creature bodies that should read as irregular bricks, not
   grid steps (the Frog World look): after sculpting, `skin` with `axis` (the
   body's length, the same on every rig part), `length` `[2, 4]`, `relief`,

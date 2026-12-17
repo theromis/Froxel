@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: nespojených častí: {1} (samostatných detailov: {2}, drobných skupín: {3}), voxelov mimo najväčšej: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: voxelov bez zrkadlového náprotivku v osi {2}: {1}, párov inej farby: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-ťahanie ho presúva. Vloženie dopadne na stenu pod kurzorom.
+	Linked instance	Prepojená inštancia
+	Copies that share these voxels: editing one changes them all.	Kópie so spoločnými voxelmi: úprava jednej zmení všetky.
+	Template	Šablóna
+	Instances: {0}	Inštancie: {0}
+	Show a template slot as another slot in this instance only	Zobraziť slot šablóny ako iný slot len v tejto inštancii
+	Place linked copy	Prepojená kópia
+	Add a linked copy beside this object; the first one makes it a template	Pridať prepojenú kópiu vedľa objektu; prvá z neho urobí šablónu
+	Select instances	Vybrať inštancie
+	Select every instance of this template	Vybrať všetky inštancie tejto šablóny
+	Make independent	Osamostatniť
+	Keep these voxels and stop following the template	Ponechať tieto voxely a prestať nasledovať šablónu
+	Hierarchy	Hierarchia
+	Objects below this one move, turn, and snap with it.	Objekty pod týmto sa s ním posúvajú, otáčajú a prichytávajú.
+	Children: {0}	Potomkovia: {0}
+	Group selection	Zoskupiť výber
+	Group the selected objects under a new empty object	Zoskupiť vybrané objekty pod nový prázdny objekt
+	Ungroup	Zrušiť skupinu
+	Give the children to this object's parent and remove it when empty	Odovzdať potomkov rodičovi tohto objektu a odstrániť ho, ak je prázdny
+	Grid	Mriežka
+	Snap to grid	Prichytiť k mriežke
+	Move this object and everything below it so its lowest corner lands on the grid	Posunúť tento objekt a všetko pod ním tak, aby jeho najnižší roh ležal na mriežke
+	Meet	Spojiť
+	Move this object so its connector meets the connector of another object	Posunúť tento objekt tak, aby sa jeho spojka stretla so spojkou iného objektu

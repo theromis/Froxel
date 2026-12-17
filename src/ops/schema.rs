@@ -1157,6 +1157,40 @@ fn build() -> Vec<Value> {
         define("get_modifiers", "An object's modifier stack as set_modifiers takes it (null without one), its voxels and sourceVoxels counts, and edited: true when its voxels were changed since the stack ran.", json!({
             "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."}
         }), &[]),
+        define("instance_object", "Place linked instances of an object: copies that share one template, so editing the voxels of any of them (a brush stroke, a fill, a script run) changes every one, in one undo step. The first call makes the object a template (a stable id kept across saves) and links it; each position adds a linked copy whose position (the world cell of local (0, 0, 0)) is that place, named after the source with a number. Each instance keeps its own position, Object mode turn or flip (X, Y, Z), and recolor override (set_instance); make_independent unlinks one. Refused for an object with a modifier stack or no voxels. Saved in the .vox (MVLK chunk) beside every instance's own voxels, so other readers see the whole scene; reopening offline keeps the links. One undo step. Replies with object, name, template (id, name, voxels), turn, recolor, instances (names), and created (object, name, position).", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name to place. Defaults to the active object."},
+            "positions": {"type": "array", "minItems": 1, "maxItems": 4096, "description": "World positions of the new instances, [x, y, z] whole cells each -1024..=1023, 1..=4096 of them.", "items": {"type": "array", "items": {"type": "integer"}}},
+            "makeActive": with_default(bool_prop("Make the last new instance the active object. Defaults to false."), json!(false))
+        }), &["positions"]),
+        define("set_instance", "Change a linked instance's local overrides: recolor (a list of {from, to} slot pairs, replacing the previous list; [] clears it) shows template slot from as slot to in this instance only, and templateName renames the template every instance shares. An edit made in a recolored instance goes back to the template in the template's slots. One undo step. Replies as instance_object without created.", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."},
+            "recolor": {"type": "array", "maxItems": 255, "description": "This instance's recolor override: [{\"from\": 1, \"to\": 4}], each slot 1..=255 and each from once. [] clears it.", "items": {"type": "object", "properties": {
+                "from": {"type": "integer", "minimum": 1, "maximum": 255, "description": "The template's slot."},
+                "to": {"type": "integer", "minimum": 1, "maximum": 255, "description": "The slot this instance shows instead."}
+            }, "required": ["from", "to"]}},
+            "templateName": {"type": "string", "description": "A new name for the template, shared by every instance."}
+        }), &[]),
+        define("make_independent", "Unlink an object from its template: it keeps the voxels it shows (with its turn and recolor) and is edited on its own; the other instances stay linked. Nothing changes for an object that is not linked. One undo step. Replies with object, name, template (null), and changed.", json!({
+            "object": {"type": ["integer", "string"], "description": "Object index or name. Defaults to the active object."}
+        }), &[]),
+        define("list_templates", "The templates in use: id, name, voxels, and instances (object index and name), in document order.", json!({}), &[]),
+        define("set_parent", "Parent an object to another (by name, like markers), or unparent it with parent null. Nothing moves: positions are world cells, so the world transform is kept. Afterwards moving, turning, flipping, or snapping the parent takes the child along. Refused when the parent is the object itself, is inside it (a cycle), or shares its name with another object. Saved in the .vox (MVHR chunk). One undo step. Replies with object, name, parent, children (names), and position.", json!({
+            "object": {"type": ["integer", "string"], "description": "The child, by index or name. Defaults to the active object."},
+            "parent": {"type": ["integer", "string", "null"], "description": "The new parent, by index or name; null unparents."}
+        }), &["parent"]),
+        define("group_objects", "Group objects under a new object without voxels, placed at the lowest corner of their occupied cells: a group moves, turns, and snaps its members together. A member whose parent is another member keeps it; the group takes the members' common parent when they share one. Nothing moves. An empty group is saved as a one-cell empty model with the MVHR chunk. One undo step. Replies as set_parent for the group.", json!({
+            "objects": {"type": "array", "minItems": 1, "description": "Members, by index or name. Defaults to the Object mode selection, or the active object.", "items": {"type": ["integer", "string"]}},
+            "name": str_prop("The group's name. Defaults to Group N.")
+        }), &[]),
+        define("ungroup", "Hand an object's children to its own parent (nothing moves) and remove it when it holds no voxels, stack, link, strands, skin, script, bone binding or markers. One undo step. Replies with name, removed, and children (names).", json!({
+            "object": {"type": ["integer", "string"], "description": "The group, by index or name. Defaults to the active object."}
+        }), &[]),
+        define("snap_object", "Move an object and everything below it so the lowest corner of its occupied cells (its position, without voxels) lands on a multiple of grid, or so its connector marker connector meets the connector marker to of another object, to the nearest cell. One undo step. Replies as set_parent with moved ([dx, dy, dz]) and, for connectors, opposed (whether the two connectors face each other).", json!({
+            "object": {"type": ["integer", "string"], "description": "The object a grid snap moves, by index or name. Defaults to the active object. A connector snap moves the connector's own object."},
+            "grid": {"type": "integer", "minimum": 1, "maximum": 256, "description": "Grid step in cells, 1..=256."},
+            "connector": str_prop("A connector marker of the object to move."),
+            "to": str_prop("The connector marker, on another object, to meet.")
+        }), &[]),
         define("split_object", "Move (or copy) an object's cells in boxes, of some slots, or both, into a new or existing object at the same world positions: cut a carve_from_views blockout into rig parts (head, flippers, tail) instead of a carve per part plus complement erases. A new object takes the source's position (same local cells); an existing target (into) takes them at its own offset, replacing what it holds there. One undo step. Replies with target, name, created, cells (taken), replaced, position, sourceVoxels, targetVoxels, and bounds (target local).", json!({
             "index": {"type": ["integer", "string"], "description": "Source object index or name. Defaults to the active object."},
             "boxes": {"type": "array", "description": "One inclusive box [x0, y0, z0, x1, y1, z1] in the source's local cells, or a list of up to 64. A cell inside any of them is selected. Omit to select by slots alone."},

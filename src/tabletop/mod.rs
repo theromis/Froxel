@@ -19,10 +19,14 @@
 //!
 //! See `docs/research/visionos-rust-progress.md`.
 
+pub mod dock;
 pub mod ffi;
+pub mod grab;
 pub mod hands;
+pub mod library;
 pub mod meshes;
 pub mod placement;
+pub mod usdz;
 
 use std::path::{Path, PathBuf};
 
@@ -39,6 +43,9 @@ pub const ARM_SECONDS: f64 = 0.08;
 pub const MAX_ARM_SPEED: f32 = 1.5;
 /// The most cells one stroke event fills between its ray and the last one.
 pub const MAX_STROKE_STEPS: i32 = 64;
+/// A system pinch with no event for this long, seconds, no longer counts
+/// toward a two-pinch grab (its end was lost).
+pub const DOWN_STALE: f64 = 20.0;
 /// The default build box: footprint and height in cells.
 pub const BOX_FOOTPRINT: i32 = 32;
 pub const BOX_HEIGHT: i32 = 32;
@@ -109,6 +116,14 @@ pub enum Outcome {
     /// A system pinch while hand tracking runs and sees a hand: the hand's
     /// own pinch edits, so this one is ignored until it ends.
     HandsActive = 9,
+    /// Two pinches hold the model ([`grab`]): it moves, turns and scales
+    /// with them; any stroke was cancelled.
+    Grabbed = 10,
+    /// A hand let go of a grab: the model stays where it was left, and the
+    /// shell moves its world anchor there.
+    Moved = 11,
+    /// A hand pinched an item of the dock ([`dock`]): no edit.
+    Picked = 12,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -151,6 +166,15 @@ pub struct Tabletop {
     meshes: meshes::Meshes,
     recovery: Option<Recovery>,
     hands: hands::Hands,
+    /// System pinches that are down, with their grip points: a second one
+    /// starts a [`grab`].
+    downs: Vec<(u32, Vec3, f64)>,
+    grab: Option<grab::Grab>,
+    placement_epoch: u32,
+    dock: dock::Dock,
+    /// The mirror axis (0 X, 1 Y) when on, and its plane in world cells.
+    mirror: Option<usize>,
+    mirror_at: f32,
     pub status: String,
 }
 
@@ -163,6 +187,10 @@ pub struct Preview {
     pub write: (i32, i32, i32),
     pub ground: bool,
     pub inside: bool,
+    /// The brush's cells around the cell it edits, inclusive, in world
+    /// cells, clipped to the build box (one cell for a 1-cell brush).
+    pub brush_min: (i32, i32, i32),
+    pub brush_max: (i32, i32, i32),
 }
 
 impl Default for Tabletop {
@@ -197,20 +225,29 @@ impl Tabletop {
             meshes: meshes::Meshes::default(),
             recovery: None,
             hands: hands::Hands::default(),
+            downs: Vec::new(),
+            grab: None,
+            placement_epoch: 0,
+            dock: dock::Dock::default(),
+            mirror: None,
+            mirror_at: 0.0,
             status: String::new(),
         };
+        table.session.brush_size = 1;
         table.setup_tool();
         table.fit_box();
         table
     }
 
-    /// The editor state the tabletop edits with: the Brush, one cell, no
-    /// mirror, Model mode, the edit view, and the active slot from the
-    /// editor's own default.
+    /// The editor state the tabletop edits with: the Brush (its size kept,
+    /// within 1 to [`dock::MAX_BRUSH`]), Model mode, the edit view, the
+    /// tabletop's mirror, and the active slot from the editor's own default.
     fn setup_tool(&mut self) {
         let s = &mut self.session;
         s.tool = Tool::Brush;
-        s.brush_size = 1;
+        s.brush_size = s.brush_size.clamp(1, dock::MAX_BRUSH);
+        s.brush_shape = crate::state::BrushShape::Square;
+        s.brush_3d = true;
         s.tool_mode = self.mode.tool_mode();
         s.editor_mode = crate::state::EditorMode::Model;
         s.render_mode = crate::state::RenderMode::Edit;
@@ -355,7 +392,8 @@ impl Tabletop {
     /// unfreezes. The pose keeps only its position and heading.
     pub fn update_anchor(&mut self, room_from_anchor: Option<Mat4>, tracked: bool) {
         if let Some(m) = room_from_anchor {
-            if m.is_finite() {
+            // While two hands hold the model they place it, not the anchor.
+            if m.is_finite() && self.grab.is_none() {
                 self.placement.pose = Pose::from_matrix(m);
             }
         }
@@ -382,13 +420,15 @@ impl Tabletop {
     }
 
     /// Restore a saved placement record (cell size, yaw, focus) after a
-    /// relaunch, once the shell found its world anchor again.
+    /// relaunch, once the shell found its world anchor again. A cell size
+    /// a two-hand scale left is kept (within the scale range).
     pub fn restore_placement(&mut self, record: Placement) -> bool {
-        if !record.pose.at.is_finite() || !record.focus.is_finite() {
+        if !record.pose.at.is_finite() || !record.focus.is_finite() || !record.pose.yaw.is_finite()
+        {
             return false;
         }
         self.placement = Placement {
-            cell: placement::snap_cell(record.cell),
+            cell: placement::clamp_cell(record.cell),
             ..record
         };
         self.stage = Stage::Placed;
@@ -413,6 +453,86 @@ impl Tabletop {
         self.session.palette_slots = std::iter::once(slot).collect();
         self.session.palette_anchor = slot;
         true
+    }
+
+    /// The brush edge in cells.
+    pub fn brush_size(&self) -> i32 {
+        self.session.brush_size
+    }
+
+    /// The brush edge, 1 to [`dock::MAX_BRUSH`] cells: a cube of that edge
+    /// around the cell a pinch edits, clipped to the build box. A stroke in
+    /// progress is cancelled. Returns whether it changed.
+    pub fn set_brush_size(&mut self, size: i32) -> bool {
+        let size = size.clamp(1, dock::MAX_BRUSH);
+        if size == self.session.brush_size {
+            return false;
+        }
+        self.cancel_all();
+        self.session.brush_size = size;
+        true
+    }
+
+    /// The mirror: `Some(0)` across X (left and right as the model faces
+    /// the person), `Some(1)` across Y (front and back), `None` off. The
+    /// plane is fixed when it is turned on: through the middle of the
+    /// model's cells, or of the build box when there are none. Returns
+    /// whether it changed.
+    pub fn set_mirror(&mut self, axis: Option<usize>) -> bool {
+        let axis = axis.filter(|a| *a < 2);
+        if axis == self.mirror {
+            return false;
+        }
+        self.cancel_all();
+        self.mirror = axis;
+        self.apply_mirror();
+        true
+    }
+
+    /// The mirror axis and its plane in world cells.
+    pub fn mirror(&self) -> Option<(usize, f32)> {
+        self.mirror.map(|axis| (axis, self.mirror_at))
+    }
+
+    /// Put the tabletop's mirror into the editor's viewport mirror, which
+    /// every Brush stamp reads, with its plane in the active object's cells.
+    fn apply_mirror(&mut self) {
+        let field = &mut self.session.edit.viewport_mirror;
+        let Some(axis) = self.mirror else {
+            field.on = false;
+            return;
+        };
+        let t = self.session.active().translation;
+        let shift = [t.0, t.1, t.2][axis];
+        let cells = &self.session.active().cells;
+        let local = match crate::tools::Mirror::about_centre(axis, cells.keys().copied()) {
+            Some(m) => m.twice as f32 * 0.5,
+            None => {
+                let f = self.build.focus();
+                [f.x, f.y][axis] - shift as f32
+            }
+        };
+        self.mirror_at = local + shift as f32;
+        let field = &mut self.session.edit.viewport_mirror;
+        field.on = true;
+        field.axis = axis;
+        field.at = format!("{local}");
+    }
+
+    /// Whether a local cell of the active object is in the build box.
+    fn local_inside(&self) -> impl Fn((i32, i32, i32)) -> bool {
+        let t = self.session.active().translation;
+        let build = self.build;
+        move |c| build.contains((c.0 + t.0, c.1 + t.1, c.2 + t.2))
+    }
+
+    /// After a stamp: a wide brush or its mirror may have reached past the
+    /// build box (into the table); put those cells back.
+    fn clip_stroke(&mut self) {
+        if self.session.brush_size > 1 || self.mirror.is_some() {
+            let inside = self.local_inside();
+            self.session.tabletop_clip(inside);
+        }
     }
 
     fn editable(&self) -> bool {
@@ -444,12 +564,27 @@ impl Tabletop {
             return None;
         }
         let target = self.target(Ray { origin, dir })?;
+        let inside = self.local_inside();
+        let mut lo = self.to_world(target.write);
+        let mut hi = lo;
+        for c in self
+            .session
+            .tabletop_footprint(target.write, target.normal)
+            .into_iter()
+            .filter(|c| inside(*c))
+        {
+            let w = self.to_world(c);
+            lo = (lo.0.min(w.0), lo.1.min(w.1), lo.2.min(w.2));
+            hi = (hi.0.max(w.0), hi.1.max(w.1), hi.2.max(w.2));
+        }
         Some(Preview {
             cell: self.to_world(target.cell),
             normal: target.normal,
             write: self.to_world(target.write),
             ground: target.ground,
             inside: self.inside(&target) && !self.locked,
+            brush_min: lo,
+            brush_max: hi,
         })
     }
 
@@ -470,6 +605,32 @@ impl Tabletop {
             self.ignore(hand);
             return Outcome::HandsActive;
         }
+        if !direct && self.can_grab() {
+            // Every system pinch that is down on the placed model is
+            // remembered with its grip point, refused or not: a second one
+            // holds the model. A pinch with no event for DOWN_STALE seconds
+            // lost its end somewhere and no longer counts.
+            let point = self.grip_point(origin, dir);
+            self.downs
+                .retain(|d| d.0 != hand && time - d.2 < DOWN_STALE);
+            if let Some(grab) = self.grab {
+                if grab.holds(hand) {
+                    // The same id began again without an end: start over.
+                    self.grab_cancel();
+                } else {
+                    // A third pinch during a grab does nothing.
+                    self.ignore(hand);
+                    self.downs.push((hand, point, time));
+                    return Outcome::Ignored;
+                }
+            }
+            let other = self.downs.last().copied();
+            self.downs.push((hand, point, time));
+            if let Some((other, at, _)) = other {
+                self.ignored.retain(|h| *h != other && *h != hand);
+                return self.grab_start(other, at, hand, point);
+            }
+        }
         if !matches!(self.pinch, Pinch::Idle) {
             let active = match self.pinch {
                 Pinch::Armed { hand, .. } | Pinch::Stroking { hand, .. } => hand,
@@ -483,7 +644,7 @@ impl Tabletop {
                 return Outcome::SecondHand;
             }
             // The same hand again without an end: the old one is lost.
-            self.cancel_all();
+            self.drop_stroke();
         }
         self.ignored.retain(|h| *h != hand);
         if !self.editable() {
@@ -515,6 +676,14 @@ impl Tabletop {
     /// The pinch moved.
     pub fn pinch_move(&mut self, hand: u32, time: f64, origin: Vec3, dir: Vec3) -> Outcome {
         let ray = Ray { origin, dir };
+        let point = self.grip_point(origin, dir);
+        if let Some(down) = self.downs.iter_mut().find(|d| d.0 == hand) {
+            down.1 = point;
+            down.2 = time;
+            if self.grab.is_some_and(|g| g.holds(hand)) {
+                return self.grab_move(hand, point);
+            }
+        }
         match self.pinch {
             Pinch::Armed {
                 hand: armed,
@@ -536,6 +705,7 @@ impl Tabletop {
                 };
                 // The stroke starts where the pinch began, then follows.
                 self.session.tabletop_pointer(Phase::Press, cells);
+                self.clip_stroke();
                 self.pinch = Pinch::Stroking { hand, last: start };
                 self.drag(hand, ray);
                 Outcome::Edited
@@ -602,6 +772,7 @@ impl Tabletop {
         }
         if let Some((origin, dir)) = self.cell_ray(ray) {
             self.session.tabletop_pointer(Phase::Drag, (origin, dir));
+            self.clip_stroke();
             self.pinch = Pinch::Stroking { hand, last: ray };
         }
     }
@@ -610,6 +781,14 @@ impl Tabletop {
     /// as one undo step.
     pub fn pinch_end(&mut self, hand: u32, _time: f64, origin: Vec3, dir: Vec3) -> Outcome {
         let ray = Ray { origin, dir };
+        if self.grab.is_some_and(|g| g.holds(hand)) {
+            self.grab_move(hand, self.grip_point(origin, dir));
+            self.downs.retain(|d| d.0 != hand);
+            let outcome = self.grab_end();
+            self.ignored.retain(|h| *h != hand);
+            return outcome;
+        }
+        self.downs.retain(|d| d.0 != hand);
         let outcome = match self.pinch {
             Pinch::Armed {
                 hand: armed,
@@ -622,7 +801,11 @@ impl Tabletop {
                 }
                 match self.cell_ray(start) {
                     Some(cells) => {
-                        self.session.tabletop_pointer(Phase::Tap, cells);
+                        // Press, clip to the box, then commit without a
+                        // second stamp: one undo step, as a tap.
+                        self.session.tabletop_pointer(Phase::Press, cells);
+                        self.clip_stroke();
+                        self.session.tabletop_pointer(Phase::Finish, cells);
                         Outcome::Committed
                     }
                     None => Outcome::Ignored,
@@ -640,7 +823,11 @@ impl Tabletop {
                     _ => last,
                 };
                 match self.cell_ray(end) {
-                    Some(cells) => self.session.tabletop_pointer(Phase::Release, cells),
+                    Some(cells) => {
+                        self.session.tabletop_pointer(Phase::Drag, cells);
+                        self.clip_stroke();
+                        self.session.tabletop_pointer(Phase::Finish, cells);
+                    }
                     None => self.session.cancel_stroke(),
                 }
                 Outcome::Committed
@@ -657,6 +844,12 @@ impl Tabletop {
     /// The system cancelled the pinch (or the hand lost tracking): drop the
     /// stroke and put its cells back.
     pub fn pinch_cancel(&mut self, hand: u32) -> Outcome {
+        self.downs.retain(|d| d.0 != hand);
+        if self.grab.is_some_and(|g| g.holds(hand)) {
+            self.grab_cancel();
+            self.ignored.retain(|h| *h != hand);
+            return Outcome::Cancelled;
+        }
         let active = match self.pinch {
             Pinch::Armed { hand, .. } | Pinch::Stroking { hand, .. } => Some(hand),
             Pinch::Idle => None,
@@ -675,14 +868,25 @@ impl Tabletop {
         }
     }
 
-    /// Drop any pinch, and any stroke the session holds, restoring cells.
+    /// Drop any pinch, and any stroke the session holds, restoring cells;
+    /// put a model held by two hands back where the grab found it. Pinches
+    /// still down are ignored until they end.
     pub fn cancel_all(&mut self) {
+        self.drop_stroke();
+        self.grab_cancel();
+        for (hand, _, _) in std::mem::take(&mut self.downs) {
+            self.ignore(hand);
+        }
+        // A closed hand must open before it edits again.
+        self.hands.interrupt();
+    }
+
+    /// Drop the pinch and the stroke in progress, restoring its cells.
+    fn drop_stroke(&mut self) {
         if matches!(self.pinch, Pinch::Stroking { .. }) || self.session.tabletop_stroking() {
             self.session.cancel_stroke();
         }
         self.pinch = Pinch::Idle;
-        // A closed hand must open before it edits again.
-        self.hands.interrupt();
     }
 
     pub fn stroking(&self) -> bool {
@@ -741,7 +945,82 @@ impl Tabletop {
         self.session.write_vox(path)
     }
 
+    /// Save into the folder `dir` without replacing another file: the
+    /// document's own file when it already lives there, otherwise a new
+    /// name from the document's name (`Frog copy.vox`, `Frog copy 2.vox`,
+    /// `Tabletop.vox`, `Tabletop 2.vox`, …). Returns the path written.
+    pub fn save_in(&mut self, dir: &Path) -> Result<PathBuf, String> {
+        let path = self.save_path_in(dir)?;
+        self.save(&path)?;
+        Ok(path)
+    }
+
+    /// Where [`Tabletop::save_in`] would write.
+    pub fn save_path_in(&self, dir: &Path) -> Result<PathBuf, String> {
+        let canonical = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+        if let Some(own) = &self.session.path {
+            if own.parent().map(canonical) == Some(canonical(dir)) {
+                return Ok(own.clone());
+            }
+        }
+        self.free_path_in(dir, "vox")
+    }
+
+    /// Export USDZ into the folder `dir` under a free name from the
+    /// document's name (`Frog copy.usdz`, `Frog copy 2.usdz`, …): an export
+    /// never replaces a file. Returns the path written.
+    pub fn export_usdz_in(&self, dir: &Path) -> Result<PathBuf, String> {
+        let path = self.free_path_in(dir, "usdz")?;
+        self.export_usdz(&path)?;
+        Ok(path)
+    }
+
+    /// A name in `dir` no file has (in any case), from the document's name.
+    fn free_path_in(&self, dir: &Path, extension: &str) -> Result<PathBuf, String> {
+        let stem = self
+            .session
+            .path
+            .as_ref()
+            .and_then(|p| p.file_stem())
+            .map(|s| s.to_string_lossy().into_owned())
+            .or_else(|| self.session.name_hint.clone())
+            .unwrap_or_else(|| "Tabletop".into());
+        let stem: String = stem
+            .chars()
+            .map(|c| {
+                if matches!(c, '/' | '\\' | ':') || c.is_control() {
+                    '_'
+                } else {
+                    c
+                }
+            })
+            .collect();
+        let stem = match stem.trim().trim_start_matches('.') {
+            "" => "Tabletop".to_string(),
+            s => s.to_string(),
+        };
+        let taken = |name: &str| {
+            std::fs::read_dir(dir).is_ok_and(|list| {
+                list.flatten()
+                    .any(|e| e.file_name().to_string_lossy().eq_ignore_ascii_case(name))
+            })
+        };
+        for n in 1..10_000 {
+            let name = if n == 1 {
+                format!("{stem}.{extension}")
+            } else {
+                format!("{stem} {n}.{extension}")
+            };
+            let path = dir.join(&name);
+            if !path.exists() && !taken(&name) {
+                return Ok(path);
+            }
+        }
+        Err(format!("No free file name for {stem} in {}", dir.display()))
+    }
+
     fn after_load(&mut self) {
+        self.dock = Default::default();
         self.setup_tool();
         self.meshes.reset();
         if self.stage == Stage::Unplaced || self.stage == Stage::Candidate {
@@ -753,6 +1032,7 @@ impl Tabletop {
             self.fit_box();
             self.placement.focus = focus;
         }
+        self.apply_mirror();
     }
 
     /// Whether the document differs from its last save. The editor's check
@@ -842,8 +1122,8 @@ impl Tabletop {
 }
 
 /// The world-cell bounds of every visible object.
-fn world_bounds(session: &Session) -> Option<((i32, i32, i32), (i32, i32, i32))> {
-    let mut out: Option<((i32, i32, i32), (i32, i32, i32))> = None;
+fn world_bounds(session: &Session) -> Option<placement::CellBounds> {
+    let mut out: Option<placement::CellBounds> = None;
     for object in session.objects.iter().filter(|o| !o.hidden) {
         let t = object.translation;
         for cell in object.cells.keys() {

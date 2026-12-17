@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: несвязных частей: {1} (отдельных деталей: {2}, мелких обрывков: {3}), вокселей вне самой большой: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: вокселей без зеркальной пары по {2}: {1}, пар другого цвета: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-перетаскивание перемещает. Вставка попадает на грань под курсором.
+	Linked instance	Связанный экземпляр
+	Copies that share these voxels: editing one changes them all.	Копии с общими вокселями: правка одной меняет все.
+	Template	Шаблон
+	Instances: {0}	Экземпляров: {0}
+	Show a template slot as another slot in this instance only	Показывать слот шаблона другим слотом только в этом экземпляре
+	Place linked copy	Связанная копия
+	Add a linked copy beside this object; the first one makes it a template	Добавить связанную копию рядом с объектом; первая делает его шаблоном
+	Select instances	Выбрать экземпляры
+	Select every instance of this template	Выбрать все экземпляры этого шаблона
+	Make independent	Сделать независимым
+	Keep these voxels and stop following the template	Оставить эти воксели и больше не следовать шаблону
+	Hierarchy	Иерархия
+	Objects below this one move, turn, and snap with it.	Объекты под этим двигаются, поворачиваются и привязываются вместе с ним.
+	Children: {0}	Дочерних: {0}
+	Group selection	Сгруппировать выбранное
+	Group the selected objects under a new empty object	Сгруппировать выбранные объекты под новым пустым объектом
+	Ungroup	Разгруппировать
+	Give the children to this object's parent and remove it when empty	Передать дочерние объекты родителю этого объекта и удалить его, если он пуст
+	Grid	Сетка
+	Snap to grid	Привязать к сетке
+	Move this object and everything below it so its lowest corner lands on the grid	Сдвинуть этот объект и всё под ним так, чтобы его нижний угол лёг на сетку
+	Meet	Соединить
+	Move this object so its connector meets the connector of another object	Сдвинуть этот объект так, чтобы его соединитель встретился с соединителем другого объекта

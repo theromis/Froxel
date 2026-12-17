@@ -145,11 +145,10 @@ impl Session {
         } else {
             forward
         };
+        // Children move with their parents.
         let bases = self
-            .object_selection
-            .iter()
-            .copied()
-            .filter(|member| *member < self.objects.len())
+            .with_descendants(&self.object_selection)
+            .into_iter()
             .map(|member| {
                 (
                     member,

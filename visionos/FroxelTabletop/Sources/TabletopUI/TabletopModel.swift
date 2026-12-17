@@ -22,6 +22,29 @@ public final class TabletopModel {
     /// The person's choice to build with bare hands (kept across launches).
     public private(set) var handsWanted = UserDefaults.standard.bool(forKey: TabletopModel.handsKey)
     public private(set) var handStatus: HandTrackingStatus = .off
+    /// The bundled models (the editor library's starters).
+    public let library = FroxelCore.library()
+    enum Replacement {
+        case blank
+        case file(URL)
+        case library(LibraryEntry)
+    }
+    var pendingReplacement: Replacement?
+
+    func replace(_ action: Replacement, discard: Bool = false) {
+        guard discard || state?.unsaved == false else {
+            pendingReplacement = action
+            return
+        }
+        switch action {
+        case .blank: newDocument()
+        case .file(let url): open(url)
+        case .library(let entry): openLibrary(entry, discard: discard)
+        }
+    }
+
+    /// The last USDZ written, for the share link.
+    public private(set) var exported: URL?
 
     @ObservationIgnored let renderer = ChunkRenderer()
     /// The last hand frame the core reported.
@@ -37,6 +60,8 @@ public final class TabletopModel {
     @ObservationIgnored private var anchorID: UUID?
     @ObservationIgnored private var restoring: (UUID, PlacementRecord)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
+    /// The placement epoch the world anchor was made for.
+    @ObservationIgnored private var anchoredEpoch: UInt32 = 0
 
     private static let anchorKey = "tabletop.anchor"
     private static let placementKey = "tabletop.placement"
@@ -94,9 +119,37 @@ public final class TabletopModel {
             state = next
             renderer.update(state: next)
             renderer.apply(try core.syncMeshes())
+            if next.placementEpoch != anchoredEpoch {
+                anchoredEpoch = next.placementEpoch
+                // A grab or a library model moved the placement: the world
+                // anchor follows (only once placed; a candidate has none).
+                if next.stage == .placed || next.stage == .lost { reanchor() }
+            }
         } catch {
             status = "\(error)"
         }
+    }
+
+    /// Move the world anchor to the core's placement and keep the record.
+    /// The old anchor stops reporting at once, so its stale pose never
+    /// reaches the core.
+    private func reanchor() {
+        guard let core else { return }
+        let old = anchorID
+        anchorID = nil
+        trace("reanchor epoch=\(anchoredEpoch)")
+        Task {
+            if let old { await arkit.removeAnchor(old) }
+            guard let record = try? core.placement(), let pose = try? core.anchorPose() else { return }
+            anchorID = await arkit.addAnchor(at: pose)
+            Self.keepRecord(anchorID, record)
+        }
+    }
+
+    private static func keepRecord(_ id: UUID?, _ record: PlacementRecord) {
+        guard let id, let data = try? JSONEncoder().encode(record) else { return }
+        UserDefaults.standard.set(id.uuidString, forKey: anchorKey)
+        UserDefaults.standard.set(data, forKey: placementKey)
     }
 
     // MARK: Immersive space and ARKit
@@ -210,6 +263,8 @@ public final class TabletopModel {
         applyHandFrame(time: CACurrentMediaTime(), head: arkit.head(), hands: hands)
     }
 
+    func currentDock() -> DockState? { try? core?.dock() }
+
     /// One hand frame through the core, real or synthetic: it decides the
     /// cursors, targets and edits; this draws them.
     @discardableResult
@@ -220,11 +275,18 @@ public final class TabletopModel {
             let next = try core.handFrame(time: time, hands: hands)
             handsState = next
             renderer.showHands(next, mode: state?.mode ?? .add)
+            renderer.showDock(try core.dock())
             let events = next.both.compactMap(\.outcome)
             if !events.isEmpty {
                 trace("hand-events \(events) cells=\(state?.cellCount ?? 0)")
                 if events.contains(.outside) { status = "Outside the build area." }
                 if events.contains(.blocked), state?.stage == .lost { status = "Hold still, finding your table." }
+                if events.contains(.grabbed) { status = "Move, turn or scale with both hands." }
+                if events.contains(.moved) || events.contains(.picked) { status = "" }
+                if events.contains(.cancelled), !next.grabbing, state?.grabbing == true { status = "The move was cancelled." }
+                refresh()
+            } else if next.grabbing {
+                // The model follows the hands every frame.
                 refresh()
             }
             return next
@@ -265,10 +327,7 @@ public final class TabletopModel {
             guard let record = try? core.placement(), let pose = try? core.anchorPose() else { return }
             if let old = anchorID { await arkit.removeAnchor(old) }
             anchorID = await arkit.addAnchor(at: pose)
-            if let id = anchorID, let data = try? JSONEncoder().encode(record) {
-                UserDefaults.standard.set(id.uuidString, forKey: Self.anchorKey)
-                UserDefaults.standard.set(data, forKey: Self.placementKey)
-            }
+            Self.keepRecord(anchorID, record)
             await arkit.stopPlanes()
         }
     }
@@ -290,6 +349,14 @@ public final class TabletopModel {
         run { try $0.setSlot(slot) }
     }
     public func setLocked(_ locked: Bool) { run { try $0.setLocked(locked) } }
+    public func setBrushSize(_ size: Int) {
+        trace("setBrushSize \(size)")
+        run { try $0.setBrushSize(size) }
+    }
+    public func setMirror(_ mirror: Mirror) {
+        trace("setMirror \(mirror)")
+        run { try $0.setMirror(mirror) }
+    }
     public func undo() { run { try $0.undo() } }
     public func redo() { run { try $0.redo() } }
 
@@ -343,6 +410,13 @@ public final class TabletopModel {
             case .handsActive:
                 // The same pinch reaches the core from the hand skeleton.
                 renderer.showTarget(nil, mode: .add)
+            case .grabbed:
+                // Two pinches hold the model: no edit target.
+                if phase == .begin { status = "Move, turn or scale with both hands." }
+                renderer.showTarget(nil, mode: .add)
+            case .moved:
+                status = ""
+                renderer.showTarget(nil, mode: .add)
             default:
                 renderer.showTarget(nil, mode: .add)
             }
@@ -354,36 +428,81 @@ public final class TabletopModel {
     /// Like `open`: the old document's chunks are not reported as removed,
     /// so the renderer drops them and the core sends every mesh again.
     public func newDocument() {
-        renderer.removeAll()
         run { core in
             try core.newDocument()
+            status = ""
+            renderer.removeAll()
+            exported = nil
             try core.resetMeshes()
         }
     }
 
-    public func save() {
+    /// Save to Documents: the document's own file when it lives there,
+    /// otherwise a new name; the core never replaces another file.
+    @discardableResult
+    public func save() -> URL? {
+        var saved: URL?
         run { core in
-            let url = try Self.documentsFolder().appendingPathComponent("Tabletop.vox")
-            try core.save(url)
+            let url = try core.save(in: Self.documentsFolder())
+            saved = url
             status = "Saved \(url.lastPathComponent)."
         }
+        trace("save \(saved?.lastPathComponent ?? "failed")")
+        return saved
+    }
+
+    /// The model as USDZ in Documents, under a free name.
+    @discardableResult
+    public func exportUSDZ() -> URL? {
+        var written: URL?
+        run { core in
+            let url = try core.exportUSDZ(in: Self.documentsFolder())
+            written = url
+            exported = url
+            status = "Exported \(url.lastPathComponent)."
+        }
+        return written
+    }
+
+    /// Put library model `entry` on the table as an unsaved copy. With
+    /// unsaved changes the window asks first (`pendingReplacement`).
+    public func openLibrary(_ entry: LibraryEntry, discard: Bool = false) {
+        guard let core else { return }
+        trace("library \(entry.name) discard=\(discard)")
+        do {
+            if entry.parametric { status = "Building \(entry.name)…" }
+            try core.openLibrary(entry.index, discard: discard)
+            renderer.removeAll()
+            exported = nil
+            try core.resetMeshes()
+            pendingReplacement = nil
+            status = "Opened a copy of \(entry.name). Pinch with both hands to move, turn or scale it."
+        } catch let error as FroxelError where error.refusedInState {
+            pendingReplacement = .library(entry)
+        } catch {
+            status = "\(error)"
+        }
+        refresh()
     }
 
     public func open(_ url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        renderer.removeAll()
         run { core in
             try core.open(url)
+            renderer.removeAll()
+            exported = nil
             try core.resetMeshes()
             status = "Opened \(url.lastPathComponent)."
         }
     }
 
     public func recover() {
-        renderer.removeAll()
         run { core in
             try core.recover(index: 0)
+            status = "Recovered unsaved work."
+            renderer.removeAll()
+            exported = nil
             try core.resetMeshes()
         }
         offeredRecovery = 0

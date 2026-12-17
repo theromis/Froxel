@@ -7,6 +7,12 @@ when the state below changes.
 
 ## Where things stand
 
+- The [scene editor](scenes.md) and [spatial editor](research/spatial-080-progress.md)
+  share the same 14 built-in models. Linked edits, hierarchy, grid and
+  connector snapping are integrated. Use the rustup toolchain for both
+  Cargo and Clippy on this Mac (`PATH="$HOME/.cargo/bin:$PATH"`).
+  The release version stays unchanged until the release checklist runs.
+
 - The 0.8.0 development tree includes the native [Froxel Tabletop](research/visionos-rust-progress.md)
   prototype alongside the iPad app. Run `visionos/build-simulator.sh` from
   the repository root on Apple silicon. It takes the shared build lock itself.

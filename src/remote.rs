@@ -15,7 +15,9 @@ mod collision;
 mod edit;
 mod export;
 mod foliage;
+pub(crate) mod hierarchy;
 mod import;
+pub(crate) mod links;
 mod markers;
 mod modifiers;
 mod organic;
@@ -385,15 +387,9 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                 .iter()
                 .map(|object| object.cells.values().filter(|slot| **slot != 0).count())
                 .sum();
-            // Models written: an object with a modifier stack is one even
-            // when its result is empty.
-            let objects = session
-                .objects
-                .iter()
-                .filter(|object| {
-                    object.modifiers.is_some() || object.cells.values().any(|slot| *slot != 0)
-                })
-                .count();
+            // Models written: an object with a modifier stack or a link, or
+            // a parent its children name, is one even without voxels.
+            let objects = session.saved_models();
             Ok(json!({"path": path, "voxels": voxels, "objects": objects}))
         }
         "document.inspect" => inspect(session, &params),
@@ -714,6 +710,14 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "modifiers.set" => modifiers::set(session, &params),
         "modifiers.clear" => modifiers::clear(session, &params),
         "modifiers.get" => modifiers::get(session, &params),
+        "object.instance" => links::instance(session, &params),
+        "object.set_instance" => links::set(session, &params),
+        "object.make_independent" => links::independent(session, &params),
+        "object.templates" => links::list(session, &params),
+        "object.set_parent" => hierarchy::set_parent(session, &params),
+        "object.group" => hierarchy::group(session, &params),
+        "object.ungroup" => hierarchy::ungroup(session, &params),
+        "object.snap" => hierarchy::snap(session, &params),
         "object.mirror" => {
             let index = req_i32(&params, "index")?;
             if index < 0 {
@@ -944,6 +948,8 @@ fn inspect(session: &Session, params: &Value) -> Result<Value, String> {
                 "bone": object.bone,
                 "skin": object.skin.as_ref().map(skin_json),
                 "bricks": if object.skin.is_some() { session.skin_boxes(index).len() } else { 0 },
+                "template": object.link.as_ref().map(|link| json!({"id": link.template.id, "name": link.template.name})),
+                "parent": object.parent,
             })
         })
         .collect();

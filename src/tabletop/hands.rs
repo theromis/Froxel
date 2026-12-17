@@ -238,6 +238,11 @@ struct Hand {
     shown: Option<(i32, i32, i32)>,
     /// The last ray an edit was sent with (the release uses it).
     last_sent: Option<Ray>,
+    /// When the gap last closed below [`PINCH_ON`] (reset when it opens).
+    closed_at: Option<f64>,
+    /// Closed for [`PINCH_CONFIRM`] and not yet opened, whatever the edit
+    /// made of it: two such hands hold the model ([`super::grab`]).
+    pinched: bool,
 }
 
 /// What one hand shows and did in the last frame.
@@ -256,6 +261,8 @@ pub struct HandReport {
     pub target: Option<Preview>,
     /// The pinch event this frame made, if any.
     pub outcome: Option<Outcome>,
+    /// The dock item ([`super::dock`]) this hand's cursor is on.
+    pub docked: Option<usize>,
 }
 
 /// Hand tracking state kept by the tabletop.
@@ -265,6 +272,9 @@ pub struct Hands {
     hands: [Hand; 2],
     owner: Option<Chirality>,
     reports: [HandReport; 2],
+    /// Both hands pinched and a grab began (or ended) since: no new grab
+    /// until one of them opens.
+    grab_latched: bool,
 }
 
 impl Hands {
@@ -280,6 +290,11 @@ impl Hands {
 
     pub fn owner(&self) -> Option<Chirality> {
         self.owner
+    }
+
+    /// The hand is pinched (closed and confirmed), editing or not.
+    pub fn pinched(&self, hand: Chirality) -> bool {
+        self.hands[hand as usize].pinched
     }
 
     /// An edit was cancelled from outside the hands (mode change, lock,
@@ -311,10 +326,12 @@ impl Tabletop {
     /// cancels a hand stroke and forgets the hands.
     pub fn set_hand_status(&mut self, status: Status) {
         if status != Status::Running {
-            if self.hands.owner.is_some() {
+            let hand_grab = self.grab.is_some_and(|g| g.holds(LEFT_ID));
+            if self.hands.owner.is_some() || hand_grab {
                 self.cancel_all();
             }
             self.hands.clear();
+            self.dock = Default::default();
         }
         self.hands.status = status;
     }
@@ -325,14 +342,63 @@ impl Tabletop {
     pub fn hand_frame(&mut self, time: f64, skeletons: &[Skeleton]) -> [HandReport; 2] {
         if self.hands.status != Status::Running || !time.is_finite() {
             self.hands.reports = Default::default();
+            self.dock = Default::default();
             return self.hands.reports;
         }
+        self.update_dock(skeletons);
         // The right hand first: it owns a pinch both confirm together.
         for chirality in [Chirality::Right, Chirality::Left] {
             let skeleton = skeletons.iter().find(|s| s.chirality == chirality);
             self.hand_step(chirality, time, skeleton);
         }
+        self.hand_grab();
         self.hands.reports
+    }
+
+    /// Both hands pinched hold the model ([`super::grab`]): start, follow,
+    /// keep on a release, or put back when a hand is lost.
+    fn hand_grab(&mut self) {
+        let [l, r] = self.hands.hands;
+        let both = l.pinched && r.pinched;
+        if !both {
+            self.hands.grab_latched = false;
+        }
+        let mut outcome = None;
+        match self.grab {
+            Some(grab) if grab.holds(LEFT_ID) => {
+                let tracked = self.hands.reports.iter().all(|r| r.tracked);
+                if !tracked {
+                    self.grab_cancel();
+                    outcome = Some(Outcome::Cancelled);
+                } else if !both {
+                    outcome = Some(self.grab_end());
+                } else if let (Some(a), Some(b)) = (l.cursor, r.cursor) {
+                    self.grab_move_both(a, b);
+                }
+            }
+            // A grab by system pinches: the hands leave it alone.
+            Some(_) => {}
+            None => {
+                if both && !self.hands.grab_latched && self.can_grab() {
+                    if let (Some(a), Some(b)) = (l.cursor, r.cursor) {
+                        outcome = Some(self.grab_start(LEFT_ID, a, RIGHT_ID, b));
+                        self.hands.grab_latched = true;
+                        self.dock = Default::default();
+                    }
+                }
+            }
+        }
+        let holding = self.grab.is_some();
+        for report in self.hands.reports.iter_mut() {
+            if outcome.is_some() {
+                report.outcome = outcome;
+            }
+            if holding {
+                report.target = None;
+                report.owner = false;
+                report.phase = PinchPhase::Spent;
+            }
+        }
     }
 
     fn hand_step(&mut self, chirality: Chirality, time: f64, skeleton: Option<&Skeleton>) {
@@ -347,13 +413,28 @@ impl Tabletop {
         let mut hand = self.hands.hands[i];
         hand.lost_since = None;
         let gap = index.distance(thumb);
+        if gap > PINCH_OFF {
+            hand.closed_at = None;
+            hand.pinched = false;
+        } else if gap < PINCH_ON || hand.closed_at.is_some() {
+            let since = *hand.closed_at.get_or_insert(time);
+            hand.pinched |= time - since >= PINCH_CONFIRM;
+        }
         let toward_thumb = ((PINCH_FAR - gap) / (PINCH_FAR - PINCH_ON)).clamp(0.0, 1.0) * 0.5;
         let (cursor, velocity) = hand.filter.filter(time, index.lerp(thumb, toward_thumb));
         hand.cursor = Some(cursor);
         hand.speed = velocity.length();
         hand.gap = gap;
         let ray = self.hand_aim(&mut hand, cursor);
-        let target = self.hand_target(&hand, cursor, ray);
+        // A cursor on the dock aims at the dock, not at the model; the hand
+        // carrying the dock aims at nothing.
+        let docked = self.dock_hover(chirality, cursor);
+        let carrier = self.dock.hand == Some(chirality);
+        let target = if docked.is_some() || carrier {
+            None
+        } else {
+            self.hand_target(&hand, cursor, ray)
+        };
         hand.shown = target.map(|t| self.to_world(t.write));
         self.hands.hands[i] = hand;
 
@@ -370,7 +451,17 @@ impl Tabletop {
                 if gap > PINCH_OFF {
                     self.hands.hands[i].phase = PinchPhase::Open;
                 } else if time - hand.closing_since >= PINCH_CONFIRM {
-                    outcome = Some(self.hand_begin(chirality, time, ray, target.is_some()));
+                    if let Some(n) = docked {
+                        // A pinch on the dock picks the item and edits nothing.
+                        self.hands.hands[i].phase = PinchPhase::Spent;
+                        self.dock_pick(n);
+                        outcome = Some(Outcome::Picked);
+                    } else if carrier {
+                        self.hands.hands[i].phase = PinchPhase::Spent;
+                        outcome = Some(Outcome::Ignored);
+                    } else {
+                        outcome = Some(self.hand_begin(chirality, time, ray, target.is_some()));
+                    }
                 }
             }
             PinchPhase::Held => {
@@ -415,6 +506,7 @@ impl Tabletop {
             owner: self.hands.owner == Some(chirality),
             target: shown,
             outcome,
+            docked,
         };
     }
 
@@ -469,6 +561,8 @@ impl Tabletop {
             hand.aim = None;
             hand.shown = None;
             hand.last_sent = None;
+            hand.closed_at = None;
+            hand.pinched = false;
         }
         let hand = &mut self.hands.hands[i];
         hand.cursor = None;
@@ -480,6 +574,7 @@ impl Tabletop {
             owner: self.hands.owner == Some(chirality),
             target: None,
             outcome,
+            docked: None,
         };
     }
 

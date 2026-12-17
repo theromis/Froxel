@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} losse delen ({2} aparte details, {3} losse groepjes), voxels buiten het grootste: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels zonder spiegelbeeld over {2}, {3} gespiegelde paren met andere kleur.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-slepen verplaatst het. Plakken landt op het vlak onder de aanwijzer.
+	Linked instance	Gekoppelde instantie
+	Copies that share these voxels: editing one changes them all.	Kopieën die deze voxels delen: wie er één bewerkt, verandert ze allemaal.
+	Template	Sjabloon
+	Instances: {0}	Instanties: {0}
+	Show a template slot as another slot in this instance only	Een slot van het sjabloon alleen in deze instantie als ander slot tonen
+	Place linked copy	Gekoppelde kopie
+	Add a linked copy beside this object; the first one makes it a template	Een gekoppelde kopie naast het object plaatsen; de eerste maakt het een sjabloon
+	Select instances	Instanties selecteren
+	Select every instance of this template	Alle instanties van dit sjabloon selecteren
+	Make independent	Onafhankelijk maken
+	Keep these voxels and stop following the template	Deze voxels houden en het sjabloon niet meer volgen
+	Hierarchy	Hiërarchie
+	Objects below this one move, turn, and snap with it.	Objecten hieronder bewegen, draaien en klikken mee met dit object.
+	Children: {0}	Kinderen: {0}
+	Group selection	Selectie groeperen
+	Group the selected objects under a new empty object	De geselecteerde objecten groeperen onder een nieuw leeg object
+	Ungroup	Groep opheffen
+	Give the children to this object's parent and remove it when empty	De kinderen aan de ouder van dit object geven en het verwijderen als het leeg is
+	Grid	Raster
+	Snap to grid	Op raster uitlijnen
+	Move this object and everything below it so its lowest corner lands on the grid	Dit object en alles eronder verplaatsen zodat de laagste hoek op het raster valt
+	Meet	Verbinden
+	Move this object so its connector meets the connector of another object	Dit object verplaatsen zodat zijn connector de connector van een ander object raakt

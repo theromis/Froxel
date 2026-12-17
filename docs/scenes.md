@@ -1,0 +1,129 @@
+# Scenes
+
+Froxel 0.8.0 builds scenes from reusable models. This page describes what
+is implemented; [the progress log](research/scenes-080-progress.md) lists
+what is still open.
+
+## Linked instances
+
+A linked instance is an object that shows a shared **template**'s voxels.
+Placing a forest from one tree makes every tree an instance of the same
+template: painting a leaf on any of them paints it on all of them.
+
+- **Template identity.** The first `instance_object` call (or **Place
+  linked copy** in the Inspector's Linked instance section) turns the object
+  into a template with a stable id, `tpl-` and 16 hex digits. The id is saved
+  and kept across saves, reopening, and recovery copies. The template's name
+  starts as the object's name; `set_instance` `templateName` renames it.
+- **Placements.** Each `positions` entry adds an object at that world
+  position (the world cell of local `(0, 0, 0)`), named after the source
+  with a number (`Tree 2`, `Tree 3`).
+- **Editing.** A hand edit of any instance — a brush stroke, an MCP fill, a
+  script run, a split — goes back into template space when the edit is
+  committed, and every instance is drawn again from the new template. During a brush stroke all copies preview the edit. Cancelling the stroke
+  restores the template and its copies. The
+  whole forest changes in the same undo step, and one undo puts every tree
+  back. Instances that differ only in position share one voxel map, so a
+  large forest costs one map per pose, not per tree.
+- **Local transforms.** Each instance keeps its own position and its own
+  90° turns and flips (Object mode **X**, **Y**, **Z**, and Shift to flip).
+  Turning an instance turns only that instance; an edit made in a turned
+  instance lands in the template at the matching cell.
+- **Overrides.** `set_instance` `recolor` shows a template slot as another
+  slot in one instance only (an autumn tree in a green forest). An edit
+  painted with an override's colour is stored as the template's slot.
+- **Make independent.** `make_independent` (or **Make independent** in the
+  Inspector) drops the link: the object keeps the voxels it shows, with its
+  turn and recolor, and is edited on its own. The other instances stay
+  linked. Undo links it again.
+- **Restrictions.** An object with a modifier stack cannot be linked, and an
+  instance cannot get a modifier stack; bake or remove the stack, or make the
+  instance independent, first. Strands, skins, scripts, and bones stay per
+  object: the template holds voxels only. Copies do not take the source's
+  script, so a script reruns into its own object only.
+
+## Library scene kit
+
+The [Model Library](asset-library.md) holds editable, seeded starters for
+scenes: **Pine Grove** (one pine and its linked copies, placed from the
+seed with a least spacing; a small environment to start a level from),
+**Sedge Tuft**, **Fallen Tree**, **Speckled Pebble**, and **Fluted Column**,
+beside the older **Clustered Tree**, **Faceted Boulder**, **Gabled
+Cottage**, and **Plank Dock**. Each has declared parameter ranges and a
+seed or size to vary, and the library renders its preview card.
+
+## Hierarchy and groups
+
+An object may name a **parent** object (by name, as markers name their
+object). Positions stay world cells, so parenting, unparenting, grouping,
+and ungrouping never move anything. Afterwards moving the parent (the
+Object inspector's position, an Object mode drag, `set_object` `position`),
+turning or flipping it in Object mode, or snapping it takes everything below
+it along; moving a child leaves the parent alone.
+
+- `set_parent` (or the Hierarchy section's **Parent**) refuses the object
+  itself, a parent inside the object (a cycle), and a name two objects
+  share. `null` (**None**) unparents.
+- `group_objects` (**Group selection**) adds an object without voxels at the
+  lowest corner of the members' cells and parents the members to it. A
+  member whose parent is another member keeps it, and the group takes the
+  members' common parent, so groups nest.
+- `ungroup` (**Ungroup**) hands the children to the group's own parent and
+  removes the group when it holds nothing (voxels, a stack, a link, strands,
+  skin, a script, a bone binding or markers).
+- Parent names must remain unique. Renaming a parent renames the children's link to it; removing a parent
+  hands its children to its own parent.
+
+## Snapping
+
+`snap_object` moves an object and its descendants, as one undo step:
+
+- `grid` (**Snap to grid**): the lowest corner of the object's occupied
+  cells (its position, for a group) lands on the nearest multiple of the
+  grid, 1 to 256 cells.
+- `connector` and `to` (**Meet**): the object owning connector marker
+  `connector` moves so that connector meets connector `to` of another
+  object, rounded to whole cells. The reply's `opposed` says whether the
+  two connectors face each other, as a door's and a wall's should.
+
+## Files
+
+The `MVHR` chunk ([source](../src/state/vox/hierarchy.rs)) holds each
+child's transform node and its parent's name. An empty group is written as a
+one-cell empty model, so other readers keep its node and position. A file
+whose chunk names a missing parent, or a cycle, opens with a warning and that
+link dropped. MagicaVoxel's own group nodes are kept as before (the node
+graph); the parent links are Froxel's, on top of them.
+
+Every instance is still written as an ordinary model with its own voxels,
+so MagicaVoxel and other readers that know nothing of Froxel see the whole
+scene. The `MVLK` chunk ([source](../src/state/vox/links.rs)) adds the
+templates and, per instance, its transform node, template id, turn, offset,
+and recolor. Opening a file:
+
+- links each instance back to its template, offline, from the file alone;
+- keeps an instance whose voxels no longer match its template (edited by
+  another program) as an independent object, with a warning;
+- rebuilds a template that is missing from the chunk from the first
+  instance that names it, with a warning; later instances of that id link to
+  the rebuilt template.
+
+An older Froxel skips the chunk with a "newer chunk" warning and opens each
+instance as an independent object.
+
+## Tools
+
+| MCP | Rhai | Window |
+| --- | --- | --- |
+| `instance_object` | `instance_object([[x, y, z], ...])` | Linked instance: Place linked copy |
+| `set_instance` | `set_instance(#{recolor, templateName})` | Linked instance: Template, Recolor |
+| `make_independent` | `make_independent()` | Linked instance: Make independent |
+| `list_templates` | — (reads the document) | Linked instance: Instances count, Select instances |
+| `set_parent` | `set_parent(#{object, parent})` | Hierarchy: Parent |
+| `group_objects` | `group_objects([...], #{name})` | Hierarchy: Group selection |
+| `ungroup` | `ungroup()` | Hierarchy: Ungroup |
+| `snap_object` | `snap_object(#{grid})`, `snap_object(#{connector, to})` | Hierarchy: Grid, Snap to grid, Connector, Meet |
+
+`froxel run instance_object --help` and the other tools work from the
+command line as every MCP tool does. `inspect_document` names each object's
+template and parent.

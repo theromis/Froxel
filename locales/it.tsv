@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} parti separate ({2} dettagli a sé, {3} gruppi sparsi), voxel fuori dalla più grande: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel senza speculare su {2}, {3} coppie speculari di colore diverso.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-trascina lo sposta. Incolla finisce sulla faccia sotto il puntatore.
+	Linked instance	Istanza collegata
+	Copies that share these voxels: editing one changes them all.	Copie che condividono questi voxel: modificarne una le cambia tutte.
+	Template	Modello
+	Instances: {0}	Istanze: {0}
+	Show a template slot as another slot in this instance only	Mostra uno slot del modello come un altro solo in questa istanza
+	Place linked copy	Copia collegata
+	Add a linked copy beside this object; the first one makes it a template	Aggiungi una copia collegata accanto all'oggetto; la prima lo rende un modello
+	Select instances	Seleziona istanze
+	Select every instance of this template	Seleziona tutte le istanze di questo modello
+	Make independent	Rendi indipendente
+	Keep these voxels and stop following the template	Tieni questi voxel e smetti di seguire il modello
+	Hierarchy	Gerarchia
+	Objects below this one move, turn, and snap with it.	Gli oggetti sotto questo si spostano, ruotano e si agganciano con esso.
+	Children: {0}	Figli: {0}
+	Group selection	Raggruppa selezione
+	Group the selected objects under a new empty object	Raggruppa gli oggetti selezionati sotto un nuovo oggetto vuoto
+	Ungroup	Separa gruppo
+	Give the children to this object's parent and remove it when empty	Affida i figli al genitore di questo oggetto e rimuovilo se è vuoto
+	Grid	Griglia
+	Snap to grid	Aggancia alla griglia
+	Move this object and everything below it so its lowest corner lands on the grid	Sposta questo oggetto e tutto ciò che è sotto in modo che il suo angolo più basso cada sulla griglia
+	Meet	Unisci
+	Move this object so its connector meets the connector of another object	Sposta questo oggetto in modo che il suo connettore incontri quello di un altro oggetto

@@ -239,6 +239,8 @@ pub(super) fn install(
                 strands: entry.strands,
                 skin: None,
                 modifiers: None,
+                link: None,
+                parent: None,
             });
         }
     }

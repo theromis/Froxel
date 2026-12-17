@@ -27,6 +27,7 @@ impl Session {
             Some(name) => check_object_name(name)?,
             None => self.fresh_object_name(),
         };
+        self.check_parent_name(None, &name)?;
         self.commit();
         self.checkpoint();
         self.objects.push(Volume {
@@ -47,6 +48,8 @@ impl Session {
             strands: Vec::new(),
             skin: None,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         let index = self.objects.len() - 1;
         if make_active {
@@ -78,6 +81,7 @@ impl Session {
             Some(name) => check_object_name(name)?,
             None => self.objects[index].name.clone(),
         };
+        self.check_parent_name(Some(index), &next_name)?;
         let next_position = position.unwrap_or([
             self.objects[index].translation.0,
             self.objects[index].translation.1,
@@ -98,6 +102,8 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
+        // Children follow a move; found before a rename changes the names.
+        let below = self.descendants(index);
         let object = &mut self.objects[index];
         let delta = (
             next_position[0] - object.translation.0,
@@ -113,8 +119,14 @@ impl Session {
             object.pivot.2 += delta.2;
         }
         object.hidden = next_hidden;
+        if delta != (0, 0, 0) {
+            for child in below {
+                self.shift_object(child, delta);
+            }
+        }
         if let Some((from, to)) = renamed {
             self.rename_markers(&from, &to);
+            self.rename_children(&from, &to);
         }
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         self.commit();
@@ -135,6 +147,7 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
+        self.lift_children(index);
         // Dropped here: a deferred undo checkpoint rebuilds its cells now.
         let gone = self.objects.remove(index).name;
         self.markers.retain(|marker| marker.object != gone);
@@ -199,6 +212,8 @@ impl Session {
             strands: Vec::new(),
             skin: None,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         self.selected = self.objects.len() - 1;
         self.focus_object();
@@ -216,8 +231,14 @@ impl Session {
             translation.1 - source.translation.1,
             translation.2 - source.translation.2,
         );
+        let mut name = format!("{} copy", source.name);
+        let mut suffix = 2;
+        while self.objects.iter().any(|o| o.name == name) {
+            name = format!("{} copy {suffix}", source.name);
+            suffix += 1;
+        }
         let copy = Volume {
-            name: format!("{} copy", source.name),
+            name,
             cells: source.cells.clone(),
             translation,
             box_min: source.box_min,
@@ -236,6 +257,11 @@ impl Session {
             strands: source.strands.clone(),
             skin: source.skin.clone(),
             modifiers: source.modifiers.clone(),
+            // A plain duplicate is a copy of its own; Duplicate linked
+            // (`instance_object`) keeps the link. The copy stays in its
+            // source's group.
+            link: None,
+            parent: source.parent.clone(),
         };
         self.objects.insert(self.selected + 1, copy);
         self.selected += 1;
@@ -250,6 +276,7 @@ impl Session {
         }
         self.commit();
         self.checkpoint();
+        self.lift_children(self.selected);
         // Dropped here: a deferred undo checkpoint rebuilds its cells now.
         let gone = self.objects.remove(self.selected).name;
         self.markers.retain(|marker| marker.object != gone);
@@ -264,9 +291,14 @@ impl Session {
         if name.is_empty() || name == self.active().name {
             return;
         }
+        if let Err(error) = self.check_parent_name(Some(self.selected), &name) {
+            self.status = error;
+            return;
+        }
         self.checkpoint();
         let from = std::mem::replace(&mut self.active_mut().name, name.clone());
         self.rename_markers(&from, &name);
+        self.rename_children(&from, &name);
         self.commit();
     }
 
@@ -578,6 +610,8 @@ impl Session {
             strands,
             skin,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         let created = self.objects.len() - 1;
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1180,6 +1214,9 @@ impl Session {
             return;
         }
         if let Some(mut prev) = self.pending.take() {
+            // A hand edit of a linked instance becomes its template's, and
+            // every instance follows, inside this one undo step.
+            self.sync_links(Some(&prev.objects));
             let deferred = std::mem::take(&mut self.pending_deferred);
             self.resolve_deferred(&mut prev, deferred, false);
             if prev.objects != self.objects
@@ -1249,6 +1286,8 @@ impl Session {
                 strands: Vec::new(),
                 skin: None,
                 modifiers: None,
+                link: None,
+                parent: None,
             });
         }
         self.selected = self.selected.min(self.objects.len() - 1);

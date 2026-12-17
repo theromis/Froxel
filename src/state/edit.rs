@@ -211,6 +211,8 @@ impl Session {
                     strands: Vec::new(),
                     skin: None,
                     modifiers: None,
+                    link: None,
+                    parent: None,
                 });
                 (self.objects.len() - 1, true)
             }

@@ -39,7 +39,16 @@ fn sessions() -> Vec<(&'static str, Session)> {
     crate::remote::apply(&mut stacked, "modifiers.set", &stack).unwrap();
     stacked.objects[0].cells.insert((90, 90, 90), 3);
     assert!(stacked.modifiers_edited(0));
+    // Exercise the template field, override controls and a named parent.
+    let mut linked = Session::new();
+    linked.objects[0].cells = [((0, 0, 0), 255u8)].into_iter().collect();
+    linked.instance_object(0, &[(12, 0, 0)], false).unwrap();
+    linked
+        .set_instance(0, Some(vec![(255, 254)]), Some("Pine Grove"))
+        .unwrap();
+    linked.set_parent(0, Some(1)).unwrap();
     vec![
+        ("linked and parented", linked),
         ("default", plain),
         ("bake light", baked),
         ("object mode", object),

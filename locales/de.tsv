@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} getrennte Teile ({2} eigene Details, {3} lose Gruppen), Voxel außerhalb des größten: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} Voxel ohne Spiegelbild über {2}, {3} gespiegelte Paare mit anderer Farbe.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-Ziehen verschiebt es. Einfügen landet auf der Fläche unter dem Zeiger.
+	Linked instance	Verknüpfte Instanz
+	Copies that share these voxels: editing one changes them all.	Kopien mit gemeinsamen Voxeln: Wer eine bearbeitet, ändert alle.
+	Template	Vorlage
+	Instances: {0}	Instanzen: {0}
+	Show a template slot as another slot in this instance only	Einen Slot der Vorlage nur in dieser Instanz als anderen Slot zeigen
+	Place linked copy	Verknüpfte Kopie
+	Add a linked copy beside this object; the first one makes it a template	Eine verknüpfte Kopie neben dem Objekt anlegen; die erste macht es zur Vorlage
+	Select instances	Instanzen auswählen
+	Select every instance of this template	Alle Instanzen dieser Vorlage auswählen
+	Make independent	Unabhängig machen
+	Keep these voxels and stop following the template	Diese Voxel behalten und der Vorlage nicht mehr folgen
+	Hierarchy	Hierarchie
+	Objects below this one move, turn, and snap with it.	Objekte unter diesem bewegen, drehen und rasten mit ihm.
+	Children: {0}	Kinder: {0}
+	Group selection	Auswahl gruppieren
+	Group the selected objects under a new empty object	Die ausgewählten Objekte unter einem neuen leeren Objekt gruppieren
+	Ungroup	Gruppierung aufheben
+	Give the children to this object's parent and remove it when empty	Die Kinder an das Elternobjekt dieses Objekts übergeben und es entfernen, wenn es leer ist
+	Grid	Raster
+	Snap to grid	Am Raster ausrichten
+	Move this object and everything below it so its lowest corner lands on the grid	Dieses Objekt und alles darunter so verschieben, dass seine unterste Ecke auf dem Raster liegt
+	Meet	Verbinden
+	Move this object so its connector meets the connector of another object	Dieses Objekt so verschieben, dass sein Verbinder den Verbinder eines anderen Objekts trifft

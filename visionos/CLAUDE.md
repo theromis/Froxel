@@ -8,8 +8,12 @@ launch commands: `docs/research/visionos-rust-progress.md`.
 - Froxel's Rust `Session` is the only editor core: document, edits, Undo and
   Redo, palette, picking, strokes, placement, hand gestures, meshing, `.vox`
   read and write, recovery. The tabletop half lives in `src/tabletop/`
-  (`mod.rs`, `placement.rs`, `hands.rs`, `meshes.rs`, the C ABI in
-  `ffi.rs`), tested by `tests/tabletop.rs` and `tests/tabletop_hands.rs`.
+  (`mod.rs`, `placement.rs`, `hands.rs`, `meshes.rs`, `grab.rs` the
+  two-hand move/turn/scale, `dock.rs` the palm dock, `library.rs` the
+  starters, `usdz.rs` the USDZ export, the C ABI in `ffi.rs`), tested by
+  `tests/tabletop.rs`, `tests/tabletop_hands.rs`, `tests/tabletop_grab.rs`
+  and `tests/tabletop_library.rs`. The 0.8.0 track's log is
+  `docs/research/spatial-080-progress.md`.
 - Swift is the visionOS shell only: the app and its scenes, the mixed
   `ImmersiveSpace`, RealityKit entities, ARKit providers, and turning
   spatial events and hand joints into numbers for Rust. Do not add Swift

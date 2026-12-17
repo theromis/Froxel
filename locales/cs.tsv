@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: nespojených částí: {1} (samostatných detailů: {2}, drobných skupin: {3}), voxelů mimo největší: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: voxelů bez zrcadlového protějšku v ose {2}: {1}, párů jiné barvy: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-tažení jej přesune. Vložení dopadne na stěnu pod kurzorem.
+	Linked instance	Propojená instance
+	Copies that share these voxels: editing one changes them all.	Kopie se společnými voxely: úprava jedné změní všechny.
+	Template	Šablona
+	Instances: {0}	Instance: {0}
+	Show a template slot as another slot in this instance only	Zobrazit slot šablony jako jiný slot jen v této instanci
+	Place linked copy	Propojená kopie
+	Add a linked copy beside this object; the first one makes it a template	Přidat propojenou kopii vedle objektu; první z něj udělá šablonu
+	Select instances	Vybrat instance
+	Select every instance of this template	Vybrat všechny instance této šablony
+	Make independent	Osamostatnit
+	Keep these voxels and stop following the template	Ponechat tyto voxely a přestat následovat šablonu
+	Hierarchy	Hierarchie
+	Objects below this one move, turn, and snap with it.	Objekty pod tímto se s ním posouvají, otáčejí a přichytávají.
+	Children: {0}	Potomci: {0}
+	Group selection	Seskupit výběr
+	Group the selected objects under a new empty object	Seskupit vybrané objekty pod nový prázdný objekt
+	Ungroup	Zrušit skupinu
+	Give the children to this object's parent and remove it when empty	Předat potomky rodiči tohoto objektu a odstranit jej, je-li prázdný
+	Grid	Mřížka
+	Snap to grid	Přichytit k mřížce
+	Move this object and everything below it so its lowest corner lands on the grid	Posunout tento objekt a vše pod ním tak, aby jeho nejnižší roh ležel na mřížce
+	Meet	Spojit
+	Move this object so its connector meets the connector of another object	Posunout tento objekt tak, aby se jeho spojka setkala se spojkou jiného objektu

@@ -7,6 +7,8 @@ use std::path::{Path, PathBuf};
 use super::geom::*;
 use super::*;
 
+mod hierarchy;
+mod links;
 mod modifiers;
 mod read;
 mod skin;
@@ -32,6 +34,10 @@ pub(super) struct LoadedObject {
     pub(super) strands: Vec<crate::tools::Strand>,
     pub(super) skin: Option<crate::tools::Skin>,
     pub(super) modifiers: Option<crate::state::modifiers::StoredStack>,
+    /// The linked-instance record (`MVLK`), checked against the voxels.
+    pub(super) link: Option<crate::state::links::Link>,
+    /// The parent object's name (`MVHR`).
+    pub(super) parent: Option<String>,
 }
 
 /// Which loaded object a record of a Froxel chunk (`MVSC`, `MVST`, `MVSK`,

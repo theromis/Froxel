@@ -32,8 +32,10 @@
 extern "C" {
 #endif
 
-/* 2: hand tracking (FxHandSkeleton, FxHands, froxel_tt_hand_frame). */
-#define FROXEL_TT_ABI_VERSION 2u
+/* 2: hand tracking (FxHandSkeleton, FxHands, froxel_tt_hand_frame).
+ * 3: model library, two-hand grab, brush size and mirror, hand dock,
+ *    save without replacing, USDZ export, brush extent in FxTarget. */
+#define FROXEL_TT_ABI_VERSION 3u
 
 #define FX_OK 0
 #define FX_ERR_NULL (-1)
@@ -73,6 +75,26 @@ extern "C" {
 #define FX_OUTCOME_SECOND_HAND 8
 /* A system pinch while hand tracking sees a hand: the hand edits instead. */
 #define FX_OUTCOME_HANDS_ACTIVE 9
+/* Two pinches hold the model: it moves, turns and scales with them. */
+#define FX_OUTCOME_GRABBED 10
+/* A grab ended: the model stays; move the world anchor (placement_epoch). */
+#define FX_OUTCOME_MOVED 11
+/* A hand pinched a dock item: no edit. */
+#define FX_OUTCOME_PICKED 12
+
+/* Mirror (froxel_tt_set_mirror, FxState.mirror). */
+#define FX_MIRROR_OFF 0u
+#define FX_MIRROR_X 1u
+#define FX_MIRROR_Y 2u
+#define FX_MAX_BRUSH 8
+
+/* Hand dock items (FxDockItem.kind). */
+#define FX_DOCK_SWATCH 0
+#define FX_DOCK_SIZE_DOWN 1
+#define FX_DOCK_SIZE_UP 2
+#define FX_DOCK_MIRROR_X 3
+#define FX_DOCK_MIRROR_Y 4
+#define FX_DOCK_ITEMS 12
 
 /* Hand tracking (froxel_tt_set_hand_tracking, FxHands.status). */
 #define FX_HANDS_OFF 0u
@@ -121,6 +143,8 @@ extern "C" {
 #define FX_SIZE_HAND_SKELETON 9u
 #define FX_SIZE_HAND_REPORT 10u
 #define FX_SIZE_HANDS 11u
+#define FX_SIZE_DOCK 12u
+#define FX_SIZE_DOCK_ITEM 13u
 
 typedef struct FxTabletop FxTabletop;
 
@@ -139,6 +163,8 @@ typedef struct FxTarget {
     uint8_t ground;
     uint8_t inside;
     uint8_t reserved[2];
+    int32_t brush_min[3]; /* the brush's cells, inclusive, clipped to the box */
+    int32_t brush_max[3];
 } FxTarget;
 
 typedef struct FxVertex {
@@ -193,8 +219,34 @@ typedef struct FxState {
     uint8_t stroking;
     uint8_t armed;
     uint8_t unsaved;
-    uint8_t reserved[3];
+    uint8_t grabbing;   /* two pinches hold the model */
+    uint8_t brush_size; /* cells */
+    uint8_t mirror;     /* FX_MIRROR_* */
+    float mirror_at;    /* the mirror plane along its axis, world cells */
+    uint32_t placement_epoch; /* changed: move the anchor, keep the record */
 } FxState;
+
+/* One item of the dock beside a hand, room metres. */
+typedef struct FxDockItem {
+    float centre[3];
+    uint8_t rgba[4]; /* a swatch's colour */
+    uint8_t kind;    /* FX_DOCK_* */
+    uint8_t slot;    /* a swatch's palette slot */
+    uint8_t active;
+    uint8_t hovered;
+    uint8_t disabled;
+    uint8_t reserved[3];
+} FxDockItem;
+
+typedef struct FxDock {
+    FxMat4 frame; /* room transform; origin at the centre, +Z toward the eyes */
+    FxDockItem items[12];
+    uint32_t count;
+    uint8_t shown;
+    uint8_t hand; /* FX_HAND_* that carries it */
+    uint8_t item_radius_mm;
+    uint8_t reserved;
+} FxDock;
 
 /* One hand in one frame, as ar_hand_anchor_t gives it: the anchor's room
  * transform, each joint's anchor transform in ar_hand_skeleton_joint_name_t
@@ -219,7 +271,8 @@ typedef struct FxHandReport {
     uint8_t phase; /* FX_HAND_PHASE_* */
     uint8_t owner; /* this hand's pinch edits */
     uint8_t has_outcome;
-    uint8_t reserved[2];
+    uint8_t docked; /* the dock item under the cursor, plus one (0: none) */
+    uint8_t reserved;
     int32_t outcome; /* FX_OUTCOME_* this frame made, when has_outcome */
 } FxHandReport;
 
@@ -227,19 +280,22 @@ typedef struct FxHands {
     FxHandReport hand[2]; /* [FX_HAND_LEFT], [FX_HAND_RIGHT] */
     uint32_t status;      /* FX_HANDS_* */
     uint8_t claims_indirect; /* system pinches edit nothing now */
-    uint8_t reserved[3];
+    uint8_t grabbing;        /* both hands hold the model */
+    uint8_t reserved[2];
 } FxHands;
 
 _Static_assert(sizeof(FxVec3) == 12, "FxVec3");
 _Static_assert(sizeof(FxHandSkeleton) == 1824, "FxHandSkeleton");
-_Static_assert(sizeof(FxHandReport) == 68, "FxHandReport");
-_Static_assert(sizeof(FxHands) == 144, "FxHands");
+_Static_assert(sizeof(FxHandReport) == 92, "FxHandReport");
+_Static_assert(sizeof(FxHands) == 192, "FxHands");
+_Static_assert(sizeof(FxDockItem) == 24, "FxDockItem");
+_Static_assert(sizeof(FxDock) == 360, "FxDock");
 _Static_assert(sizeof(FxMat4) == 64, "FxMat4");
-_Static_assert(sizeof(FxTarget) == 40, "FxTarget");
+_Static_assert(sizeof(FxTarget) == 64, "FxTarget");
 _Static_assert(sizeof(FxVertex) == 40, "FxVertex");
 _Static_assert(sizeof(FxPart) == 12, "FxPart");
 _Static_assert(sizeof(FxPlacement) == 32, "FxPlacement");
-_Static_assert(sizeof(FxState) == 152, "FxState");
+_Static_assert(sizeof(FxState) == 160, "FxState");
 #if UINTPTR_MAX == 0xFFFFFFFFFFFFFFFFu
 _Static_assert(sizeof(FxChunk) == 72, "FxChunk");
 #endif
@@ -283,6 +339,19 @@ int32_t froxel_tt_set_hand_tracking(FxTabletop *tabletop, uint32_t status);
 int32_t froxel_tt_hand_frame(FxTabletop *tabletop, double time, const FxHandSkeleton *hands,
                              uint32_t count, FxHands *out);
 int32_t froxel_tt_hands(FxTabletop *tabletop, FxHands *out);
+int32_t froxel_tt_dock(FxTabletop *tabletop, FxDock *out);
+
+/* Brush and mirror (both read by every stamp, clipped to the build box). */
+int32_t froxel_tt_set_brush_size(FxTabletop *tabletop, int32_t size);
+int32_t froxel_tt_set_mirror(FxTabletop *tabletop, uint32_t mirror);
+
+/* The bundled model library: entries need no handle; opening one replaces
+ * the document with an unsaved copy (FX_ERR_STATE while unsaved changes
+ * exist and discard is 0). */
+uint32_t froxel_tt_library_count(void);
+int32_t froxel_tt_library_entry(uint32_t index, char *name, size_t name_capacity, char *category,
+                                size_t category_capacity);
+int32_t froxel_tt_open_library(FxTabletop *tabletop, uint32_t index, uint8_t discard);
 
 int32_t froxel_tt_undo(FxTabletop *tabletop);
 int32_t froxel_tt_redo(FxTabletop *tabletop);
@@ -292,6 +361,10 @@ int32_t froxel_tt_palette(FxTabletop *tabletop, uint8_t *out_rgba, size_t capaci
 int32_t froxel_tt_new_document(FxTabletop *tabletop);
 int32_t froxel_tt_open(FxTabletop *tabletop, const char *path);
 int32_t froxel_tt_save(FxTabletop *tabletop, const char *path);
+int32_t froxel_tt_save_in(FxTabletop *tabletop, const char *folder, char *out_path, size_t capacity);
+int32_t froxel_tt_export_usdz(FxTabletop *tabletop, const char *path);
+int32_t froxel_tt_export_usdz_in(FxTabletop *tabletop, const char *folder, char *out_path,
+                                 size_t capacity);
 int32_t froxel_tt_start_recovery(FxTabletop *tabletop, const char *folder);
 int32_t froxel_tt_recover(FxTabletop *tabletop, uint32_t index);
 int32_t froxel_tt_keep_recovery(FxTabletop *tabletop);

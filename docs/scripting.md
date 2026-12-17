@@ -1490,6 +1490,48 @@ set_modifiers([
 ]);
 ```
 
+## Linked instances
+
+`instance_object([[x, y, z], ...])` places linked copies of the object being
+written at those world positions, MCP `instance_object` ([Scenes](scenes.md));
+`instance_object([...], #{object, makeActive})` places another object's.
+`set_instance(#{recolor: [#{from: 2, to: 7}]})` and
+`set_instance(#{templateName: "Oak"})` change an instance's overrides, and
+`make_independent()` or `make_independent(#{object})` unlinks one. The calls
+run after the voxels are written, so the copies show this run's voxels; a
+rerun places another set, so guard it. `host_position()` returns the script host’s world position as `[x, y, z]` at the start of the run. `instance_count()` is the number of
+objects that shared the template of the object being written when the run
+started, 0 when it was not linked, so `if instance_count() == 0` places the
+copies on the first run only (`tests/fixtures/examples/pine_grove.rhai`, the
+library's Pine Grove); `has_object` works too.
+
+```rhai
+fill_box(0, 0, 0, 0, 0, 4, 1);
+fill_ellipsoid(-2, -2, 4, 2, 2, 7, 2);
+if !has_object("Tree 2") {
+    instance_object([[12, 0, 0], [24, 6, 0]]);
+}
+```
+
+## Hierarchy and snapping
+
+`set_parent(#{parent: "House"})` parents the object being written (or
+`#{object, parent}` another; `parent: ()` unparents), MCP `set_parent`.
+`group_objects(["Door", "Lamp"], #{name: "Porch"})` groups objects under a
+new empty object, `ungroup()` or `ungroup(#{object})` dissolves one, and
+`snap_object(#{grid: 4})` or `snap_object(#{connector: "door_west", to:
+"house_east"})` snaps the object being written (a connector snap moves the
+connector's own object). Nothing moves on parenting: positions stay world
+cells. Like the linked-instance calls they run after the voxels are written;
+a rerun repeats them, so guard a new group with `has_object`.
+
+```rhai
+fill_box(0, 0, 0, 1, 1, 3, 2);
+connector("door_west", [0, 1, 0], [-1, 0, 0]);
+set_parent(#{parent: "House"});
+snap_object(#{connector: "door_west", to: "house_east"});
+```
+
 ## Markers
 
 ```rhai

@@ -731,6 +731,12 @@ pub struct Volume {
     /// Non-destructive modifiers (`modifiers.rs`): while there is a stack,
     /// `cells` is its result, evaluated from the stack's own source.
     pub modifiers: Option<modifiers::Stack>,
+    /// Linked instance (`links.rs`): the shared template, this object's
+    /// pose and recolor. `cells` holds the template drawn in that pose.
+    pub link: Option<links::Link>,
+    /// The parent object's name (`hierarchy.rs`). Positions stay world
+    /// cells; moving, turning, or snapping a parent takes its descendants.
+    pub parent: Option<String>,
 }
 
 impl Volume {
@@ -752,6 +758,8 @@ impl Volume {
             strands,
             skin,
             modifiers,
+            link,
+            parent,
         } = self;
         *name == other.name
             && *translation == other.translation
@@ -767,6 +775,8 @@ impl Volume {
             && *strands == other.strands
             && *skin == other.skin
             && *modifiers == other.modifiers
+            && *link == other.link
+            && *parent == other.parent
     }
 }
 
@@ -1093,10 +1103,12 @@ mod edit;
 mod files;
 mod foliage;
 mod geom;
+pub(crate) mod hierarchy;
 mod history;
 mod import;
 mod joints;
 pub(crate) mod library;
+pub(crate) mod links;
 mod markers;
 pub(crate) mod modifiers;
 mod objects;

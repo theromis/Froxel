@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} partes separadas ({2} detalles aparte, {3} grupos sueltos), vóxeles fuera de la mayor: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} vóxeles sin reflejo en {2}, {3} pares reflejados con distinto color.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-arrastrar lo mueve. Pegar cae en la cara bajo el cursor.
+	Linked instance	Instancia vinculada
+	Copies that share these voxels: editing one changes them all.	Copias que comparten estos vóxeles: editar una las cambia todas.
+	Template	Plantilla
+	Instances: {0}	Instancias: {0}
+	Show a template slot as another slot in this instance only	Mostrar una ranura de la plantilla como otra solo en esta instancia
+	Place linked copy	Copia vinculada
+	Add a linked copy beside this object; the first one makes it a template	Añadir una copia vinculada junto al objeto; la primera lo convierte en plantilla
+	Select instances	Seleccionar instancias
+	Select every instance of this template	Seleccionar todas las instancias de esta plantilla
+	Make independent	Hacer independiente
+	Keep these voxels and stop following the template	Conservar estos vóxeles y dejar de seguir la plantilla
+	Hierarchy	Jerarquía
+	Objects below this one move, turn, and snap with it.	Los objetos bajo este se mueven, giran y se ajustan con él.
+	Children: {0}	Hijos: {0}
+	Group selection	Agrupar selección
+	Group the selected objects under a new empty object	Agrupar los objetos seleccionados bajo un nuevo objeto vacío
+	Ungroup	Desagrupar
+	Give the children to this object's parent and remove it when empty	Pasar los hijos al padre de este objeto y quitarlo si queda vacío
+	Grid	Cuadrícula
+	Snap to grid	Ajustar a la cuadrícula
+	Move this object and everything below it so its lowest corner lands on the grid	Mover este objeto y todo lo que hay debajo para que su esquina más baja caiga en la cuadrícula
+	Meet	Unir
+	Move this object so its connector meets the connector of another object	Mover este objeto para que su conector se una al conector de otro objeto

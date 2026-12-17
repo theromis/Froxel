@@ -214,6 +214,8 @@ impl Session {
             strands: Vec::new(),
             skin: None,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         session.frame_camera();
         session.mark_clean();

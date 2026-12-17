@@ -60,7 +60,9 @@ animation clips. An AI agent can drive all of it through the built-in
 Open **File → Model Library** (Cmd+Shift+L on Mac, Ctrl+Shift+L elsewhere)
 or select **Library** in the status bar. On a phone or tablet, use the
 folder button, then **Library**. Browse the built-in Frog, Alpine and
-Porcini models or search for **Rhai** to find two parametric models.
+Porcini models or search for **Rhai** to find the 11 parametric models.
+Open **Pine Grove** to edit a forest of linked trees. The
+[scene tools](docs/scenes.md) also group objects and snap them to grids or connectors.
 Turn previews and save your own models with **Add current**.
 Use **Check current** to find empty objects and disconnected parts.
 Choose **Open copy** for a complete editable document or **Insert voxels**
@@ -126,7 +128,8 @@ left instead of the strip.
 
 Froxel Tabletop places a voxel grid in a mixed immersive space. The native
 visionOS app shares the Rust editor, undo history logic and VOX format with
-desktop Froxel. On an Apple silicon Mac with Xcode and the visionOS SDK,
+desktop Froxel. Choose a model from the shared library, move and scale it
+with two pinches, or export a static USDZ. On an Apple silicon Mac with Xcode and the visionOS SDK,
 install the simulator target and build from the repository root.
 
 ```sh

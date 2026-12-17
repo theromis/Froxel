@@ -33,6 +33,8 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     let mut strands = None;
     let mut skins = None;
     let mut stacks = None;
+    let mut links = None;
+    let mut parents = None;
     let mut face_uv = None;
     let mut markers = None;
     let mut scene_shift = None;
@@ -184,6 +186,28 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                     stacks = Some(Vec::new());
                 }
             }
+        } else if &id == b"MVHR" {
+            if parents.is_some() {
+                return Err("duplicate MVHR chunk".into());
+            }
+            match super::hierarchy::decode(body) {
+                Ok(stored) => parents = Some(stored),
+                Err(error) => warnings.push(format!(
+                    "The object hierarchy could not be read ({error}); every object was kept at the top."
+                )),
+            }
+        } else if &id == b"MVLK" {
+            if links.is_some() {
+                return Err("duplicate MVLK chunk".into());
+            }
+            // Links the reader cannot take leave every instance as an
+            // independent object: the voxels are each placement's.
+            match super::links::decode(body) {
+                Ok(stored) => links = Some(stored),
+                Err(error) => warnings.push(format!(
+                    "The linked instances could not be read ({error}); each object was kept independent."
+                )),
+            }
         } else if &id == b"MVSK" {
             if skins.is_some() {
                 return Err("duplicate MVSK chunk".into());
@@ -210,6 +234,8 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             || strands.is_some()
             || skins.is_some()
             || stacks.is_some()
+            || links.is_some()
+            || parents.is_some()
             || face_uv.is_some())
     {
         scene_shift = Some([0, 0, 0]);
@@ -306,6 +332,8 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                     strands: Vec::new(),
                     skin: None,
                     modifiers: None,
+                    link: None,
+                    parent: None,
                 });
             }
         }
@@ -318,6 +346,12 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
     }
     if let Some(stored) = stacks {
         super::modifiers::install(&mut objects, stored, &mut warnings);
+    }
+    if let Some(stored) = links {
+        super::links::install(&mut objects, stored, &mut warnings);
+    }
+    if let Some(stored) = parents {
+        super::hierarchy::install(&mut objects, stored, &mut warnings);
     }
     let graph = if order.is_empty() && layers.is_empty() {
         None
@@ -351,7 +385,9 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
 /// The newest version of each Froxel chunk this build reads. `MVOR` is not
 /// here: without it the objects would be centred as an import and land in
 /// the wrong place, so a newer one still refuses the file.
-pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 8] = [
+pub(crate) const CHUNK_VERSIONS: [(&[u8; 4], u32); 10] = [
+    (b"MVLK", super::links::MVLK_VERSION),
+    (b"MVHR", super::hierarchy::MVHR_VERSION),
     (b"MVRG", 2),
     (b"MVAN", 3),
     (b"MVSC", crate::script::MVSC_VERSION),
@@ -597,6 +633,8 @@ pub(crate) fn place_models(
                 strands: Vec::new(),
                 skin: None,
                 modifiers: None,
+                link: None,
+                parent: None,
             }],
             [0, 0, 0],
         ));
@@ -687,6 +725,8 @@ pub(crate) fn place_models(
                     strands: Vec::new(),
                     skin: None,
                     modifiers: None,
+                    link: None,
+                    parent: None,
                 })
             },
         )

@@ -2,6 +2,7 @@
 import Foundation
 import FroxelRuntime
 import QuartzCore
+import RealityKit
 import simd
 
 /// A scripted pass over the shell, for the simulator, where no hand can
@@ -66,7 +67,114 @@ extension TabletopModel {
         report("redo", describe())
         save()
         report("save", describe())
+        await spatialSelfTest(head: head)
+        // The hand steps expect a near-empty table at 4 cm cells.
+        newDocument()
+        replace()
+        placeInFront(head: head)
+        setCellSize(0.04)
+        confirm()
+        report("reset", describe())
         await handSelfTest(head: head)
+    }
+
+    // MARK: Library, grab, brush, files (synthesized system pinches)
+
+    /// A ray straight down onto a room point, from 40 cm above it.
+    private func downOnto(_ p: SIMD3<Float>) -> (SIMD3<Float>, SIMD3<Float>) {
+        (p + SIMD3(0, 0.4, 0), SIMD3(0, -1, 0))
+    }
+
+    /// The room point of a cell-space point under the current root.
+    private func roomPoint(_ c: SIMD3<Float>) -> SIMD3<Float> {
+        guard let root = state?.root else { return .zero }
+        let p = root * SIMD4(c.x, c.y, c.z, 1)
+        return SIMD3(p.x, p.y, p.z)
+    }
+
+    private func tapColumn(_ id: String, x: Int32, y: Int32) {
+        let (o, d) = downOnto(roomPoint(SIMD3(Float(x) + 0.5, Float(y) + 0.5, 0)))
+        pinch(id: AnyHashable(id), phase: .end, origin: o, direction: d)
+    }
+
+    private func spatialSelfTest(head: simd_float4x4) async {
+        // 1. A bundled model on the placed table, as an unsaved copy.
+        guard let frog = library.first(where: { $0.name == "Frog" }) else {
+            report("library", "no Frog in \(library.map(\.name))")
+            return
+        }
+        report("library-list", "entries=\(library.count) names=\(library.map(\.name).joined(separator: ","))")
+        let epoch0 = state?.placementEpoch ?? 0
+        openLibrary(frog)
+        report("library-open", "pending=\(pendingReplacement != nil) epoch=\(epoch0)->\(state?.placementEpoch ?? 0) " + describe())
+        try? await Task.sleep(for: .milliseconds(300))
+
+        // 2. Two system pinches hold the model: move it 10 cm right, 5 cm
+        //    nearer, and spread the hands to scale it by 1.25.
+        guard let s = state else { return }
+        let a0 = s.anchorPosition + SIMD3(-0.1, 0, 0)
+        let b0 = s.anchorPosition + SIMD3(0.1, 0, 0)
+        let cell0 = s.cellSize
+        var (o, d) = downOnto(a0)
+        pinch(id: AnyHashable("grab-a"), phase: .move, origin: o, direction: d)
+        (o, d) = downOnto(b0)
+        pinch(id: AnyHashable("grab-b"), phase: .move, origin: o, direction: d)
+        report("grab-begin", "grabbing=\(state?.grabbing ?? false) cells=\(state?.cellCount ?? 0)")
+        let shift = SIMD3<Float>(0.1, 0, 0.05)
+        for i in 1...10 {
+            let t = Float(i) / 10
+            let spread = SIMD3<Float>(0.025 * t, 0, 0)
+            (o, d) = downOnto(a0 + shift * t - spread)
+            pinch(id: AnyHashable("grab-a"), phase: .move, origin: o, direction: d)
+            (o, d) = downOnto(b0 + shift * t + spread)
+            pinch(id: AnyHashable("grab-b"), phase: .move, origin: o, direction: d)
+            try? await Task.sleep(for: .milliseconds(30))
+        }
+        (o, d) = downOnto(a0 + shift - SIMD3(0.025, 0, 0))
+        pinch(id: AnyHashable("grab-a"), phase: .end, origin: o, direction: d)
+        pinch(id: AnyHashable("grab-b"), phase: .end, origin: o, direction: d)
+        let moved = (state?.anchorPosition ?? .zero) - s.anchorPosition
+        report("grab-end", "moved=\(moved) scale=\((state?.cellSize ?? 0) / cell0) epoch=\(state?.placementEpoch ?? 0) undo=\(state?.undoCount ?? 0) " + describe())
+        try? await Task.sleep(for: .milliseconds(300))
+
+        // 3. Edits resume on the moved model: a 2-cell brush mirrored
+        //    left-right, on an empty column near the box's corner.
+        guard let m = state else { return }
+        setBrushSize(2)
+        setMirror(.x)
+        let before = m.cellCount
+        tapColumn("brush", x: m.boxMin.x + 1, y: m.boxMin.y + 1)
+        report("brush-mirror", "size=\(state?.brushSize ?? 0) mirror=\(String(describing: state?.mirror)) at=\(state?.mirrorAt ?? 0) added=\((state?.cellCount ?? 0) - before) undo=\(state?.undoCount ?? 0)")
+        setMirror(.off)
+        setBrushSize(1)
+
+        // 4. Save beside earlier files, reopen, compare.
+        let cells = state?.cellCount ?? 0
+        guard let saved = save() else { report("library-save", "failed " + describe()); return }
+        report("library-save", "file=\(saved.lastPathComponent) unsaved=\(state?.unsaved ?? true)")
+        newDocument()
+        open(saved)
+        report("library-reopen", "cells=\(state?.cellCount ?? 0) expected=\(cells) same=\((state?.cellCount ?? -1) == cells) " + describe())
+
+        // 5. USDZ: written by Rust, read back by RealityKit.
+        if let url = exportUSDZ() {
+            let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
+            do {
+                let entity = try await Entity(contentsOf: url)
+                var meshes = 0
+                func count(_ e: Entity) {
+                    if e.components.has(ModelComponent.self) { meshes += 1 }
+                    e.children.forEach(count)
+                }
+                count(entity)
+                let bounds = entity.visualBounds(relativeTo: nil)
+                report("usdz", "file=\(url.lastPathComponent) bytes=\(size) realitykit=loaded meshes=\(meshes) extents=\(bounds.extents)")
+            } catch {
+                report("usdz", "file=\(url.lastPathComponent) bytes=\(size) realitykit=FAILED \(error)")
+            }
+        } else {
+            report("usdz", "export failed " + describe())
+        }
     }
 
     // MARK: Hands (synthetic)
@@ -172,6 +280,31 @@ extension TabletopModel {
         report("hands-undo", describe())
         redo()
         report("hands-redo", describe())
+
+        // Show the dock on one synthetic palm. Pinch Size Up with the other.
+        count = state?.cellCount ?? 0
+        let palm = s.anchorPosition + SIMD3<Float>(-0.15, 0.15, 0.1)
+        let eye = head.columns.3
+        let left = HandSkeletonInput.synthetic(side: .left, index: palm + SIMD3(0, 0.07, 0),
+                                                thumb: palm - SIMD3(0, 0.01, 0))
+            .withPalm(at: palm, toward: SIMD3(eye.x, eye.y, eye.z))
+        for _ in 0..<15 {
+            clock += 1.0 / 90.0
+            _ = applyHandFrame(time: clock, head: head, hands: [left])
+        }
+        if let dock = currentDock(), let tip = dock.items.first(where: { $0.kind == .sizeUp })?.centre {
+            for i in 0..<40 {
+                let gap = (15...33).contains(i) ? shut : open
+                let right = HandSkeletonInput.synthetic(side: .right, index: tip, thumb: tip - SIMD3(0, gap, 0))
+                clock += 1.0 / 90.0
+                _ = applyHandFrame(time: clock, head: head, hands: [left, right])
+                try? await Task.sleep(for: .milliseconds(11))
+            }
+            report("hands-dock", "SYNTHETIC items=\(dock.items.count) size=\(state?.brushSize ?? 0) added=\((state?.cellCount ?? 0) - count)")
+            setBrushSize(1)
+        } else {
+            report("hands-dock", "FAILED missing Size Up")
+        }
 
         // Hold a hovering cursor for a screenshot, then hand the app back
         // to its real hand tracking state.

@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} phần rời ({2} chi tiết riêng, {3} nhóm lạc), voxel ngoài phần lớn nhất: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel không có ảnh gương qua {2}, {3} cặp gương khác màu.
 	⌘-drag moves it. Paste lands on the hovered face.	Kéo với ⌘ để di chuyển. Dán sẽ đặt lên mặt đang trỏ chuột.
+	Linked instance	Bản thể liên kết
+	Copies that share these voxels: editing one changes them all.	Các bản sao dùng chung voxel này: sửa một bản là sửa tất cả.
+	Template	Mẫu
+	Instances: {0}	Bản thể: {0}
+	Show a template slot as another slot in this instance only	Hiện một ô của mẫu thành ô khác chỉ trong bản thể này
+	Place linked copy	Bản sao liên kết
+	Add a linked copy beside this object; the first one makes it a template	Thêm một bản sao liên kết cạnh đối tượng; bản đầu tiên biến nó thành mẫu
+	Select instances	Chọn các bản thể
+	Select every instance of this template	Chọn mọi bản thể của mẫu này
+	Make independent	Tách riêng
+	Keep these voxels and stop following the template	Giữ các voxel này và thôi theo mẫu
+	Hierarchy	Phân cấp
+	Objects below this one move, turn, and snap with it.	Các đối tượng bên dưới đối tượng này di chuyển, xoay và bám theo nó.
+	Children: {0}	Con: {0}
+	Group selection	Nhóm vùng chọn
+	Group the selected objects under a new empty object	Nhóm các đối tượng đã chọn dưới một đối tượng trống mới
+	Ungroup	Rã nhóm
+	Give the children to this object's parent and remove it when empty	Giao các con cho cha của đối tượng này và xóa nó khi trống
+	Grid	Lưới
+	Snap to grid	Bám vào lưới
+	Move this object and everything below it so its lowest corner lands on the grid	Di chuyển đối tượng này và mọi thứ bên dưới để góc thấp nhất của nó nằm trên lưới
+	Meet	Nối
+	Move this object so its connector meets the connector of another object	Di chuyển đối tượng này để đầu nối của nó gặp đầu nối của đối tượng khác

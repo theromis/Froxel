@@ -19,6 +19,10 @@ enum Source {
 
 impl Source {
     fn bytes(&self) -> Result<Vec<u8>, String> {
+        self.bytes_with_limit(crate::script::SCRIPT_TIMEOUT)
+    }
+
+    fn bytes_with_limit(&self, limit: std::time::Duration) -> Result<Vec<u8>, String> {
         match self {
             Self::Frog => Ok(include_bytes!("../../../examples/frog.vox").to_vec()),
             Self::File(path) => fs::read(path).map_err(|e| format!("{}: {e}", path.display())),
@@ -27,7 +31,7 @@ impl Source {
                 doc.replace_empty();
                 doc.objects[0].name = name.to_string();
                 doc.set_script(0, text)?;
-                doc.regenerate_script_within(0, Some(crate::script::SCRIPT_TIMEOUT))?;
+                doc.regenerate_script_within(0, Some(limit))?;
                 doc.vox_bytes()
             }
             Self::Recipe(text) => {
@@ -48,9 +52,9 @@ impl Source {
     }
 }
 
-struct Asset {
-    name: String,
-    category: String,
+pub(crate) struct Asset {
+    pub(crate) name: String,
+    pub(crate) category: String,
     source: Source,
     findings: Vec<String>,
     triangles: Option<u64>,
@@ -105,6 +109,23 @@ impl Asset {
     }
 }
 
+/// Only bundled assets are exposed to the spatial editor. User files and
+/// external catalogs stay outside this list.
+#[cfg(any(test, feature = "tabletop"))]
+pub(crate) static BUNDLED: std::sync::LazyLock<Vec<Asset>> = std::sync::LazyLock::new(starters);
+
+#[cfg(any(test, feature = "tabletop"))]
+impl Asset {
+    pub(crate) fn bytes(&self) -> Result<Vec<u8>, String> {
+        self.source
+            .bytes_with_limit(std::time::Duration::from_secs(30))
+    }
+
+    pub(crate) fn parametric(&self) -> bool {
+        self.parametric
+    }
+}
+
 fn starters() -> Vec<Asset> {
     vec![
         Asset::new("Frog", tr_mark!("Starter"), Source::Frog),
@@ -144,6 +165,33 @@ fn starters() -> Vec<Asset> {
             "Plank Dock",
             include_str!("../../../tests/fixtures/examples/plank_dock.rhai"),
         ),
+        // The scene kit (0.8.0): vegetation, a building part, and props,
+        // each with a seed or a size to vary. Searching a kind finds them.
+        tagged(
+            "Pine Grove",
+            include_str!("../../../tests/fixtures/examples/pine_grove.rhai"),
+            "vegetation environment forest linked instances",
+        ),
+        tagged(
+            "Sedge Tuft",
+            include_str!("../../../tests/fixtures/examples/sedge_tuft.rhai"),
+            "vegetation grass plant",
+        ),
+        tagged(
+            "Fallen Tree",
+            include_str!("../../../tests/fixtures/examples/fallen_tree.rhai"),
+            "vegetation log prop",
+        ),
+        tagged(
+            "Speckled Pebble",
+            include_str!("../../../tests/fixtures/examples/speckled_pebble.rhai"),
+            "prop rock stone",
+        ),
+        tagged(
+            "Fluted Column",
+            include_str!("../../../tests/fixtures/examples/fluted_column.rhai"),
+            "building column pillar",
+        ),
     ]
 }
 
@@ -151,6 +199,13 @@ fn scripted(name: &'static str, text: &'static str) -> Asset {
     let mut asset = Asset::new(name, tr_mark!("Parametric"), Source::Script(name, text));
     asset.tags = "rhai script procedural".into();
     asset.parametric = true;
+    asset
+}
+
+/// A scripted starter with search words for its kind.
+fn tagged(name: &'static str, text: &'static str, kind: &str) -> Asset {
+    let mut asset = scripted(name, text);
+    asset.tags = format!("{} {kind}", asset.tags);
     asset
 }
 
@@ -448,7 +503,7 @@ mod tests {
             .iter()
             .filter(|asset| asset.matches("rhai", Filter::default(), false))
             .collect();
-        assert_eq!(templates.len(), 6);
+        assert_eq!(templates.len(), 11);
         for asset in templates.into_iter().take(2) {
             let mut doc = Session::new();
             doc.open_library_copy(&asset.name, &asset.source.bytes().unwrap())
@@ -699,6 +754,10 @@ mod tests {
             ("Faceted Boulder", ("seed", 11)),
             ("Plank Dock", ("seed", 11)),
             ("Gabled Cottage", ("width", 23)),
+            ("Pine Grove", ("seed", 11)),
+            ("Fallen Tree", ("seed", 11)),
+            ("Speckled Pebble", ("seed", 11)),
+            ("Fluted Column", ("side", 16)),
         ] {
             let first = starter_cells(name, &[]);
             assert!(first.len() > 100, "{name}: {} cells", first.len());
@@ -721,5 +780,91 @@ mod tests {
         for kept in ["Frog", "Alpine", "Porcini", "Lily Pad", "Hollow Log"] {
             assert!(names.iter().any(|n| n == kept), "{kept}");
         }
+    }
+
+    #[test]
+    fn the_scene_kit_is_searchable_by_kind() {
+        let all = starters();
+        let find = |query: &str| -> Vec<String> {
+            all.iter()
+                .filter(|a| a.matches(query, Filter::default(), false))
+                .map(|a| a.name.clone())
+                .collect()
+        };
+        for name in ["Pine Grove", "Sedge Tuft", "Fallen Tree"] {
+            assert!(find("vegetation").contains(&name.to_string()), "{name}");
+        }
+        assert!(find("building").contains(&"Fluted Column".to_string()));
+        assert!(find("prop").contains(&"Speckled Pebble".to_string()));
+    }
+
+    #[test]
+    fn column_caps_dense_flutes_at_the_spacing_limit() {
+        for round in [0, 1] {
+            let generate = |count| {
+                starter_cells(
+                    "Fluted Column",
+                    &[("side", 6), ("round", round), ("flutes", count)],
+                )
+            };
+            let capped = generate(64);
+            assert!(!capped.is_empty());
+            assert_eq!(capped, generate(10));
+        }
+    }
+
+    #[test]
+    fn the_pine_grove_is_one_template_placed_from_its_seed() {
+        let Source::Script(_, text) = starters()
+            .into_iter()
+            .find(|a| a.name == "Pine Grove")
+            .unwrap()
+            .source
+        else {
+            panic!("Pine Grove is not scripted")
+        };
+        let grove_at = |seed: i32, origin| {
+            let mut doc = Session::new();
+            doc.replace_empty();
+            doc.set_script(0, text).unwrap();
+            doc.objects[0].translation = origin;
+            doc.write_script_int(0, "seed", seed);
+            doc.regenerate_script(0).unwrap();
+            doc
+        };
+        let grove = |seed| grove_at(seed, (0, 0, 0));
+        let mut doc = grove(7);
+        let moved = grove_at(7, (100, -90, 20));
+        assert_eq!(moved.objects.len(), doc.objects.len());
+        for (base, shifted) in doc.objects.iter().zip(&moved.objects) {
+            let (x, y, z) = base.translation;
+            assert_eq!(shifted.translation, (x + 100, y - 90, z + 20));
+        }
+        // The default six copies, all linked to the first tree.
+        assert_eq!(doc.objects.len(), 7);
+        let id = doc.objects[0].link.as_ref().unwrap().template.id.clone();
+        assert!(doc
+            .objects
+            .iter()
+            .all(|o| o.link.as_ref().is_some_and(|l| l.template.id == id)));
+        let spots: Vec<_> = doc.objects.iter().map(|o| o.translation).collect();
+        for (i, a) in spots.iter().enumerate() {
+            for b in &spots[i + 1..] {
+                let (dx, dy) = (a.0 - b.0, a.1 - b.1);
+                assert!(dx * dx + dy * dy >= 14 * 14, "{a:?} {b:?}");
+            }
+        }
+        // The same seed places the same grove; another seed another one.
+        let again: Vec<_> = grove(7).objects.iter().map(|o| o.translation).collect();
+        assert_eq!(spots, again);
+        let other: Vec<_> = grove(8).objects.iter().map(|o| o.translation).collect();
+        assert_ne!(spots, other);
+        // A rerun with a new height reshapes every tree and places none.
+        let before = doc.objects[3].cells.len();
+        doc.write_script_int(0, "height", 40);
+        doc.regenerate_script(0).unwrap();
+        assert_eq!(doc.objects.len(), 7);
+        assert!(doc.objects[3].cells.len() > before);
+        assert_eq!(doc.objects[3].cells.len(), doc.objects[0].cells.len());
     }
 }

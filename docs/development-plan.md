@@ -107,12 +107,38 @@ rules. Commit verified steps on main. Push and release only on request.
 - [ ] Expand the [Model Library](asset-library.md) with editable vegetation,
   buildings and props. Include preview images, reproducible seeds and
   parameter ranges. Start with one small environment for a game.
-- [ ] Add linked instances to the editor. Define template identity, local
+  - Started (2026-12-16): the scene kit in the built-in library, Pine Grove
+    (a linked grove placed from a seed) plus four scripted vegetation,
+    building, and prop starters, searchable by kind, with rendered preview
+    cards. Open: more buildings and props, preview images in the docs, and
+    a whole playable location (see the progress log).
+- [x] Add linked instances to the editor. Define template identity, local
   overrides, make-independent and missing-template behavior. Test editing
   one tree across a forest, undoing the change, and reopening offline.
   Preserve visible geometry for VOX readers without Froxel metadata.
-- [ ] Add hierarchy, grouping and snapping to grids and connectors.
+  - Done (2026-12-16, `src/state/links.rs`, `src/state/vox/links.rs`,
+    [scenes.md](scenes.md)). A template has a stable `tpl-` id; each
+    instance keeps its position, Object mode turn or flip, and recolor; an
+    edit to any instance reaches the template and every instance in the
+    same undo step; `make_independent` keeps the voxels. `MVLK` adds the
+    links beside every instance's own model; a mismatch opens independent
+    and a missing template is rebuilt, both with a warning. MCP
+    `instance_object`, `set_instance`, `make_independent`,
+    `list_templates`, Rhai, and the Inspector's Linked instance section.
+  - Tests: `tests/links.rs` and the linked forest in
+    `a_current_project_survives_save_reopen_and_recovery`. Details and
+    limits: [scenes-080-progress.md](research/scenes-080-progress.md).
+- [x] Add hierarchy, grouping and snapping to grids and connectors.
   Reparenting must preserve the world transform. Reject cyclic references.
+  - Done (2026-12-16, `src/state/hierarchy.rs`,
+    `src/state/vox/hierarchy.rs`, [scenes.md](scenes.md)). Parents are
+    named, positions stay world cells, so parenting never moves anything;
+    moves, Object mode turns and flips, drags, and snaps take descendants
+    along; cycles, self-parenting, and ambiguous names are refused. Groups
+    are empty objects; `MVHR` saves the parents. MCP `set_parent`,
+    `group_objects`, `ungroup`, `snap_object` (grid or connector), Rhai, and
+    the Inspector's Hierarchy section.
+  - Tests: `tests/hierarchy.rs` (11).
 - [ ] Add an object brush and seeded scattering with bounds for spacing,
   scale and rotation. Preview a stroke, undo it in one step and reproduce
   the same placement from its seed.

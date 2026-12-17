@@ -222,6 +222,8 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
     ("outliner::clips", outliner::clips),
     ("script::script", script::script),
     ("modifier_stack::modifiers", modifier_stack::modifiers),
+    ("instances::instances", instances::instances),
+    ("hierarchy::hierarchy", hierarchy::hierarchy),
     ("render::document", |ui, session| {
         render::document(ui, session)
     }),
@@ -684,7 +686,9 @@ pub(super) fn material_slider(ui: &mut Ui, session: &mut Session, target: Slider
 
 mod edit;
 mod foliage;
+mod hierarchy;
 mod import;
+mod instances;
 mod model_check;
 mod modifier_stack;
 mod organic;

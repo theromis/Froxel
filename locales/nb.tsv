@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte deler ({2} separate detaljer, {3} løse grupper), voksler utenfor den største: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksler uten speilbilde over {2}, {3} speilede par med annen farge.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flytter den. Lim inn havner på siden under pekeren.
+	Linked instance	Koblet forekomst
+	Copies that share these voxels: editing one changes them all.	Kopier som deler disse vokslene: redigerer du én, endres alle.
+	Template	Mal
+	Instances: {0}	Forekomster: {0}
+	Show a template slot as another slot in this instance only	Vis en plass i malen som en annen plass bare i denne forekomsten
+	Place linked copy	Koblet kopi
+	Add a linked copy beside this object; the first one makes it a template	Legg til en koblet kopi ved siden av objektet; den første gjør det til en mal
+	Select instances	Velg forekomster
+	Select every instance of this template	Velg alle forekomster av denne malen
+	Make independent	Gjør uavhengig
+	Keep these voxels and stop following the template	Behold disse vokslene og slutt å følge malen
+	Hierarchy	Hierarki
+	Objects below this one move, turn, and snap with it.	Objekter under dette flytter, dreier og festes sammen med det.
+	Children: {0}	Barn: {0}
+	Group selection	Grupper utvalget
+	Group the selected objects under a new empty object	Grupper de valgte objektene under et nytt tomt objekt
+	Ungroup	Løs opp gruppe
+	Give the children to this object's parent and remove it when empty	Gi barna til dette objektets forelder og fjern det når det er tomt
+	Grid	Rutenett
+	Snap to grid	Fest til rutenett
+	Move this object and everything below it so its lowest corner lands on the grid	Flytt dette objektet og alt under det slik at det laveste hjørnet havner på rutenettet
+	Meet	Koble
+	Move this object so its connector meets the connector of another object	Flytt dette objektet slik at koblingen møter koblingen til et annet objekt

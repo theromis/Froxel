@@ -15,7 +15,8 @@
 
 let side = param_int("side", 8, 6, 40);
 let height = param_int("height", 66, 12, 200);
-let flutes = param_int("flutes", 14, 4, 64);
+let requested = param_int("flutes", 14, 4, 64);
+let flutes = min(requested, 2 * (side - 1));
 let round = param_int("round", 0, 0, 1);
 let depth = param_float("depth", 1.0, 0.5, 4.0);
 let profile = param_int("profile", 0, 0, 2);
@@ -41,13 +42,10 @@ fill_box(lo, lo, z1 + 1, hi, hi, z1 + 4, 3);
 // s has 4 (s - 1) of them, so 2 (s - 1) flutes (14 on side 8) alternate
 // flute and ridge all the way round. Other counts give an uneven rhythm,
 // and a flute too narrow to cut a cell is carried by its shade alone.
-let fluted = radial_relief("flutes", flutes, #{
+radial_relief("flutes", flutes, #{
     from: z0 + 2,
     to: z1 - 2,
     depth: depth,
     profile: ["u", "v", "flat"][profile],
     only: [2],
 });
-if fluted.recesses < flutes {
-    throw `only ${fluted.recesses} of ${flutes} flutes cut`;
-}

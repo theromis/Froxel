@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} partes separadas ({2} detalhes à parte, {3} grupos soltos), voxels fora da maior: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels sem espelho em {2}, {3} pares espelhados com cor diferente.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-arrastar o move. Colar cai na face sob o cursor.
+	Linked instance	Instância vinculada
+	Copies that share these voxels: editing one changes them all.	Cópias que compartilham estes voxels: editar uma muda todas.
+	Template	Modelo
+	Instances: {0}	Instâncias: {0}
+	Show a template slot as another slot in this instance only	Mostrar um slot do modelo como outro só nesta instância
+	Place linked copy	Cópia vinculada
+	Add a linked copy beside this object; the first one makes it a template	Adicionar uma cópia vinculada ao lado do objeto; a primeira o torna um modelo
+	Select instances	Selecionar instâncias
+	Select every instance of this template	Selecionar todas as instâncias deste modelo
+	Make independent	Tornar independente
+	Keep these voxels and stop following the template	Manter estes voxels e deixar de seguir o modelo
+	Hierarchy	Hierarquia
+	Objects below this one move, turn, and snap with it.	Os objetos abaixo deste se movem, giram e se encaixam com ele.
+	Children: {0}	Filhos: {0}
+	Group selection	Agrupar seleção
+	Group the selected objects under a new empty object	Agrupar os objetos selecionados sob um novo objeto vazio
+	Ungroup	Desagrupar
+	Give the children to this object's parent and remove it when empty	Passar os filhos ao pai deste objeto e removê-lo quando vazio
+	Grid	Grade
+	Snap to grid	Encaixar na grade
+	Move this object and everything below it so its lowest corner lands on the grid	Mover este objeto e tudo abaixo dele para que seu canto mais baixo caia na grade
+	Meet	Unir
+	Move this object so its connector meets the connector of another object	Mover este objeto para que seu conector encontre o conector de outro objeto

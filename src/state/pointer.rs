@@ -93,7 +93,13 @@ impl Session {
         match self.grab {
             Grab::Orbit if secondary_down => self.orbit(delta.x, delta.y),
             Grab::Pan if middle_down || primary_down => self.pan(delta.x, delta.y),
-            Grab::Paint if primary_down => self.apply_stroke(ray, drag),
+            Grab::Paint if primary_down => {
+                let epoch = self.mesh_epoch;
+                self.apply_stroke(ray, drag);
+                if self.mesh_epoch != epoch {
+                    self.preview_linked_stroke();
+                }
+            }
             Grab::Select if primary_down => self.drag_select(ray),
             Grab::Move if primary_down => self.drag_move(ray),
             Grab::Object if primary_down => self.drag_object(world_ray),

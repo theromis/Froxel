@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: rozłącznych części: {1} (osobnych detali: {2}, drobnych grup: {3}), wokseli poza największą: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: wokseli bez lustrzanej pary względem {2}: {1}, par o innym kolorze: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-przeciągnij przesuwa. Wklej trafia na wskazywaną ścianę.
+	Linked instance	Połączona instancja
+	Copies that share these voxels: editing one changes them all.	Kopie o wspólnych wokselach: edycja jednej zmienia wszystkie.
+	Template	Szablon
+	Instances: {0}	Instancje: {0}
+	Show a template slot as another slot in this instance only	Pokazuj slot szablonu jako inny slot tylko w tej instancji
+	Place linked copy	Połączona kopia
+	Add a linked copy beside this object; the first one makes it a template	Dodaj połączoną kopię obok obiektu; pierwsza czyni go szablonem
+	Select instances	Zaznacz instancje
+	Select every instance of this template	Zaznacz wszystkie instancje tego szablonu
+	Make independent	Uniezależnij
+	Keep these voxels and stop following the template	Zachowaj te woksele i przestań podążać za szablonem
+	Hierarchy	Hierarchia
+	Objects below this one move, turn, and snap with it.	Obiekty pod tym przesuwają się, obracają i przyciągają razem z nim.
+	Children: {0}	Dzieci: {0}
+	Group selection	Grupuj zaznaczenie
+	Group the selected objects under a new empty object	Zgrupuj zaznaczone obiekty pod nowym pustym obiektem
+	Ungroup	Rozgrupuj
+	Give the children to this object's parent and remove it when empty	Przekaż dzieci rodzicowi tego obiektu i usuń go, gdy jest pusty
+	Grid	Siatka
+	Snap to grid	Przyciągnij do siatki
+	Move this object and everything below it so its lowest corner lands on the grid	Przesuń ten obiekt i wszystko pod nim tak, by jego najniższy narożnik trafił na siatkę
+	Meet	Połącz
+	Move this object so its connector meets the connector of another object	Przesuń ten obiekt tak, by jego łącznik spotkał łącznik innego obiektu

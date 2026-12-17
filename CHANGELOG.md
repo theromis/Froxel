@@ -4,9 +4,15 @@
 
 ### Added
 
-- Froxel Tabletop, a native visionOS prototype, uses the shared Rust editor for spatial voxel editing, hand gestures, undo and VOX files. The simulator build is available from source. Physical headset testing is pending.
+- Froxel Tabletop, a native visionOS prototype, uses the shared Rust editor for spatial voxel editing, hand gestures, undo and VOX files. The simulator build includes the shared model library, two-hand placement, a palm palette, brush size, mirroring and static USDZ export. Physical headset testing is pending.
 
 - `froxel --version` (and `-V`) prints the version and exits (#7).
+
+- Linked instances: place copies of a model that share one template, so editing any tree of a forest changes every tree in one undo step. Each copy keeps its own position, turn or flip, and recolor, and can be made independent. MCP `instance_object`, `set_instance`, `make_independent`, and `list_templates`, the same calls in Rhai, and the Inspector's Linked instance section. Files keep every copy's voxels for other readers and add the links in a new `MVLK` chunk, which reopens offline ([docs/scenes.md](docs/scenes.md)).
+
+- Scene hierarchy: parent an object to another, group objects under an empty one, and ungroup, without moving anything; moving, turning, flipping, or snapping a parent takes its children along, and a parent that would make a cycle is refused. Snap an object to a grid or bring two connector markers together. MCP `set_parent`, `group_objects`, `ungroup`, and `snap_object`, the same calls in Rhai, and the Inspector's Hierarchy section. Files keep the parents in a new `MVHR` chunk; an empty group is saved as a one-cell empty model ([docs/scenes.md](docs/scenes.md)).
+
+- Model Library scene kit: **Pine Grove**, a small environment of one pine and linked copies placed from a seed with a least spacing, plus **Sedge Tuft**, **Fallen Tree**, **Speckled Pebble**, and **Fluted Column** as parametric starters; search **vegetation**, **building**, or **prop**. Rhai `instance_count()` guards a script's `instance_object` for reruns.
 
 ### Changed
 

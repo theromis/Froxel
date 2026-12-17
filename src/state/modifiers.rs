@@ -445,6 +445,12 @@ impl Drop for ModifierJob {
 impl Session {
     /// Start a stack on object `index` from its current cells. One undo step.
     pub fn add_modifier_stack(&mut self, index: usize) -> Result<(), String> {
+        if let Some(object) = self.objects.get(index).filter(|o| o.link.is_some()) {
+            return Err(format!(
+                "`{}` is a linked instance; make it independent before adding modifiers",
+                object.name
+            ));
+        }
         let object = self.objects.get(index).ok_or("No such object.")?;
         if object.modifiers.is_some() {
             return Err("This object already has a modifier stack.".into());

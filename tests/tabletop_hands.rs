@@ -368,27 +368,36 @@ fn the_first_hand_to_pinch_owns_the_edit() {
         last
     };
     both(&mut r, 10, ra, OPEN, la, OPEN);
-    both(&mut r, 15, ra, SHUT, la, OPEN);
-    // The left hand pinches while the right holds: it is ignored.
-    let f = both(&mut r, 15, ra, SHUT, la, SHUT);
+    // The right hand pinches alone: it owns the edit and strokes.
+    let f = both(&mut r, 15, ra, SHUT, la, OPEN);
     assert!(f[1].owner && !f[0].owner);
-    assert_eq!(f[0].phase, PinchPhase::Spent);
-    assert!(r.outcomes(0).iter().all(|o| *o == Outcome::Ignored));
     let rb = over(3, 0, HOVER);
     for i in 1..=20 {
         let tip = ra.lerp(rb, i as f32 / 20.0);
-        both(&mut r, 1, tip, SHUT, la, SHUT);
+        both(&mut r, 1, tip, SHUT, la, OPEN);
     }
-    both(&mut r, 3, rb, OPEN, la, SHUT);
-    assert_eq!(r.t.history(), (1, 0));
-    assert!(!r.cells().contains_key(&(-5, -5, 0)));
-    assert_eq!(r.cells().len(), 4);
+    assert!(r.t.cell_count() > 1, "the right hand's stroke wrote cells");
+    // The left hand joins: two pinches hold the model, the stroke goes back.
+    let f = both(&mut r, 15, rb, SHUT, la, SHUT);
+    assert!(r.t.grab().is_some());
+    assert!(!f[0].owner && !f[1].owner);
+    assert_eq!(r.t.cell_count(), 0);
+    assert!(r.outcomes(0).contains(&Outcome::Grabbed));
+    both(&mut r, 3, rb, OPEN, la, OPEN);
+    assert_eq!(r.t.history(), (0, 0));
 
-    // Both confirm in the same frame: the right hand wins, every time.
+    // A hand left closed after the grab edits nothing until it opens.
     let mut r = rig();
     both(&mut r, 10, ra, OPEN, la, OPEN);
-    let f = both(&mut r, 15, ra, SHUT, la, SHUT);
-    assert!(f[1].owner && !f[0].owner);
+    both(&mut r, 15, ra, SHUT, la, SHUT);
+    assert!(r.t.grab().is_some());
+    both(&mut r, 5, ra, SHUT, la, OPEN);
+    assert!(r.t.grab().is_none());
+    both(&mut r, 20, rb, SHUT, la, OPEN);
+    assert_eq!(r.t.cell_count(), 0);
+    // Opened and pinched again, alone: the first hand owns the edit.
+    both(&mut r, 5, ra, OPEN, la, OPEN);
+    both(&mut r, 15, ra, SHUT, la, OPEN);
     both(&mut r, 3, ra, OPEN, la, OPEN);
     assert_eq!(
         r.cells().keys().copied().collect::<Vec<_>>(),

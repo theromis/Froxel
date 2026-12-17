@@ -108,12 +108,16 @@ pub(crate) fn save_graph(
     let mut rig_saved: Vec<(i32, String, Option<String>)> = Vec::new();
     // Each written object's transform node, the key its Froxel chunks use.
     let mut trns: Vec<Option<i32>> = vec![None; objects.len()];
+    let parents = super::hierarchy::parent_names(objects);
 
     for (index, object) in objects.iter().enumerate() {
         let Some(link) = &object.file else {
             continue;
         };
-        let Some((packed, keep_rotation)) = pack_model(object)? else {
+        let keep = parents.contains(object.name.as_str());
+        let boxed = with_box(object, keep);
+        let object = &*boxed;
+        let Some((packed, keep_rotation)) = pack_model(object, keep)? else {
             continue;
         };
         if (0..models.len()).contains(&(link.model as usize)) {
@@ -131,7 +135,10 @@ pub(crate) fn save_graph(
         if object.file.is_some() {
             continue;
         }
-        let Some((packed, keep_rotation)) = pack_model(object)? else {
+        let keep = parents.contains(object.name.as_str());
+        let boxed = with_box(object, keep);
+        let object = &*boxed;
+        let Some((packed, keep_rotation)) = pack_model(object, keep)? else {
             continue;
         };
         let model = models.len() as i32;
@@ -311,28 +318,63 @@ pub(crate) fn save_graph(
     if let Some(body) = super::modifiers::encode(objects, &trns)? {
         push_chunk(&mut children, b"MVMD", &body);
     }
+    if let Some(body) = super::links::encode(objects, &trns)? {
+        push_chunk(&mut children, b"MVLK", &body);
+    }
+    if let Some(body) = super::hierarchy::encode(objects, &trns) {
+        push_chunk(&mut children, b"MVHR", &body);
+    }
     Ok(wrap_vox(children))
 }
 
+/// A hierarchy leaf, script, stack or template still needs its local
+/// frame even if it has no occupied cells.
+fn kept_when_empty(object: &Volume) -> bool {
+    object.modifiers.is_some()
+        || object.link.is_some()
+        || object.parent.is_some()
+        || !object.script.source.is_empty()
+}
+
 /// The box an object is written in: its resolved box, or, for an object
-/// with no cells and no box that holds a modifier stack, one cell at its
-/// local origin. The stack's source lives in the object's local frame, so
-/// the object reaches the file even when its result is empty; only `SIZE`
-/// marks that box, and no voxel is invented for it.
+/// with no cells and no box that holds a modifier stack or a link, one cell
+/// at its local origin. The stack's source lives in the object's local
+/// frame, so the object reaches the file even when its result is empty;
+/// only `SIZE` marks that box, and no voxel is invented for it.
 pub(crate) fn model_box(object: &Volume) -> Option<(Cell, [i32; 3])> {
-    resolved_box(object).or_else(|| object.modifiers.is_some().then_some(((0, 0, 0), [1, 1, 1])))
+    resolved_box(object).or_else(|| kept_when_empty(object).then_some(((0, 0, 0), [1, 1, 1])))
 }
 
-/// Whether a save writes `object` as a model of its own: it has voxels, or
-/// it holds a modifier stack (whose result may be empty).
+/// An object kept without voxels or a box (a parent its children name)
+/// gets a one-cell box at its local origin, so it has a place in the file.
+fn with_box(object: &Volume, keep: bool) -> std::borrow::Cow<'_, Volume> {
+    if keep && model_box(object).is_none() {
+        std::borrow::Cow::Owned(Volume {
+            dims: (1, 1, 1),
+            box_min: (0, 0, 0),
+            ..object.clone()
+        })
+    } else {
+        std::borrow::Cow::Borrowed(object)
+    }
+}
+
+/// Whether the object itself requires a model even without children.
 pub(crate) fn writes_model(object: &Volume) -> bool {
-    object.modifiers.is_some() || object.cells.values().any(|slot| *slot != 0)
+    kept_when_empty(object) || object.cells.values().any(|slot| *slot != 0)
 }
 
-pub(crate) fn pack_model(object: &Volume) -> Result<Option<(StoredModel, bool)>, String> {
+/// `object` as the model a save writes, and whether it keeps its rotation.
+/// `keep` writes an object without voxels that would be left out, as an
+/// empty model (a parent its children name).
+pub(crate) fn pack_model(
+    object: &Volume,
+    keep: bool,
+) -> Result<Option<(StoredModel, bool)>, String> {
     let empty = object.cells.values().all(|slot| *slot == 0);
+    let kept = keep || kept_when_empty(object);
     if empty {
-        if object.file.is_none() && object.modifiers.is_none() {
+        if object.file.is_none() && !kept {
             return Ok(None);
         }
         // A rotated instance uses its original SIZE below, even before
@@ -725,14 +767,18 @@ pub(crate) fn save_scene(
         hidden: bool,
     }
     let mut packed = Vec::new();
+    let parents = super::hierarchy::parent_names(objects);
     for (object_index, object) in objects.iter().enumerate() {
+        let keep = parents.contains(object.name.as_str());
+        let boxed = with_box(object, keep);
+        let object = &*boxed;
         let mut voxels: Vec<(i32, i32, i32, u8)> = object
             .cells
             .iter()
             .filter(|(_, index)| **index != 0)
             .map(|(cell, index)| (cell.0, cell.1, cell.2, *index))
             .collect();
-        if !writes_model(object) {
+        if !keep && !writes_model(object) {
             continue;
         }
         if let Some(file_voxels) = unbake_model(object) {
@@ -849,6 +895,12 @@ pub(crate) fn save_scene(
     }
     if let Some(body) = super::modifiers::encode(objects, &trns)? {
         push_chunk(&mut children, b"MVMD", &body);
+    }
+    if let Some(body) = super::links::encode(objects, &trns)? {
+        push_chunk(&mut children, b"MVLK", &body);
+    }
+    if let Some(body) = super::hierarchy::encode(objects, &trns) {
+        push_chunk(&mut children, b"MVHR", &body);
     }
     Ok(wrap_vox(children))
 }

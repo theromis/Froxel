@@ -12,7 +12,16 @@ Python, a catalog build or a browser.
   in the background. Search matches all words across names and categories.
 - Search for **Rhai** or **Parametric**, or tick **Parametric**, to find the
   scripted starters: **Lily Pad**, **Hollow Log**, **Clustered Tree**,
-  **Faceted Boulder**, **Gabled Cottage** and **Plank Dock**.
+  **Faceted Boulder**, **Gabled Cottage**, **Plank Dock**, and the scene kit
+  **Pine Grove**, **Sedge Tuft**, **Fallen Tree**, **Speckled Pebble** and
+  **Fluted Column**. Search **vegetation**, **building** or **prop** to
+  find a kind. **Pine Grove** is a small environment: one pine and linked
+  copies of it placed from its seed, at least **spacing** cells apart inside
+  **area** ([Scenes](scenes.md)); editing any tree edits them all. Its
+  placement is drawn on the first run, so a new seed in **Customize
+  parameters** shows a new grove, while **Regenerate** in an opened copy
+  reshapes the trees where they stand. **Fluted Column** cuts at most
+  2 (side − 1) flutes. Higher requests are capped to fit the shaft.
   Choose **Customize parameters** to preview a variation before using it:
   the Script panel's sliders change the radius, seed and the other declared
   parameters, and the preview regenerates in the background once a change

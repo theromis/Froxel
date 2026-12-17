@@ -194,6 +194,14 @@ impl Cells {
         digest
     }
 
+    /// True while a deferred checkpoint's journal is on and has logged no
+    /// write: the cells are the checkpoint's, though it holds a stand-in.
+    pub(super) fn unwritten_since_checkpoint(&self) -> bool {
+        self.1
+            .as_ref()
+            .is_some_and(|log| log.slot.is_some() && log.old.is_empty())
+    }
+
     fn deferred(&self) -> bool {
         self.1.as_ref().is_some_and(|log| log.slot.is_some())
     }

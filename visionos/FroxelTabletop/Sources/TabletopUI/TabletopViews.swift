@@ -112,6 +112,8 @@ struct ControlPanel: View {
                     space
                     placement
                     editing
+                    brush
+                    library
                     files
                 }
                 if !model.status.isEmpty {
@@ -121,11 +123,22 @@ struct ControlPanel: View {
             .navigationTitle("Froxel Tabletop")
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "vox") ?? .data]) { result in
-            if case .success(let url) = result { model.open(url) }
+            if case .success(let url) = result { model.replace(.file(url)) }
         }
         .alert("Recover unsaved work?", isPresented: .constant(model.offeredRecovery > 0)) {
             Button("Recover") { model.recover() }
             Button("Later", role: .cancel) { model.keepRecoveryForLater() }
+        }
+        .alert("Replace the unsaved model?", isPresented: Binding(
+            get: { model.pendingReplacement != nil && model.offeredRecovery == 0 },
+            set: { if !$0 { model.pendingReplacement = nil } }), presenting: model.pendingReplacement) { action in
+            Button("Save first") {
+                if model.save() != nil { model.replace(action) }
+            }
+            Button("Discard changes", role: .destructive) { model.replace(action, discard: true) }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("The table has changes that are not saved.")
         }
         .task {
             // The simulator's scripted pass (SelfTest.swift).
@@ -240,11 +253,57 @@ struct ControlPanel: View {
         }
     }
 
+    private var brush: some View {
+        Section("Brush") {
+            Stepper(
+                "Size \(model.state?.brushSize ?? 1) \((model.state?.brushSize ?? 1) == 1 ? "cell" : "cells")",
+                value: Binding(
+                    get: { model.state?.brushSize ?? 1 },
+                    set: { model.setBrushSize($0) }),
+                in: 1...8)
+            Picker("Mirror", selection: Binding(
+                get: { model.state?.mirror ?? .off },
+                set: { model.setMirror($0) })) {
+                Text("Off").tag(Mirror.off)
+                Text("Left–right").tag(Mirror.x)
+                Text("Front–back").tag(Mirror.y)
+            }
+            .pickerStyle(.segmented)
+            Text("With hands on, turn your other palm toward you for colours, size and mirror.")
+                .font(.footnote)
+        }
+    }
+
+    /// The editor's bundled models, opened as unsaved copies.
+    private var library: some View {
+        Section("Library") {
+            ForEach(model.library) { entry in
+                Button {
+                    model.replace(.library(entry))
+                } label: {
+                    HStack {
+                        Text(entry.name)
+                        Spacer()
+                        Text(entry.category).font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityLabel("Place \(entry.name) on the table")
+            }
+            Text("Opens a copy on the base. Pinch with both hands to move, turn or scale it.")
+                .font(.footnote)
+        }
+    }
+
     private var files: some View {
         Section("File") {
             Button("Save to Documents") { model.save() }
             Button("Open…") { importing = true }
-            Button("New") { model.newDocument() }
+            Button("New") { model.replace(.blank) }
+            Button("Export USDZ") { model.exportUSDZ() }
+                .disabled((model.state?.cellCount ?? 0) == 0)
+            if let url = model.exported {
+                ShareLink(item: url) { Label("Share \(url.lastPathComponent)", systemImage: "square.and.arrow.up") }
+            }
         }
     }
 }

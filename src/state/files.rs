@@ -33,6 +33,8 @@ impl Session {
             strands: Vec::new(),
             skin: None,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         self.selected = 0;
         self.focus_object();
@@ -161,6 +163,8 @@ impl Session {
                 strands: object.strands,
                 skin: object.skin,
                 modifiers: None,
+                link: object.link,
+                parent: object.parent,
             });
             if let Some(stack) = stack {
                 let volume = self.objects.last_mut().expect("pushed");
@@ -184,8 +188,11 @@ impl Session {
                 strands: Vec::new(),
                 skin: None,
                 modifiers: None,
+                link: None,
+                parent: None,
             });
         }
+        self.share_instance_maps();
         self.selected = 0;
         self.focus_object();
         self.next_object = (self.objects.len() as u32).saturating_add(1).max(2);
@@ -297,6 +304,31 @@ impl Session {
             if left.strands != right.strands {
                 out.push(format!("object {index} strands differ"));
             }
+            // A link's offset is local: compare where the template's origin
+            // lands in the world.
+            let link_key = |object: &Volume| {
+                object.link.as_ref().map(|link| {
+                    (
+                        link.template.clone(),
+                        link.rot,
+                        link.recolor.clone(),
+                        (
+                            link.offset.0 + object.translation.0,
+                            link.offset.1 + object.translation.1,
+                            link.offset.2 + object.translation.2,
+                        ),
+                    )
+                })
+            };
+            if link_key(left) != link_key(right) {
+                out.push(format!("object {index} link differs"));
+            }
+            if left.parent != right.parent {
+                out.push(format!(
+                    "object {index} parent: {:?} -> {:?}",
+                    left.parent, right.parent
+                ));
+            }
             if left.skin != right.skin {
                 out.push(format!("object {index} skin differs"));
             }
@@ -351,6 +383,8 @@ impl Session {
             strands: Vec::new(),
             skin: None,
             modifiers: None,
+            link: None,
+            parent: None,
         });
         self.selected = 0;
         self.focus_object();

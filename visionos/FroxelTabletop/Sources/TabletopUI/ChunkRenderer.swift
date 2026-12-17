@@ -60,6 +60,112 @@ final class ChunkRenderer {
         }
         let dimmed = state.stage == .lost || state.stage == .candidate
         root.components.set(OpacityComponent(opacity: dimmed ? 0.5 : 1))
+        showMirror(state)
+    }
+
+    /// A see-through sheet on the mirror plane across the build box.
+    private let mirrorSheet = ModelEntity()
+    private var mirrorKey: [Float] = []
+
+    private func showMirror(_ state: CoreState) {
+        if mirrorSheet.parent == nil {
+            mirrorSheet.name = "mirror-plane"
+            root.addChild(mirrorSheet)
+        }
+        guard state.mirror != .off else {
+            mirrorSheet.isEnabled = false
+            return
+        }
+        let lo = SIMD3<Float>(Float(state.boxMin.x), Float(state.boxMin.y), Float(state.boxMin.z))
+        let hi = SIMD3<Float>(Float(state.boxMax.x), Float(state.boxMax.y), Float(state.boxMax.z))
+        let key = [Float(state.mirror.rawValue), state.mirrorAt, lo.x, lo.y, hi.x, hi.y, hi.z]
+        if key != mirrorKey {
+            mirrorKey = key
+            let height = min(hi.z - lo.z, 12)
+            let size = state.mirror == .x
+                ? SIMD3<Float>(0.05, hi.y - lo.y, height)
+                : SIMD3<Float>(hi.x - lo.x, 0.05, height)
+            mirrorSheet.model = ModelComponent(
+                mesh: .generateBox(size: size),
+                materials: [Self.seeThrough(.systemTeal, opacity: 0.18)])
+            mirrorSheet.position = state.mirror == .x
+                ? SIMD3(state.mirrorAt, (lo.y + hi.y) / 2, lo.z + height / 2)
+                : SIMD3((lo.x + hi.x) / 2, state.mirrorAt, lo.z + height / 2)
+        }
+        mirrorSheet.isEnabled = true
+    }
+
+    /// The box a target's brush covers, in cells: its centre and size.
+    private static func brushBox(_ target: Target, mode: EditMode) -> (SIMD3<Float>, SIMD3<Float>) {
+        let lo = SIMD3<Float>(Float(target.brushMin.x), Float(target.brushMin.y), Float(target.brushMin.z))
+        let hi = SIMD3<Float>(Float(target.brushMax.x), Float(target.brushMax.y), Float(target.brushMax.z)) + 1
+        if hi - lo == SIMD3<Float>(repeating: 1) {
+            let cell = mode == .add ? target.write : target.cell
+            return (SIMD3(Float(cell.x) + 0.5, Float(cell.y) + 0.5, Float(cell.z) + 0.5), SIMD3(repeating: 1.04))
+        }
+        return ((lo + hi) / 2, hi - lo + 0.04)
+    }
+
+    // MARK: Dock
+
+    private let dockRoot = Entity()
+    private var dockItems: [ModelEntity] = []
+    private var dockLooks: [String] = []
+
+    /// The palette beside a hand, where the core laid it out (room metres).
+    func showDock(_ dock: DockState?) {
+        if dockRoot.parent == nil {
+            dockRoot.name = "dock"
+            world.addChild(dockRoot)
+        }
+        guard let dock else {
+            dockRoot.isEnabled = false
+            return
+        }
+        dockRoot.isEnabled = true
+        while dockItems.count < dock.items.count {
+            let e = ModelEntity()
+            e.name = "dock-item-\(dockItems.count)"
+            dockRoot.addChild(e)
+            dockItems.append(e)
+            dockLooks.append("")
+        }
+        let turn = simd_quatf(dock.frame)
+        for (i, entity) in dockItems.enumerated() {
+            guard i < dock.items.count else {
+                entity.isEnabled = false
+                continue
+            }
+            let item = dock.items[i]
+            entity.isEnabled = true
+            entity.position = item.centre
+            entity.orientation = turn
+            entity.scale = SIMD3(repeating: item.hovered ? 1.3 : 1)
+            let look = "\(item.kind)-\(item.rgba)-\(item.active)-\(item.disabled)"
+            guard look != dockLooks[i] else { continue }
+            dockLooks[i] = look
+            let r = dock.itemRadius
+            let color: UIColor
+            let mesh: MeshResource
+            switch item.kind {
+            case .swatch:
+                color = UIColor(red: CGFloat(item.rgba.x) / 255, green: CGFloat(item.rgba.y) / 255, blue: CGFloat(item.rgba.z) / 255, alpha: 1)
+                mesh = .generateBox(size: SIMD3(r * 1.8, r * 1.8, r * (item.active ? 1.6 : 0.8)), cornerRadius: r * 0.3)
+            case .sizeDown:
+                color = item.disabled ? .systemGray : .white
+                mesh = .generateBox(size: r * 0.8)
+            case .sizeUp:
+                color = item.disabled ? .systemGray : .white
+                mesh = .generateBox(size: r * 1.6)
+            case .mirrorX:
+                color = item.active ? .systemTeal : .lightGray
+                mesh = .generateBox(size: SIMD3(r * 0.3, r * 1.8, r * 0.6))
+            case .mirrorY:
+                color = item.active ? .systemTeal : .lightGray
+                mesh = .generateBox(size: SIMD3(r * 1.8, r * 0.3, r * 0.6))
+            }
+            entity.model = ModelComponent(mesh: mesh, materials: [UnlitMaterial(color: color)])
+        }
     }
 
     /// Replace the chunks that changed.
@@ -86,12 +192,12 @@ final class ChunkRenderer {
             cursor.isEnabled = false
             return
         }
-        let cell = mode == .add ? target.write : target.cell
         let color: UIColor = !target.inside ? .systemRed : (mode == .erase ? .systemOrange : .systemYellow)
+        let (centre, size) = Self.brushBox(target, mode: mode)
         cursor.model = ModelComponent(
-            mesh: .generateBox(size: 1.04),
+            mesh: .generateBox(size: size),
             materials: [Self.seeThrough(color, opacity: 0.4)])
-        cursor.position = SIMD3(Float(cell.x) + 0.5, Float(cell.y) + 0.5, Float(cell.z) + 0.5)
+        cursor.position = centre
         cursor.isEnabled = true
     }
 
@@ -144,8 +250,9 @@ final class ChunkRenderer {
                 box.model?.materials = [Self.seeThrough(boxColor, opacity: report.owner ? 0.55 : 0.3)]
             }
             if let target = report.target {
-                let cell = mode == .add ? target.write : target.cell
-                box.position = SIMD3(Float(cell.x) + 0.5, Float(cell.y) + 0.5, Float(cell.z) + 0.5)
+                let (centre, size) = Self.brushBox(target, mode: mode)
+                box.position = centre
+                box.scale = size / 1.04
                 box.isEnabled = true
             } else {
                 box.isEnabled = false

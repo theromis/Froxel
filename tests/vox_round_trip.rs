@@ -233,6 +233,37 @@ fn project(dir: &Path) -> Session {
     )
     .unwrap();
     assert!(doc.objects[turned].cells.is_empty());
+
+    // A forest of linked pines: one turned in Object mode, one recolored.
+    apply(
+        &mut doc,
+        "object.add",
+        &json!({"position": [0, -40, 0], "name": "pine"}),
+    )
+    .unwrap();
+    let pine = doc.selected;
+    apply(
+        &mut doc,
+        fill,
+        &json!({"min": [0, 0, 0], "max": [1, 2, 6], "palette": 3}),
+    )
+    .unwrap();
+    apply(
+        &mut doc,
+        "object.instance",
+        &json!({"object": pine, "positions": [[10, -40, 0], [20, -40, 0]]}),
+    )
+    .unwrap();
+    let count = doc.objects.len();
+    doc.select_object(count - 2);
+    doc.object_selection = vec![count - 2];
+    doc.rotate_object(crate::state::Axis::X, true);
+    apply(
+        &mut doc,
+        "object.set_instance",
+        &json!({"object": count - 1, "recolor": [{"from": 3, "to": 5}]}),
+    )
+    .unwrap();
     doc
 }
 
@@ -264,5 +295,12 @@ fn a_current_project_survives_save_reopen_and_recovery() {
         panic!("scripted")
     };
     assert!(!opened.objects[scripted].script.source.is_empty());
+    let pines: Vec<_> = opened
+        .objects
+        .iter()
+        .filter_map(|o| o.link.as_ref())
+        .collect();
+    assert_eq!(pines.len(), 3);
+    assert!(pines.iter().all(|l| l.template.id == pines[0].template.id));
     round_trip(opened, &path);
 }

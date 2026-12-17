@@ -21,14 +21,23 @@ use std::path::PathBuf;
 
 use glam::{Mat4, Vec3};
 
+use super::dock;
 use super::hands::{self, Chirality, HandReport, Skeleton, JOINT_COUNT};
+use super::library;
 use super::meshes::{Part, Vertex};
 use super::placement::{Placement, Plane, Pose, Surface};
 use super::{Mode, Preview, Tabletop};
 
 /// 2: hand tracking (`FxHandSkeleton`, `FxHands`, `froxel_tt_hand_frame`,
 /// `FX_OUTCOME_HANDS_ACTIVE`).
-pub const ABI_VERSION: u32 = 2;
+/// 3: the model library, two-hand grab (`FX_OUTCOME_GRABBED`, `_MOVED`,
+/// `FxState.placement_epoch`), brush size and mirror, the hand dock
+/// (`FxDock`), saving without replacing (`froxel_tt_save_in`), USDZ export,
+/// and the brush extent in `FxTarget`.
+pub const ABI_VERSION: u32 = 3;
+
+/// Items an `FxDock` holds at most.
+pub const DOCK_ITEMS: usize = 12;
 
 pub const FX_OK: i32 = 0;
 pub const FX_ERR_NULL: i32 = -1;
@@ -87,6 +96,9 @@ pub struct FxTarget {
     pub ground: u8,
     pub inside: u8,
     pub reserved: [u8; 2],
+    /// The brush's cells, inclusive, clipped to the build box.
+    pub brush_min: [i32; 3],
+    pub brush_max: [i32; 3],
 }
 
 #[repr(C)]
@@ -135,7 +147,55 @@ pub struct FxState {
     pub stroking: u8,
     pub armed: u8,
     pub unsaved: u8,
+    /// Two pinches hold the model.
+    pub grabbing: u8,
+    /// The brush edge, cells.
+    pub brush_size: u8,
+    /// `FX_MIRROR_*`: off, across X, across Y.
+    pub mirror: u8,
+    /// The mirror plane's coordinate along its axis, world cells.
+    pub mirror_at: f32,
+    /// Bumped when a grab or a library model changed the placement: move
+    /// the world anchor to `froxel_tt_anchor_pose` and keep the new record.
+    pub placement_epoch: u32,
+}
+
+/// One item of the hand dock, in room metres.
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct FxDockItem {
+    pub centre: [f32; 3],
+    /// The swatch's colour (RGBA bytes); zero for the other kinds.
+    pub rgba: [u8; 4],
+    /// `FX_DOCK_*`.
+    pub kind: u8,
+    /// The palette slot of a swatch.
+    pub slot: u8,
+    pub active: u8,
+    pub hovered: u8,
+    pub disabled: u8,
     pub reserved: [u8; 3],
+}
+
+/// The dock beside a hand ([`dock`]).
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct FxDock {
+    /// Room transform: origin at the dock's centre, +Z toward the eyes.
+    pub frame: FxMat4,
+    pub items: [FxDockItem; DOCK_ITEMS],
+    pub count: u32,
+    pub shown: u8,
+    /// `FX_HAND_*` of the hand that carries it.
+    pub hand: u8,
+    pub item_radius_mm: u8,
+    pub reserved: u8,
+}
+
+impl Default for FxMat4 {
+    fn default() -> Self {
+        FxMat4::of(Mat4::IDENTITY)
+    }
 }
 
 /// One hand's skeleton in one frame, as `ar_hand_anchor_t` gives it: the
@@ -172,7 +232,9 @@ pub struct FxHandReport {
     pub owner: u8,
     /// 1 when `outcome` is a pinch event this frame made.
     pub has_outcome: u8,
-    pub reserved: [u8; 2],
+    /// The dock item the cursor is on, plus one (0: none).
+    pub docked: u8,
+    pub reserved: u8,
     pub outcome: i32,
 }
 
@@ -185,7 +247,9 @@ pub struct FxHands {
     pub status: u32,
     /// 1 while system pinches are kept out of editing.
     pub claims_indirect: u8,
-    pub reserved: [u8; 3],
+    /// 1 while both hands hold the model.
+    pub grabbing: u8,
+    pub reserved: [u8; 2],
 }
 
 impl FxTarget {
@@ -197,8 +261,58 @@ impl FxTarget {
             ground: u8::from(p.ground),
             inside: u8::from(p.inside),
             reserved: [0; 2],
+            brush_min: [p.brush_min.0, p.brush_min.1, p.brush_min.2],
+            brush_max: [p.brush_max.0, p.brush_max.1, p.brush_max.2],
         }
     }
+}
+
+fn dock_state(t: &Tabletop) -> FxDock {
+    let d = t.dock();
+    let mut out = FxDock {
+        frame: FxMat4::of(d.frame),
+        shown: u8::from(d.hand.is_some()),
+        hand: d.hand.map_or(0, |h| h as u8),
+        item_radius_mm: (dock::ITEM_RADIUS * 1000.0).round() as u8,
+        ..FxDock::default()
+    };
+    for (n, item) in d.items.iter().take(DOCK_ITEMS).enumerate() {
+        let slot = match item.action {
+            dock::Action::Slot(s) => s,
+            _ => 0,
+        };
+        out.items[n] = FxDockItem {
+            centre: item.centre.to_array(),
+            rgba: if slot != 0 {
+                t.session.palette[slot as usize]
+            } else {
+                [0; 4]
+            },
+            kind: item.action.kind(),
+            slot,
+            active: u8::from(item.active),
+            hovered: u8::from(d.hovered == Some(n)),
+            disabled: u8::from(item.disabled),
+            reserved: [0; 3],
+        };
+        out.count = n as u32 + 1;
+    }
+    out
+}
+
+/// Copy `text` NUL-terminated into `buffer` (cut to `capacity`); the full
+/// length in bytes, without the NUL.
+fn copy_text(text: &str, buffer: *mut c_char, capacity: usize) -> i32 {
+    let bytes = text.as_bytes();
+    if !buffer.is_null() && capacity > 0 {
+        let n = bytes.len().min(capacity - 1);
+        // SAFETY: the caller owns `capacity` bytes at `buffer`.
+        unsafe {
+            std::ptr::copy_nonoverlapping(bytes.as_ptr(), buffer.cast::<u8>(), n);
+            *buffer.add(n) = 0;
+        }
+    }
+    bytes.len().min(i32::MAX as usize) as i32
 }
 
 impl FxHandReport {
@@ -214,7 +328,8 @@ impl FxHandReport {
             phase: r.phase as u8,
             owner: u8::from(r.owner),
             has_outcome: u8::from(r.outcome.is_some()),
-            reserved: [0; 2],
+            docked: r.docked.map_or(0, |n| (n + 1).min(255) as u8),
+            reserved: 0,
             outcome: r.outcome.map_or(0, |o| o as i32),
         }
     }
@@ -227,7 +342,8 @@ fn hands_state(t: &Tabletop) -> FxHands {
         hand: [FxHandReport::of(&reports[0]), FxHandReport::of(&reports[1])],
         status: h.status as u32,
         claims_indirect: u8::from(h.claims_indirect()),
-        reserved: [0; 3],
+        grabbing: u8::from(t.grab().is_some_and(|g| g.holds(hands::LEFT_ID))),
+        reserved: [0; 2],
     }
 }
 
@@ -260,6 +376,8 @@ pub fn struct_size(which: u32) -> usize {
         9 => std::mem::size_of::<FxHandSkeleton>(),
         10 => std::mem::size_of::<FxHandReport>(),
         11 => std::mem::size_of::<FxHands>(),
+        12 => std::mem::size_of::<FxDock>(),
+        13 => std::mem::size_of::<FxDockItem>(),
         1 => std::mem::size_of::<FxTarget>(),
         2 => std::mem::size_of::<Vertex>(),
         3 => std::mem::size_of::<Part>(),
@@ -396,10 +514,10 @@ pub unsafe extern "C" fn froxel_tt_free(ptr: *mut Handle) {
     if ptr.is_null() {
         return;
     }
-    // SAFETY: see above; the magic is cleared so a second free is refused.
+    // SAFETY: see above; ownership transfers back exactly once.
     let mut boxed = unsafe { Box::from_raw(ptr) };
     if boxed.magic != MAGIC {
-        // Not ours, or freed already: leak rather than free twice.
+        // Unexpected tag. A dangling pointer cannot be checked here.
         std::mem::forget(boxed);
         return;
     }
@@ -409,8 +527,13 @@ pub unsafe extern "C" fn froxel_tt_free(ptr: *mut Handle) {
 
 /// Copy the last error message, NUL-terminated and cut to `capacity`.
 /// Returns its full length in bytes, without the NUL.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_last_error(
+pub unsafe extern "C" fn froxel_tt_last_error(
     ptr: *mut Handle,
     buffer: *mut c_char,
     capacity: usize,
@@ -431,8 +554,13 @@ pub extern "C" fn froxel_tt_last_error(
     bytes.len().min(i32::MAX as usize) as i32
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_state(ptr: *mut Handle, out: *mut FxState) -> i32 {
+pub unsafe extern "C" fn froxel_tt_state(ptr: *mut Handle, out: *mut FxState) -> i32 {
     call(ptr, |h| {
         // SAFETY: the caller owns an `FxState` at `out`, or passes NULL.
         let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "state is NULL".to_owned()))?;
@@ -459,7 +587,11 @@ pub extern "C" fn froxel_tt_state(ptr: *mut Handle, out: *mut FxState) -> i32 {
             stroking: u8::from(t.stroking()),
             armed: u8::from(t.armed()),
             unsaved: u8::from(t.has_unsaved_changes()),
-            reserved: [0; 3],
+            grabbing: u8::from(t.grab().is_some()),
+            brush_size: t.brush_size().clamp(0, 255) as u8,
+            mirror: t.mirror().map_or(0, |(axis, _)| axis as u8 + 1),
+            mirror_at: t.mirror().map_or(0.0, |(_, at)| at),
+            placement_epoch: t.placement_epoch(),
         };
         Ok(FX_OK)
     })
@@ -467,8 +599,16 @@ pub extern "C" fn froxel_tt_state(ptr: *mut Handle, out: *mut FxState) -> i32 {
 
 // --- Placement ---------------------------------------------------------------
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_head(ptr: *mut Handle, room_from_head: *const FxMat4) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_head(
+    ptr: *mut Handle,
+    room_from_head: *const FxMat4,
+) -> i32 {
     call(ptr, |h| {
         h.table.set_head(mat_arg(room_from_head)?);
         Ok(FX_OK)
@@ -479,8 +619,13 @@ pub extern "C" fn froxel_tt_set_head(ptr: *mut Handle, room_from_head: *const Fx
 /// (`originFromAnchorTransform · anchorFromExtentTransform`), `width` and
 /// `depth` the extent's width and height. Returns its verdict: 0 table,
 /// 1 not horizontal, 2 not a table, 3 too small, 4 wrong height.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_update_plane(
+pub unsafe extern "C" fn froxel_tt_update_plane(
     ptr: *mut Handle,
     id: u64,
     room_from_plane: *const FxMat4,
@@ -504,8 +649,13 @@ pub extern "C" fn froxel_tt_update_plane(
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_remove_plane(ptr: *mut Handle, id: u64) -> i32 {
+pub unsafe extern "C" fn froxel_tt_remove_plane(ptr: *mut Handle, id: u64) -> i32 {
     call(ptr, |h| {
         h.table.remove_plane(id);
         Ok(FX_OK)
@@ -513,39 +663,76 @@ pub extern "C" fn froxel_tt_remove_plane(ptr: *mut Handle, id: u64) -> i32 {
 }
 
 /// Aim the candidate along a room ray. Returns 1 when it moved.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_aim_candidate(ptr: *mut Handle, origin: FxVec3, dir: FxVec3) -> i32 {
+pub unsafe extern "C" fn froxel_tt_aim_candidate(
+    ptr: *mut Handle,
+    origin: FxVec3,
+    dir: FxVec3,
+) -> i32 {
     call(ptr, |h| {
         let (origin, dir) = ray_arg(origin, dir)?;
         flag(h.table.aim_candidate(origin, dir))
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_place_manually(ptr: *mut Handle, room_from_head: *const FxMat4) -> i32 {
+pub unsafe extern "C" fn froxel_tt_place_manually(
+    ptr: *mut Handle,
+    room_from_head: *const FxMat4,
+) -> i32 {
     call(ptr, |h| {
         let head = mat_arg(room_from_head)?;
         flag(h.table.place_manually(head))
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_turn(ptr: *mut Handle, steps: i32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_turn(ptr: *mut Handle, steps: i32) -> i32 {
     call(ptr, |h| flag(h.table.turn(steps)))
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_cell_size(ptr: *mut Handle, metres: f32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_cell_size(ptr: *mut Handle, metres: f32) -> i32 {
     call(ptr, |h| flag(h.table.set_cell_size(metres)))
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_confirm(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_confirm(ptr: *mut Handle) -> i32 {
     call(ptr, |h| flag(h.table.confirm()))
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_unplace(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_unplace(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.unplace();
         Ok(FX_OK)
@@ -553,8 +740,13 @@ pub extern "C" fn froxel_tt_unplace(ptr: *mut Handle) -> i32 {
 }
 
 /// The world anchor's transform (NULL keeps the last one) and tracking.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_update_anchor(
+pub unsafe extern "C" fn froxel_tt_update_anchor(
     ptr: *mut Handle,
     room_from_anchor: *const FxMat4,
     tracked: u8,
@@ -570,16 +762,26 @@ pub extern "C" fn froxel_tt_update_anchor(
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_tracking(ptr: *mut Handle, tracked: u8) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_tracking(ptr: *mut Handle, tracked: u8) -> i32 {
     call(ptr, |h| {
         h.table.set_tracking(tracked != 0);
         Ok(FX_OK)
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_placement(ptr: *mut Handle, out: *mut FxPlacement) -> i32 {
+pub unsafe extern "C" fn froxel_tt_placement(ptr: *mut Handle, out: *mut FxPlacement) -> i32 {
     call(ptr, |h| {
         // SAFETY: the caller owns an `FxPlacement` at `out`, or passes NULL.
         let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "placement is NULL".to_owned()))?;
@@ -596,8 +798,13 @@ pub extern "C" fn froxel_tt_placement(ptr: *mut Handle, out: *mut FxPlacement) -
 
 /// The pose the shell creates its world anchor at: the placement's point
 /// and heading, upright.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_anchor_pose(ptr: *mut Handle, out: *mut FxMat4) -> i32 {
+pub unsafe extern "C" fn froxel_tt_anchor_pose(ptr: *mut Handle, out: *mut FxMat4) -> i32 {
     call(ptr, |h| {
         // SAFETY: the caller owns an `FxMat4` at `out`, or passes NULL.
         let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "matrix is NULL".to_owned()))?;
@@ -606,8 +813,16 @@ pub extern "C" fn froxel_tt_anchor_pose(ptr: *mut Handle, out: *mut FxMat4) -> i
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_restore_placement(ptr: *mut Handle, record: *const FxPlacement) -> i32 {
+pub unsafe extern "C" fn froxel_tt_restore_placement(
+    ptr: *mut Handle,
+    record: *const FxPlacement,
+) -> i32 {
     call(ptr, |h| {
         // SAFETY: a record the caller keeps alive for the call, or NULL.
         let r = unsafe { record.as_ref() }.ok_or((FX_ERR_NULL, "placement is NULL".to_owned()))?;
@@ -630,8 +845,13 @@ pub extern "C" fn froxel_tt_restore_placement(ptr: *mut Handle, record: *const F
 // --- Editing -----------------------------------------------------------------
 
 /// 0 Add, 1 Paint, 2 Erase.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_mode(ptr: *mut Handle, mode: u32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_mode(ptr: *mut Handle, mode: u32) -> i32 {
     call(ptr, |h| {
         let mode = Mode::from_code(mode).ok_or((FX_ERR_RANGE, format!("no mode {mode}")))?;
         h.table.set_mode(mode);
@@ -640,8 +860,13 @@ pub extern "C" fn froxel_tt_set_mode(ptr: *mut Handle, mode: u32) -> i32 {
 }
 
 /// The palette slot Add and Paint write, 1 to 255.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_slot(ptr: *mut Handle, slot: u32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_slot(ptr: *mut Handle, slot: u32) -> i32 {
     call(ptr, |h| {
         let slot = u8::try_from(slot)
             .ok()
@@ -651,8 +876,13 @@ pub extern "C" fn froxel_tt_set_slot(ptr: *mut Handle, slot: u32) -> i32 {
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_locked(ptr: *mut Handle, locked: u8) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_locked(ptr: *mut Handle, locked: u8) -> i32 {
     call(ptr, |h| {
         h.table.locked = locked != 0;
         if h.table.locked {
@@ -664,8 +894,13 @@ pub extern "C" fn froxel_tt_set_locked(ptr: *mut Handle, locked: u8) -> i32 {
 
 /// The target of a room ray. Returns 1 with `out` filled, 0 when the ray
 /// hits nothing editable (or the model is not placed).
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_preview(
+pub unsafe extern "C" fn froxel_tt_preview(
     ptr: *mut Handle,
     origin: FxVec3,
     dir: FxVec3,
@@ -677,14 +912,7 @@ pub extern "C" fn froxel_tt_preview(
         let (origin, dir) = ray_arg(origin, dir)?;
         match h.table.preview(origin, dir) {
             Some(p) => {
-                *out = FxTarget {
-                    cell: [p.cell.0, p.cell.1, p.cell.2],
-                    normal: [p.normal.0, p.normal.1, p.normal.2],
-                    write: [p.write.0, p.write.1, p.write.2],
-                    ground: u8::from(p.ground),
-                    inside: u8::from(p.inside),
-                    reserved: [0; 2],
-                };
+                *out = FxTarget::of(p);
                 Ok(1)
             }
             None => {
@@ -698,8 +926,13 @@ pub extern "C" fn froxel_tt_preview(
 /// One pinch event: `phase` 0 begin, 1 move, 2 end, 3 cancel. `hand`
 /// tells hands apart, `time` is seconds, `speed` the hand's speed in m/s
 /// at a begin (0 when unknown). Returns the outcome (`FX_OUTCOME_*`).
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_pinch(
+pub unsafe extern "C" fn froxel_tt_pinch(
     ptr: *mut Handle,
     phase: u32,
     hand: u32,
@@ -737,8 +970,13 @@ pub extern "C" fn froxel_tt_pinch(
 /// The shell's hand tracking state (`FX_HANDS_*`): off, requesting,
 /// running, denied, unsupported or stopped. Anything but running cancels a
 /// hand stroke and forgets the hands.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_set_hand_tracking(ptr: *mut Handle, status: u32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_set_hand_tracking(ptr: *mut Handle, status: u32) -> i32 {
     call(ptr, |h| {
         let status = hands::Status::from_code(status)
             .ok_or((FX_ERR_RANGE, format!("no hand tracking status {status}")))?;
@@ -751,8 +989,13 @@ pub extern "C" fn froxel_tt_set_hand_tracking(ptr: *mut Handle, status: u32) -> 
 /// missing hand is untracked, `hands` may be NULL when `count` is 0) at
 /// `time` seconds, on the clock of `froxel_tt_pinch`. Fills `out` (or
 /// not, when NULL) with both hands' cursors, targets and pinch events.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_hand_frame(
+pub unsafe extern "C" fn froxel_tt_hand_frame(
     ptr: *mut Handle,
     time: f64,
     hands: *const FxHandSkeleton,
@@ -795,8 +1038,13 @@ pub extern "C" fn froxel_tt_hand_frame(
 }
 
 /// The hands as the last frame left them.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_hands(ptr: *mut Handle, out: *mut FxHands) -> i32 {
+pub unsafe extern "C" fn froxel_tt_hands(ptr: *mut Handle, out: *mut FxHands) -> i32 {
     call(ptr, |h| {
         // SAFETY: the caller owns an `FxHands` at `out`, or passes NULL.
         let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "hands is NULL".to_owned()))?;
@@ -805,19 +1053,142 @@ pub extern "C" fn froxel_tt_hands(ptr: *mut Handle, out: *mut FxHands) -> i32 {
     })
 }
 
+/// The dock beside a hand as the last hand frame left it.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_undo(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_dock(ptr: *mut Handle, out: *mut FxDock) -> i32 {
+    call(ptr, |h| {
+        // SAFETY: the caller owns an `FxDock` at `out`, or passes NULL.
+        let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "dock is NULL".to_owned()))?;
+        *out = dock_state(&h.table);
+        Ok(FX_OK)
+    })
+}
+
+/// The brush edge, 1 to `FX_MAX_BRUSH` cells (others are clamped). Returns
+/// 1 when it changed.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_set_brush_size(ptr: *mut Handle, size: i32) -> i32 {
+    call(ptr, |h| flag(h.table.set_brush_size(size)))
+}
+
+/// The mirror: `FX_MIRROR_OFF`, `FX_MIRROR_X` or `FX_MIRROR_Y`. Returns 1
+/// when it changed.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_set_mirror(ptr: *mut Handle, mirror: u32) -> i32 {
+    call(ptr, |h| {
+        let axis = match mirror {
+            0 => None,
+            1 => Some(0),
+            2 => Some(1),
+            _ => return Err((FX_ERR_RANGE, format!("no mirror {mirror}"))),
+        };
+        flag(h.table.set_mirror(axis))
+    })
+}
+
+// --- Library -------------------------------------------------------------------
+
+/// How many bundled models the library has.
+#[no_mangle]
+pub extern "C" fn froxel_tt_library_count() -> u32 {
+    library::ENTRIES.len() as u32
+}
+
+/// Library model `index`: its name and category copied NUL-terminated (cut
+/// to their capacities; either buffer may be NULL). Returns 1 for a
+/// parametric (scripted) model, 0 for another, `FX_ERR_RANGE` past the end.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_library_entry(
+    index: u32,
+    name: *mut c_char,
+    name_capacity: usize,
+    category: *mut c_char,
+    category_capacity: usize,
+) -> i32 {
+    let Some(entry) = library::ENTRIES.get(index as usize) else {
+        return FX_ERR_RANGE;
+    };
+    copy_text(&entry.name, name, name_capacity);
+    copy_text(&entry.category, category, category_capacity);
+    i32::from(entry.parametric())
+}
+
+/// Open library model `index` as an unsaved copy in place of the document.
+/// With unsaved changes and `discard` 0 it is refused with `FX_ERR_STATE`
+/// and the document is untouched.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_open_library(ptr: *mut Handle, index: u32, discard: u8) -> i32 {
+    call(ptr, |h| {
+        if index as usize >= library::ENTRIES.len() {
+            return Err((FX_ERR_RANGE, format!("no library model {index}")));
+        }
+        let unsaved = h.table.has_unsaved_changes();
+        h.table
+            .open_library(index as usize, discard != 0)
+            .map_err(|e| {
+                if unsaved && discard == 0 {
+                    (FX_ERR_STATE, e)
+                } else {
+                    (FX_ERR_IO, e)
+                }
+            })?;
+        Ok(FX_OK)
+    })
+}
+
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_undo(ptr: *mut Handle) -> i32 {
     call(ptr, |h| flag(h.table.undo()))
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_redo(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_redo(ptr: *mut Handle) -> i32 {
     call(ptr, |h| flag(h.table.redo()))
 }
 
 /// Copy the 256 palette entries as RGBA bytes into `out` (1024 bytes).
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_palette(ptr: *mut Handle, out: *mut u8, capacity: usize) -> i32 {
+pub unsafe extern "C" fn froxel_tt_palette(ptr: *mut Handle, out: *mut u8, capacity: usize) -> i32 {
     call(ptr, |h| {
         if out.is_null() {
             return Err((FX_ERR_NULL, "palette buffer is NULL".into()));
@@ -836,16 +1207,26 @@ pub extern "C" fn froxel_tt_palette(ptr: *mut Handle, out: *mut u8, capacity: us
 
 // --- Files and recovery --------------------------------------------------------
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_new_document(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_new_document(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.new_document();
         Ok(FX_OK)
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_open(ptr: *mut Handle, path: *const c_char) -> i32 {
+pub unsafe extern "C" fn froxel_tt_open(ptr: *mut Handle, path: *const c_char) -> i32 {
     call(ptr, |h| {
         let path = path_arg(path)?;
         h.table.open(&path).map_err(|e| (FX_ERR_IO, e))?;
@@ -853,8 +1234,13 @@ pub extern "C" fn froxel_tt_open(ptr: *mut Handle, path: *const c_char) -> i32 {
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_save(ptr: *mut Handle, path: *const c_char) -> i32 {
+pub unsafe extern "C" fn froxel_tt_save(ptr: *mut Handle, path: *const c_char) -> i32 {
     call(ptr, |h| {
         let path = path_arg(path)?;
         h.table.save(&path).map_err(|e| (FX_ERR_IO, e))?;
@@ -862,18 +1248,89 @@ pub extern "C" fn froxel_tt_save(ptr: *mut Handle, path: *const c_char) -> i32 {
     })
 }
 
+/// Save into the folder `dir` without replacing another file (the
+/// document's own file when it lives there, else a new name). The path
+/// written is copied into `out` (cut to `capacity`, NULL allowed); returns
+/// its full length.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_save_in(
+    ptr: *mut Handle,
+    dir: *const c_char,
+    out: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    call(ptr, |h| {
+        let dir = path_arg(dir)?;
+        let path = h.table.save_in(&dir).map_err(|e| (FX_ERR_IO, e))?;
+        Ok(copy_text(&path.to_string_lossy(), out, capacity))
+    })
+}
+
+/// Write the model as USDZ to `path` (replacing it), at its size on the
+/// table. `FX_ERR_IO` when there are no cells or the write fails.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_export_usdz(ptr: *mut Handle, path: *const c_char) -> i32 {
+    call(ptr, |h| {
+        let path = path_arg(path)?;
+        h.table.export_usdz(&path).map_err(|e| (FX_ERR_IO, e))?;
+        Ok(FX_OK)
+    })
+}
+
+/// Export USDZ into the folder `dir` under a free name (never replacing a
+/// file); the path written is copied into `out` as `froxel_tt_save_in`
+/// does. Returns its full length.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
+#[no_mangle]
+pub unsafe extern "C" fn froxel_tt_export_usdz_in(
+    ptr: *mut Handle,
+    dir: *const c_char,
+    out: *mut c_char,
+    capacity: usize,
+) -> i32 {
+    call(ptr, |h| {
+        let dir = path_arg(dir)?;
+        let path = h.table.export_usdz_in(&dir).map_err(|e| (FX_ERR_IO, e))?;
+        Ok(copy_text(&path.to_string_lossy(), out, capacity))
+    })
+}
+
 /// Keep recovery copies in the folder `path`. Returns how many copies an
 /// earlier run left to offer.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_start_recovery(ptr: *mut Handle, path: *const c_char) -> i32 {
+pub unsafe extern "C" fn froxel_tt_start_recovery(ptr: *mut Handle, path: *const c_char) -> i32 {
     call(ptr, |h| {
         let path = path_arg(path)?;
         Ok(h.table.start_recovery(path).min(i32::MAX as usize) as i32)
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_recover(ptr: *mut Handle, index: u32) -> i32 {
+pub unsafe extern "C" fn froxel_tt_recover(ptr: *mut Handle, index: u32) -> i32 {
     call(ptr, |h| {
         h.table
             .recover(index as usize)
@@ -882,24 +1339,39 @@ pub extern "C" fn froxel_tt_recover(ptr: *mut Handle, index: u32) -> i32 {
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_keep_recovery(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_keep_recovery(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.keep_recovery();
         Ok(FX_OK)
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_tick(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_tick(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.tick().map_err(|e| (FX_ERR_IO, e))?;
         Ok(FX_OK)
     })
 }
 
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_flush(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_flush(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.flush().map_err(|e| (FX_ERR_IO, e))?;
         Ok(FX_OK)
@@ -910,8 +1382,13 @@ pub extern "C" fn froxel_tt_flush(ptr: *mut Handle) -> i32 {
 
 /// Rebuild the chunks that changed since the last call. Returns how many;
 /// read each with `froxel_tt_chunk`.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_sync_meshes(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_sync_meshes(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         Ok(h.table.sync_meshes().len().min(i32::MAX as usize) as i32)
     })
@@ -919,8 +1396,13 @@ pub extern "C" fn froxel_tt_sync_meshes(ptr: *mut Handle) -> i32 {
 
 /// Chunk `index` of the last sync. Its pointers stay valid until the next
 /// sync, reset or free.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_chunk(ptr: *mut Handle, index: u32, out: *mut FxChunk) -> i32 {
+pub unsafe extern "C" fn froxel_tt_chunk(ptr: *mut Handle, index: u32, out: *mut FxChunk) -> i32 {
     call(ptr, |h| {
         // SAFETY: the caller owns an `FxChunk` at `out`, or passes NULL.
         let out = unsafe { out.as_mut() }.ok_or((FX_ERR_NULL, "chunk is NULL".to_owned()))?;
@@ -946,8 +1428,13 @@ pub extern "C" fn froxel_tt_chunk(ptr: *mut Handle, index: u32, out: *mut FxChun
 }
 
 /// Forget the chunks the shell holds; the next sync sends all of them.
+///
+/// # Safety
+/// Non-null handles must be live and exclusively borrowed. Other non-null
+/// pointers must be aligned and valid for the reads or writes and lengths
+/// specified by the C header, without overlapping writable buffers.
 #[no_mangle]
-pub extern "C" fn froxel_tt_reset_meshes(ptr: *mut Handle) -> i32 {
+pub unsafe extern "C" fn froxel_tt_reset_meshes(ptr: *mut Handle) -> i32 {
     call(ptr, |h| {
         h.table.reset_meshes();
         Ok(FX_OK)

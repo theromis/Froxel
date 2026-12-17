@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte dele ({2} separate detaljer, {3} løse grupper), voxels uden for den største: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels uden spejlbillede over {2}, {3} spejlede par med anden farve.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-træk flytter den. Indsæt lander på fladen under markøren.
+	Linked instance	Sammenkædet instans
+	Copies that share these voxels: editing one changes them all.	Kopier, der deler disse voxels: redigeres én, ændres alle.
+	Template	Skabelon
+	Instances: {0}	Instanser: {0}
+	Show a template slot as another slot in this instance only	Vis en plads i skabelonen som en anden plads kun i denne instans
+	Place linked copy	Sammenkædet kopi
+	Add a linked copy beside this object; the first one makes it a template	Tilføj en sammenkædet kopi ved siden af objektet; den første gør det til en skabelon
+	Select instances	Vælg instanser
+	Select every instance of this template	Vælg alle instanser af denne skabelon
+	Make independent	Gør uafhængig
+	Keep these voxels and stop following the template	Behold disse voxels og følg ikke længere skabelonen
+	Hierarchy	Hierarki
+	Objects below this one move, turn, and snap with it.	Objekter under dette flytter, drejer og fastgøres sammen med det.
+	Children: {0}	Børn: {0}
+	Group selection	Gruppér markering
+	Group the selected objects under a new empty object	Gruppér de markerede objekter under et nyt tomt objekt
+	Ungroup	Opløs gruppe
+	Give the children to this object's parent and remove it when empty	Giv børnene til dette objekts forælder og fjern det, når det er tomt
+	Grid	Gitter
+	Snap to grid	Fastgør til gitter
+	Move this object and everything below it so its lowest corner lands on the grid	Flyt dette objekt og alt under det, så dets laveste hjørne lander på gitteret
+	Meet	Forbind
+	Move this object so its connector meets the connector of another object	Flyt dette objekt, så dets forbinder møder et andet objekts forbinder

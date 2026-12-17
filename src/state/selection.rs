@@ -104,6 +104,12 @@ impl Session {
         } else {
             members
         };
+        // Children turn with their parents (those with voxels).
+        let members: Vec<usize> = self
+            .with_descendants(&members)
+            .into_iter()
+            .filter(|index| !self.objects[*index].cells.is_empty())
+            .collect();
         let mut lo = (i32::MAX, i32::MAX, i32::MAX);
         let mut hi = (i32::MIN, i32::MIN, i32::MIN);
         for index in &members {
@@ -140,6 +146,8 @@ impl Session {
         }
         self.checkpoint();
         for (index, next) in rewritten {
+            // A linked instance turns its own pose, not its template.
+            self.turn_link(index, |cell| map(cell, pivot));
             let volume = &mut self.objects[index];
             *volume.cells = next;
             if volume.model_dims != (0, 0, 0) {

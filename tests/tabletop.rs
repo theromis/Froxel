@@ -216,18 +216,28 @@ fn an_anchor_update_without_tracking_also_freezes_edits() {
 }
 
 #[test]
-fn a_second_hand_cancels_the_stroke_and_both_hands_are_ignored() {
+fn a_second_hand_cancels_the_stroke_and_holds_the_model() {
     let mut t = placed();
     let a = down(&t, 0, 0);
     t.pinch_begin(1, 0.0, a.0, a.1, 0.0);
     t.pinch_move(1, 0.2, a.0, a.1);
     assert_eq!(t.cell_count(), 1);
-    assert_eq!(t.pinch_begin(2, 0.25, a.0, a.1, 0.0), Outcome::SecondHand);
+    // Placed: a second pinch is a grab, and the stroke goes back.
+    assert_eq!(t.pinch_begin(2, 0.25, a.0, a.1, 0.0), Outcome::Grabbed);
     assert_eq!(t.cell_count(), 0);
-    assert_eq!(t.pinch_move(1, 0.3, a.0, a.1), Outcome::Ignored);
-    assert_eq!(t.pinch_end(1, 0.3, a.0, a.1), Outcome::Ignored);
-    assert_eq!(t.pinch_end(2, 0.3, a.0, a.1), Outcome::Ignored);
+    assert_eq!(t.pinch_move(1, 0.3, a.0, a.1), Outcome::Grabbed);
+    assert_eq!(t.pinch_end(1, 0.3, a.0, a.1), Outcome::Moved);
+    assert_eq!(t.pinch_move(2, 0.35, a.0, a.1), Outcome::Ignored);
+    assert_eq!(t.pinch_end(2, 0.4, a.0, a.1), Outcome::Ignored);
+    assert_eq!(t.cell_count(), 0);
     assert_eq!(t.history(), (0, 0));
+
+    // Tracking lost: no grab, and the second hand still ignores both.
+    let mut t = placed();
+    t.set_tracking(false);
+    t.pinch_begin(1, 0.0, a.0, a.1, 0.0);
+    assert_eq!(t.pinch_begin(2, 0.1, a.0, a.1, 0.0), Outcome::Blocked);
+    assert!(t.grab().is_none());
 }
 
 #[test]
@@ -250,16 +260,21 @@ fn edits_outside_the_build_box_and_fast_or_locked_pinches_are_refused() {
         t.pinch_begin(1, 0.0, outside.0, outside.1, 0.0),
         Outcome::Outside
     );
+    // The shell ends every pinch; a refused one ends as ignored. (Two
+    // pinches down at once would hold the model instead.)
+    assert_eq!(t.pinch_end(1, 0.0, outside.0, outside.1), Outcome::Ignored);
     let inside = down(&t, 0, 0);
     assert_eq!(
         t.pinch_begin(3, 0.0, inside.0, inside.1, 2.0),
         Outcome::TooFast
     );
+    t.pinch_end(3, 0.0, inside.0, inside.1);
     t.locked = true;
     assert_eq!(
         t.pinch_begin(4, 0.0, inside.0, inside.1, 0.0),
         Outcome::Blocked
     );
+    t.pinch_end(4, 0.0, inside.0, inside.1);
     assert_eq!(t.cell_count(), 0);
     // A stroke that wanders out of the box writes nothing out there.
     t.locked = false;
@@ -624,6 +639,9 @@ fn the_header_agrees_with_the_rust_side() {
         ("TOO_FAST", Outcome::TooFast),
         ("SECOND_HAND", Outcome::SecondHand),
         ("HANDS_ACTIVE", Outcome::HandsActive),
+        ("GRABBED", Outcome::Grabbed),
+        ("MOVED", Outcome::Moved),
+        ("PICKED", Outcome::Picked),
     ] {
         assert_eq!(
             define(&format!("FX_OUTCOME_{name}")),
@@ -661,6 +679,8 @@ fn the_header_agrees_with_the_rust_side() {
         ("FxHandSkeleton", "FX_SIZE_HAND_SKELETON"),
         ("FxHandReport", "FX_SIZE_HAND_REPORT"),
         ("FxHands", "FX_SIZE_HANDS"),
+        ("FxDock", "FX_SIZE_DOCK"),
+        ("FxDockItem", "FX_SIZE_DOCK_ITEM"),
     ] {
         assert_eq!(
             froxel_tt_struct_size(define(key) as u32),
@@ -697,6 +717,25 @@ fn the_header_agrees_with_the_rust_side() {
     assert_eq!(define("FX_JOINT_COUNT"), hands::JOINT_COUNT as i64);
     assert_eq!(define("FX_JOINT_THUMB_TIP"), hands::THUMB_TIP as i64);
     assert_eq!(define("FX_JOINT_INDEX_TIP"), hands::INDEX_TIP as i64);
+    assert_eq!(define("FX_MIRROR_OFF"), 0);
+    assert_eq!(define("FX_MIRROR_X"), 1);
+    assert_eq!(define("FX_MIRROR_Y"), 2);
+    assert_eq!(define("FX_MAX_BRUSH"), i64::from(dock::MAX_BRUSH));
+    assert_eq!(define("FX_DOCK_ITEMS"), DOCK_ITEMS as i64);
+    assert_eq!(DOCK_ITEMS, dock::SWATCHES + 4);
+    for (name, action) in [
+        ("SWATCH", dock::Action::Slot(1)),
+        ("SIZE_DOWN", dock::Action::SizeDown),
+        ("SIZE_UP", dock::Action::SizeUp),
+        ("MIRROR_X", dock::Action::MirrorX),
+        ("MIRROR_Y", dock::Action::MirrorY),
+    ] {
+        assert_eq!(
+            define(&format!("FX_DOCK_{name}")),
+            i64::from(action.kind()),
+            "{name}"
+        );
+    }
     assert_eq!(froxel_tt_struct_size(99), 0);
     // Every function the header declares is defined here.
     let source = include_str!("../src/tabletop/ffi.rs");

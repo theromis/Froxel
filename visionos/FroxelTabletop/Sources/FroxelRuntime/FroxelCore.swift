@@ -10,6 +10,8 @@ public struct FroxelError: Error, CustomStringConvertible, Sendable {
     public let code: Int32
     public let message: String
     public var description: String { "Froxel error \(code): \(message)" }
+    /// `FX_ERR_STATE`: refused in this state (e.g. unsaved changes).
+    public var refusedInState: Bool { code == FX_ERR_STATE }
 }
 
 public enum EditMode: UInt32, Sendable, CaseIterable {
@@ -26,6 +28,49 @@ public enum PinchPhase: UInt32, Sendable {
 
 public enum PinchOutcome: Int32, Sendable {
     case ignored = 0, armed, edited, committed, cancelled, blocked, outside, tooFast, secondHand, handsActive
+    /// Two pinches hold the model; it moves, turns and scales with them.
+    case grabbed
+    /// A grab ended: the model stays where it was left.
+    case moved
+    /// A hand pinched a dock item.
+    case picked
+}
+
+/// The mirror (`FX_MIRROR_*`).
+public enum Mirror: UInt32, Sendable, CaseIterable {
+    case off = 0, x = 1, y = 2
+}
+
+/// One bundled library model.
+public struct LibraryEntry: Sendable, Identifiable, Equatable {
+    public var id: Int { index }
+    public var index: Int
+    public var name: String
+    public var category: String
+    public var parametric: Bool
+}
+
+/// What a dock item does (`FX_DOCK_*`).
+public enum DockKind: UInt8, Sendable {
+    case swatch = 0, sizeDown, sizeUp, mirrorX, mirrorY
+}
+
+public struct DockItem: Sendable, Equatable {
+    public var centre: SIMD3<Float>
+    public var rgba: SIMD4<UInt8>
+    public var kind: DockKind
+    public var slot: UInt8
+    public var active: Bool
+    public var hovered: Bool
+    public var disabled: Bool
+}
+
+/// The palette beside a hand, as the core lays it out (room metres).
+public struct DockState: Sendable, Equatable {
+    public var frame: simd_float4x4
+    public var items: [DockItem]
+    public var hand: HandSide
+    public var itemRadius: Float
 }
 
 /// Hand tracking as the shell reports it to the core (`FX_HANDS_*`).
@@ -73,6 +118,27 @@ public struct HandSkeletonInput: Sendable {
         return HandSkeletonInput(side: side, tracked: true, originFromAnchor: matrix_identity_float4x4, joints: joints, jointTracked: tracked)
     }
 
+    /// The synthetic hand with a palm (wrist, index and little knuckles)
+    /// centred at `palm`, facing `toward`, fingers up: the joints the core
+    /// reads to show the dock. Simulator self-test only.
+    public func withPalm(at palm: SIMD3<Float>, toward: SIMD3<Float>) -> HandSkeletonInput {
+        var s = self
+        let n = simd_normalize(toward - palm)
+        let up = SIMD3<Float>(0, 1, 0)
+        let across = simd_normalize(simd_cross(up, n))
+        let side: Float = self.side == .right ? 1 : -1
+        let points: [(Int, SIMD3<Float>)] = [
+            (0, palm - up * 0.04),
+            (6, palm + up * 0.02 + across * 0.03 * side),
+            (21, palm + up * 0.02 - across * 0.03 * side),
+        ]
+        for (j, p) in points {
+            s.joints[j].columns.3 = SIMD4(p.x, p.y, p.z, 1)
+            s.jointTracked[j] = true
+        }
+        return s
+    }
+
     var fx: FxHandSkeleton {
         var s = FxHandSkeleton()
         s.origin_from_anchor = originFromAnchor.fx
@@ -98,6 +164,8 @@ public struct HandReport: Sendable, Equatable {
     public var phase: HandPinchPhase
     public var owner: Bool
     public var outcome: PinchOutcome?
+    /// The dock item the cursor is on.
+    public var docked: Int?
 }
 
 public struct HandsState: Sendable, Equatable {
@@ -106,6 +174,8 @@ public struct HandsState: Sendable, Equatable {
     public var status: HandTrackingStatus
     /// System pinches edit nothing while this holds.
     public var claimsIndirect: Bool
+    /// Both hands hold the model.
+    public var grabbing: Bool
 
     public var both: [HandReport] { [left, right] }
 }
@@ -137,6 +207,13 @@ public struct CoreState: Sendable, Equatable {
     public var stroking: Bool
     public var armed: Bool
     public var unsaved: Bool
+    public var grabbing: Bool
+    public var brushSize: Int
+    public var mirror: Mirror
+    /// The mirror plane along its axis, world cells.
+    public var mirrorAt: Float
+    /// Changed when a grab or a library model moved the placement.
+    public var placementEpoch: UInt32
 }
 
 /// What a pinch would edit, in world cells.
@@ -146,6 +223,9 @@ public struct Target: Sendable, Equatable {
     public var write: SIMD3<Int32>
     public var ground: Bool
     public var inside: Bool
+    /// The brush's cells, inclusive, clipped to the build box.
+    public var brushMin: SIMD3<Int32>
+    public var brushMax: SIMD3<Int32>
 }
 
 /// The placement record the shell keeps beside its world anchor's UUID.
@@ -225,6 +305,8 @@ public final class FroxelCore {
             (FX_SIZE_HAND_SKELETON, MemoryLayout<FxHandSkeleton>.size),
             (FX_SIZE_HAND_REPORT, MemoryLayout<FxHandReport>.size),
             (FX_SIZE_HANDS, MemoryLayout<FxHands>.size),
+            (FX_SIZE_DOCK, MemoryLayout<FxDock>.size),
+            (FX_SIZE_DOCK_ITEM, MemoryLayout<FxDockItem>.size),
         ]
         for (key, size) in layouts where froxel_tt_struct_size(key) != size {
             throw FroxelError(code: FX_ERR_VERSION, message: "struct \(key) is \(froxel_tt_struct_size(key)) bytes in Rust, \(size) in Swift")
@@ -276,7 +358,12 @@ public final class FroxelCore {
             locked: s.locked != 0,
             stroking: s.stroking != 0,
             armed: s.armed != 0,
-            unsaved: s.unsaved != 0)
+            unsaved: s.unsaved != 0,
+            grabbing: s.grabbing != 0,
+            brushSize: Int(s.brush_size),
+            mirror: Mirror(rawValue: UInt32(s.mirror)) ?? .off,
+            mirrorAt: s.mirror_at,
+            placementEpoch: s.placement_epoch)
     }
 
     // MARK: Placement
@@ -386,7 +473,67 @@ public final class FroxelCore {
             normal: SIMD3(t.normal.0, t.normal.1, t.normal.2),
             write: SIMD3(t.write.0, t.write.1, t.write.2),
             ground: t.ground != 0,
-            inside: t.inside != 0)
+            inside: t.inside != 0,
+            brushMin: SIMD3(t.brush_min.0, t.brush_min.1, t.brush_min.2),
+            brushMax: SIMD3(t.brush_max.0, t.brush_max.1, t.brush_max.2))
+    }
+
+    // MARK: Brush, mirror and dock
+
+    @discardableResult
+    public func setBrushSize(_ size: Int) throws -> Bool {
+        try check(froxel_tt_set_brush_size(handle, Int32(clamping: size))) == 1
+    }
+
+    @discardableResult
+    public func setMirror(_ mirror: Mirror) throws -> Bool {
+        try check(froxel_tt_set_mirror(handle, mirror.rawValue)) == 1
+    }
+
+    /// The palette beside a hand, or nil when no hand carries it.
+    public func dock() throws -> DockState? {
+        var d = FxDock()
+        try check(froxel_tt_dock(handle, &d))
+        guard d.shown != 0 else { return nil }
+        let count = Int(min(d.count, UInt32(FX_DOCK_ITEMS)))
+        let items: [DockItem] = withUnsafeBytes(of: &d.items) { raw in
+            let all = raw.bindMemory(to: FxDockItem.self)
+            return (0..<count).map { i in
+                let it = all[i]
+                return DockItem(
+                    centre: SIMD3(it.centre.0, it.centre.1, it.centre.2),
+                    rgba: SIMD4(it.rgba.0, it.rgba.1, it.rgba.2, it.rgba.3),
+                    kind: DockKind(rawValue: it.kind) ?? .swatch,
+                    slot: it.slot,
+                    active: it.active != 0,
+                    hovered: it.hovered != 0,
+                    disabled: it.disabled != 0)
+            }
+        }
+        return DockState(
+            frame: simd_float4x4(fx: d.frame),
+            items: items,
+            hand: HandSide(rawValue: d.hand) ?? .left,
+            itemRadius: Float(d.item_radius_mm) / 1000)
+    }
+
+    // MARK: Library
+
+    /// The bundled models (no document needed).
+    public static func library() -> [LibraryEntry] {
+        (0..<Int(froxel_tt_library_count())).compactMap { i in
+            var name = [CChar](repeating: 0, count: 128)
+            var category = [CChar](repeating: 0, count: 64)
+            let code = froxel_tt_library_entry(UInt32(i), &name, name.count, &category, category.count)
+            guard code >= 0 else { return nil }
+            return LibraryEntry(index: i, name: String(cString: name), category: String(cString: category), parametric: code == 1)
+        }
+    }
+
+    /// Open library model `index` as an unsaved copy. Without `discard`,
+    /// unsaved changes refuse it with `FX_ERR_STATE`.
+    public func openLibrary(_ index: Int, discard: Bool) throws {
+        try check(froxel_tt_open_library(handle, UInt32(index), discard ? 1 : 0))
     }
 
     // MARK: Hands
@@ -422,13 +569,15 @@ public final class FroxelCore {
                 target: r.has_target != 0 ? target(r.target) : nil,
                 phase: HandPinchPhase(rawValue: r.phase) ?? .open,
                 owner: r.owner != 0,
-                outcome: r.has_outcome != 0 ? PinchOutcome(rawValue: r.outcome) : nil)
+                outcome: r.has_outcome != 0 ? PinchOutcome(rawValue: r.outcome) : nil,
+                docked: r.docked != 0 ? Int(r.docked) - 1 : nil)
         }
         return HandsState(
             left: report(h.hand.0),
             right: report(h.hand.1),
             status: HandTrackingStatus(rawValue: h.status) ?? .off,
-            claimsIndirect: h.claims_indirect != 0)
+            claimsIndirect: h.claims_indirect != 0,
+            grabbing: h.grabbing != 0)
     }
 
     @discardableResult
@@ -464,6 +613,30 @@ public final class FroxelCore {
         _ = try url.withUnsafeFileSystemRepresentation { path in
             try check(froxel_tt_save(handle, path))
         }
+    }
+
+    /// Save into `folder` without replacing another file; returns the file.
+    @discardableResult
+    public func save(in folder: URL) throws -> URL {
+        try writeInto(folder) { froxel_tt_save_in(handle, $0, $1, $2) }
+    }
+
+    /// Export USDZ into `folder` under a free name; returns the file.
+    @discardableResult
+    public func exportUSDZ(in folder: URL) throws -> URL {
+        try writeInto(folder) { froxel_tt_export_usdz_in(handle, $0, $1, $2) }
+    }
+
+    private func writeInto(_ folder: URL, _ call: (UnsafePointer<CChar>, UnsafeMutablePointer<CChar>, Int) -> Int32) throws -> URL {
+        var out = [CChar](repeating: 0, count: 4096)
+        let capacity = out.count
+        _ = try folder.withUnsafeFileSystemRepresentation { dir in
+            guard let dir else { throw FroxelError(code: FX_ERR_NULL, message: "folder has no path") }
+            return try out.withUnsafeMutableBufferPointer { buffer in
+                try check(call(dir, buffer.baseAddress!, capacity))
+            }
+        }
+        return URL(fileURLWithPath: String(cString: out))
     }
 
     /// Keep recovery copies in `folder`; returns how many copies an earlier

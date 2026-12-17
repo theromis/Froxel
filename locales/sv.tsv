@@ -1652,3 +1652,26 @@
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} separata delar ({2} fristående detaljer, {3} lösa grupper), voxlar utanför den största: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxlar saknar spegelbild över {2}, {3} speglade par har annan färg.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flyttar den. Klistra in hamnar på ytan under pekaren.
+	Linked instance	Länkad instans
+	Copies that share these voxels: editing one changes them all.	Kopior som delar dessa voxlar: ändras en, ändras alla.
+	Template	Mall
+	Instances: {0}	Instanser: {0}
+	Show a template slot as another slot in this instance only	Visa en plats i mallen som en annan plats bara i denna instans
+	Place linked copy	Länkad kopia
+	Add a linked copy beside this object; the first one makes it a template	Lägg till en länkad kopia bredvid objektet; den första gör det till en mall
+	Select instances	Välj instanser
+	Select every instance of this template	Välj alla instanser av denna mall
+	Make independent	Gör oberoende
+	Keep these voxels and stop following the template	Behåll dessa voxlar och sluta följa mallen
+	Hierarchy	Hierarki
+	Objects below this one move, turn, and snap with it.	Objekt under detta flyttas, vrids och fästs tillsammans med det.
+	Children: {0}	Barn: {0}
+	Group selection	Gruppera markering
+	Group the selected objects under a new empty object	Gruppera de markerade objekten under ett nytt tomt objekt
+	Ungroup	Dela upp grupp
+	Give the children to this object's parent and remove it when empty	Ge barnen till detta objekts förälder och ta bort det när det är tomt
+	Grid	Rutnät
+	Snap to grid	Fäst mot rutnät
+	Move this object and everything below it so its lowest corner lands on the grid	Flytta detta objekt och allt under det så att dess lägsta hörn hamnar på rutnätet
+	Meet	Koppla
+	Move this object so its connector meets the connector of another object	Flytta detta objekt så att dess koppling möter ett annat objekts koppling

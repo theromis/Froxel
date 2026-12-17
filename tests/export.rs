@@ -172,6 +172,8 @@ fn hidden_object_is_left_out_of_the_mesh() {
         strands: Vec::new(),
         skin: None,
         modifiers: None,
+        link: None,
+        parent: None,
     });
     assert_eq!(build(&session).indices.len() / 6, 6);
 }

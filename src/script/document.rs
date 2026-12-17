@@ -44,6 +44,8 @@ pub(crate) struct DocView {
     pub(crate) palette_rgba: Vec<[u8; 4]>,
     pub(crate) used: Vec<bool>,
     pub(crate) shades: Option<Box<crate::tools::Shades>>,
+    /// Each object's template id, for `instance_count`.
+    pub(crate) templates: Vec<Option<String>>,
 }
 
 impl DocView {
@@ -65,6 +67,11 @@ impl DocView {
             palette_rgba: session.palette.to_vec(),
             used: remote::used_slots(session).to_vec(),
             shades: Some(Box::new(session.shades())),
+            templates: session
+                .objects
+                .iter()
+                .map(|object| object.link.as_ref().map(|l| l.template.id.clone()))
+                .collect(),
         }
     }
 }
@@ -154,6 +161,21 @@ pub(super) const BINDINGS: &[Binding] = &[
     Binding::new("set_modifiers", "set_modifiers", &[List("modifiers")]),
     Binding::new("clear_modifiers", "clear_modifiers", &[]).with_options_only(),
     Binding::new("clear_modifiers", "clear_modifiers", &[]).without_options(),
+    // instance_object([[x, y, z], ...]) places linked copies of the object
+    // being written; instance_object([...], #{object, makeActive}).
+    Binding::new("instance_object", "instance_object", &[List("positions")]),
+    Binding::new("set_instance", "set_instance", &[]).with_options_only(),
+    Binding::new("make_independent", "make_independent", &[]).with_options_only(),
+    Binding::new("make_independent", "make_independent", &[]).without_options(),
+    // set_parent(#{parent}) parents the object being written, or
+    // set_parent(#{object, parent}) another; group_objects([...], #{name});
+    // ungroup() or ungroup(#{object}); snap_object(#{grid}) or
+    // snap_object(#{connector, to}).
+    Binding::new("set_parent", "set_parent", &[]).with_options_only(),
+    Binding::new("group_objects", "group_objects", &[List("objects")]),
+    Binding::new("ungroup", "ungroup", &[]).with_options_only(),
+    Binding::new("ungroup", "ungroup", &[]).without_options(),
+    Binding::new("snap_object", "snap_object", &[]).with_options_only(),
 ];
 
 /// Why a script cannot remove or clear the object it writes.
@@ -277,8 +299,12 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
                     "split_parts" => check_object(&state, &args["object"], None)?,
                     // Without an object they act on the one being written,
                     // not on whichever is active when the run is replayed.
-                    "set_modifiers" | "clear_modifiers" => {
-                        if args.get("object").is_none_or(Value::is_null) {
+                    "set_modifiers" | "clear_modifiers" | "instance_object" | "set_instance"
+                    | "make_independent" | "set_parent" | "ungroup" | "snap_object" => {
+                        let moves_own = name == "snap_object" && args.contains_key("connector");
+                        if moves_own {
+                            // A connector snap moves the connector's object.
+                        } else if args.get("object").is_none_or(Value::is_null) {
                             let BuiltKey::Index(host) = state.borrow().built[0].key else {
                                 unreachable!("the host is the first object a run writes");
                             };
@@ -321,6 +347,33 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
     let state = scratch.clone();
     engine.register_fn("has_object", move |name: &str| {
         state.borrow().view.names.iter().any(|found| found == name)
+    });
+    // Like the other document queries, read the host at the start of the run.
+    let state = scratch.clone();
+    engine.register_fn("host_position", move || -> Array {
+        let scratch = state.borrow();
+        let BuiltKey::Index(host) = scratch.built[0].key else {
+            unreachable!("the host is the first object a run writes");
+        };
+        let (x, y, z) = scratch.view.positions[host];
+        [x, y, z].map(|v| Dynamic::from_int(v as INT)).into()
+    });
+    // How many objects share the template of the object being written when
+    // the run started (0 when it is not linked): a guard for instance_object.
+    let state = scratch.clone();
+    engine.register_fn("instance_count", move || -> INT {
+        let scratch = state.borrow();
+        let BuiltKey::Index(host) = scratch.built[0].key else {
+            unreachable!("the host is the first object a run writes");
+        };
+        let templates = &scratch.view.templates;
+        match templates.get(host).cloned().flatten() {
+            Some(id) => templates
+                .iter()
+                .filter(|t| t.as_deref() == Some(id.as_str()))
+                .count() as INT,
+            None => 0,
+        }
     });
 
     let state = scratch.clone();

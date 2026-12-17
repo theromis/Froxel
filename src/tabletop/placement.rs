@@ -13,9 +13,16 @@
 
 use glam::{Mat4, Vec3};
 
+/// Inclusive world-cell minimum and maximum.
+pub type CellBounds = ((i32, i32, i32), (i32, i32, i32));
+
 /// The edges of a cell the person can choose, in metres. 2 cm is the default.
 pub const CELL_SIZES: [f32; 3] = [0.01, 0.02, 0.04];
 pub const DEFAULT_CELL: f32 = 0.02;
+/// The cell edges a two-hand scale may reach, in metres: from a 5 mm cell
+/// (fine work on a small model) to an 8 cm one (a big model seen up close).
+pub const MIN_CELL: f32 = 0.005;
+pub const MAX_CELL: f32 = 0.08;
 /// Yaw snaps of the placement handle.
 pub const YAW_STEP_DEGREES: f32 = 15.0;
 
@@ -266,6 +273,16 @@ pub fn snap_cell(metres: f32) -> f32 {
     best
 }
 
+/// A cell edge kept within [`MIN_CELL`] and [`MAX_CELL`] (the two-hand scale
+/// and a restored record); not finite is the default.
+pub fn clamp_cell(metres: f32) -> f32 {
+    if metres.is_finite() {
+        metres.clamp(MIN_CELL, MAX_CELL)
+    } else {
+        DEFAULT_CELL
+    }
+}
+
 /// The model's placement: the anchor pose, the cell size, and which cell
 /// point sits on the anchor.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -338,11 +355,7 @@ impl BuildBox {
 
     /// The smallest box of `footprint` and `height` that holds `bounds` (or
     /// is centred on the origin for an empty document), grown to fit.
-    pub fn fitting(
-        bounds: Option<((i32, i32, i32), (i32, i32, i32))>,
-        footprint: i32,
-        height: i32,
-    ) -> BuildBox {
+    pub fn fitting(bounds: Option<CellBounds>, footprint: i32, height: i32) -> BuildBox {
         let Some((lo, hi)) = bounds else {
             return BuildBox::around((0, 0), footprint, height);
         };
