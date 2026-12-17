@@ -24,8 +24,12 @@ take the same option. Code: `src/export/lod.rs`; tests: `tests/lod.rs`.
   level is compared with counts them too. Thin blades thin out fast: a
   model that is only strands and a small base can vanish at 1/8, and the
   export then fails with nothing to export.
-- **Limits.** Not with bones (a rigged model), `bake`, `bevel`, or
-  `gameView`; export those at full detail. Links and modifier stacks are
+- **Rigs.** Each part is put on the coarse grid on its own, and the joints
+  and clip translations are divided by the factor with it; the scaled root
+  puts the joints back where the full model has them, so the level's clips
+  play as the full model's do.
+- **Limits.** Not with `bake`, `bevel`, or `gameView`; export those at
+  full detail. Links and modifier stacks are
   exported as their cells.
 
 ## Measurements, 2026-12-17
@@ -33,9 +37,10 @@ take the same option. Code: `src/export/lod.rs`; tests: `tests/lod.rs`.
 Every bundled library model, exported merged with the palette texture
 (`cargo test --bin froxel -- --ignored lod_table --nocapture`;
 `FROXEL_LOD_FILL` sets the fill). The summary is over the fifteen models
-that have every level at both fills (not the rigged Frog, and not Sedge
-Tuft and Picket Fence, which vanish at 1/8): silhouette is the mean of top,
-front, and side, and triangles and bytes are their sums.
+that have every level at both fills, measured before rigs took a level
+(not the Frog, and not Sedge Tuft and Picket Fence, which vanish at 1/8):
+silhouette is the mean of top, front, and side, and triangles and bytes
+are their sums.
 
 | Level | lodFill | Mean silhouette | Triangles | glb bytes |
 | --- | ---: | ---: | ---: | ---: |
@@ -59,7 +64,9 @@ Per model, at the default fill:
 | Model | Level | Cells | Triangles | glb bytes | Top | Front | Side |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Frog | 1/1 | 2122 | 2116 | 194088 | 1 | 1 | 1 |
-| Frog | 1/2 | lod does not take a rigged model; export it at lod 1 |
+| Frog | 1/2 | 348 | 1082 | 102000 | 0.852 | 0.854 | 0.783 |
+| Frog | 1/4 | 58 | 390 | 45780 | 0.642 | 0.747 | 0.624 |
+| Frog | 1/8 | 8 | 64 | 12440 | 0.642 | 0.743 | 0.540 |
 | Alpine | 1/1 | 1910 | 2578 | 139472 | 1 | 1 | 1 |
 | Alpine | 1/2 | 332 | 754 | 41592 | 0.910 | 0.836 | 0.838 |
 | Alpine | 1/4 | 59 | 224 | 13880 | 0.808 | 0.638 | 0.649 |

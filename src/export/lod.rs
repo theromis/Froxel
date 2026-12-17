@@ -137,7 +137,7 @@ fn solid_cells(session: &Session, index: usize) -> HashMap<Cell, u8> {
 }
 
 /// The refusal for a level of `session`, if any.
-fn check(session: &Session, factor: u32, fill: f64, options: &MeshExport) -> Result<(), String> {
+fn check(factor: u32, fill: f64, options: &MeshExport) -> Result<(), String> {
     if !FACTORS.contains(&factor) {
         return Err("lod must be 1, 2, 4, or 8".into());
     }
@@ -146,9 +146,6 @@ fn check(session: &Session, factor: u32, fill: f64, options: &MeshExport) -> Res
     }
     if factor == 1 {
         return Ok(());
-    }
-    if !session.skeleton.bones.is_empty() {
-        return Err("lod does not take a rigged model; export it at lod 1".into());
     }
     if options.bake.is_some() || options.bevel.is_some() || options.game_view.is_some() {
         return Err("lod does not combine with bake, bevel, or gameView".into());
@@ -189,6 +186,23 @@ fn coarse_document(session: &Session, factor: i32, fill: f64) -> Result<Session,
         copy.modifiers = None;
         copy.strands.clear();
         copy.skin = None;
+    }
+    // A rig shrinks with its parts: joints and clip offsets are in cells.
+    // The scaled root node puts the joints back where they were, and the
+    // inverse binds are taken in the level's own frame, so a part still
+    // turns about its joint.
+    let k = factor as f32;
+    for bone in &mut coarse.skeleton.bones {
+        bone.pivot = bone.pivot.map(|v| v / k);
+    }
+    for clip in &mut coarse.clips {
+        for track in &mut clip.tracks {
+            for key in &mut track.keys {
+                if let Some(t) = &mut key.translation {
+                    *t = t.map(|v| v / k);
+                }
+            }
+        }
     }
     Ok(coarse)
 }
@@ -235,7 +249,7 @@ pub fn export_level(
     factor: u32,
     fill: f64,
 ) -> Result<(u32, Option<Value>), String> {
-    check(session, factor, fill, options)?;
+    check(factor, fill, options)?;
     if factor == 1 {
         return Ok((export_with(session, path, options)?, None));
     }

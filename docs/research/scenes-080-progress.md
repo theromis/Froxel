@@ -398,8 +398,9 @@ model: cells and the silhouette overlap from the top, front, and side. The
 Export section gains LOD and LOD fill; File > Export Mesh and Export models
 use them. The fill default, 0.125, was measured over the library against
 0, 0.25, and 0.5 ([levels-of-detail.md](../levels-of-detail.md)). Not with
-rigs, bake, bevel, or gameView; strands and skin are baked into the
-level's cells (2026-12-17). Tests: `tests/lod.rs` (3,
+bake, bevel, or gameView; strands and skin are baked into the level's
+cells, and a rig's joints and clip offsets shrink with its parts
+(2026-12-17). Tests: `tests/lod.rs` (3,
 plus the ignored `lod_table`).
 
 ## Island Hamlet (2026-12-17)
@@ -420,8 +421,8 @@ copy is linked and stands one cell over the terrain top under its base.
 
 1. Window: check the Objects tree drag, the Scatter copies brush, and the
    Terrain section by hand.
-2. Scene performance: levels of detail for rigged models (strands and
-   skin are done). The tracer is not a problem and `preview` of the dense block went
+2. Scene performance: done. Levels of detail take every model, rigs,
+   strands, and skin included (2026-12-17). The tracer is not a problem and `preview` of the dense block went
    from 855 to 204 ms (docs/editor-benchmark.md).
 3. Library: Stone Well, Oak Barrel, and Picket Fence added (2026-12-17);
    more as levels need them.

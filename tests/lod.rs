@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 
 use serde_json::json;
 
-use super::{downsample, silhouette};
+use super::{downsample, silhouette, DEFAULT_FILL};
 use crate::state::{Cell, Session};
 
 /// A 16-cell cube of slot 1 with a one-cell trunk of slot 2 under it and a
@@ -181,6 +181,78 @@ fn strands_go_into_a_level_as_the_cells_they_cover() {
     assert!(side > 0.7, "{reply}");
     // The document keeps its strand; only the level is baked.
     assert_eq!(doc.objects[0].strands.len(), 1);
+}
+
+#[test]
+fn a_rigged_level_keeps_its_joints_and_clips_where_the_model_has_them() {
+    let mut doc = Session::new();
+    doc.import_bytes(include_bytes!("../examples/frog.vox"))
+        .unwrap();
+    assert!(!doc.skeleton.bones.is_empty());
+    // A hop: the root bone moves 4 cells up and back, a translation the
+    // level must halve with its cells.
+    let root = doc.skeleton.bones[0].name.clone();
+    crate::remote::apply(&mut doc, "clip.add", &json!({"name": "hop"})).unwrap();
+    crate::remote::apply(
+        &mut doc,
+        "clip.keys",
+        &json!({"name": "hop", "bone": root, "keys": [
+            {"time": 0.0, "translation": [0, 0, 0]},
+            {"time": 0.5, "translation": [0, 0, 4]}
+        ]}),
+    )
+    .unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut joints_of = |path: &std::path::Path, lod: u32| {
+        let reply = crate::remote::apply(
+            &mut doc,
+            "mesh.export",
+            &json!({"path": path.to_str().unwrap(), "lod": lod}),
+        )
+        .unwrap();
+        let root = crate::export::gltf_json(&std::fs::read(path).unwrap()).unwrap();
+        (reply, root)
+    };
+    let (_, full) = joints_of(&dir.path().join("full.glb"), 1);
+    let (reply, level) = joints_of(&dir.path().join("half.glb"), 2);
+    assert_eq!(reply["lod"]["factor"], json!(2), "{reply}");
+    assert_eq!(
+        level["animations"].as_array().unwrap().len(),
+        full["animations"].as_array().unwrap().len()
+    );
+    // The hop's offsets are halved in the level, so with the root's scale it
+    // rises 4 cells too; the joints are halved the same way.
+    let coarse = super::coarse_document(&doc, 2, DEFAULT_FILL).unwrap();
+    let key = &coarse.clips[0].tracks[0].keys[1];
+    assert_eq!(key.translation, Some([0.0, 0.0, 2.0]));
+    for (a, b) in doc.skeleton.bones.iter().zip(&coarse.skeleton.bones) {
+        assert_eq!(b.pivot.map(|v| v * 2.0), a.pivot, "{}", a.name);
+    }
+    // Every joint node, scaled back by the root, sits where the full
+    // model's joint of the same name does (the level's joint at a half).
+    let named = |root: &serde_json::Value| -> HashMap<String, [f64; 3]> {
+        let joints = root["skins"][0]["joints"].as_array().unwrap();
+        joints
+            .iter()
+            .map(|j| {
+                let node = &root["nodes"][j.as_u64().unwrap() as usize];
+                let t = &node["translation"];
+                let at = |i: usize| t.get(i).and_then(|v| v.as_f64()).unwrap_or(0.0);
+                (
+                    node["name"].as_str().unwrap().to_string(),
+                    [at(0), at(1), at(2)],
+                )
+            })
+            .collect()
+    };
+    let (a, b) = (named(&full), named(&level));
+    assert_eq!(a.len(), b.len());
+    for (name, t) in &a {
+        let u = b[name];
+        for i in 0..3 {
+            assert!((u[i] * 2.0 - t[i]).abs() < 1.0e-3, "{name}: {u:?} vs {t:?}");
+        }
+    }
 }
 
 /// The level table of docs/levels-of-detail.md: every bundled library model
