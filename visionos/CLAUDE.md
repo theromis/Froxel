@@ -11,10 +11,14 @@ launch commands: `docs/research/visionos-rust-progress.md`.
   (`mod.rs`, `placement.rs`, `hands.rs`, `spatial.rs` the system pinch ids
   and the shell's status texts, `meshes.rs`, `grab.rs` the two-hand
   move/turn/scale, `dock.rs` the palm dock, `library.rs` the starters,
-  `usdz.rs` the USDZ export, the C ABI in `ffi.rs`), tested by
-  `tests/tabletop.rs`, `tests/tabletop_hands.rs`, `tests/tabletop_spatial.rs`,
-  `tests/tabletop_grab.rs` and `tests/tabletop_library.rs`. Text the shell
-  shows from the core goes through `tr!` and every `locales/*.tsv` catalog. The 0.8.0 track's log is
+  `shell.rs` the SwiftUI texts, `usdz.rs` the USDZ export, the C ABI in
+  `ffi.rs`), tested by `tests/tabletop.rs`, `tests/tabletop_hands.rs`,
+  `tests/tabletop_spatial.rs`, `tests/tabletop_grab.rs`,
+  `tests/tabletop_library.rs` and `tests/tabletop_shell.rs`. Text the shell
+  shows from the core goes through `tr!` and every `locales/*.tsv` catalog.
+  A SwiftUI label or status line is `L("...")` (`L("... {0}", value)`),
+  listed in `src/tabletop/shell.rs`; `tests/tabletop_shell.rs` fails on a
+  bare literal. The 0.8.0 track's log is
   `docs/research/spatial-080-progress.md`.
 - Swift is the visionOS shell only: the app and its scenes, the mixed
   `ImmersiveSpace`, RealityKit entities, ARKit providers, and turning
