@@ -4,6 +4,8 @@
 
 ### Added
 
+- Model Library: **Stone Well** (stone courses shaded from a seed, posts, a roof, and a bucket), **Oak Barrel** (bulging staves, iron hoops, a board lid), and **Picket Fence** (posts, rails, and weathered pickets from a seed), each a parametric script; docs/asset-library.md opens with a sheet of every built-in model.
+
 - Model Library **Island Hamlet**, a whole small location to start a level from: an island terrain with a beach, water, and a road to a cottage, and 32 pines standing on the ground as linked copies off the sand, water, and road. Its recipe is a list of MCP tool calls; edit the hidden pine to change every tree ([docs/scenes.md](docs/scenes.md#library-scene-kit)).
 
 - Levels of detail for engine export: `export_mesh` and `export_models` `lod` (2, 4, or 8; the Export section's LOD) write the model on a coarser grid, scaled back to size, keeping each surface's colour; `lodFill` sets how full a block must be (0 keeps thin parts). The reply compares each level's silhouette with the full model's. Measured over the library: 1/2 keeps 0.88 of the outline for 29% of the triangles, 1/4 0.74 for 8% ([docs/levels-of-detail.md](docs/levels-of-detail.md)).

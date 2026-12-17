@@ -115,8 +115,8 @@ rules. Commit verified steps on main. Push and release only on request.
     with a road, a cottage, and 32 linked pines standing on the ground,
     built by a scene recipe of MCP tool calls, with a preview image in
     [scenes.md](scenes.md#library-scene-kit), and a sheet of every built-in
-    model in [asset-library.md](asset-library.md). Open: more buildings
-    and props.
+    model in [asset-library.md](asset-library.md); Stone Well, Oak Barrel,
+    and Picket Fence as parametric building and prop starters.
 - [x] Add linked instances to the editor. Define template identity, local
   overrides, make-independent and missing-template behavior. Test editing
   one tree across a forest, undoing the change, and reopening offline.

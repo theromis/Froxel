@@ -263,6 +263,21 @@ fn starters() -> Vec<Asset> {
             asset
         },
         tagged(
+            "Stone Well",
+            include_str!("../../../tests/fixtures/examples/stone_well.rhai"),
+            "building well village prop",
+        ),
+        tagged(
+            "Oak Barrel",
+            include_str!("../../../tests/fixtures/examples/oak_barrel.rhai"),
+            "prop barrel container",
+        ),
+        tagged(
+            "Picket Fence",
+            include_str!("../../../tests/fixtures/examples/picket_fence.rhai"),
+            "building fence prop",
+        ),
+        tagged(
             "Fluted Column",
             include_str!("../../../tests/fixtures/examples/fluted_column.rhai"),
             "building column pillar",
@@ -646,7 +661,7 @@ mod tests {
             .iter()
             .filter(|asset| asset.matches("rhai", Filter::default(), false))
             .collect();
-        assert_eq!(templates.len(), 11);
+        assert_eq!(templates.len(), 14);
         for asset in templates.into_iter().take(2) {
             let mut doc = Session::new();
             doc.open_library_copy(&asset.name, &asset.source.bytes().unwrap())
@@ -901,6 +916,9 @@ mod tests {
             ("Fallen Tree", ("seed", 11)),
             ("Speckled Pebble", ("seed", 11)),
             ("Fluted Column", ("side", 16)),
+            ("Stone Well", ("diameter", 17)),
+            ("Oak Barrel", ("height", 24)),
+            ("Picket Fence", ("seed", 11)),
         ] {
             let first = starter_cells(name, &[]);
             assert!(first.len() > 100, "{name}: {} cells", first.len());
@@ -939,6 +957,10 @@ mod tests {
         }
         assert!(find("building").contains(&"Fluted Column".to_string()));
         assert!(find("prop").contains(&"Speckled Pebble".to_string()));
+        for name in ["Stone Well", "Picket Fence"] {
+            assert!(find("building").contains(&name.to_string()), "{name}");
+        }
+        assert!(find("prop").contains(&"Oak Barrel".to_string()));
     }
 
     #[test]

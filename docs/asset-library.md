@@ -18,8 +18,8 @@ angle (`froxel run render` on each one's `.vox`).
 - Search for **Rhai** or **Parametric**, or tick **Parametric**, to find the
   scripted starters: **Lily Pad**, **Hollow Log**, **Clustered Tree**,
   **Faceted Boulder**, **Gabled Cottage**, **Plank Dock**, and the scene kit
-  **Pine Grove**, **Sedge Tuft**, **Fallen Tree**, **Speckled Pebble** and
-  **Fluted Column**. Search **vegetation**, **building** or **prop** to
+  **Pine Grove**, **Sedge Tuft**, **Fallen Tree**, **Speckled Pebble**,
+  **Stone Well**, **Oak Barrel**, **Picket Fence** and **Fluted Column**. Search **vegetation**, **building** or **prop** to
   find a kind. **Island Hamlet** (category **Scene**) is a whole small
   location: an island terrain with a road, a cottage, and linked pines
   ([Scenes](scenes.md#library-scene-kit)). **Pine Grove** is a small environment: one pine and linked

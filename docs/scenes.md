@@ -117,7 +117,8 @@ keep them off chosen slots with **Avoid** (`avoidSlots`).
 The [Model Library](asset-library.md) holds editable, seeded starters for
 scenes: **Pine Grove** (one pine and its linked copies, placed from the
 seed with a least spacing; a small environment to start a level from),
-**Sedge Tuft**, **Fallen Tree**, **Speckled Pebble**, and **Fluted Column**,
+**Sedge Tuft**, **Fallen Tree**, **Speckled Pebble**, **Stone Well**,
+**Oak Barrel**, **Picket Fence**, and **Fluted Column**,
 beside the older **Clustered Tree**, **Faceted Boulder**, **Gabled
 Cottage**, and **Plank Dock**. Each has declared parameter ranges and a
 seed or size to vary, and the library renders its preview card.
