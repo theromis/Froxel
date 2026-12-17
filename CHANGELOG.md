@@ -28,8 +28,8 @@
   longer one by coordinate descent. One undo step; Key pose keys it.
 - Walk cycle generator: the Clips section's Walk cycle and MCP and Rhai
   `walk_cycle` key a looping walk in place for two feet, every key an IK
-  solve: feet slide on the ground and swing over an arc, the hips drop and
-  bob, and the sizes follow the leg length.
+  solve: feet slide flat on the ground and swing over an arc, the hips drop
+  and bob, and the sizes follow the leg length.
 - Reusable motions and retargeting: MCP and Rhai `retarget_clip` and the
   Clips section's Import clips… key a clip made on another rig (another
   `.vox`, or this document under a new name) onto this one, bones paired by

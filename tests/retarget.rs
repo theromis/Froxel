@@ -81,16 +81,16 @@ fn bones_pair_by_a_map_and_unpaired_ones_are_reported() {
             "clip": "walk",
             "path": path,
             "name": "stroll",
-            "bones": {"pelvis": "Hips", "l_hip": "LeftUpLeg", "l_knee": "LeftLeg"}
+            "bones": {"pelvis": "Hips", "l_hip": "LeftUpLeg", "l_knee": "LeftLeg", "l_foot": "LeftFoot"}
         }),
     )
     .unwrap();
     assert_eq!(reply["name"], "stroll");
-    assert_eq!(reply["bones"], 3);
+    assert_eq!(reply["bones"], 4);
     let mut skipped: Vec<String> = serde_json::from_value(reply["skipped"].clone()).unwrap();
     skipped.sort();
-    assert_eq!(skipped, ["r_hip", "r_knee"]);
-    assert_eq!(other.clips[0].tracks.len(), 3);
+    assert_eq!(skipped, ["r_foot", "r_hip", "r_knee"]);
+    assert_eq!(other.clips[0].tracks.len(), 4);
     // The left foot still lands on the ground at the start of its stance.
     other.show_clip_time(0.0);
     assert!(
@@ -158,7 +158,7 @@ fn import_clips_brings_every_clip_and_renames_a_clash() {
     let _ = std::fs::remove_file(&path);
     assert_eq!(names, ["walk 2"]);
     assert_eq!(big.undo_mark(), steps + 1);
-    assert_eq!(big.clips[1].tracks.len(), 5);
+    assert_eq!(big.clips[1].tracks.len(), 7);
     assert!(big.clips[1]
         .tracks
         .iter()

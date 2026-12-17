@@ -205,6 +205,16 @@ impl Default for ReachPanel {
     }
 }
 
+/// Turn `bone` in `pose` so it sits at its bind world rotation again, as a
+/// foot stays flat on the ground whatever the leg above it does.
+pub fn level(skeleton: &Skeleton, pose: &mut Pose, bone: usize) -> Result<(), String> {
+    let now = crate::rig::posed_joints(skeleton, pose)?;
+    let bind = crate::rig::posed_joints(skeleton, &Pose::new())?;
+    let turn = bind[bone].1 * now[bone].1.inverse();
+    turn_joint(skeleton, pose, bone, now[bone].1, turn.normalize());
+    Ok(())
+}
+
 impl Session {
     /// MCP `solve_ik`: turn the `chain` bones above `bone` in the preview
     /// pose so its joint reaches `target`, bent toward `pole`. One undo

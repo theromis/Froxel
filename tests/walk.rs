@@ -63,7 +63,7 @@ fn feet_follow_the_step_path_on_two_characters_of_different_sizes() {
         let spec = WalkSpec::new("walk", "l_foot", "r_foot");
         let report = doc.walk_cycle(&spec).unwrap();
         assert_eq!(report.hips.as_deref(), Some("pelvis"));
-        assert_eq!(report.bones, 5);
+        assert_eq!(report.bones, 7);
         assert!(report.error < 1e-3, "{height}: {}", report.error);
         let leg = report.leg;
         assert!((report.stride - 0.6 * leg).abs() < 1e-4);
@@ -101,6 +101,17 @@ fn feet_follow_the_step_path_on_two_characters_of_different_sizes() {
             let z = foot(&doc, name).z;
             assert!(z.abs() < 0.04 * leg, "{height} {name} at {phase}: z {z}");
         }
+        // The feet stay flat: at their bind world rotation at every key.
+        let bind = crate::rig::posed_joints(&doc.skeleton, &crate::rig::Pose::new()).unwrap();
+        for step in 0..8 {
+            doc.show_clip_time(step as f32 / 8.0);
+            let now = crate::rig::posed_joints(&doc.skeleton, &doc.pose).unwrap();
+            for name in ["l_foot", "r_foot"] {
+                let index = doc.skeleton.index_of(name).unwrap();
+                let angle = now[index].1.angle_between(bind[index].1);
+                assert!(angle < 1e-3, "{name} tipped {angle} at key {step}");
+            }
+        }
         // The hips drop and bob: lowest with both feet down.
         doc.show_clip_time(0.0);
         let low = foot(&doc, "pelvis").z;
@@ -122,7 +133,7 @@ fn walk_cycle_is_one_undo_step_and_loops() {
     .unwrap();
     assert_eq!(doc.undo_mark(), steps + 1);
     assert_eq!(reply["hips"], "pelvis");
-    assert_eq!(reply["bones"], 5);
+    assert_eq!(reply["bones"], 7);
     let clip = &doc.clips[0];
     for track in &clip.tracks {
         assert_eq!(track.interpolation, crate::rig::Interpolation::Smooth);
@@ -174,4 +185,49 @@ fn the_feet_are_guessed_lowest_leaves_left_on_plus_x() {
         guess_feet(&doc.skeleton),
         Some(("l_foot".to_string(), "r_foot".to_string()))
     );
+}
+
+/// An eye check, not run by default: a voxel biped walks, and a preview
+/// of every other key is written to `FROXEL_WALK_DIR`.
+#[test]
+#[ignore]
+fn eye_check_walk_previews() {
+    let Ok(dir) = std::env::var("FROXEL_WALK_DIR") else {
+        return;
+    };
+    let mut doc = biped(16.0, 6.0);
+    let parts = [
+        ("pelvis", [-4, -2, 16, 4, 2, 24], 2),
+        ("l_hip", [2, -1, 9, 4, 1, 15], 3),
+        ("l_knee", [2, -1, 1, 4, 1, 8], 3),
+        ("l_foot", [2, -4, 0, 4, 1, 0], 5),
+        ("r_hip", [-4, -1, 9, -2, 1, 15], 4),
+        ("r_knee", [-4, -1, 1, -2, 1, 8], 4),
+        ("r_foot", [-4, -4, 0, -2, 1, 0], 5),
+    ];
+    for (i, (bone, b, slot)) in parts.iter().enumerate() {
+        if i > 0 {
+            apply(&mut doc, "object.add", &json!({"name": bone})).unwrap();
+        }
+        let index = doc.objects.len() - 1;
+        doc.select_object(index);
+        apply(
+            &mut doc,
+            "voxel.fill",
+            &json!({"x0": b[0], "y0": b[1], "z0": b[2], "x1": b[3], "y1": b[4], "z1": b[5], "palette": slot}),
+        )
+        .unwrap();
+        apply(&mut doc, "rig.bind", &json!({"index": index, "bone": bone})).unwrap();
+    }
+    doc.walk_cycle(&WalkSpec::new("walk", "l_foot", "r_foot"))
+        .unwrap();
+    for step in 0..4 {
+        doc.show_clip_time(step as f32 * 0.25);
+        apply(
+            &mut doc,
+            "render.preview",
+            &json!({"path": format!("{dir}/walk_{step}.png"), "yaw": 0, "pitch": 0.1, "width": 320}),
+        )
+        .unwrap();
+    }
 }

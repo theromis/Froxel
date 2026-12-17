@@ -2450,8 +2450,9 @@ stride, and bob `bob` lower when both feet are down. `stride`, `lift`, and
 small and a large character. `forward` (default `[0, -1, 0]`, the way a
 Froxel model faces) is the walking direction; up is +Z. Each of the
 `keys` keys (an even number, 8 by default, plus a last key equal to the
-first) is a `solve_ik` per foot with the knee bent forward, and the tracks
-are smooth. The reply gives the leg length, the values used, the hip drop,
+first) is a `solve_ik` per foot with the knee bent forward and the foot
+turned back to its bind angle, so it stays flat on the ground instead of
+tipping with the shin; the tracks are smooth. The reply gives the leg length, the values used, the hip drop,
 the bones keyed, and `error`, the farthest a foot landed from its path at a
 key. In the window it is the Clips section's Walk cycle (Left foot, Right
 foot, guessed as the two lowest end bones; Duration; Keys; Generate walk).

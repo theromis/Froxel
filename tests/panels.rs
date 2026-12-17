@@ -679,6 +679,6 @@ fn the_walk_cycle_button_keys_a_walk_for_the_guessed_feet() {
     assert_eq!(session.undo_mark(), steps + 1);
     assert_eq!(session.clips.len(), 1);
     assert_eq!(session.clips[0].name, "walk");
-    assert_eq!(session.clips[0].tracks.len(), 5);
+    assert_eq!(session.clips[0].tracks.len(), 7);
     assert_eq!(session.selected_clip, Some(0));
 }

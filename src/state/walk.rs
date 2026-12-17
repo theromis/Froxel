@@ -4,7 +4,7 @@
 //! swinging forward over an arc for the other half, the two feet half a
 //! cycle apart; the hips drop so the leg reaches the ends of a stride and
 //! bob, lowest when both feet are down. Every key is an IK solve
-//! (`state/ik.rs`), and the defaults are fractions of the leg's length, so
+//! (`state/ik.rs`) with the feet kept flat, and the defaults are fractions of the leg's length, so
 //! one call walks a small and a large character alike.
 
 use glam::Vec3;
@@ -268,8 +268,11 @@ impl Session {
                 )?;
                 error = error.max(reach.distance);
                 pose = reach.pose;
+                // The foot stays flat, not tipped with the shin.
+                super::ik::level(skeleton, &mut pose, feet[side])?;
             }
             let mut keyed: Vec<usize> = chains.iter().flatten().copied().collect();
+            keyed.extend(feet);
             keyed.extend(hips);
             for joint in keyed {
                 let bone = &skeleton.bones[joint];
