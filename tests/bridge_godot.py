@@ -283,10 +283,71 @@ def main():
     assert "capsule" in entry, entry
 
     check_lists(work, project, run_godot, line)
+    check_level(work, project, run_godot, line)
 
     shutil.rmtree(work, ignore_errors=True)
     print("ok: raw, placed, capsule and moved bakes; a failed bake kept the previous scene;")
     print("ok: a vec2s parameter is a PackedVector2Array, bakes from variants.json, and is refused too long")
+
+
+# Reopen a saved floor with two linked walls. A single bounds collider
+# would block this corridor, even though its visual geometry is correct.
+CHECK_LEVEL = """
+extends SceneTree
+
+func _initialize():
+    call_deferred("check")
+
+func check():
+    var scene = load("res://out/level.tscn").instantiate()
+    root.add_child(scene)
+    await physics_frame
+    await physics_frame
+    var space = root.world_3d.direct_space_state
+    var heights = []
+    for x in [-2.0, 0.0, 2.0]:
+        var hit = space.intersect_ray(PhysicsRayQueryParameters3D.create(
+            Vector3(x, 5, 0), Vector3(x, -1, 0)))
+        heights.append(hit.position.y if not hit.is_empty() else -1)
+    var ray = PhysicsRayQueryParameters3D.create(Vector3(0, 1, -4), Vector3(0, 1, 4))
+    print("LEVEL=", JSON.stringify([heights, space.intersect_ray(ray).is_empty()]))
+    quit()
+"""
+
+
+def check_level(work, project, run_godot, line):
+    vox = work / "level.vox"
+    steps = [
+        ("new_document", {}),
+        ("fill_box", dict(x0=0, x1=19, y0=0, y1=19, z0=0, z1=0, palette=1)),
+        ("add_object", dict(name="Wall", position=[0, 0, 1])),
+        ("fill_box", dict(x0=0, x1=3, y0=0, y1=19, z0=0, z1=11, palette=2)),
+        ("instance_object", dict(positions=[[16, 0, 1]])),
+        ("save_file", dict(path=str(vox))),
+    ]
+    calls = [dict(jsonrpc="2.0", id=1, method="initialize", params={})]
+    for i, (name, args) in enumerate(steps, 2):
+        calls.append(dict(jsonrpc="2.0", id=i, method="tools/call",
+                          params=dict(name=name, arguments=args)))
+    done = subprocess.run([str(BIN), "mcp"], text=True, capture_output=True, timeout=60,
+                          input="".join(json.dumps(call) + "\n" for call in calls), check=True)
+    for reply in map(json.loads, done.stdout.splitlines()):
+        assert "error" not in reply and not reply["result"].get("isError"), reply
+    (project / "level.gd").write_text(CHECK_LEVEL)
+    bridge = subprocess.Popen([str(BIN), "bridge", "--input", str(vox), "--port", "0"],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        session = next(row.strip().split("=", 1)[1] for row in bridge.stdout
+                       if row.startswith("FROXEL_SESSION="))
+        run_godot("--script", "res://addons/froxel_bridge/bake.gd", "--",
+                  "--session", session, "--out", "res://out/level.tscn",
+                  "--variants", str(work / "variants.json"), "--voxel-size", "0.25", "--origin", "bottom_center", "--collision", "trimesh")
+    finally:
+        bridge.terminate()
+        bridge.wait(timeout=10)
+    report = line(run_godot("--script", "res://level.gd").stdout, "LEVEL=")
+    assert all_near(report[0], [3.25, 0.25, 3.25]) and report[1], report
+    print("ok: linked walls and floor match editor heights, corridor is open")
 
 
 def make_list_vox(path):

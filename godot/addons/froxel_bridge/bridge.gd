@@ -13,7 +13,7 @@ extends Node3D
 const WAIT_TIMEOUT_MSEC := 420000
 
 enum BakeOrigin { SOURCE, CENTER, BOTTOM_CENTER }
-enum BakeCollision { NONE, BOX, CAPSULE }
+enum BakeCollision { NONE, BOX, CAPSULE, TRIMESH }
 
 @export_file("*.json") var session_file: String = ""
 @export_file("*.tscn") var bake_path: String = "res://baked_froxel.tscn"
@@ -35,7 +35,7 @@ enum BakeCollision { NONE, BOX, CAPSULE }
 ## Bake this node's transform into the scene, so it looks the same placed at the origin of
 ## another scene as the preview looks here.
 @export var bake_apply_transform: bool = false
-## A StaticBody3D with one box or one upright capsule around the bounds of the geometry.
+## A StaticBody3D with a box, an upright capsule or the actual static triangles.
 @export var bake_collision: BakeCollision = BakeCollision.NONE
 @export_group("")
 
@@ -541,7 +541,21 @@ func build_bake() -> Node3D:
 		var shape := CollisionShape3D.new()
 		shape.name = "Shape"
 		shape.position = placed.get_center()
-		if bake_collision == BakeCollision.BOX:
+		if bake_collision == BakeCollision.TRIMESH:
+			var faces := PackedVector3Array()
+			collect_faces(visual, visual.transform, faces)
+			if faces.is_empty():
+				shape.free()
+				body.free()
+				root.free()
+				fail("Nothing to collide with: no triangles")
+				return null
+			var surface := ConcavePolygonShape3D.new()
+			surface.backface_collision = true
+			surface.set_faces(faces)
+			shape.position = Vector3.ZERO
+			shape.shape = surface
+		elif bake_collision == BakeCollision.BOX:
 			var box := BoxShape3D.new()
 			box.size = placed.size
 			shape.shape = box
@@ -591,6 +605,14 @@ func collect_bounds(node: Node, to_root: Transform3D, found: Dictionary) -> void
 			found["bounds"] = box if not found["any"] else (found["bounds"] as AABB).merge(box)
 			found["any"] = true
 		collect_bounds(child, placed, found)
+
+## Bake every nested mesh into root space once, including the visual scale.
+func collect_faces(node: Node3D, placed: Transform3D, faces: PackedVector3Array) -> void:
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		faces.append_array(placed * (node as MeshInstance3D).mesh.get_faces())
+	for child in node.get_children():
+		if child is Node3D:
+			collect_faces(child, placed * (child as Node3D).transform, faces)
 
 func set_owners(node: Node, root: Node) -> void:
 	for child in node.get_children():

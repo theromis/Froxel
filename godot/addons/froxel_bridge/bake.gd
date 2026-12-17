@@ -5,7 +5,7 @@ extends SceneTree
 ## scenes are the raw import, as before.
 
 const ORIGINS := {"source": 0, "center": 1, "bottom_center": 2}
-const COLLISIONS := {"none": 0, "box": 1, "capsule": 2}
+const COLLISIONS := {"none": 0, "box": 1, "capsule": 2, "trimesh": 3}
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -58,7 +58,7 @@ func run() -> void:
 	if collision == "":
 		collision = "none"
 	if not COLLISIONS.has(collision):
-		fail("--collision must be none, box or capsule")
+		fail("--collision must be none, box, capsule or trimesh")
 		return
 	var bridge: Node3D = load("res://addons/froxel_bridge/bridge.gd").new()
 	bridge.set("bake_voxel_size", voxel_size)

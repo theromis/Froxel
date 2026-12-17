@@ -96,7 +96,7 @@ scene that is ready to place instead:
 | **Bake Voxel Size** | 1 | Metres per voxel. 0.04 makes a 25-voxel model 1 m. |
 | **Bake Origin** | Source | Source keeps the document's origin. Center and Bottom Center use the bounds of the geometry, so a tree or a rock stands on its origin. |
 | **Bake Apply Transform** | off | Bakes the node's own position, rotation and scale. The scene placed at the origin of another scene looks as the preview looks here. |
-| **Bake Collision** | None | Adds a StaticBody3D with one BoxShape3D, or one upright CapsuleShape3D, around the bounds of the geometry after the settings above. |
+| **Bake Collision** | None | Adds a StaticBody3D. Box and Capsule enclose the entire scene. Trimesh follows the static triangles, leaving doorways open. |
 
 The preview uses the voxel size and the origin, so what you see is what is
 baked. With any setting changed, the scene has an unscaled root named
@@ -105,8 +105,8 @@ offset) and, with collision, a `Collision` child whose `Shape` is not scaled.
 Placing the scene sets the root's position, so the offset is kept. Do not set
 a voxel size and also scale the node with **Bake Apply Transform** on, or the
 scale applies twice. The collision layer and mask are Godot's defaults; set
-them on the instance. The shape is a simple bound, not the geometry: replace
-it when a model needs a closer fit.
+them on the instance. Choose Trimesh when the player must walk between
+objects or along uneven ground. Box and Capsule are cheaper for simple props.
 
 A bake is written beside the target as `<name>.baking.tscn` and moved over it
 only when it is complete, so a bake that fails leaves the previous scene in
@@ -148,7 +148,8 @@ godot --headless --path godot \
 ```
 
 `--origin` is `source`, `center` or `bottom_center`; `--collision` is `none`,
-`box` or `capsule`.
+`box`, `capsule` or `trimesh`. Use `--collision trimesh` for a static
+level. It costs more memory than a bounding shape and does not follow animation.
 
 From a script on a node that is already in the tree:
 
