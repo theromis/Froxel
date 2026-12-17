@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Tillämpar modifierarna… {0} s
 	Apply…	Verkställ…
 	Array	Array
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Som desktop, inom 10000 trianglar, 1 MB och texturer på 1024 pixlar
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Som desktop, inom 50000 trianglar, 4 MB och texturer på 2048 pixlar
 	At selection	Vid markering
 	Atmospheric sky	Atmosfärisk himmel
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Bläddra bland modeller och lägg till aktuellt dokument
 	Brush	Pensel
 	Brush size in cells	Penselstorlek i celler
+	Budget	Budget
 	Build collision	Bygg kollision
 	Build terrain	Bygg terräng
 	Building the sheet…	Bygger arket…
 	Bump size in cells	Bulstorlek i celler
 	Bump size in cells.	Bulstorlek i celler.
+	Bytes	Byte
 	CCW (right-hand rule)	Moturs (högerhandsregeln)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: jämför varje vy med modellen ruta för ruta och låt, i de minst lika rutorna, varje vy visa sina egna färger, som behålls bara när vyerna blir mer lika (ansikten, ögon, ben). Kräver CLIP ViT-B/32-vikterna i models/clip-vit-base-patch32.safetensors i Froxels supportmapp. Omgångar och rutor som provas per omgång.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Chans att en kantcell förlorar en flisa; hörn är mer troliga.
 	Change the model as previewed, as one undo step	Ändra modellen som förhandsvisat, som ett ångringssteg
 	Check current	Kontrollera aktuell
+	Check each export against a triangle, file size, and texture limit	Kontrollera varje export mot en gräns för trianglar, filstorlek och textur
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Kontrollera varje objekt efter tom, dold eller frånkopplad geometri. Välj ett fynd för att markera dess voxlar.
 	Check scene	Kontrollera scen
 	Checking…	Kontrollerar…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Kuddradie-intervall i celler.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Kuddtjocklek: på toppar med Hättor (1 till 3), i kuddens mitt med Kuddar (1 till 4).
 	Cushions	Kuddar
+	Custom	Egen
 	Customize parameters	Anpassa parametrar
 	Customize {0}	Anpassa {0}
 	Cut	Klipp ut
@@ -469,6 +475,7 @@
 	Export animation…	Exportera animation…
 	Export mesh…	Exportera mesh…
 	Export models…	Exportera modeller…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportval och en budget för en typ av spel: desktop, mobile, web eller en sparad profilfil
 	Export sprite animation	Exportera sprite-animation
 	Export sprite sheet	Exportera spriteark
 	Export variants…	Exportera varianter…
@@ -751,6 +758,7 @@
 	Linked instance	Länkad instans
 	List	Lista
 	Loading…	Laddar…
+	Load…	Läs in…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Flikar som klungorna grupperas i, delade av djupare spår; 0 är inga.
 	Loft	Loft
 	Long-press to redo	Håll länge för att göra om
@@ -844,6 +852,7 @@
 	Merge	Slå ihop
 	Merge faces	Slå ihop ytor
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Slå ihop ytor från alla platser och måla varje cell i en färgatlastextur per mesh i stället för paletten.
+	Merged faces in a colour atlas with baked occlusion, no budget	Sammanslagna ytor i en färgatlas med bakad ocklusion, utan budget
 	Metadata	Metadata
 	Metal	Metall
 	Metallic	Metallisk
@@ -1157,6 +1166,7 @@
 	Reference	Referens
 	Reference…	Referens…
 	Refresh	Uppdatera
+	Refuse an export over budget and keep the previous file	Neka en export över budget och behåll den förra filen
 	Regenerate	Generera om
 	Regions	Regioner
 	Relief	Relief
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Spara det aktuella dokumentet innan en annan kopia återställs.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Spara spelarens rad och riktning som animerad GIF, WebP eller PNG, eller som MP4-video via ffmpeg
 	Save the sheet with the selected metadata format	Spara arket med det valda metadataformatet
+	Save these export options and budget as a profile .json file, for export_mesh profile	Spara dessa exportval och budgeten som en profilfil .json för export_mesh profile
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Spara denna vridning som benets Vila, så delen behåller vinkeln i filen och glTF-exporten (MCP set_bone restFromPose)
 	Save to My models	Spara i Mina modeller
 	Saved {0}.	{0} sparad.
+	Save…	Spara…
 	Scale	Skala
 	Scale across the axis at the origin.	Skala tvärs axeln vid origo.
 	Scale at the end of the length.	Skala vid längdens slut.
@@ -1295,6 +1307,7 @@
 	Set	Ställ in
 	Set Bevel in the Export section to preview it here, in the edit view.	Ställ in Avfasning i Export-sektionen för att förhandsvisa den här, i redigeringsvyn.
 	Set the directions, camera, frame, and rows a kind of game uses	Ställ in riktningar, kamera, bildruta och rader som en typ av spel använder
+	Set the export options and budget from a profile .json file	Ställ in exportval och budget från en profilfil .json
 	Shade	Skugga
 	Shade cavities on object	Skugga håligheter på objekt
 	Shade cavities on selection	Skugga håligheter på markering
@@ -1422,6 +1435,7 @@
 	Strength	Styrka
 	Strength of the baked ambient light.	Styrka på det bakade omgivningsljuset.
 	Strength of the baked sun.	Styrka på den bakade solen.
+	Strict	Strikt
 	Stripes	Ränder
 	Stripes around the tube	Ränder runt röret
 	Stroke	Drag
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spelkameran: ortografisk, gir -135, tipp 32, om inte Kameraförval… eller användarens camera_presets.json omdefinierar game; vriden med Placeringsvridning (MCP set_view och preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Bildens rektangel i pixlar: x y bredd höjd. Tomt är hela bilden.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Den största bildrutan fyller sin ruta minus utfyllnaden; av, ett fast antal pixlar per voxel
+	The largest texture side in pixels; 0 is no limit	Den största textursidan i pixlar; 0 är ingen gräns
+	The largest the glb file may be; 0 is no limit	Den största storleken på glb-filen; 0 är ingen gräns
 	The leaves' slot	Lövens plats
 	The length of a tooth along a step, in cells.	Längden på en tand längs ett steg, i celler.
 	The map's range spans the box along the view.	Kartans intervall spänner över lådan längs vyn.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Markörens namn, som ledge_top_4m; en markör med samma namn ersätts. glTF-noden tar det.
 	The most the surface moves, in cells	Det mesta ytan flyttas, i celler
 	The most the surface moves, in cells.	Det mesta ytan flyttas, i celler.
+	The most triangles the glb may have; 0 is no limit	Flest trianglar i glb; 0 är ingen gräns
 	The needles' slot	Barrens plats
 	The outline's plane; it is extruded along the other axis	Konturens plan; den extruderas längs den andra axeln
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Bilden att lägga på ytan: ett öga, en mun, ett märke. Bakgrundspixlar lämnar ytan orörd.
@@ -1568,6 +1585,7 @@
 	Transparent	Transparent
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Transparenta pixlar om utsnittet har några, annars bildkantens vanligaste färg.
 	Tree	Träd
+	Triangles	Trianglar
 	Trim	Trimma
 	Trim object	Trimma objekt
 	Trim selection	Trimma markering

@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Εφαρμογή των τροποποιητών… {0} s
 	Apply…	Εφαρμογή…
 	Array	Πίνακας
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Όπως το desktop, εντός 10000 τριγώνων, 1 MB και υφών 1024 pixel
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Όπως το desktop, εντός 50000 τριγώνων, 4 MB και υφών 2048 pixel
 	At selection	Στην επιλογή
 	Atmospheric sky	Ατμοσφαιρικός ουρανός
 	Auto	Αυτόματο
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Περιήγηση στα μοντέλα και προσθήκη του τρέχοντος εγγράφου
 	Brush	Πινέλο
 	Brush size in cells	Μέγεθος πινέλου σε κελιά
+	Budget	Προϋπολογισμός
 	Build collision	Κατασκευή σύγκρουσης
 	Build terrain	Δημιουργία εδάφους
 	Building the sheet…	Κατασκευή φύλλου…
 	Bump size in cells	Μέγεθος εξογκώματος σε κελιά
 	Bump size in cells.	Μέγεθος εξογκώματος σε κελιά.
+	Bytes	Byte
 	CCW (right-hand rule)	Αριστερόστροφα (κανόνας δεξιού χεριού)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: συγκρίνει κάθε όψη με το μοντέλο κομμάτι προς κομμάτι και, στα κομμάτια με τη μικρότερη ομοιότητα, αφήνει κάθε όψη να δείξει τα δικά της χρώματα, που κρατιούνται μόνο όταν οι όψεις μοιάζουν περισσότερο (πρόσωπα, μάτια, πόδια). Χρειάζεται τα βάρη CLIP ViT-B/32 στο models/clip-vit-base-patch32.safetensors στον φάκελο υποστήριξης του Froxel. Γύροι και κομμάτια που δοκιμάζονται ανά γύρο.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Πιθανότητα ένα κελί ακμής να χάσει ένα θραύσμα· οι γωνίες είναι πιθανότερες.
 	Change the model as previewed, as one undo step	Αλλάζει το μοντέλο όπως στην προεπισκόπηση, ως ένα βήμα αναίρεσης
 	Check current	Έλεγχος τρέχοντος
+	Check each export against a triangle, file size, and texture limit	Έλεγχος κάθε εξαγωγής με όριο τριγώνων, μεγέθους αρχείου και υφής
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Ελέγχει κάθε αντικείμενο για κενή, κρυφή ή ασύνδετη γεωμετρία. Επιλέξτε ένα εύρημα για να επιλέξετε τα voxel του.
 	Check scene	Έλεγχος σκηνής
 	Checking…	Έλεγχος…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Εύρος ακτίνας μαξιλαριών σε κελιά.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Πάχος μαξιλαριού: στις κορυφές με το Καλύμματα (1 έως 3), στη μέση του μαξιλαριού με το Μαξιλάρια (1 έως 4).
 	Cushions	Μαξιλάρια
+	Custom	Προσαρμοσμένο
 	Customize parameters	Προσαρμογή παραμέτρων
 	Customize {0}	Προσαρμογή {0}
 	Cut	Αποκοπή
@@ -469,6 +475,7 @@
 	Export animation…	Εξαγωγή κίνησης…
 	Export mesh…	Εξαγωγή πλέγματος…
 	Export models…	Εξαγωγή μοντέλων…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Επιλογές εξαγωγής και προϋπολογισμός για ένα είδος παιχνιδιού: desktop, mobile, web ή ένα αποθηκευμένο αρχείο προφίλ
 	Export sprite animation	Εξαγωγή κίνησης sprite
 	Export sprite sheet	Εξαγωγή φύλλου sprite
 	Export variants…	Εξαγωγή παραλλαγών…
@@ -751,6 +758,7 @@
 	Linked instance	Συνδεδεμένο αντίγραφο
 	List	Λίστα
 	Loading…	Φόρτωση…
+	Load…	Φόρτωση…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Λοβοί στους οποίους ομαδοποιούνται οι θύσανοι, χωρισμένοι με βαθύτερα αυλάκια· 0 σημαίνει κανένας.
 	Loft	Loft
 	Long-press to redo	Πατήστε παρατεταμένα για επανάληψη
@@ -844,6 +852,7 @@
 	Merge	Συγχώνευση
 	Merge faces	Συγχώνευση εδρών
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Συγχωνεύει τις έδρες κάθε θέσης και βάφει κάθε κελί σε υφή άτλαντα χρωμάτων ανά πλέγμα αντί για την παλέτα.
+	Merged faces in a colour atlas with baked occlusion, no budget	Συγχωνευμένες έδρες σε άτλαντα χρωμάτων με ψημένη απόκρυψη, χωρίς προϋπολογισμό
 	Metadata	Μεταδεδομένα
 	Metal	Μέταλλο
 	Metallic	Μεταλλικότητα
@@ -1157,6 +1166,7 @@
 	Reference	Αναφορά
 	Reference…	Αναφορά…
 	Refresh	Ανανέωση
+	Refuse an export over budget and keep the previous file	Απόρριψη εξαγωγής πάνω από τον προϋπολογισμό και διατήρηση του προηγούμενου αρχείου
 	Regenerate	Αναδημιουργία
 	Regions	Περιοχές
 	Relief	Ανάγλυφο
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Αποθηκεύστε το τρέχον έγγραφο πριν ανακτήσετε άλλο αντίγραφο.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Αποθήκευση της σειράς και της κατεύθυνσης του προγράμματος αναπαραγωγής ως κινούμενο GIF, WebP ή PNG, ή βίντεο MP4 μέσω ffmpeg
 	Save the sheet with the selected metadata format	Αποθηκεύει το φύλλο με την επιλεγμένη μορφή μεταδεδομένων
+	Save these export options and budget as a profile .json file, for export_mesh profile	Αποθήκευση αυτών των επιλογών εξαγωγής και του προϋπολογισμού ως αρχείο προφίλ .json, για το profile του export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Αποθηκεύει αυτή την περιστροφή ως Ηρεμία του οστού, ώστε το τμήμα να κρατά τη γωνία στο αρχείο και στην εξαγωγή glTF (MCP set_bone restFromPose)
 	Save to My models	Αποθήκευση στα Μοντέλα μου
 	Saved {0}.	Αποθηκεύτηκε το {0}.
+	Save…	Αποθήκευση…
 	Scale	Κλίμακα
 	Scale across the axis at the origin.	Κλίμακα εγκάρσια στον άξονα στην αρχή.
 	Scale at the end of the length.	Κλίμακα στο τέλος του μήκους.
@@ -1295,6 +1307,7 @@
 	Set	Ορισμός
 	Set Bevel in the Export section to preview it here, in the edit view.	Ορίστε τη Λοξότμηση στην ενότητα Εξαγωγή για να την προεπισκοπήσετε εδώ, στην όψη επεξεργασίας.
 	Set the directions, camera, frame, and rows a kind of game uses	Ορισμός κατευθύνσεων, κάμερας, καρέ και σειρών που χρησιμοποιεί ένα είδος παιχνιδιού
+	Set the export options and budget from a profile .json file	Ορισμός επιλογών εξαγωγής και προϋπολογισμού από αρχείο προφίλ .json
 	Shade	Σκιά
 	Shade cavities on object	Σκίαση κοιλοτήτων στο αντικείμενο
 	Shade cavities on selection	Σκίαση κοιλοτήτων στην επιλογή
@@ -1422,6 +1435,7 @@
 	Strength	Ισχύς
 	Strength of the baked ambient light.	Ισχύς του ψημένου φωτός περιβάλλοντος.
 	Strength of the baked sun.	Ισχύς του ψημένου ήλιου.
+	Strict	Αυστηρό
 	Stripes	Λωρίδες
 	Stripes around the tube	Λωρίδες γύρω από τον σωλήνα
 	Stroke	Πινελιά
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Η κάμερα παιχνιδιού: ορθογραφική, yaw -135, pitch 32, εκτός αν οι Προρυθμίσεις κάμερας… ή το camera_presets.json του χρήστη επαναορίζουν το game· περιστραμμένη κατά τη Στροφή τοποθέτησης (MCP set_view και preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Το ορθογώνιο της εικόνας σε pixel: x y width height. Κενό είναι όλη η εικόνα.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Το μεγαλύτερο καρέ γεμίζει το πλαίσιό του μείον το περιθώριο· ανενεργό, σταθερά pixel ανά voxel
+	The largest texture side in pixels; 0 is no limit	Η μεγαλύτερη πλευρά υφής σε pixel· 0 χωρίς όριο
+	The largest the glb file may be; 0 is no limit	Το μεγαλύτερο μέγεθος του αρχείου glb· 0 χωρίς όριο
 	The leaves' slot	Η θέση των φύλλων
 	The length of a tooth along a step, in cells.	Το μήκος ενός δοντιού κατά ένα σκαλί, σε κελιά.
 	The map's range spans the box along the view.	Το εύρος του χάρτη καλύπτει το κουτί κατά την όψη.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Το όνομα του δείκτη, όπως ledge_top_4m· δείκτης με το ίδιο όνομα αντικαθίσταται. Ο κόμβος glTF το παίρνει.
 	The most the surface moves, in cells	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά
 	The most the surface moves, in cells.	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά.
+	The most triangles the glb may have; 0 is no limit	Τα περισσότερα τρίγωνα στο glb· 0 χωρίς όριο
 	The needles' slot	Η θέση των βελονών
 	The outline's plane; it is extruded along the other axis	Το επίπεδο του περιγράμματος· εξωθείται κατά τον άλλο άξονα
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Η εικόνα που τοποθετείται στην επιφάνεια: μάτι, στόμα, σημάδι. Τα pixel του φόντου αφήνουν την επιφάνεια ανέγγιχτη.
@@ -1568,6 +1585,7 @@
 	Transparent	Διαφανές
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Τα διαφανή pixel αν η περικοπή έχει, αλλιώς το συχνότερο χρώμα του περιγράμματος της εικόνας.
 	Tree	Δέντρο
+	Triangles	Τρίγωνα
 	Trim	Περικοπή περιγράμματος
 	Trim object	Περικοπή αντικειμένου
 	Trim selection	Περικοπή επιλογής

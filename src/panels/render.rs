@@ -45,9 +45,110 @@ pub(super) fn format_count(n: usize) -> String {
     out.chars().rev().collect()
 }
 
+/// The profile row (built-ins, Load…, Save…) and the budget under it.
+fn export_profile(ui: &mut Ui, session: &mut Session) {
+    use crate::export::profile::{Profile, BUILTIN};
+    ui.horizontal_wrapped(|ui| {
+        let prop = crate::ops::prop_ui("export_mesh", "profile");
+        ui.add_sized(
+            [64.0, 16.0],
+            egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
+        )
+        .on_hover_text(prop.tooltip());
+        let shown = session
+            .export_profile
+            .clone()
+            .unwrap_or_else(|| tr!("Custom").to_string());
+        let mut picked = None;
+        egui::ComboBox::from_id_salt("export-profile")
+            .selected_text(shown)
+            .show_ui(ui, |ui| {
+                for (name, about) in BUILTIN {
+                    if ui
+                        .selectable_label(session.export_profile.as_deref() == Some(name), name)
+                        .on_hover_text(crate::i18n::tr(about))
+                        .clicked()
+                    {
+                        picked = Profile::builtin(name);
+                    }
+                }
+            });
+        if let Some(profile) = picked {
+            if let Err(e) = session.apply_export_profile(&profile) {
+                session.status = e;
+            }
+        }
+        if ui
+            .button(tr!("Load…"))
+            .on_hover_text(tr!("Set the export options and budget from a profile .json file"))
+            .clicked()
+        {
+            session.load_export_profile_dialog();
+        }
+        if ui
+            .button(tr!("Save…"))
+            .on_hover_text(tr!(
+                "Save these export options and budget as a profile .json file, for export_mesh profile"
+            ))
+            .clicked()
+        {
+            session.save_export_profile_dialog();
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        let mut on = session.export_budget.is_some();
+        let prop = crate::ops::prop_ui("export_mesh", "budget");
+        if ui
+            .checkbox(&mut on, prop.shown_label())
+            .on_hover_text(prop.tooltip())
+            .changed()
+        {
+            session.toggle_export_budget();
+        }
+        let Some(budget) = session.export_budget_mut() else {
+            return;
+        };
+        let limit = |ui: &mut Ui, value: &mut Option<u64>, label: &str, tip: &str| {
+            let mut n = value.unwrap_or(0);
+            ui.label(RichText::new(label).small().color(DIM))
+                .on_hover_text(tip);
+            if ui
+                .add(egui::DragValue::new(&mut n).range(0..=u64::MAX).speed(50))
+                .on_hover_text(tip)
+                .changed()
+            {
+                *value = (n > 0).then_some(n);
+            }
+        };
+        limit(
+            ui,
+            &mut budget.triangles,
+            tr!("Triangles"),
+            tr!("The most triangles the glb may have; 0 is no limit"),
+        );
+        limit(
+            ui,
+            &mut budget.bytes,
+            tr!("Bytes"),
+            tr!("The largest the glb file may be; 0 is no limit"),
+        );
+        limit(
+            ui,
+            &mut budget.texture,
+            tr!("Texture"),
+            tr!("The largest texture side in pixels; 0 is no limit"),
+        );
+        ui.checkbox(&mut budget.strict, tr!("Strict"))
+            .on_hover_text(tr!(
+                "Refuse an export over budget and keep the previous file"
+            ));
+    });
+}
+
 /// Options for File > Export Mesh, the same ones `export_mesh` takes.
 pub(super) fn export(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Export"));
+    export_profile(ui, session);
     let options = [
         (
             "export.merge",

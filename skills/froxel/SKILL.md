@@ -566,6 +566,11 @@ refused.
   between them, like the toy-block concepts; `edges` softens only the
   shape's outer edges. Check it with `preview` and `export: {bevel: 0.2}` before
   exporting; it costs three to four times the triangles and no merge.
+- For a game, start from a `profile`: `desktop`, `mobile` (10000 triangles,
+  1 MB, 1024-pixel textures), `web`, or a saved profile `.json`; arguments
+  beside it win. A `budget` `{triangles, bytes, texture, strict}` is checked on
+  the written glb: the reply's `budget.over` names what is over, and `strict`
+  refuses the file. Lower `lod`, use `gameView`, or merge to get under it.
 - `export_mesh` writes a `.glb` (glTF 2.0, Y-up). `merge` is off unless you set
   it; turn it on for game assets to merge coplanar faces. `lod` 2, 4, or 8
   writes a coarser level of detail for distant copies (scaled back to size;

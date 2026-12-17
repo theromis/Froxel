@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Применение модификаторов… {0} с
 	Apply…	Применить…
 	Array	Массив
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Как desktop, в пределах 10000 треугольников, 1 МБ и текстур 1024 пикселя
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Как desktop, в пределах 50000 треугольников, 4 МБ и текстур 2048 пикселей
 	At selection	У выделения
 	Atmospheric sky	Атмосферное небо
 	Auto	Авто
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Обзор моделей и добавление текущего документа
 	Brush	Кисть
 	Brush size in cells	Размер кисти в ячейках
+	Budget	Бюджет
 	Build collision	Собрать коллизию
 	Build terrain	Построить рельеф
 	Building the sheet…	Сборка листа…
 	Bump size in cells	Размер бугра в ячейках
 	Bump size in cells.	Размер бугра в ячейках.
+	Bytes	Байты
 	CCW (right-hand rule)	Против часовой (правило правой руки)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: сравнить каждый вид с моделью по фрагментам и в наименее похожих фрагментах дать каждому виду показать свои цвета, сохраняя их, только если виды становятся похожее (лица, глаза, ноги). Нужны веса CLIP ViT-B/32 в models/clip-vit-base-patch32.safetensors в папке поддержки Froxel. Раунды и число фрагментов за раунд.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Шанс, что ячейка ребра потеряет скол; у углов он выше.
 	Change the model as previewed, as one undo step	Изменить модель как в предпросмотре, одним шагом отмены
 	Check current	Проверить текущий
+	Check each export against a triangle, file size, and texture limit	Проверять каждый экспорт по лимиту треугольников, размера файла и текстуры
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Проверить все объекты на пустую, скрытую или несвязную геометрию. Выберите находку, чтобы выделить её воксели.
 	Check scene	Проверить сцену
 	Checking…	Проверка…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Диапазон радиуса подушки в ячейках.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Толщина подушки: сверху для Шапки (1–3), в середине подушки для Подушки (1–4).
 	Cushions	Подушки
+	Custom	Свой
 	Customize parameters	Настроить параметры
 	Customize {0}	Настроить {0}
 	Cut	Вырезать
@@ -469,6 +475,7 @@
 	Export animation…	Экспорт анимации…
 	Export mesh…	Экспорт меша…
 	Export models…	Экспорт моделей…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Параметры экспорта и бюджет для вида игры: desktop, mobile, web или сохранённый файл профиля
 	Export sprite animation	Экспорт анимации спрайта
 	Export sprite sheet	Экспорт листа спрайтов
 	Export variants…	Экспорт вариантов…
@@ -751,6 +758,7 @@
 	Linked instance	Связанный экземпляр
 	List	Список
 	Loading…	Загрузка…
+	Load…	Загрузить…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Доли, на которые группируются пучки, разделённые более глубокими бороздами; 0 — нет.
 	Loft	Лофт
 	Long-press to redo	Долгое нажатие — повтор
@@ -844,6 +852,7 @@
 	Merge	Слить
 	Merge faces	Слить грани
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Сливать грани всех слотов и рисовать каждую ячейку в текстуру цветового атласа на меш вместо палитры.
+	Merged faces in a colour atlas with baked occlusion, no budget	Слитые грани в цветовом атласе с запечённым затенением, без бюджета
 	Metadata	Метаданные
 	Metal	Металл
 	Metallic	Металличность
@@ -1157,6 +1166,7 @@
 	Reference	Эталон
 	Reference…	Эталон…
 	Refresh	Обновить
+	Refuse an export over budget and keep the previous file	Отказывать в экспорте сверх бюджета и сохранять прежний файл
 	Regenerate	Пересоздать
 	Regions	Области
 	Relief	Рельеф
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Сохраните текущий документ перед восстановлением другой копии.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Сохранить строку и направление плеера как анимированный GIF, WebP или PNG либо как видео MP4 через ffmpeg
 	Save the sheet with the selected metadata format	Сохранить лист в выбранном формате метаданных
+	Save these export options and budget as a profile .json file, for export_mesh profile	Сохранить эти параметры экспорта и бюджет как файл профиля .json, для profile в export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Сохранить этот поворот как Покой кости, чтобы часть сохраняла угол в файле и экспорте glTF (MCP set_bone restFromPose)
 	Save to My models	Сохранить в Мои модели
 	Saved {0}.	Сохранён {0}.
+	Save…	Сохранить…
 	Scale	Масштаб
 	Scale across the axis at the origin.	Масштаб поперёк оси в начале.
 	Scale at the end of the length.	Масштаб в конце длины.
@@ -1295,6 +1307,7 @@
 	Set	Задать
 	Set Bevel in the Export section to preview it here, in the edit view.	Задайте Фаска в разделе Экспорт, чтобы видеть её здесь, в виде правки.
 	Set the directions, camera, frame, and rows a kind of game uses	Задать направления, камеру, кадр и строки, как в играх такого вида
+	Set the export options and budget from a profile .json file	Задать параметры экспорта и бюджет из файла профиля .json
 	Shade	Тень
 	Shade cavities on object	Затенить впадины на объекте
 	Shade cavities on selection	Затенить впадины на выделении
@@ -1422,6 +1435,7 @@
 	Strength	Сила
 	Strength of the baked ambient light.	Сила запечённого окружающего света.
 	Strength of the baked sun.	Сила запечённого солнца.
+	Strict	Строго
 	Stripes	Полосы
 	Stripes around the tube	Полосы вокруг трубы
 	Stroke	Мазок
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Игровая камера: ортографическая, yaw -135, pitch 32, если Пресеты камеры… или пользовательский camera_presets.json не переопределяют game; повёрнута на Поворот размещения (MCP set_view и preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Прямоугольник изображения в пикселях: x y ширина высота. Пусто — всё изображение.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Самый большой кадр заполняет свою рамку минус отступ; выкл. — фиксированные пиксели на воксель
+	The largest texture side in pixels; 0 is no limit	Наибольшая сторона текстуры в пикселях; 0 — без лимита
+	The largest the glb file may be; 0 is no limit	Наибольший размер файла glb; 0 — без лимита
 	The leaves' slot	Слот листьев
 	The length of a tooth along a step, in cells.	Длина зубца вдоль ступени, в ячейках.
 	The map's range spans the box along the view.	Диапазон карты растягивается по коробке вдоль вида.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Имя маркера, например ledge_top_4m; маркер с тем же именем заменяется. Узел glTF получает это имя.
 	The most the surface moves, in cells	Наибольшее смещение поверхности, в ячейках
 	The most the surface moves, in cells.	Наибольшее смещение поверхности, в ячейках.
+	The most triangles the glb may have; 0 is no limit	Наибольшее число треугольников в glb; 0 — без лимита
 	The needles' slot	Слот хвои
 	The outline's plane; it is extruded along the other axis	Плоскость контура; он выдавливается вдоль другой оси
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Картинка для наложения на поверхность: глаз, рот, отметина. Пиксели фона не трогают поверхность.
@@ -1568,6 +1585,7 @@
 	Transparent	Прозрачный
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Прозрачные пиксели, если в обрезке они есть, иначе самый частый цвет рамки изображения.
 	Tree	Дерево
+	Triangles	Треугольники
 	Trim	Обрезать
 	Trim object	Обрезать объект
 	Trim selection	Обрезать выделение

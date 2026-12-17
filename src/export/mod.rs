@@ -20,6 +20,7 @@ pub mod face_uv;
 pub mod lod;
 pub mod occlusion;
 mod polys;
+pub mod profile;
 mod quads;
 pub mod scene;
 pub mod view;

@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Đang áp dụng bộ sửa đổi… {0} giây
 	Apply…	Áp dụng…
 	Array	Mảng
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Như desktop, trong 10000 tam giác, 1 MB và texture 1024 pixel
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Như desktop, trong 50000 tam giác, 4 MB và texture 2048 pixel
 	At selection	Tại vùng chọn
 	Atmospheric sky	Bầu trời khí quyển
 	Auto	Tự động
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Duyệt mô hình và thêm tài liệu hiện tại
 	Brush	Cọ
 	Brush size in cells	Kích thước cọ tính bằng ô
+	Budget	Ngân sách
 	Build collision	Dựng va chạm
 	Build terrain	Tạo địa hình
 	Building the sheet…	Đang dựng bảng…
 	Bump size in cells	Kích thước u tính bằng ô
 	Bump size in cells.	Kích thước u tính bằng ô.
+	Bytes	Byte
 	CCW (right-hand rule)	Ngược chiều kim đồng hồ (quy tắc bàn tay phải)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: so sánh từng góc nhìn với mô hình theo từng mảng và, ở những mảng ít giống nhất, để mỗi góc nhìn hiện màu riêng, chỉ giữ khi các góc nhìn trông giống hơn (mặt, mắt, chân). Cần trọng số CLIP ViT-B/32 tại models/clip-vit-base-patch32.safetensors trong thư mục hỗ trợ của Froxel. Số vòng và số mảng thử mỗi vòng.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Xác suất một ô cạnh bị sứt; góc dễ bị hơn.
 	Change the model as previewed, as one undo step	Thay đổi mô hình như đã xem trước, thành một bước hoàn tác
 	Check current	Kiểm tra hiện tại
+	Check each export against a triangle, file size, and texture limit	Kiểm tra mỗi lần xuất theo giới hạn tam giác, kích thước tệp và texture
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Kiểm tra mọi đối tượng tìm hình học rỗng, ẩn hoặc rời rạc. Chọn một kết quả để chọn voxel của nó.
 	Check scene	Kiểm tra cảnh
 	Checking…	Đang kiểm tra…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Khoảng bán kính đệm tính bằng ô.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Độ dày đệm: trên đỉnh với Chỏm (1 đến 3), ở giữa đệm với Đệm (1 đến 4).
 	Cushions	Đệm
+	Custom	Tùy chỉnh
 	Customize parameters	Tùy chỉnh tham số
 	Customize {0}	Tùy chỉnh {0}
 	Cut	Cắt
@@ -469,6 +475,7 @@
 	Export animation…	Xuất hoạt ảnh…
 	Export mesh…	Xuất lưới…
 	Export models…	Xuất mô hình…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Tùy chọn xuất và ngân sách cho một loại game: desktop, mobile, web hoặc một tệp hồ sơ đã lưu
 	Export sprite animation	Xuất hoạt ảnh sprite
 	Export sprite sheet	Xuất sprite sheet
 	Export variants…	Xuất biến thể…
@@ -751,6 +758,7 @@
 	Linked instance	Bản thể liên kết
 	List	Danh sách
 	Loading…	Đang tải…
+	Load…	Tải…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Số thùy mà các cụm được nhóm vào, chia bởi rãnh sâu hơn; 0 là không có.
 	Loft	Loft
 	Long-press to redo	Nhấn giữ để làm lại
@@ -844,6 +852,7 @@
 	Merge	Gộp
 	Merge faces	Gộp mặt
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Gộp mặt của mọi ô màu và tô mỗi ô vào texture atlas màu riêng mỗi lưới thay vì bảng màu.
+	Merged faces in a colour atlas with baked occlusion, no budget	Các mặt gộp trong atlas màu có che khuất nướng sẵn, không có ngân sách
 	Metadata	Siêu dữ liệu
 	Metal	Kim loại
 	Metallic	Độ kim loại
@@ -1157,6 +1166,7 @@
 	Reference	Tham chiếu
 	Reference…	Tham chiếu…
 	Refresh	Làm mới
+	Refuse an export over budget and keep the previous file	Từ chối lần xuất vượt ngân sách và giữ tệp trước đó
 	Regenerate	Tạo lại
 	Regions	Vùng
 	Relief	Phù điêu
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Lưu tài liệu hiện tại trước khi khôi phục bản sao khác.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Lưu hàng và hướng của trình phát thành GIF, WebP hoặc PNG động, hoặc video MP4 qua ffmpeg
 	Save the sheet with the selected metadata format	Lưu bảng với định dạng siêu dữ liệu đã chọn
+	Save these export options and budget as a profile .json file, for export_mesh profile	Lưu các tùy chọn xuất và ngân sách này thành tệp hồ sơ .json, cho profile của export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lưu hướng xoay này làm Nghỉ của xương, để phần giữ góc trong tệp và bản xuất glTF (MCP set_bone restFromPose)
 	Save to My models	Lưu vào Mô hình của tôi
 	Saved {0}.	Đã lưu {0}.
+	Save…	Lưu…
 	Scale	Tỉ lệ
 	Scale across the axis at the origin.	Tỉ lệ ngang trục tại gốc.
 	Scale at the end of the length.	Tỉ lệ ở cuối chiều dài.
@@ -1295,6 +1307,7 @@
 	Set	Đặt
 	Set Bevel in the Export section to preview it here, in the edit view.	Đặt Vát cạnh trong mục Xuất để xem trước tại đây, trong khung nhìn chỉnh sửa.
 	Set the directions, camera, frame, and rows a kind of game uses	Đặt hướng, camera, khung hình và các hàng mà một loại game dùng
+	Set the export options and budget from a profile .json file	Đặt tùy chọn xuất và ngân sách từ một tệp hồ sơ .json
 	Shade	Đổ bóng
 	Shade cavities on object	Đổ bóng hốc trên đối tượng
 	Shade cavities on selection	Đổ bóng hốc trên vùng chọn
@@ -1422,6 +1435,7 @@
 	Strength	Cường độ
 	Strength of the baked ambient light.	Cường độ ánh sáng môi trường được bake.
 	Strength of the baked sun.	Cường độ mặt trời được bake.
+	Strict	Nghiêm ngặt
 	Stripes	Sọc
 	Stripes around the tube	Sọc quanh ống
 	Stroke	Nét
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Máy quay gameplay: trực giao, yaw -135, pitch 32, trừ khi Preset máy quay… hoặc camera_presets.json của người dùng định nghĩa lại game; xoay theo Hướng xoay khi đặt (MCP set_view và preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Hình chữ nhật của ảnh tính bằng pixel: x y width height. Để trống là toàn bộ ảnh.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Khung hình lớn nhất lấp đầy khung trừ phần đệm; tắt thì số pixel mỗi voxel cố định
+	The largest texture side in pixels; 0 is no limit	Cạnh texture lớn nhất tính bằng pixel; 0 là không giới hạn
+	The largest the glb file may be; 0 is no limit	Kích thước lớn nhất của tệp glb; 0 là không giới hạn
 	The leaves' slot	Ô màu của lá
 	The length of a tooth along a step, in cells.	Chiều dài một răng dọc theo bậc, tính bằng ô.
 	The map's range spans the box along the view.	Phạm vi bản đồ trải theo hộp dọc góc nhìn.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Tên điểm đánh dấu, như ledge_top_4m; điểm cùng tên sẽ bị thay. Nút glTF lấy tên này.
 	The most the surface moves, in cells	Bề mặt dịch chuyển tối đa, tính bằng ô
 	The most the surface moves, in cells.	Bề mặt dịch chuyển tối đa, tính bằng ô.
+	The most triangles the glb may have; 0 is no limit	Số tam giác nhiều nhất trong glb; 0 là không giới hạn
 	The needles' slot	Ô màu của lá kim
 	The outline's plane; it is extruded along the other axis	Mặt phẳng của đường viền; nó được đùn theo trục còn lại
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Hình để dán lên bề mặt: mắt, miệng, vằn. Pixel nền để nguyên bề mặt.
@@ -1568,6 +1585,7 @@
 	Transparent	Trong suốt
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Pixel trong suốt nếu vùng cắt có, nếu không thì màu phổ biến nhất của viền ảnh.
 	Tree	Cây
+	Triangles	Tam giác
 	Trim	Cắt tỉa
 	Trim object	Cắt tỉa đối tượng
 	Trim selection	Cắt tỉa vùng chọn

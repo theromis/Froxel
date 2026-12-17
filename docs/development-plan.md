@@ -279,8 +279,10 @@ again. The items stay as the plan for it.
     bridge reading its input again, Godot **Refresh On Save** and **On
     Conflict**, Blender **Refresh on save**; `tests/bridge_godot.py` and
     `tests/bridge_blender.py` save mid-session and check the merge. Unity
-    items are set aside (the user, 2026-12-17). Open: engine profiles,
-    tilesets, mobile mesh budgets.
+    items are set aside (the user, 2026-12-17).
+  - Export profiles and mesh budgets (2026-12-17): `profile` and `budget` on
+    `export_mesh` and `export_models`, the Export section's Profile and
+    Budget ([export-profiles.md](export-profiles.md)). Open: tilesets.
 - [ ] Track source assets and generated files in a project view. Test moving
   a project between computers and rebuilding outputs from relative paths.
 

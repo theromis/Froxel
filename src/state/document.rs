@@ -133,6 +133,8 @@ impl Session {
             bevel_preview: false,
             bevel_mode: crate::bevel::BevelMode::Cubes,
             export_lod: crate::ops::default_i32("export_mesh", "lod") as u32,
+            export_profile: None,
+            export_budget: None,
             export_lod_fill: crate::ops::default_f32("export_mesh", "lodFill").into(),
             script_error: String::new(),
             script_due: None,

@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Modifiers worden toegepast… {0} s
 	Apply…	Toepassen…
 	Array	Array
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Als desktop, binnen 10000 driehoeken, 1 MB en texturen van 1024 pixels
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Als desktop, binnen 50000 driehoeken, 4 MB en texturen van 2048 pixels
 	At selection	Bij selectie
 	Atmospheric sky	Atmosferische hemel
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Modellen bladeren en het huidige document toevoegen
 	Brush	Penseel
 	Brush size in cells	Penseelgrootte in cellen
+	Budget	Budget
 	Build collision	Botsing bouwen
 	Build terrain	Terrein bouwen
 	Building the sheet…	Blad wordt gemaakt…
 	Bump size in cells	Bultgrootte in cellen
 	Bump size in cells.	Bultgrootte in cellen.
+	Bytes	Bytes
 	CCW (right-hand rule)	Linksom (rechterhandregel)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: elk aanzicht stukje voor stukje met het model vergelijken en in de minst gelijkende stukjes elk aanzicht zijn eigen kleuren laten tonen, alleen behouden als de aanzichten daardoor meer op elkaar lijken (gezichten, ogen, poten). Vereist de CLIP ViT-B/32-gewichten in models/clip-vit-base-patch32.safetensors in de ondersteuningsmap van Froxel. Rondes en stukjes per ronde.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Kans dat een randcel een schilfer verliest; hoeken vaker.
 	Change the model as previewed, as one undo step	Het model wijzigen zoals getoond, als één ongedaan-maakstap
 	Check current	Huidige controleren
+	Check each export against a triangle, file size, and texture limit	Elke export toetsen aan een limiet voor driehoeken, bestandsgrootte en textuur
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Elk object controleren op lege, verborgen of losse geometrie. Kies een bevinding om de voxels te selecteren.
 	Check scene	Scène controleren
 	Checking…	Controleren…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Bereik van de kussenstraal in cellen.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Kussendikte: op bovenkanten met Kappen (1 tot 3), in het midden van een kussen met Kussens (1 tot 4).
 	Cushions	Kussens
+	Custom	Eigen
 	Customize parameters	Parameters aanpassen
 	Customize {0}	{0} aanpassen
 	Cut	Knippen
@@ -469,6 +475,7 @@
 	Export animation…	Animatie exporteren…
 	Export mesh…	Mesh exporteren…
 	Export models…	Modellen exporteren…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportopties en een budget voor een soort spel: desktop, mobile, web of een opgeslagen profielbestand
 	Export sprite animation	Sprite-animatie exporteren
 	Export sprite sheet	Spritesheet exporteren
 	Export variants…	Varianten exporteren…
@@ -751,6 +758,7 @@
 	Linked instance	Gekoppelde instantie
 	List	Lijst
 	Loading…	Laden…
+	Load…	Laden…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobben waarin de plukken zijn gegroepeerd, gescheiden door diepere groeven; 0 is geen.
 	Loft	Loft
 	Long-press to redo	Lang drukken voor opnieuw
@@ -844,6 +852,7 @@
 	Merge	Samenvoegen
 	Merge faces	Vlakken samenvoegen
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Vlakken van elke slot samenvoegen en elke cel in een kleuratlastextuur per mesh schilderen in plaats van het palet.
+	Merged faces in a colour atlas with baked occlusion, no budget	Samengevoegde vlakken in een kleuratlas met gebakken occlusie, zonder budget
 	Metadata	Metadata
 	Metal	Metaal
 	Metallic	Metallisch
@@ -1157,6 +1166,7 @@
 	Reference	Referentie
 	Reference…	Referentie…
 	Refresh	Vernieuwen
+	Refuse an export over budget and keep the previous file	Een export boven budget weigeren en het vorige bestand houden
 	Regenerate	Opnieuw genereren
 	Regions	Gebieden
 	Relief	Reliëf
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Sla het huidige document op voordat je een andere kopie herstelt.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	De rij en richting van de speler opslaan als geanimeerde GIF, WebP of PNG, of als MP4-video via ffmpeg
 	Save the sheet with the selected metadata format	Het blad opslaan met het gekozen metadataformaat
+	Save these export options and budget as a profile .json file, for export_mesh profile	Deze exportopties en het budget opslaan als profielbestand .json, voor export_mesh profile
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Deze draaiing opslaan als Rust van het bot, zodat het deel de hoek in het bestand en de glTF-export houdt (MCP set_bone restFromPose)
 	Save to My models	Opslaan in Mijn modellen
 	Saved {0}.	{0} bewaard.
+	Save…	Opslaan…
 	Scale	Schaal
 	Scale across the axis at the origin.	Schaal dwars op de as bij de oorsprong.
 	Scale at the end of the length.	Schaal aan het einde van de lengte.
@@ -1295,6 +1307,7 @@
 	Set	Instellen
 	Set Bevel in the Export section to preview it here, in the edit view.	Stel Afschuining in de sectie Export in om het hier te bekijken, in de bewerkweergave.
 	Set the directions, camera, frame, and rows a kind of game uses	De richtingen, camera, beeld en rijen instellen die een soort spel gebruikt
+	Set the export options and budget from a profile .json file	Exportopties en budget instellen uit een profielbestand .json
 	Shade	Schaduw
 	Shade cavities on object	Holtes beschaduwen op object
 	Shade cavities on selection	Holtes beschaduwen op selectie
@@ -1422,6 +1435,7 @@
 	Strength	Sterkte
 	Strength of the baked ambient light.	Sterkte van het gebakken omgevingslicht.
 	Strength of the baked sun.	Sterkte van de gebakken zon.
+	Strict	Strikt
 	Stripes	Strepen
 	Stripes around the tube	Strepen rond de buis
 	Stroke	Streek
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	De gameplaycamera: orthografisch, gieren -135, kantelen 32, tenzij Camerapresets… of de camera_presets.json van de gebruiker game opnieuw definieert; gedraaid met Plaatsingsdraaiing (MCP set_view en preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	De rechthoek van het beeld in pixels: x y breedte hoogte. Leeg is het hele beeld.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Het grootste frame vult zijn frame min de marge; uit, een vast aantal pixels per voxel
+	The largest texture side in pixels; 0 is no limit	De grootste textuurzijde in pixels; 0 is geen limiet
+	The largest the glb file may be; 0 is no limit	De grootste omvang van het glb-bestand; 0 is geen limiet
 	The leaves' slot	De slot van de bladeren
 	The length of a tooth along a step, in cells.	De lengte van een tand langs een trede, in cellen.
 	The map's range spans the box along the view.	Het bereik van de kaart beslaat de box langs het aanzicht.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	De naam van de marker, zoals ledge_top_4m; een marker met dezelfde naam wordt vervangen. De glTF-knoop neemt hem over.
 	The most the surface moves, in cells	De grootste verplaatsing van het oppervlak, in cellen
 	The most the surface moves, in cells.	De grootste verplaatsing van het oppervlak, in cellen.
+	The most triangles the glb may have; 0 is no limit	De meeste driehoeken in de glb; 0 is geen limiet
 	The needles' slot	De slot van de naalden
 	The outline's plane; it is extruded along the other axis	Het vlak van de omtrek; hij wordt langs de andere as geëxtrudeerd
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Het beeld om op het oppervlak te leggen: een oog, een mond, een markering. Achtergrondpixels laten het oppervlak ongemoeid.
@@ -1568,6 +1585,7 @@
 	Transparent	Transparant
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Transparante pixels als de uitsnede die heeft, anders de meest voorkomende kleur van de beeldrand.
 	Tree	Boom
+	Triangles	Driehoeken
 	Trim	Trimmen
 	Trim object	Object trimmen
 	Trim selection	Selectie trimmen

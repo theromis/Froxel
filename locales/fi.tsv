@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Muokkaimia käytetään… {0} s
 	Apply…	Käytä…
 	Array	Toisto
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Kuten desktop, enintään 10000 kolmiota, 1 Mt ja 1024 pikselin tekstuurit
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Kuten desktop, enintään 50000 kolmiota, 4 Mt ja 2048 pikselin tekstuurit
 	At selection	Valintaan
 	Atmospheric sky	Ilmakehän taivas
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Selaa malleja ja lisää nykyinen dokumentti
 	Brush	Sivellin
 	Brush size in cells	Siveltimen koko soluina
+	Budget	Budjetti
 	Build collision	Rakenna törmäys
 	Build terrain	Rakenna maasto
 	Building the sheet…	Rakennetaan arkkia…
 	Bump size in cells	Kuhmun koko soluina
 	Bump size in cells.	Kuhmun koko soluina.
+	Bytes	Tavut
 	CCW (right-hand rule)	Vastapäivään (oikean käden sääntö)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: vertaa kutakin näkymää malliin laikku laikulta, ja vähiten samankaltaisissa laikuissa anna kunkin näkymän näyttää omat värinsä, säilyttäen ne vain, kun näkymät muuttuvat samankaltaisemmiksi (kasvot, silmät, jalat). Vaatii CLIP ViT-B/32 -painot tiedostossa models/clip-vit-base-patch32.safetensors Froxelin tukikansiossa. Kierrokset ja kokeillut laikut per kierros.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Todennäköisyys, että reunasolusta lohkeaa pala; kulmissa todennäköisemmin.
 	Change the model as previewed, as one undo step	Muuta mallia esikatsellun mukaan yhtenä kumousaskeleena
 	Check current	Tarkista nykyinen
+	Check each export against a triangle, file size, and texture limit	Tarkista jokainen vienti kolmioiden, tiedostokoon ja tekstuurin rajaa vasten
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Tarkista, onko objekteissa tyhjää, piilotettua tai irrallista geometriaa. Valitse löydös valitaksesi sen vokselit.
 	Check scene	Tarkista kohtaus
 	Checking…	Tarkistetaan…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Tyynyn sädeväli soluina.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Tyynyn paksuus: päällä Hatut-tilassa (1–3), tyynyn keskellä Tyynyt-tilassa (1–4).
 	Cushions	Tyynyt
+	Custom	Oma
 	Customize parameters	Mukauta parametreja
 	Customize {0}	Mukauta: {0}
 	Cut	Leikkaa
@@ -469,6 +475,7 @@
 	Export animation…	Vie animaatio…
 	Export mesh…	Vie verkko…
 	Export models…	Vie mallit…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Vientiasetukset ja budjetti pelityypille: desktop, mobile, web tai tallennettu profiilitiedosto
 	Export sprite animation	Vie sprite-animaatio
 	Export sprite sheet	Vie sprite-arkki
 	Export variants…	Vie variantit…
@@ -751,6 +758,7 @@
 	Linked instance	Linkitetty ilmentymä
 	List	Luettelo
 	Loading…	Ladataan…
+	Load…	Lataa…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lohkot, joihin tupsut ryhmitellään syvempien urien erottamina; 0 on ei yhtään.
 	Loft	Loft
 	Long-press to redo	Paina pitkään tehdäksesi uudelleen
@@ -844,6 +852,7 @@
 	Merge	Yhdistä
 	Merge faces	Yhdistä tahkot
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Yhdistä kaikkien paikkojen tahkot ja maalaa jokainen solu verkkokohtaiseen väriatlas-tekstuuriin paletin sijaan.
+	Merged faces in a colour atlas with baked occlusion, no budget	Yhdistetyt pinnat väriatlaksessa ja paistettu varjostus, ei budjettia
 	Metadata	Metatiedot
 	Metal	Metalli
 	Metallic	Metallisuus
@@ -1157,6 +1166,7 @@
 	Reference	Viite
 	Reference…	Viite…
 	Refresh	Päivitä
+	Refuse an export over budget and keep the previous file	Hylkää budjetin ylittävä vienti ja säilytä edellinen tiedosto
 	Regenerate	Luo uudelleen
 	Regions	Alueet
 	Relief	Kohokuvio
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Tallenna nykyinen dokumentti ennen toisen kopion palauttamista.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Tallenna soittimen rivi ja suunta animoituna GIF-, WebP- tai PNG-kuvana tai MP4-videona ffmpegillä
 	Save the sheet with the selected metadata format	Tallenna arkki valitulla metatietomuodolla
+	Save these export options and budget as a profile .json file, for export_mesh profile	Tallenna nämä vientiasetukset ja budjetti profiilitiedostoksi .json, export_mesh profile -asetukselle
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Tallenna tämä kääntö luun Levoksi, jotta osa säilyttää kulman tiedostossa ja glTF-viennissä (MCP set_bone restFromPose)
 	Save to My models	Tallenna Omiin malleihin
 	Saved {0}.	{0} tallennettu.
+	Save…	Tallenna…
 	Scale	Skaala
 	Scale across the axis at the origin.	Skaala akselin poikki origossa.
 	Scale at the end of the length.	Skaala pituuden lopussa.
@@ -1295,6 +1307,7 @@
 	Set	Aseta
 	Set Bevel in the Export section to preview it here, in the edit view.	Aseta Viiste Vienti-osiossa esikatsellaksesi sitä täällä muokkausnäkymässä.
 	Set the directions, camera, frame, and rows a kind of game uses	Aseta suunnat, kamera, kehys ja rivit, joita jokin pelityyppi käyttää
+	Set the export options and budget from a profile .json file	Aseta vientiasetukset ja budjetti profiilitiedostosta .json
 	Shade	Varjo
 	Shade cavities on object	Varjosta kolot objektissa
 	Shade cavities on selection	Varjosta kolot valinnassa
@@ -1422,6 +1435,7 @@
 	Strength	Voimakkuus
 	Strength of the baked ambient light.	Paistetun ympäristövalon voimakkuus.
 	Strength of the baked sun.	Paistetun auringon voimakkuus.
+	Strict	Tiukka
 	Stripes	Raidat
 	Stripes around the tube	Raidat putken ympäri
 	Stroke	Vedos
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Pelikamera: ortografinen, yaw -135, pitch 32, ellei Kameran esiasetukset… tai käyttäjän camera_presets.json määritä game-asetusta uudelleen; käännettynä Sijoituksen käännöllä (MCP set_view ja preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Kuvan suorakulmio pikseleinä: x y leveys korkeus. Tyhjä on koko kuva.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Suurin kuva täyttää kehyksensä marginaalia lukuun ottamatta; pois päältä kiinteä pikselimäärä vokselia kohti
+	The largest texture side in pixels; 0 is no limit	Tekstuurin suurin sivu pikseleinä; 0 on ei rajaa
+	The largest the glb file may be; 0 is no limit	glb-tiedoston suurin koko; 0 on ei rajaa
 	The leaves' slot	Lehtien paikka
 	The length of a tooth along a step, in cells.	Hampaan pituus askelta pitkin soluina.
 	The map's range spans the box along the view.	Kartan alue kattaa laatikon näkymän suunnassa.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Merkin nimi, esim. ledge_top_4m; samanniminen merkki korvataan. glTF-solmu saa sen.
 	The most the surface moves, in cells	Pinnan suurin siirtymä soluina
 	The most the surface moves, in cells.	Pinnan suurin siirtymä soluina.
+	The most triangles the glb may have; 0 is no limit	Eniten kolmioita glb:ssä; 0 on ei rajaa
 	The needles' slot	Neulasten paikka
 	The outline's plane; it is extruded along the other axis	Ääriviivan taso; se pursotetaan toista akselia pitkin
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Pinnalle asetettava kuva: silmä, suu, merkintä. Taustapikselit jättävät pinnan rauhaan.
@@ -1568,6 +1585,7 @@
 	Transparent	Läpinäkyvä
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Läpinäkyvät pikselit, jos rajauksessa on niitä, muuten kuvan reunan yleisin väri.
 	Tree	Puu
+	Triangles	Kolmiot
 	Trim	Trimmaa
 	Trim object	Trimmaa objekti
 	Trim selection	Trimmaa valinta

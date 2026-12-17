@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Menerapkan pengubah… {0} d
 	Apply…	Terapkan…
 	Array	Array
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Seperti desktop, dalam 10000 segitiga, 1 MB, dan tekstur 1024 piksel
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Seperti desktop, dalam 50000 segitiga, 4 MB, dan tekstur 2048 piksel
 	At selection	Di seleksi
 	Atmospheric sky	Langit atmosferik
 	Auto	Otomatis
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Jelajahi model dan tambahkan dokumen saat ini
 	Brush	Kuas
 	Brush size in cells	Ukuran kuas dalam sel
+	Budget	Anggaran
 	Build collision	Bangun kolisi
 	Build terrain	Bangun medan
 	Building the sheet…	Membangun lembar…
 	Bump size in cells	Ukuran benjolan dalam sel
 	Bump size in cells.	Ukuran benjolan dalam sel.
+	Bytes	Byte
 	CCW (right-hand rule)	Berlawanan jarum jam (aturan tangan kanan)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: bandingkan tiap tampilan dengan model per petak dan, di petak yang paling tidak mirip, biarkan tiap tampilan menunjukkan warnanya sendiri, dipertahankan hanya jika tampilan jadi lebih mirip (wajah, mata, kaki). Membutuhkan bobot CLIP ViT-B/32 di models/clip-vit-base-patch32.safetensors dalam folder dukungan Froxel. Putaran dan petak yang dicoba per putaran.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Peluang sel tepi kehilangan serpihan; sudut lebih mungkin.
 	Change the model as previewed, as one undo step	Ubah model seperti pratinjau, sebagai satu langkah urungkan
 	Check current	Periksa saat ini
+	Check each export against a triangle, file size, and texture limit	Periksa setiap ekspor terhadap batas segitiga, ukuran file, dan tekstur
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Periksa setiap objek untuk geometri kosong, tersembunyi, atau terputus. Pilih temuan untuk memilih voxel-nya.
 	Check scene	Periksa adegan
 	Checking…	Memeriksa…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Rentang radius bantalan dalam sel.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Ketebalan bantalan: di puncak dengan Tudung (1 sampai 3), di tengah bantalan dengan Bantalan (1 sampai 4).
 	Cushions	Bantalan
+	Custom	Kustom
 	Customize parameters	Sesuaikan parameter
 	Customize {0}	Sesuaikan {0}
 	Cut	Potong
@@ -469,6 +475,7 @@
 	Export animation…	Ekspor animasi…
 	Export mesh…	Ekspor mesh…
 	Export models…	Ekspor model…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opsi ekspor dan anggaran untuk suatu jenis game: desktop, mobile, web, atau file profil tersimpan
 	Export sprite animation	Ekspor animasi sprite
 	Export sprite sheet	Ekspor sprite sheet
 	Export variants…	Ekspor varian…
@@ -751,6 +758,7 @@
 	Linked instance	Instans tertaut
 	List	Daftar
 	Loading…	Memuat…
+	Load…	Muat…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobus tempat rumpun dikelompokkan, dipisah alur lebih dalam; 0 berarti tidak ada.
 	Loft	Loft
 	Long-press to redo	Tekan lama untuk ulangi
@@ -844,6 +852,7 @@
 	Merge	Gabung
 	Merge faces	Gabung sisi
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Gabungkan sisi dari setiap slot dan warnai setiap sel ke tekstur atlas warna per mesh alih-alih palet.
+	Merged faces in a colour atlas with baked occlusion, no budget	Sisi tergabung dalam atlas warna dengan oklusi terpanggang, tanpa anggaran
 	Metadata	Metadata
 	Metal	Logam
 	Metallic	Metalik
@@ -1157,6 +1166,7 @@
 	Reference	Referensi
 	Reference…	Referensi…
 	Refresh	Segarkan
+	Refuse an export over budget and keep the previous file	Tolak ekspor yang melebihi anggaran dan pertahankan file sebelumnya
 	Regenerate	Buat ulang
 	Regions	Wilayah
 	Relief	Relief
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Simpan dokumen saat ini sebelum memulihkan salinan lain.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Simpan baris dan arah pemutar sebagai GIF, WebP, atau PNG animasi, atau video MP4 lewat ffmpeg
 	Save the sheet with the selected metadata format	Simpan lembar dengan format metadata terpilih
+	Save these export options and budget as a profile .json file, for export_mesh profile	Simpan opsi ekspor dan anggaran ini sebagai file profil .json, untuk profile di export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Simpan putaran ini sebagai Rest tulang, agar bagian mempertahankan sudutnya di file dan ekspor glTF (MCP set_bone restFromPose)
 	Save to My models	Simpan ke Model saya
 	Saved {0}.	{0} disimpan.
+	Save…	Simpan…
 	Scale	Skala
 	Scale across the axis at the origin.	Skala melintang sumbu di titik asal.
 	Scale at the end of the length.	Skala di akhir panjang.
@@ -1295,6 +1307,7 @@
 	Set	Atur
 	Set Bevel in the Export section to preview it here, in the edit view.	Atur Bevel di bagian Ekspor untuk mempratinjaunya di sini, di tampilan sunting.
 	Set the directions, camera, frame, and rows a kind of game uses	Atur arah, kamera, bingkai, dan baris yang dipakai suatu jenis game
+	Set the export options and budget from a profile .json file	Atur opsi ekspor dan anggaran dari file profil .json
 	Shade	Bayangan
 	Shade cavities on object	Bayangi rongga pada objek
 	Shade cavities on selection	Bayangi rongga pada seleksi
@@ -1422,6 +1435,7 @@
 	Strength	Kekuatan
 	Strength of the baked ambient light.	Kekuatan cahaya ambien yang di-bake.
 	Strength of the baked sun.	Kekuatan matahari yang di-bake.
+	Strict	Ketat
 	Stripes	Garis
 	Stripes around the tube	Garis mengelilingi tabung
 	Stroke	Goresan
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera gameplay: ortografis, yaw -135, pitch 32, kecuali Preset kamera… atau camera_presets.json pengguna mendefinisikan ulang game; diputar oleh Putaran penempatan (MCP set_view dan preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Persegi panjang gambar dalam piksel: x y width height. Kosong berarti seluruh gambar.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Bingkai terbesar mengisi bingkainya dikurangi padding; mati, piksel per voxel tetap
+	The largest texture side in pixels; 0 is no limit	Sisi tekstur terbesar dalam piksel; 0 berarti tanpa batas
+	The largest the glb file may be; 0 is no limit	Ukuran terbesar file glb; 0 berarti tanpa batas
 	The leaves' slot	Slot daun
 	The length of a tooth along a step, in cells.	Panjang satu gigi sepanjang undakan, dalam sel.
 	The map's range spans the box along the view.	Rentang peta membentang di kotak sepanjang tampilan.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Nama penanda, misalnya ledge_top_4m; penanda bernama sama diganti. Node glTF mengambilnya.
 	The most the surface moves, in cells	Pergeseran permukaan terbesar, dalam sel
 	The most the surface moves, in cells.	Pergeseran permukaan terbesar, dalam sel.
+	The most triangles the glb may have; 0 is no limit	Segitiga terbanyak dalam glb; 0 berarti tanpa batas
 	The needles' slot	Slot jarum
 	The outline's plane; it is extruded along the other axis	Bidang garis luar; diekstrusi sepanjang sumbu lainnya
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Gambar untuk dipasang di permukaan: mata, mulut, tanda. Piksel latar membiarkan permukaan.
@@ -1568,6 +1585,7 @@
 	Transparent	Transparan
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Piksel transparan bila potongan memilikinya, selain itu warna paling umum di tepi gambar.
 	Tree	Pohon
+	Triangles	Segitiga
 	Trim	Pangkas
 	Trim object	Pangkas objek
 	Trim selection	Pangkas seleksi

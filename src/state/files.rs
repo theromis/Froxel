@@ -841,6 +841,10 @@ impl Session {
             return;
         };
         let path = ensure_glb(path);
+        if self.export_budget.is_some() {
+            self.export_budgeted(&path);
+            return;
+        }
         match crate::export::export_glb(self, &path) {
             Ok((quads, level)) => {
                 let file = path
@@ -860,6 +864,28 @@ impl Session {
             }
             Err(err) => self.status = err,
         }
+    }
+
+    /// Export Mesh with the Export section's budget: the status says whether
+    /// the glb is within it; a strict budget it passes writes nothing.
+    fn export_budgeted(&mut self, path: &Path) {
+        let mut params = self.export_params();
+        params["path"] = path.to_string_lossy().into_owned().into();
+        self.status = match crate::remote::apply(self, "mesh.export", &params) {
+            Ok(reply) => {
+                let file = path
+                    .file_name()
+                    .map(|s| s.to_string_lossy().into_owned())
+                    .unwrap_or_else(|| path.display().to_string());
+                let verdict = crate::export::profile::summary(&reply["budget"])
+                    .unwrap_or_else(|| "within budget".into());
+                format!(
+                    "Exported {} triangles to {file}, {verdict}.",
+                    reply["triangles"]
+                )
+            }
+            Err(err) => err,
+        };
     }
 
     /// The export dialog's message: what kind of file, with the Export panel options.
@@ -1300,12 +1326,9 @@ impl Session {
         let Some(folder) = dialog::pick_folder("Export the models to") else {
             return;
         };
-        let mut options = crate::remote::mesh_params(&self.export);
-        if self.export_lod > 1 {
-            options["lod"] = self.export_lod.into();
-            options["lodFill"] = self.export_lod_fill.into();
-        }
+        let options = self.export_params();
         let mut written = 0;
+        let mut over = 0;
         let mut errors = Vec::new();
         for chunk in sources.chunks(16) {
             let models: Vec<serde_json::Value> = chunk
@@ -1334,15 +1357,23 @@ impl Session {
                     for item in reply["models"].as_array().into_iter().flatten() {
                         match item["error"].as_str() {
                             Some(error) => errors.push(error.to_string()),
-                            None => written += 1,
+                            None => {
+                                written += 1;
+                                over += usize::from(item["budget"]["ok"] == false);
+                            }
                         }
                     }
                 }
                 Err(err) => errors.push(err),
             }
         }
+        let over = if over > 0 {
+            format!(" {over} over budget.")
+        } else {
+            String::new()
+        };
         self.status = match errors.first() {
-            None => format!("Exported {written} models to {}.", folder.display()),
+            None => format!("Exported {written} models to {}.{over}", folder.display()),
             Some(first) => format!(
                 "Exported {written} models; {} failed: {first}",
                 errors.len()

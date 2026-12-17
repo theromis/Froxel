@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Použitie modifikátorov… {0} s
 	Apply…	Použiť…
 	Array	Pole
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Ako desktop, do 10000 trojuholníkov, 1 MB a textúr 1024 pixelov
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Ako desktop, do 50000 trojuholníkov, 4 MB a textúr 2048 pixelov
 	At selection	Na výbere
 	Atmospheric sky	Atmosférická obloha
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Prehľadávať modely a pridať aktuálny dokument
 	Brush	Štetec
 	Brush size in cells	Veľkosť štetca v bunkách
+	Budget	Rozpočet
 	Build collision	Zostaviť kolízie
 	Build terrain	Vytvoriť terén
 	Building the sheet…	Zostavuje sa hárok…
 	Bump size in cells	Veľkosť hrbolčekov v bunkách
 	Bump size in cells.	Veľkosť hrbolčekov v bunkách.
+	Bytes	Bajty
 	CCW (right-hand rule)	CCW (pravidlo pravej ruky)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: porovná každý pohľad s modelom po plôškach a v plôškach najmenej podobných nechá každý pohľad ukázať vlastné farby, ponechané iba vtedy, keď sa pohľady čítajú podobnejšie (tváre, oči, nohy). Potrebuje váhy CLIP ViT-B/32 v models/clip-vit-base-patch32.safetensors v podpornom priečinku Froxelu. Kolá a plôšky skúšané za kolo.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Šanca, že bunka hrany stratí úlomok; rohy sú pravdepodobnejšie.
 	Change the model as previewed, as one undo step	Zmeniť model podľa náhľadu, ako jeden krok späť
 	Check current	Skontrolovať aktuálny
+	Check each export against a triangle, file size, and texture limit	Kontrolovať každý export voči limitu trojuholníkov, veľkosti súboru a textúry
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Skontrolovať každý objekt na prázdnu, skrytú alebo nespojitú geometriu. Výberom nálezu vyberiete jeho voxely.
 	Check scene	Skontrolovať scénu
 	Checking…	Kontroluje sa…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Rozsah polomeru vankúša v bunkách.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Hrúbka vankúša: na vrchoch s Čiapkami (1 až 3), v strede vankúša s Vankúšmi (1 až 4).
 	Cushions	Vankúše
+	Custom	Vlastný
 	Customize parameters	Prispôsobiť parametre
 	Customize {0}	Prispôsobiť {0}
 	Cut	Vystrihnúť
@@ -469,6 +475,7 @@
 	Export animation…	Exportovať animáciu…
 	Export mesh…	Exportovať sieť…
 	Export models…	Exportovať modely…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Voľby exportu a rozpočet pre druh hry: desktop, mobile, web alebo uložený súbor profilu
 	Export sprite animation	Exportovať animáciu spritu
 	Export sprite sheet	Exportovať hárok spritov
 	Export variants…	Exportovať varianty…
@@ -751,6 +758,7 @@
 	Linked instance	Prepojená inštancia
 	List	Zoznam
 	Loading…	Načítava sa…
+	Load…	Načítať…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Laloky, do ktorých sú trsy zoskupené, oddelené hlbšími drážkami; 0 je žiadne.
 	Loft	Loft
 	Long-press to redo	Podržaním zopakujete
@@ -844,6 +852,7 @@
 	Merge	Zlúčiť
 	Merge faces	Zlúčiť steny
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Zlúčiť steny každého slotu a namaľovať každú bunku do textúry farebného atlasu pre každú sieť namiesto palety.
+	Merged faces in a colour atlas with baked occlusion, no budget	Zlúčené steny vo farebnom atlase so zapečeným zatienením, bez rozpočtu
 	Metadata	Metadáta
 	Metal	Kov
 	Metallic	Kovovosť
@@ -1157,6 +1166,7 @@
 	Reference	Referencia
 	Reference…	Referencia…
 	Refresh	Aktualizovať
+	Refuse an export over budget and keep the previous file	Odmietnuť export nad rozpočet a ponechať predchádzajúci súbor
 	Regenerate	Pregenerovať
 	Regions	Oblasti
 	Relief	Reliéf
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Pred obnovením ďalšej kópie uložte aktuálny dokument.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Uložiť riadok a smer prehrávača ako animovaný GIF, WebP alebo PNG, alebo video MP4 cez ffmpeg
 	Save the sheet with the selected metadata format	Uložiť hárok s vybraným formátom metadát
+	Save these export options and budget as a profile .json file, for export_mesh profile	Uložiť tieto voľby exportu a rozpočet ako súbor profilu .json, pre profile v export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Uložiť toto otočenie ako Pokoj kosti, aby si časť zachovala uhol v súbore aj v exporte glTF (MCP set_bone restFromPose)
 	Save to My models	Uložiť do Moje modely
 	Saved {0}.	Uložené {0}.
+	Save…	Uložiť…
 	Scale	Mierka
 	Scale across the axis at the origin.	Mierka naprieč osou v počiatku.
 	Scale at the end of the length.	Mierka na konci dĺžky.
@@ -1295,6 +1307,7 @@
 	Set	Nastaviť
 	Set Bevel in the Export section to preview it here, in the edit view.	Nastavte Skosenie v sekcii Export, aby ste ho tu videli v zobrazení úprav.
 	Set the directions, camera, frame, and rows a kind of game uses	Nastaviť smery, kameru, snímku a riadky, ktoré používa daný druh hry
+	Set the export options and budget from a profile .json file	Nastaviť voľby exportu a rozpočet zo súboru profilu .json
 	Shade	Tieň
 	Shade cavities on object	Tieňovať dutiny na objekte
 	Shade cavities on selection	Tieňovať dutiny na výbere
@@ -1422,6 +1435,7 @@
 	Strength	Sila
 	Strength of the baked ambient light.	Sila zapečeného okolitého svetla.
 	Strength of the baked sun.	Sila zapečeného slnka.
+	Strict	Prísne
 	Stripes	Pruhy
 	Stripes around the tube	Pruhy okolo trubice
 	Stroke	Ťah
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Herná kamera: ortografická, natočenie -135, sklon 32, pokiaľ Predvoľby kamery… alebo camera_presets.json používateľa nepredefinuje game; otočená podľa Otočenie umiestnenia (MCP set_view a preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Obdĺžnik obrázka v pixeloch: x y šírka výška. Prázdne je celý obrázok.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Najväčšia snímka vyplní svoj rámec mínus okraj; vypnuté, pevný počet pixelov na voxel
+	The largest texture side in pixels; 0 is no limit	Najväčšia strana textúry v pixeloch; 0 znamená bez limitu
+	The largest the glb file may be; 0 is no limit	Najväčšia veľkosť súboru glb; 0 znamená bez limitu
 	The leaves' slot	Slot listov
 	The length of a tooth along a step, in cells.	Dĺžka zuba pozdĺž schodu, v bunkách.
 	The map's range spans the box along the view.	Rozsah mapy pokrýva kváder pozdĺž pohľadu.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Názov značky, napríklad ledge_top_4m; značka rovnakého názvu sa nahradí. Prevezme ho uzol glTF.
 	The most the surface moves, in cells	Najviac, o koľko sa povrch posunie, v bunkách
 	The most the surface moves, in cells.	Najviac, o koľko sa povrch posunie, v bunkách.
+	The most triangles the glb may have; 0 is no limit	Najviac trojuholníkov v glb; 0 znamená bez limitu
 	The needles' slot	Slot ihiel
 	The outline's plane; it is extruded along the other axis	Rovina obrysu; vytiahne sa pozdĺž druhej osi
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Obrázok na položenie na povrch: oko, ústa, znak. Pixely pozadia nechajú povrch tak.
@@ -1568,6 +1585,7 @@
 	Transparent	Priehľadné
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Priehľadné pixely, ak ich výrez má, inak najčastejšia farba okraja obrázka.
 	Tree	Strom
+	Triangles	Trojuholníky
 	Trim	Zastrihnúť
 	Trim object	Zastrihnúť objekt
 	Trim selection	Zastrihnúť výber

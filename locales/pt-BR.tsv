@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Aplicando os modificadores… {0} s
 	Apply…	Aplicar…
 	Array	Matriz
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Como desktop, dentro de 10000 triângulos, 1 MB e texturas de 1024 pixels
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Como desktop, dentro de 50000 triângulos, 4 MB e texturas de 2048 pixels
 	At selection	Na seleção
 	Atmospheric sky	Céu atmosférico
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Navegar pelos modelos e adicionar o documento atual
 	Brush	Pincel
 	Brush size in cells	Tamanho do pincel em células
+	Budget	Orçamento
 	Build collision	Gerar colisão
 	Build terrain	Criar terreno
 	Building the sheet…	Montando a folha…
 	Bump size in cells	Tamanho do calombo em células
 	Bump size in cells.	Tamanho do calombo em células.
+	Bytes	Bytes
 	CCW (right-hand rule)	Anti-horário (regra da mão direita)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: compara cada vista com a do modelo, trecho a trecho, e nos trechos menos parecidos deixa cada vista mostrar suas próprias cores, mantidas só quando as vistas ficam mais parecidas (rostos, olhos, pernas). Requer os pesos do CLIP ViT-B/32 em models/clip-vit-base-patch32.safetensors na pasta de suporte do Froxel. Rodadas e trechos testados por rodada.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Chance de uma célula de aresta perder uma lasca; cantos são mais prováveis.
 	Change the model as previewed, as one undo step	Alterar o modelo como na pré-visualização, em um passo de desfazer
 	Check current	Verificar atual
+	Check each export against a triangle, file size, and texture limit	Verificar cada exportação com um limite de triângulos, tamanho de arquivo e textura
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Verificar se algum objeto tem geometria vazia, oculta ou desconectada. Selecione um achado para escolher seus voxels.
 	Check scene	Verificar cena
 	Checking…	Verificando…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Faixa de raio das almofadas em células.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Espessura da almofada: nos topos com Capas (1 a 3), no meio de uma almofada com Almofadas (1 a 4).
 	Cushions	Almofadas
+	Custom	Personalizado
 	Customize parameters	Personalizar parâmetros
 	Customize {0}	Personalizar {0}
 	Cut	Cortar
@@ -469,6 +475,7 @@
 	Export animation…	Exportar animação…
 	Export mesh…	Exportar malha…
 	Export models…	Exportar modelos…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opções de exportação e um orçamento para um tipo de jogo: desktop, mobile, web ou um arquivo de perfil salvo
 	Export sprite animation	Exportar animação de sprite
 	Export sprite sheet	Exportar folha de sprites
 	Export variants…	Exportar variantes…
@@ -751,6 +758,7 @@
 	Linked instance	Instância vinculada
 	List	Lista
 	Loading…	Carregando…
+	Load…	Carregar…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lóbulos em que os tufos são agrupados, separados por sulcos mais fundos; 0 é nenhum.
 	Loft	Loft
 	Long-press to redo	Pressione e segure para refazer
@@ -844,6 +852,7 @@
 	Merge	Mesclar
 	Merge faces	Mesclar faces
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Mesclar as faces de todos os slots e pintar cada célula em uma textura de atlas de cores por malha em vez da paleta.
+	Merged faces in a colour atlas with baked occlusion, no budget	Faces mescladas em um atlas de cores com oclusão assada, sem orçamento
 	Metadata	Metadados
 	Metal	Metal
 	Metallic	Metálico
@@ -1157,6 +1166,7 @@
 	Reference	Referência
 	Reference…	Referência…
 	Refresh	Atualizar
+	Refuse an export over budget and keep the previous file	Recusar uma exportação acima do orçamento e manter o arquivo anterior
 	Regenerate	Regenerar
 	Regions	Regiões
 	Relief	Relevo
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Salve o documento atual antes de recuperar outra cópia.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Salvar a linha e a direção do reprodutor como GIF, WebP ou PNG animado, ou vídeo MP4 pelo ffmpeg
 	Save the sheet with the selected metadata format	Salvar a folha com o formato de metadados selecionado
+	Save these export options and budget as a profile .json file, for export_mesh profile	Salvar estas opções de exportação e o orçamento como arquivo de perfil .json, para profile do export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salvar este giro como Repouso do osso, para que a parte mantenha o ângulo no arquivo e na exportação glTF (MCP set_bone restFromPose)
 	Save to My models	Salvar em Meus modelos
 	Saved {0}.	{0} salvo.
+	Save…	Salvar…
 	Scale	Escala
 	Scale across the axis at the origin.	Escala transversal ao eixo na origem.
 	Scale at the end of the length.	Escala no fim do comprimento.
@@ -1295,6 +1307,7 @@
 	Set	Definir
 	Set Bevel in the Export section to preview it here, in the edit view.	Defina Chanfro na seção Exportar para pré-visualizá-lo aqui, na vista de edição.
 	Set the directions, camera, frame, and rows a kind of game uses	Definir as direções, a câmera, o quadro e as linhas que um tipo de jogo usa
+	Set the export options and budget from a profile .json file	Definir as opções de exportação e o orçamento a partir de um arquivo de perfil .json
 	Shade	Sombrear
 	Shade cavities on object	Sombrear cavidades no objeto
 	Shade cavities on selection	Sombrear cavidades na seleção
@@ -1422,6 +1435,7 @@
 	Strength	Força
 	Strength of the baked ambient light.	Força da luz ambiente do bake.
 	Strength of the baked sun.	Força do sol do bake.
+	Strict	Estrito
 	Stripes	Listras
 	Stripes around the tube	Listras ao redor do tubo
 	Stroke	Traço
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	A câmera de jogo: ortográfica, guinada -135, arfagem 32, a menos que Predefinições de câmera… ou o camera_presets.json do usuário redefinam game; girada por Giro de posicionamento (MCP set_view e preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	O retângulo da imagem em pixels: x y largura altura. Vazio é a imagem inteira.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	O maior quadro preenche seu quadro menos o espaçamento; desligado, pixels por voxel fixos
+	The largest texture side in pixels; 0 is no limit	O maior lado de textura em pixels; 0 é sem limite
+	The largest the glb file may be; 0 is no limit	O maior tamanho do arquivo glb; 0 é sem limite
 	The leaves' slot	O slot das folhas
 	The length of a tooth along a step, in cells.	O comprimento de um dente ao longo de um degrau, em células.
 	The map's range spans the box along the view.	A faixa do mapa abrange a caixa ao longo da vista.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	O nome do marcador, como ledge_top_4m; um marcador com o mesmo nome é substituído. O nó glTF o recebe.
 	The most the surface moves, in cells	O máximo que a superfície se move, em células
 	The most the surface moves, in cells.	O máximo que a superfície se move, em células.
+	The most triangles the glb may have; 0 is no limit	O máximo de triângulos no glb; 0 é sem limite
 	The needles' slot	O slot das agulhas
 	The outline's plane; it is extruded along the other axis	O plano do contorno; ele é extrudado ao longo do outro eixo
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	A imagem a aplicar na superfície: um olho, uma boca, uma marca. Pixels de fundo deixam a superfície intacta.
@@ -1568,6 +1585,7 @@
 	Transparent	Transparente
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Pixels transparentes se o recorte tiver algum, senão a cor mais comum da borda da imagem.
 	Tree	Árvore
+	Triangles	Triângulos
 	Trim	Aparar
 	Trim object	Aparar objeto
 	Trim selection	Aparar seleção

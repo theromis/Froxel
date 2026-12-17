@@ -4,6 +4,11 @@
 
 ### Added
 
+- Export profiles and mesh budgets: `profile` on `export_mesh` and
+  `export_models` (`desktop`, `mobile`, `web`, or a saved `.json`), and
+  `budget` limits on triangles, file size, and texture side, reported in the
+  reply or refused when strict. The Export section has Profile (Load…,
+  Save…) and Budget. See docs/export-profiles.md.
 - Refresh on save for the Godot and Blender bridges, opt-in: the client
   imports the document again when Froxel saves it (or when the input of
   `froxel bridge` changes on disk), keeps the parameters it edited when the

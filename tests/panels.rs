@@ -682,3 +682,22 @@ fn the_walk_cycle_button_keys_a_walk_for_the_guessed_feet() {
     assert_eq!(session.clips[0].tracks.len(), 7);
     assert_eq!(session.selected_clip, Some(0));
 }
+
+#[test]
+fn the_export_budget_box_turns_the_budget_on_and_off() {
+    let mut session = Session::new();
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    assert!(session.export_budget.is_none());
+    click_button(&ctx, &mut session, "Budget");
+    assert_eq!(
+        session.export_budget,
+        crate::export::profile::Profile::builtin("mobile")
+            .unwrap()
+            .budget
+    );
+    click_button(&ctx, &mut session, "Strict");
+    assert!(session.export_budget.as_ref().unwrap().strict);
+    click_button(&ctx, &mut session, "Budget");
+    assert!(session.export_budget.is_none());
+}

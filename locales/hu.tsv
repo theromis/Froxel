@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Módosítók alkalmazása… {0} s
 	Apply…	Alkalmazás…
 	Array	Tömb
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Mint a desktop, legfeljebb 10000 háromszög, 1 MB és 1024 pixeles textúrák
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Mint a desktop, legfeljebb 50000 háromszög, 4 MB és 2048 pixeles textúrák
 	At selection	A kijelölésnél
 	Atmospheric sky	Légköri égbolt
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Modellek böngészése és a jelenlegi dokumentum hozzáadása
 	Brush	Ecset
 	Brush size in cells	Ecsetméret cellákban
+	Budget	Keret
 	Build collision	Ütközők építése
 	Build terrain	Terep építése
 	Building the sheet…	A lap készül…
 	Bump size in cells	Dudorméret cellákban
 	Bump size in cells.	Dudorméret cellákban.
+	Bytes	Bájt
 	CCW (right-hand rule)	CCW (jobbkéz-szabály)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: minden nézetet foltonként összevet a modellel, és a legkevésbé hasonló foltokban minden nézet a saját színeit mutathatja, csak akkor megtartva, ha a nézetek hasonlóbbnak tűnnek (arcok, szemek, lábak). A CLIP ViT-B/32 súlyok kellenek a models/clip-vit-base-patch32.safetensors helyen a Froxel támogatási mappájában. Körök és körönként kipróbált foltok.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Esély, hogy egy élcella csorbát kap; a sarkok valószínűbbek.
 	Change the model as previewed, as one undo step	A modell módosítása az előnézet szerint, egy visszavonási lépésként
 	Check current	Jelenlegi ellenőrzése
+	Check each export against a triangle, file size, and texture limit	Minden export ellenőrzése háromszög-, fájlméret- és textúrakorlát szerint
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Minden objektum ellenőrzése üres, rejtett vagy nem összefüggő geometriára. Egy találat kiválasztása kijelöli a voxeleit.
 	Check scene	Jelenet ellenőrzése
 	Checking…	Ellenőrzés…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Párnasugár-tartomány cellákban.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Párnavastagság: a tetőkön a Sapkákkal (1–3), a párna közepén a Párnákkal (1–4).
 	Cushions	Párnák
+	Custom	Egyéni
 	Customize parameters	Paraméterek testreszabása
 	Customize {0}	{0} testreszabása
 	Cut	Kivágás
@@ -469,6 +475,7 @@
 	Export animation…	Animáció exportálása…
 	Export mesh…	Háló exportálása…
 	Export models…	Modellek exportálása…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportbeállítások és keret egy játéktípushoz: desktop, mobile, web vagy egy mentett profilfájl
 	Export sprite animation	Sprite-animáció exportálása
 	Export sprite sheet	Sprite-lap exportálása
 	Export variants…	Variánsok exportálása…
@@ -751,6 +758,7 @@
 	Linked instance	Csatolt példány
 	List	Lista
 	Loading…	Betöltés…
+	Load…	Betöltés…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lebenyek, amelyekbe a csomók csoportosulnak, mélyebb hornyokkal elválasztva; 0 nincs.
 	Loft	Loft
 	Long-press to redo	Hosszan nyomva újra
@@ -844,6 +852,7 @@
 	Merge	Összevonás
 	Merge faces	Lapok összevonása
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Minden hely lapjainak összevonása, és minden cella festése hálónkénti színatlasz-textúrába a paletta helyett.
+	Merged faces in a colour atlas with baked occlusion, no budget	Összevont lapok színatlaszban, sütött árnyékolással, keret nélkül
 	Metadata	Metaadatok
 	Metal	Fém
 	Metallic	Fémesség
@@ -1157,6 +1166,7 @@
 	Reference	Referencia
 	Reference…	Referencia…
 	Refresh	Frissítés
+	Refuse an export over budget and keep the previous file	Keret feletti export elutasítása és az előző fájl megtartása
 	Regenerate	Újragenerálás
 	Regions	Tartományok
 	Relief	Dombormű
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Egy másik másolat helyreállítása előtt mentse a jelenlegi dokumentumot.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	A lejátszó sorának és irányának mentése animált GIF, WebP vagy PNG fájlként, vagy MP4 videóként ffmpeggel
 	Save the sheet with the selected metadata format	A lap mentése a kiválasztott metaadat-formátummal
+	Save these export options and budget as a profile .json file, for export_mesh profile	Ezen exportbeállítások és a keret mentése .json profilfájlként, az export_mesh profile-hoz
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	E forgatás mentése a csont Nyugalmaként, hogy a rész megtartsa a szöget a fájlban és a glTF-exportban (MCP set_bone restFromPose)
 	Save to My models	Mentés a Saját modellekbe
 	Saved {0}.	{0} mentve.
+	Save…	Mentés…
 	Scale	Lépték
 	Scale across the axis at the origin.	Lépték a tengelyen keresztben az origónál.
 	Scale at the end of the length.	Lépték a hossz végén.
@@ -1295,6 +1307,7 @@
 	Set	Beállítás
 	Set Bevel in the Export section to preview it here, in the edit view.	Állítsa be a Letörést az Export szakaszban, hogy itt, a szerkesztőnézetben lássa.
 	Set the directions, camera, frame, and rows a kind of game uses	Egy játéktípus irányainak, kamerájának, képkockájának és sorainak beállítása
+	Set the export options and budget from a profile .json file	Exportbeállítások és keret beállítása egy .json profilfájlból
 	Shade	Árnyék
 	Shade cavities on object	Üregek árnyékolása az objektumon
 	Shade cavities on selection	Üregek árnyékolása a kijelölésen
@@ -1422,6 +1435,7 @@
 	Strength	Erősség
 	Strength of the baked ambient light.	A sütött környezeti fény erőssége.
 	Strength of the baked sun.	A sütött nap erőssége.
+	Strict	Szigorú
 	Stripes	Csíkok
 	Stripes around the tube	Csíkok a cső körül
 	Stroke	Vonás
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	A játékkamera: ortografikus, elfordulás -135, dőlésszög 32, hacsak a Kamera-előbeállítások… vagy a felhasználó camera_presets.json fájlja újra nem definiálja a game elemet; az Elhelyezési elfordulás forgatja (MCP set_view és preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	A kép téglalapja pixelben: x y szélesség magasság. Üresen az egész kép.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	A legnagyobb képkocka kitölti a keretét a kitöltés kivételével; kikapcsolva rögzített pixel voxelenként
+	The largest texture side in pixels; 0 is no limit	A legnagyobb textúraoldal pixelben; 0 nincs korlát
+	The largest the glb file may be; 0 is no limit	A glb-fájl legnagyobb mérete; 0 nincs korlát
 	The leaves' slot	A levelek helye
 	The length of a tooth along a step, in cells.	Egy fog hossza egy lépcső mentén, cellákban.
 	The map's range spans the box along the view.	A térkép tartománya a dobozt a nézet mentén fogja át.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	A jelölő neve, például ledge_top_4m; az azonos nevű jelölő lecserélődik. A glTF-csomópont ezt kapja.
 	The most the surface moves, in cells	A felület legnagyobb elmozdulása, cellákban
 	The most the surface moves, in cells.	A felület legnagyobb elmozdulása, cellákban.
+	The most triangles the glb may have; 0 is no limit	A legtöbb háromszög a glb-ben; 0 nincs korlát
 	The needles' slot	A tűlevelek helye
 	The outline's plane; it is extruded along the other axis	A körvonal síkja; a másik tengely mentén húzódik ki
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	A felületre helyezendő kép: szem, száj, jelölés. A háttérpixelek a felületet érintetlenül hagyják.
@@ -1568,6 +1585,7 @@
 	Transparent	Átlátszó
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Átlátszó pixelek, ha a kivágásban vannak, egyébként a kép szegélyének leggyakoribb színe.
 	Tree	Fa
+	Triangles	Háromszögek
 	Trim	Nyesés
 	Trim object	Objektum nyesése
 	Trim selection	Kijelölés nyesése

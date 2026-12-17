@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Se aplică modificatorii… {0} s
 	Apply…	Aplică…
 	Array	Matrice
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Ca desktop, în limita a 10000 de triunghiuri, 1 MB și texturi de 1024 de pixeli
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Ca desktop, în limita a 50000 de triunghiuri, 4 MB și texturi de 2048 de pixeli
 	At selection	La selecție
 	Atmospheric sky	Cer atmosferic
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Răsfoiește modelele și adaugă documentul curent
 	Brush	Pensulă
 	Brush size in cells	Mărimea pensulei, în celule
+	Budget	Buget
 	Build collision	Construiește coliziunea
 	Build terrain	Construiește terenul
 	Building the sheet…	Se construiește planșa…
 	Bump size in cells	Mărimea umflăturii, în celule
 	Bump size in cells.	Mărimea umflăturii, în celule.
+	Bytes	Octeți
 	CCW (right-hand rule)	Antiorar (regula mâinii drepte)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: compară fiecare vedere cu modelul porțiune cu porțiune și, în porțiunile cele mai diferite, lasă fiecare vedere să-și arate propriile culori, păstrate doar când vederile devin mai asemănătoare (fețe, ochi, picioare). Necesită ponderile CLIP ViT-B/32 la models/clip-vit-base-patch32.safetensors în folderul de suport al Froxel. Runde și porțiuni încercate per rundă.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Șansa ca o celulă de muchie să piardă o așchie; colțurile sunt mai probabile.
 	Change the model as previewed, as one undo step	Modifică modelul ca în previzualizare, ca un singur pas de anulare
 	Check current	Verifică curent
+	Check each export against a triangle, file size, and texture limit	Verifică fiecare export față de o limită de triunghiuri, mărime de fișier și textură
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Verifică fiecare obiect pentru geometrie goală, ascunsă sau deconectată. Selectați o constatare pentru a-i alege voxelii.
 	Check scene	Verifică scena
 	Checking…	Se verifică…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Intervalul razei pernei, în celule.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Grosimea pernei: pe vârfuri cu Capace (1 până la 3), la mijlocul unei perne cu Perne (1 până la 4).
 	Cushions	Perne
+	Custom	Propriu
 	Customize parameters	Personalizează parametrii
 	Customize {0}	Personalizare {0}
 	Cut	Tăiere
@@ -469,6 +475,7 @@
 	Export animation…	Exportă animația…
 	Export mesh…	Export mesh…
 	Export models…	Export modele…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opțiuni de export și un buget pentru un tip de joc: desktop, mobile, web sau un fișier de profil salvat
 	Export sprite animation	Exportă animația sprite
 	Export sprite sheet	Exportă foaia de sprite-uri
 	Export variants…	Export variante…
@@ -751,6 +758,7 @@
 	Linked instance	Instanță legată
 	List	Listă
 	Loading…	Se încarcă…
+	Load…	Încarcă…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobii în care sunt grupate smocurile, despărțiți de șanțuri mai adânci; 0 înseamnă niciunul.
 	Loft	Loft
 	Long-press to redo	Apăsați lung pentru refacere
@@ -844,6 +852,7 @@
 	Merge	Combinare
 	Merge faces	Combină fețele
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Combină fețele tuturor sloturilor și pictează fiecare celulă într-o textură atlas de culori per mesh în loc de paletă.
+	Merged faces in a colour atlas with baked occlusion, no budget	Fețe unite într-un atlas de culori cu ocluzie coaptă, fără buget
 	Metadata	Metadate
 	Metal	Metal
 	Metallic	Metalic
@@ -1157,6 +1166,7 @@
 	Reference	Referință
 	Reference…	Referință…
 	Refresh	Reîmprospătare
+	Refuse an export over budget and keep the previous file	Refuză un export peste buget și păstrează fișierul anterior
 	Regenerate	Regenerare
 	Regions	Regiuni
 	Relief	Relief
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Salvați documentul curent înainte de a recupera altă copie.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Salvează rândul și direcția playerului ca GIF, WebP sau PNG animat, sau ca video MP4 prin ffmpeg
 	Save the sheet with the selected metadata format	Salvează foaia cu formatul de metadate selectat
+	Save these export options and budget as a profile .json file, for export_mesh profile	Salvează aceste opțiuni de export și bugetul ca fișier de profil .json, pentru profile din export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Salvează această rotire ca Repaus al osului, astfel încât partea își păstrează unghiul în fișier și în exportul glTF (MCP set_bone restFromPose)
 	Save to My models	Salvează în Modelele mele
 	Saved {0}.	S-a salvat {0}.
+	Save…	Salvează…
 	Scale	Scară
 	Scale across the axis at the origin.	Scara transversal pe axă la origine.
 	Scale at the end of the length.	Scara la capătul lungimii.
@@ -1295,6 +1307,7 @@
 	Set	Setare
 	Set Bevel in the Export section to preview it here, in the edit view.	Setați Teșire în secțiunea Export pentru a o previzualiza aici, în vederea de editare.
 	Set the directions, camera, frame, and rows a kind of game uses	Setează direcțiile, camera, cadrul și rândurile folosite de un tip de joc
+	Set the export options and budget from a profile .json file	Setează opțiunile de export și bugetul dintr-un fișier de profil .json
 	Shade	Umbră
 	Shade cavities on object	Umbrește cavitățile pe obiect
 	Shade cavities on selection	Umbrește cavitățile pe selecție
@@ -1422,6 +1435,7 @@
 	Strength	Putere
 	Strength of the baked ambient light.	Puterea luminii ambientale coapte.
 	Strength of the baked sun.	Puterea soarelui copt.
+	Strict	Strict
 	Stripes	Dungi
 	Stripes around the tube	Dungi în jurul tubului
 	Stroke	Tușă
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Camera de joc: ortografică, yaw -135, pitch 32, dacă Presetări cameră… sau camera_presets.json al utilizatorului nu redefinește game; rotită de Rotire la plasare (MCP set_view și preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Dreptunghiul imaginii în pixeli: x y width height. Gol înseamnă toată imaginea.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Cel mai mare cadru își umple cadrul minus marginea; oprit, un număr fix de pixeli per voxel
+	The largest texture side in pixels; 0 is no limit	Cea mai mare latură de textură în pixeli; 0 înseamnă fără limită
+	The largest the glb file may be; 0 is no limit	Cea mai mare mărime a fișierului glb; 0 înseamnă fără limită
 	The leaves' slot	Slotul frunzelor
 	The length of a tooth along a step, in cells.	Lungimea unui dinte de-a lungul unei trepte, în celule.
 	The map's range spans the box along the view.	Intervalul hărții acoperă cutia de-a lungul vederii.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Numele marcajului, de exemplu ledge_top_4m; un marcaj cu același nume este înlocuit. Nodul glTF îl preia.
 	The most the surface moves, in cells	Cel mai mult cu cât se mută suprafața, în celule
 	The most the surface moves, in cells.	Cel mai mult cu cât se mută suprafața, în celule.
+	The most triangles the glb may have; 0 is no limit	Cele mai multe triunghiuri în glb; 0 înseamnă fără limită
 	The needles' slot	Slotul acelor
 	The outline's plane; it is extruded along the other axis	Planul conturului; este extrudat de-a lungul celeilalte axe
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Imaginea de așezat pe suprafață: un ochi, o gură, un marcaj. Pixelii de fundal lasă suprafața neatinsă.
@@ -1568,6 +1585,7 @@
 	Transparent	Transparent
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Pixelii transparenți, dacă decuparea are, altfel culoarea cea mai frecventă de pe marginea imaginii.
 	Tree	Copac
+	Triangles	Triunghiuri
 	Trim	Tundere
 	Trim object	Tunde obiectul
 	Trim selection	Tunde selecția

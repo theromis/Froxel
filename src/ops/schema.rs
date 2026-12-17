@@ -1526,6 +1526,8 @@ fn build() -> Vec<Value> {
             "faceUv": ui(bool_prop("Write per-face UVs (set_face_uv) as TEXCOORD_0: x = k / steps on every vertex of a face, y = 1 - x. Needs vertexColors: the palette texture and colour atlas use TEXCOORD_0. With merge, one value per quad written (a merged rectangle takes its first cell's); with splitObjects each mesh carries its own faces' values; a skin keeps them. Strand box faces and bevelled polygons get one value each. Defaults to the document's setting: on when set_face_uv turned it on, and then left out without vertexColors."), "FaceUv", "TEXCOORD_0 steps for a face-by-face twinkle shader"),
             "faceUvSeed": hard(int_prop("The face UV seed, 0..=4294967295, over the document's (set_face_uv seed, 0 without one). Only changes face UVs that are on."), 0.0, 4294967295.0),
             "faceUvSteps": hard(int_prop("The face UV steps, 1..=1000, over the document's (set_face_uv steps, 10 without one). Only changes face UVs that are on."), 1.0, 1000.0),
+            "profile": ui(profile_prop(), "Profile", "Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file"),
+            "budget": ui(budget_prop(), "Budget", "Check each export against a triangle, file size, and texture limit"),
             "reply": reply_prop()
         }), &["path"]),
         define("export_sprites", "Write a sprite sheet PNG and optional frame metadata (.sprites.json by default, or none): the open document drawn by the preview raster from directions evenly spaced yaws, starting at yaw, one row per pose or clip frame in rows, one column per direction. Every frame shares one orthographic scale (pixelsPerVoxel, fitted to the largest frame unless given) and one pivot, the middle of the model's footprint on its lowest voxel, so a sprite does not jump or breathe between frames; the metadata gives each frame's rectangle, duration, direction, yaw, and the pivot pixel, in Aseprite's JSON array layout (frames and meta.frameTags, one tag per row source and direction) that Godot and Unity importers read. Files are staged before replacement with rollback on a failed PNG write. The Sprite Studio (File > Sprite Studio) makes the same sheet. Replies with path, metadata, width, height, frameWidth, frameHeight, directions, rows, frames, pixelsPerVoxel, and pivot.", json!({
@@ -1601,11 +1603,26 @@ fn build() -> Vec<Value> {
             "faceUvSteps": int_prop("As export_mesh.")
         }), &["variants", "dir"]),
         define("export_models", "Write 1 to 16 .glb files and report each one's quads, triangles, and structure (nodes; meshes with vertices, indices, and bounds; skins; animations), warning on an empty mesh, a skin with no joints, a nameless or duplicated node, or an animation with no channels. source opens that .vox in its own session, leaving the open document alone; omit it to export the open document. A model's failure is reported on that model and skips no others. Markers are counted by kind; reply: \"full\" lists each one.", json!({
-            "models": {"type": "array", "minItems": 1, "maxItems": 16, "description": "Each item is {path, source?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, bevel?, bevelMode?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?, face_uv?, faceUvSeed?, faceUvSteps?, lod?, lodFill?}, with the export_mesh meanings. path ends in .glb. source, when set, is a .vox file.", "items": {"type": "object"}},
+            "models": {"type": "array", "minItems": 1, "maxItems": 16, "description": "Each item is {path, source?, profile?, budget?, merge?, vertexColors?, exportHidden?, splitObjects?, colorAtlas?, bevel?, bevelMode?, aoStrength?, aoRadius?, aoTarget?, bake?, gameView?, face_uv?, faceUvSeed?, faceUvSteps?, lod?, lodFill?}, with the export_mesh meanings. path ends in .glb. source, when set, is a .vox file.", "items": {"type": "object"}},
             "reply": reply_prop()
         }), &["models"]),
         bake_scene_tool(),
     ]
+}
+
+/// The `profile` option of `export_mesh` and `export_models`.
+fn profile_prop() -> Value {
+    json!({"type": "string", "description": "An export profile: desktop (merged faces in a colour atlas with baked occlusion), mobile (the same within 10000 triangles, 1 MB, and 1024-pixel textures), web (within 50000 triangles, 4 MB, and 2048-pixel textures), or a path to a profile .json file ({name?, options: {export_mesh options}, budget?}, as the Export section's Save profile writes). Its options apply first; arguments given beside it win."})
+}
+
+/// The `budget` option of `export_mesh` and `export_models`.
+fn budget_prop() -> Value {
+    json!({"type": "object", "description": "Limits checked on the written glb, over the profile's: {triangles?, bytes?, texture? (the largest texture side in pixels), strict?}. The reply's budget gives each limit and what the glb uses, and over names the ones passed; strict refuses an export over budget and leaves the previous file in place.", "properties": {
+        "triangles": {"type": "integer", "minimum": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "texture": {"type": "integer", "minimum": 1},
+        "strict": {"type": "boolean"}
+    }})
 }
 
 /// The `gameView` option of `export_mesh`: faces a fixed game camera never sees.

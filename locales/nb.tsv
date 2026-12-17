@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Bruker modifikatorene… {0} s
 	Apply…	Bruk…
 	Array	Matrise
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Som desktop, innenfor 10000 trekanter, 1 MB og teksturer på 1024 piksler
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Som desktop, innenfor 50000 trekanter, 4 MB og teksturer på 2048 piksler
 	At selection	Ved utvalg
 	Atmospheric sky	Atmosfærisk himmel
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Bla i modeller og legg til gjeldende dokument
 	Brush	Pensel
 	Brush size in cells	Penselstørrelse i celler
+	Budget	Budsjett
 	Build collision	Bygg kollisjon
 	Build terrain	Bygg terreng
 	Building the sheet…	Bygger arket…
 	Bump size in cells	Ujevnhetsstørrelse i celler
 	Bump size in cells.	Ujevnhetsstørrelse i celler.
+	Bytes	Byte
 	CCW (right-hand rule)	Mot klokka (høyrehåndsregelen)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: sammenlign hver visning med modellen flekk for flekk, og i flekkene som er minst like, la hver visning vise sine egne farger, beholdt bare når visningene blir likere (ansikter, øyne, bein). Trenger CLIP ViT-B/32-vektene i models/clip-vit-base-patch32.safetensors i Froxels støttemappe. Runder og flekker prøvd per runde.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Sjanse for at en kantcelle mister en flis; hjørner er mer utsatt.
 	Change the model as previewed, as one undo step	Endre modellen som forhåndsvist, som ett angresteg
 	Check current	Sjekk gjeldende
+	Check each export against a triangle, file size, and texture limit	Sjekk hver eksport mot en grense for trekanter, filstørrelse og tekstur
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Sjekk alle objekter for tom, skjult eller frakoblet geometri. Velg et funn for å velge vokslene.
 	Check scene	Sjekk scene
 	Checking…	Sjekker…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Puteradiusområde i celler.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Putetykkelse: på topper med Hetter (1 til 3), midt på en pute med Puter (1 til 4).
 	Cushions	Puter
+	Custom	Egen
 	Customize parameters	Tilpass parametere
 	Customize {0}	Tilpass {0}
 	Cut	Klipp ut
@@ -469,6 +475,7 @@
 	Export animation…	Eksporter animasjon…
 	Export mesh…	Eksporter mesh…
 	Export models…	Eksporter modeller…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Eksportvalg og et budsjett for en type spill: desktop, mobile, web eller en lagret profilfil
 	Export sprite animation	Eksporter sprite-animasjon
 	Export sprite sheet	Eksporter spriteark
 	Export variants…	Eksporter varianter…
@@ -751,6 +758,7 @@
 	Linked instance	Koblet forekomst
 	List	Liste
 	Loading…	Laster…
+	Load…	Last inn…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lober klasene grupperes i, delt av dypere riller; 0 er ingen.
 	Loft	Loft
 	Long-press to redo	Hold inne for å gjøre om
@@ -844,6 +852,7 @@
 	Merge	Slå sammen
 	Merge faces	Slå sammen sider
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Slå sammen sidene til alle plasser og mal hver celle inn i en fargeatlas-tekstur per mesh i stedet for paletten.
+	Merged faces in a colour atlas with baked occlusion, no budget	Sammenslåtte flater i et fargeatlas med bakt okklusjon, uten budsjett
 	Metadata	Metadata
 	Metal	Metall
 	Metallic	Metallisk
@@ -1157,6 +1166,7 @@
 	Reference	Referanse
 	Reference…	Referanse…
 	Refresh	Oppdater
+	Refuse an export over budget and keep the previous file	Avvis en eksport over budsjett og behold den forrige filen
 	Regenerate	Generer på nytt
 	Regions	Områder
 	Relief	Relieff
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Lagre gjeldende dokument før du gjenoppretter en annen kopi.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Lagre spillerens rad og retning som animert GIF, WebP eller PNG, eller som MP4-video via ffmpeg
 	Save the sheet with the selected metadata format	Lagre arket med valgt metadataformat
+	Save these export options and budget as a profile .json file, for export_mesh profile	Lagre disse eksportvalgene og budsjettet som en profilfil .json for export_mesh profile
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lagre denne vendingen som beinets Hvile, så delen beholder vinkelen i filen og glTF-eksporten (MCP set_bone restFromPose)
 	Save to My models	Lagre i Mine modeller
 	Saved {0}.	{0} lagret.
+	Save…	Lagre…
 	Scale	Skala
 	Scale across the axis at the origin.	Skala på tvers av aksen ved origo.
 	Scale at the end of the length.	Skala ved slutten av lengden.
@@ -1295,6 +1307,7 @@
 	Set	Sett
 	Set Bevel in the Export section to preview it here, in the edit view.	Sett Avfasing i Eksport-delen for å forhåndsvise den her, i redigeringsvisningen.
 	Set the directions, camera, frame, and rows a kind of game uses	Sett retninger, kamera, bilde og rader en type spill bruker
+	Set the export options and budget from a profile .json file	Sett eksportvalg og budsjett fra en profilfil .json
 	Shade	Skygge
 	Shade cavities on object	Skyggelegg hulrom på objekt
 	Shade cavities on selection	Skyggelegg hulrom på utvalg
@@ -1422,6 +1435,7 @@
 	Strength	Styrke
 	Strength of the baked ambient light.	Styrken på det bakte omgivelseslyset.
 	Strength of the baked sun.	Styrken på den bakte solen.
+	Strict	Streng
 	Stripes	Striper
 	Stripes around the tube	Striper rundt røret
 	Stroke	Strøk
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Spillkameraet: ortografisk, yaw -135, pitch 32, med mindre Kameraforvalg… eller brukerens camera_presets.json omdefinerer game; dreid av Plasseringsvending (MCP set_view og preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Bildets rektangel i piksler: x y bredde høyde. Tom er hele bildet.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Det største bildet fyller rammen minus margen; av, faste piksler per voksel
+	The largest texture side in pixels; 0 is no limit	Den største tekstursiden i piksler; 0 er ingen grense
+	The largest the glb file may be; 0 is no limit	Den største størrelsen på glb-filen; 0 er ingen grense
 	The leaves' slot	Bladenes plass
 	The length of a tooth along a step, in cells.	Lengden på en tann langs et trinn, i celler.
 	The map's range spans the box along the view.	Kartets område spenner over boksen langs visningen.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Markørens navn, som ledge_top_4m; en markør med samme navn erstattes. glTF-noden får det.
 	The most the surface moves, in cells	Det meste overflaten flyttes, i celler
 	The most the surface moves, in cells.	Det meste overflaten flyttes, i celler.
+	The most triangles the glb may have; 0 is no limit	Flest trekanter i glb; 0 er ingen grense
 	The needles' slot	Nålenes plass
 	The outline's plane; it is extruded along the other axis	Omrissets plan; det ekstruderes langs den andre aksen
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Bildet som skal legges på overflaten: et øye, en munn, et merke. Bakgrunnspiksler lar overflaten være.
@@ -1568,6 +1585,7 @@
 	Transparent	Gjennomsiktig
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Gjennomsiktige piksler hvis utsnittet har noen, ellers den vanligste fargen i bildekanten.
 	Tree	Tre
+	Triangles	Trekanter
 	Trim	Trim
 	Trim object	Trim objekt
 	Trim selection	Trim utvalg

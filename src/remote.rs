@@ -41,7 +41,7 @@ pub(crate) use edit::{
     stroke_writes, terrace_writes,
 };
 pub use export::mesh_params;
-pub(crate) use export::{bake_scene, mesh_options};
+pub(crate) use export::{bake_scene, lod_fill_option, lod_option, mesh_options};
 use export::{export_batch, export_mesh, state_scene_shift};
 pub(crate) use import::{
     import_plan, used_slots, DEFAULT_IMPORT_SIZE, DEFAULT_MAX_NEW_SLOTS, DEFAULT_TOLERANCE,

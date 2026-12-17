@@ -1102,6 +1102,7 @@ pub(crate) mod dialog;
 mod document;
 mod drag;
 pub(crate) mod edit;
+mod export_profile;
 mod files;
 mod foliage;
 mod framing;
@@ -1384,6 +1385,10 @@ pub struct Session {
     /// The Export section's level of detail (MCP `export_mesh` `lod`): 1,
     /// 2, 4, or 8 times coarser.
     pub export_lod: u32,
+    /// The export profile last applied in the Export section, by name.
+    pub export_profile: Option<String>,
+    /// Limits the window's exports are checked against.
+    pub export_budget: Option<crate::export::profile::Budget>,
     /// The share of a block's cells that fills a coarse cell (`lodFill`).
     pub export_lod_fill: f64,
     /// Last script error for the panel. Not part of undo.

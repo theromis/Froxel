@@ -3,13 +3,15 @@
 
 use super::*;
 
-pub(super) fn export_mesh(session: &Session, params: &Value) -> Result<Value, String> {
+pub(super) fn export_mesh(session: &Session, given: &Value) -> Result<Value, String> {
+    let (params, profile, budget) = profiled(given)?;
+    let params = &params;
     let path = req_str(params, "path")?;
     let full = full_reply(params)?;
     let options = mesh_options(params)?;
     let lod = lod_option(params)?;
     let fill = lod_fill_option(params)?;
-    let written = write_mesh(session, &path, &options, lod, fill)?;
+    let written = write_budgeted(session, &path, &options, (lod, fill), budget.as_ref())?;
     Ok(json!({
         "path": path,
         "quads": written["quads"],
@@ -34,9 +36,102 @@ pub(super) fn export_mesh(session: &Session, params: &Value) -> Result<Value, St
         if let Some(face_uv) = crate::export::face_uv_reply(session, &options) {
             reply["faceUv"] = face_uv;
         }
+        budget_reply(&mut reply, &written, profile.as_ref());
         state_scene_shift(session, &mut reply);
         reply
     })
+}
+
+/// The arguments over the profile's options (`profile`, a built-in name or a
+/// profile `.json` path), the profile, and the budget: `budget` given here,
+/// else the profile's.
+pub(crate) fn profiled(
+    params: &Value,
+) -> Result<
+    (
+        Value,
+        Option<crate::export::profile::Profile>,
+        Option<crate::export::profile::Budget>,
+    ),
+    String,
+> {
+    let profile = match opt_str(params, "profile")? {
+        Some(name) => Some(crate::export::profile::Profile::named(&name)?),
+        None => None,
+    };
+    let merged = match &profile {
+        Some(profile) => profile.apply(params),
+        None => params.clone(),
+    };
+    let budget = match params.get("budget") {
+        None | Some(Value::Null) => profile.as_ref().and_then(|p| p.budget.clone()),
+        Some(value) => Some(crate::export::profile::Budget::from_json(value)?),
+    };
+    let mut merged = merged;
+    if let Some(map) = merged.as_object_mut() {
+        map.remove("budget");
+        map.remove("profile");
+    }
+    Ok((merged, profile, budget))
+}
+
+fn budget_reply(
+    reply: &mut Value,
+    written: &Value,
+    profile: Option<&crate::export::profile::Profile>,
+) {
+    if let Some(profile) = profile {
+        reply["profile"] = json!(profile.name);
+    }
+    if !written["budget"].is_null() {
+        reply["budget"] = written["budget"].clone();
+    }
+}
+
+/// `write_mesh` checked against `budget`: the glb is staged beside `path`
+/// and moved over it once written; a strict budget it passes refuses it and
+/// leaves the previous file in place.
+pub(crate) fn write_budgeted(
+    session: &Session,
+    path: &str,
+    options: &crate::export::MeshExport,
+    (lod, fill): (u32, f64),
+    budget: Option<&crate::export::profile::Budget>,
+) -> Result<Value, String> {
+    let Some(budget) = budget.filter(|budget| !budget.is_empty()) else {
+        return write_mesh(session, path, options, lod, fill);
+    };
+    let staged = format!("{path}.budget-{}.glb", std::process::id());
+    let mut written = match write_mesh(session, &staged, options, lod, fill) {
+        Ok(written) => written,
+        Err(err) => {
+            let _ = std::fs::remove_file(&staged);
+            return Err(err);
+        }
+    };
+    let checked = std::fs::read(&staged)
+        .map_err(|err| format!("Could not read {staged}: {err}"))
+        .and_then(|bytes| budget.check(&bytes));
+    let report = match checked {
+        Ok(report) => report,
+        Err(err) => {
+            let _ = std::fs::remove_file(&staged);
+            return Err(err);
+        }
+    };
+    if budget.strict && report["ok"] == false {
+        let _ = std::fs::remove_file(&staged);
+        let over = crate::export::profile::summary(&report).unwrap_or_default();
+        return Err(format!(
+            "{path}: {over}; the budget is strict, so nothing was written"
+        ));
+    }
+    std::fs::rename(&staged, path).map_err(|err| {
+        let _ = std::fs::remove_file(&staged);
+        format!("Could not write {path}: {err}")
+    })?;
+    written["budget"] = report;
+    Ok(written)
 }
 
 /// State a nonzero scene shift in a reply, so a moved frame is never silent.
@@ -153,15 +248,18 @@ pub(super) fn export_destination_key(path: &Path) -> Result<String, String> {
         .to_lowercase())
 }
 
-pub(super) fn export_model(session: &Session, model: &Value, full: bool) -> Result<Value, String> {
-    let Some(map) = model.as_object() else {
+pub(super) fn export_model(session: &Session, given: &Value, full: bool) -> Result<Value, String> {
+    let Some(map) = given.as_object() else {
         return Err("each model must be an object".into());
     };
-    let mut keys = vec!["path", "source"];
+    let mut keys = vec!["path", "source", "profile", "budget"];
     keys.extend(MESH_OPTION_KEYS);
     keys.push("lod");
     keys.push("lodFill");
     crate::ops::check_item_keys("the model", map, &keys)?;
+    let (model, profile, budget) = profiled(given)?;
+    let model = &model;
+    let budgeted = (budget.as_ref(), profile.as_ref());
     let path = req_str(model, "path")?;
     let options = mesh_options(model)?;
     let lod = lod_option(model)?;
@@ -179,10 +277,18 @@ pub(super) fn export_model(session: &Session, model: &Value, full: bool) -> Resu
         None => {
             // The open document. Cloning the session would copy the undo stacks,
             // so the export reads it in place. open_vox above uses its own session.
-            return finish_export(session, &path, &options, (lod, fill), None, full);
+            return finish_export(session, &path, &options, (lod, fill), None, full, budgeted);
         }
     };
-    finish_export(&document, &path, &options, (lod, fill), source, full)
+    finish_export(
+        &document,
+        &path,
+        &options,
+        (lod, fill),
+        source,
+        full,
+        budgeted,
+    )
 }
 
 pub(super) fn finish_export(
@@ -192,11 +298,15 @@ pub(super) fn finish_export(
     (lod, fill): (u32, f64),
     source: Option<String>,
     full: bool,
+    (budget, profile): (
+        Option<&crate::export::profile::Budget>,
+        Option<&crate::export::profile::Profile>,
+    ),
 ) -> Result<Value, String> {
     if !path.ends_with(".glb") {
         return Err(format!("path must end in .glb ({path})"));
     }
-    let written = write_mesh(session, path, options, lod, fill)?;
+    let written = write_budgeted(session, path, options, (lod, fill), budget)?;
     let mut body = json!({
         "ok": true,
         "path": path,
@@ -215,6 +325,7 @@ pub(super) fn finish_export(
     if let Some(face_uv) = crate::export::face_uv_reply(session, options) {
         body["faceUv"] = face_uv;
     }
+    budget_reply(&mut body, &written, profile);
     state_scene_shift(session, &mut body);
     Ok(body)
 }

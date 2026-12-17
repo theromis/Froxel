@@ -113,6 +113,8 @@
 	Applying the modifiers… {0} s	Stosowanie modyfikatorów… {0} s
 	Apply…	Zastosuj…
 	Array	Szyk
+	As desktop, within 10000 triangles, 1 MB, and 1024-pixel textures	Jak desktop, do 10000 trójkątów, 1 MB i tekstur 1024 pikseli
+	As desktop, within 50000 triangles, 4 MB, and 2048-pixel textures	Jak desktop, do 50000 trójkątów, 4 MB i tekstur 2048 pikseli
 	At selection	Przy zaznaczeniu
 	Atmospheric sky	Niebo atmosferyczne
 	Auto	Auto
@@ -193,11 +195,13 @@
 	Browse models and add the current document	Przeglądaj modele i dodaj bieżący dokument
 	Brush	Pędzel
 	Brush size in cells	Rozmiar pędzla w komórkach
+	Budget	Budżet
 	Build collision	Zbuduj kolizje
 	Build terrain	Zbuduj teren
 	Building the sheet…	Budowanie arkusza…
 	Bump size in cells	Rozmiar wypukłości w komórkach
 	Bump size in cells.	Rozmiar wypukłości w komórkach.
+	Bytes	Bajty
 	CCW (right-hand rule)	CCW (reguła prawej dłoni)
 	CLIP	CLIP
 	CLIP: compare each view with the model's patch by patch and, in the patches least alike, let each view show its own colours, kept only when the views read more alike (faces, eyes, legs). Needs the CLIP ViT-B/32 weights at models/clip-vit-base-patch32.safetensors in Froxel's support folder. Rounds and patches tried per round.	CLIP: porównaj każdy widok z modelem fragment po fragmencie i we fragmentach najmniej podobnych pozwól każdemu widokowi pokazać własne kolory, zachowane tylko wtedy, gdy widoki stają się bardziej podobne (twarze, oczy, nogi). Wymaga wag CLIP ViT-B/32 w models/clip-vit-base-patch32.safetensors w folderze wsparcia Froxela. Rundy i fragmenty próbowane na rundę.
@@ -246,6 +250,7 @@
 	Chance that an edge cell loses a chip; corners are likelier.	Szansa, że komórka krawędzi straci odprysk; narożniki częściej.
 	Change the model as previewed, as one undo step	Zmień model jak w podglądzie, jako jeden krok cofania
 	Check current	Sprawdź bieżący
+	Check each export against a triangle, file size, and texture limit	Sprawdzaj każdy eksport z limitem trójkątów, rozmiaru pliku i tekstury
 	Check every object for empty, hidden or disconnected geometry. Select a finding to pick its voxels.	Sprawdź każdy obiekt pod kątem pustej, ukrytej lub rozłączonej geometrii. Wybierz wynik, aby zaznaczyć jego woksele.
 	Check scene	Sprawdź scenę
 	Checking…	Sprawdzanie…
@@ -352,6 +357,7 @@
 	Cushion radius range in cells.	Zakres promienia poduszek w komórkach.
 	Cushion thickness: on tops with Caps (1 to 3), at a cushion's middle with Cushions (1 to 4).	Grubość poduszki: na wierzchach przy Czapach (1 do 3), w środku poduszki przy Poduszkach (1 do 4).
 	Cushions	Poduszki
+	Custom	Własny
 	Customize parameters	Dostosuj parametry
 	Customize {0}	Dostosuj {0}
 	Cut	Wytnij
@@ -469,6 +475,7 @@
 	Export animation…	Eksportuj animację…
 	Export mesh…	Eksportuj siatkę…
 	Export models…	Eksportuj modele…
+	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opcje eksportu i budżet dla rodzaju gry: desktop, mobile, web lub zapisany plik profilu
 	Export sprite animation	Eksportuj animację sprite'a
 	Export sprite sheet	Eksportuj arkusz sprite'ów
 	Export variants…	Eksportuj warianty…
@@ -751,6 +758,7 @@
 	Linked instance	Połączona instancja
 	List	Lista
 	Loading…	Wczytywanie…
+	Load…	Wczytaj…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Płaty, w które grupowane są kępy, rozdzielone głębszymi rowkami; 0 to brak.
 	Loft	Loft
 	Long-press to redo	Przytrzymaj, aby ponowić
@@ -844,6 +852,7 @@
 	Merge	Scal
 	Merge faces	Scal ściany
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Scal ściany każdego slotu i maluj każdą komórkę do tekstury atlasu kolorów na siatkę zamiast palety.
+	Merged faces in a colour atlas with baked occlusion, no budget	Scalone ściany w atlasie kolorów z wypalonym zacienieniem, bez budżetu
 	Metadata	Metadane
 	Metal	Metal
 	Metallic	Metaliczność
@@ -1157,6 +1166,7 @@
 	Reference	Odniesienie
 	Reference…	Odniesienie…
 	Refresh	Odśwież
+	Refuse an export over budget and keep the previous file	Odrzucaj eksport ponad budżet i zachowuj poprzedni plik
 	Regenerate	Wygeneruj ponownie
 	Regions	Regiony
 	Relief	Relief
@@ -1252,9 +1262,11 @@
 	Save the current document before recovering another copy.	Zapisz bieżący dokument przed odzyskaniem innej kopii.
 	Save the player's row and direction as an animated GIF, WebP, or PNG, or an MP4 video through ffmpeg	Zapisz wiersz i kierunek odtwarzacza jako animowany GIF, WebP lub PNG albo wideo MP4 przez ffmpeg
 	Save the sheet with the selected metadata format	Zapisz arkusz w wybranym formacie metadanych
+	Save these export options and budget as a profile .json file, for export_mesh profile	Zapisz te opcje eksportu i budżet jako plik profilu .json, dla profile w export_mesh
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Zapisz ten obrót jako Spoczynek kości, aby część zachowała kąt w pliku i eksporcie glTF (MCP set_bone restFromPose)
 	Save to My models	Zapisz do Moich modeli
 	Saved {0}.	Zapisano {0}.
+	Save…	Zapisz…
 	Scale	Skala
 	Scale across the axis at the origin.	Skala w poprzek osi w początku.
 	Scale at the end of the length.	Skala na końcu długości.
@@ -1295,6 +1307,7 @@
 	Set	Ustaw
 	Set Bevel in the Export section to preview it here, in the edit view.	Ustaw Fazowanie w sekcji Eksport, aby podejrzeć je tutaj, w widoku edycji.
 	Set the directions, camera, frame, and rows a kind of game uses	Ustaw kierunki, kamerę, klatkę i wiersze, których używa dany rodzaj gry
+	Set the export options and budget from a profile .json file	Ustaw opcje eksportu i budżet z pliku profilu .json
 	Shade	Odcień
 	Shade cavities on object	Cieniuj wnęki na obiekcie
 	Shade cavities on selection	Cieniuj wnęki na zaznaczeniu
@@ -1422,6 +1435,7 @@
 	Strength	Siła
 	Strength of the baked ambient light.	Siła wypiekanego światła otoczenia.
 	Strength of the baked sun.	Siła wypiekanego słońca.
+	Strict	Ściśle
 	Stripes	Pasy
 	Stripes around the tube	Pasy wokół rury
 	Stroke	Pociągnięcie
@@ -1481,12 +1495,15 @@
 	The gameplay camera: orthographic, yaw -135, pitch 32, unless Camera presets… or the user's camera_presets.json redefines game; turned by Placement turn (MCP set_view and preview preset game)	Kamera rozgrywki: ortograficzna, odchylenie -135, pochylenie 32, chyba że Presety kamer… lub camera_presets.json użytkownika redefiniują game; obrócona o Obrót umieszczenia (MCP set_view i preview preset game)
 	The image's rectangle in pixels: x y width height. Empty is the whole image.	Prostokąt obrazu w pikselach: x y width height. Puste to cały obraz.
 	The largest frame fills its frame less the padding; off, a fixed pixels per voxel	Największa klatka wypełnia swoją ramkę minus margines; wył. to stała liczba pikseli na woksel
+	The largest texture side in pixels; 0 is no limit	Największy bok tekstury w pikselach; 0 to brak limitu
+	The largest the glb file may be; 0 is no limit	Największy rozmiar pliku glb; 0 to brak limitu
 	The leaves' slot	Slot liści
 	The length of a tooth along a step, in cells.	Długość zęba wzdłuż stopnia, w komórkach.
 	The map's range spans the box along the view.	Zakres mapy obejmuje pudełko wzdłuż widoku.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Nazwa znacznika, np. ledge_top_4m; znacznik o tej samej nazwie jest zastępowany. Węzeł glTF ją przejmuje.
 	The most the surface moves, in cells	Największe przesunięcie powierzchni, w komórkach
 	The most the surface moves, in cells.	Największe przesunięcie powierzchni, w komórkach.
+	The most triangles the glb may have; 0 is no limit	Najwięcej trójkątów w glb; 0 to brak limitu
 	The needles' slot	Slot igieł
 	The outline's plane; it is extruded along the other axis	Płaszczyzna konturu; jest wyciągany wzdłuż drugiej osi
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Obraz do położenia na powierzchni: oko, usta, znaczenie. Piksele tła zostawiają powierzchnię nietkniętą.
@@ -1568,6 +1585,7 @@
 	Transparent	Przezroczysty
 	Transparent pixels if the crop has any, else the commonest colour of the image border.	Przezroczyste piksele, jeśli kadr je ma, w przeciwnym razie najczęstszy kolor brzegu obrazu.
 	Tree	Drzewo
+	Triangles	Trójkąty
 	Trim	Przytnij
 	Trim object	Przytnij obiekt
 	Trim selection	Przytnij zaznaczenie
