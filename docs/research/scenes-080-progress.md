@@ -386,11 +386,26 @@ options), docs, the skill, and four strings in all 22 catalogs. Tests:
 `copies_stand_on_a_surface_and_avoid_its_slots` and
 `the_brush_and_mcp_stand_copies_on_a_surface` in `tests/scatter.rs`.
 
+## Levels of detail (2026-12-17)
+
+`export_mesh` and `export_models` take `lod` (2, 4, or 8) and `lodFill`
+(`src/export/lod.rs`): the document is copied through its own `.vox` bytes,
+each object's world cells are put on the coarse grid (a block filled when at
+least `lodFill` of its cells are, in the most common slot of its exposed
+cells), exported with the same options, and the glb's roots go under one
+node scaled by the factor. The reply compares the level with the full
+model: cells and the silhouette overlap from the top, front, and side. The
+Export section gains LOD and LOD fill; File > Export Mesh and Export models
+use them. The fill default, 0.125, was measured over the library against
+0, 0.25, and 0.5 ([levels-of-detail.md](../levels-of-detail.md)). Not with
+rigs, strands, skin, bake, bevel, or gameView. Tests: `tests/lod.rs` (3,
+plus the ignored `lod_table`).
+
 ## Remaining work and next steps
 
 1. Window: check the Objects tree drag, the Scatter copies brush, and the
    Terrain section by hand.
-2. Scene performance: tracer profiling and levels of detail compared by
-   silhouette, triangles, and memory.
+2. Scene performance: tracer profiling; levels of detail for strands,
+   skin, and rigged models.
 3. Library: more buildings and props and documentation preview images.
 4. Check the Linked instance and Hierarchy sections by hand in the window.

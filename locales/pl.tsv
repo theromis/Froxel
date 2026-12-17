@@ -536,6 +536,7 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Z widoków: każda komórka bierze piksel widoku, którego powierzchnia jest najbliżej, skwantyzowany do palety. Wył. wypełnia aktywnym slotem.
 	From views	Z widoków
 	Front	Przód
+	Full	Pełny
 	Game	Gra
 	Game view	Widok gry
 	Gap	Odstęp
@@ -689,6 +690,8 @@
 	Kinds	Rodzaje
 	Knobbly outline, as a fraction of the radius.	Guzowaty kontur, jako ułamek promienia.
 	Knots	Sęki
+	LOD	LOD
+	LOD fill	Wypełnienie LOD
 	Language	Język
 	Largest only	Tylko największy
 	Last	Ostatni
@@ -711,6 +714,7 @@
 	Left (side)	Lewo (bok)
 	Length	Długość
 	Lens aperture; 0 keeps everything in focus.	Przysłona obiektywu; 0 zachowuje ostrość wszędzie.
+	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Poziom szczegółów dla Export mesh i Export models: model na siatce 2, 4 lub 8 razy rzadszej, przeskalowany z powrotem; pasek stanu podaje, jak dobrze zgadza się jego obrys.
 	Library	Biblioteka
 	Light	Światło
 	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Oświetl Zapisz podgląd i arkusze stykowe tak jak gra: słońce, płaskie otoczenie, ekspozycja, tło i gradacja LUT, bez cieni. old_pond to ustawienie ciepłego światła na zewnątrz; viewport to światło edytora (MCP preview lighting)
@@ -1462,6 +1466,7 @@
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Kształt wpisany w pudełko zaznaczenia. Aktywny obiekt zachowuje komórki wewnątrz niego, tak jak są, i traci resztę.
 	The shape's long axis	Długa oś kształtu
 	The share of a cube's cells that makes it solid.	Udział komórek sześcianu, który czyni go pełnym.
+	The share of each coarse block's cells that fills it: 0 keeps thin parts but swells the outline, higher keeps the outline tighter.	Część komórek każdego zgrubnego bloku, która go wypełnia: 0 zachowuje cienkie części, ale pogrubia obrys, wyżej trzyma obrys ciaśniej.
 	The share of teeth flipped from the alternating pattern.	Udział zębów odwróconych względem naprzemiennego wzoru.
 	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Strona, z której patrzy obraz, dla modelu zwróconego ku −Y: Góra patrzy w dół z dołem obrazu ku −Y; Lewo (bok) patrzy z +X z przodem modelu po lewej stronie obrazu.
 	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Strona, z której patrzy widok, dla modelu zwróconego ku −Y: Lewo (bok) patrzy z +X z przodem modelu po lewej stronie obrazu.

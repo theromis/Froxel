@@ -536,6 +536,7 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Από τις όψεις: κάθε κελί παίρνει το pixel της όψης της οποίας η επιφάνεια είναι πλησιέστερη, κβαντισμένο στην παλέτα. Ανενεργό γεμίζει με την ενεργή θέση.
 	From views	Από όψεις
 	Front	Μπροστά
+	Full	Πλήρες
 	Game	Παιχνίδι
 	Game view	Όψη Game
 	Gap	Διάκενο
@@ -689,6 +690,8 @@
 	Kinds	Είδη
 	Knobbly outline, as a fraction of the radius.	Ροζιασμένο περίγραμμα, ως κλάσμα της ακτίνας.
 	Knots	Ρόζοι
+	LOD	LOD
+	LOD fill	Πλήρωση LOD
 	Language	Γλώσσα
 	Largest only	Μόνο το μεγαλύτερο
 	Last	Τελευταίο
@@ -711,6 +714,7 @@
 	Left (side)	Αριστερά (πλάι)
 	Length	Μήκος
 	Lens aperture; 0 keeps everything in focus.	Διάφραγμα φακού· 0 κρατά τα πάντα εστιασμένα.
+	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Επίπεδο λεπτομέρειας για Export mesh και Export models: το μοντέλο σε πλέγμα 2, 4 ή 8 φορές πιο αδρό, κλιμακωμένο πίσω στο μέγεθός του· η γραμμή κατάστασης δείχνει πόσο ταιριάζει το περίγραμμα.
 	Library	Βιβλιοθήκη
 	Light	Φως
 	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Φωτίζει την Αποθήκευση προεπισκόπησης και τα φύλλα επαφής όπως ένα παιχνίδι: ήλιος, ομοιόμορφο φως περιβάλλοντος, έκθεση, φόντο και χρωματική διόρθωση LUT, χωρίς σκιές. Το old_pond είναι προρύθμιση θερμού εξωτερικού φωτισμού· το viewport είναι το φως του επεξεργαστή (MCP preview lighting)
@@ -1462,6 +1466,7 @@
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Το σχήμα εγγεγραμμένο στο κουτί της επιλογής. Το ενεργό αντικείμενο κρατά τα κελιά του μέσα σε αυτό, όπως είναι, και χάνει τα υπόλοιπα.
 	The shape's long axis	Ο μακρύς άξονας του σχήματος
 	The share of a cube's cells that makes it solid.	Το μερίδιο των κελιών ενός κύβου που τον κάνει συμπαγή.
+	The share of each coarse block's cells that fills it: 0 keeps thin parts but swells the outline, higher keeps the outline tighter.	Το μερίδιο των κελιών κάθε αδρού μπλοκ που το γεμίζει: το 0 κρατά τα λεπτά μέρη αλλά φουσκώνει το περίγραμμα, υψηλότερο το κρατά πιο σφιχτό.
 	The share of teeth flipped from the alternating pattern.	Το μερίδιο των δοντιών που αναστρέφονται από το εναλλασσόμενο μοτίβο.
 	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	Η πλευρά από την οποία κοιτά η εικόνα, για μοντέλο που κοιτά προς −Y: το Πάνω κοιτά προς τα κάτω με το κάτω μέρος της εικόνας προς −Y· το Αριστερά (πλάι) κοιτά από +X με το μπροστινό του μοντέλου στα αριστερά της εικόνας.
 	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	Η πλευρά από την οποία κοιτά η όψη, για μοντέλο που κοιτά προς −Y: το Αριστερά (πλάι) κοιτά από +X με το μπροστινό του μοντέλου στα αριστερά της εικόνας.

@@ -841,12 +841,21 @@ impl Session {
         };
         let path = ensure_glb(path);
         match crate::export::export_glb(self, &path) {
-            Ok(quads) => {
+            Ok((quads, level)) => {
                 let file = path
                     .file_name()
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| path.display().to_string());
-                self.status = format!("Exported {quads} quads to {file}.");
+                self.status = match level {
+                    None => format!("Exported {quads} quads to {file}."),
+                    Some(level) => format!(
+                        "Exported {quads} quads to {file} at 1/{} detail (silhouette {} top, {} front, {} side).",
+                        self.export_lod,
+                        level["silhouette"]["top"],
+                        level["silhouette"]["front"],
+                        level["silhouette"]["side"]
+                    ),
+                };
             }
             Err(err) => self.status = err,
         }
@@ -875,6 +884,10 @@ impl Session {
         }
         if options.color_atlas {
             parts.push("colour atlas");
+        }
+        let lod = format!("1/{} detail", self.export_lod);
+        if self.export_lod > 1 {
+            parts.push(&lod);
         }
         format!("Export Mesh — glTF binary (.glb): {}", parts.join(", "))
     }
@@ -1286,7 +1299,11 @@ impl Session {
         let Some(folder) = dialog::pick_folder("Export the models to") else {
             return;
         };
-        let options = crate::remote::mesh_params(&self.export);
+        let mut options = crate::remote::mesh_params(&self.export);
+        if self.export_lod > 1 {
+            options["lod"] = self.export_lod.into();
+            options["lodFill"] = self.export_lod_fill.into();
+        }
         let mut written = 0;
         let mut errors = Vec::new();
         for chunk in sources.chunks(16) {

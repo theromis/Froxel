@@ -17,6 +17,7 @@ use crate::state::{Cell, Session};
 
 pub mod bake;
 pub mod face_uv;
+pub mod lod;
 pub mod occlusion;
 mod polys;
 mod quads;
@@ -1238,10 +1239,18 @@ fn pad(buf: &mut Vec<u8>, fill: u8) {
     }
 }
 
-/// The menu export, with the options from the Export panel. A new session
-/// writes a palette texture, greedy-merged.
-pub fn export_glb(session: &Session, path: &Path) -> Result<u32, String> {
-    export_with(session, path, &session.export)
+/// The menu export, with the options from the Export panel, its level of
+/// detail included. A new session writes a palette texture, greedy-merged.
+/// Returns the quads and, for a coarser level, its comparison with the
+/// full model.
+pub fn export_glb(session: &Session, path: &Path) -> Result<(u32, Option<Value>), String> {
+    lod::export_level(
+        session,
+        path,
+        &session.export,
+        session.export_lod,
+        session.export_lod_fill,
+    )
 }
 
 /// Nodes, meshes, skins and animations in a `.glb`, plus warnings for an empty

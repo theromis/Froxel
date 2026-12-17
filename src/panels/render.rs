@@ -147,6 +147,35 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
                 });
         });
     });
+    ui.horizontal_wrapped(|ui| {
+        let prop = crate::ops::prop_ui("export_mesh", "lod");
+        ui.add_sized(
+            [64.0, 16.0],
+            egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
+        )
+        .on_hover_text(prop.tooltip());
+        for (factor, label) in [(1, tr!("Full")), (2, "1/2"), (4, "1/4"), (8, "1/8")] {
+            ui.selectable_value(&mut session.export_lod, factor, label)
+                .on_hover_text(prop.tooltip());
+        }
+    });
+    if session.export_lod > 1 {
+        ui.horizontal_wrapped(|ui| {
+            let prop = crate::ops::prop_ui("export_mesh", "lodFill");
+            ui.add_sized(
+                [64.0, 16.0],
+                egui::Label::new(RichText::new(prop.shown_label()).small().color(DIM)),
+            )
+            .on_hover_text(prop.tooltip());
+            ui.add(
+                egui::DragValue::new(&mut session.export_lod_fill)
+                    .range(0.0..=1.0)
+                    .speed(0.005)
+                    .max_decimals(3),
+            )
+            .on_hover_text(prop.tooltip());
+        });
+    }
     bake_light(ui, session);
     // Wraps so the four buttons never widen the Inspector past its panel.
     ui.horizontal_wrapped(|ui| {

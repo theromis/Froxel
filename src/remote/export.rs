@@ -7,7 +7,9 @@ pub(super) fn export_mesh(session: &Session, params: &Value) -> Result<Value, St
     let path = req_str(params, "path")?;
     let full = full_reply(params)?;
     let options = mesh_options(params)?;
-    let written = write_mesh(session, &path, &options)?;
+    let lod = lod_option(params)?;
+    let fill = lod_fill_option(params)?;
+    let written = write_mesh(session, &path, &options, lod, fill)?;
     Ok(json!({
         "path": path,
         "quads": written["quads"],
@@ -24,6 +26,10 @@ pub(super) fn export_mesh(session: &Session, params: &Value) -> Result<Value, St
     .map(|mut reply: Value| {
         if let Some(bake) = &options.bake {
             reply["bake"] = bake.json();
+        }
+        if !written["lod"].is_null() {
+            reply["lod"] = written["lod"].clone();
+            reply["bytes"] = written["bytes"].clone();
         }
         if let Some(face_uv) = crate::export::face_uv_reply(session, &options) {
             reply["faceUv"] = face_uv;
@@ -153,9 +159,13 @@ pub(super) fn export_model(session: &Session, model: &Value, full: bool) -> Resu
     };
     let mut keys = vec!["path", "source"];
     keys.extend(MESH_OPTION_KEYS);
+    keys.push("lod");
+    keys.push("lodFill");
     crate::ops::check_item_keys("the model", map, &keys)?;
     let path = req_str(model, "path")?;
     let options = mesh_options(model)?;
+    let lod = lod_option(model)?;
+    let fill = lod_fill_option(model)?;
     let source = opt_str(model, "source")?;
     let (document, source) = match source {
         Some(source) => {
@@ -169,23 +179,24 @@ pub(super) fn export_model(session: &Session, model: &Value, full: bool) -> Resu
         None => {
             // The open document. Cloning the session would copy the undo stacks,
             // so the export reads it in place. open_vox above uses its own session.
-            return finish_export(session, &path, &options, None, full);
+            return finish_export(session, &path, &options, (lod, fill), None, full);
         }
     };
-    finish_export(&document, &path, &options, source, full)
+    finish_export(&document, &path, &options, (lod, fill), source, full)
 }
 
 pub(super) fn finish_export(
     session: &Session,
     path: &str,
     options: &crate::export::MeshExport,
+    (lod, fill): (u32, f64),
     source: Option<String>,
     full: bool,
 ) -> Result<Value, String> {
     if !path.ends_with(".glb") {
         return Err(format!("path must end in .glb ({path})"));
     }
-    let written = write_mesh(session, path, options)?;
+    let written = write_mesh(session, path, options, lod, fill)?;
     let mut body = json!({
         "ok": true,
         "path": path,
@@ -195,6 +206,9 @@ pub(super) fn finish_export(
         "structure": written["structure"],
         "markers": reply_markers(session, full),
     });
+    if !written["lod"].is_null() {
+        body["lod"] = written["lod"].clone();
+    }
     if let Some(source) = source {
         body["source"] = json!(source);
     }
@@ -209,16 +223,37 @@ pub(super) fn write_mesh(
     session: &Session,
     path: &str,
     options: &crate::export::MeshExport,
+    lod: u32,
+    fill: f64,
 ) -> Result<Value, String> {
     let file = Path::new(path);
     crate::state::create_parent(file)?;
-    let quads = crate::export::export_with(session, file, options)?;
+    let (quads, level) = crate::export::lod::export_level(session, file, options, lod, fill)?;
     let bytes = std::fs::read(file).map_err(|err| format!("Could not read {path}: {err}"))?;
     let structure = crate::export::gltf_structure(&bytes)?;
     let triangles = crate::export::glb_triangles(&bytes)?;
     Ok(
-        json!({"quads": quads, "triangles": triangles, "bytes": bytes.len(), "structure": structure}),
+        json!({"quads": quads, "triangles": triangles, "bytes": bytes.len(),
+              "structure": structure, "lod": level}),
     )
+}
+
+/// `lodFill` of an export: the share of a block's cells that fills its
+/// coarse cell.
+pub(crate) fn lod_fill_option(params: &Value) -> Result<f64, String> {
+    Ok(opt_f64(params, "lodFill")?.unwrap_or(crate::export::lod::DEFAULT_FILL))
+}
+
+/// `lod` of an export: the coarsening factor, 1 (the default), 2, 4, or 8.
+pub(crate) fn lod_option(params: &Value) -> Result<u32, String> {
+    match params.get("lod") {
+        None | Some(Value::Null) => Ok(1),
+        Some(value) => value
+            .as_u64()
+            .map(|v| v as u32)
+            .filter(|v| crate::export::lod::FACTORS.contains(v))
+            .ok_or_else(|| "lod must be 1, 2, 4, or 8".to_string()),
+    }
 }
 
 /// The export fields of [`mesh_options`] for `options`, so the editor's

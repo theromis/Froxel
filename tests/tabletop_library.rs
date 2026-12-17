@@ -273,8 +273,8 @@ fn usdz_extents_follow_the_edited_voxels_after_a_grab() {
             .split(|c: char| !(c.is_ascii_digit() || matches!(c, '.' | '-' | 'e')))
             .filter_map(|s| s.parse().ok())
             .collect();
-        for v in nums.chunks_exact(3) {
-            let point = Vec3::from_slice(v);
+        for v in nums.as_chunks::<3>().0 {
+            let point = Vec3::from_array(*v);
             lo = lo.min(point);
             hi = hi.max(point);
         }

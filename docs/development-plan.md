@@ -161,6 +161,10 @@ rules. Commit verified steps on main. Push and release only on request.
     rock, and roads, deterministic from a seed, replacing its box as one
     undo step. Tests: `tests/terrain.rs` (6). Open: performance
     measurements and levels of detail.
+  - Levels of detail for engine export (2026-12-17,
+    [levels-of-detail.md](levels-of-detail.md)): `export_mesh` `lod` and
+    `lodFill`, compared by silhouette, triangles, and bytes over the
+    library.
   - Scatter and the object brush stand copies on a terrain (2026-12-17):
     `scatter_instances` `surface` and `avoidSlots`, the panel's On and
     Avoid ([scenes.md](scenes.md#scattering)).

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Levels of detail for engine export: `export_mesh` and `export_models` `lod` (2, 4, or 8; the Export section's LOD) write the model on a coarser grid, scaled back to size, keeping each surface's colour; `lodFill` sets how full a block must be (0 keeps thin parts). The reply compares each level's silhouette with the full model's. Measured over the library: 1/2 keeps 0.88 of the outline for 29% of the triangles, 1/4 0.74 for 8% ([docs/levels-of-detail.md](docs/levels-of-detail.md)).
+
 - Scattered and brushed copies can stand on a terrain: `scatter_instances` `surface` (the Scatter copies section's On) drops each copy onto the top of another object's column, and `avoidSlots` (Avoid) keeps copies off chosen slots such as water or a road. The object brush paints onto the first column the pointer reaches ([docs/scenes.md](docs/scenes.md#scattering)).
 
 - Froxel Tabletop, a native visionOS prototype, uses the shared Rust editor for spatial voxel editing, hand gestures, undo and VOX files. The simulator build includes the shared model library, two-hand placement, a palm palette, brush size, mirroring and static USDZ export. Physical headset testing is pending.

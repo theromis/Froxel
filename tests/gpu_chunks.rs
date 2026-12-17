@@ -467,8 +467,8 @@ fn viewport_instances_on_device() {
     device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
     let pixels = buffer.slice(..).get_mapped_range().unwrap();
     let mut columns = [0; 3];
-    for (i, pixel) in pixels.chunks_exact(4).enumerate() {
-        if pixel != &pixels[..4] {
+    for (i, pixel) in pixels.as_chunks::<4>().0.iter().enumerate() {
+        if pixel[..] != pixels[..4] {
             columns[(i % 256) * 3 / 256] += 1;
         }
     }

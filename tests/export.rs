@@ -17,7 +17,7 @@ fn translated_voxel_shifts_the_vertex_and_the_glb_starts_with_magic() {
     assert!(positions.iter().all(|p| p[0] == 2.0 || p[0] == 3.0));
     assert!(positions.iter().any(|p| p[0] == 2.0));
     let path = std::env::temp_dir().join("froxel-export.glb");
-    let quads = export_glb(&session, &path).unwrap();
+    let (quads, _) = export_glb(&session, &path).unwrap();
     assert_eq!(quads, 6);
     let bytes = std::fs::read(&path).unwrap();
     assert_eq!(&bytes[..4], b"glTF");

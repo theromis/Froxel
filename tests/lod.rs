@@ -1,0 +1,202 @@
+//! Levels of detail (`export/lod.rs`, MCP `export_mesh` `lod`): the coarse
+//! grid keeps thin parts and the outer colour, stands where the full model
+//! stands, and the reply compares the levels.
+
+use std::collections::{HashMap, HashSet};
+
+use serde_json::json;
+
+use super::{downsample, silhouette};
+use crate::state::{Cell, Session};
+
+/// A 16-cell cube of slot 1 with a one-cell trunk of slot 2 under it and a
+/// slot 3 inside that never shows.
+fn tree() -> HashMap<Cell, u8> {
+    let mut cells = HashMap::new();
+    for x in 0..16 {
+        for y in 0..16 {
+            for z in 8..24 {
+                let inside = (2..14).contains(&x) && (2..14).contains(&y) && (10..22).contains(&z);
+                cells.insert((x, y, z), if inside { 3 } else { 1 });
+            }
+        }
+    }
+    for z in 0..8 {
+        cells.insert((7, 7, z), 2);
+    }
+    cells
+}
+
+#[test]
+fn a_coarse_grid_keeps_thin_parts_and_the_outer_colour() {
+    let cells = tree();
+    let coarse = downsample(&cells, (0, 0, 0), 4, 0.0);
+    // The trunk survives as a column of blocks.
+    for z in 0..2 {
+        assert_eq!(coarse.get(&(1, 1, z)), Some(&2), "trunk block at {z}");
+    }
+    // The crown is 4 blocks a side. A block on its surface takes the
+    // outside's colour though it holds as many inside cells (x 0..4: two
+    // outer layers, two inner).
+    assert_eq!(coarse.get(&(0, 1, 4)), Some(&1));
+    assert_eq!(coarse.len(), 2 + 4 * 4 * 4);
+    // An offset moves the grid: a translation not a multiple of the factor.
+    let shifted = downsample(&cells, (2, 0, 0), 4, 0.0);
+    assert!(shifted.keys().any(|c| c.0 == 4));
+    // The default fill drops the trunk (4 cells of a 64-cell block, under
+    // an eighth) and keeps the crown.
+    let tight = downsample(&cells, (0, 0, 0), 4, super::DEFAULT_FILL);
+    assert_eq!(tight.len(), 4 * 4 * 4);
+}
+
+#[test]
+fn silhouettes_compare_the_outlines() {
+    let full: HashSet<Cell> = tree().into_keys().collect();
+    let coarse: HashSet<Cell> = downsample(&tree(), (0, 0, 0), 4, 0.0).into_keys().collect();
+    let [top, front, side] = silhouette(&full, &coarse, 4);
+    // From the top the crown hides the trunk: the same square.
+    assert_eq!(top, 1.0);
+    // From the front the trunk is a 4-wide column instead of 1: 24 extra
+    // cells over 256 + 32.
+    assert!(
+        (front - (256.0 + 8.0) / (256.0 + 32.0)).abs() < 1e-9,
+        "{front}"
+    );
+    assert_eq!(front, side);
+    assert_eq!(silhouette(&full, &full, 1), [1.0; 3]);
+}
+
+fn doc() -> Session {
+    let mut doc = Session::new();
+    doc.objects[0].name = "Tree".into();
+    doc.objects[0].cells = tree().into();
+    doc.objects[0].translation = (6, -3, 2);
+    doc
+}
+
+#[test]
+fn export_mesh_writes_levels_that_stand_where_the_model_stands() {
+    let mut doc = doc();
+    let dir = tempfile::tempdir().unwrap();
+    let mut levels = Vec::new();
+    for lod in [1, 2, 4, 8] {
+        let path = dir.path().join(format!("tree_lod{lod}.glb"));
+        let reply = crate::remote::apply(
+            &mut doc,
+            "mesh.export",
+            &json!({"path": path.to_str().unwrap(), "lod": lod, "lodFill": 0}),
+        )
+        .unwrap();
+        let bytes = std::fs::read(&path).unwrap();
+        let root = crate::export::gltf_json(&bytes).unwrap();
+        if lod == 1 {
+            assert!(reply["lod"].is_null(), "{reply}");
+        } else {
+            assert_eq!(reply["lod"]["factor"], json!(lod), "{reply}");
+            // One scaled root holds the model.
+            let scene = &root["scenes"][0]["nodes"];
+            let top = &root["nodes"][scene[0].as_u64().unwrap() as usize];
+            assert_eq!(top["scale"], json!([lod as f64, lod as f64, lod as f64]));
+        }
+        // The level's bounds, scaled back, stay within a block of the full
+        // model's.
+        let mut lo = [f64::MAX; 3];
+        let mut hi = [f64::MIN; 3];
+        for mesh in root["meshes"].as_array().unwrap() {
+            for primitive in mesh["primitives"].as_array().unwrap() {
+                let at = primitive["attributes"]["POSITION"].as_u64().unwrap() as usize;
+                let accessor = &root["accessors"][at];
+                for i in 0..3 {
+                    lo[i] = lo[i].min(accessor["min"][i].as_f64().unwrap() * f64::from(lod));
+                    hi[i] = hi[i].max(accessor["max"][i].as_f64().unwrap() * f64::from(lod));
+                }
+            }
+        }
+        levels.push((reply["triangles"].as_u64().unwrap(), bytes.len(), lo, hi));
+    }
+    let (full_lo, full_hi) = (levels[0].2, levels[0].3);
+    for (level, &(_, _, lo, hi)) in [1, 2, 4, 8].iter().zip(&levels) {
+        for i in 0..3 {
+            let slack = f64::from(*level);
+            assert!(
+                (lo[i] - full_lo[i]).abs() <= slack,
+                "lod {level} min {lo:?} {full_lo:?}"
+            );
+            assert!(
+                (hi[i] - full_hi[i]).abs() <= slack,
+                "lod {level} max {hi:?} {full_hi:?}"
+            );
+        }
+    }
+    // Fewer triangles and bytes at every level.
+    for pair in levels.windows(2) {
+        assert!(pair[1].0 < pair[0].0, "{} -> {}", pair[0].0, pair[1].0);
+        assert!(pair[1].1 < pair[0].1);
+    }
+    for bad in [
+        json!({"lod": 3}),
+        json!({"lod": 0}),
+        json!({"lod": "2"}),
+        json!({"lod": 2, "lodFill": 1.5}),
+    ] {
+        let path = dir.path().join("bad.glb");
+        let mut params = bad.clone();
+        params["path"] = json!(path.to_str().unwrap());
+        assert!(
+            crate::remote::apply(&mut doc, "mesh.export", &params).is_err(),
+            "{bad}"
+        );
+    }
+}
+
+/// The level table of docs/levels-of-detail.md: every bundled library model
+/// exported merged at each level. `cargo test --bin froxel -- --ignored
+/// lod_table --nocapture`.
+#[test]
+#[ignore]
+fn lod_table() {
+    let dir = tempfile::tempdir().unwrap();
+    let fill: f64 = std::env::var("FROXEL_LOD_FILL")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(super::DEFAULT_FILL);
+    println!("| Model | Level | Cells | Triangles | glb bytes | Top | Front | Side |");
+    for asset in crate::state::library::BUNDLED.iter() {
+        let bytes = asset.bytes().unwrap();
+        let mut doc = Session::new();
+        doc.import_bytes(&bytes).unwrap();
+        for lod in [1, 2, 4, 8] {
+            let path = dir.path().join(format!("{lod}.glb"));
+            let reply = crate::remote::apply(
+                &mut doc,
+                "mesh.export",
+                &json!({"path": path.to_str().unwrap(), "merge": true, "lod": lod,
+                    "lodFill": fill}),
+            );
+            let Ok(reply) = reply else {
+                println!("| {} | 1/{lod} | {} |", asset.name, reply.unwrap_err());
+                break;
+            };
+            let size = std::fs::metadata(&path).unwrap().len();
+            let level = &reply["lod"];
+            let cells = if lod == 1 {
+                doc.objects.iter().map(|o| o.cells.len()).sum::<usize>()
+            } else {
+                level["cells"].as_u64().unwrap() as usize
+            };
+            let s = |k: &str| {
+                level["silhouette"][k]
+                    .as_f64()
+                    .map_or("1".to_string(), |v| format!("{v:.3}"))
+            };
+            println!(
+                "| {} | 1/{lod} | {cells} | {} | {size} | {} | {} | {} |",
+                asset.name,
+                reply["triangles"],
+                s("top"),
+                s("front"),
+                s("side")
+            );
+        }
+    }
+}

@@ -536,6 +536,7 @@
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Desde las vistas: cada celda toma el píxel de la vista cuya superficie está más cerca, cuantizado a la paleta. Desactivado rellena la ranura activa.
 	From views	Desde vistas
 	Front	Frente
+	Full	Completo
 	Game	Juego
 	Game view	Vista Juego
 	Gap	Separación
@@ -689,6 +690,8 @@
 	Kinds	Tipos
 	Knobbly outline, as a fraction of the radius.	Contorno nudoso, como fracción del radio.
 	Knots	Nudos
+	LOD	LOD
+	LOD fill	Relleno LOD
 	Language	Idioma
 	Largest only	Solo la mayor
 	Last	Último
@@ -711,6 +714,7 @@
 	Left (side)	Izquierda (lado)
 	Length	Longitud
 	Lens aperture; 0 keeps everything in focus.	Apertura de la lente; 0 mantiene todo enfocado.
+	Level of detail for Export mesh and Export models: the model on a grid 2, 4, or 8 times coarser, scaled back to size; the status line reports how well its outline matches.	Nivel de detalle para Export mesh y Export models: el modelo en una cuadrícula 2, 4 u 8 veces más gruesa, reescalado a su tamaño; la barra de estado indica cuánto coincide su contorno.
 	Library	Biblioteca
 	Light	Luz
 	Light Save preview and the contact sheets as a game does: a sun, a flat ambient, exposure, a background, and a LUT grade, with no shadows. old_pond is a warm outdoor preset; viewport is the editor's light (MCP preview lighting)	Ilumina Guardar vista previa y las hojas de contactos como lo hace un juego: un sol, un ambiente plano, exposición, un fondo y una gradación LUT, sin sombras. old_pond es un ajuste de luz exterior cálida; viewport es la luz del editor (MCP preview lighting)
@@ -1462,6 +1466,7 @@
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	La forma inscrita en la caja de la selección. El objeto activo conserva sus celdas dentro de ella, tal como están, y pierde el resto.
 	The shape's long axis	El eje largo de la forma
 	The share of a cube's cells that makes it solid.	La proporción de celdas de un cubo que lo hace sólido.
+	The share of each coarse block's cells that fills it: 0 keeps thin parts but swells the outline, higher keeps the outline tighter.	La fracción de celdas de cada bloque grueso que lo rellena: 0 conserva las partes finas pero hincha el contorno; más alto lo mantiene más ajustado.
 	The share of teeth flipped from the alternating pattern.	La proporción de dientes invertidos respecto al patrón alterno.
 	The side the image looks from, for a model facing −Y: Top looks down with image down toward −Y; Left (side) looks from +X with the model's front on the image's left.	El lado desde el que mira la imagen, para un modelo que mira a −Y: Arriba mira hacia abajo con la parte inferior de la imagen hacia −Y; Izquierda (lado) mira desde +X con el frente del modelo a la izquierda de la imagen.
 	The side the view looks from, for a model facing −Y: Left (side) looks from +X with the model's front on the image's left.	El lado desde el que mira la vista, para un modelo que mira a −Y: Izquierda (lado) mira desde +X con el frente del modelo a la izquierda de la imagen.

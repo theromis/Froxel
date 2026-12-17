@@ -1366,6 +1366,11 @@ pub struct Session {
     pub bevel_preview: bool,
     /// The Export section's bevel mode, kept while its Bevel is 0.
     pub bevel_mode: crate::bevel::BevelMode,
+    /// The Export section's level of detail (MCP `export_mesh` `lod`): 1,
+    /// 2, 4, or 8 times coarser.
+    pub export_lod: u32,
+    /// The share of a block's cells that fills a coarse cell (`lodFill`).
+    pub export_lod_fill: f64,
     /// Last script error for the panel. Not part of undo.
     pub script_error: String,
     /// `(object index, time)` when an auto-regenerate should run.

@@ -555,7 +555,10 @@ refused.
   shape's outer edges. Check it with `preview` and `export: {bevel: 0.2}` before
   exporting; it costs three to four times the triangles and no merge.
 - `export_mesh` writes a `.glb` (glTF 2.0, Y-up). `merge` is off unless you set
-  it; turn it on for game assets to merge coplanar faces. `exportHidden` and
+  it; turn it on for game assets to merge coplanar faces. `lod` 2, 4, or 8
+  writes a coarser level of detail for distant copies (scaled back to size;
+  the reply's `lod.silhouette` says how much of the outline it keeps, and
+  `lodFill` 0 keeps thin parts such as trunks). `exportHidden` and
   `splitObjects` default to false. `aoStrength` (0..1, off by default) bakes
   ambient occlusion into `COLOR_0` so crevices and overhang undersides come
   out darker with no run-time cost; `aoRadius` (default 3 cells) sets how far
