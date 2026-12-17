@@ -149,6 +149,40 @@ fn export_mesh_writes_levels_that_stand_where_the_model_stands() {
     }
 }
 
+#[test]
+fn strands_go_into_a_level_as_the_cells_they_cover() {
+    let mut doc = Session::new();
+    crate::remote::apply(
+        &mut doc,
+        "voxel.fill",
+        &json!({"x0": 0, "y0": 0, "z0": 0, "x1": 7, "y1": 7, "z1": 1, "palette": 1}),
+    )
+    .unwrap();
+    // A blade standing from the base to z 15, a strand with no cells of its own.
+    crate::remote::apply(
+        &mut doc,
+        "strand.add",
+        &json!({"points": [[3, 3, 2], [3, 3, 15]], "palette": 7, "curve": "polyline"}),
+    )
+    .unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("tuft.glb");
+    let reply = crate::remote::apply(
+        &mut doc,
+        "mesh.export",
+        &json!({"path": path.to_str().unwrap(), "lod": 2, "lodFill": 0}),
+    )
+    .unwrap();
+    // The base is 4 x 4 x 1 coarse cells; the blade adds its column above.
+    let cells = reply["lod"]["cells"].as_u64().unwrap();
+    assert!(cells >= 16 + 6, "{reply}");
+    // The full outline counts the blade too, so the side view matches well.
+    let side = reply["lod"]["silhouette"]["side"].as_f64().unwrap();
+    assert!(side > 0.7, "{reply}");
+    // The document keeps its strand; only the level is baked.
+    assert_eq!(doc.objects[0].strands.len(), 1);
+}
+
 /// The level table of docs/levels-of-detail.md: every bundled library model
 /// exported merged at each level. `cargo test --bin froxel -- --ignored
 /// lod_table --nocapture`.

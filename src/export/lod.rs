@@ -106,19 +106,34 @@ pub fn silhouette(full: &HashSet<Cell>, coarse: &HashSet<Cell>, factor: i32) -> 
 /// only with `export_hidden`.
 fn shown_cells(session: &Session, export_hidden: bool) -> HashSet<Cell> {
     let mut out = HashSet::new();
-    for object in &session.objects {
+    for (index, object) in session.objects.iter().enumerate() {
         if object.hidden && !export_hidden {
             continue;
         }
         let t = object.translation;
         out.extend(
-            object
-                .cells
-                .keys()
+            solid_cells(session, index)
+                .into_keys()
                 .map(|c| (c.0 + t.0, c.1 + t.1, c.2 + t.2)),
         );
     }
     out
+}
+
+/// An object's local cells with its strands and skin baked into the cells
+/// they cover, as MCP `bake_strands` does.
+fn solid_cells(session: &Session, index: usize) -> HashMap<Cell, u8> {
+    let object = &session.objects[index];
+    let mut cells: HashMap<Cell, u8> = object.cells.iter().map(|(c, s)| (*c, *s)).collect();
+    if !object.strands.is_empty() {
+        cells.extend(crate::tools::strand_cells(&object.strands, &[]));
+    }
+    if object.skin.is_some() {
+        cells.extend(crate::tools::box_cells(
+            session.skin_boxes(index).iter().copied(),
+        ));
+    }
+    cells
 }
 
 /// The refusal for a level of `session`, if any.
@@ -138,23 +153,15 @@ fn check(session: &Session, factor: u32, fill: f64, options: &MeshExport) -> Res
     if options.bake.is_some() || options.bevel.is_some() || options.game_view.is_some() {
         return Err("lod does not combine with bake, bevel, or gameView".into());
     }
-    for object in &session.objects {
-        if object.hidden && !options.export_hidden {
-            continue;
-        }
-        if !object.strands.is_empty() || object.skin.is_some() {
-            return Err(format!(
-                "lod does not take strands or skin (`{}`); export it at lod 1",
-                object.name
-            ));
-        }
-    }
     Ok(())
 }
 
 /// The document with every object's cells on the coarse grid: a copy read
 /// back from the document's own `.vox` bytes, so palette, materials, and
 /// names come along, with links and stacks dropped (their cells are kept).
+/// Strands and skin are first baked into the cells they cover
+/// ([`solid_cells`]), so a grass tuft's blades or a wall's bricks stay in the
+/// level as cells.
 fn coarse_document(session: &Session, factor: i32, fill: f64) -> Result<Session, String> {
     let bytes = session.vox_bytes()?;
     let mut coarse = Session::new();
@@ -162,14 +169,15 @@ fn coarse_document(session: &Session, factor: i32, fill: f64) -> Result<Session,
     if coarse.objects.len() != session.objects.len() {
         return Err("lod: the document's copy lost objects".into());
     }
-    for (copy, object) in coarse.objects.iter_mut().zip(&session.objects) {
+    for (index, (copy, object)) in coarse.objects.iter_mut().zip(&session.objects).enumerate() {
         let t = object.translation;
+        let cells = solid_cells(session, index);
         let at = (
             t.0.div_euclid(factor),
             t.1.div_euclid(factor),
             t.2.div_euclid(factor),
         );
-        let world = downsample(&object.cells, t, factor, fill);
+        let world = downsample(&cells, t, factor, fill);
         copy.cells = world
             .into_iter()
             .map(|(c, slot)| ((c.0 - at.0, c.1 - at.1, c.2 - at.2), slot))
@@ -179,6 +187,8 @@ fn coarse_document(session: &Session, factor: i32, fill: f64) -> Result<Session,
         copy.hidden = object.hidden;
         copy.link = None;
         copy.modifiers = None;
+        copy.strands.clear();
+        copy.skin = None;
     }
     Ok(coarse)
 }

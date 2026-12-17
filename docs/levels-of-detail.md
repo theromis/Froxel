@@ -19,31 +19,37 @@ take the same option. Code: `src/export/lod.rs`; tests: `tests/lod.rs`.
   (Y), and side (X), the area both outlines cover over the area either
   covers, with the level's cells scaled back up. 1 is the same outline.
   `triangles` and `bytes` are the file's.
-- **Limits.** Not with bones (a rigged model), strands or skin, `bake`,
-  `bevel`, or `gameView`; export those at full detail. Links and modifier
-  stacks are exported as their cells.
+- **Strands and skin** are baked into the cells they cover first, as MCP
+  `bake_strands` would (the document keeps them), and the full outline the
+  level is compared with counts them too. Thin blades thin out fast: a
+  model that is only strands and a small base can vanish at 1/8, and the
+  export then fails with nothing to export.
+- **Limits.** Not with bones (a rigged model), `bake`, `bevel`, or
+  `gameView`; export those at full detail. Links and modifier stacks are
+  exported as their cells.
 
 ## Measurements, 2026-12-17
 
-Every bundled library model that a level takes (not the rigged Frog or the
-strand-built Sedge Tuft), exported merged with the palette texture
+Every bundled library model, exported merged with the palette texture
 (`cargo test --bin froxel -- --ignored lod_table --nocapture`;
-`FROXEL_LOD_FILL` sets the fill). Silhouette is the mean of top, front, and
-side over the eleven models; triangles and bytes are their sums.
+`FROXEL_LOD_FILL` sets the fill). The summary is over the fifteen models
+that have every level at both fills (not the rigged Frog, and not Sedge
+Tuft and Picket Fence, which vanish at 1/8): silhouette is the mean of top,
+front, and side, and triangles and bytes are their sums.
 
 | Level | lodFill | Mean silhouette | Triangles | glb bytes |
 | --- | ---: | ---: | ---: | ---: |
-| full | — | 1 | 75,230 | 4,267,024 |
-| 1/2 | 0 | 0.876 | 22,064 | 1,279,960 |
-| 1/2 | 0.125 | 0.876 | 22,064 | 1,279,960 |
-| 1/4 | 0 | 0.681 | 6,766 | 408,764 |
-| 1/4 | 0.125 | 0.736 | 5,942 | 360,336 |
-| 1/8 | 0 | 0.478 | 2,518 | 160,760 |
-| 1/8 | 0.125 | 0.599 | 1,562 | 111,992 |
+| full | — | 1 | 104,986 | 5,838,660 |
+| 1/2 | 0 | 0.871 | 32,198 | 1,798,128 |
+| 1/2 | 0.125 | 0.871 | 32,198 | 1,798,128 |
+| 1/4 | 0 | 0.688 | 10,892 | 620,376 |
+| 1/4 | 0.125 | 0.740 | 9,322 | 538,768 |
+| 1/8 | 0 | 0.500 | 4,462 | 254,676 |
+| 1/8 | 0.125 | 0.609 | 2,510 | 166,720 |
 
 The fill was chosen from these runs: 0.125 has the best mean silhouette at
-1/4 and 1/8 of 0, 0.125, 0.25, and 0.5 (0.25: 0.745 and 0.511; 0.5: 0.581
-and 0.323), and at 1/2 every fill up to 0.125 is the same (one cell of
+1/4 and 1/8 of 0, 0.125, 0.25, and 0.5 (over the first eleven models, 0.25
+gave 0.745 and 0.511 and 0.5 gave 0.581 and 0.323), and at 1/2 every fill up to 0.125 is the same (one cell of
 eight). Memory is the file size here: positions, normals, UVs, and indices
 grow with the triangles, and the palette texture is the same at every
 level.
@@ -91,7 +97,9 @@ Per model, at the default fill:
 | Pine Grove | 1/4 | 306 | 1326 | 76272 | 0.781 | 0.641 | 0.594 |
 | Pine Grove | 1/8 | 55 | 332 | 19500 | 0.733 | 0.560 | 0.497 |
 | Sedge Tuft | 1/1 | 79 | 2324 | 176144 | 1 | 1 | 1 |
-| Sedge Tuft | 1/2 | lod does not take strands or skin (`Sedge Tuft`); export it at lod 1 |
+| Sedge Tuft | 1/2 | 30 | 166 | 11492 | 0.712 | 0.519 | 0.483 |
+| Sedge Tuft | 1/4 | 4 | 12 | 2432 | 0.578 | 0.439 | 0.419 |
+| Sedge Tuft | 1/8 | Nothing to export. |
 | Fallen Tree | 1/1 | 14926 | 11714 | 650952 | 1 | 1 | 1 |
 | Fallen Tree | 1/2 | 3000 | 3598 | 203716 | 0.961 | 0.799 | 0.769 |
 | Fallen Tree | 1/4 | 596 | 1052 | 59492 | 0.961 | 0.632 | 0.612 |
@@ -100,13 +108,31 @@ Per model, at the default fill:
 | Speckled Pebble | 1/2 | 678 | 1008 | 58348 | 0.905 | 0.907 | 0.873 |
 | Speckled Pebble | 1/4 | 97 | 308 | 19888 | 0.869 | 0.750 | 0.758 |
 | Speckled Pebble | 1/8 | 17 | 88 | 6940 | 0.723 | 0.659 | 0.609 |
+| Island Hamlet | 1/1 | 73111 | 26622 | 1385708 | 1 | 1 | 1 |
+| Island Hamlet | 1/2 | 10660 | 8950 | 447388 | 1.000 | 0.913 | 0.912 |
+| Island Hamlet | 1/4 | 1606 | 3092 | 156664 | 1.000 | 0.849 | 0.847 |
+| Island Hamlet | 1/8 | 205 | 900 | 48308 | 1.000 | 0.770 | 0.803 |
+| Stone Well | 1/1 | 867 | 790 | 43152 | 1 | 1 | 1 |
+| Stone Well | 1/2 | 192 | 502 | 28860 | 0.851 | 0.691 | 0.640 |
+| Stone Well | 1/4 | 23 | 116 | 8956 | 0.852 | 0.654 | 0.530 |
+| Stone Well | 1/8 | 5 | 36 | 3988 | 0.558 | 0.430 | 0.314 |
+| Oak Barrel | 1/1 | 834 | 2344 | 142776 | 1 | 1 | 1 |
+| Oak Barrel | 1/2 | 198 | 682 | 41920 | 0.818 | 0.904 | 0.904 |
+| Oak Barrel | 1/4 | 38 | 172 | 12812 | 0.622 | 0.734 | 0.734 |
+| Oak Barrel | 1/8 | 8 | 12 | 2432 | 0.473 | 0.734 | 0.734 |
+| Picket Fence | 1/1 | 212 | 1068 | 58208 | 1 | 1 | 1 |
+| Picket Fence | 1/2 | 90 | 200 | 13980 | 0.562 | 0.565 | 0.650 |
+| Picket Fence | 1/4 | 16 | 92 | 7368 | 0.352 | 0.544 | 0.706 |
+| Picket Fence | 1/8 | Nothing to export. |
 | Fluted Column | 1/1 | 4540 | 1096 | 55536 | 1 | 1 | 1 |
 | Fluted Column | 1/2 | 672 | 240 | 13368 | 1.000 | 1.000 | 1.000 |
 | Fluted Column | 1/4 | 112 | 192 | 10932 | 0.562 | 0.886 | 0.886 |
 | Fluted Column | 1/8 | 14 | 60 | 5828 | 0.381 | 0.775 | 0.775 |
 
-Reading the table: a level of 1/2 keeps 0.88 of the outline for under a
-third of the triangles; 1/4 keeps three quarters for a twelfth; 1/8 keeps
-0.6 for a fiftieth and fits only far, small props. Flat and thin models (Lily Pad, Hollow Log from
-the side, Fluted Column from the top) lose the most, and the fill can be
-lowered for them.
+Reading the table: a level of 1/2 keeps 0.87 of the outline for under a
+third of the triangles; 1/4 keeps three quarters for a eleventh; 1/8 keeps
+0.6 for a fortieth and fits only far, small props. A whole location keeps
+its outline best (Island Hamlet: 0.77 to 0.80 at 1/8 from the side, its
+top always 1). Flat and thin models (Lily Pad, Picket Fence, Sedge Tuft,
+Hollow Log from the side, Fluted Column from the top) lose the most, and
+the fill can be lowered for them.
