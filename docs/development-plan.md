@@ -300,7 +300,7 @@ App Store app with its own record and bundle id (`com.lonje.froxel.tabletop`
 today), not as a platform of the Froxel record (`com.lonje.froxel`). It
 has its own listing, ratings, and review. Its store name is Froxel Tabletop,
 the same as its `CFBundleDisplayName`. Its version stays Froxel's
-(`tools/sync_versions.py`, `visionos/CLAUDE.md`). Still open: its price, and
+(`tools/sync_versions.py`, `visionos/CLAUDE.md`). It is free. Still open:
 whether the iPad Froxel stays available on Apple Vision Pro once the native
 app ships.
 
