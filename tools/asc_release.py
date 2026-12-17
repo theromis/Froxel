@@ -11,7 +11,7 @@ Only the standard library and the openssl command are used.
 
 It waits until App Store Connect has processed the build, then takes the
 version of --platform (IOS, MAC_OS for the Mac App Store pkg, or VISION_OS
-for Froxel Space with --bundle com.lonje.froxel.tabletop) that can
+for Froxel Space with --bundle com.lonje.froxel.space) that can
 still be edited (or creates one), sets its version string to the marketing
 version, sets What's New from --notes-file, attaches the build, and submits it
 for review. The release type set on the version (manual or after approval) is

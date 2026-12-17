@@ -22,7 +22,7 @@ import subprocess
 import sys
 import time
 
-BUNDLE = "com.lonje.froxel.tabletop"
+BUNDLE = "com.lonje.froxel.space"
 DEFAULT_APP = "target/visionos-xcode/Build/Products/Release-xrsimulator/FroxelTabletop.app"
 # Every step the self-test reports, in order; the last ends the run.
 STEPS = [

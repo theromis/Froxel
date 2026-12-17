@@ -7,7 +7,7 @@ import simd
 
 /// A scripted pass over the shell, for the simulator, where no hand can
 /// pinch: the launch argument `-froxel-selftest` (`simctl launch <device>
-/// com.lonje.froxel.tabletop -froxel-selftest`) or `FROXEL_TABLETOP_SELFTEST=1`
+/// com.lonje.froxel.space -froxel-selftest`) or `FROXEL_TABLETOP_SELFTEST=1`
 /// (`SIMCTL_CHILD_FROXEL_TABLETOP_SELFTEST=1`) opens the immersive space and
 /// drives the same model calls the controls and the spatial gesture make,
 /// so every decision is still the Rust core's. Each step is one

@@ -296,12 +296,12 @@ again. The items stay as the plan for it.
 ## Apple Vision Pro — ship Froxel on visionOS
 
 Distribution (the user, 2026-12-17): the visionOS app ships as a separate
-App Store app with its own record and bundle id (`com.lonje.froxel.tabletop`
-today), not as a platform of the Froxel record (`com.lonje.froxel`). It
+App Store app with its own record and bundle id (`com.lonje.froxel.space`,
+renamed from `com.lonje.froxel.tabletop` before any App ID existed), not as a platform of the Froxel record (`com.lonje.froxel`). It
 has its own listing, ratings, and review. Its store name is Froxel Space,
 the same as its `CFBundleDisplayName` (the user, 2026-12-17: not "VR",
-which Apple asks visionOS apps not to use; the project, `src/tabletop`, and
-the bundle id keep the tabletop name). Its version stays Froxel's
+which Apple asks visionOS apps not to use; the Xcode project and `src/tabletop`
+keep the tabletop name). Its version stays Froxel's
 (`tools/sync_versions.py`, `visionos/CLAUDE.md`). It is free. The iPad
 Froxel stays available on Apple Vision Pro beside it, as the full editor in
 a window.

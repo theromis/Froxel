@@ -187,7 +187,7 @@
 				MARKETING_VERSION = 0.7.0;
 				OTHER_LDFLAGS = "$(inherited) -lfroxel";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.tabletop;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.space;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -210,7 +210,7 @@
 				MARKETING_VERSION = 0.7.0;
 				OTHER_LDFLAGS = "$(inherited) -lfroxel";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.tabletop;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.space;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;

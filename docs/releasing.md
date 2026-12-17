@@ -309,7 +309,7 @@ store build.
 ## Froxel Space (Apple Vision Pro)
 
 Froxel Space, the Apple Vision Pro app in `visionos/`, is an App Store app of
-its own (the user, 2026-12-17): bundle id `com.lonje.froxel.tabletop`, its own
+its own (the user, 2026-12-17): bundle id `com.lonje.froxel.space`, its own
 record, listing, ratings, and review, free, with Froxel's version and build
 number (`tools/sync_versions.py`). Its store name is Froxel Space. The iPad
 Froxel stays available on Apple Vision Pro beside it. Apple asks visionOS
@@ -328,11 +328,11 @@ profile the ipa is the `store-<version>-visionos` artifact.
 | Secret | Value |
 | --- | --- |
 | `IOS_CERTIFICATE`, `IOS_CERTIFICATE_PASSWORD` | The Apple Distribution certificate the iOS app uses; it signs any app of the team |
-| `VISIONOS_PROVISIONING_PROFILE` | An App Store Connect profile (Distribution, visionOS) for `com.lonje.froxel.tabletop`, base64 |
+| `VISIONOS_PROVISIONING_PROFILE` | An App Store Connect profile (Distribution, visionOS) for `com.lonje.froxel.space`, base64 |
 
 `vision-store` uploads that ipa to App Store Connect with `altool -t
 visionos` and the `APPLE_API_KEY` secrets; with `submit-review` it also runs
-`tools/asc_release.py --platform VISION_OS --bundle com.lonje.froxel.tabletop`.
+`tools/asc_release.py --platform VISION_OS --bundle com.lonje.froxel.space`.
 It is a separate input from `upload-stores`, so Froxel's own uploads never
 wait on it:
 
@@ -343,13 +343,13 @@ gh workflow run release.yml -f vision-store=true
 Set up once (not done yet; each step needs the user's go-ahead):
 
 1. Certificates, Identifiers & Profiles: register the explicit App ID
-   `com.lonje.froxel.tabletop`. World sensing and hand tracking need only
+   `com.lonje.froxel.space`. World sensing and hand tracking need only
    the usage texts in `Info.plist`, no capability.
 2. Profiles: create an App Store Connect profile (Distribution, visionOS) for
    it with the Apple Distribution certificate, and store it base64 as
    `VISIONOS_PROVISIONING_PROFILE`.
 3. App Store Connect: New App, platform visionOS, name Froxel Space, bundle
-   id `com.lonje.froxel.tabletop`, price free. Fill in the listing from
+   id `com.lonje.froxel.space`, price free. Fill in the listing from
    `packaging/visionos/store/`, App Privacy (no data collected: room and hand
    data stay on the device, `PrivacyInfo.xcprivacy`), and screenshots.
 

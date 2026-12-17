@@ -930,7 +930,7 @@ jobs:
           rm -f "$IOS_PROFILE" "$RUNNER_TEMP/profile.plist" "$RUNNER_TEMP/entitlements.plist"
 
   # Froxel Space, the Apple Vision Pro app (visionos/): an App Store app of its own,
-  # com.lonje.froxel.tabletop, with Froxel's version. The simulator app is an artifact;
+  # com.lonje.froxel.space, with Froxel's version. The simulator app is an artifact;
   # the device app is signed with the iOS distribution certificate and
   # VISIONOS_PROVISIONING_PROFILE, and is a store artifact only. It is not part of the
   # GitHub Release.
@@ -979,9 +979,9 @@ jobs:
           plutil -extract Entitlements xml1 -o "$RUNNER_TEMP/space-entitlements.plist" "$RUNNER_TEMP/space-profile.plist"
           app_id=$(plutil -extract Entitlements.application-identifier raw "$RUNNER_TEMP/space-profile.plist")
           case "$app_id" in
-            *.com.lonje.froxel.tabletop) ;;
+            *.com.lonje.froxel.space) ;;
             *)
-              echo "::error::VISIONOS_PROVISIONING_PROFILE is for $app_id, not com.lonje.froxel.tabletop"
+              echo "::error::VISIONOS_PROVISIONING_PROFILE is for $app_id, not com.lonje.froxel.space"
               exit 1
               ;;
           esac
@@ -1353,7 +1353,7 @@ jobs:
         run: rm -rf "$HOME/.appstoreconnect"
 
   # Froxel Space to App Store Connect, with vision-store. Its app record
-  # (com.lonje.froxel.tabletop) is made by hand once (docs/releasing.md).
+  # (com.lonje.froxel.space) is made by hand once (docs/releasing.md).
   vision-store:
     name: App Store (Apple Vision Pro)
     needs: [version, visionos]
@@ -1406,7 +1406,7 @@ jobs:
             exit 1
           fi
           python3 -u tools/asc_release.py --version "$VERSION" --build "$BUILD" \
-            --platform VISION_OS --bundle com.lonje.froxel.tabletop | tee -a "$GITHUB_STEP_SUMMARY"
+            --platform VISION_OS --bundle com.lonje.froxel.space | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove the API key
         if: always()
         run: rm -rf "$HOME/.appstoreconnect"

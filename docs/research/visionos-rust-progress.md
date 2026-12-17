@@ -635,7 +635,7 @@ xcrun simctl install "$SIMULATOR_ID" \
   target/visionos-xcode/Build/Products/Debug-xrsimulator/FroxelTabletop.app
 xcrun simctl launch --terminate-running-process \
   --stderr=$PWD/target/visionos-xcode/app.err \
-  "$SIMULATOR_ID" com.lonje.froxel.tabletop -froxel-selftest
+  "$SIMULATOR_ID" com.lonje.froxel.space -froxel-selftest
 cat target/visionos-xcode/app.err
 xcrun simctl io "$SIMULATOR_ID" screenshot target/visionos-xcode/shot.png
 ```
