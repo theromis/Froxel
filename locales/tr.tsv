@@ -200,7 +200,10 @@
 	Brush size in cells	Fırça boyutu, hücre cinsinden
 	Budget	Bütçe
 	Build collision	Çarpışma oluştur
+	Build every output again (MCP build_project all)	Tüm çıktıları yeniden derle (MCP build_project all)
 	Build terrain	Arazi oluştur
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Kaynağı, tarifi veya dosyası değişen çıktıları derle (MCP build_project)
+	Build {0} stale	Eskimişleri derle: {0}
 	Building the sheet…	Sayfa oluşturuluyor…
 	Bump size in cells	Tümsek boyutu, hücre cinsinden
 	Bump size in cells.	Tümsek boyutu, hücre cinsinden.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Open Image Denoise kalitesi: Hızlı, Yüksek'in yaklaşık yarı süresini alır ve biraz daha az ayrıntı verir; telefon gibi yavaş bir işlemci için (MCP render denoiseQuality)
 	Open Recent	Son kullanılanları aç
 	Open a copy as a new document. The original file stays unchanged.	Bir kopyayı yeni belge olarak açar. Özgün dosya değişmeden kalır.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Bir froxel-project.json aç: bir oyunun Froxel'den aldığı dosyalar, her biri projeye göreli yollarla bir tarif, kaynağı veya tarifi değişince yeniden derlenir (MCP project_status)
 	Open copy	Kopyayı aç
+	Open project…	Proje aç…
 	Open the full model, including its rig, as an unsaved copy	Rig dahil tam modeli kaydedilmemiş bir kopya olarak açar
 	Open this variation as an unsaved copy that keeps its script and parameters	Bu varyasyonu betiğini ve parametrelerini koruyan kaydedilmemiş bir kopya olarak açar
 	Opened {0}.	{0} açıldı.
@@ -1160,6 +1165,7 @@
 	Range	Aralık
 	Reach	Erim
 	Reach of the occlusion in cells beyond the four that touch a corner.	Kapanmanın bir köşeye değen dördün ötesindeki erimi, hücre cinsinden.
+	Rebuild all	Tümünü yeniden derle
 	Recent	Son kullanılanlar
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Eksen çevresinde eşit girintiler. Kenarı s olan kare bir şaftın çevresinde 4 (s - 1) yüzey hücresi vardır, yani 2 (s - 1) yiv, yiv ve sırtı sırayla değiştirir.
 	Recolor	Yeniden renklendir
@@ -1737,6 +1743,7 @@
 	flat	düz
 	flutes	yivler
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	yivler: bir sütun, vazo veya fıçı yanı boyunca, dış hattı boyunca aralıklı oluklar. dilimler: bir kubbenin belirgin meridyen kaburgaları arasında çukurlaştırılmış bölümleri.
+	fresh	güncel
 	from	kaynak
 	from the cells	hücrelerden
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	otomatik gama: kalibrasyonu siluet konturuyla en iyi eşleşen üs.
@@ -1748,6 +1755,7 @@
 	make shades	tonlar oluştur
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	hiç derlenmedi
 	no noise	gürültü yok
 	no reference	referans yok
 	none	hiçbiri
@@ -1777,6 +1785,11 @@
 	square	kare
 	taper	daralan
 	texture	doku
+	the output is missing	çıktı yok
+	the output was changed by hand	çıktı elle değiştirildi
+	the recipe changed	tarif değişti
+	the source changed	kaynak değişti
+	the source is missing	kaynak yok
 	to	hedef
 	u v pairs separated by semicolons.	noktalı virgülle ayrılmış u v çiftleri.
 	use Layer	Katman'ı kullan

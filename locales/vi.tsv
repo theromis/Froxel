@@ -200,7 +200,10 @@
 	Brush size in cells	Kích thước cọ tính bằng ô
 	Budget	Ngân sách
 	Build collision	Dựng va chạm
+	Build every output again (MCP build_project all)	Dựng lại mọi đầu ra (MCP build_project all)
 	Build terrain	Tạo địa hình
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Dựng các đầu ra có nguồn, công thức hoặc tệp đã đổi (MCP build_project)
+	Build {0} stale	Dựng các mục cũ: {0}
 	Building the sheet…	Đang dựng bảng…
 	Bump size in cells	Kích thước u tính bằng ô
 	Bump size in cells.	Kích thước u tính bằng ô.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Chất lượng Open Image Denoise: Nhanh mất khoảng nửa thời gian của Cao với chi tiết ít hơn chút, cho CPU chậm như điện thoại (MCP render denoiseQuality)
 	Open Recent	Mở gần đây
 	Open a copy as a new document. The original file stays unchanged.	Mở bản sao làm tài liệu mới. Tệp gốc giữ nguyên.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Mở froxel-project.json: các tệp mà game lấy từ Froxel, mỗi tệp là một công thức với đường dẫn tương đối theo dự án, được dựng lại khi nguồn hoặc công thức đổi (MCP project_status)
 	Open copy	Mở bản sao
+	Open project…	Mở dự án…
 	Open the full model, including its rig, as an unsaved copy	Mở toàn bộ mô hình, kể cả rig, thành bản sao chưa lưu
 	Open this variation as an unsaved copy that keeps its script and parameters	Mở biến thể này thành bản sao chưa lưu, giữ script và tham số
 	Opened {0}.	Đã mở {0}.
@@ -1160,6 +1165,7 @@
 	Range	Khoảng
 	Reach	Tầm với
 	Reach of the occlusion in cells beyond the four that touch a corner.	Tầm che khuất tính bằng ô ngoài bốn ô chạm vào một góc.
+	Rebuild all	Dựng lại tất cả
 	Recent	Gần đây
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Các hốc đều quanh trục. Trụ vuông cạnh s có 4 (s - 1) ô bề mặt một vòng, nên 2 (s - 1) rãnh xen kẽ rãnh và gờ.
 	Recolor	Tô lại màu
@@ -1737,6 +1743,7 @@
 	flat	phẳng
 	flutes	rãnh
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	rãnh: rãnh dọc thân cột, bình hoặc thùng, cách đều theo đường viền. múi: các múi vòm lõm giữa các gân kinh tuyến nổi.
+	fresh	mới nhất
 	from	từ
 	from the cells	từ các ô
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma tự động: số mũ có hiệu chỉnh khớp viền hình bóng nhất.
@@ -1748,6 +1755,7 @@
 	make shades	tạo sắc độ
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	chưa từng dựng
 	no noise	không nhiễu
 	no reference	không tham chiếu
 	none	không
@@ -1777,6 +1785,11 @@
 	square	vuông
 	taper	thon
 	texture	texture
+	the output is missing	thiếu đầu ra
+	the output was changed by hand	đầu ra bị sửa tay
+	the recipe changed	công thức đã đổi
+	the source changed	nguồn đã đổi
+	the source is missing	thiếu nguồn
 	to	đến
 	u v pairs separated by semicolons.	Các cặp u v cách nhau bằng dấu chấm phẩy.
 	use Layer	dùng Lớp

@@ -62,7 +62,9 @@ MCP `export_sprite_animation`, a sheet row as GIF, WebP, APNG, or video through 
 `preview.rs` is the fast lit CPU raster of the viewport mesh behind MCP
 `preview` and `froxel run preview` (`docs/preview.md`). `export/` writes glTF (MCP `export_mesh`, `export_models`, and `bake_scene` in `remote/export.rs`;
 `export/profile.rs`: export profiles and budgets, `profile` and `budget`;
-`remote/tileset.rs`: MCP `export_tileset`, objects as grid tiles). `native_menu.rs` is the macOS menu. `skills/froxel` is the agent skill for the MCP tools. `ops/` is the
+`remote/tileset.rs`: MCP `export_tileset`, objects as grid tiles). `project.rs` is projects
+(MCP `project_status` and `build_project`, `docs/projects.md`; the Project
+section, `panels/project.rs`). `native_menu.rs` is the macOS menu. `skills/froxel` is the agent skill for the MCP tools. `ops/` is the
 operation registry: `OPS` in `ops/mod.rs` names every MCP tool, its
 `remote::apply` method, its annotation hints, and whether it takes `batch`,
 `space`, and `mirror`; `ops/schema.rs` is each tool's argument schema, including a property's

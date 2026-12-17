@@ -200,7 +200,10 @@
 	Brush size in cells	Ecsetméret cellákban
 	Budget	Keret
 	Build collision	Ütközők építése
+	Build every output again (MCP build_project all)	Minden kimenet újraépítése (MCP build_project all)
 	Build terrain	Terep építése
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Azon kimenetek építése, amelyek forrása, receptje vagy fájlja változott (MCP build_project)
+	Build {0} stale	Elavultak építése: {0}
 	Building the sheet…	A lap készül…
 	Bump size in cells	Dudorméret cellákban
 	Bump size in cells.	Dudorméret cellákban.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Az Open Image Denoise minősége: a Gyors nagyjából fele annyi ideig tart, mint a Magas, kicsit kevesebb részlettel, lassú CPU-hoz, például telefonhoz (MCP render denoiseQuality)
 	Open Recent	Legutóbbiak megnyitása
 	Open a copy as a new document. The original file stays unchanged.	Másolat megnyitása új dokumentumként. Az eredeti fájl változatlan marad.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	froxel-project.json megnyitása: a fájlok, amelyeket egy játék a Froxelből vesz, mindegyik egy recept a projekthez viszonyított útvonalakkal, újraépítve, ha a forrás vagy a recept változik (MCP project_status)
 	Open copy	Másolat megnyitása
+	Open project…	Projekt megnyitása…
 	Open the full model, including its rig, as an unsaved copy	A teljes modell megnyitása a rigjével együtt, mentetlen másolatként
 	Open this variation as an unsaved copy that keeps its script and parameters	E variáció megnyitása mentetlen másolatként, amely megtartja a szkriptjét és paramétereit
 	Opened {0}.	{0} megnyitva.
@@ -1160,6 +1165,7 @@
 	Range	Tartomány
 	Reach	Hatótáv
 	Reach of the occlusion in cells beyond the four that touch a corner.	A takarás hatótávja cellákban a sarkot érintő négyen túl.
+	Rebuild all	Minden újraépítése
 	Recent	Legutóbbiak
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Mélyedések egyenletesen a tengely körül. Egy s oldalú négyzetes oszloptörzs körül 4 (s - 1) felszíni cella van, így 2 (s - 1) kannelúra váltogatja a kannelúrát és a gerincet.
 	Recolor	Átszínezés
@@ -1737,6 +1743,7 @@
 	flat	lapos
 	flutes	kannelúrák
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	kannelúrák: hornyok egy oszlop, váza vagy hordó oldalán, a körvonala mentén elosztva. gerezdek: egy kupola kiemelkedő délkörbordák között bemélyedő szeletei.
+	fresh	naprakész
 	from	honnan
 	from the cells	a cellákból
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: az a kitevő, amelynek kalibrációja a legjobban illeszkedik a sziluett körvonalához.
@@ -1748,6 +1755,7 @@
 	make shades	árnyalatok készítése
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	még nem épült
 	no noise	nincs zaj
 	no reference	nincs referencia
 	none	nincs
@@ -1777,6 +1785,11 @@
 	square	négyzetes
 	taper	szűkítés
 	texture	textúra
+	the output is missing	a kimenet hiányzik
+	the output was changed by hand	a kimenetet kézzel módosították
+	the recipe changed	a recept változott
+	the source changed	a forrás változott
+	the source is missing	a forrás hiányzik
 	to	hová
 	u v pairs separated by semicolons.	u v párok pontosvesszővel elválasztva.
 	use Layer	Réteg használata

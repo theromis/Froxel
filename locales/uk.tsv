@@ -200,7 +200,10 @@
 	Brush size in cells	Розмір пензля в комірках
 	Budget	Бюджет
 	Build collision	Зібрати колізію
+	Build every output again (MCP build_project all)	Зібрати всі вихідні файли наново (MCP build_project all)
 	Build terrain	Побудувати рельєф
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Зібрати вихідні файли, у яких змінився вихідник, рецепт або файл (MCP build_project)
+	Build {0} stale	Зібрати застарілі: {0}
 	Building the sheet…	Збирання аркуша…
 	Bump size in cells	Розмір горба в комірках
 	Bump size in cells.	Розмір горба в комірках.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Якість Open Image Denoise: Швидко займає близько половини часу Високої з трохи меншою деталізацією, для повільного процесора, наприклад телефона (MCP render denoiseQuality)
 	Open Recent	Відкрити нещодавні
 	Open a copy as a new document. The original file stays unchanged.	Відкрити копію як новий документ. Вихідний файл не змінюється.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Відкрити froxel-project.json: файли, які гра бере з Froxel, кожен — рецепт зі шляхами відносно проєкту, перезбирається при зміні вихідника чи рецепта (MCP project_status)
 	Open copy	Відкрити копію
+	Open project…	Відкрити проєкт…
 	Open the full model, including its rig, as an unsaved copy	Відкрити всю модель разом з ригом як незбережену копію
 	Open this variation as an unsaved copy that keeps its script and parameters	Відкрити цю варіацію як незбережену копію зі скриптом і параметрами
 	Opened {0}.	Відкрито {0}.
@@ -1160,6 +1165,7 @@
 	Range	Діапазон
 	Reach	Охоплення
 	Reach of the occlusion in cells beyond the four that touch a corner.	Охоплення затінення в комірках понад чотири, що торкаються кута.
+	Rebuild all	Перезібрати все
 	Recent	Нещодавні
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Заглиблення рівномірно навколо осі. Квадратний стрижень зі стороною s має 4 (s - 1) комірок поверхні по колу, тож 2 (s - 1) канелюри чергують канелюру й ребро.
 	Recolor	Перефарбування
@@ -1737,6 +1743,7 @@
 	flat	пласкі
 	flutes	канелюри
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	канелюри: жолобки вздовж колони, вази чи бочки, розставлені по її контуру. клини: сегменти купола, увігнуті між виступними меридіональними ребрами.
+	fresh	актуальний
 	from	з
 	from the cells	з комірок
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	гама авто: показник, чиє калібрування найкраще збігається з контуром силуету.
@@ -1748,6 +1755,7 @@
 	make shades	зробити відтінки
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	ще не зібраний
 	no noise	без шуму
 	no reference	без еталона
 	none	немає
@@ -1777,6 +1785,11 @@
 	square	квадрат
 	taper	звуження
 	texture	текстура
+	the output is missing	вихідного файлу немає
+	the output was changed by hand	вихідний файл змінено вручну
+	the recipe changed	рецепт змінився
+	the source changed	вихідник змінився
+	the source is missing	вихідника немає
 	to	до
 	u v pairs separated by semicolons.	пари u v через крапку з комою.
 	use Layer	використати Шар

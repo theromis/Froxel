@@ -200,7 +200,10 @@
 	Brush size in cells	Veľkosť štetca v bunkách
 	Budget	Rozpočet
 	Build collision	Zostaviť kolízie
+	Build every output again (MCP build_project all)	Zostaviť všetky výstupy znova (MCP build_project all)
 	Build terrain	Vytvoriť terén
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Zostaviť výstupy, ktorých zdroj, recept alebo súbor sa zmenil (MCP build_project)
+	Build {0} stale	Zostaviť zastarané: {0}
 	Building the sheet…	Zostavuje sa hárok…
 	Bump size in cells	Veľkosť hrbolčekov v bunkách
 	Bump size in cells.	Veľkosť hrbolčekov v bunkách.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kvalita Open Image Denoise: Rýchle trvá asi polovicu času Vysokej s o niečo menším detailom, pre pomalý procesor, napríklad v telefóne (MCP render denoiseQuality)
 	Open Recent	Otvoriť nedávne
 	Open a copy as a new document. The original file stays unchanged.	Otvoriť kópiu ako nový dokument. Pôvodný súbor zostane nezmenený.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Otvoriť froxel-project.json: súbory, ktoré hra berie z Froxelu, každý recept s cestami voči projektu, znova zostavený pri zmene zdroja alebo receptu (MCP project_status)
 	Open copy	Otvoriť kópiu
+	Open project…	Otvoriť projekt…
 	Open the full model, including its rig, as an unsaved copy	Otvoriť celý model vrátane rigu ako neuloženú kópiu
 	Open this variation as an unsaved copy that keeps its script and parameters	Otvoriť túto variáciu ako neuloženú kópiu, ktorá si ponechá skript a parametre
 	Opened {0}.	Otvorené {0}.
@@ -1160,6 +1165,7 @@
 	Range	Rozsah
 	Reach	Dosah
 	Reach of the occlusion in cells beyond the four that touch a corner.	Dosah oklúzie v bunkách za štyrmi, ktoré sa dotýkajú rohu.
+	Rebuild all	Zostaviť všetko znova
 	Recent	Nedávne
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Výklenky rovnomerne okolo osi. Štvorcový driek so stranou s má okolo 4 (s - 1) povrchových buniek, takže 2 (s - 1) žliabkov strieda žliabok a hrebeň.
 	Recolor	Prefarbiť
@@ -1737,6 +1743,7 @@
 	flat	ploché
 	flutes	žliabky
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	žliabky: drážky pozdĺž stĺpa, vázy alebo boku suda, rozmiestnené pozdĺž jeho obrysu. kliny: segmenty kupoly vyhĺbené medzi vystupujúcimi poludníkovými rebrami.
+	fresh	aktuálny
 	from	od
 	from the cells	z buniek
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gama auto: exponent, ktorého kalibrácia najlepšie zodpovedá obrysu siluety.
@@ -1748,6 +1755,7 @@
 	make shades	vytvoriť odtiene
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	ešte nezostavený
 	no noise	bez šumu
 	no reference	bez referencie
 	none	žiadne
@@ -1777,6 +1785,11 @@
 	square	štvorcové
 	taper	zúženie
 	texture	textúra
+	the output is missing	výstup chýba
+	the output was changed by hand	výstup bol zmenený ručne
+	the recipe changed	recept sa zmenil
+	the source changed	zdroj sa zmenil
+	the source is missing	zdroj chýba
 	to	do
 	u v pairs separated by semicolons.	páry u v oddelené bodkočiarkami.
 	use Layer	použiť Vrstvu

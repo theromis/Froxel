@@ -200,7 +200,10 @@
 	Brush size in cells	Penseelgrootte in cellen
 	Budget	Budget
 	Build collision	Botsing bouwen
+	Build every output again (MCP build_project all)	Alle uitvoer opnieuw bouwen (MCP build_project all)
 	Build terrain	Terrein bouwen
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	De uitvoer bouwen waarvan de bron, het recept of het bestand is veranderd (MCP build_project)
+	Build {0} stale	Verouderde bouwen: {0}
 	Building the sheet…	Blad wordt gemaakt…
 	Bump size in cells	Bultgrootte in cellen
 	Bump size in cells.	Bultgrootte in cellen.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kwaliteit van Open Image Denoise: Snel kost ongeveer de helft van de tijd van Hoog met iets minder detail, voor een trage CPU zoals die van een telefoon (MCP render denoiseQuality)
 	Open Recent	Recent openen
 	Open a copy as a new document. The original file stays unchanged.	Een kopie openen als nieuw document. Het originele bestand blijft ongewijzigd.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Een froxel-project.json openen: de bestanden die een spel uit Froxel haalt, elk een recept met paden ten opzichte van het project, opnieuw gebouwd als bron of recept verandert (MCP project_status)
 	Open copy	Kopie openen
+	Open project…	Project openen…
 	Open the full model, including its rig, as an unsaved copy	Het volledige model, inclusief rig, openen als niet-opgeslagen kopie
 	Open this variation as an unsaved copy that keeps its script and parameters	Deze variatie openen als niet-opgeslagen kopie die script en parameters behoudt
 	Opened {0}.	{0} geopend.
@@ -1160,6 +1165,7 @@
 	Range	Bereik
 	Reach	Reikwijdte
 	Reach of the occlusion in cells beyond the four that touch a corner.	Reikwijdte van de occlusie in cellen voorbij de vier die een hoek raken.
+	Rebuild all	Alles opnieuw bouwen
 	Recent	Recent
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Uitsparingen gelijkmatig rond de as. Een vierkante schacht met zijde s heeft 4 (s - 1) oppervlaktecellen rondom, dus 2 (s - 1) cannelures wisselen cannelure en rug af.
 	Recolor	Herkleuren
@@ -1737,6 +1743,7 @@
 	flat	plat
 	flutes	cannelures
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	cannelures: groeven langs een kolom, vaas of tonzijde, verdeeld langs de omtrek. segmenten: de vlakken van een koepel, hol tussen verheven meridiaanribben.
+	fresh	actueel
 	from	van
 	from the cells	uit de cellen
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: de exponent waarvan de kalibratie de silhouetcontour het best raakt.
@@ -1748,6 +1755,7 @@
 	make shades	tinten maken
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	nooit gebouwd
 	no noise	geen ruis
 	no reference	geen referentie
 	none	geen
@@ -1777,6 +1785,11 @@
 	square	recht
 	taper	taps
 	texture	textuur
+	the output is missing	de uitvoer ontbreekt
+	the output was changed by hand	de uitvoer is met de hand veranderd
+	the recipe changed	het recept is veranderd
+	the source changed	de bron is veranderd
+	the source is missing	de bron ontbreekt
 	to	naar
 	u v pairs separated by semicolons.	u-v-paren gescheiden door puntkomma's.
 	use Layer	Laag gebruiken

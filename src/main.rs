@@ -47,6 +47,7 @@ mod ops;
 mod panels;
 mod paths;
 mod preview;
+mod project;
 mod remote;
 mod rig;
 mod sandbox;

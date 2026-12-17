@@ -4,6 +4,10 @@
 
 ### Added
 
+- Projects: a `froxel-project.json` of output recipes with paths relative
+  to it, MCP `project_status` and `build_project`, and the Project section.
+  Outputs are fresh or stale by content hashes, so a project moved to
+  another computer keeps its state and rebuilds in its new folder.
 - Tilesets: MCP `export_tileset` and the Export section's Export tileset…
   write objects as grid tiles (one glb node per tile at its origin, optional
   collision boxes, a `.tileset.json` manifest), and the Godot add-on's

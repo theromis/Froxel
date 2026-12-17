@@ -200,7 +200,10 @@
 	Brush size in cells	Tamanho do pincel em células
 	Budget	Orçamento
 	Build collision	Gerar colisão
+	Build every output again (MCP build_project all)	Construir todas as saídas de novo (MCP build_project all)
 	Build terrain	Criar terreno
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Construir as saídas cuja fonte, receita ou arquivo mudou (MCP build_project)
+	Build {0} stale	Construir desatualizadas: {0}
 	Building the sheet…	Montando a folha…
 	Bump size in cells	Tamanho do calombo em células
 	Bump size in cells.	Tamanho do calombo em células.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Qualidade do Open Image Denoise: Rápido leva cerca de metade do tempo de Alta com um pouco menos de detalhe, para uma CPU lenta como a de um celular (MCP render denoiseQuality)
 	Open Recent	Abrir recente
 	Open a copy as a new document. The original file stays unchanged.	Abrir uma cópia como novo documento. O arquivo original não é alterado.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Abrir um froxel-project.json: os arquivos que um jogo tira do Froxel, cada um uma receita com caminhos relativos ao projeto, reconstruído quando a fonte ou a receita muda (MCP project_status)
 	Open copy	Abrir cópia
+	Open project…	Abrir projeto…
 	Open the full model, including its rig, as an unsaved copy	Abrir o modelo completo, incluindo seu rig, como uma cópia não salva
 	Open this variation as an unsaved copy that keeps its script and parameters	Abrir esta variação como uma cópia não salva que mantém seu script e parâmetros
 	Opened {0}.	{0} aberto.
@@ -1160,6 +1165,7 @@
 	Range	Faixa
 	Reach	Alcance
 	Reach of the occlusion in cells beyond the four that touch a corner.	Alcance da oclusão em células além das quatro que tocam um canto.
+	Rebuild all	Reconstruir tudo
 	Recent	Recentes
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Reentrâncias distribuídas igualmente ao redor do eixo. Um fuste quadrado de lado s tem 4 (s - 1) células de superfície na volta, então 2 (s - 1) caneluras alternam canelura e aresta.
 	Recolor	Recolorir
@@ -1737,6 +1743,7 @@
 	flat	plano
 	flutes	caneluras
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	caneluras: sulcos ao longo de uma coluna, um vaso ou a lateral de um barril, espaçados ao longo do contorno. gomos: os segmentos de uma cúpula, côncavos entre nervuras meridianas salientes.
+	fresh	atualizado
 	from	de
 	from the cells	das células
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gama auto: o expoente cuja calibração melhor corresponde ao contorno da silhueta.
@@ -1748,6 +1755,7 @@
 	make shades	criar tons
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	nunca construído
 	no noise	sem ruído
 	no reference	sem referência
 	none	nenhum
@@ -1777,6 +1785,11 @@
 	square	quadrado
 	taper	afunilar
 	texture	textura
+	the output is missing	a saída está faltando
+	the output was changed by hand	a saída foi alterada à mão
+	the recipe changed	a receita mudou
+	the source changed	a fonte mudou
+	the source is missing	a fonte está faltando
 	to	para
 	u v pairs separated by semicolons.	Pares u v separados por ponto e vírgula.
 	use Layer	usar Camada

@@ -200,7 +200,10 @@
 	Brush size in cells	Velikost štětce v buňkách
 	Budget	Rozpočet
 	Build collision	Sestavit kolize
+	Build every output again (MCP build_project all)	Sestavit všechny výstupy znovu (MCP build_project all)
 	Build terrain	Vytvořit terén
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Sestavit výstupy, jejichž zdroj, recept nebo soubor se změnil (MCP build_project)
+	Build {0} stale	Sestavit zastaralé: {0}
 	Building the sheet…	Sestavuji arch…
 	Bump size in cells	Velikost hrbolů v buňkách
 	Bump size in cells.	Velikost hrbolů v buňkách.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kvalita Open Image Denoise: Rychlá trvá zhruba polovinu času Vysoké s o něco menším detailem, pro pomalý procesor, např. v telefonu (MCP render denoiseQuality)
 	Open Recent	Otevřít nedávné
 	Open a copy as a new document. The original file stays unchanged.	Otevřít kopii jako nový dokument. Původní soubor zůstane beze změny.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Otevřít froxel-project.json: soubory, které hra bere z Froxelu, každý recept s cestami vůči projektu, znovu sestavený při změně zdroje nebo receptu (MCP project_status)
 	Open copy	Otevřít kopii
+	Open project…	Otevřít projekt…
 	Open the full model, including its rig, as an unsaved copy	Otevřít celý model včetně rigu jako neuloženou kopii
 	Open this variation as an unsaved copy that keeps its script and parameters	Otevřít tuto variaci jako neuloženou kopii, která si ponechá skript a parametry
 	Opened {0}.	Otevřeno {0}.
@@ -1160,6 +1165,7 @@
 	Range	Rozsah
 	Reach	Dosah
 	Reach of the occlusion in cells beyond the four that touch a corner.	Dosah okluze v buňkách za čtyřmi, které se dotýkají rohu.
+	Rebuild all	Sestavit vše znovu
 	Recent	Nedávné
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Prohlubně rovnoměrně kolem osy. Čtvercový dřík o straně s má dokola 4 (s - 1) povrchových buněk, takže 2 (s - 1) kanelur střídá kaneluru a hřbet.
 	Recolor	Přebarvit
@@ -1737,6 +1743,7 @@
 	flat	plochý
 	flutes	kanelury
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	kanelury: drážky podél sloupu, vázy nebo boku sudu, rozmístěné podél obrysu. klíny: segmenty kopule vyduté mezi vystouplými poledníkovými žebry.
+	fresh	aktuální
 	from	od
 	from the cells	z buněk
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponent, jehož kalibrace nejlépe sedí na obrys siluety.
@@ -1748,6 +1755,7 @@
 	make shades	vytvořit odstíny
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	dosud nesestaveno
 	no noise	bez šumu
 	no reference	bez reference
 	none	žádné
@@ -1777,6 +1785,11 @@
 	square	čtverec
 	taper	zúžení
 	texture	textura
+	the output is missing	výstup chybí
+	the output was changed by hand	výstup byl změněn ručně
+	the recipe changed	recept se změnil
+	the source changed	zdroj se změnil
+	the source is missing	zdroj chybí
 	to	do
 	u v pairs separated by semicolons.	dvojice u v oddělené středníky.
 	use Layer	použít Vrstvu

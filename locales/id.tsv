@@ -200,7 +200,10 @@
 	Brush size in cells	Ukuran kuas dalam sel
 	Budget	Anggaran
 	Build collision	Bangun kolisi
+	Build every output again (MCP build_project all)	Bangun ulang semua keluaran (MCP build_project all)
 	Build terrain	Bangun medan
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Bangun keluaran yang sumber, resep, atau berkasnya berubah (MCP build_project)
+	Build {0} stale	Bangun yang usang: {0}
 	Building the sheet…	Membangun lembar…
 	Bump size in cells	Ukuran benjolan dalam sel
 	Bump size in cells.	Ukuran benjolan dalam sel.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Kualitas Open Image Denoise: Cepat memakan sekitar setengah waktu Tinggi dengan detail sedikit berkurang, untuk CPU lambat seperti ponsel (MCP render denoiseQuality)
 	Open Recent	Buka Terbaru
 	Open a copy as a new document. The original file stays unchanged.	Buka salinan sebagai dokumen baru. File asli tetap tidak berubah.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Buka froxel-project.json: berkas yang diambil game dari Froxel, masing-masing resep dengan jalur relatif terhadap proyek, dibangun ulang saat sumber atau resep berubah (MCP project_status)
 	Open copy	Buka salinan
+	Open project…	Buka proyek…
 	Open the full model, including its rig, as an unsaved copy	Buka model lengkap, termasuk rig-nya, sebagai salinan belum tersimpan
 	Open this variation as an unsaved copy that keeps its script and parameters	Buka variasi ini sebagai salinan belum tersimpan yang mempertahankan skrip dan parameternya
 	Opened {0}.	{0} dibuka.
@@ -1160,6 +1165,7 @@
 	Range	Rentang
 	Reach	Jangkauan
 	Reach of the occlusion in cells beyond the four that touch a corner.	Jangkauan oklusi dalam sel di luar empat yang menyentuh sudut.
+	Rebuild all	Bangun ulang semua
 	Recent	Terbaru
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Ceruk merata mengelilingi sumbu. Batang persegi bersisi s memiliki 4 (s - 1) sel permukaan sekeliling, jadi 2 (s - 1) alur berselang alur dan rusuk.
 	Recolor	Warnai ulang
@@ -1737,6 +1743,7 @@
 	flat	datar
 	flutes	alur
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	alur: lekukan sepanjang sisi kolom, vas, atau tong, berjarak sepanjang garis luarnya. gore: segmen kubah yang cekung di antara rusuk meridian yang menonjol.
+	fresh	terkini
 	from	dari
 	from the cells	dari sel
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma otomatis: eksponen yang kalibrasinya paling cocok dengan kontur siluet.
@@ -1748,6 +1755,7 @@
 	make shades	buat nuansa
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	belum pernah dibangun
 	no noise	tanpa derau
 	no reference	tanpa referensi
 	none	tidak ada
@@ -1777,6 +1785,11 @@
 	square	persegi
 	taper	runcing
 	texture	tekstur
+	the output is missing	keluaran hilang
+	the output was changed by hand	keluaran diubah secara manual
+	the recipe changed	resep berubah
+	the source changed	sumber berubah
+	the source is missing	sumber hilang
 	to	ke
 	u v pairs separated by semicolons.	Pasangan u v dipisahkan titik koma.
 	use Layer	pakai Lapisan

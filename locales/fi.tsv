@@ -200,7 +200,10 @@
 	Brush size in cells	Siveltimen koko soluina
 	Budget	Budjetti
 	Build collision	Rakenna törmäys
+	Build every output again (MCP build_project all)	Rakenna kaikki tulosteet uudelleen (MCP build_project all)
 	Build terrain	Rakenna maasto
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Rakenna tulosteet, joiden lähde, resepti tai tiedosto muuttui (MCP build_project)
+	Build {0} stale	Rakenna vanhentuneet: {0}
 	Building the sheet…	Rakennetaan arkkia…
 	Bump size in cells	Kuhmun koko soluina
 	Bump size in cells.	Kuhmun koko soluina.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Open Image Denoisen laatu: Nopea vie noin puolet Korkean ajasta hieman vähemmillä yksityiskohdilla hitaalle suorittimelle, kuten puhelimen (MCP render denoiseQuality)
 	Open Recent	Avaa viimeaikainen
 	Open a copy as a new document. The original file stays unchanged.	Avaa kopio uutena dokumenttina. Alkuperäinen tiedosto pysyy muuttumattomana.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Avaa froxel-project.json: tiedostot, jotka peli ottaa Froxelista, kukin resepti projektiin suhteellisin poluin, rakennetaan uudelleen kun lähde tai resepti muuttuu (MCP project_status)
 	Open copy	Avaa kopio
+	Open project…	Avaa projekti…
 	Open the full model, including its rig, as an unsaved copy	Avaa koko malli riggeineen tallentamattomana kopiona
 	Open this variation as an unsaved copy that keeps its script and parameters	Avaa tämä muunnelma tallentamattomana kopiona, joka säilyttää skriptinsä ja parametrinsa
 	Opened {0}.	{0} avattu.
@@ -1160,6 +1165,7 @@
 	Range	Väli
 	Reach	Ulottuvuus
 	Reach of the occlusion in cells beyond the four that touch a corner.	Peiton ulottuvuus soluina kulmaa koskettavien neljän lisäksi.
+	Rebuild all	Rakenna kaikki uudelleen
 	Recent	Viimeaikaiset
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Upotukset tasaisesti akselin ympäri. Neliömäisellä varrella, jonka sivu on s, on 4 (s - 1) pintasolua ympäri, joten 2 (s - 1) uraa vuorottelevat uraa ja harjannetta.
 	Recolor	Väritä
@@ -1737,6 +1743,7 @@
 	flat	tasainen
 	flutes	urat
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	urat: pylvään, maljakon tai tynnyrin kylkeä pitkin kulkevat urat ääriviivaa pitkin jaettuina. kiilat: kupolin segmentit koveroina esiin nousevien meridiaaniripsien välissä.
+	fresh	ajan tasalla
 	from	mistä
 	from the cells	soluista
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: eksponentti, jonka kalibrointi vastaa parhaiten siluetin ääriviivaa.
@@ -1748,6 +1755,7 @@
 	make shades	tee sävyt
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	ei koskaan rakennettu
 	no noise	ei kohinaa
 	no reference	ei viitettä
 	none	ei mitään
@@ -1777,6 +1785,11 @@
 	square	suora
 	taper	kavennus
 	texture	tekstuuri
+	the output is missing	tuloste puuttuu
+	the output was changed by hand	tulostetta muutettiin käsin
+	the recipe changed	resepti muuttui
+	the source changed	lähde muuttui
+	the source is missing	lähde puuttuu
 	to	mihin
 	u v pairs separated by semicolons.	u v -parit puolipistein erotettuina.
 	use Layer	käytä Kerrosta

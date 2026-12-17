@@ -969,6 +969,8 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "sprites.animate" => sprites::animate(session, &params),
         "mesh.export_batch" => export_batch(session, &params),
         "mesh.export_tileset" => tileset::export_tileset(session, &params),
+        "project.status" => crate::project::status_tool(&params),
+        "project.build" => crate::project::build_tool(&params),
         "mesh.bake_scene" => bake_scene(&params),
         "mesh.export_variants" => crate::variants::export_variants(session, &params),
         "ui.screenshot" | "ui.inspect" | "ui.click" => Err(NO_WINDOW.into()),

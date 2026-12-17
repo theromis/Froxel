@@ -701,3 +701,31 @@ fn the_export_budget_box_turns_the_budget_on_and_off() {
     click_button(&ctx, &mut session, "Budget");
     assert!(session.export_budget.is_none());
 }
+
+#[test]
+fn the_project_section_builds_the_stale_outputs() {
+    let dir = std::env::temp_dir().join(format!("froxel-project-panel-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut source = Session::new();
+    source.write_vox(&dir.join("demo.vox")).unwrap();
+    std::fs::write(
+        dir.join(crate::project::FILE_NAME),
+        serde_json::json!({"version": 1, "outputs": [
+            {"name": "demo", "tool": "export_mesh", "source": "demo.vox", "args": {"path": "demo.glb"}}
+        ]})
+        .to_string(),
+    )
+    .unwrap();
+    let mut session = Session::new();
+    session.open_project(&dir);
+    let ctx = themed();
+    settle_tall(&ctx, &mut session);
+    click_button(&ctx, &mut session, "Build 1 stale");
+    assert!(dir.join("demo.glb").is_file(), "{}", session.status);
+    assert_eq!(session.project.as_ref().unwrap().status["stale"], 0);
+    assert_eq!(session.status, "Built 1 outputs.");
+    click_button(&ctx, &mut session, "Close");
+    assert!(session.project.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}

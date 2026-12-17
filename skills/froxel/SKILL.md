@@ -566,6 +566,9 @@ refused.
   between them, like the toy-block concepts; `edges` softens only the
   shape's outer edges. Check it with `preview` and `export: {bevel: 0.2}` before
   exporting; it costs three to four times the triangles and no merge.
+- To keep a game's art rebuildable, list each output in a
+  `froxel-project.json` (tool, source `.vox`, args, relative paths) and run
+  `build_project`; `project_status` says which outputs are stale and why.
 - For a grid-based level kit, `export_tileset` writes each object as a tile
   (origin at the bottom centre of its `tileSize` cell, `collision: true` for
   boxes) and a `.tileset.json`; Godot's `mesh_library.gd` turns it into a

@@ -1625,6 +1625,14 @@ fn build() -> Vec<Value> {
             "profile": profile_prop(),
             "budget": budget_prop()
         }), &["path"]),
+        define("project_status", "The outputs of a Froxel project and whether each is fresh: a froxel-project.json lists recipes ({name, tool, source, args}: export_mesh, export_tileset, export_sprites, export_sprite_animation, render, or model_view on a source .vox), every path relative to the project file, and froxel-project.state.json beside it keeps a hash of each output's source, recipe, and file as last built. An output is stale when it was never built, its source or file is missing, or its source, recipe (arguments or a profile file), or file changed. Replies with project, outputs (name, tool, source, path, state, reason), and the stale count.", json!({
+            "project": str_prop("The froxel-project.json, or the folder holding it.")
+        }), &["project"]),
+        define("build_project", "Build a Froxel project's stale outputs (see project_status): each opens its source .vox in a session of its own and runs its tool with the project's relative paths made absolute, so a project moved to another folder or computer rebuilds in place. The open document stays as it is. A failed output keeps its previous file and record. Replies with built, failed (name, error), fresh (skipped), and ok.", json!({
+            "project": str_prop("The froxel-project.json, or the folder holding it."),
+            "only": {"type": "array", "items": {"type": "string"}, "description": "Build only these outputs, by name."},
+            "all": with_default(bool_prop("Build every output, fresh or not. Defaults to false."), json!(false))
+        }), &["project"]),
         bake_scene_tool(),
     ]
 }

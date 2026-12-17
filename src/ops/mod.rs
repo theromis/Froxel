@@ -248,6 +248,8 @@ pub(crate) const OPS: &[Op] = &[
     op("export_variants", "mesh.export_variants", Write, 0),
     op("export_models", "mesh.export_batch", Write, 0),
     op("export_tileset", "mesh.export_tileset", Write, 0),
+    op("project_status", "project.status", Read, 0),
+    op("build_project", "project.build", Write, 0),
     op("bake_scene", "mesh.bake_scene", Write, 0),
 ];
 

@@ -230,6 +230,7 @@ const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
         render::document(ui, session)
     }),
     ("render::export", render::export),
+    ("project::project", project::project),
     ("render::face_uv", render::face_uv),
     ("render::render", render::render),
     ("render::light", render::light),
@@ -696,6 +697,7 @@ mod modifier_stack;
 mod organic;
 mod outliner;
 mod palette;
+mod project;
 mod props;
 mod render;
 mod script;

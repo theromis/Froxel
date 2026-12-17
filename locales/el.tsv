@@ -200,7 +200,10 @@
 	Brush size in cells	Μέγεθος πινέλου σε κελιά
 	Budget	Προϋπολογισμός
 	Build collision	Κατασκευή σύγκρουσης
+	Build every output again (MCP build_project all)	Δημιουργία όλων των εξόδων ξανά (MCP build_project all)
 	Build terrain	Δημιουργία εδάφους
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Δημιουργία των εξόδων των οποίων η πηγή, η συνταγή ή το αρχείο άλλαξε (MCP build_project)
+	Build {0} stale	Δημιουργία παρωχημένων: {0}
 	Building the sheet…	Κατασκευή φύλλου…
 	Bump size in cells	Μέγεθος εξογκώματος σε κελιά
 	Bump size in cells.	Μέγεθος εξογκώματος σε κελιά.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Ποιότητα του Open Image Denoise: το Γρήγορο παίρνει περίπου τον μισό χρόνο από το Υψηλό με λίγο λιγότερη λεπτομέρεια, για αργό επεξεργαστή όπως ενός τηλεφώνου (MCP render denoiseQuality)
 	Open Recent	Άνοιγμα πρόσφατου
 	Open a copy as a new document. The original file stays unchanged.	Ανοίγει αντίγραφο ως νέο έγγραφο. Το αρχικό αρχείο μένει αμετάβλητο.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Άνοιγμα froxel-project.json: τα αρχεία που παίρνει ένα παιχνίδι από το Froxel, το καθένα συνταγή με διαδρομές σχετικές με το έργο, που ξαναδημιουργείται όταν αλλάζει η πηγή ή η συνταγή (MCP project_status)
 	Open copy	Άνοιγμα αντιγράφου
+	Open project…	Άνοιγμα έργου…
 	Open the full model, including its rig, as an unsaved copy	Ανοίγει ολόκληρο το μοντέλο, μαζί με τον σκελετό του, ως μη αποθηκευμένο αντίγραφο
 	Open this variation as an unsaved copy that keeps its script and parameters	Ανοίγει αυτή την παραλλαγή ως μη αποθηκευμένο αντίγραφο που κρατά το σενάριο και τις παραμέτρους της
 	Opened {0}.	Άνοιξε το {0}.
@@ -1160,6 +1165,7 @@
 	Range	Εύρος
 	Reach	Εμβέλεια
 	Reach of the occlusion in cells beyond the four that touch a corner.	Εμβέλεια της απόφραξης σε κελιά πέρα από τα τέσσερα που αγγίζουν μια γωνία.
+	Rebuild all	Δημιουργία όλων ξανά
 	Recent	Πρόσφατα
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Εσοχές ομοιόμορφα γύρω από τον άξονα. Ένας τετράγωνος κορμός πλευράς s έχει 4 (s - 1) κελιά επιφάνειας γύρω του, οπότε 2 (s - 1) ραβδώσεις εναλλάσσουν ράβδωση και ράχη.
 	Recolor	Επαναχρωματισμός
@@ -1737,6 +1743,7 @@
 	flat	επίπεδο
 	flutes	ραβδώσεις
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	ραβδώσεις: αυλάκια κατά μήκος κίονα, βάζου ή πλευράς βαρελιού, σε διαστήματα κατά το περίγραμμά του. άτρακτοι: τα τμήματα ενός θόλου, κοίλα ανάμεσα σε προεξέχουσες μεσημβρινές νευρώσεις.
+	fresh	ενημερωμένο
 	from	από
 	from the cells	από τα κελιά
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	γάμμα αυτόματο: ο εκθέτης του οποίου η βαθμονόμηση ταιριάζει καλύτερα με το περίγραμμα της σιλουέτας.
@@ -1748,6 +1755,7 @@
 	make shades	δημιουργία αποχρώσεων
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	δεν δημιουργήθηκε ποτέ
 	no noise	χωρίς θόρυβο
 	no reference	χωρίς αναφορά
 	none	κανένα
@@ -1777,6 +1785,11 @@
 	square	τετράγωνο
 	taper	κωνικότητα
 	texture	υφή
+	the output is missing	η έξοδος λείπει
+	the output was changed by hand	η έξοδος άλλαξε με το χέρι
+	the recipe changed	η συνταγή άλλαξε
+	the source changed	η πηγή άλλαξε
+	the source is missing	η πηγή λείπει
 	to	σε
 	u v pairs separated by semicolons.	ζεύγη u v χωρισμένα με ερωτηματικό.
 	use Layer	χρήση Στρώσης

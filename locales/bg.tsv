@@ -200,7 +200,10 @@
 	Brush size in cells	Размер на четката в клетки
 	Budget	Бюджет
 	Build collision	Изгради колизия
+	Build every output again (MCP build_project all)	Изгради отново всички изходи (MCP build_project all)
 	Build terrain	Създай терен
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Изгради изходите, чийто източник, рецепта или файл са променени (MCP build_project)
+	Build {0} stale	Изгради остарелите: {0}
 	Building the sheet…	Изграждане на листа…
 	Bump size in cells	Размер на издутината в клетки
 	Bump size in cells.	Размер на издутината в клетки.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Качество на Open Image Denoise: Бързо отнема около половината от времето на Високо с малко по-малко детайл, за бавен процесор като този на телефон (MCP render denoiseQuality)
 	Open Recent	Отваряне на скорошни
 	Open a copy as a new document. The original file stays unchanged.	Отваря копие като нов документ. Оригиналният файл остава непроменен.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Отвори froxel-project.json: файловете, които играта взима от Froxel, всеки рецепта с пътища спрямо проекта, изграждан отново при промяна на източника или рецептата (MCP project_status)
 	Open copy	Отвори копие
+	Open project…	Отвори проект…
 	Open the full model, including its rig, as an unsaved copy	Отваря целия модел, включително рига му, като незаписано копие
 	Open this variation as an unsaved copy that keeps its script and parameters	Отваря този вариант като незаписано копие, което пази скрипта и параметрите му
 	Opened {0}.	Отворено {0}.
@@ -1160,6 +1165,7 @@
 	Range	Обхват
 	Reach	Обхват
 	Reach of the occlusion in cells beyond the four that touch a corner.	Обхват на оклузията в клетки отвъд четирите, които допират ъгъл.
+	Rebuild all	Изгради всичко отново
 	Recent	Скорошни
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Вдлъбнатини, равномерно около оста. Квадратен ствол със страна s има 4 (s - 1) повърхностни клетки наоколо, така че 2 (s - 1) канелюра редуват канелюр и ребро.
 	Recolor	Преоцветяване
@@ -1737,6 +1743,7 @@
 	flat	плоско
 	flutes	канелюри
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	канелюри: канали по колона, ваза или страна на бъчва, разположени по контура ѝ. сегменти: сегментите на купол, вдлъбнати между изпъкнали меридианни ребра.
+	fresh	актуален
 	from	от
 	from the cells	от клетките
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	гама авто: степента, чиято калибровка най-добре съвпада с контура на силуета.
@@ -1748,6 +1755,7 @@
 	make shades	създай нюанси
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	още не е изграден
 	no noise	без шум
 	no reference	без еталон
 	none	няма
@@ -1777,6 +1785,11 @@
 	square	квадрат
 	taper	стесняване
 	texture	текстура
+	the output is missing	изходът липсва
+	the output was changed by hand	изходът е променен ръчно
+	the recipe changed	рецептата е променена
+	the source changed	източникът е променен
+	the source is missing	източникът липсва
 	to	до
 	u v pairs separated by semicolons.	двойки u v, разделени с точка и запетая.
 	use Layer	използвай Слой

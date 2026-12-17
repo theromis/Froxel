@@ -200,7 +200,10 @@
 	Brush size in cells	Penselstørrelse i celler
 	Budget	Budsjett
 	Build collision	Bygg kollisjon
+	Build every output again (MCP build_project all)	Bygg alle utdata på nytt (MCP build_project all)
 	Build terrain	Bygg terreng
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Bygg utdataene der kilde, oppskrift eller fil er endret (MCP build_project)
+	Build {0} stale	Bygg utdaterte: {0}
 	Building the sheet…	Bygger arket…
 	Bump size in cells	Ujevnhetsstørrelse i celler
 	Bump size in cells.	Ujevnhetsstørrelse i celler.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Open Image Denoises kvalitet: Rask tar omtrent halve tiden av Høy med litt mindre detalj, for en treg CPU som en telefons (MCP render denoiseQuality)
 	Open Recent	Åpne nylig
 	Open a copy as a new document. The original file stays unchanged.	Åpne en kopi som nytt dokument. Originalfilen forblir uendret.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Åpne en froxel-project.json: filene et spill tar fra Froxel, hver en oppskrift med stier relativt til prosjektet, bygget på nytt når kilden eller oppskriften endres (MCP project_status)
 	Open copy	Åpne kopi
+	Open project…	Åpne prosjekt…
 	Open the full model, including its rig, as an unsaved copy	Åpne hele modellen, med riggen, som en ulagret kopi
 	Open this variation as an unsaved copy that keeps its script and parameters	Åpne denne variasjonen som en ulagret kopi som beholder skript og parametere
 	Opened {0}.	{0} åpnet.
@@ -1160,6 +1165,7 @@
 	Range	Område
 	Reach	Rekkevidde
 	Reach of the occlusion in cells beyond the four that touch a corner.	Okklusjonens rekkevidde i celler utover de fire som berører et hjørne.
+	Rebuild all	Bygg alt på nytt
 	Recent	Nylige
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Fordypninger jevnt rundt aksen. Et kvadratisk skaft med side s har 4 (s - 1) overflateceller rundt, så 2 (s - 1) riller veksler mellom rille og rygg.
 	Recolor	Farg om
@@ -1737,6 +1743,7 @@
 	flat	flat
 	flutes	riller
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	riller: spor langs en søyle, en vase eller en tønneside, fordelt langs omrisset. kiler: en kuppels segmenter skålformet mellom utstående meridianribber.
+	fresh	oppdatert
 	from	fra
 	from the cells	fra cellene
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: eksponenten der kalibreringen best møter silhuettkonturen.
@@ -1748,6 +1755,7 @@
 	make shades	lag nyanser
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	aldri bygget
 	no noise	ingen støy
 	no reference	ingen referanse
 	none	ingen
@@ -1777,6 +1785,11 @@
 	square	firkantet
 	taper	avsmalning
 	texture	tekstur
+	the output is missing	utdataene mangler
+	the output was changed by hand	utdataene er endret for hånd
+	the recipe changed	oppskriften er endret
+	the source changed	kilden er endret
+	the source is missing	kilden mangler
 	to	til
 	u v pairs separated by semicolons.	u v-par adskilt med semikolon.
 	use Layer	bruk Lag

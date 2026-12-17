@@ -1103,6 +1103,8 @@ mod document;
 mod drag;
 pub(crate) mod edit;
 mod export_profile;
+mod project_view;
+pub use project_view::ProjectView;
 mod files;
 mod foliage;
 mod framing;
@@ -1393,6 +1395,8 @@ pub struct Session {
     pub tileset_origin: &'static str,
     /// The Export section's tileset collision boxes on or off.
     pub tileset_collision: bool,
+    /// The project open in the Project section.
+    pub project: Option<ProjectView>,
     /// The share of a block's cells that fills a coarse cell (`lodFill`).
     pub export_lod_fill: f64,
     /// Last script error for the panel. Not part of undo.

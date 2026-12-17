@@ -286,8 +286,12 @@ again. The items stay as the plan for it.
   - Tilesets (2026-12-17): MCP `export_tileset`, Export tileset…, and the
     Godot add-on's `mesh_library.gd` (`tests/tileset.rs`,
     `tests/bridge_godot.py` builds a MeshLibrary with Godot 4.8).
-- [ ] Track source assets and generated files in a project view. Test moving
+- [x] Track source assets and generated files in a project view. Test moving
   a project between computers and rebuilding outputs from relative paths.
+  - Projects (2026-12-17): `froxel-project.json`, MCP `project_status` and
+    `build_project`, the Project section ([projects.md](projects.md));
+    `tests/project.rs` moves a built project to another folder, checks it
+    stays fresh by content hashes, and rebuilds it there.
 
 ## Apple Vision Pro — ship Froxel on visionOS
 

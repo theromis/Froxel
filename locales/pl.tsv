@@ -200,7 +200,10 @@
 	Brush size in cells	Rozmiar pędzla w komórkach
 	Budget	Budżet
 	Build collision	Zbuduj kolizje
+	Build every output again (MCP build_project all)	Zbuduj wszystkie wyjścia od nowa (MCP build_project all)
 	Build terrain	Zbuduj teren
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Zbuduj wyjścia, których źródło, przepis lub plik się zmienił (MCP build_project)
+	Build {0} stale	Zbuduj nieaktualne: {0}
 	Building the sheet…	Budowanie arkusza…
 	Bump size in cells	Rozmiar wypukłości w komórkach
 	Bump size in cells.	Rozmiar wypukłości w komórkach.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Jakość Open Image Denoise: Szybka zajmuje mniej więcej połowę czasu Wysokiej przy nieco mniejszej szczegółowości, dla wolnego CPU, np. w telefonie (MCP render denoiseQuality)
 	Open Recent	Otwórz ostatnie
 	Open a copy as a new document. The original file stays unchanged.	Otwórz kopię jako nowy dokument. Oryginalny plik pozostaje bez zmian.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Otwórz froxel-project.json: pliki, które gra bierze z Froxela, każdy to przepis ze ścieżkami względem projektu, budowany ponownie po zmianie źródła lub przepisu (MCP project_status)
 	Open copy	Otwórz kopię
+	Open project…	Otwórz projekt…
 	Open the full model, including its rig, as an unsaved copy	Otwórz pełny model, wraz ze szkieletem, jako niezapisaną kopię
 	Open this variation as an unsaved copy that keeps its script and parameters	Otwórz tę wariację jako niezapisaną kopię zachowującą skrypt i parametry
 	Opened {0}.	Otwarto {0}.
@@ -1160,6 +1165,7 @@
 	Range	Zakres
 	Reach	Zasięg
 	Reach of the occlusion in cells beyond the four that touch a corner.	Zasięg okluzji w komórkach poza czterema stykającymi się z narożnikiem.
+	Rebuild all	Zbuduj wszystko od nowa
 	Recent	Ostatnie
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Wgłębienia równomiernie wokół osi. Kwadratowy trzon o boku s ma 4 (s - 1) komórek powierzchni dookoła, więc 2 (s - 1) żłobków przeplata żłobek i grzbiet.
 	Recolor	Przebarw
@@ -1737,6 +1743,7 @@
 	flat	płaski
 	flutes	żłobki
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	żłobki: rowki wzdłuż kolumny, wazy lub boku beczki, rozmieszczone wzdłuż konturu. klińce: segmenty kopuły wklęsłe między wystającymi żebrami południkowymi.
+	fresh	aktualny
 	from	od
 	from the cells	z komórek
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: wykładnik, którego kalibracja najlepiej trafia w kontur sylwetki.
@@ -1748,6 +1755,7 @@
 	make shades	utwórz odcienie
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	jeszcze niezbudowany
 	no noise	bez szumu
 	no reference	brak odniesienia
 	none	brak
@@ -1777,6 +1785,11 @@
 	square	kwadrat
 	taper	zwężenie
 	texture	tekstura
+	the output is missing	brak pliku wyjściowego
+	the output was changed by hand	plik wyjściowy zmieniono ręcznie
+	the recipe changed	przepis się zmienił
+	the source changed	źródło się zmieniło
+	the source is missing	brak źródła
 	to	do
 	u v pairs separated by semicolons.	pary u v oddzielone średnikami.
 	use Layer	użyj Warstwy

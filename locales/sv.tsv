@@ -200,7 +200,10 @@
 	Brush size in cells	Penselstorlek i celler
 	Budget	Budget
 	Build collision	Bygg kollision
+	Build every output again (MCP build_project all)	Bygg alla utdata igen (MCP build_project all)
 	Build terrain	Bygg terräng
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Bygg de utdata vars källa, recept eller fil har ändrats (MCP build_project)
+	Build {0} stale	Bygg inaktuella: {0}
 	Building the sheet…	Bygger arket…
 	Bump size in cells	Bulstorlek i celler
 	Bump size in cells.	Bulstorlek i celler.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Open Image Denoise-kvalitet: Snabb tar ungefär halva tiden av Hög med lite mindre detalj, för en långsam CPU som en telefons (MCP render denoiseQuality)
 	Open Recent	Öppna senaste
 	Open a copy as a new document. The original file stays unchanged.	Öppna en kopia som ett nytt dokument. Originalfilen förblir oförändrad.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Öppna en froxel-project.json: filerna ett spel tar från Froxel, var och en ett recept med sökvägar relativt projektet, byggd igen när källan eller receptet ändras (MCP project_status)
 	Open copy	Öppna kopia
+	Open project…	Öppna projekt…
 	Open the full model, including its rig, as an unsaved copy	Öppna hela modellen, inklusive dess rigg, som en osparad kopia
 	Open this variation as an unsaved copy that keeps its script and parameters	Öppna denna variation som en osparad kopia som behåller dess skript och parametrar
 	Opened {0}.	{0} öppnad.
@@ -1160,6 +1165,7 @@
 	Range	Intervall
 	Reach	Räckvidd
 	Reach of the occlusion in cells beyond the four that touch a corner.	Ocklusionens räckvidd i celler bortom de fyra som rör ett hörn.
+	Rebuild all	Bygg allt igen
 	Recent	Senaste
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Fördjupningar jämnt runt axeln. Ett fyrkantigt skaft med sidan s har 4 (s - 1) ytceller runt, så 2 (s - 1) räfflor växlar räffla och ås.
 	Recolor	Färga om
@@ -1737,6 +1743,7 @@
 	flat	platt
 	flutes	räfflor
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	räfflor: spår längs en kolumns, vas eller tunnas sida, fördelade längs dess kontur. kilar: en kupols segment skålade mellan upphöjda meridianrevben.
+	fresh	aktuell
 	from	från
 	from the cells	från cellerna
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponenten vars kalibrering bäst möter siluettens kontur.
@@ -1748,6 +1755,7 @@
 	make shades	skapa nyanser
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	aldrig byggd
 	no noise	inget brus
 	no reference	ingen referens
 	none	ingen
@@ -1777,6 +1785,11 @@
 	square	fyrkant
 	taper	avsmalna
 	texture	textur
+	the output is missing	utdata saknas
+	the output was changed by hand	utdata har ändrats för hand
+	the recipe changed	receptet har ändrats
+	the source changed	källan har ändrats
+	the source is missing	källan saknas
 	to	till
 	u v pairs separated by semicolons.	u v-par åtskilda med semikolon.
 	use Layer	använd Lager

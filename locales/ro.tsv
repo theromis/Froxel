@@ -200,7 +200,10 @@
 	Brush size in cells	Mărimea pensulei, în celule
 	Budget	Buget
 	Build collision	Construiește coliziunea
+	Build every output again (MCP build_project all)	Construiește din nou toate ieșirile (MCP build_project all)
 	Build terrain	Construiește terenul
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Construiește ieșirile a căror sursă, rețetă sau fișier s-a schimbat (MCP build_project)
+	Build {0} stale	Construiește învechitele: {0}
 	Building the sheet…	Se construiește planșa…
 	Bump size in cells	Mărimea umflăturii, în celule
 	Bump size in cells.	Mărimea umflăturii, în celule.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Calitatea Open Image Denoise: Rapid durează cam jumătate din timpul lui Ridicat, cu puțin mai puține detalii, pentru un procesor lent precum al unui telefon (MCP render denoiseQuality)
 	Open Recent	Deschide recente
 	Open a copy as a new document. The original file stays unchanged.	Deschide o copie ca document nou. Fișierul original rămâne neschimbat.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Deschide un froxel-project.json: fișierele pe care un joc le ia din Froxel, fiecare o rețetă cu căi relative la proiect, reconstruit când sursa sau rețeta se schimbă (MCP project_status)
 	Open copy	Deschide copia
+	Open project…	Deschide proiect…
 	Open the full model, including its rig, as an unsaved copy	Deschide modelul complet, inclusiv rigul, ca o copie nesalvată
 	Open this variation as an unsaved copy that keeps its script and parameters	Deschide această variație ca o copie nesalvată care își păstrează scriptul și parametrii
 	Opened {0}.	S-a deschis {0}.
@@ -1160,6 +1165,7 @@
 	Range	Interval
 	Reach	Rază de acțiune
 	Reach of the occlusion in cells beyond the four that touch a corner.	Raza de acțiune a ocluziei, în celule, dincolo de cele patru care ating un colț.
+	Rebuild all	Reconstruiește tot
 	Recent	Recente
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Adâncituri uniform în jurul axei. Un ax pătrat cu latura s are 4 (s - 1) celule de suprafață pe circumferință, deci 2 (s - 1) caneluri alternează canelură și creastă.
 	Recolor	Recolorare
@@ -1737,6 +1743,7 @@
 	flat	plat
 	flutes	caneluri
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	caneluri: șanțuri de-a lungul unei coloane, al unei vaze sau al laturii unui butoi, distanțate de-a lungul conturului. felii: segmentele unui dom, adâncite între nervuri meridiane proeminente.
+	fresh	la zi
 	from	de la
 	from the cells	din celule
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponentul a cărui calibrare se potrivește cel mai bine cu conturul siluetei.
@@ -1748,6 +1755,7 @@
 	make shades	creează nuanțe
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	niciodată construit
 	no noise	fără zgomot
 	no reference	nicio referință
 	none	niciunul
@@ -1777,6 +1785,11 @@
 	square	pătrat
 	taper	îngustat
 	texture	textură
+	the output is missing	ieșirea lipsește
+	the output was changed by hand	ieșirea a fost schimbată de mână
+	the recipe changed	rețeta s-a schimbat
+	the source changed	sursa s-a schimbat
+	the source is missing	sursa lipsește
 	to	la
 	u v pairs separated by semicolons.	perechi u v separate prin punct și virgulă.
 	use Layer	folosește Strat

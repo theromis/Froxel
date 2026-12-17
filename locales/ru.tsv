@@ -200,7 +200,10 @@
 	Brush size in cells	Размер кисти в ячейках
 	Budget	Бюджет
 	Build collision	Собрать коллизию
+	Build every output again (MCP build_project all)	Собрать все выходные файлы заново (MCP build_project all)
 	Build terrain	Построить рельеф
+	Build the outputs whose source, recipe, or file changed (MCP build_project)	Собрать выходные файлы, у которых изменился исходник, рецепт или файл (MCP build_project)
+	Build {0} stale	Собрать устаревшие: {0}
 	Building the sheet…	Сборка листа…
 	Bump size in cells	Размер бугра в ячейках
 	Bump size in cells.	Размер бугра в ячейках.
@@ -994,7 +997,9 @@
 	Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)	Качество Open Image Denoise: Быстро занимает около половины времени Высокого с чуть меньшей детализацией, для медленного процессора, например телефона (MCP render denoiseQuality)
 	Open Recent	Открыть недавние
 	Open a copy as a new document. The original file stays unchanged.	Открыть копию как новый документ. Исходный файл не меняется.
+	Open a froxel-project.json: the files a game takes from Froxel, each a recipe with paths relative to the project, rebuilt when its source or recipe changes (MCP project_status)	Открыть froxel-project.json: файлы, которые игра берёт из Froxel, каждый — рецепт с путями относительно проекта, пересобирается при изменении исходника или рецепта (MCP project_status)
 	Open copy	Открыть копию
+	Open project…	Открыть проект…
 	Open the full model, including its rig, as an unsaved copy	Открыть всю модель вместе с ригом как несохранённую копию
 	Open this variation as an unsaved copy that keeps its script and parameters	Открыть эту вариацию как несохранённую копию со скриптом и параметрами
 	Opened {0}.	Открыт {0}.
@@ -1160,6 +1165,7 @@
 	Range	Диапазон
 	Reach	Охват
 	Reach of the occlusion in cells beyond the four that touch a corner.	Охват затенения в ячейках сверх четырёх, касающихся угла.
+	Rebuild all	Пересобрать всё
 	Recent	Недавние
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Углубления равномерно вокруг оси. У квадратного стержня со стороной s 4 (s - 1) ячеек поверхности по кругу, так что 2 (s - 1) каннелюры чередуют каннелюру и ребро.
 	Recolor	Перекраска
@@ -1737,6 +1743,7 @@
 	flat	плоский
 	flutes	каннелюры
 	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	каннелюры: желобки вдоль колонны, вазы или бочки, расставленные по её контуру. клинья: сегменты купола, вогнутые между выступающими меридиональными рёбрами.
+	fresh	актуален
 	from	из
 	from the cells	из ячеек
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	гамма авто: показатель, чья калибровка лучше всего совпадает с контуром силуэта.
@@ -1748,6 +1755,7 @@
 	make shades	сделать оттенки
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	never built	ещё не собран
 	no noise	без шума
 	no reference	без эталона
 	none	нет
@@ -1777,6 +1785,11 @@
 	square	квадрат
 	taper	конус
 	texture	текстура
+	the output is missing	выходного файла нет
+	the output was changed by hand	выходной файл изменён вручную
+	the recipe changed	рецепт изменился
+	the source changed	исходник изменился
+	the source is missing	исходника нет
 	to	в
 	u v pairs separated by semicolons.	пары u v через точку с запятой.
 	use Layer	использовать Слой
