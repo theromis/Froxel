@@ -10,6 +10,8 @@
 - `objectPivots` on `export_mesh` (Pivot per object in the Export section):
   with one mesh per object, each node stands at its object's bottom centre,
   so a scene of props imports into a game as nodes it can move one by one.
+- `set_marker` takes `space: "world"`: a point, connector, or box in world
+  cells, shifted by the marker object's own position.
 - MCP `check_model` and `repair_model`, and Rhai `check_model()` and
   `repair_model()`: the Model check section's findings (disconnected parts,
   pockets, hollows, asymmetry) and its repairs (remove stray voxels, keep

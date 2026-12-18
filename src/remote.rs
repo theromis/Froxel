@@ -51,7 +51,7 @@ use export::{export_batch, export_mesh, state_scene_shift};
 pub(crate) use import::{
     import_plan, used_slots, DEFAULT_IMPORT_SIZE, DEFAULT_MAX_NEW_SLOTS, DEFAULT_TOLERANCE,
 };
-pub(crate) use markers::marker_kind;
+pub(crate) use markers::{marker_kind, marker_to_local};
 pub(crate) use organic::{organic_writes, Organic};
 pub(crate) use render::background;
 #[cfg(test)]
@@ -376,8 +376,9 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
     // before the world-space hand-off moves them.
     let mut params = params;
     crate::ops::bounds::normalize_method(method, &mut params)?;
-    // split_parts reads its own space: its points are in the source's frame.
-    if is_world(&params)? && method != "object.split_parts" {
+    // split_parts reads its own space: its points are in the source's frame;
+    // set_marker shifts by its marker object, which need not be the active one.
+    if is_world(&params)? && !matches!(method, "object.split_parts" | "marker.set") {
         return apply_world(session, method, &params);
     }
     // After the world-space hand-off, which says so itself when a method

@@ -466,7 +466,7 @@ tracer. A file with no scene graph still loads its first model.
 | `screenshot` | — | PNG of the whole editor window, the 3D viewport with its mode chips (`region: "viewport"`), or a rectangle (`x`, `y`, `width`, `height` in window points). Connected mode only. The old names `screenshot_viewport` and `screenshot_region` still run it, unlisted |
 | `ui_inspect` | — | Previous frame's controls, tool, mode, active object, voxel count, and status. Connected mode only |
 | `ui_click` | `id`, or `x`, `y` | Click a control by its `ui_inspect` `id` (a slider at `value`), or the topmost registered control at a point. A viewport hit stamps the active tool. A slider sets its value from the point. A palette cell selects that slot. Elsewhere, a real pointer click. Connected mode only |
-| `set_marker` | `name` | Name a point, a collision box, or a connector on an object: `kind` (`point`, `box`, `connector`), `point`, the box's inclusive cells `x0`..`z1`, `direction`, `object`. Saved in the `.vox` and exported as a glTF node. A marker of the same name is replaced. One undo step |
+| `set_marker` | `name` | Name a point, a collision box, or a connector on an object: `kind` (`point`, `box`, `connector`), `point`, the box's inclusive cells `x0`..`z1`, `direction`, `object`, and `space` (`world`: the point and corners in world cells, as `insert_library` replies, shifted by the marker object's position). Saved in the `.vox` and exported as a glTF node. A marker of the same name is replaced. One undo step |
 | `remove_marker` | `name` or `all` | Remove one marker, or every marker. One undo step |
 | `list_markers` | — | Markers with `local`, `world`, and `gltf` coordinates |
 | `collision_from_voxels` | — | Collision box markers from an object's solid cells, keeping hollows open: `prefix` (default `<object>_collider`), `holeSize` (default 3), `layer` or `zBands`, `minFeature`, `only`, `exclude` (slots), `maxBoxes`, `object`. A rerun replaces that prefix's boxes on the object. One undo step. Replies with `boxes`, `coveredPercent`, `emptyFilledCells`, `emptyFilledPercent`, `dropped`, and the cell counts |
@@ -1144,6 +1144,10 @@ world box of each new object, to place the next one beside it.
 {"name": "insert_library", "arguments": {"name": "Clustered Tree", "params": {"seed": 3, "height": 20, "spread": 9, "size": 4}, "at": [20, 14, 2]}}
 {"name": "insert_library", "arguments": {"name": "Oak Barrel", "params": {"height": 8, "radius": 3}, "at": [-4, -12, 2]}}
 ```
+
+Pieces that join, such as fence runs, get a `connector` each with
+`set_marker` and `space: "world"`, so the reply's `min` and `max` give its
+point directly, and `snap_object` brings one to the other.
 
 A scene for a game is then `check_model`, and `export_mesh` with
 `splitObjects` and `objectPivots`: each prop its own node, standing at its

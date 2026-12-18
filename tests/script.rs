@@ -1825,3 +1825,35 @@ fn a_rhai_option_outside_its_hard_range_is_refused() {
     assert!(error.contains("depth must be 1..=5"), "{error}");
     assert!(run_cells(r#"generate(0, 0, 0, 7, 7, 7, "tree", #{depth: 5});"#).is_ok());
 }
+
+/// Rhai `connector` and `collision_box` with `#{space: "world"}`: world
+/// cells, shifted by the object's position when the run started.
+#[test]
+fn script_markers_take_world_cells() {
+    let mut session = Session::new();
+    session.replace_empty();
+    session.objects[0].translation = (10, 4, 2);
+    session
+        .set_script(
+            0,
+            r#"
+            fill_box(0, 0, 0, 3, 3, 3, 1);
+            connector("east", [14, 6, 3], [1, 0, 0], #{ space: "world" });
+            collision_box("hit", 10, 4, 2, 13, 7, 5, #{ space: "world" });
+            "#,
+        )
+        .unwrap();
+    session.regenerate_script(0).unwrap();
+    let east = session.markers.iter().find(|m| m.name == "east").unwrap();
+    match &east.kind {
+        crate::state::MarkerKind::Connector { at, .. } => assert_eq!(*at, [4.0, 2.0, 1.0]),
+        other => panic!("{other:?}"),
+    }
+    let hit = session.markers.iter().find(|m| m.name == "hit").unwrap();
+    match &hit.kind {
+        crate::state::MarkerKind::Box { min, max } => {
+            assert_eq!((*min, *max), ([0.0; 3], [4.0; 3]))
+        }
+        other => panic!("{other:?}"),
+    }
+}

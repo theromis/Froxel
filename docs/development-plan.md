@@ -382,8 +382,20 @@ input, hardware gaze and pinch, and the store build remain unverified.
   - Repair geometry, done 2026-12-17: MCP `check_model` and `repair_model`
     (Rhai `check_model()`, `repair_model()`) give the Model check section's
     findings and repairs to agents and scripts; a repair is checked afresh,
-    shown by `dryRun`, and applied as one undo step. Variations and scene
-    assembly are still open.
+    shown by `dryRun`, and applied as one undo step.
+  - Variations and scene assembly, trial done 2026-12-17: a small Godot
+    scene (ground, Gabled Cottage, Stone Well, two Picket Fence runs, a
+    Faceted Boulder, two Oak Barrels, two Clustered Trees) built through MCP
+    alone, checked, rendered, exported, and loaded into Godot 4.8 headless.
+    What it needed, now in Froxel: MCP `list_library` and `insert_library`
+    (Rhai too) to place library models with seeds and parameters at a cell;
+    `set_marker` `space: "world"` so connectors go where the replies' world
+    boxes say, then `snap_object` joins fence runs; `export_mesh`
+    `objectPivots`, each prop a node at its own base; parameter errors that
+    name the range; short or narrow Oak Barrels no longer read as iron.
+    `export_tileset` with collision loaded as five tiles with their boxes.
+    Left open: a model's size before inserting it (the trial read `min` and
+    `max` after), and text, reference-image, and motion generation.
 - [ ] Explore material libraries, procedural generators, modular characters,
   interactive lessons and extensions. Validate ideas in a sample game with a small asset before expanding them.
 - [ ] Evaluate optional cloud sync and model sharing after local recovery

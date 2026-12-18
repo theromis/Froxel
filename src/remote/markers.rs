@@ -9,7 +9,8 @@ use crate::state::{cell_box, check_direction, check_point, MarkerKind, Session};
 pub(super) fn set_marker(session: &mut Session, params: &Value) -> Result<Value, String> {
     let name = req_str(params, "name")?;
     let index = marker_object(session, params)?;
-    let kind = marker_kind(params)?;
+    let local = marker_to_local(params, session.objects[index].translation)?;
+    let kind = marker_kind(&local)?;
     session.set_marker(index, &name, kind)?;
     let marker = session
         .markers_json()
@@ -17,6 +18,37 @@ pub(super) fn set_marker(session: &mut Session, params: &Value) -> Result<Value,
         .and_then(|all| all.iter().find(|m| m["name"] == json!(name)).cloned())
         .unwrap_or(Value::Null);
     Ok(json!({"marker": marker, "markers": session.markers.len()}))
+}
+
+/// `set_marker` arguments in the local cells of an object at `offset`: with
+/// `space: "world"` the point and box corners are world cells, as
+/// `insert_library` and `inspect_document` report them, and the object's
+/// position is subtracted. `space` is removed either way.
+pub(crate) fn marker_to_local(params: &Value, offset: crate::state::Cell) -> Result<Value, String> {
+    let world = super::space::is_world(params)?;
+    let mut local = params.clone();
+    if let Some(map) = local.as_object_mut() {
+        map.remove("space");
+    }
+    if !world {
+        return Ok(local);
+    }
+    let by = [offset.0, offset.1, offset.2];
+    if let Some(Value::Array(point)) = local.get_mut("point") {
+        for (value, by) in point.iter_mut().zip(by) {
+            if let Some(v) = value.as_f64() {
+                *value = json!(v - f64::from(by));
+            }
+        }
+    }
+    for (axis, by) in ["x", "y", "z"].iter().zip(by) {
+        for key in [format!("{axis}0"), format!("{axis}1")] {
+            if let Some(v) = local.get(&key).and_then(Value::as_i64) {
+                local[&key] = json!(v - i64::from(by));
+            }
+        }
+    }
+    Ok(local)
 }
 
 /// MCP `object`: an index or a name, or the active object when missing.

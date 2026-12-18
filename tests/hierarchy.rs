@@ -426,3 +426,34 @@ fn empty_children_and_scripted_hosts_keep_their_frames_on_disk() {
     assert_eq!(generator.script.source, "set(0,0,0,2);");
     assert_eq!(generator.translation, (7, 3, 5));
 }
+
+/// MCP `set_marker` with `space: "world"`: the point and box corners are
+/// world cells, shifted by the marker object's position, not the active
+/// object's.
+#[test]
+fn set_marker_takes_world_cells_of_its_own_object() {
+    use serde_json::json;
+    let mut doc = street();
+    doc.objects[1].translation = (10, 4, 2);
+    doc.select_object(0);
+    crate::remote::apply(
+        &mut doc,
+        "marker.set",
+        &json!({"name": "west", "kind": "connector", "object": 1, "point": [10, 5, 2], "direction": [-1, 0, 0], "space": "world"}),
+    )
+    .unwrap();
+    crate::remote::apply(
+        &mut doc,
+        "marker.set",
+        &json!({"name": "hit", "kind": "box", "object": 1, "x0": 10, "y0": 4, "z0": 2, "x1": 11, "y1": 5, "z1": 3, "space": "world"}),
+    )
+    .unwrap();
+    let listed = crate::remote::apply(&mut doc, "marker.list", &json!({})).unwrap();
+    let west = &listed["markers"][0];
+    assert_eq!(west["local"]["point"], json!([0.0, 1.0, 0.0]));
+    assert_eq!(west["world"]["point"], json!([10.0, 5.0, 2.0]));
+    match &doc.markers.iter().find(|m| m.name == "hit").unwrap().kind {
+        MarkerKind::Box { min, max } => assert_eq!((*min, *max), ([0.0; 3], [2.0; 3])),
+        other => panic!("{other:?}"),
+    }
+}

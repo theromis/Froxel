@@ -1621,7 +1621,9 @@ connector("east_end", [40, 4, 0], [1, 0, 0]);
 
 MCP `set_marker` from a script: a point, a collision box over inclusive
 cells, or a connector with the way it faces, on the object being written,
-in its local mesh units (cell `(x, y, z)` spans `x..x+1`). The document
+in its local mesh units (cell `(x, y, z)` spans `x..x+1`); an options map
+`#{space: "world"}` last takes world cells instead (`connector("east",
+[20, 0, 2], [1, 0, 0], #{space: "world"})`), as MCP `space` does. The document
 keeps them, the `.vox` saves them, and mesh export writes each as a glTF
 node with `extras.froxel`, so the game reads the same ledge and collision
 the script computed. A rerun replaces the markers of the objects the script

@@ -1070,7 +1070,8 @@ fn build() -> Vec<Value> {
             "x1": int_prop("box: inclusive cell corner"),
             "y1": int_prop("box: inclusive cell corner"),
             "z1": int_prop("box: inclusive cell corner"),
-            "object": {"type": ["integer", "string"], "description": "Object index or name it belongs to. Defaults to the active object."}
+            "object": {"type": ["integer", "string"], "description": "Object index or name it belongs to. Defaults to the active object."},
+            "space": {"type": "string", "enum": ["local", "world"], "description": "local (default): point and box corners in the object's local cells. world: world cells, as insert_library's min and max and inspect_document's bounds give them; the object's position is subtracted first."}
         }), &["name"]),
         define("remove_marker", "Remove the marker called name, or every marker with all: true. One undo step. Replies with removed.", json!({
             "name": str_prop("Marker name"),

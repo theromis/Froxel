@@ -24,24 +24,20 @@ use crate::state::{check_marker_name, replace_collision_markers, Marker, MAX_MAR
 pub(super) const BINDINGS: &[Binding] = &[
     Binding::new("marker", "set_marker", &[Str("name"), Triple("point")])
         .fixed(&[("kind", "point")])
-        .excluded(&["object", "direction", "x0", "y0", "z0", "x1", "y1", "z1"])
-        .without_options(),
+        .excluded(&["object", "direction", "x0", "y0", "z0", "x1", "y1", "z1"]),
     Binding::new(
         "connector",
         "set_marker",
         &[Str("name"), List("point"), List("direction")],
     )
     .fixed(&[("kind", "connector")])
-    .excluded(&["object", "x0", "y0", "z0", "x1", "y1", "z1"])
-    .without_options(),
+    .excluded(&["object", "x0", "y0", "z0", "x1", "y1", "z1"]),
     Binding::new("collision_box", "set_marker", &[Str("name"), Corners])
         .fixed(&[("kind", "box")])
-        .excluded(&["object", "point", "direction"])
-        .without_options(),
+        .excluded(&["object", "point", "direction"]),
     Binding::new("collision_box", "set_marker", &[Corners])
         .fixed(&[("kind", "box")])
-        .excluded(&["object", "name", "point", "direction"])
-        .without_options(),
+        .excluded(&["object", "name", "point", "direction"]),
 ];
 
 pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
@@ -74,6 +70,18 @@ impl Scratch {
     /// name replaces it.
     fn marker(&mut self, name: &str, args: Value) -> Result<(), String> {
         let name = check_marker_name(name)?;
+        // `space: "world"` shifts by the object's position when the run
+        // started, as the shapes' `localize` does.
+        let args = if crate::remote::is_world(&args)? {
+            let offset = match &self.built[self.current].key {
+                BuiltKey::Index(index) => self.view.positions.get(*index).copied(),
+                BuiltKey::Name(_) => None,
+            }
+            .ok_or("space world needs an object of the document; an object this run creates takes local cells")?;
+            crate::remote::marker_to_local(&args, offset)?
+        } else {
+            crate::remote::marker_to_local(&args, (0, 0, 0))?
+        };
         let kind = crate::remote::marker_kind(&args)?;
         let object = self.current_name();
         let marker = Marker {
