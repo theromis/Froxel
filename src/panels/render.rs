@@ -175,6 +175,12 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
             ExportFlag::Split,
         ),
         (
+            "export.pivots",
+            "objectPivots",
+            session.export.object_pivots,
+            ExportFlag::Pivots,
+        ),
+        (
             "export.atlas",
             "colorAtlas",
             session.export.color_atlas,

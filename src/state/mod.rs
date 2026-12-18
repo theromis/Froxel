@@ -888,6 +888,7 @@ pub enum ExportFlag {
     VertexColors,
     Hidden,
     Split,
+    Pivots,
     Atlas,
     Bake,
 }

@@ -19,11 +19,12 @@ use std::path::Path;
 use serde_json::{json, Map, Value};
 
 /// The export options a profile may set: `export_mesh`'s, without `path`.
-pub const OPTION_KEYS: [&str; 17] = [
+pub const OPTION_KEYS: [&str; 18] = [
     "merge",
     "vertexColors",
     "exportHidden",
     "splitObjects",
+    "objectPivots",
     "colorAtlas",
     "aoStrength",
     "aoRadius",

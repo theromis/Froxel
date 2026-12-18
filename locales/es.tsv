@@ -1114,6 +1114,7 @@
 	Pits	Hoyos
 	Pivot	Pivote
 	Pivot at joint	Pivote en la articulación
+	Pivot per object	Pivote por objeto
 	Pixel art	Pixel art
 	Pixelate	Pixelar
 	Pixelate views	Pixelar vistas
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Con Más cercano: tramar el límite entre dos ranuras a lo largo de este número de celdas; 0 lo mantiene nítido.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Con las manos activadas, gira la otra palma hacia ti para colores, tamaño y espejo.
 	With masses: how many cells deeper the grooves between lobes go.	Con masas: cuántas celdas más profundos son los surcos entre lóbulos.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Con una malla por objeto: cada nodo se sitúa en el centro inferior de su objeto, para que un juego mueva y gire un accesorio sobre sí mismo.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Sin pares: el tono más oscuro y el más claro como factores del color de la ranura.
 	World	Mundo
 	World cells	Celdas del mundo

@@ -37,6 +37,11 @@ pub struct MeshExport {
     pub export_hidden: bool,
     /// One mesh node per object, still sharing one skin. Default is one mesh.
     pub split_objects: bool,
+    /// With `split_objects` and no skeleton: each object's node stands at the
+    /// bottom centre of its cells and its vertices are relative to it, so a
+    /// game moves and turns a prop about itself. Off, every node is at the
+    /// origin and its vertices are in the scene's frame.
+    pub object_pivots: bool,
     /// Greedy-merge coplanar faces whatever their palette slot and paint each
     /// cell into a per-mesh colour atlas instead of the 256-wide palette. Faces
     /// with different motion or opacity still stay apart. One rigid mesh only.
@@ -198,6 +203,15 @@ fn check(session: &Session, options: &MeshExport) -> Result<(), String> {
     {
         return Err(
             "The colour atlas needs one rigid mesh: no skeleton, splitObjects or vertexColors."
+                .into(),
+        );
+    }
+    if options.object_pivots && !options.split_objects {
+        return Err("objectPivots places each object's node: set splitObjects.".into());
+    }
+    if options.object_pivots && !session.skeleton.bones.is_empty() {
+        return Err(
+            "objectPivots needs a document without a skeleton: a skinned mesh stays in the bind frame."
                 .into(),
         );
     }
@@ -833,8 +847,34 @@ fn encode_split(session: &Session, options: &MeshExport) -> Result<Vec<u8>, Stri
     for (name, built) in &parts {
         blend |= built.blend;
         let verts = (built.positions.len() / 3) as u32;
+        // The node's pivot: the bottom centre of the part (glTF is Y-up).
+        let pivot = if options.object_pivots {
+            [
+                (built.min[0] + built.max[0]) * 0.5,
+                built.min[1],
+                (built.min[2] + built.max[2]) * 0.5,
+            ]
+        } else {
+            [0.0; 3]
+        };
+        let shifted: Vec<f32>;
+        let (positions, min, max) = if options.object_pivots {
+            shifted = built
+                .positions
+                .iter()
+                .enumerate()
+                .map(|(i, v)| v - pivot[i % 3])
+                .collect();
+            (
+                &shifted,
+                std::array::from_fn::<f32, 3, _>(|axis| built.min[axis] - pivot[axis]),
+                std::array::from_fn::<f32, 3, _>(|axis| built.max[axis] - pivot[axis]),
+            )
+        } else {
+            (&built.positions, built.min, built.max)
+        };
         let pos_off = bin.len();
-        push_f32s(&mut bin, &built.positions);
+        push_f32s(&mut bin, positions);
         let nrm_off = bin.len();
         push_f32s(&mut bin, &built.normals);
         let extra_off = bin.len();
@@ -867,8 +907,8 @@ fn encode_split(session: &Session, options: &MeshExport) -> Result<Vec<u8>, Stri
             "componentType": 5126,
             "count": verts,
             "type": "VEC3",
-            "min": built.min,
-            "max": built.max
+            "min": min,
+            "max": max
         }));
         attributes.insert("NORMAL".into(), json!(accessors.len()));
         views.push(json!({"buffer": 0, "byteOffset": nrm_off, "byteLength": built.normals.len() * 4, "target": 34962}));
@@ -902,6 +942,9 @@ fn encode_split(session: &Session, options: &MeshExport) -> Result<Vec<u8>, Stri
             }]
         }));
         let mut node = json!({"name": part_node_name(name, &mut taken), "mesh": nodes.len()});
+        if options.object_pivots {
+            node["translation"] = json!(pivot);
+        }
         if skinned {
             node["skin"] = json!(0);
         }

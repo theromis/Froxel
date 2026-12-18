@@ -335,7 +335,7 @@ impl Library {
         open: bool,
     ) -> Result<(), String> {
         if !open {
-            session.insert_voxels(&name, &bytes)?;
+            session.insert_voxels(&name, &bytes, None)?;
         } else if crate::mobile::active() {
             mobile.open_library_copy(session, name, bytes);
         } else if session.confirm_close() {

@@ -74,6 +74,7 @@ pub(super) fn build(session: &Session) -> Built {
             merge: true,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,

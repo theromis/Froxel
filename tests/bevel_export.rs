@@ -11,6 +11,7 @@ fn options(bevel: Option<Bevel>) -> MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 3,
@@ -95,6 +96,7 @@ fn every_export_option_writes_and_counts_the_bevel() {
                 "split",
                 MeshExport {
                     split_objects: true,
+                    object_pivots: false,
                     ..options(bevel)
                 },
             ),

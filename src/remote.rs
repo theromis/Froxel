@@ -457,6 +457,10 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "voxel.shell_plates" => edit::shell_plates(session, &params),
         "voxel.components" => edit::components(session, &params),
         "model.check" => model_check::check_model(session, &params),
+        "library.list" => {
+            crate::state::library::list_tool(opt_str(&params, "name")?.as_deref(), true)
+        }
+        "library.insert" => crate::state::library::insert_tool(session, &params),
         "model.repair" => model_check::repair_model(session, &params),
         "voxel.deterrace" => edit::deterrace(session, &params),
         "voxel.reduce_palette" => edit::reduce_palette(session, &params),

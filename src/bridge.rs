@@ -454,6 +454,7 @@ fn export_options(session: &Session) -> crate::export::MeshExport {
         merge: session.export.merge,
         export_hidden: session.export.export_hidden,
         split_objects: session.export.split_objects,
+        object_pivots: session.export.object_pivots,
         color_atlas: session.export.color_atlas,
         ao_strength: session.export.ao_strength,
         ao_radius: session.export.ao_radius,

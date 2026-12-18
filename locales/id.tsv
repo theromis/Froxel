@@ -1114,6 +1114,7 @@
 	Pits	Lubang
 	Pivot	Pivot
 	Pivot at joint	Pivot di sambungan
+	Pivot per object	Pivot per objek
 	Pixel art	Pixel art
 	Pixelate	Pikselkan
 	Pixelate views	Pikselkan tampilan
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Dengan Terdekat: dither batas antara dua slot sepanjang sekian sel; 0 mempertahankannya tajam.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Dengan tangan aktif, hadapkan telapak tangan lainnya ke arah Anda untuk warna, ukuran, dan cermin.
 	With masses: how many cells deeper the grooves between lobes go.	Dengan massa: seberapa dalam (dalam sel) alur antar lobus.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Dengan satu mesh per objek: setiap node berdiri di tengah bawah objeknya, sehingga game memindahkan dan memutar properti pada dirinya sendiri.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Tanpa pasangan: nuansa lebih gelap dan lebih terang sebagai faktor warna slot.
 	World	Dunia
 	World cells	Sel dunia

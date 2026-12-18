@@ -410,6 +410,22 @@ found in `text`, so a generator can end with `repair_model("fill_pockets")`
 whether or not its shapes walled in a pocket (the Faceted Boulder, Clustered
 Tree, and Gabled Cottage starters do).
 
+### Library
+
+```rhai
+let models = list_library();
+let tree = list_library("Clustered Tree");
+insert_library("Clustered Tree", #{ params: #{ seed: 9, height: 18 }, at: [24, 14, 2] });
+```
+
+MCP `list_library` and `insert_library`. `list_library()` returns the
+models as maps (`name`, `category`, `tags`, `parametric`);
+`list_library(name)` returns one with its `params` (`name`, `kind`,
+`value`, `min`, `max`).
+`insert_library(name)` adds a library model as new objects once the script
+has run; `params` builds a parametric model first and
+`at` stands the centre of its box on a cell.
+
 ### Shell plates
 
 ```rhai

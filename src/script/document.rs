@@ -123,6 +123,8 @@ pub(super) const BINDINGS: &[Binding] = &[
         .without_options(),
     // `makeActive` is the window's; a run keeps writing its own object.
     Binding::new("components", "components", &[Str("op")]).excluded(&["index", "makeActive"]),
+    // A library model is new objects: recorded and placed after the run.
+    Binding::new("insert_library", "insert_library", &[Str("name")]),
     // Both act on the object being written.
     Binding::new("check_model", "check_model", &[]).excluded(&["object"]),
     Binding::new("repair_model", "repair_model", &[Str("repair")]).excluded(&["object"]),
@@ -407,6 +409,18 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
         });
     }
 
+    // Every model's parameters at once pass Rhai's map size limit: the list
+    // names the models, and `list_library(name)` gives one with its params.
+    engine.register_fn("list_library", || -> Fallible<Dynamic> {
+        crate::state::library::list_tool(None, false)
+            .map(|reply| dynamic(&reply["models"]))
+            .map_err(runtime)
+    });
+    engine.register_fn("list_library", |name: &str| -> Fallible<Dynamic> {
+        crate::state::library::list_tool(Some(name), true)
+            .map(|reply| dynamic(&reply["models"][0]))
+            .map_err(runtime)
+    });
     let state = scratch.clone();
     engine.register_fn("list_bones", move || -> Array {
         list(&state.borrow().view.bones, "bones")

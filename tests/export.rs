@@ -46,6 +46,7 @@ fn vertex_colors_keep_a_linear_color_attribute() {
             merge: false,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,
@@ -78,6 +79,7 @@ fn unmerged_row_keeps_one_quad_per_face() {
             merge: false,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,
@@ -231,6 +233,7 @@ fn still_export_omits_texcoord_1_and_stays_stable() {
         merge: true,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -253,6 +256,7 @@ fn still_export_omits_texcoord_1_and_stays_stable() {
             merge: false,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,
@@ -285,6 +289,7 @@ fn motion_writes_texcoord_1_for_each_slot() {
         merge: true,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -307,6 +312,7 @@ fn motion_writes_texcoord_1_for_each_slot() {
             merge: false,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,
@@ -347,6 +353,7 @@ fn different_motion_stays_on_separate_quads() {
             merge: true,
             export_hidden: false,
             split_objects: false,
+            object_pivots: false,
             color_atlas: false,
             ao_strength: 0.0,
             ao_radius: 0,
@@ -394,6 +401,7 @@ fn a_clip_is_a_gltf_animation_and_hidden_parts_can_be_their_own_nodes() {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -415,6 +423,7 @@ fn a_clip_is_a_gltf_animation_and_hidden_parts_can_be_their_own_nodes() {
         merge: false,
         export_hidden: true,
         split_objects: true,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -442,6 +451,7 @@ fn neighbouring_quads_share_corners_of_one_slot_and_face() {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -489,6 +499,7 @@ fn split_export() -> MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: true,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -660,6 +671,7 @@ fn atlas_export() -> MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: true,
         ao_strength: 0.0,
         ao_radius: 0,
@@ -848,6 +860,7 @@ fn ao_export(strength: f32, radius: u32) -> MeshExport {
         merge: true,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: strength,
         ao_radius: radius,
@@ -1153,6 +1166,7 @@ fn counts_are_the_triangles_and_quads_the_glb_has() {
         merge,
         export_hidden,
         split_objects,
+        object_pivots: false,
         color_atlas,
         ao_strength,
         ao_radius: 2,
@@ -1395,4 +1409,62 @@ fn a_smooth_track_exports_a_cubic_spline_the_preview_matches() {
         json["animations"][0]["samplers"][0]["interpolation"],
         "STEP"
     );
+}
+
+/// Two props in a scene: with objectPivots each node stands at its
+/// object's bottom centre and its vertices are relative to it.
+#[test]
+fn object_pivots_put_each_node_at_its_bottom_centre() {
+    let mut session = Session::new();
+    session.objects[0].name = "Crate".into();
+    session.objects[0].cells.clear();
+    for x in 0..2 {
+        for y in 0..2 {
+            for z in 0..3 {
+                session.objects[0].cells.insert((x + 10, y + 4, z + 1), 1);
+            }
+        }
+    }
+    let options = MeshExport {
+        merge: true,
+        object_pivots: true,
+        ..split_export()
+    };
+    let bounds = |json: &serde_json::Value| {
+        let accessor = &json["accessors"][json["meshes"][0]["primitives"][0]["attributes"]
+            ["POSITION"]
+            .as_u64()
+            .unwrap() as usize];
+        let point = |key: &str| -> Vec<f64> {
+            (0..3)
+                .map(|axis| accessor[key][axis].as_f64().unwrap())
+                .collect()
+        };
+        (point("min"), point("max"))
+    };
+    // Off, the node is at the origin and the vertices in the scene's frame.
+    let plain = glb_json(&super::encode(&session, &split_export()).unwrap());
+    assert!(plain["nodes"][0].get("translation").is_none());
+    let (low, high) = bounds(&plain);
+    let json = glb_json(&super::encode(&session, &options).unwrap());
+    // The pivot is the bottom centre of the crate (glTF Y up), and the
+    // vertices are relative to it: 2 cells wide, 3 tall, 2 deep.
+    assert_eq!(
+        json["nodes"][0]["translation"],
+        serde_json::json!([(low[0] + high[0]) / 2.0, low[1], (low[2] + high[2]) / 2.0])
+    );
+    assert_eq!(bounds(&json), (vec![-1.0, 0.0, -1.0], vec![1.0, 3.0, 1.0]));
+    // It needs splitObjects, and no skeleton.
+    let alone = MeshExport {
+        split_objects: false,
+        object_pivots: true,
+        ..split_export()
+    };
+    assert!(super::encode(&session, &alone)
+        .unwrap_err()
+        .contains("set splitObjects"));
+    let rig = named_rig();
+    assert!(super::encode(&rig, &options)
+        .unwrap_err()
+        .contains("without a skeleton"));
 }

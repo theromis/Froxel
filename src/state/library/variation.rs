@@ -496,7 +496,7 @@ mod tests {
         let Some(Choice::Insert(name, bytes)) = v.choose(false) else {
             panic!("{}", v.error)
         };
-        scene.insert_voxels(&name, &bytes).unwrap();
+        scene.insert_voxels(&name, &bytes, None).unwrap();
         let added: usize = scene.objects[1..].iter().map(|o| o.cells.len()).sum();
         assert_eq!(added, cells.len());
         scene.undo();

@@ -1114,6 +1114,7 @@
 	Pits	Gropi
 	Pivot	Pivot
 	Pivot at joint	Pivot la îmbinare
+	Pivot per object	Pivot pe obiect
 	Pixel art	Pixel art
 	Pixelate	Pixelare
 	Pixelate views	Pixelare vederi
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Cu Cel mai apropiat: amestecă prin dithering granița dintre două sloturi pe atâtea celule; 0 o păstrează clară.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Cu mâinile active, întoarce cealaltă palmă spre tine pentru culori, mărime și oglindă.
 	With masses: how many cells deeper the grooves between lobes go.	Cu mase: cu câte celule mai adânc merg șanțurile dintre lobi.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Cu o plasă pe obiect: fiecare nod stă în centrul bazei obiectului său, astfel încât un joc mută și rotește un obiect în jurul lui însuși.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Fără perechi: nuanța mai închisă și cea mai deschisă ca factori ai culorii slotului.
 	World	Lume
 	World cells	Celule din lume

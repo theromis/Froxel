@@ -1114,6 +1114,7 @@
 	Pits	Ями
 	Pivot	Опорна точка
 	Pivot at joint	Опорна точка в ставата
+	Pivot per object	Опорна точка за обект
 	Pixel art	Пикселна графика
 	Pixelate	Пикселизиране
 	Pixelate views	Пикселизиране на изгледи
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	С Най-близко: разсейва границата между два слота в толкова клетки; 0 я държи рязка.
 	With hands on, turn your other palm toward you for colours, size and mirror.	С включени ръце обърнете другата си длан към себе си за цветове, размер и огледало.
 	With masses: how many cells deeper the grooves between lobes go.	С маси: с колко клетки по-дълбоко стигат каналите между дяловете.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	При отделна мрежа за всеки обект: всеки възел стои в долния център на своя обект, така че играта мести и върти предмета около самия него.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без двойки: по-тъмният и по-светлият нюанс като коефициенти на цвета на слота.
 	World	Свят
 	World cells	Световни клетки

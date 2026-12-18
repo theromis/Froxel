@@ -1114,6 +1114,7 @@
 	Pits	Jamky
 	Pivot	Pivot
 	Pivot at joint	Pivot v kloubu
+	Pivot per object	Pivot pro každý objekt
 	Pixel art	Pixel art
 	Pixelate	Pixelizovat
 	Pixelate views	Pixelizovat pohledy
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	S Nejbližším: rozptýlit hranici mezi dvěma sloty přes tolik buněk; 0 ji ponechá ostrou.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Se zapnutýma rukama otočte druhou dlaň k sobě: barvy, velikost a zrcadlení.
 	With masses: how many cells deeper the grooves between lobes go.	S hmotami: o kolik buněk hlouběji jdou drážky mezi laloky.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	S jednou sítí na objekt: každý uzel stojí ve středu spodku svého objektu, takže hra posouvá a otáčí předmět kolem něj samotného.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Bez dvojic: tmavší a světlejší odstín jako faktory barvy slotu.
 	World	Svět
 	World cells	Světové buňky

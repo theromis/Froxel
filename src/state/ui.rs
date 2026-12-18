@@ -147,6 +147,7 @@ impl Session {
                     ExportFlag::VertexColors => &mut self.export.vertex_colors,
                     ExportFlag::Hidden => &mut self.export.export_hidden,
                     ExportFlag::Split => &mut self.export.split_objects,
+                    ExportFlag::Pivots => &mut self.export.object_pivots,
                     ExportFlag::Atlas => &mut self.export.color_atlas,
                 };
                 *value = !*value;

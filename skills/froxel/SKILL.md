@@ -561,6 +561,12 @@ refused.
 
 ## Export
 
+- A scene from the library: `list_library` for the models and their
+  parameter ranges, then `insert_library` with `params` (vary `seed` and
+  size) and `at` (the bottom centre on a ground cell); read each reply's
+  `min`/`max` before placing the next. Keep trees around height 18 and
+  spread 9 beside a 20-cell cottage. Export with `splitObjects` and
+  `objectPivots` so each prop is a node at its own base in Godot.
 - Before exporting, run `check_model`: stray voxels, enclosed pockets, and
   (with `symmetry`) unmirrored cells. Fix each with `repair_model`
   (`remove_stray`, `keep_largest`, `fill_pockets`), `dryRun: true` first;

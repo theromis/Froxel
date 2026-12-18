@@ -133,6 +133,7 @@ impl Session {
                 "lodFill",
                 "exportHidden",
                 "splitObjects",
+                "objectPivots",
                 "faceUv",
                 "faceUvSeed",
                 "faceUvSteps",

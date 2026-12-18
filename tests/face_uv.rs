@@ -12,6 +12,7 @@ fn options(vertex_colors: bool, merge: bool, split_objects: bool) -> MeshExport 
         merge,
         export_hidden: false,
         split_objects,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,

@@ -1114,6 +1114,7 @@
 	Pits	Putten
 	Pivot	Draaipunt
 	Pivot at joint	Draaipunt bij gewricht
+	Pivot per object	Draaipunt per object
 	Pixel art	Pixel-art
 	Pixelate	Pixelen
 	Pixelate views	Aanzichten pixelen
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Met Dichtstbij: de grens tussen twee slots over zoveel cellen ditheren; 0 houdt hem scherp.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Met handen aan: draai je andere handpalm naar je toe voor kleuren, grootte en spiegelen.
 	With masses: how many cells deeper the grooves between lobes go.	Met massa's: hoeveel cellen dieper de groeven tussen lobben gaan.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Met één mesh per object: elk knooppunt staat in het midden van de onderkant van zijn object, zodat een game een prop om zichzelf verplaatst en draait.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Zonder paren: de donkerdere en lichtere tint als factoren van de slotkleur.
 	World	Wereld
 	World cells	Wereldcellen

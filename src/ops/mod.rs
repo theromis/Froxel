@@ -134,6 +134,8 @@ pub(crate) const OPS: &[Op] = &[
     op("components", "voxel.components", Write, BATCH),
     op("check_model", "model.check", Read, 0),
     op("repair_model", "model.repair", Write, 0),
+    op("list_library", "library.list", Read, 0),
+    op("insert_library", "library.insert", Write, 0),
     op(
         "surface_stroke",
         "voxel.surface_stroke",

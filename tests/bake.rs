@@ -19,6 +19,7 @@ fn options(bake: Option<Bake>) -> MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: true,
         ao_strength: 0.0,
         ao_radius: crate::bridge::DEFAULT_AO_RADIUS,

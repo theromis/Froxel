@@ -1114,6 +1114,7 @@
 	Pits	Kuopat
 	Pivot	Nivelpiste
 	Pivot at joint	Nivelpiste niveleen
+	Pivot per object	Kääntöpiste objektia kohden
 	Pixel art	Pikselitaide
 	Pixelate	Pikselöi
 	Pixelate views	Pikselöi näkymät
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Lähin-tilassa: rasteroi kahden paikan raja näin monen solun matkalle; 0 pitää sen terävänä.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Kun kädet ovat käytössä, käännä toinen kämmen itseesi päin: värit, koko ja peilaus.
 	With masses: how many cells deeper the grooves between lobes go.	Massojen kanssa: kuinka monta solua syvemmälle lohkojen väliset urat menevät.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Yksi verkko objektia kohden: jokainen solmu on objektinsa alareunan keskellä, joten peli siirtää ja kääntää esinettä sen itsensä ympäri.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Ilman pareja: tummempi ja vaaleampi sävy paikan värin kertoimina.
 	World	Maailma
 	World cells	Maailman solut

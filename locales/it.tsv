@@ -1114,6 +1114,7 @@
 	Pits	Buche
 	Pivot	Pivot
 	Pivot at joint	Pivot al giunto
+	Pivot per object	Pivot per oggetto
 	Pixel art	Pixel art
 	Pixelate	Pixelizza
 	Pixelate views	Pixelizza viste
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Con Più vicino: retina il confine tra due slot su questo numero di celle; 0 lo mantiene netto.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Con le mani attive, gira l'altro palmo verso di te per colori, dimensione e specchio.
 	With masses: how many cells deeper the grooves between lobes go.	Con masse: di quante celle i solchi tra i lobi sono più profondi.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Con una mesh per oggetto: ogni nodo sta al centro della base del suo oggetto, così un gioco sposta e ruota un oggetto di scena su sé stesso.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Senza coppie: la tonalità più scura e più chiara come fattori del colore dello slot.
 	World	Mondo
 	World cells	Celle del mondo

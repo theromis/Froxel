@@ -104,6 +104,125 @@ fn run_scene(doc: &mut Session, text: &str, limit: std::time::Duration) -> Resul
     Ok(())
 }
 
+/// MCP `list_library`: the bundled models, and each parametric one's
+/// parameters with their defaults and ranges.
+pub(crate) fn list_tool(name: Option<&str>, params: bool) -> Result<Value, String> {
+    let all = starters();
+    if let Some(name) = name {
+        if !all
+            .iter()
+            .any(|asset| asset.name.eq_ignore_ascii_case(name))
+        {
+            return Err(format!(
+                "no library model `{name}`; list_library lists them"
+            ));
+        }
+    }
+    let models: Vec<Value> = all
+        .into_iter()
+        .filter(|asset| name.is_none_or(|name| asset.name.eq_ignore_ascii_case(name)))
+        .map(|asset| {
+            let mut out = serde_json::json!({
+                "name": asset.name,
+                "category": asset.category,
+                "tags": asset.tags.trim(),
+                "parametric": asset.parametric,
+            });
+            if let (true, Source::Script(name, text)) = (params, asset.source) {
+                let mut doc = Session::new();
+                doc.replace_empty();
+                doc.objects[0].name = name.into();
+                if doc.set_script(0, text).is_ok() {
+                    if let Ok(params) = crate::remote::apply(
+                        &mut doc,
+                        "script.params.list",
+                        &serde_json::json!({"object": 0}),
+                    ) {
+                        out["params"] = params["params"].clone();
+                    }
+                }
+            }
+            out
+        })
+        .collect();
+    Ok(serde_json::json!({"count": models.len(), "models": models}))
+}
+
+/// MCP `insert_library`: a bundled model's visible cells as new objects,
+/// built with `params` when it is parametric, at `at` (the bottom centre)
+/// or right of the scene. One undo step.
+pub(crate) fn insert_tool(session: &mut Session, params: &Value) -> Result<Value, String> {
+    let name = params["name"].as_str().ok_or("name is required")?;
+    let asset = starters()
+        .into_iter()
+        .find(|asset| asset.name.eq_ignore_ascii_case(name))
+        .ok_or_else(|| format!("no library model `{name}`; list_library lists them"))?;
+    let values = params.get("params").filter(|values| !values.is_null());
+    let bytes = match (&asset.source, values) {
+        (Source::Script(script, text), Some(values)) => {
+            let mut doc = Session::new();
+            doc.replace_empty();
+            doc.objects[0].name = script.to_string();
+            doc.set_script(0, text)?;
+            crate::remote::apply(
+                &mut doc,
+                "script.params",
+                &serde_json::json!({"object": 0, "values": values}),
+            )?;
+            doc.regenerate_script_within(0, Some(crate::script::SCRIPT_TIMEOUT))?;
+            doc.vox_bytes()?
+        }
+        (_, Some(_)) => return Err(format!("{} has no parameters", asset.name)),
+        (source, None) => source.bytes()?,
+    };
+    let at = match params.get("at") {
+        None | Some(Value::Null) => None,
+        Some(Value::Array(items)) if items.len() == 3 => {
+            let mut at = [0i32; 3];
+            for (slot, item) in at.iter_mut().zip(items) {
+                *slot = item
+                    .as_i64()
+                    .and_then(|v| i32::try_from(v).ok())
+                    .ok_or("at must be whole world cells [x, y, z]")?;
+            }
+            Some(at)
+        }
+        Some(_) => return Err("at must be whole world cells [x, y, z]".into()),
+    };
+    let added = session.insert_voxels(&asset.name, &bytes, at)?;
+    let objects: Vec<Value> = added
+        .map(|index| {
+            let object = &session.objects[index];
+            let t = object.translation;
+            let mut low = [i32::MAX; 3];
+            let mut high = [i32::MIN; 3];
+            for c in object.cells.keys() {
+                for (axis, v) in [c.0 + t.0, c.1 + t.1, c.2 + t.2].into_iter().enumerate() {
+                    low[axis] = low[axis].min(v);
+                    high[axis] = high[axis].max(v);
+                }
+            }
+            serde_json::json!({
+                "index": index,
+                "name": object.name,
+                "voxels": object.cells.len(),
+                "min": low,
+                "max": high,
+            })
+        })
+        .collect();
+    let total: usize = session
+        .objects
+        .iter()
+        .map(|object| object.cells.len())
+        .sum();
+    Ok(serde_json::json!({
+        "model": asset.name,
+        "objects": objects,
+        "sceneVoxels": total,
+    }))
+}
+
 /// The source of the bundled scripted model `name`.
 fn bundled_script(name: &str) -> Result<&'static str, String> {
     starters()
@@ -472,7 +591,16 @@ impl Session {
         Ok(())
     }
 
-    fn insert_voxels(&mut self, name: &str, bytes: &[u8]) -> Result<(), String> {
+    /// Insert the visible cells of `bytes` as new objects, one undo step,
+    /// their palette slots remapped so the scene's colours stay. With `at`,
+    /// the bottom centre of their box lands on that world cell; without, they
+    /// stand right of the scene. Returns the new objects' indices.
+    pub(crate) fn insert_voxels(
+        &mut self,
+        name: &str,
+        bytes: &[u8],
+        at: Option<[i32; 3]>,
+    ) -> Result<std::ops::Range<usize>, String> {
         let mut src = Session::new();
         src.import_bytes(bytes)?;
         let visible = src
@@ -483,14 +611,31 @@ impl Session {
         if visible.is_empty() {
             return Err("No visible voxel cells to insert.".into());
         }
-        let left = visible
-            .iter()
-            .map(|o| o.cells.keys().map(|c| c.0 as i64).min().unwrap() + o.translation.0 as i64)
-            .min()
-            .unwrap();
-        let offset = self
-            .world_bounds()
-            .map_or(0, |(_, max)| max.0 as i64 + 2 - left);
+        // The world box of the visible cells, to place them by.
+        let mut low = [i64::MAX; 3];
+        let mut high = [i64::MIN; 3];
+        for object in &visible {
+            let t = object.translation;
+            for c in object.cells.keys() {
+                for (axis, v) in [c.0 + t.0, c.1 + t.1, c.2 + t.2].into_iter().enumerate() {
+                    low[axis] = low[axis].min(v as i64);
+                    high[axis] = high[axis].max(v as i64);
+                }
+            }
+        }
+        let offset: [i64; 3] = match at {
+            Some(at) => [
+                at[0] as i64 - (low[0] + high[0]).div_euclid(2),
+                at[1] as i64 - (low[1] + high[1]).div_euclid(2),
+                at[2] as i64 - low[2],
+            ],
+            None => [
+                self.world_bounds()
+                    .map_or(0, |(_, max)| max.0 as i64 + 2 - low[0]),
+                0,
+                0,
+            ],
+        };
         let mut used = crate::remote::used_slots(self);
         for object in &self.objects {
             for strand in &object.strands {
@@ -523,9 +668,12 @@ impl Session {
         }
         let mut additions = Vec::new();
         for obj in &visible {
-            let x = i32::try_from(obj.translation.0 as i64 + offset)
-                .map_err(|_| "Model is too far from the origin")?;
-            let position = [x, obj.translation.1, obj.translation.2];
+            let t = obj.translation;
+            let mut position = [0i32; 3];
+            for (axis, v) in [t.0, t.1, t.2].into_iter().enumerate() {
+                position[axis] = i32::try_from(v as i64 + offset[axis])
+                    .map_err(|_| "Model is too far from the origin")?;
+            }
             for &(a, b, c) in obj.cells.keys() {
                 if ![a, b, c]
                     .into_iter()
@@ -550,6 +698,7 @@ impl Session {
                 },
             ));
         }
+        let first = self.objects.len();
         self.transaction(|doc| {
             doc.checkpoint();
             doc.palette = palette;
@@ -578,7 +727,7 @@ impl Session {
             "Inserted visible voxels from {name} as {} static objects.",
             visible.len()
         );
-        Ok(())
+        Ok(first..self.objects.len())
     }
 }
 
@@ -705,7 +854,7 @@ mod tests {
         let before = doc.snapshot();
         let edge = doc.world_bounds().unwrap().1 .0;
         let data = Source::Frog.bytes().unwrap();
-        doc.insert_voxels("Frog", &data).unwrap();
+        doc.insert_voxels("Frog", &data, None).unwrap();
         assert!(doc.objects.len() > 2);
         for slot in before.objects[0].cells.values() {
             assert_eq!(doc.palette[*slot as usize], before.palette[*slot as usize]);
@@ -731,7 +880,7 @@ mod tests {
         doc.palette = [[0; 4]; 256];
         let before = doc.snapshot();
         assert!(doc
-            .insert_voxels("Frog", &Source::Frog.bytes().unwrap())
+            .insert_voxels("Frog", &Source::Frog.bytes().unwrap(), None)
             .unwrap_err()
             .contains("palette"));
         assert!(before == doc.snapshot() && !doc.can_undo());
@@ -1031,6 +1180,110 @@ mod tests {
         assert_eq!(doc.objects.len(), 7);
         assert!(doc.objects[3].cells.len() > before);
         assert_eq!(doc.objects[3].cells.len(), doc.objects[0].cells.len());
+    }
+
+    /// MCP `list_library` and `insert_library`: a parametric model built
+    /// with its parameters, its bottom centre on `at`, the scene's colours
+    /// kept, one undo step.
+    #[test]
+    fn mcp_lists_and_inserts_library_models() {
+        use serde_json::json;
+        let list = crate::remote::apply(&mut Session::new(), "library.list", &json!({})).unwrap();
+        let barrel = list["models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|m| m["name"] == "Oak Barrel")
+            .unwrap();
+        assert_eq!(barrel["parametric"], true);
+        assert_eq!(barrel["params"][0]["name"], "height");
+        assert_eq!(barrel["params"][0]["value"], 16);
+        let mut doc = Session::new();
+        doc.replace_empty();
+        doc.palette[1] = [1, 2, 3, 255];
+        doc.objects[0].cells.insert((0, 0, 0), 1);
+        let before = doc.snapshot();
+        let reply = crate::remote::apply(
+            &mut doc,
+            "library.insert",
+            &json!({"name": "oak barrel", "params": {"height": 8, "radius": 3}, "at": [20, 5, 1]}),
+        )
+        .unwrap();
+        assert_eq!(reply["model"], "Oak Barrel");
+        let object = &reply["objects"][0];
+        assert_eq!(object["name"], "Oak Barrel");
+        assert_eq!(object["min"][2], 1);
+        assert_eq!(object["max"][2], 8);
+        let centre = |axis: usize| {
+            (object["min"][axis].as_i64().unwrap() + object["max"][axis].as_i64().unwrap())
+                .div_euclid(2)
+        };
+        assert_eq!((centre(0), centre(1)), (20, 5));
+        assert_eq!(reply["sceneVoxels"], 1 + object["voxels"].as_u64().unwrap());
+        // The scene's slot 1 keeps its colour.
+        assert_eq!(doc.palette[1], [1, 2, 3, 255]);
+        // A short narrow barrel is mostly oak: two hoops and no end rim.
+        let cells = &doc.objects[object["index"].as_u64().unwrap() as usize].cells;
+        let iron = doc
+            .palette
+            .iter()
+            .position(|c| c[..3] == [62, 62, 66])
+            .unwrap() as u8;
+        let rows: std::collections::BTreeSet<i32> = cells
+            .iter()
+            .filter(|(_, &slot)| slot == iron)
+            .map(|(c, _)| c.2)
+            .collect();
+        assert_eq!(rows.len(), 2, "{rows:?}");
+        doc.undo();
+        assert!(doc.snapshot() == before);
+        let unknown = crate::remote::apply(&mut doc, "library.insert", &json!({"name": "Castle"}))
+            .unwrap_err();
+        assert!(unknown.contains("list_library lists them"), "{unknown}");
+        let fixed = crate::remote::apply(
+            &mut doc,
+            "library.insert",
+            &json!({"name": "Frog", "params": {"seed": 2}}),
+        )
+        .unwrap_err();
+        assert_eq!(fixed, "Frog has no parameters");
+        let range = crate::remote::apply(
+            &mut doc,
+            "library.insert",
+            &json!({"name": "Oak Barrel", "params": {"height": 99}}),
+        )
+        .unwrap_err();
+        assert!(range.contains("99 is out of range 6..=40"), "{range}");
+    }
+
+    /// Rhai `list_library()` and `insert_library()`: the insert lands as new
+    /// objects once the script has run.
+    #[test]
+    fn a_script_lists_and_inserts_library_models() {
+        let mut doc = Session::new();
+        doc.replace_empty();
+        doc.set_script(
+            0,
+            r#"fill_box(0, 0, 0, 2, 2, 0, 1);
+let models = list_library();
+let found = false;
+for m in models { if m.name == "Oak Barrel" { found = true; } }
+if models.len() < 10 || !found { throw "list: " + models; }
+let barrel = list_library("oak barrel");
+if barrel.params[0].name != "height" { throw "params: " + barrel.params; }
+insert_library("Oak Barrel", #{ params: #{ height: 8, radius: 3 }, at: [20, 0, 1] });"#,
+        )
+        .unwrap();
+        doc.regenerate_script(0).unwrap();
+        let barrel = doc
+            .objects
+            .iter()
+            .position(|o| o.name == "Oak Barrel")
+            .expect("the barrel was inserted");
+        let (low, high) = doc.objects_bounds([barrel]).unwrap();
+        assert_eq!((low.2, high.2), (1, 8));
+        assert_eq!((low.0 + high.0).div_euclid(2), 20);
+        assert_eq!(doc.objects[0].cells.len(), 9);
     }
 
     /// Every starter as it opens: no stray voxels and no enclosed pockets,

@@ -103,6 +103,7 @@ impl Session {
                 merge: true,
                 export_hidden: false,
                 split_objects: false,
+                object_pivots: false,
                 color_atlas: false,
                 ao_strength: 0.0,
                 ao_radius: crate::bridge::DEFAULT_AO_RADIUS,

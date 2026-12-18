@@ -10,6 +10,7 @@ fn options(view: Option<View>) -> MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 0,

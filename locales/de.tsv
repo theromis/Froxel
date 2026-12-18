@@ -1114,6 +1114,7 @@
 	Pits	Gruben
 	Pivot	Drehpunkt
 	Pivot at joint	Drehpunkt am Gelenk
+	Pivot per object	Drehpunkt pro Objekt
 	Pixel art	Pixel-Art
 	Pixelate	Pixeln
 	Pixelate views	Ansichten pixeln
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Mit Nächste: die Grenze zwischen zwei Slots über so viele Zellen dithern; 0 hält sie scharf.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Mit Händen: Dreh die andere Handfläche zu dir für Farben, Größe und Spiegelung.
 	With masses: how many cells deeper the grooves between lobes go.	Mit Massen: wie viele Zellen tiefer die Rillen zwischen Lappen gehen.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Mit einem Mesh pro Objekt: Jeder Knoten steht in der unteren Mitte seines Objekts, sodass ein Spiel ein Requisit um sich selbst bewegt und dreht.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Ohne Paare: der dunklere und hellere Ton als Faktoren der Slotfarbe.
 	World	Welt
 	World cells	Weltzellen

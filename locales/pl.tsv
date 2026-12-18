@@ -1114,6 +1114,7 @@
 	Pits	Dołki
 	Pivot	Punkt obrotu
 	Pivot at joint	Punkt obrotu w stawie
+	Pivot per object	Punkt obrotu dla obiektu
 	Pixel art	Pixel art
 	Pixelate	Pikselizuj
 	Pixelate views	Pikselizuj widoki
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Z Najbliższym: rozpraszaj granicę między dwoma slotami na tylu komórkach; 0 zachowuje ostrość.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Z włączonymi rękami obróć drugą dłoń do siebie: kolory, rozmiar i lustro.
 	With masses: how many cells deeper the grooves between lobes go.	Z masami: o ile komórek głębiej sięgają rowki między płatami.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Z jedną siatką na obiekt: każdy węzeł stoi na środku spodu swojego obiektu, więc gra przesuwa i obraca rekwizyt wokół niego samego.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Bez par: ciemniejszy i jaśniejszy odcień jako współczynniki koloru slotu.
 	World	Świat
 	World cells	Komórki świata

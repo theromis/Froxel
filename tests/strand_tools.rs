@@ -263,6 +263,7 @@ fn options() -> crate::export::MeshExport {
         merge: false,
         export_hidden: false,
         split_objects: false,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.0,
         ao_radius: 3,
@@ -350,6 +351,7 @@ fn every_export_writes_the_strand_boxes_and_counts_them() {
             "split",
             crate::export::MeshExport {
                 split_objects: true,
+                object_pivots: false,
                 ..options()
             },
         ),

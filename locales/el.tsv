@@ -1114,6 +1114,7 @@
 	Pits	Λάκκοι
 	Pivot	Άξονας περιστροφής
 	Pivot at joint	Άξονας στην άρθρωση
+	Pivot per object	Σημείο περιστροφής ανά αντικείμενο
 	Pixel art	Pixel art
 	Pixelate	Εικονοστοιχειοποίηση
 	Pixelate views	Εικονοστοιχειοποίηση όψεων
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Με το Πλησιέστερο: διασπείρει το όριο μεταξύ δύο θέσεων σε τόσα κελιά· 0 το κρατά αιχμηρό.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Με τα χέρια ενεργά, γυρίστε την άλλη παλάμη προς εσάς για χρώματα, μέγεθος και καθρέφτη.
 	With masses: how many cells deeper the grooves between lobes go.	Με μάζες: πόσα κελιά βαθύτερα πηγαίνουν τα αυλάκια μεταξύ των λοβών.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Με ένα πλέγμα ανά αντικείμενο: κάθε κόμβος στέκεται στο κάτω κέντρο του αντικειμένου του, ώστε ένα παιχνίδι να μετακινεί και να περιστρέφει ένα αντικείμενο γύρω από τον εαυτό του.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Χωρίς ζεύγη: η σκουρότερη και η ανοιχτότερη απόχρωση ως συντελεστές του χρώματος της θέσης.
 	World	Κόσμος
 	World cells	Κελιά κόσμου

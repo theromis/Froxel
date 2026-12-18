@@ -1114,6 +1114,7 @@
 	Pits	Ямки
 	Pivot	Опорна точка
 	Pivot at joint	Опорна точка в суглобі
+	Pivot per object	Опорна точка об’єкта
 	Pixel art	Піксель-арт
 	Pixelate	Пікселізувати
 	Pixelate views	Пікселізувати види
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	З Найближчий: дизеринг межі між двома слотами на стількох комірках; 0 — різка межа.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Коли руки ввімкнено, поверніть іншу долоню до себе — там кольори, розмір і дзеркало.
 	With masses: how many cells deeper the grooves between lobes go.	З масами: на скільки комірок глибше йдуть борозни між частками.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	З окремою сіткою на об’єкт: кожен вузол стоїть у центрі основи свого об’єкта, тож гра рухає й обертає предмет навколо нього самого.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без пар: темніший і світліший відтінки як множники кольору слота.
 	World	Світ
 	World cells	Світові комірки

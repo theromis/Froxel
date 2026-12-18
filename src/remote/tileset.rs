@@ -142,6 +142,8 @@ pub(super) fn export_tileset(session: &Session, given: &Value) -> Result<Value, 
         );
     }
     options.split_objects = true;
+    // A tileset places each tile's node itself, at its origin.
+    options.object_pivots = false;
     options.export_hidden = false;
     let origin = Origin::parse(opt_str(params, "origin")?.as_deref())?;
     let size_given = tile_size(params)?;

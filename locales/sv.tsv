@@ -1114,6 +1114,7 @@
 	Pits	Gropar
 	Pivot	Pivot
 	Pivot at joint	Pivot vid led
+	Pivot per object	Pivotpunkt per objekt
 	Pixel art	Pixelkonst
 	Pixelate	Pixelera
 	Pixelate views	Pixelera vyer
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Med Närmaste: gitter gränsen mellan två platser över så många celler; 0 håller den skarp.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Med händer på: vänd din andra handflata mot dig för färger, storlek och spegling.
 	With masses: how many cells deeper the grooves between lobes go.	Med massor: hur många celler djupare spåren mellan flikarna går.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Med ett nät per objekt: varje nod står i bottenmitten av sitt objekt, så att ett spel flyttar och vrider en rekvisita kring sig själv.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Utan par: den mörkare och ljusare nyansen som faktorer av platsens färg.
 	World	Värld
 	World cells	Världsceller

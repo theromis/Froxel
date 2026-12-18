@@ -389,6 +389,7 @@ pub(super) const PANEL: &[PanelProp] = &[
     PanelProp { tool: "export_mesh", key: "merge", label: "Merge faces", hint: "Greedy-merge coplanar faces of one palette slot.", soft: None, digits: None, speed: None },
     PanelProp { tool: "export_mesh", key: "vertexColors", label: "Vertex colors", hint: "Store a linear COLOR_0 on each vertex instead of the palette texture.", soft: None, digits: None, speed: None },
     PanelProp { tool: "export_mesh", key: "exportHidden", label: "Hidden objects", hint: "Include hidden objects.", soft: None, digits: None, speed: None },
+    PanelProp { tool: "export_mesh", key: "objectPivots", label: "Pivot per object", hint: "With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.", soft: None, digits: None, speed: None },
     PanelProp { tool: "export_mesh", key: "splitObjects", label: "One mesh per object", hint: "One mesh node per object, still sharing one skin, so a game can hide a part.", soft: None, digits: None, speed: None },
     PanelProp { tool: "export_mesh", key: "colorAtlas", label: "Colour atlas", hint: "Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.", soft: None, digits: None, speed: None },
     PanelProp { tool: "export_mesh", key: "aoStrength", label: "Occlusion", hint: "Bake ambient occlusion so crevices, joints, and undersides export darker; 0 is off.", soft: Some((0.0, 1.0)), digits: Some(2), speed: None },

@@ -131,6 +131,7 @@ fn mesh_params_round_trip_through_the_export_options() {
         vertex_colors: true,
         export_hidden: false,
         split_objects: true,
+        object_pivots: false,
         color_atlas: false,
         ao_strength: 0.5,
         ao_radius: 3,

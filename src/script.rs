@@ -1487,7 +1487,9 @@ pub fn parse_param(spec: &ParamValue, value: &serde_json::Value) -> Result<Param
             }
             let number = number as f32;
             if number < *min || number > *max {
-                return Err("parameter value is out of range".into());
+                return Err(format!(
+                    "parameter value {number} is out of range {min:?}..={max:?}"
+                ));
             }
             Ok(ParamValue::Float {
                 value: number,
@@ -1497,9 +1499,10 @@ pub fn parse_param(spec: &ParamValue, value: &serde_json::Value) -> Result<Param
         }
         ParamValue::Int { min, max, .. } => {
             let number = value.as_i64().ok_or("parameter value must be an integer")?;
-            let number = i32::try_from(number).map_err(|_| "parameter value is out of range")?;
+            let out = || format!("parameter value {number} is out of range {min}..={max}");
+            let number = i32::try_from(number).map_err(|_| out())?;
             if number < *min || number > *max {
-                return Err("parameter value is out of range".into());
+                return Err(out());
             }
             Ok(ParamValue::Int {
                 value: number,

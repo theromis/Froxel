@@ -1114,6 +1114,7 @@
 	Pits	Çukurlar
 	Pivot	Pivot
 	Pivot at joint	Pivot eklemde
+	Pivot per object	Nesne başına pivot
 	Pixel art	Piksel sanatı
 	Pixelate	Pikselleştir
 	Pixelate views	Görünümleri pikselleştir
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	En yakın ile: iki yuva arasındaki sınırı bu kadar hücre boyunca titreştirir (dithering); 0 keskin tutar.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Eller açıkken renkler, boyut ve ayna için diğer avucunuzu kendinize çevirin.
 	With masses: how many cells deeper the grooves between lobes go.	Kütleler ile: loblar arasındaki olukların kaç hücre daha derine indiği.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Nesne başına bir ağ ile: her düğüm nesnesinin alt ortasında durur, böylece oyun bir eşyayı kendi etrafında taşır ve döndürür.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Çiftler olmadan: daha koyu ve daha açık ton, yuvanın renginin çarpanları olarak.
 	World	Dünya
 	World cells	Dünya hücreleri

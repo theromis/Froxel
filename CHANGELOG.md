@@ -4,6 +4,12 @@
 
 ### Added
 
+- MCP `list_library` and `insert_library`, and Rhai `list_library()` and
+  `insert_library()`: the Model Library's starters, with their parameters
+  and ranges, inserted into a scene with parameters and a cell to stand on.
+- `objectPivots` on `export_mesh` (Pivot per object in the Export section):
+  with one mesh per object, each node stands at its object's bottom centre,
+  so a scene of props imports into a game as nodes it can move one by one.
 - MCP `check_model` and `repair_model`, and Rhai `check_model()` and
   `repair_model()`: the Model check section's findings (disconnected parts,
   pockets, hollows, asymmetry) and its repairs (remove stray voxels, keep
@@ -115,6 +121,9 @@
 
 ### Fixed
 
+- Short or narrow Oak Barrels (under 14 or 10 cells tall, under 4.5 cells
+  in radius) are oak again: fewer hoops, and no iron rim on the ends.
+- Library parameter errors name the value and the range it must be in.
 - The desktop's system dialogs speak the interface language: the question
   to save before closing and its Save, Don't Save, and Cancel buttons,
   folder titles, and file type names were English in every language.

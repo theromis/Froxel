@@ -1114,6 +1114,7 @@
 	Pits	Gödrök
 	Pivot	Forgáspont
 	Pivot at joint	Forgáspont az ízületnél
+	Pivot per object	Forgáspont objektumonként
 	Pixel art	Pixel art
 	Pixelate	Pixelesítés
 	Pixelate views	Nézetek pixelesítése
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Legközelebbivel: a két hely közötti határ ditherelése ennyi cellán át; 0 élesen hagyja.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Bekapcsolt kezekkel fordítsd a másik tenyered magad felé: színek, méret és tükrözés.
 	With masses: how many cells deeper the grooves between lobes go.	Tömegekkel: hány cellával mélyebbek a lebenyek közötti hornyok.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Objektumonkénti hálóval: minden csomópont az objektuma alsó közepén áll, így a játék a tárgyat önmaga körül mozgatja és forgatja.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Párok nélkül: a sötétebb és világosabb árnyalat a hely színének tényezőiként.
 	World	Világ
 	World cells	Világcellák

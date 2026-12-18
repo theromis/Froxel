@@ -1114,6 +1114,7 @@
 	Pits	Hố
 	Pivot	Pivot
 	Pivot at joint	Pivot tại khớp
+	Pivot per object	Điểm xoay theo đối tượng
 	Pixel art	Pixel art
 	Pixelate	Pixel hóa
 	Pixelate views	Pixel hóa góc nhìn
@@ -1744,6 +1745,7 @@
 	With Nearest: dither the boundary between two slots over this many cells; 0 keeps it sharp.	Với Gần nhất: hòa sắc ranh giới giữa hai ô màu trên chừng này ô; 0 giữ sắc nét.
 	With hands on, turn your other palm toward you for colours, size and mirror.	Khi bật tay, xoay lòng bàn tay kia về phía bạn để chọn màu, cỡ và đối xứng.
 	With masses: how many cells deeper the grooves between lobes go.	Với khối lớn: rãnh giữa các thùy sâu hơn bao nhiêu ô.
+	With one mesh per object: each node stands at its object's bottom centre, so a game moves and turns a prop about itself.	Với một lưới cho mỗi đối tượng: mỗi nút đứng ở tâm đáy của đối tượng, để trò chơi di chuyển và xoay một đạo cụ quanh chính nó.
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Không có cặp: sắc tối và sáng hơn theo hệ số của màu ô màu.
 	World	Thế giới
 	World cells	Ô thế giới
