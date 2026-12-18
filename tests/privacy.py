@@ -36,6 +36,16 @@ class PrivacyTests(unittest.TestCase):
         self.assertNotIn("assistant text", privacy.findings(b"Clau\0de Code", binary=True))
         self.assertIn("device", privacy.findings(b"ZY" + b"12345678", binary=True))
 
+    def test_reviewed_binary_text(self):
+        seam = b"entered unreachable code" + b"x-kde-passwordManagerHint"
+        credit = "Jakub Steiner (jimmac@" + "gmail.com)"
+        for data in [seam, credit.encode(), credit.encode("utf-16-be"), credit.encode("utf-16-le")]:
+            self.assertFalse(list(privacy.findings(b"\0" + data + b"\0", binary=True)), data)
+        self.assertIn("assistant text", privacy.findings(seam))
+        self.assertIn("personal email", privacy.findings(credit.encode()))
+        for other in [b"Code" + b"x-kde", b"Steiner (other@" + b"gmail.com)"]:
+            self.assertTrue(list(privacy.findings(seam + b"\0" + other, binary=True)), other)
+
     def test_plugin_references_are_scoped(self):
         plugin = b"Claude" + b" Code"
         text = b"In " + plugin + b", the plugin adds the server"

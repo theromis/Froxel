@@ -33,6 +33,15 @@ PLUGIN_REFERENCES = {
 }
 # Extract just ASCII-range UTF-16 runs in either byte order, even at odd offsets.
 # Removing every NUL would join unrelated strings and destroy word boundaries.
+# Reviewed third-party text in executables, blanked before the rules run there.
+# Rust stores string literals end to end, so std's panic text "unreachable code"
+# can run into the next literal (on x86_64 Linux, an X11 atom starting with "x").
+# The Wayland title-bar font that sctk-adwaita embeds (Cantarell, SIL OFL) carries
+# its author's public credit, as plain text and in UTF-16.
+BINARY_TEXT = {
+    "assistant text": (b"entered unreachable code",),
+    "personal email": (b"Jakub Steiner (jimmac@" + b"gmail.com)",),
+}
 WIDE = re.compile(rb"[ -~](?:\x00[ -~]){3,}")
 CLAUDE_TRAILER = re.compile(
     rb"(?im)^Co-Authored-By:[ \t]+Claude(?: [a-z0-9.\-]+)* <noreply@anthropic\.com>[ \t]*\r?$"
@@ -51,13 +60,18 @@ def findings(data, name="", binary=False):
                 raw = raw.replace(reference.format("Claude" + " Code").encode(), b" ", 1)
         if label == "device UUID" and binary:
             continue  # Executables contain unrelated build UUIDs.
+        text = wide
+        if binary:
+            for reference in BINARY_TEXT.get(label, ()):
+                raw = raw.replace(reference, b" ")
+                text = text.replace(reference, b" ")
         if label in {"personal email", "home path", "device", "device UUID"} and name in {
             "vendor/eframe/Cargo.toml", "vendor/egui-wgpu/Cargo.toml", "vendor/winit/Cargo.toml",
             "vendor/eframe/src/native/file_storage.rs", "vendor/eframe/src/web/web_logger.rs",
             "vendor/winit/src/event.rs",
         }:
             continue
-        if pattern.search(raw) or pattern.search(wide):
+        if pattern.search(raw) or pattern.search(text):
             yield label
 
 
