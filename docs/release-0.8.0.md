@@ -62,18 +62,25 @@ Checked with `v0.7.0` built from its tag, through MCP on both sides.
 
 ## Platforms
 
+Draft v0.8.0 comes from [run 50322236925](https://github.com/theromis/Froxel/actions/runs/50322236925)
+on `86e9ead` (2026-12-18): 20 files and `SHA256SUMS.txt`, every checksum
+verified after download. The first attempt lost iOS and Apple Vision Pro to a
+lack of `macos-26` runners; the second built them. The privacy check is clean
+on the executables of the `.zip`, `.tar.gz`, and `.apk` files; the `.deb`,
+`.rpm`, and `.dmg` were not unpacked.
+
 | Platform | Release step | State |
 | --- | --- | --- |
-| macOS | `.dmg`, `.zip` from the release run; signing secrets | not run |
-| Mac App Store | `store-0.8.0-macos` artifact, `upload-stores` | not run |
-| Windows | x64, x86, arm64 `.zip`; Microsoft Store bundle; winget, Scoop, Chocolatey | not run |
-| Linux | `.tar.gz`, `.deb`, `.rpm`; apt, COPR, OBS, AUR, Snap, Flathub, Homebrew | not run |
-| FreeBSD | `.tar.gz` | not run |
-| Android | `.apk`; Google Play bundle; F-Droid, Amazon, Galaxy Store | not run |
-| iOS | `.ipa`; App Store Connect with `upload-stores` | not run |
-| Froxel Space | `vision-store=true`; `submit-review` for its first review | not run |
-| Godot | `godot-addon.zip`, `godot-assetlib.zip` | not run |
-| Blender | `blender-addon.zip` (Blender 4.2 LTS) | not run |
+| macOS | `.dmg`, `.zip` from the release run; signing secrets | built; signed, notarized, starts with `--version` |
+| Mac App Store | `store-0.8.0-macos` artifact, `upload-stores` | built, not uploaded |
+| Windows | x64, x86, arm64 `.zip`; Microsoft Store bundle; winget, Scoop, Chocolatey | built, not run |
+| Linux | `.tar.gz`, `.deb`, `.rpm`; apt, COPR, OBS, AUR, Snap, Flathub, Homebrew | built, not run |
+| FreeBSD | `.tar.gz` | built, not run |
+| Android | `.apk`; Google Play bundle; F-Droid, Amazon, Galaxy Store | built, not run |
+| iOS | `.ipa`; App Store Connect with `upload-stores` | built, not uploaded |
+| Froxel Space | `vision-store=true`; `submit-review` for its first review | built, not uploaded |
+| Godot | `godot-addon.zip`, `godot-assetlib.zip` | packaged |
+| Blender | `blender-addon.zip` (Blender 4.2 LTS) | packaged |
 | itch.io, Steam | after the GitHub release | not run |
 
 ## Not tested
