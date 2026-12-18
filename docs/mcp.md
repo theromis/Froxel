@@ -1113,8 +1113,9 @@ of the object, so it never acts on stale findings:
 - `fill_pockets` fills each pocket with the colour most of its walls have.
 
 Look first with `dryRun: true`: it replies with `removed`, `filled`, and
-`text` and changes nothing. A repair no finding offers is refused with what
-the check found.
+`text` and changes nothing. When no finding offers the repair, nothing
+changes either: `applied` is false, `finding` is null, and `text` says what
+the check found, so a generator can end with a repair it may not need.
 
 ```json
 {"name": "check_model", "arguments": {"symmetry": "X"}}

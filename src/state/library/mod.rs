@@ -1033,6 +1033,33 @@ mod tests {
         assert_eq!(doc.objects[3].cells.len(), doc.objects[0].cells.len());
     }
 
+    /// Every starter as it opens: no stray voxels and no enclosed pockets,
+    /// which `check_model` would report and export as hidden faces.
+    #[test]
+    fn starters_have_no_stray_voxels_or_pockets() {
+        use crate::state::check::Repair;
+        for asset in starters() {
+            let bytes = asset.bytes().unwrap();
+            let mut doc = Session::new();
+            doc.open_library_copy(&asset.name, &bytes).unwrap();
+            let report =
+                crate::remote::apply(&mut doc, "model.check", &serde_json::json!({})).unwrap();
+            for finding in report["findings"].as_array().unwrap() {
+                for repair in [Repair::RemoveStray, Repair::FillPockets] {
+                    assert!(
+                        !finding["repairs"]
+                            .as_array()
+                            .unwrap()
+                            .contains(&repair.name().into()),
+                        "{}: {}",
+                        asset.name,
+                        finding["text"]
+                    );
+                }
+            }
+        }
+    }
+
     /// The parameter table of `docs/asset-library.md`, built from what each
     /// parametric starter declares when it runs with its defaults.
     fn parameter_table() -> String {

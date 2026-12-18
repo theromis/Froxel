@@ -380,13 +380,20 @@ fn mcp_checks_and_repairs_with_a_dry_run_first() {
     .unwrap();
     assert_eq!(done["text"], "Remove stray voxels: removes 2 voxels.");
     assert_eq!(done["voxels"], before.len() - 2);
-    // Fixed: the same repair no longer applies, and says why.
-    let again = crate::remote::apply(&mut doc, "model.repair", &json!({"repair": "remove_stray"}))
-        .unwrap_err();
+    // Fixed: the same repair now changes nothing, adds no undo step, and
+    // says why.
+    let undo_steps = doc.undo.len();
+    let again =
+        crate::remote::apply(&mut doc, "model.repair", &json!({"repair": "remove_stray"})).unwrap();
+    assert_eq!(again["applied"], false);
+    assert_eq!(again["finding"], serde_json::Value::Null);
     assert!(
-        again.starts_with("remove_stray does not apply. Rock: 2 disconnected parts (1 separate details, 0 stray groups)"),
+        again["text"].as_str().unwrap().starts_with(
+            "Nothing to repair with remove_stray. Rock: 2 disconnected parts (1 separate details, 0 stray groups)"
+        ),
         "{again}"
     );
+    assert_eq!(doc.undo.len(), undo_steps);
     doc.undo();
     assert!(doc.objects[0].cells == before);
     let err =

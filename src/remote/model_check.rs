@@ -87,7 +87,9 @@ pub(crate) fn finding_json(finding: &Finding) -> Value {
 }
 
 /// The repair of `cells` as `(x, y, z, slot)` writes (slot 0 removes) and
-/// the reply without `applied`. Refused when no finding offers it.
+/// the reply without `applied`. With no finding offering it there are no
+/// writes, `finding` is null, and `text` says what the check found, so a
+/// script can repair unconditionally.
 pub(crate) fn plan(
     object: usize,
     name: &str,
@@ -98,20 +100,33 @@ pub(crate) fn plan(
         vec![(object, name.to_string(), false, Cells::from(cells.clone()))],
         Options::default(),
     );
-    let finding = findings
+    let Some(finding) = findings
         .iter()
         .find(|finding| finding.repairs().contains(&repair))
-        .ok_or_else(|| {
-            let found: Vec<String> = findings.iter().map(Finding::text).collect();
-            if found.is_empty() {
-                format!(
-                    "{} does not apply: the check finds nothing in {name}.",
-                    repair.name()
-                )
-            } else {
-                format!("{} does not apply. {}", repair.name(), found.join(" "))
-            }
-        })?;
+    else {
+        let found: Vec<String> = findings.iter().map(Finding::text).collect();
+        let text = if found.is_empty() {
+            format!("Nothing to repair: the check finds nothing in {name}.")
+        } else {
+            format!(
+                "Nothing to repair with {}. {}",
+                repair.name(),
+                found.join(" ")
+            )
+        };
+        return Ok((
+            Vec::new(),
+            json!({
+                "object": object,
+                "name": name,
+                "repair": repair.name(),
+                "finding": null,
+                "removed": 0,
+                "filled": 0,
+                "text": text,
+            }),
+        ));
+    };
     let (remove, fill) = finding.plan(repair, cells)?;
     let mut writes: Writes = remove.iter().map(|c| (c.0, c.1, c.2, 0)).collect();
     writes.extend(fill.iter().map(|(c, slot)| (c.0, c.1, c.2, *slot as i32)));
@@ -161,7 +176,7 @@ pub(super) fn repair_model(session: &mut Session, params: &Value) -> Result<Valu
     let object = object_arg(session, params, "object")?.unwrap_or(session.selected);
     let target = &session.objects[object];
     let (writes, mut reply) = plan(object, &target.name, &target.cells, repair)?;
-    let dry = opt_bool(params, "dryRun")?.unwrap_or(false);
+    let dry = opt_bool(params, "dryRun")?.unwrap_or(false) || writes.is_empty();
     if !dry {
         session.transaction(|doc| {
             let cells = &mut doc.objects[object].cells;

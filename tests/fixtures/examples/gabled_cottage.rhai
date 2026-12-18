@@ -59,3 +59,7 @@ fill_box(half + 3, -4, 0, half + 3, -4, 3, 4);
 let cx = w - 6;
 generate(cx, d - 6, height, cx + 4, d - 2, height + half + 3, "prism",
     #{axis: "z", sides: chimney, wall: 1, open: "max", palette: 5});
+
+// The chimney's ring walls off a bit of the attic; fill such pockets, so the
+// mesh has no hidden faces. The attic itself stays hollow when it is large.
+repair_model("fill_pockets");

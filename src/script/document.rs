@@ -303,10 +303,11 @@ fn repair_model(state: &Rc<RefCell<Scratch>>, args: Args) -> Fallible<Dynamic> {
     let name = scratch.name();
     let (writes, mut reply) =
         remote::repair_plan(0, &name, scratch.cells(), repair).map_err(runtime)?;
-    if !dry {
+    let apply = !dry && !writes.is_empty();
+    if apply {
         scratch.apply(&writes).map_err(runtime)?;
     }
-    reply["applied"] = json!(!dry);
+    reply["applied"] = json!(apply);
     reply["voxels"] = json!(scratch.cells().len());
     if let Some(map) = reply.as_object_mut() {
         map.remove("object");

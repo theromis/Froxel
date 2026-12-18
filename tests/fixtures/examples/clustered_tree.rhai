@@ -58,3 +58,7 @@ let leaves = foliage([3, 4, 5, 6, 7], #{
     ragged: 0.4, light: 1.0, dark: 1.0, masses: masses, groove: 2, seed: seed
 });
 if leaves.clumps == 0 { throw "no clumps"; }
+
+// Overlapping clumps can wall in empty cells; fill them, so the mesh has no
+// hidden faces.
+repair_model("fill_pockets");

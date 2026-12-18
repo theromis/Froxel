@@ -115,6 +115,10 @@
 
 ### Fixed
 
+- The Faceted Boulder, Clustered Tree, and Gabled Cottage starters (and the
+  Island Hamlet's cottage) no longer wall in empty pockets, which exported
+  as hidden faces; a test keeps every starter free of stray voxels and
+  pockets.
 - Counts in the window read "Voxels: 675", "(cells: 1)", or "Finish (points: 3)" instead of "1 cells", and take a correct form in every language: before, Russian, Ukrainian, Polish, Bulgarian, and the other translations put a single plural form after any number.
 - The recovery list gives a copy's age in hours after the first hour and in days after two ("16 h ago", not "1008 min ago"), and its buttons are finger-sized on phones and tablets.
 - Inspector section headings in Greek are written in capitals without accents (ΑΝΤΙΚΕΙΜΕΝΟ, ΣΕΝΑΡΙΟ), as Greek capitals are.

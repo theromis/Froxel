@@ -70,3 +70,6 @@ weather(b.min[0], b.min[1], b.min[2], b.max[0], b.max[1], b.max[2],
     #{chip: 0.25, pits: 0.04, noise: [1, 2], seed: seed});
 moss(b.min[0] - 1, b.min[1] - 1, b.min[2], b.max[0] + 1, b.max[1] + 1, b.max[2] + 1, [3, 4],
     #{amount: 0.5, curtains: 0.3, seed: seed});
+
+// Chips can wall in an empty cell; fill it, so the mesh has no hidden faces.
+repair_model("fill_pockets");

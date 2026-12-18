@@ -405,7 +405,10 @@ MCP `check_model` and `repair_model` on the object being written.
 `remove_stray`, `keep_largest`, or `fill_pockets` at once, after a fresh
 check, and returns `#{name, repair, finding, removed, filled, text,
 applied, voxels}`; with `dryRun` it changes nothing. A repair no finding
-offers stops the script with what the check found.
+offers changes nothing and returns `applied: false` with what the check
+found in `text`, so a generator can end with `repair_model("fill_pockets")`
+whether or not its shapes walled in a pocket (the Faceted Boulder, Clustered
+Tree, and Gabled Cottage starters do).
 
 ### Shell plates
 
