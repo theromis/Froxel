@@ -8,7 +8,9 @@ when the state below changes.
 ## Where things stand
 
 - The [privacy checks](releasing.md#source-and-binary-privacy) cover tracked
-  content and Rust distribution builds. The four-view measurement test now
+  content and Rust distribution builds. The scanner preserves NUL boundaries,
+  checks UTF-16 strings separately and allows only reviewed plugin references.
+  Git attribution is outside the scope of privacy findings. The four-view measurement test now
   generates rectangular cells locally and runs on every checkout.
 
 - The viewport now instances repeated chunk geometry. Run

@@ -19,7 +19,7 @@ class PrivacyTests(unittest.TestCase):
     def test_rules(self):
         for value, category in [
             ("sample@" + "gmail.com", "personal email"),
-            ("aaaabbbb-" + "1111-2222-3333-abcdefabcdef", "device"),
+            ("aaaabbbb-" + "1111-2222-3333-abcdefabcdef", "device UUID"),
             ("frog" + "-world", "internal project"),
             ("Claude" + " Code", "assistant text"),
             ("ghp_" + "x" * 36, "credential"),
@@ -27,7 +27,30 @@ class PrivacyTests(unittest.TestCase):
         ]:
             self.assertIn(category, privacy.findings(value.encode()))
         self.assertFalse(list(privacy.findings(b"/src/cargo/registry/src/lib.rs")))
-        self.assertFalse(list(privacy.findings(b"Claude" + b" Code", "README.md")))
+
+    def test_binary_boundaries(self):
+        for word in ["Code" + "x", "Chat" + "GPT", "Claude" + " Code"]:
+            for encoding in ["ascii", "utf-16-le", "utf-16-be"]:
+                data = ("prefix\0" + word + "\0suffix").encode(encoding)
+                self.assertIn("assistant text", privacy.findings(data, binary=True))
+        self.assertNotIn("assistant text", privacy.findings(b"Clau\0de Code", binary=True))
+        self.assertIn("device", privacy.findings(b"ZY" + b"12345678", binary=True))
+
+    def test_plugin_references_are_scoped(self):
+        plugin = b"Claude" + b" Code"
+        text = b"In " + plugin + b", the plugin adds the server"
+        self.assertFalse(list(privacy.findings(text, "README.md")))
+        self.assertIn("assistant text", privacy.findings(text, "other.md"))
+        for word in [plugin, b"Code" + b"x", b"Chat" + b"GPT"]:
+            self.assertIn("assistant text", privacy.findings(text + b" " + word, "README.md"))
+        self.assertIn("assistant text", privacy.findings(text, "README.md", binary=True))
+
+    def test_commit_attribution(self):
+        trailer = b"Co-Authored-By: Claude" + b" Code <noreply@anthropic.com>"
+        self.assertEqual(privacy.CLAUDE_TRAILER.sub(b"", trailer), b"")
+        self.assertIn("assistant text", privacy.findings(trailer))
+        self.assertIn("assistant text", privacy.findings(
+            privacy.CLAUDE_TRAILER.sub(b"", b"Body: " + trailer)))
 
     def test_apk(self):
         with tempfile.TemporaryDirectory() as work:

@@ -307,3 +307,10 @@ Style is `rustfmt.toml`. Run `cargo fmt` before every commit and keep
 `cargo fmt --check` clean; do not hand-format against it.
 
 Comments, docs, and UI strings are English.
+
+## Privacy reviews
+
+Git author and committer email addresses and automatic Claude co-author
+trailers are expected attribution. Keep them as configured. The exception
+applies only to Git attribution. Check tracked files and distribution
+binaries as described in docs/releasing.md.

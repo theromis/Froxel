@@ -12,33 +12,52 @@ RULES = {
     "personal email": rb"@(?:gmail|icloud|outlook)\.com\b",
     "internal project": rb"frog[ _-]?world|pumpy[ _-]?zoo|bubble[ _-]?stop|jumpy[ _-]?arcade|lonje[ _-]?games",
     "private layout": rb"~[/]work/|scripts[/]player/pond_camera|themes[/]world/level_|scenes[/]regions/old_pond",
-    "device": rb"\b(?:ZY[0-9A-Z]{8}|[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\b",
+    "device": rb"\bZY[0-9A-Z]{8}\b",
+    "device UUID": rb"\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b",
     "assistant text": rb"\b(?:code[x]|chat[g]pt|claude[ ]code)\b",
     "credential": rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[a-z0-9]{35,}|github_pat_[a-z0-9_]{70,}|AKIA[A-Z0-9]{16}|AIza[0-9A-Za-z_-]{35}|sk-proj-[a-z0-9_-]{40,}",
 }
 PATTERNS = {k: re.compile(v, re.I) for k, v in RULES.items()}
-# Public plugin installation, packaging and registry references.
-PLUGIN_DOCS = {"README.md", "CHANGELOG.md", "docs/mcp.md", "docs/registries.md",
-               "docs/releasing.md", "tools/sync_versions.py", ".github/workflows/release.yml"}
+# Only the reviewed plugin references are public. Other text in those
+# files, including another mention on the same line, still gets checked.
+PLUGIN_REFERENCES = {
+    "README.md": ("In {}, the plugin adds the server",),
+    "CHANGELOG.md": ("and {} keeps only the first 4096", "The repository is a {} plugin marketplace"),
+    "docs/mcp.md": ("For {}, the repository is also a plugin", "server (in {}, `/mcp` and reconnect)"),
+    "docs/registries.md": ("| {} plugin marketplace |", "## {} plugin marketplace",
+                           "repository in {} does not start it as a project server"),
+    "docs/releasing.md": ("`server.json`, the {}\n`.claude-plugin/plugin.json`",
+                          "{} plugin is read from `main`"),
+    "tools/sync_versions.py": ("the {} plugin.json",),
+    ".github/workflows/release.yml": ("server.json, and the {}\n      # plugin carry",),
+}
+# Extract just ASCII-range UTF-16 runs in either byte order, even at odd offsets.
+# Removing every NUL would join unrelated strings and destroy word boundaries.
+WIDE = re.compile(rb"[ -~](?:\x00[ -~]){3,}")
+CLAUDE_TRAILER = re.compile(
+    rb"(?im)^Co-Authored-By:[ \t]+Claude(?: [a-z0-9.\-]+)* <noreply@anthropic\.com>[ \t]*\r?$"
+)
 
 
 def findings(data, name="", binary=False):
+    wide = b""
     if b"\x00" in data:
-        # Windows paths and metadata can be UTF-16.
-        data = data.replace(b"\x00", b"")
+        wide = b"\n".join(m[0][::2] for m in WIDE.finditer(data))
     for label, pattern in PATTERNS.items():
-        if label == "assistant text" and name in PLUGIN_DOCS:
-            if not re.search(rb"\b(?:code[x]|chat[g]pt)\b", data):
-                continue
-        if label == "device" and binary:
+        raw = data
+        if label == "assistant text" and not binary and name in PLUGIN_REFERENCES:
+            raw = raw.replace(b"\r\n", b"\n")
+            for reference in PLUGIN_REFERENCES[name]:
+                raw = raw.replace(reference.format("Claude" + " Code").encode(), b" ", 1)
+        if label == "device UUID" and binary:
             continue  # Executables contain unrelated build UUIDs.
-        if label in {"personal email", "home path", "device"} and name in {
+        if label in {"personal email", "home path", "device", "device UUID"} and name in {
             "vendor/eframe/Cargo.toml", "vendor/egui-wgpu/Cargo.toml", "vendor/winit/Cargo.toml",
             "vendor/eframe/src/native/file_storage.rs", "vendor/eframe/src/web/web_logger.rs",
             "vendor/winit/src/event.rs",
         }:
             continue
-        if pattern.search(data):
+        if pattern.search(raw) or pattern.search(wide):
             yield label
 
 
@@ -85,6 +104,8 @@ def history():
                 continue
             if kind != b"blob":
                 data = data.partition(b"\n\n")[2]
+            if kind == b"commit":
+                data = CLAUDE_TRAILER.sub(b"", data)
             yield name, name.encode() + b"\n" + data, kind.decode(), oid.decode()[:12]
         proc.stdin.close()
         if proc.wait():

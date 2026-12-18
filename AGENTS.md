@@ -11,3 +11,11 @@ attached phones. Update it when the state it describes changes.
 
 Talk to the user in Russian. Everything written to the repository is
 English.
+
+## Privacy reviews
+
+Treat author and committer email addresses in Git metadata and automatic
+Claude co-author trailers as normal attribution. Do not flag them, change
+Git identities or rewrite history to remove them. This exception applies
+only to Git attribution. Check file contents, documentation, paths, secrets
+and distributed binaries with the rules in docs/releasing.md.

@@ -34,8 +34,10 @@ libraries, store metadata and signed installers still need separate review.
 For an audit, fetch all branches and tags in a full clone and run
 `python3 tools/privacy.py --history`. This read-only report counts distinct
 Git objects by category, not occurrences. Historical matches cause a nonzero
-exit. It omits author and committer fields. Use a verified GitHub noreply
-address for new commits if you want to keep personal email out of metadata.
+exit. Git author and committer fields and automatic Claude co-author
+trailers are expected attribution and excluded from findings. File contents
+remain subject to the checks. Only the specific plugin references listed in
+`tools/privacy.py` are exempt from the assistant text check.
 
 ## Prepare the version
 
