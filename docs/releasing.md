@@ -622,9 +622,9 @@ The update stays in the Registering state in Seller Portal; with
 `submit-review` it is submitted for review. The API changes only an app that
 is registered and for sale, so register the app (`com.lonje.froxel`, no
 Google Mobile Services) and submit its first version by hand in
-[Seller Portal](https://seller.samsungapps.com). Samsung asks for commercial
-seller status before it distributes any app, a free one too; the check takes
-several days. An app needs target API level 33 or higher, a 64-bit binary,
+[Seller Portal](https://seller.samsungapps.com). Samsung takes Android
+apps, free ones too, only from a corporate commercial seller, which needs a
+D-U-N-S number; the check takes several days. An app needs target API level 33 or higher, a 64-bit binary,
 and 16 KB page alignment. The store page and the secrets below are configured
 in Terraform, outside this repository.
 
