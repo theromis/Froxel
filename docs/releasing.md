@@ -355,8 +355,8 @@ record is configured in Terraform in the lonjegames repository,
 3. App Store Connect: the visionOS app Froxel Space (6848886191, SKU
    `froxel-space`), free, everywhere but mainland China, 4+, no third-party
    content, no high motion, with the listing from `packaging/visionos/store/`
-   in 33 locales. Still to do: App Privacy (no data collected: room and hand
-   data stay on the device, `PrivacyInfo.xcprivacy`) and screenshots. The
+   in 33 locales, and App Privacy "Data Not Collected" (room and hand data
+   stay on the device, `PrivacyInfo.xcprivacy`). Still to do: screenshots. The
    record's first version is 1.0 until `asc_release.py` renames it to the
    build's version, Froxel's own.
 
