@@ -103,7 +103,13 @@ fn the_vision_pro_listing_covers_every_locale_within_the_store_limits() {
             ("description", 4000),
             ("keywords", 100),
         ] {
-            let length = field(key).chars().count();
+            // App Store Connect counts the keywords in UTF-8 bytes and the other fields in characters.
+            let text = field(key);
+            let length = if key == "keywords" {
+                text.len()
+            } else {
+                text.chars().count()
+            };
             assert!(
                 length > 0 && length <= limit,
                 "{locale} {key}: {length} of {limit}"
