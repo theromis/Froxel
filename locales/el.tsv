@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Βαθμονομεί κάθε χάρτη ως προς το περίβλημα της σιλουέτας.
 	Calibrate each region of the depth map on its own against the silhouettes.	Βαθμονομεί κάθε περιοχή του χάρτη βάθους ξεχωριστά ως προς τις σιλουέτες.
 	Camera	Κάμερα
+	Camera presets	Προεπιλογές κάμερας
 	Camera presets…	Προρυθμίσεις κάμερας…
 	Cancel	Άκυρο
 	Cancelled: the last finished sheet is shown.	Ακυρώθηκε: εμφανίζεται το τελευταίο ολοκληρωμένο φύλλο.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Επιλογές εξαγωγής και προϋπολογισμός για ένα είδος παιχνιδιού: desktop, mobile, web ή ένα αποθηκευμένο αρχείο προφίλ
 	Export sprite animation	Εξαγωγή κίνησης sprite
 	Export sprite sheet	Εξαγωγή φύλλου sprite
+	Export the models to	Εξαγωγή των μοντέλων σε
+	Export the variants to	Εξαγωγή των παραλλαγών σε
 	Export tileset…	Εξαγωγή σετ πλακιδίων…
 	Export variants…	Εξαγωγή παραλλαγών…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Η Εξαγωγή παραλλαγών… γράφει νέο manifest μόνο με τα εξαγόμενα σύνολα αντί να τα συγχωνεύει σε αυτό του φακέλου (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Μπροστά
 	Front–back	Μπρος–πίσω
 	Froxel core	Πυρήνας Froxel
+	Froxel export profile	Προφίλ εξαγωγής Froxel
+	Froxel project	Έργο Froxel
 	Full	Πλήρες
 	Game	Παιχνίδι
 	Game view	Όψη Game
@@ -601,6 +606,7 @@
 	Grab	Πιάσιμο
 	Gradient	Διαβάθμιση
 	Grant Folder Access…	Παραχώρηση πρόσβασης σε φάκελο…
+	Grant Froxel access to a folder	Δώστε στο Froxel πρόσβαση σε φάκελο
 	Greedy-merge coplanar faces of one palette slot.	Συγχωνεύει τις συνεπίπεδες έδρες μιας θέσης παλέτας.
 	Grid	Πλέγμα
 	Groove	Αυλάκι
@@ -777,6 +783,7 @@
 	Light preset	Προρύθμιση φωτός
 	Light presets…	Προρυθμίσεις φωτός…
 	Lighten	Φώτισμα
+	Lighting presets	Προεπιλογές φωτισμού
 	Line	Γραμμή
 	Linear	Γραμμικό
 	Lines	Γραμμές
@@ -1297,8 +1304,10 @@
 	Save As…	Αποθήκευση ως…
 	Save Render	Αποθήκευση απόδοσης
 	Save a new model	Αποθήκευση νέου μοντέλου
+	Save changes to {0} before closing?	Αποθήκευση αλλαγών στο {0} πριν από το κλείσιμο;
 	Save changes to {0}?	Αποθήκευση αλλαγών στο {0};
 	Save copy	Αποθήκευση αντιγράφου
+	Save export profile	Αποθήκευση προφίλ εξαγωγής
 	Save first	Πρώτα αποθήκευση
 	Save model view…	Αποθήκευση όψης μοντέλου…
 	Save preview…	Αποθήκευση προεπισκόπησης…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Διασπορά στο αντικείμενο
 	Scatter over selection	Διασπορά στην επιλογή
 	Scene	Σκηνή
+	Scene JSON	JSON σκηνής
 	Script	Σενάριο
 	Sculpt	Γλυπτική
 	Seam	Ραφή
@@ -1661,6 +1671,7 @@
 	Undo	Αναίρεση
 	Ungroup	Κατάργηση ομάδας
 	Unparent	Αφαίρεση γονέα
+	Unsaved changes	Μη αποθηκευμένες αλλαγές
 	Untitled	Χωρίς τίτλο
 	Up	Πάνω
 	Up from the path.	Προς τα πάνω από τη διαδρομή.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Σε χρήση: οι θέσεις που ήδη χρησιμοποιεί το αντικείμενο. Νέες: έως N νέα χρώματα ομαδοποιημένα από του φύλλου, σε ελεύθερες θέσεις, με μάτια και στόματα να κρατούν τα δικά τους. Θέσεις: οι θέσεις της λίστας.
 	Uses the views, crops, and background of Carve from views.	Χρησιμοποιεί τις όψεις, τις περικοπές και το φόντο του Σκαλίσματος από όψεις.
 	V	V
+	Variants JSON	JSON παραλλαγών
 	Variation	Παραλλαγή
 	Vertex	Κορυφή
 	Vertex colors	Χρώματα κορυφών

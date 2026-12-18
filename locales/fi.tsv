@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Kalibroi jokainen kartta siluettikuorta vasten.
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibroi syvyyskartan jokainen alue erikseen siluetteja vasten.
 	Camera	Kamera
+	Camera presets	Kameran esiasetukset
 	Camera presets…	Kameran esiasetukset…
 	Cancel	Peruuta
 	Cancelled: the last finished sheet is shown.	Peruutettu: viimeisin valmis arkki näytetään.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Vientiasetukset ja budjetti pelityypille: desktop, mobile, web tai tallennettu profiilitiedosto
 	Export sprite animation	Vie sprite-animaatio
 	Export sprite sheet	Vie sprite-arkki
+	Export the models to	Vie mallit kohteeseen
+	Export the variants to	Vie muunnelmat kohteeseen
 	Export tileset…	Vie laattasarja…
 	Export variants…	Vie variantit…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Vie variantit… kirjoittaa uuden manifestin vain viedyillä joukoilla sen sijaan, että yhdistäisi kansion olemassa olevaan (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Edestä
 	Front–back	Edestä–takaa
 	Froxel core	Froxelin ydin
+	Froxel export profile	Froxelin vientiprofiili
+	Froxel project	Froxel-projekti
 	Full	Täysi
 	Game	Peli
 	Game view	Pelinäkymä
@@ -601,6 +606,7 @@
 	Grab	Tartu
 	Gradient	Liukuväri
 	Grant Folder Access…	Myönnä kansion käyttöoikeus…
+	Grant Froxel access to a folder	Anna Froxelille pääsy kansioon
 	Greedy-merge coplanar faces of one palette slot.	Yhdistä saman paletin paikan samassa tasossa olevat tahkot.
 	Grid	Ruudukko
 	Groove	Ura
@@ -777,6 +783,7 @@
 	Light preset	Valon esiasetus
 	Light presets…	Valon esiasetukset…
 	Lighten	Vaalenna
+	Lighting presets	Valaistuksen esiasetukset
 	Line	Viiva
 	Linear	Lineaarinen
 	Lines	Viivat
@@ -1297,8 +1304,10 @@
 	Save As…	Tallenna nimellä…
 	Save Render	Tallenna renderöinti
 	Save a new model	Tallenna uusi malli
+	Save changes to {0} before closing?	Tallennetaanko kohteen {0} muutokset ennen sulkemista?
 	Save changes to {0}?	Tallennetaanko muutokset kohteeseen {0}?
 	Save copy	Tallenna kopio
+	Save export profile	Tallenna vientiprofiili
 	Save first	Tallenna ensin
 	Save model view…	Tallenna mallinäkymä…
 	Save preview…	Tallenna esikatselu…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Sirottele objektiin
 	Scatter over selection	Sirottele valintaan
 	Scene	Kohtaus
+	Scene JSON	Näkymän JSON
 	Script	Skripti
 	Sculpt	Muotoilu
 	Seam	Sauma
@@ -1661,6 +1671,7 @@
 	Undo	Kumoa
 	Ungroup	Pura ryhmä
 	Unparent	Poista vanhempi
+	Unsaved changes	Tallentamattomia muutoksia
 	Untitled	Nimetön
 	Up	Ylös
 	Up from the path.	Ylös polusta.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Käytetyt: paikat, joita objekti jo käyttää. Uudet: enintään N uutta väriä klusteroituna arkin väreistä vapaisiin paikkoihin, silmät ja suut omina pitäen. Paikat: luetellut paikat.
 	Uses the views, crops, and background of Carve from views.	Käyttää Kaiverra näkymistä -toiminnon näkymiä, rajauksia ja taustaa.
 	V	V
+	Variants JSON	Muunnelmien JSON
 	Variation	Muunnelma
 	Vertex	Verteksi
 	Vertex colors	Verteksivärit

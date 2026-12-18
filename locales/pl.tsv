@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Kalibruj każdą mapę względem otoczki sylwetek.
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibruj każdy region mapy głębi osobno względem sylwetek.
 	Camera	Kamera
+	Camera presets	Ustawienia kamery
 	Camera presets…	Presety kamer…
 	Cancel	Anuluj
 	Cancelled: the last finished sheet is shown.	Anulowano: wyświetlany jest ostatni ukończony arkusz.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opcje eksportu i budżet dla rodzaju gry: desktop, mobile, web lub zapisany plik profilu
 	Export sprite animation	Eksportuj animację sprite'a
 	Export sprite sheet	Eksportuj arkusz sprite'ów
+	Export the models to	Eksportuj modele do
+	Export the variants to	Eksportuj warianty do
 	Export tileset…	Eksportuj zestaw kafelków…
 	Export variants…	Eksportuj warianty…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Eksportuj warianty… zapisuje nowy manifest tylko z eksportowanymi zestawami zamiast łączyć z tym w folderze (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Przód
 	Front–back	Przód–tył
 	Froxel core	Rdzeń Froxela
+	Froxel export profile	Profil eksportu Froxel
+	Froxel project	Projekt Froxel
 	Full	Pełny
 	Game	Gra
 	Game view	Widok gry
@@ -601,6 +606,7 @@
 	Grab	Chwyć
 	Gradient	Gradient
 	Grant Folder Access…	Przyznaj dostęp do folderu…
+	Grant Froxel access to a folder	Daj Froxelowi dostęp do folderu
 	Greedy-merge coplanar faces of one palette slot.	Scal współpłaszczyznowe ściany jednego slotu palety (greedy).
 	Grid	Siatka
 	Groove	Rowek
@@ -777,6 +783,7 @@
 	Light preset	Preset światła
 	Light presets…	Presety światła…
 	Lighten	Rozjaśnij
+	Lighting presets	Ustawienia oświetlenia
 	Line	Linia
 	Linear	Liniowy
 	Lines	Linie
@@ -1297,8 +1304,10 @@
 	Save As…	Zapisz jako…
 	Save Render	Zapisz render
 	Save a new model	Zapisz nowy model
+	Save changes to {0} before closing?	Zapisać zmiany w {0} przed zamknięciem?
 	Save changes to {0}?	Zapisać zmiany w {0}?
 	Save copy	Zapisz kopię
+	Save export profile	Zapisz profil eksportu
 	Save first	Najpierw zapisz
 	Save model view…	Zapisz widok modelu…
 	Save preview…	Zapisz podgląd…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Rozrzuć na obiekcie
 	Scatter over selection	Rozrzuć na zaznaczeniu
 	Scene	Scena
+	Scene JSON	JSON sceny
 	Script	Skrypt
 	Sculpt	Rzeźba
 	Seam	Szew
@@ -1661,6 +1671,7 @@
 	Undo	Cofnij
 	Ungroup	Rozgrupuj
 	Unparent	Odłącz od rodzica
+	Unsaved changes	Niezapisane zmiany
 	Untitled	Bez tytułu
 	Up	W górę
 	Up from the path.	W górę od ścieżki.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Używane: sloty, których obiekt już używa. Nowe: do N nowych kolorów sklastrowanych z kolorów arkusza, w wolnych slotach, z zachowaniem oczu i ust. Sloty: wymienione sloty.
 	Uses the views, crops, and background of Carve from views.	Używa widoków, kadrów i tła z Rzeźbienia z widoków.
 	V	V
+	Variants JSON	JSON wariantów
 	Variation	Wariacja
 	Vertex	Wierzchołek
 	Vertex colors	Kolory wierzchołków

@@ -188,3 +188,56 @@ fn failed_open_keeps_the_current_save_target() {
     assert_eq!(session.path, Some(path));
     assert!(session.has_unsaved_changes());
 }
+
+/// The phone's file prompts in every language: no text cut off.
+#[cfg(test)]
+#[test]
+fn every_language_fits_the_file_prompts() {
+    let mut problems = Vec::new();
+    for language in crate::i18n::LANGUAGES {
+        crate::i18n::set_for_this_thread(language.code);
+        let prompts = [
+            ("unsaved", FilePrompt::Unsaved(NextDocument::New)),
+            (
+                "name",
+                FilePrompt::Name(
+                    "Model 2".into(),
+                    None,
+                    tr!("Name already in use. Choose another name.").into(),
+                ),
+            ),
+            (
+                "error",
+                FilePrompt::Error("The file could not be read: unexpected end of file.".into()),
+            ),
+        ];
+        for (name, prompt) in prompts {
+            let ctx = egui::Context::default();
+            crate::apply_theme(&ctx);
+            let mut session = Session::new();
+            let mut mobile = MobileUi {
+                prompt: Some(prompt),
+                ..MobileUi::default()
+            };
+            let mut output = None;
+            for _ in 0..3 {
+                let input = egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(320.0, 640.0),
+                    )),
+                    ..Default::default()
+                };
+                let mut out = ctx.run_ui(input, |ui| show(ui.ctx(), &mut session, &mut mobile));
+                out.textures_delta.clear();
+                output = Some(out);
+            }
+            assert!(mobile.prompt.is_some(), "{} {name} closed", language.code);
+            for cut in crate::panels::cut_texts(&output.unwrap(), 320.0) {
+                problems.push(format!("{} {name}: {cut}", language.code));
+            }
+        }
+    }
+    crate::i18n::set_for_this_thread("en");
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}

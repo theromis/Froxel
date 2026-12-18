@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Kalibrasi setiap peta terhadap hull siluet.
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrasi setiap wilayah peta kedalaman secara terpisah terhadap siluet.
 	Camera	Kamera
+	Camera presets	Preset kamera
 	Camera presets…	Preset kamera…
 	Cancel	Batal
 	Cancelled: the last finished sheet is shown.	Dibatalkan: lembar terakhir yang selesai ditampilkan.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opsi ekspor dan anggaran untuk suatu jenis game: desktop, mobile, web, atau file profil tersimpan
 	Export sprite animation	Ekspor animasi sprite
 	Export sprite sheet	Ekspor sprite sheet
+	Export the models to	Ekspor model ke
+	Export the variants to	Ekspor varian ke
 	Export tileset…	Ekspor set petak…
 	Export variants…	Ekspor varian…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Ekspor varian… menulis manifest baru hanya dengan set yang diekspor alih-alih menggabungkan ke manifest di folder (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Depan
 	Front–back	Depan–belakang
 	Froxel core	Inti Froxel
+	Froxel export profile	Profil ekspor Froxel
+	Froxel project	Proyek Froxel
 	Full	Penuh
 	Game	Game
 	Game view	Tampilan game
@@ -601,6 +606,7 @@
 	Grab	Ambil
 	Gradient	Gradasi
 	Grant Folder Access…	Beri Akses Folder…
+	Grant Froxel access to a folder	Beri Froxel akses ke folder
 	Greedy-merge coplanar faces of one palette slot.	Gabungkan secara greedy sisi koplanar dari satu slot palet.
 	Grid	Kisi
 	Groove	Alur
@@ -777,6 +783,7 @@
 	Light preset	Preset cahaya
 	Light presets…	Preset cahaya…
 	Lighten	Terangkan
+	Lighting presets	Preset pencahayaan
 	Line	Garis
 	Linear	Linear
 	Lines	Garis
@@ -1297,8 +1304,10 @@
 	Save As…	Simpan Sebagai…
 	Save Render	Simpan Render
 	Save a new model	Simpan model baru
+	Save changes to {0} before closing?	Simpan perubahan pada {0} sebelum menutup?
 	Save changes to {0}?	Simpan perubahan pada {0}?
 	Save copy	Simpan salinan
+	Save export profile	Simpan profil ekspor
 	Save first	Simpan dulu
 	Save model view…	Simpan tampilan model…
 	Save preview…	Simpan pratinjau…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Sebar di atas objek
 	Scatter over selection	Sebar di atas seleksi
 	Scene	Adegan
+	Scene JSON	JSON adegan
 	Script	Skrip
 	Sculpt	Pahat
 	Seam	Kampuh
@@ -1661,6 +1671,7 @@
 	Undo	Urungkan
 	Ungroup	Pisahkan grup
 	Unparent	Lepas induk
+	Unsaved changes	Perubahan belum disimpan
 	Untitled	Tanpa judul
 	Up	Atas
 	Up from the path.	Ke atas dari jalur.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Terpakai: slot yang sudah dipakai objek. Baru: hingga N warna baru yang dikluster dari warna lembar, di slot bebas, dengan mata dan mulut tetap tersendiri. Slot: slot yang tercantum.
 	Uses the views, crops, and background of Carve from views.	Memakai tampilan, potongan, dan latar dari Pahat dari tampilan.
 	V	V
+	Variants JSON	JSON varian
 	Variation	Variasi
 	Vertex	Verteks
 	Vertex colors	Warna verteks

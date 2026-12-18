@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Kalibrovat každou mapu vůči obálce siluet.
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrovat každou oblast hloubkové mapy samostatně vůči siluetám.
 	Camera	Kamera
+	Camera presets	Předvolby kamery
 	Camera presets…	Předvolby kamer…
 	Cancel	Zrušit
 	Cancelled: the last finished sheet is shown.	Zrušeno: zobrazen je poslední dokončený arch.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Volby exportu a rozpočet pro druh hry: desktop, mobile, web nebo uložený soubor profilu
 	Export sprite animation	Exportovat animaci spritu
 	Export sprite sheet	Exportovat sprite sheet
+	Export the models to	Exportovat modely do
+	Export the variants to	Exportovat varianty do
 	Export tileset…	Exportovat sadu dlaždic…
 	Export variants…	Exportovat varianty…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Exportovat varianty… zapíše nový manifest jen s exportovanými sadami místo sloučení s tím ve složce (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Zepředu
 	Front–back	Zepředu–dozadu
 	Froxel core	Jádro Froxelu
+	Froxel export profile	Profil exportu Froxel
+	Froxel project	Projekt Froxel
 	Full	Plný
 	Game	Hra
 	Game view	Herní pohled
@@ -601,6 +606,7 @@
 	Grab	Uchopit
 	Gradient	Přechod
 	Grant Folder Access…	Udělit přístup ke složce…
+	Grant Froxel access to a folder	Udělit Froxelu přístup ke složce
 	Greedy-merge coplanar faces of one palette slot.	Hladově sloučit koplanární stěny jednoho slotu palety.
 	Grid	Mřížka
 	Groove	Drážka
@@ -777,6 +783,7 @@
 	Light preset	Předvolba světla
 	Light presets…	Předvolby světla…
 	Lighten	Zesvětlit
+	Lighting presets	Předvolby osvětlení
 	Line	Čára
 	Linear	Lineární
 	Lines	Čáry
@@ -1297,8 +1304,10 @@
 	Save As…	Uložit jako…
 	Save Render	Uložit render
 	Save a new model	Uložit nový model
+	Save changes to {0} before closing?	Uložit změny v {0} před zavřením?
 	Save changes to {0}?	Uložit změny v {0}?
 	Save copy	Uložit kopii
+	Save export profile	Uložit profil exportu
 	Save first	Nejdřív uložit
 	Save model view…	Uložit pohled modelu…
 	Save preview…	Uložit náhled…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Rozptýlit po objektu
 	Scatter over selection	Rozptýlit po výběru
 	Scene	Scéna
+	Scene JSON	JSON scény
 	Script	Skript
 	Sculpt	Modelování
 	Seam	Šev
@@ -1661,6 +1671,7 @@
 	Undo	Zpět
 	Ungroup	Zrušit skupinu
 	Unparent	Zrušit rodiče
+	Unsaved changes	Neuložené změny
 	Untitled	Bez názvu
 	Up	Nahoru
 	Up from the path.	Nahoru od dráhy.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Použité: sloty, které objekt již používá. Nové: až N nových barev shlukovaných z barev archu, ve volných slotech, s vlastními sloty pro oči a ústa. Sloty: uvedené sloty.
 	Uses the views, crops, and background of Carve from views.	Používá pohledy, výřezy a pozadí z Vyřezat z pohledů.
 	V	V
+	Variants JSON	JSON variant
 	Variation	Variace
 	Vertex	Vrchol
 	Vertex colors	Barvy vrcholů

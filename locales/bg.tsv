@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Калибрира всяка карта спрямо обвивката на силуета.
 	Calibrate each region of the depth map on its own against the silhouettes.	Калибрира всяка област от картата на дълбочината поотделно спрямо силуетите.
 	Camera	Камера
+	Camera presets	Пресети на камерата
 	Camera presets…	Пресети на камерата…
 	Cancel	Отказ
 	Cancelled: the last finished sheet is shown.	Отказано: показан е последният завършен лист.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Настройки за експорт и бюджет за вид игра: desktop, mobile, web или запазен файл с профил
 	Export sprite animation	Изнасяне на спрайт анимация
 	Export sprite sheet	Експорт на спрайт лист
+	Export the models to	Експортиране на моделите в
+	Export the variants to	Експортиране на вариантите в
 	Export tileset…	Експорт на плочки…
 	Export variants…	Експорт на варианти…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Експорт на варианти… записва нов манифест само с експортираните набори, вместо да ги слива с този в папката (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Отпред
 	Front–back	Отпред–отзад
 	Froxel core	Ядро на Froxel
+	Froxel export profile	Профил за експорт на Froxel
+	Froxel project	Проект на Froxel
 	Full	Пълен
 	Game	Игра
 	Game view	Изглед Game
@@ -601,6 +606,7 @@
 	Grab	Хващане
 	Gradient	Преливане
 	Grant Folder Access…	Даване на достъп до папка…
+	Grant Froxel access to a folder	Дайте на Froxel достъп до папка
 	Greedy-merge coplanar faces of one palette slot.	Сливане на копланарни стени от един слот на палитрата.
 	Grid	Мрежа
 	Groove	Канал
@@ -777,6 +783,7 @@
 	Light preset	Пресет на светлината
 	Light presets…	Пресети на светлината…
 	Lighten	Изсветли
+	Lighting presets	Пресети на осветлението
 	Line	Линия
 	Linear	Линейно
 	Lines	Линии
@@ -1297,8 +1304,10 @@
 	Save As…	Запис като…
 	Save Render	Запиши рендера
 	Save a new model	Запиши нов модел
+	Save changes to {0} before closing?	Да се запазят ли промените в {0} преди затваряне?
 	Save changes to {0}?	Да се запишат ли промените в {0}?
 	Save copy	Запиши копие
+	Save export profile	Запазване на профила за експорт
 	Save first	Първо запази
 	Save model view…	Запис на изглед на модела…
 	Save preview…	Запис на преглед…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Разпръсни върху обекта
 	Scatter over selection	Разпръсни върху селекцията
 	Scene	Сцена
+	Scene JSON	JSON на сцена
 	Script	Скрипт
 	Sculpt	Скулптиране
 	Seam	Шев
@@ -1661,6 +1671,7 @@
 	Undo	Отмяна
 	Ungroup	Разгрупиране
 	Unparent	Откачи
+	Unsaved changes	Незапазени промени
 	Untitled	Без име
 	Up	Нагоре
 	Up from the path.	Нагоре от пътя.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Използвани: слотовете, които обектът вече използва. Нови: до N нови цвята, групирани от тези на листа, в свободни слотове, като очите и устата пазят своите. Слотове: изброените слотове.
 	Uses the views, crops, and background of Carve from views.	Използва изгледите, изрязванията и фона от Изрязване от изгледи.
 	V	V
+	Variants JSON	JSON на варианти
 	Variation	Вариант
 	Vertex	Върхове
 	Vertex colors	Цветове по върхове

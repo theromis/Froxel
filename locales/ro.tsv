@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Calibrează fiecare hartă față de învelișul siluetei.
 	Calibrate each region of the depth map on its own against the silhouettes.	Calibrează fiecare regiune a hărții de adâncime separat față de siluete.
 	Camera	Cameră
+	Camera presets	Presetări cameră
 	Camera presets…	Presetări cameră…
 	Cancel	Anulare
 	Cancelled: the last finished sheet is shown.	Anulat: este afișată ultima planșă terminată.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opțiuni de export și un buget pentru un tip de joc: desktop, mobile, web sau un fișier de profil salvat
 	Export sprite animation	Exportă animația sprite
 	Export sprite sheet	Exportă foaia de sprite-uri
+	Export the models to	Exportă modelele în
+	Export the variants to	Exportă variantele în
 	Export tileset…	Exportă setul de dale…
 	Export variants…	Export variante…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Export variante… scrie un manifest nou doar cu seturile exportate în loc să-l combine cu cel din folder (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Față
 	Front–back	Față–spate
 	Froxel core	Nucleul Froxel
+	Froxel export profile	Profil de export Froxel
+	Froxel project	Proiect Froxel
 	Full	Complet
 	Game	Joc
 	Game view	Vedere Joc
@@ -601,6 +606,7 @@
 	Grab	Apucare
 	Gradient	Degrade
 	Grant Folder Access…	Acordă acces la folder…
+	Grant Froxel access to a folder	Dă-i lui Froxel acces la un dosar
 	Greedy-merge coplanar faces of one palette slot.	Combină greedy fețele coplanare ale aceluiași slot de paletă.
 	Grid	Grilă
 	Groove	Șanț
@@ -777,6 +783,7 @@
 	Light preset	Presetare lumină
 	Light presets…	Presetări lumină…
 	Lighten	Luminare
+	Lighting presets	Presetări de iluminare
 	Line	Linie
 	Linear	Liniar
 	Lines	Linii
@@ -1297,8 +1304,10 @@
 	Save As…	Salvare ca…
 	Save Render	Salvează randarea
 	Save a new model	Salvează un model nou
+	Save changes to {0} before closing?	Salvezi modificările din {0} înainte de închidere?
 	Save changes to {0}?	Salvați modificările în {0}?
 	Save copy	Salvează copia
+	Save export profile	Salvează profilul de export
 	Save first	Salvează întâi
 	Save model view…	Salvare vedere model…
 	Save preview…	Salvare previzualizare…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Împrăștie peste obiect
 	Scatter over selection	Împrăștie peste selecție
 	Scene	Scenă
+	Scene JSON	JSON scenă
 	Script	Script
 	Sculpt	Sculptare
 	Seam	Îmbinare
@@ -1661,6 +1671,7 @@
 	Undo	Anulare
 	Ungroup	Degrupează
 	Unparent	Elimină părintele
+	Unsaved changes	Modificări nesalvate
 	Untitled	Fără titlu
 	Up	Sus
 	Up from the path.	În sus de la traseu.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Folosite: sloturile pe care obiectul le folosește deja. Noi: până la N culori noi grupate din cele ale planșei, în sloturi libere, cu ochii și gurile păstrate separat. Sloturi: sloturile listate.
 	Uses the views, crops, and background of Carve from views.	Folosește vederile, decupările și fundalul din Sculptare din vederi.
 	V	V
+	Variants JSON	JSON variante
 	Variation	Variație
 	Vertex	Vârf
 	Vertex colors	Culori de vârf

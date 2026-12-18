@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Kalibrer hvert kart mot silhuettskallet.
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrer hvert område av dybdekartet for seg mot silhuettene.
 	Camera	Kamera
+	Camera presets	Kamerainnstillinger
 	Camera presets…	Kameraforvalg…
 	Cancel	Avbryt
 	Cancelled: the last finished sheet is shown.	Avbrutt: det sist fullførte arket vises.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Eksportvalg og et budsjett for en type spill: desktop, mobile, web eller en lagret profilfil
 	Export sprite animation	Eksporter sprite-animasjon
 	Export sprite sheet	Eksporter spriteark
+	Export the models to	Eksporter modellene til
+	Export the variants to	Eksporter variantene til
 	Export tileset…	Eksporter flissett…
 	Export variants…	Eksporter varianter…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Eksporter varianter… skriver et nytt manifest med bare de eksporterte settene i stedet for å flette inn i det i mappen (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Forfra
 	Front–back	Foran–bak
 	Froxel core	Froxel-kjerne
+	Froxel export profile	Froxel-eksportprofil
+	Froxel project	Froxel-prosjekt
 	Full	Full
 	Game	Spill
 	Game view	Spillvisning
@@ -601,6 +606,7 @@
 	Grab	Grip
 	Gradient	Gradient
 	Grant Folder Access…	Gi mappetilgang…
+	Grant Froxel access to a folder	Gi Froxel tilgang til en mappe
 	Greedy-merge coplanar faces of one palette slot.	Slå sammen koplanære sider i samme palettplass.
 	Grid	Rutenett
 	Groove	Rille
@@ -777,6 +783,7 @@
 	Light preset	Lysforvalg
 	Light presets…	Lysforvalg…
 	Lighten	Lysne
+	Lighting presets	Lysinnstillinger
 	Line	Linje
 	Linear	Lineær
 	Lines	Linjer
@@ -1297,8 +1304,10 @@
 	Save As…	Lagre som…
 	Save Render	Lagre render
 	Save a new model	Lagre en ny modell
+	Save changes to {0} before closing?	Lagre endringer i {0} før lukking?
 	Save changes to {0}?	Lagre endringer i {0}?
 	Save copy	Lagre kopi
+	Save export profile	Lagre eksportprofil
 	Save first	Lagre først
 	Save model view…	Lagre modellvisning…
 	Save preview…	Lagre forhåndsvisning…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Spre over objekt
 	Scatter over selection	Spre over utvalg
 	Scene	Scene
+	Scene JSON	Scene-JSON
 	Script	Skript
 	Sculpt	Skulptur
 	Seam	Skjøt
@@ -1661,6 +1671,7 @@
 	Undo	Angre
 	Ungroup	Løs opp gruppe
 	Unparent	Fjern forelder
+	Unsaved changes	Ulagrede endringer
 	Untitled	Uten navn
 	Up	Opp
 	Up from the path.	Opp fra banen.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Brukte: plassene objektet allerede bruker. Nye: opptil N nye farger klynget fra arkets, i ledige plasser, med øyne og munner holdt for seg. Plasser: de listede plassene.
 	Uses the views, crops, and background of Carve from views.	Bruker visningene, utsnittene og bakgrunnen fra Skjær fra visninger.
 	V	V
+	Variants JSON	Variant-JSON
 	Variation	Variasjon
 	Vertex	Vertex
 	Vertex colors	Vertexfarger

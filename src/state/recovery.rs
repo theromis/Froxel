@@ -1213,6 +1213,57 @@ mod tests {
         same_document(&session, &launch.pending[0]);
     }
 
+    /// The recovery list in every language, on a phone and a desktop: no
+    /// text cut off.
+    #[test]
+    fn every_language_fits_the_recovery_list() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut session = Session::new();
+        session.objects[0].cells.insert((0, 1, 0), 9);
+        let bytes = session.vox_bytes().unwrap();
+        for (stamp, label) in [
+            ("01781600000000000000", "Untitled"),
+            ("01781600000000000001", "A long model name of a castle"),
+        ] {
+            fs::write(
+                dir.path().join(format!("recovery-{stamp}-{label}.vox")),
+                &bytes,
+            )
+            .unwrap();
+        }
+        let mut problems = Vec::new();
+        for language in crate::i18n::LANGUAGES {
+            crate::i18n::set_for_this_thread(language.code);
+            for (w, h) in [(320.0, 640.0), (1024.0, 700.0)] {
+                let mut recovery = Recovery::at(&Session::new(), Some(dir.path().into()));
+                assert!(recovery.asking());
+                let mut doc = Session::new();
+                let ctx = egui::Context::default();
+                crate::apply_theme(&ctx);
+                let mut output = None;
+                for _ in 0..3 {
+                    let input = egui::RawInput {
+                        screen_rect: Some(egui::Rect::from_min_size(
+                            egui::Pos2::ZERO,
+                            egui::vec2(w, h),
+                        )),
+                        ..Default::default()
+                    };
+                    let mut out = ctx.run_ui(input, |ui| {
+                        recovery.update(ui, &mut doc);
+                    });
+                    out.textures_delta.clear();
+                    output = Some(out);
+                }
+                for cut in crate::panels::cut_texts(&output.unwrap(), w) {
+                    problems.push(format!("{} at {w}: {cut}", language.code));
+                }
+            }
+        }
+        crate::i18n::set_for_this_thread("en");
+        assert!(problems.is_empty(), "{}", problems.join("\n"));
+    }
+
     #[test]
     fn an_old_copy_shows_its_age_in_hours_or_days() {
         let at = |secs| age_label("t".into(), Duration::from_secs(secs));

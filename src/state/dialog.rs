@@ -23,25 +23,23 @@ mod imp {
     use super::CloseAnswer;
     use std::path::PathBuf;
 
-    const SAVE: &str = "Save";
-    const DONT_SAVE: &str = "Don't Save";
-    const CANCEL: &str = "Cancel";
+    use crate::i18n::tr;
 
     pub fn pick_open(filter: &str, extensions: &[&str]) -> Option<PathBuf> {
         rfd::FileDialog::new()
-            .add_filter(filter, extensions)
+            .add_filter(tr(filter), extensions)
             .pick_file()
     }
 
     pub fn pick_open_many(filter: &str, extensions: &[&str]) -> Vec<PathBuf> {
         rfd::FileDialog::new()
-            .add_filter(filter, extensions)
+            .add_filter(tr(filter), extensions)
             .pick_files()
             .unwrap_or_default()
     }
 
     pub fn pick_folder(title: &str) -> Option<PathBuf> {
-        rfd::FileDialog::new().set_title(title).pick_folder()
+        rfd::FileDialog::new().set_title(tr(title)).pick_folder()
     }
 
     pub fn pick_save(
@@ -51,29 +49,30 @@ mod imp {
         file_name: &str,
     ) -> Option<PathBuf> {
         let mut dialog = rfd::FileDialog::new()
-            .add_filter(filter, extensions)
+            .add_filter(tr(filter), extensions)
             .set_file_name(file_name);
         if let Some(title) = title {
-            dialog = dialog.set_title(title);
+            dialog = dialog.set_title(tr(title));
         }
         dialog.save_file()
     }
 
     pub fn ask_close(document: &str) -> CloseAnswer {
+        let (save, dont_save) = (tr!("Save"), tr!("Don't Save"));
         let answer = rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Warning)
-            .set_title("Unsaved changes")
-            .set_description(format!("Save changes to {document} before closing?"))
+            .set_title(tr!("Unsaved changes"))
+            .set_description(trf!("Save changes to {0} before closing?", document))
             .set_buttons(rfd::MessageButtons::YesNoCancelCustom(
-                SAVE.into(),
-                DONT_SAVE.into(),
-                CANCEL.into(),
+                save.into(),
+                dont_save.into(),
+                tr!("Cancel").into(),
             ))
             .show();
         match answer {
-            rfd::MessageDialogResult::Custom(label) if label == SAVE => CloseAnswer::Save,
+            rfd::MessageDialogResult::Custom(label) if label == save => CloseAnswer::Save,
             rfd::MessageDialogResult::Yes => CloseAnswer::Save,
-            rfd::MessageDialogResult::Custom(label) if label == DONT_SAVE => CloseAnswer::DontSave,
+            rfd::MessageDialogResult::Custom(label) if label == dont_save => CloseAnswer::DontSave,
             rfd::MessageDialogResult::No => CloseAnswer::DontSave,
             _ => CloseAnswer::Cancel,
         }

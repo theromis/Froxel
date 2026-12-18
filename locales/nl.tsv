@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Elke kaart tegen de silhouetomhulling kalibreren.
 	Calibrate each region of the depth map on its own against the silhouettes.	Elk gebied van de dieptekaart apart tegen de silhouetten kalibreren.
 	Camera	Camera
+	Camera presets	Camerapresets
 	Camera presets…	Camerapresets…
 	Cancel	Annuleren
 	Cancelled: the last finished sheet is shown.	Geannuleerd: het laatst voltooide blad wordt getoond.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportopties en een budget voor een soort spel: desktop, mobile, web of een opgeslagen profielbestand
 	Export sprite animation	Sprite-animatie exporteren
 	Export sprite sheet	Spritesheet exporteren
+	Export the models to	Modellen exporteren naar
+	Export the variants to	Varianten exporteren naar
 	Export tileset…	Tegelset exporteren…
 	Export variants…	Varianten exporteren…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varianten exporteren… schrijft een nieuw manifest met alleen de geëxporteerde sets in plaats van samen te voegen met dat in de map (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Voor
 	Front–back	Voor–achter
 	Froxel core	Froxel-kern
+	Froxel export profile	Froxel-exportprofiel
+	Froxel project	Froxel-project
 	Full	Volledig
 	Game	Spel
 	Game view	Spelaanzicht
@@ -601,6 +606,7 @@
 	Grab	Grijpen
 	Gradient	Verloop
 	Grant Folder Access…	Maptoegang verlenen…
+	Grant Froxel access to a folder	Froxel toegang geven tot een map
 	Greedy-merge coplanar faces of one palette slot.	Coplanaire vlakken van één paletslot gretig samenvoegen.
 	Grid	Raster
 	Groove	Groef
@@ -777,6 +783,7 @@
 	Light preset	Lichtpreset
 	Light presets…	Lichtpresets…
 	Lighten	Oplichten
+	Lighting presets	Belichtingspresets
 	Line	Lijn
 	Linear	Lineair
 	Lines	Lijnen
@@ -1297,8 +1304,10 @@
 	Save As…	Opslaan als…
 	Save Render	Render opslaan
 	Save a new model	Een nieuw model opslaan
+	Save changes to {0} before closing?	Wijzigingen in {0} bewaren voor het sluiten?
 	Save changes to {0}?	Wijzigingen in {0} opslaan?
 	Save copy	Kopie opslaan
+	Save export profile	Exportprofiel bewaren
 	Save first	Eerst bewaren
 	Save model view…	Modelaanzicht opslaan…
 	Save preview…	Voorbeeld opslaan…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Strooien over object
 	Scatter over selection	Strooien over selectie
 	Scene	Scène
+	Scene JSON	Scène-JSON
 	Script	Script
 	Sculpt	Boetseren
 	Seam	Naad
@@ -1661,6 +1671,7 @@
 	Undo	Ongedaan maken
 	Ungroup	Groep opheffen
 	Unparent	Ouder loskoppelen
+	Unsaved changes	Niet-bewaarde wijzigingen
 	Untitled	Naamloos
 	Up	Omhoog
 	Up from the path.	Omhoog vanaf het pad.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Gebruikt: de slots die het object al gebruikt. Nieuw: tot N nieuwe kleuren, geclusterd uit die van het blad, in vrije slots, met ogen en monden apart behouden. Slots: de vermelde slots.
 	Uses the views, crops, and background of Carve from views.	Gebruikt de aanzichten, uitsneden en achtergrond van Uitsnijden uit aanzichten.
 	V	V
+	Variants JSON	Varianten-JSON
 	Variation	Variatie
 	Vertex	Vertex
 	Vertex colors	Vertexkleuren

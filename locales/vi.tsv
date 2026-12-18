@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Hiệu chỉnh mỗi bản đồ theo bao hình bóng.
 	Calibrate each region of the depth map on its own against the silhouettes.	Hiệu chỉnh riêng từng vùng của bản đồ độ sâu theo hình bóng.
 	Camera	Máy quay
+	Camera presets	Thiết lập sẵn của camera
 	Camera presets…	Preset máy quay…
 	Cancel	Hủy
 	Cancelled: the last finished sheet is shown.	Đã hủy: hiển thị bảng hoàn tất gần nhất.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Tùy chọn xuất và ngân sách cho một loại game: desktop, mobile, web hoặc một tệp hồ sơ đã lưu
 	Export sprite animation	Xuất hoạt ảnh sprite
 	Export sprite sheet	Xuất sprite sheet
+	Export the models to	Xuất các mô hình vào
+	Export the variants to	Xuất các biến thể vào
 	Export tileset…	Xuất bộ ô…
 	Export variants…	Xuất biến thể…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Xuất biến thể… ghi manifest mới chỉ với các bộ đã xuất thay vì gộp vào manifest trong thư mục (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Trước
 	Front–back	Trước–sau
 	Froxel core	Lõi Froxel
+	Froxel export profile	Hồ sơ xuất Froxel
+	Froxel project	Dự án Froxel
 	Full	Đầy đủ
 	Game	Game
 	Game view	Chế độ xem Game
@@ -601,6 +606,7 @@
 	Grab	Kéo
 	Gradient	Chuyển sắc
 	Grant Folder Access…	Cấp quyền truy cập thư mục…
+	Grant Froxel access to a folder	Cấp cho Froxel quyền truy cập thư mục
 	Greedy-merge coplanar faces of one palette slot.	Gộp tham lam các mặt đồng phẳng của cùng một ô màu.
 	Grid	Lưới
 	Groove	Rãnh
@@ -777,6 +783,7 @@
 	Light preset	Preset ánh sáng
 	Light presets…	Preset ánh sáng…
 	Lighten	Làm sáng
+	Lighting presets	Thiết lập sẵn ánh sáng
 	Line	Đường thẳng
 	Linear	Tuyến tính
 	Lines	Đường nét
@@ -1297,8 +1304,10 @@
 	Save As…	Lưu thành…
 	Save Render	Lưu render
 	Save a new model	Lưu mô hình mới
+	Save changes to {0} before closing?	Lưu thay đổi trong {0} trước khi đóng?
 	Save changes to {0}?	Lưu thay đổi cho {0}?
 	Save copy	Lưu bản sao
+	Save export profile	Lưu hồ sơ xuất
 	Save first	Lưu trước
 	Save model view…	Lưu chế độ xem mô hình…
 	Save preview…	Lưu xem trước…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Rải trên đối tượng
 	Scatter over selection	Rải trên vùng chọn
 	Scene	Cảnh
+	Scene JSON	JSON cảnh
 	Script	Script
 	Sculpt	Điêu khắc
 	Seam	Đường nối
@@ -1661,6 +1671,7 @@
 	Undo	Hoàn tác
 	Ungroup	Rã nhóm
 	Unparent	Bỏ đối tượng cha
+	Unsaved changes	Thay đổi chưa lưu
 	Untitled	Chưa đặt tên
 	Up	Lên
 	Up from the path.	Hướng lên từ đường dẫn.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Đã dùng: các ô màu đối tượng đang dùng. Mới: tối đa N màu mới phân cụm từ màu của bảng, vào ô màu trống, giữ riêng mắt và miệng. Ô màu: các ô màu được liệt kê.
 	Uses the views, crops, and background of Carve from views.	Dùng các góc nhìn, vùng cắt và nền của Khoét từ góc nhìn.
 	V	V
+	Variants JSON	JSON biến thể
 	Variation	Biến thể
 	Vertex	Đỉnh
 	Vertex colors	Màu đỉnh

@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Minden térkép kalibrálása a sziluett burkához.
 	Calibrate each region of the depth map on its own against the silhouettes.	A mélységtérkép minden tartományának külön kalibrálása a sziluettekhez.
 	Camera	Kamera
+	Camera presets	Kamera-előbeállítások
 	Camera presets…	Kamera-előbeállítások…
 	Cancel	Mégse
 	Cancelled: the last finished sheet is shown.	Megszakítva: az utolsó kész lap látható.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportbeállítások és keret egy játéktípushoz: desktop, mobile, web vagy egy mentett profilfájl
 	Export sprite animation	Sprite-animáció exportálása
 	Export sprite sheet	Sprite-lap exportálása
+	Export the models to	Modellek exportálása ide
+	Export the variants to	Változatok exportálása ide
 	Export tileset…	Csempekészlet exportálása…
 	Export variants…	Variánsok exportálása…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	A Variánsok exportálása… új manifesztet ír csak az exportált készletekkel ahelyett, hogy a mappában lévőbe olvasztaná (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Elöl
 	Front–back	Elöl–hátul
 	Froxel core	Froxel-mag
+	Froxel export profile	Froxel exportprofil
+	Froxel project	Froxel-projekt
 	Full	Teljes
 	Game	Játék
 	Game view	Játéknézet
@@ -601,6 +606,7 @@
 	Grab	Megragadás
 	Gradient	Színátmenet
 	Grant Folder Access…	Mappahozzáférés megadása…
+	Grant Froxel access to a folder	Mappa-hozzáférés a Froxelnek
 	Greedy-merge coplanar faces of one palette slot.	Egy palettahely egysíkú lapjainak mohó összevonása.
 	Grid	Rács
 	Groove	Horony
@@ -777,6 +783,7 @@
 	Light preset	Fény-előbeállítás
 	Light presets…	Fény-előbeállítások…
 	Lighten	Világosítás
+	Lighting presets	Megvilágítási előbeállítások
 	Line	Vonal
 	Linear	Lineáris
 	Lines	Vonalak
@@ -1297,8 +1304,10 @@
 	Save As…	Mentés másként…
 	Save Render	Render mentése
 	Save a new model	Új modell mentése
+	Save changes to {0} before closing?	Menti a(z) {0} módosításait bezárás előtt?
 	Save changes to {0}?	Menti a(z) {0} módosításait?
 	Save copy	Másolat mentése
+	Save export profile	Exportprofil mentése
 	Save first	Előbb mentés
 	Save model view…	Modellnézet mentése…
 	Save preview…	Előnézet mentése…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Szórás az objektumra
 	Scatter over selection	Szórás a kijelölésre
 	Scene	Jelenet
+	Scene JSON	Jelenet JSON
 	Script	Szkript
 	Sculpt	Szobrászat
 	Seam	Varrat
@@ -1661,6 +1671,7 @@
 	Undo	Visszavonás
 	Ungroup	Csoport bontása
 	Unparent	Szülő eltávolítása
+	Unsaved changes	Nem mentett módosítások
 	Untitled	Névtelen
 	Up	Fel
 	Up from the path.	Felfelé az útvonaltól.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Használt: az objektum által már használt helyek. Új: legfeljebb N új szín a lap színeiből klaszterezve, szabad helyeken, a szemek és szájak külön megtartva. Helyek: a felsorolt helyek.
 	Uses the views, crops, and background of Carve from views.	A Faragás nézetekből nézeteit, kivágásait és hátterét használja.
 	V	V
+	Variants JSON	Változatok JSON
 	Variation	Variáció
 	Vertex	Csúcs
 	Vertex colors	Csúcsszínek

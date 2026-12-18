@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Calibra ogni mappa sull'involucro della silhouette.
 	Calibrate each region of the depth map on its own against the silhouettes.	Calibra ogni regione della mappa di profondità da sola sulle silhouette.
 	Camera	Camera
+	Camera presets	Preimpostazioni della camera
 	Camera presets…	Preset della camera…
 	Cancel	Annulla
 	Cancelled: the last finished sheet is shown.	Annullato: viene mostrato l'ultimo foglio completato.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Opzioni di esportazione e un budget per un tipo di gioco: desktop, mobile, web o un file di profilo salvato
 	Export sprite animation	Esporta animazione sprite
 	Export sprite sheet	Esporta sprite sheet
+	Export the models to	Esporta i modelli in
+	Export the variants to	Esporta le varianti in
 	Export tileset…	Esporta set di tasselli…
 	Export variants…	Esporta varianti…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Esporta varianti… scrive un nuovo manifest con solo i set esportati invece di unirlo a quello nella cartella (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Fronte
 	Front–back	Avanti–indietro
 	Froxel core	Motore di Froxel
+	Froxel export profile	Profilo di esportazione Froxel
+	Froxel project	Progetto Froxel
 	Full	Completo
 	Game	Gioco
 	Game view	Vista Gioco
@@ -601,6 +606,7 @@
 	Grab	Afferra
 	Gradient	Gradiente
 	Grant Folder Access…	Concedi accesso alla cartella…
+	Grant Froxel access to a folder	Concedi a Froxel l’accesso a una cartella
 	Greedy-merge coplanar faces of one palette slot.	Unisce in modo greedy le facce complanari di uno stesso slot della palette.
 	Grid	Griglia
 	Groove	Solco
@@ -777,6 +783,7 @@
 	Light preset	Preset di luce
 	Light presets…	Preset di luce…
 	Lighten	Schiarisci
+	Lighting presets	Preimpostazioni dell’illuminazione
 	Line	Linea
 	Linear	Lineare
 	Lines	Linee
@@ -1297,8 +1304,10 @@
 	Save As…	Salva come…
 	Save Render	Salva render
 	Save a new model	Salva un nuovo modello
+	Save changes to {0} before closing?	Salvare le modifiche a {0} prima di chiudere?
 	Save changes to {0}?	Salvare le modifiche a {0}?
 	Save copy	Salva copia
+	Save export profile	Salva profilo di esportazione
 	Save first	Salva prima
 	Save model view…	Salva vista del modello…
 	Save preview…	Salva anteprima…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Sparpaglia sull'oggetto
 	Scatter over selection	Sparpaglia sulla selezione
 	Scene	Scena
+	Scene JSON	JSON della scena
 	Script	Script
 	Sculpt	Scolpisci
 	Seam	Giuntura
@@ -1661,6 +1671,7 @@
 	Undo	Annulla
 	Ungroup	Separa gruppo
 	Unparent	Rimuovi genitore
+	Unsaved changes	Modifiche non salvate
 	Untitled	Senza titolo
 	Up	Su
 	Up from the path.	Verso l'alto dal percorso.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Usati: gli slot che l'oggetto usa già. Nuovi: fino a N nuovi colori raggruppati da quelli del foglio, in slot liberi, con occhi e bocche che mantengono i propri. Slot: gli slot elencati.
 	Uses the views, crops, and background of Carve from views.	Usa viste, ritagli e sfondo di Intaglia dalle viste.
 	V	V
+	Variants JSON	JSON delle varianti
 	Variation	Variante
 	Vertex	Vertice
 	Vertex colors	Colori dei vertici

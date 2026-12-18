@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Her haritayı siluet zarfına göre kalibre eder.
 	Calibrate each region of the depth map on its own against the silhouettes.	Derinlik haritasının her bölgesini siluetlere göre ayrı ayrı kalibre eder.
 	Camera	Kamera
+	Camera presets	Kamera hazır ayarları
 	Camera presets…	Kamera ön ayarları…
 	Cancel	İptal
 	Cancelled: the last finished sheet is shown.	İptal edildi: son tamamlanan sayfa gösteriliyor.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Bir oyun türü için dışa aktarma seçenekleri ve bütçe: desktop, mobile, web veya kayıtlı bir profil dosyası
 	Export sprite animation	Sprite animasyonunu dışa aktar
 	Export sprite sheet	Sprite sayfasını dışa aktar
+	Export the models to	Modelleri şuraya dışa aktar
+	Export the variants to	Varyantları şuraya dışa aktar
 	Export tileset…	Karo setini dışa aktar…
 	Export variants…	Varyantları dışa aktar…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varyantları dışa aktar…, klasördekiyle birleştirmek yerine yalnızca dışa aktarılan setleri içeren yeni bir manifest yazar (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Ön
 	Front–back	Ön–arka
 	Froxel core	Froxel çekirdeği
+	Froxel export profile	Froxel dışa aktarma profili
+	Froxel project	Froxel projesi
 	Full	Tam
 	Game	Oyun
 	Game view	Oyun görünümü
@@ -601,6 +606,7 @@
 	Grab	Tut
 	Gradient	Degrade
 	Grant Folder Access…	Klasör erişimi ver…
+	Grant Froxel access to a folder	Froxel’e bir klasöre erişim ver
 	Greedy-merge coplanar faces of one palette slot.	Aynı palet yuvasının eş düzlemli yüzlerini açgözlü yöntemle birleştirir.
 	Grid	Izgara
 	Groove	Oluk
@@ -777,6 +783,7 @@
 	Light preset	Işık ön ayarı
 	Light presets…	Işık ön ayarları…
 	Lighten	Aydınlat
+	Lighting presets	Aydınlatma hazır ayarları
 	Line	Çizgi
 	Linear	Doğrusal
 	Lines	Çizgiler
@@ -1297,8 +1304,10 @@
 	Save As…	Farklı kaydet…
 	Save Render	Render'ı kaydet
 	Save a new model	Yeni bir model kaydet
+	Save changes to {0} before closing?	{0} kapatılmadan önce değişiklikler kaydedilsin mi?
 	Save changes to {0}?	{0} dosyasındaki değişiklikler kaydedilsin mi?
 	Save copy	Kopyayı kaydet
+	Save export profile	Dışa aktarma profilini kaydet
 	Save first	Önce kaydet
 	Save model view…	Model görünümünü kaydet…
 	Save preview…	Önizlemeyi kaydet…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Nesne üzerine saç
 	Scatter over selection	Seçim üzerine saç
 	Scene	Sahne
+	Scene JSON	Sahne JSON’u
 	Script	Betik
 	Sculpt	Şekillendir
 	Seam	Derz
@@ -1661,6 +1671,7 @@
 	Undo	Geri al
 	Ungroup	Grubu çöz
 	Unparent	Üst öğeyi kaldır
+	Unsaved changes	Kaydedilmemiş değişiklikler
 	Untitled	Adsız
 	Up	Yukarı
 	Up from the path.	Yoldan yukarı.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Kullanılan: nesnenin zaten kullandığı yuvalar. Yeni: sayfanınkilerden kümelenmiş en fazla N yeni renk, boş yuvalarda, gözler ve ağızlar ayrı tutulur. Yuvalar: listelenen yuvalar.
 	Uses the views, crops, and background of Carve from views.	Görünümlerden oyma'nın görünümlerini, kırpmalarını ve arka planını kullanır.
 	V	V
+	Variants JSON	Varyant JSON’u
 	Variation	Varyasyon
 	Vertex	Köşe
 	Vertex colors	Köşe renkleri

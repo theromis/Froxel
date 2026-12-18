@@ -102,8 +102,13 @@ rules. Commit verified steps on main. Push and release only on request.
     (`every_language_fits_the_phone`, `every_language_fits_the_library`,
     `every_language_fits_the_studio`). They found the phone's Sculpt and
     Strand options cut off in 15 translations (rows of choices that did
-    not wrap); fixed. Not covered: the phone's file prompts and recovery
-    list, and desktop dialogs.
+    not wrap); fixed. The phone's file prompts and the recovery list (phone
+    and desktop) are drawn in every language too
+    (`every_language_fits_the_file_prompts`,
+    `every_language_fits_the_recovery_list`) and fit. Desktop dialogs are
+    the system's own (`rfd`), so they wrap their text; their texts were
+    English (the save-before-closing question and its buttons, folder
+    titles, file type names) and are now translated.
 - [ ] Prepare release notes, screenshots and a platform checklist using
   [releasing.md](releasing.md). Check packaged add-ons and upgrade paths.
   Keep submission and publication separate from verification.

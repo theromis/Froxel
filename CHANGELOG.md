@@ -115,6 +115,9 @@
 
 ### Fixed
 
+- The desktop's system dialogs speak the interface language: the question
+  to save before closing and its Save, Don't Save, and Cancel buttons,
+  folder titles, and file type names were English in every language.
 - On a phone, the Sculpt options (mode and falloff) and every choice row of
   a tool's options wrap instead of running off the screen in long
   translations (Bulgarian, Greek, Hungarian, and 12 more); a test draws the

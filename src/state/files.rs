@@ -1106,7 +1106,7 @@ impl Session {
             "orthographic": self.orthographic,
         });
         if variants {
-            let Some(sets) = dialog::pick_open("Variants JSON", &["json"]) else {
+            let Some(sets) = dialog::pick_open(tr_mark!("Variants JSON"), &["json"]) else {
                 return;
             };
             match crate::variants::read_sets(&sets) {
@@ -1178,7 +1178,7 @@ impl Session {
 
     /// Light presets…: a project's lighting presets JSON file.
     pub fn pick_preview_lighting_file(&mut self) {
-        if let Some(path) = dialog::pick_open("Lighting presets", &["json"]) {
+        if let Some(path) = dialog::pick_open(tr_mark!("Lighting presets"), &["json"]) {
             let file = serde_json::json!(path.to_string_lossy());
             self.status = match crate::lighting::Presets::load(Some(&file)) {
                 Ok(presets) => {
@@ -1232,7 +1232,7 @@ impl Session {
     /// Camera presets…: a project's camera presets JSON file. Every preset
     /// in it is checked so a typo shows now.
     pub fn pick_camera_presets_file(&mut self) {
-        if let Some(path) = dialog::pick_open("Camera presets", &["json"]) {
+        if let Some(path) = dialog::pick_open(tr_mark!("Camera presets"), &["json"]) {
             let file = serde_json::json!(path.to_string_lossy());
             let names = crate::sheet::preset_names(Some(&file)).and_then(|names| {
                 for name in &names {
@@ -1257,7 +1257,7 @@ impl Session {
     /// file and the Export panel's mesh settings, into a folder. The folder's
     /// manifest is updated by variant name unless Replace manifest is on.
     pub fn export_variants_dialog(&mut self) {
-        let Some(sets) = dialog::pick_open("Variants JSON", &["json"]) else {
+        let Some(sets) = dialog::pick_open(tr_mark!("Variants JSON"), &["json"]) else {
             return;
         };
         let variants = match crate::variants::read_sets(&sets) {
@@ -1267,7 +1267,7 @@ impl Session {
                 return;
             }
         };
-        let Some(folder) = dialog::pick_folder("Export the variants to") else {
+        let Some(folder) = dialog::pick_folder(tr_mark!("Export the variants to")) else {
             return;
         };
         let mut params = crate::remote::mesh_params(&self.export);
@@ -1285,7 +1285,7 @@ impl Session {
     }
 
     pub fn bake_scene_dialog(&mut self) {
-        let Some(scene) = dialog::pick_open("Scene JSON", &["json"]) else {
+        let Some(scene) = dialog::pick_open(tr_mark!("Scene JSON"), &["json"]) else {
             return;
         };
         let name = scene
@@ -1323,7 +1323,7 @@ impl Session {
         if sources.is_empty() {
             return;
         }
-        let Some(folder) = dialog::pick_folder("Export the models to") else {
+        let Some(folder) = dialog::pick_folder(tr_mark!("Export the models to")) else {
             return;
         };
         let options = self.export_params();
@@ -1398,7 +1398,7 @@ impl Session {
     /// File > Grant Folder Access… in the App Sandbox: pick a folder that MCP
     /// tools may read and write from now on (`sandbox.rs`).
     pub fn grant_folder_dialog(&mut self) {
-        let Some(folder) = dialog::pick_folder("Grant Froxel access to a folder") else {
+        let Some(folder) = dialog::pick_folder(tr_mark!("Grant Froxel access to a folder")) else {
             return;
         };
         self.status = match crate::sandbox::grant_folder(&folder) {

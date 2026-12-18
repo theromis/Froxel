@@ -15,7 +15,7 @@ pub struct ProjectView {
 
 impl Session {
     pub fn open_project_dialog(&mut self) {
-        let Some(path) = dialog::pick_open("Froxel project", &["json"]) else {
+        let Some(path) = dialog::pick_open(tr_mark!("Froxel project"), &["json"]) else {
             return;
         };
         self.open_project(&path);

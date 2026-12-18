@@ -56,7 +56,7 @@ impl Session {
             .clone()
             .unwrap_or_else(|| "export".into());
         let Some(path) = dialog::pick_save(
-            Some("Save export profile"),
+            Some(tr_mark!("Save export profile")),
             "Froxel export profile",
             &["json"],
             &format!("{name}.json"),
@@ -79,7 +79,7 @@ impl Session {
     }
 
     pub fn load_export_profile_dialog(&mut self) {
-        let Some(path) = dialog::pick_open("Froxel export profile", &["json"]) else {
+        let Some(path) = dialog::pick_open(tr_mark!("Froxel export profile"), &["json"]) else {
             return;
         };
         let loaded = path

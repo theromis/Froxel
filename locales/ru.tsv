@@ -219,6 +219,7 @@
 	Calibrate each map against the silhouette hull.	Калибровать каждую карту по оболочке силуэта.
 	Calibrate each region of the depth map on its own against the silhouettes.	Калибровать каждую область карты глубины отдельно по силуэтам.
 	Camera	Камера
+	Camera presets	Пресеты камеры
 	Camera presets…	Пресеты камеры…
 	Cancel	Отмена
 	Cancelled: the last finished sheet is shown.	Отменено: показан последний готовый лист.
@@ -498,6 +499,8 @@
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Параметры экспорта и бюджет для вида игры: desktop, mobile, web или сохранённый файл профиля
 	Export sprite animation	Экспорт анимации спрайта
 	Export sprite sheet	Экспорт листа спрайтов
+	Export the models to	Экспортировать модели в
+	Export the variants to	Экспортировать варианты в
 	Export tileset…	Экспорт тайлсета…
 	Export variants…	Экспорт вариантов…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Экспорт вариантов… пишет новый манифест только с экспортированными наборами вместо слияния с манифестом в папке (MCP export_variants replace)
@@ -577,6 +580,8 @@
 	Front	Спереди
 	Front–back	Спереди–сзади
 	Froxel core	Ядро Froxel
+	Froxel export profile	Профиль экспорта Froxel
+	Froxel project	Проект Froxel
 	Full	Полный
 	Game	Игра
 	Game view	Вид игры
@@ -601,6 +606,7 @@
 	Grab	Захват
 	Gradient	Градиент
 	Grant Folder Access…	Дать доступ к папке…
+	Grant Froxel access to a folder	Дать Froxel доступ к папке
 	Greedy-merge coplanar faces of one palette slot.	Жадно объединять копланарные грани одного слота палитры.
 	Grid	Сетка
 	Groove	Канавка
@@ -777,6 +783,7 @@
 	Light preset	Пресет света
 	Light presets…	Пресеты света…
 	Lighten	Осветлить
+	Lighting presets	Пресеты освещения
 	Line	Линия
 	Linear	Линейно
 	Lines	Линии
@@ -1297,8 +1304,10 @@
 	Save As…	Сохранить как…
 	Save Render	Сохранить рендер
 	Save a new model	Сохранить новую модель
+	Save changes to {0} before closing?	Сохранить изменения в {0} перед закрытием?
 	Save changes to {0}?	Сохранить изменения в {0}?
 	Save copy	Сохранить копию
+	Save export profile	Сохранить профиль экспорта
 	Save first	Сначала сохранить
 	Save model view…	Сохранить вид модели…
 	Save preview…	Сохранить предпросмотр…
@@ -1320,6 +1329,7 @@
 	Scatter over object	Разбросать по объекту
 	Scatter over selection	Разбросать по выделению
 	Scene	Сцена
+	Scene JSON	JSON сцены
 	Script	Скрипт
 	Sculpt	Скульптинг
 	Seam	Шов
@@ -1661,6 +1671,7 @@
 	Undo	Отменить
 	Ungroup	Разгруппировать
 	Unparent	Убрать родителя
+	Unsaved changes	Несохранённые изменения
 	Untitled	Без имени
 	Up	Вверх
 	Up from the path.	Вверх от пути.
@@ -1674,6 +1685,7 @@
 	Used: the slots the object already uses. New: up to N new colours clustered from the sheet's, in free slots, with eyes and mouths kept their own. Slots: the listed slots.	Используемые: слоты, уже занятые объектом. Новые: до N новых цветов, кластеризованных из цветов листа, в свободных слотах, глаза и рты сохраняют свои. Слоты: перечисленные слоты.
 	Uses the views, crops, and background of Carve from views.	Использует виды, обрезки и фон из Вырезать по видам.
 	V	V
+	Variants JSON	JSON вариантов
 	Variation	Вариация
 	Vertex	Вершины
 	Vertex colors	Вершинные цвета
