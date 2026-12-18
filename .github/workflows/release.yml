@@ -937,9 +937,12 @@ jobs:
   visionos:
     name: Apple Vision Pro
     needs: version
-    runs-on: macos-26
+    # From April 2027 App Store Connect takes visionOS apps built with the visionOS 27 SDK or
+    # later only. This image has Xcode 27 alone; 27.2 is its newest with a simulator runtime.
+    runs-on: xcode-27
     timeout-minutes: 90
     env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       VERSION: ${{ needs.version.outputs.version }}
       IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
       IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
@@ -958,7 +961,15 @@ jobs:
           password=$(openssl rand -hex 24)
           security create-keychain -p "$password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
-          security unlock-keychain -p "$password" "$keychain"
+          # Some Xcode 27 images refuse a new keychain's own password unless it is empty
+          # (actions/runner-images#14837); the keychain lives for this job only.
+          if ! security unlock-keychain -p "$password" "$keychain"; then
+            security delete-keychain "$keychain"
+            password=
+            security create-keychain -p "$password" "$keychain"
+            security set-keychain-settings -lut 21600 "$keychain"
+            security unlock-keychain -p "$password" "$keychain"
+          fi
           printf '%s' "$IOS_CERTIFICATE" | base64 --decode >"$RUNNER_TEMP/visionos.p12"
           security import "$RUNNER_TEMP/visionos.p12" -k "$keychain" \
             -P "$IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
@@ -1008,16 +1019,6 @@ jobs:
           mkdir -p dist/space dist/store
           sim=$(packaging/visionos/bundle.sh simulator)
           ditto -c -k --keepParent "$sim" "dist/space/froxel-space-$VERSION-visionos-simulator.zip"
-      # The scripted pass in a simulator of its own, when the runner has a visionOS
-      # runtime; the release does not wait on a runtime download.
-      - name: Self-test in the simulator
-        run: |
-          set -euo pipefail
-          if xcrun simctl list runtimes available | grep -q visionOS; then
-            python3 -u tools/visionos_selftest.py | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::warning::No visionOS simulator runtime on this runner: the self-test did not run"
-          fi
       - name: Build and sign the device app
         run: |
           set -euo pipefail
@@ -1049,6 +1050,17 @@ jobs:
           name: store-${{ env.VERSION }}-visionos
           path: dist/store/*
           if-no-files-found: ignore
+      # The scripted pass in a simulator of its own, when the runner has a visionOS
+      # runtime; the release does not wait on a runtime download. After the uploads, so a slow
+      # simulator (actions/runner-images#15553) costs no build; vision-store still needs it to pass.
+      - name: Self-test in the simulator
+        run: |
+          set -euo pipefail
+          if xcrun simctl list runtimes available | grep -q visionOS; then
+            python3 -u tools/visionos_selftest.py | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No visionOS simulator runtime on this runner: the self-test did not run"
+          fi
       - name: Remove the signing keychain
         if: always() && env.SPACE_SIGN_KEYCHAIN != ''
         run: |

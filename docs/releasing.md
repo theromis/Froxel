@@ -322,10 +322,13 @@ The `Apple Vision Pro` job of every release run builds it with
 `packaging/visionos/bundle.sh`: the Rust core as a static library through
 `tools/public_build.py`, then the Xcode project, stripped in Release, with the
 privacy check on the app's binary. It uploads the simulator app as the
-`space-<version>-visionos` artifact (not part of the GitHub Release), runs
-`tools/visionos_selftest.py` when the runner has a visionOS simulator runtime,
-and signs the device app when the secrets below are set; with an App Store
-profile the ipa is the `store-<version>-visionos` artifact.
+`space-<version>-visionos` artifact (not part of the GitHub Release) and signs
+the device app when the secrets below are set; with an App Store profile the
+ipa is the `store-<version>-visionos` artifact. Last it runs
+`tools/visionos_selftest.py` when the runner has a visionOS simulator runtime:
+check that the job passed before using the ipa. The job runs on the `xcode-27`
+image with Xcode 27.2, since from April 2027 App Store Connect takes only
+visionOS apps built with the visionOS 27 SDK or later.
 
 | Secret | Value |
 | --- | --- |
