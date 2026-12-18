@@ -434,7 +434,7 @@ fn strand(ui: &mut Ui, session: &mut Session) {
 /// under the pointer, half a radius apart; Grab pulls the pressed point
 /// along the drag in the view plane. The stroke is one undo step.
 fn sculpt(ui: &mut Ui, session: &mut Session) {
-    row(ui, |ui| {
+    wrapped_row(ui, |ui| {
         for (name, op, tip) in SCULPT_OPS {
             ui.selectable_value(&mut session.sculpt.op, op, crate::i18n::tr(name))
                 .on_hover_text(crate::i18n::tr(tip));
@@ -449,7 +449,7 @@ fn sculpt(ui: &mut Ui, session: &mut Session) {
         prop_label(ui, "brush", "strength");
         prop_slider(ui, "brush", "strength", &mut brush.strength);
     });
-    row(ui, |ui| {
+    wrapped_row(ui, |ui| {
         ui.label(RichText::new(tr!("Falloff")).small().color(DIM))
             .on_hover_text(tr!("How a dab fades from its centre to its radius"));
         for (index, name) in [tr!("Smooth"), tr!("Linear"), tr!("Constant")]

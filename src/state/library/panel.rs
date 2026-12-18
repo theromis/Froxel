@@ -709,6 +709,43 @@ mod tests {
         assert!(doc.snapshot() == before && doc.selected == selected && !doc.can_undo());
     }
 
+    /// The library in every interface language, on a phone and a desktop:
+    /// no text cut off by the window or its row.
+    #[test]
+    fn every_language_fits_the_library() {
+        let mut problems = Vec::new();
+        for language in crate::i18n::LANGUAGES {
+            crate::i18n::set_for_this_thread(language.code);
+            let mut library = Library {
+                assets: starters(),
+                ..Library::default()
+            };
+            let mut doc = Session::new();
+            let mut mobile = crate::mobile::MobileUi::default();
+            let ctx = egui::Context::default();
+            crate::apply_theme(&ctx);
+            crate::menu::Action::Library.run(&mut doc, &ctx);
+            for (w, h) in [(320., 480.), (1024., 700.), (1280., 800.)] {
+                let rect = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(w, h));
+                let mut output = None;
+                for _ in 0..3 {
+                    let input = egui::RawInput {
+                        screen_rect: Some(rect),
+                        ..Default::default()
+                    };
+                    let mut out = ctx.run_ui(input, |ui| library.show(ui, &mut doc, &mut mobile));
+                    out.textures_delta.clear();
+                    output = Some(out);
+                }
+                for cut in crate::panels::cut_texts(&output.unwrap(), w) {
+                    problems.push(format!("{} at {w}: {cut}", language.code));
+                }
+            }
+        }
+        crate::i18n::set_for_this_thread("en");
+        assert!(problems.is_empty(), "{}", problems.join("\n"));
+    }
+
     #[test]
     fn library_starters_render_and_fit_phone_and_desktop() {
         let mut library = Library {

@@ -94,6 +94,16 @@ rules. Commit verified steps on main. Push and release only on request.
     language was left alone). The desktop shots cover the default screen
     only: other tools, the Model Library, Sprite Studio, and dialogs were
     not looked at in every language.
+  - Headless in every language (2026-12-17): the phone's screens (main,
+    Object mode, the tool, colour, and scene sheets, and every tool's
+    options sheet at 320 and 390 points), the Model Library (320, 1024,
+    1280), and the Sprite Studio (1024, 1280) are drawn in all 23
+    languages and fail on any text cut off by the window or its row
+    (`every_language_fits_the_phone`, `every_language_fits_the_library`,
+    `every_language_fits_the_studio`). They found the phone's Sculpt and
+    Strand options cut off in 15 translations (rows of choices that did
+    not wrap); fixed. Not covered: the phone's file prompts and recovery
+    list, and desktop dialogs.
 - [ ] Prepare release notes, screenshots and a platform checklist using
   [releasing.md](releasing.md). Check packaged add-ons and upgrade paths.
   Keep submission and publication separate from verification.

@@ -1108,9 +1108,15 @@ mod tests {
         cycle_denoise(&mut session, false);
         assert!(session.denoise);
         assert_eq!(denoise_label(true, Quality::Fast, false), "Filter");
+        // The control goes by whether the library loaded, which another test
+        // may have tried already; before any try it counts as present.
         let mut ui = MobileUi::default();
         assert!(ui.activate("mobile.denoise", &mut session));
-        assert!(!session.denoise);
+        if crate::denoise::loaded().unwrap_or(true) {
+            assert!(session.denoise && session.denoise_quality == Quality::High);
+        } else {
+            assert!(!session.denoise);
+        }
     }
 
     #[test]
@@ -1195,6 +1201,66 @@ mod tests {
                 "{id} is not on the phone's Generator sheet"
             );
         }
+    }
+
+    /// The phone's screens and sheets in every interface language, at the
+    /// narrowest supported phone and a common one: no text cut off.
+    #[test]
+    fn every_language_fits_the_phone() {
+        let mut problems = Vec::new();
+        for language in crate::i18n::LANGUAGES {
+            crate::i18n::set_for_this_thread(language.code);
+            let mut screens = vec![
+                ("main", Sheet::None, Tool::Brush, EditorMode::Model),
+                ("object mode", Sheet::None, Tool::Brush, EditorMode::Object),
+                ("tools", Sheet::Tools, Tool::Brush, EditorMode::Model),
+                ("colour", Sheet::Color, Tool::Brush, EditorMode::Model),
+                ("scene", Sheet::Scene, Tool::Brush, EditorMode::Model),
+            ];
+            for tool in Tool::ALL {
+                screens.push(("options", Sheet::Options, tool, EditorMode::Model));
+            }
+            for (name, sheet, tool, mode) in screens {
+                for (w, h) in [(320.0, 640.0), (390.0, 844.0)] {
+                    let ctx = egui::Context::default();
+                    crate::apply_theme(&ctx);
+                    let mut session = Session::new();
+                    session.tool = tool;
+                    session.editor_mode = mode;
+                    let mut mobile = MobileUi {
+                        sheet,
+                        ..MobileUi::default()
+                    };
+                    let mut cache = crate::viewport::ViewCache::new();
+                    let mut output = None;
+                    for _ in 0..3 {
+                        mobile.sheet = sheet;
+                        let input = egui::RawInput {
+                            screen_rect: Some(egui::Rect::from_min_size(
+                                egui::Pos2::ZERO,
+                                egui::vec2(w, h),
+                            )),
+                            ..Default::default()
+                        };
+                        let mut out = ctx.run_ui(input, |ui| {
+                            show(ui, None, &mut session, &mut cache, &mut mobile);
+                        });
+                        out.textures_delta.clear();
+                        output = Some(out);
+                    }
+                    for cut in crate::panels::cut_texts(&output.unwrap(), w) {
+                        problems.push(format!(
+                            "{} {name} {} at {w}: {cut}",
+                            language.code,
+                            tool.name()
+                        ));
+                    }
+                }
+            }
+        }
+        crate::i18n::set_for_this_thread("en");
+        problems.dedup();
+        assert!(problems.is_empty(), "{}", problems.join("\n"));
     }
 
     #[test]

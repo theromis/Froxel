@@ -185,3 +185,27 @@ fn a_preset_sets_the_studio_for_every_clip() {
         .skip(1)
         .all(|row| matches!(row, Row::Clip { fps, looped: true, .. } if *fps == 8.0)));
 }
+
+#[test]
+fn every_language_fits_the_studio() {
+    let mut problems = Vec::new();
+    for language in crate::i18n::LANGUAGES {
+        crate::i18n::set_for_this_thread(language.code);
+        let mut doc = Session::new();
+        doc.sprites_open = true;
+        let mut studio = SpriteStudio::default();
+        let mut h = Harness::new();
+        h.settle(&mut studio, &mut doc);
+        for w in [1024., 1280.] {
+            let mut output = h.frame(&mut studio, &mut doc, w);
+            for _ in 0..2 {
+                output = h.frame(&mut studio, &mut doc, w);
+            }
+            for cut in crate::panels::cut_texts(&output, w) {
+                problems.push(format!("{} at {w}: {cut}", language.code));
+            }
+        }
+    }
+    crate::i18n::set_for_this_thread("en");
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}

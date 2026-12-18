@@ -6,7 +6,7 @@
 
 use egui::{RichText, Slider, Ui};
 
-use super::{note_slider, row, slider_value, DIM};
+use super::{note_slider, row, slider_value, wrapped_row, DIM};
 use crate::ops::{prop_ui, title_case, PropUi};
 use crate::state::{Session, SliderTarget, UiAction};
 
@@ -49,7 +49,7 @@ pub(super) fn op_choice(
     let current = session.op_arg(prop.tool, key);
     let mut picked: Option<Option<&'static str>> = None;
     let mut notes = Vec::new();
-    row(ui, |ui| {
+    wrapped_row(ui, |ui| {
         let gap = ui.spacing().item_spacing.x;
         ui.spacing_mut().item_spacing.x = 2.0;
         let choices = none

@@ -115,6 +115,10 @@
 
 ### Fixed
 
+- On a phone, the Sculpt options (mode and falloff) and every choice row of
+  a tool's options wrap instead of running off the screen in long
+  translations (Bulgarian, Greek, Hungarian, and 12 more); a test draws the
+  phone, the Model Library, and the Sprite Studio in every language.
 - The Faceted Boulder, Clustered Tree, and Gabled Cottage starters (and the
   Island Hamlet's cottage) no longer wall in empty pockets, which exported
   as hidden faces; a test keeps every starter free of stray voxels and

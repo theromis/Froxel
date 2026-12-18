@@ -460,6 +460,17 @@ pub(super) fn row<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
     }
 }
 
+/// A row of choices (buttons, selectable labels) that wraps between them
+/// when it does not fit, as a phone's sheet or a long translation needs:
+/// inline in a wrapped layout, else in a `horizontal_wrapped` of its own.
+pub(super) fn wrapped_row<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
+    if ui.layout().main_wrap() {
+        add(ui)
+    } else {
+        ui.horizontal_wrapped(add).inner
+    }
+}
+
 /// A group of widgets that wraps as one in a wrapped row: when it does not
 /// fit after what is already on the line, it starts the next line. Its
 /// width comes from the previous frame. [`row`] uses it in a wrapped
@@ -703,6 +714,28 @@ mod render;
 mod script;
 mod silhouette;
 mod sprite_studio;
+
+#[cfg(test)]
+/// Texts a frame cuts off: past the window's right edge, or past the clip
+/// rectangle they are drawn in (a row wider than its panel).
+pub(crate) fn cut_texts(output: &egui::FullOutput, width: f32) -> Vec<String> {
+    output
+        .shapes
+        .iter()
+        .filter_map(|shape| match &shape.shape {
+            egui::Shape::Text(text) => {
+                let rect = text.visual_bounding_rect();
+                let limit = shape.clip_rect.right().min(width);
+                (rect.right() > limit + 0.5
+                    && rect.left() < limit
+                    && !text.galley.text().trim().is_empty())
+                .then(|| format!("{:?} by {:.1}", text.galley.text(), rect.right() - limit))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
 mod stone;
 mod terrain;
 mod tools;
