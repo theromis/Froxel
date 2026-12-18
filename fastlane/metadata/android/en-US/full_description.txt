@@ -8,6 +8,11 @@ EDIT WITH TOUCH
 • Add, remove, and paint modes, with undo for every stroke.
 • Long-press the colour, then tap a voxel, to pick its colour.
 
+BUILD SCENES
+• Start from the Model Library: trees, rocks, a cottage, a well, barrels, fences, and a whole island hamlet, each with its own settings.
+• Linked copies change together: edit one tree and the whole forest follows.
+• Terrain with water, sand, and roads, and copies scattered over it from a seed.
+
 RENDER
 • Render mode path-traces the scene with sky, sun, metal, glass, and emission.
 • The image keeps refining while you look at it. Save Render writes a PNG.

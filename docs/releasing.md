@@ -343,7 +343,7 @@ gh workflow run release.yml -f vision-store=true
 ```
 
 Set up once (2026-12-17, each step with the user's go-ahead; the store
-record is configured in Terraform in the lonjegames repository,
+record is configured in Terraform in the private infrastructure repository,
 `infra/appstore/app_froxel_space.tf`):
 
 1. Certificates, Identifiers & Profiles: the explicit App ID
@@ -358,7 +358,7 @@ record is configured in Terraform in the lonjegames repository,
    in 33 locales, and App Privacy "Data Not Collected" (room and hand data
    stay on the device, `PrivacyInfo.xcprivacy`). Screenshots: four 3840x2160
    frames in `fastlane/screenshots/visionos/en-US/`, staged in the simulator
-   with `-froxel-screenshot` (`visionos/CLAUDE.md`) and placed by lonjegames'
+   with `-froxel-screenshot` (`visionos/CLAUDE.md`) and placed by that repository's
    `infra/appstore/screenshots.tf`. The
    record's first version is 1.0 until `asc_release.py` renames it to the
    build's version, Froxel's own.

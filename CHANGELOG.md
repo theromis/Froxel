@@ -18,9 +18,6 @@
   pockets, hollows, asymmetry) and its repairs (remove stray voxels, keep
   the largest part, fill pockets) without the window, a repair checked
   afresh, shown by `dryRun`, and applied as one undo step.
-- Froxel Space (Apple Vision Pro) shows its whole interface in Froxel's
-  22 languages, and the release workflow builds, self-tests, signs, and
-  uploads it as an App Store app of its own.
 - Projects: a `froxel-project.json` of output recipes with paths relative
   to it, MCP `project_status` and `build_project`, and the Project section.
   Outputs are fresh or stale by content hashes, so a project moved to
@@ -55,8 +52,6 @@
   the Pose section's Offset take an `offset` per bone, clips' translation
   keys are drawn in the viewport, `pose_at_clip`, and sprite sheets, and Key
   pose keys a moved joint's place.
-- A file with a smooth or step clip (`MVAN` version 4) now opens with its
-  clips; the reader took version 3 as the newest and dropped them.
 - Inverse kinematics: the Pose section's Reach and MCP and Rhai `solve_ik`
   turn a bone's parents (2 by default) so its joint reaches a world point,
   bent toward an optional pole; a two-bone chain is solved exactly, a
@@ -95,7 +90,7 @@
 
 - Scattered and brushed copies can stand on a terrain: `scatter_instances` `surface` (the Scatter copies section's On) drops each copy onto the top of another object's column, and `avoidSlots` (Avoid) keeps copies off chosen slots such as water or a road. The object brush paints onto the first column the pointer reaches ([docs/scenes.md](docs/scenes.md#scattering)).
 
-- Froxel Space, a native visionOS prototype, uses the shared Rust editor for spatial voxel editing, hand gestures, undo and VOX files. The simulator build includes the shared model library, two-hand placement, a palm palette, brush size, mirroring and static USDZ export. Physical headset testing is pending.
+- Froxel Space, voxel modelling on a real table with Apple Vision Pro, a free App Store app of its own (`com.lonje.froxel.space`). It runs the same Rust editor as the desktop: spatial editing with hand gestures, undo, `.vox` files, the model library, two-hand placement, a palm palette, brush size, mirroring, keyboard shortcuts, and static USDZ export, in Froxel's 22 languages. The release workflow builds, self-tests, signs, and uploads it. Tested in the simulator; testing on a physical Apple Vision Pro is pending.
 
 - `froxel --version` (and `-V`) prints the version and exits (#7).
 
@@ -111,6 +106,11 @@
 
 ### Changed
 
+- Files keep working with 0.7.0, except what is new: 0.7.0 opens a 0.8.0
+  file with its voxels, objects, bones, markers, and linear clips, but
+  without linked copies (each copy stays an ordinary object), parents and
+  groups, and clips that use Step or Smooth, and saving it there drops
+  them. Keep 0.8.0 for files that use them.
 - Framing on opening a file and MCP `set_view` `frame` leave hidden objects
   out, such as a scene's templates; a double click on an Objects row frames
   that object instead of the whole scene.

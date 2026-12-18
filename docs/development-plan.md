@@ -112,6 +112,11 @@ rules. Commit verified steps on main. Push and release only on request.
 - [ ] Prepare release notes, screenshots and a platform checklist using
   [releasing.md](releasing.md). Check packaged add-ons and upgrade paths.
   Keep submission and publication separate from verification.
+  - 0.8.0 prepared (2026-12-17): [release-0.8.0.md](release-0.8.0.md).
+    GitHub check clean, privacy fixed, notes reviewed, F-Droid text, add-on
+    checks, and both upgrade directions against a `v0.7.0` build. Open:
+    the version change and the release run (the owner's go-ahead), store
+    screenshots of the scene tools, and device runs.
 
 ## 0.8.0 — Build scenes from reusable models
 
