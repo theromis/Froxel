@@ -3,7 +3,7 @@
 Prepared 2026-12-17 from [releasing.md](releasing.md), against `main` after
 `307d562`. Verification is done here; the version change, the release run,
 store submission, and publication are separate steps, each with the owner's
-go-ahead. Nothing below has been dispatched or published.
+go-ahead. Version 0.8.0 was set and the draft release run dispatched on 2026-12-17; nothing is published.
 
 ## Verified
 
@@ -14,7 +14,7 @@ go-ahead. Nothing below has been dispatched or published.
   pass. The second found the private infrastructure repository named twice
   in the Froxel Space section of `releasing.md`; reworded.
 - [x] Versions: `python3 tools/sync_versions.py --check` says 0.7.0 is in
-  step everywhere (Godot, Blender, `server.json`, the Claude Code plugin, the
+  step everywhere (Godot, Blender, `server.json`, `.claude-plugin/plugin.json`, the
   Dockerfile, Xcode for iOS and Froxel Space).
 - [x] Tests: `cargo test --bin froxel` (1223 passed), `cargo clippy
   --all-targets` with and without `--features tabletop`, `cargo fmt --check`.
@@ -53,7 +53,10 @@ Checked with `v0.7.0` built from its tag, through MCP on both sides.
 3. Move `Unreleased` in `CHANGELOG.md` under `## 0.8.0 – <date>`.
 4. `<release version="0.8.0" date="<date>">` at the top of `<releases>` in
    `packaging/linux/com.lonje.Froxel.metainfo.xml`.
-5. Sync the winget fork ([winget](releasing.md#winget)).
+5. Sync the winget fork ([winget](releasing.md#winget)). 2026-12-17: 1667
+   commits behind; `gh repo sync` needs the `workflow` scope the `gh` login
+   lacks (`gh auth refresh -s workflow`, the owner's step). Needed before
+   publication, not for the draft run.
 6. `python3 tools/sync_versions.py`, then `--check`; commit and push.
 7. `gh workflow run release.yml` without `-f version`.
 
