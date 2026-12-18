@@ -342,18 +342,23 @@ wait on it:
 gh workflow run release.yml -f vision-store=true
 ```
 
-Set up once (not done yet; each step needs the user's go-ahead):
+Set up once (2026-12-17, each step with the user's go-ahead; the store
+record is configured in Terraform in the lonjegames repository,
+`infra/appstore/app_froxel_space.tf`):
 
-1. Certificates, Identifiers & Profiles: register the explicit App ID
-   `com.lonje.froxel.space`. World sensing and hand tracking need only
-   the usage texts in `Info.plist`, no capability.
-2. Profiles: create an App Store Connect profile (Distribution, visionOS) for
-   it with the Apple Distribution certificate, and store it base64 as
-   `VISIONOS_PROVISIONING_PROFILE`.
-3. App Store Connect: New App, platform visionOS, name Froxel Space, bundle
-   id `com.lonje.froxel.space`, price free. Fill in the listing from
-   `packaging/visionos/store/`, App Privacy (no data collected: room and hand
-   data stay on the device, `PrivacyInfo.xcprivacy`), and screenshots.
+1. Certificates, Identifiers & Profiles: the explicit App ID
+   `com.lonje.froxel.space` is registered. World sensing and hand tracking
+   need only the usage texts in `Info.plist`, no capability.
+2. Profiles: the App Store Connect profile "Froxel Space App Store"
+   (Distribution, visionOS, the Apple Distribution certificate, expires
+   2027-10-26) is stored base64 as `VISIONOS_PROVISIONING_PROFILE`.
+3. App Store Connect: the visionOS app Froxel Space (6848886191, SKU
+   `froxel-space`), free, everywhere but mainland China, 4+, no third-party
+   content, no high motion, with the listing from `packaging/visionos/store/`
+   in 33 locales. Still to do: App Privacy (no data collected: room and hand
+   data stay on the device, `PrivacyInfo.xcprivacy`) and screenshots. The
+   record's first version is 1.0 until `asc_release.py` renames it to the
+   build's version, Froxel's own.
 
 `packaging/visionos/store/<locale>.json` is the listing in each of the
 studio's 33 App Store locales (English and 32 translations; the App Store has
