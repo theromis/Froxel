@@ -1533,7 +1533,9 @@ jobs:
 
   release:
     name: Draft GitHub Release
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && inputs.draft-release }}
+    # A job GitHub found no runner for ends "cancelled", not "failure"; without it the
+    # draft would lack that platform.
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && inputs.draft-release }}
     needs: [version, macos, windows, linux, freebsd, android, ios, addons]
     runs-on: ubuntu-latest
     timeout-minutes: 10
