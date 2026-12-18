@@ -353,10 +353,12 @@ Set up once (not done yet; each step needs the user's go-ahead):
    `packaging/visionos/store/`, App Privacy (no data collected: room and hand
    data stay on the device, `PrivacyInfo.xcprivacy`), and screenshots.
 
-`packaging/visionos/store/<locale>.json` is the listing in each App Store
-locale Froxel's catalogs cover (Bulgarian has none): `name`, `subtitle`,
-`promotionalText`, `description`, and `keywords`. `tests/store_listing.rs`
-checks App Store Connect's lengths, that every locale is there, that no text
+`packaging/visionos/store/<locale>.json` is the listing in each of the
+studio's 33 App Store locales (English and 32 translations; the App Store has
+no Bulgarian), also where the app's interface has no catalog yet: `name`,
+`subtitle`, `promotionalText`, `description`, and `keywords`.
+`tests/store_listing.rs` checks App Store Connect's lengths (keywords in UTF-8
+bytes), that every locale is there, that no text
 says AR, VR, XR, MR, headset, or another platform, and that Apple Vision Pro
 is always named in full with no ending on it.
 4. Run `gh workflow run release.yml -f vision-store=true`; the build appears

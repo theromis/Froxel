@@ -1,20 +1,22 @@
 //! Froxel Space's App Store listing (`packaging/visionos/store/<locale>.json`,
-//! `docs/releasing.md`): one file per App Store locale Froxel's catalogs
-//! cover, within App Store Connect's limits, and in the words Apple asks
-//! visionOS apps to use.
+//! `docs/releasing.md`): one file per App Store locale of the studio's 33
+//! store languages, within App Store Connect's limits, and in the words Apple
+//! asks visionOS apps to use.
 
 use serde_json::Value;
 
 const DIR: &str = "packaging/visionos/store";
-/// The App Store locales of Froxel's 22 catalogs (Bulgarian has none), and English.
-const LOCALES: [&str; 22] = [
-    "cs", "da", "de-DE", "el", "en-US", "es-ES", "fi", "fr-FR", "hu", "id", "it", "nl-NL", "no",
-    "pl", "pt-BR", "ro", "ru", "sk", "sv", "tr", "uk", "vi",
+/// English and the studio's store languages in App Store Connect's codes
+/// (the App Store has no Bulgarian; Latin American Spanish is es-MX).
+const LOCALES: [&str; 33] = [
+    "ar-SA", "cs", "da", "de-DE", "el", "en-US", "es-ES", "es-MX", "fi", "fr-CA", "fr-FR", "he",
+    "hi", "hu", "id", "it", "ja", "ko", "nl-NL", "no", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk",
+    "sv", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant",
 ];
 /// Words Apple asks a visionOS listing not to use (it is a spatial computing
 /// app on Apple Vision Pro, not AR, VR, XR, or MR on a headset), and other
 /// platforms (guideline 2.3.10), in English and in the listing's languages.
-const AVOID: [&str; 20] = [
+const AVOID: [&str; 24] = [
     "AR",
     "VR",
     "XR",
@@ -35,6 +37,10 @@ const AVOID: [&str; 20] = [
     "шолом",
     "гарнітур",
     "Quest",
+    "ヘッドセット",
+    "헤드셋",
+    "头显",
+    "頭戴",
 ];
 
 fn listings() -> Vec<(String, serde_json::Map<String, Value>)> {
