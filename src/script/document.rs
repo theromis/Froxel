@@ -362,6 +362,21 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
             "components" => components(&state, ctx, args),
             "check_model" => check_model(&state, args),
             "repair_model" => repair_model(&state, args),
+            // A dry run answers now, from an empty scene: it needs `at`,
+            // since the script does not see where the scene ends.
+            "insert_library" if args.get("dryRun") == Some(&serde_json::Value::Bool(true)) => {
+                if args.get("at").is_none_or(serde_json::Value::is_null) {
+                    return Err("insert_library with dryRun in a script needs at".into());
+                }
+                let mut empty = crate::state::Session::new();
+                empty.replace_empty();
+                crate::state::library::insert_tool(&mut empty, &serde_json::Value::Object(args))
+                    .map(|mut reply| {
+                        reply["sceneVoxels"] = serde_json::Value::Null;
+                        dynamic(&reply)
+                    })
+                    .map_err(Into::into)
+            }
             "clear_object" if !args.contains_key("index") => {
                 let mut scratch = state.borrow_mut();
                 let cells = scratch.cells_mut();

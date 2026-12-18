@@ -394,8 +394,8 @@ input, hardware gaze and pinch, and the store build remain unverified.
     `objectPivots`, each prop a node at its own base; parameter errors that
     name the range; short or narrow Oak Barrels no longer read as iron.
     `export_tileset` with collision loaded as five tiles with their boxes.
-    Left open: a model's size before inserting it (the trial read `min` and
-    `max` after), and text, reference-image, and motion generation.
+    `insert_library` `dryRun` then gave a model's `size` before placing it.
+    Left open: text, reference-image, and motion generation.
 - [ ] Explore material libraries, procedural generators, modular characters,
   interactive lessons and extensions. Validate ideas in a sample game with a small asset before expanding them.
 - [ ] Evaluate optional cloud sync and model sharing after local recovery

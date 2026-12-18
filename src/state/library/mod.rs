@@ -152,6 +152,41 @@ pub(crate) fn list_tool(name: Option<&str>, params: bool) -> Result<Value, Strin
 /// built with `params` when it is parametric, at `at` (the bottom centre)
 /// or right of the scene. One undo step.
 pub(crate) fn insert_tool(session: &mut Session, params: &Value) -> Result<Value, String> {
+    let dry = match params.get("dryRun") {
+        None | Some(Value::Null) => false,
+        Some(Value::Bool(dry)) => *dry,
+        Some(_) => return Err("dryRun must be true or false".into()),
+    };
+    if dry {
+        // The same insert into a copy of the scene: where the model lands
+        // and how big it is, and the document stays.
+        let mut copy = Session::new();
+        if session
+            .objects
+            .iter()
+            .any(|object| !object.cells.is_empty())
+        {
+            copy.import_bytes(&session.vox_bytes()?)?;
+        } else {
+            copy.replace_empty();
+        }
+        let mut reply = insert_into(&mut copy, params)?;
+        reply["dryRun"] = Value::Bool(true);
+        reply["sceneVoxels"] = scene_voxels(session).into();
+        return Ok(reply);
+    }
+    insert_into(session, params)
+}
+
+fn scene_voxels(session: &Session) -> usize {
+    session
+        .objects
+        .iter()
+        .map(|object| object.cells.len())
+        .sum()
+}
+
+fn insert_into(session: &mut Session, params: &Value) -> Result<Value, String> {
     let name = params["name"].as_str().ok_or("name is required")?;
     let asset = starters()
         .into_iter()
@@ -208,18 +243,14 @@ pub(crate) fn insert_tool(session: &mut Session, params: &Value) -> Result<Value
                 "voxels": object.cells.len(),
                 "min": low,
                 "max": high,
+                "size": [high[0] - low[0] + 1, high[1] - low[1] + 1, high[2] - low[2] + 1],
             })
         })
         .collect();
-    let total: usize = session
-        .objects
-        .iter()
-        .map(|object| object.cells.len())
-        .sum();
     Ok(serde_json::json!({
         "model": asset.name,
         "objects": objects,
-        "sceneVoxels": total,
+        "sceneVoxels": scene_voxels(session),
     }))
 }
 
@@ -1254,6 +1285,59 @@ mod tests {
         )
         .unwrap_err();
         assert!(range.contains("99 is out of range 6..=40"), "{range}");
+    }
+
+    /// `insert_library` `dryRun`: the same box and size as the insert, and
+    /// the document unchanged; in a script it answers at once and needs `at`.
+    #[test]
+    fn a_dry_run_reports_the_box_and_changes_nothing() {
+        use serde_json::json;
+        let mut doc = Session::new();
+        doc.replace_empty();
+        doc.objects[0].cells.insert((0, 0, 0), 1);
+        let before = doc.snapshot();
+        let args =
+            json!({"name": "Oak Barrel", "params": {"height": 8, "radius": 3}, "at": [20, 5, 1]});
+        let mut dry = args.clone();
+        dry["dryRun"] = json!(true);
+        let planned = crate::remote::apply(&mut doc, "library.insert", &dry).unwrap();
+        assert_eq!(planned["dryRun"], true);
+        assert_eq!(planned["sceneVoxels"], 1);
+        assert!(doc.snapshot() == before);
+        assert!(!doc.can_undo());
+        let done = crate::remote::apply(&mut doc, "library.insert", &args).unwrap();
+        for key in ["min", "max", "size", "voxels"] {
+            assert_eq!(planned["objects"][0][key], done["objects"][0][key], "{key}");
+        }
+        assert_eq!(done["objects"][0]["size"][2], 8);
+        // Without at, the dry run lands right of the scene, as the insert.
+        let planned = crate::remote::apply(
+            &mut doc,
+            "library.insert",
+            &json!({"name": "Frog", "dryRun": true}),
+        )
+        .unwrap();
+        let done =
+            crate::remote::apply(&mut doc, "library.insert", &json!({"name": "Frog"})).unwrap();
+        assert_eq!(planned["objects"][0]["min"], done["objects"][0]["min"]);
+
+        let mut script = Session::new();
+        script.replace_empty();
+        script
+            .set_script(
+                0,
+                r#"fill_box(0, 0, 0, 1, 1, 1, 1);
+let plan = insert_library("Oak Barrel", #{ params: #{ height: 8, radius: 3 }, at: [0, 0, 0], dryRun: true });
+if plan.objects[0].size[2] != 8 { throw "size: " + plan; }"#,
+            )
+            .unwrap();
+        script.regenerate_script(0).unwrap();
+        assert_eq!(script.objects.len(), 1);
+        let err = script
+            .set_script(0, r#"insert_library("Frog", #{ dryRun: true });"#)
+            .and_then(|_| script.regenerate_script(0).map(|_| ()))
+            .unwrap_err();
+        assert!(err.contains("needs at"), "{err}");
     }
 
     /// Rhai `list_library()` and `insert_library()`: the insert lands as new

@@ -424,7 +424,9 @@ models as maps (`name`, `category`, `tags`, `parametric`);
 `value`, `min`, `max`).
 `insert_library(name)` adds a library model as new objects once the script
 has run; `params` builds a parametric model first and
-`at` stands the centre of its box on a cell.
+`at` stands the centre of its box on a cell. With `dryRun: true` (and `at`)
+it inserts nothing and returns the reply map at once, with each object's
+`min`, `max`, and `size`.
 
 ### Shell plates
 

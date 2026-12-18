@@ -6,7 +6,8 @@
 
 - MCP `list_library` and `insert_library`, and Rhai `list_library()` and
   `insert_library()`: the Model Library's starters, with their parameters
-  and ranges, inserted into a scene with parameters and a cell to stand on.
+  and ranges, inserted into a scene with parameters and a cell to stand on;
+  `dryRun` gives a model's size before it is placed.
 - `objectPivots` on `export_mesh` (Pivot per object in the Export section):
   with one mesh per object, each node stands at its object's bottom centre,
   so a scene of props imports into a game as nodes it can move one by one.
