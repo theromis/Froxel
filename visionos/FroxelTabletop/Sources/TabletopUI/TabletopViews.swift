@@ -141,6 +141,13 @@ struct ControlPanel: View {
             Text(L("The table has changes that are not saved."))
         }
         .task {
+            // The store screenshots' staging (Screenshot.swift).
+            if let name = TabletopModel.screenshotModel, !TabletopModel.selfTestRequested {
+                _ = await openSpace(id: TabletopScenes.immersiveID)
+                try? await Task.sleep(for: .seconds(2))
+                await model.stageScreenshot(model: name)
+                return
+            }
             // The simulator's scripted pass (SelfTest.swift).
             guard TabletopModel.selfTestRequested else { return }
             let opened = await openSpace(id: TabletopScenes.immersiveID)

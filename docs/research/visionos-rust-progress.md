@@ -631,7 +631,8 @@ lockf -k "$HOME/.cache/one-build.lock" env xcodebuild \
   -destination "id=$SIMULATOR_ID" \
   -derivedDataPath target/visionos-xcode CODE_SIGNING_ALLOWED=NO build -quiet
 
-# 3. Boot, install, launch (add -froxel-selftest for the scripted pass).
+# 3. Boot, install, launch (add -froxel-selftest for the scripted pass, or
+#    -froxel-screenshot "Gabled Cottage" to stage a store screenshot).
 xcrun simctl boot "$SIMULATOR_ID"
 open -a /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app
 xcrun simctl install "$SIMULATOR_ID" \

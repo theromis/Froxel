@@ -51,7 +51,11 @@ DerivedData in `target/visionos-xcode`) and the simulator launch are in the
 progress file's "Launch on the simulator" section. Launch arguments:
 `-froxel-selftest` runs the scripted check and prints `FROXEL_SELFTEST`
 lines; `-froxel-trace` prints every spatial event and the core's answer as
-`FROXEL_TRACE` lines on stderr.
+`FROXEL_TRACE` lines on stderr; `-froxel-screenshot "<library model>"`
+(with `-froxel-screenshot-cell <cm>` to set the cell size) stages the store
+screenshots: it opens the immersive space, places the base about 1 m ahead
+and 0.3 m below the eyes, where the simulator's level camera sees all of
+it, and opens that library model (`Screenshot.swift`).
 
 ## Version
 
