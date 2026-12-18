@@ -561,6 +561,10 @@ refused.
 
 ## Export
 
+- Before exporting, run `check_model`: stray voxels, enclosed pockets, and
+  (with `symmetry`) unmirrored cells. Fix each with `repair_model`
+  (`remove_stray`, `keep_largest`, `fill_pockets`), `dryRun: true` first;
+  sealed hollows are usually intended and have no repair.
 - `bevel` on `export_mesh` (0..0.4 cells; 0.15 to 0.25 reads well) exports
   bevelled cells: `bevelMode` `cubes` (default) rounds every cube with grooves
   between them, like the toy-block concepts; `edges` softens only the

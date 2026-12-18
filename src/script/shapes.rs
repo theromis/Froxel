@@ -312,6 +312,14 @@ impl Scratch {
         }
     }
 
+    /// The object being written, by its name or `object <index>`.
+    pub(super) fn name(&self) -> String {
+        match &self.built[self.current].key {
+            super::BuiltKey::Name(name) => name.clone(),
+            super::BuiltKey::Index(index) => format!("object {index}"),
+        }
+    }
+
     pub(super) fn cells(&self) -> &std::collections::HashMap<crate::state::Cell, u8> {
         &self.built[self.current].cells
     }

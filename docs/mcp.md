@@ -374,6 +374,8 @@ tracer. A file with no scene graph still loads its first model.
 | `carve_from_views` | `views` | Fill the visual hull of 2 to 6 orthographic views (front, side, top) of a concept's turnaround sheet into the active object: each view's silhouette is extruded along its depth axis and the cells every view covers are kept. A view's `depth` (or the top-level `depthPath`), a grey depth map with white near, carves away the cells in front of its surface, so a round head is round; one view with depth is enough. See [Depth maps](#depth-maps). A view is a PNG `path` with `crop`, `background` (`auto`, `alpha`, or a key colour with `tolerance`), and `cellsPerPixel` or `size`, or `rows` with a `legend`. Optional `path`, `background`, `tolerance`, `alphaThreshold` (for every view without its own), `depthPath`, `depthTolerance`, `size`, `origin`, `cellsPerPixel`, `palette` or `slots`, `coverage`, `shell`, `smooth`, `mode`, `downscale` (pixelate the views at `size` first, see [Pixel art for small creatures](#pixel-art-for-small-creatures)). Replies with `cells`, `bounds`, `size`, and each view's `grid`, `covered`, and `depth` (its calibration and the cells it carved). At most 4000000 cells in the box, one undo step. See [Silhouettes](#silhouettes) |
 | `orient_to_views` | `views` or `path` | Turn the active object to the axis-aligned turn (of 24, or 4 with `turns` `upright`), plus fine steps (`yawStep`, `yawRange`, `fineAxes`), whose silhouettes best match a views sheet by IoU, and scale it (`size`, `height`, or `scale`). Views as `fit_to_views` takes them, with `weight`, or only the sheet's `path` (its `measure_sheet` layout). Optional `resolution`, `apply` (false only reports). Replies with `before` and `after` (`score`, per-view `iou`), `rotation` (`euler`, `axes`, `yaw`, `fine`, `matrix`), `candidates`, `margin`, `scale`, `cells`, `bounds`. One undo step. See [Turning a mesh to the views](#turning-a-mesh-to-the-views) |
 | `import_mesh` | `path` | Voxelize a `.glb`, `.gltf`, or `.obj` (with its `.mtl` and textures) into the active object, or a new one with `newObject` (and `name`). Optional `size`, `scale`, or `voxelSize`; `upAxis`, `rotation`, `position`, `anchor` (`min`, `center`, `bottom`), `fill` (`solid`, `parity`, `shell`), `colors` (`auto`, `vertex`), `palette` or `slots`, `maxNewSlots`, `tolerance`, `mode`, `clean` (reduce and despeckle the colours first, see [Cleaning up colours](#cleaning-up-colours)), `coverage` with `keepThin` (keep cells by their solid share, thin parts one cell thick), `minFeature`, `orient` (`"upright"` stands a tilted mesh level from its shape, or (turn the mesh to a views sheet first, see [Turning a mesh to the views](#turning-a-mesh-to-the-views)). Replies with `cells`, `shell`, `interior`, `openEdges`, `written`, `changed`, `slots`, `newSlots`, `bounds`, `scale`, `triangles`, `primitives`, `textures`, `warnings`, `coverage`, `thin`. At most 256 cells per axis and 2000000 cells, one undo step |
+| `check_model` | | What is wrong with the model, as the Model check section finds it: empty and hidden objects, disconnected parts, enclosed pockets and sealed hollows, and with `symmetry` (`X`, `Y`, `Z`) voxels with no mirror. Optional `object`. Changes nothing. Replies with `count`, `contact`, and `findings` (`object`, `name`, `kind`, `text`, `repairs`, and per kind `parts`, `details`, `strayVoxels`, `pockets`, `pocketCells`, `hollow`, `hollowCells`, `axis`, `unmatched`, `recolored`, or `error`). See [Checking and repairing a model](#checking-and-repairing-a-model) |
+| `repair_model` | | One `check_model` repair of `object` (default the active one): `remove_stray`, `keep_largest`, or `fill_pockets`; `dryRun` (default false) only reports it. Replies with `object`, `name`, `repair`, `finding`, `removed`, `filled`, `text`, `applied`, `voxels`. One undo step |
 | `components` | | The connected parts of the active object, for a generated mesh that came with extras. `op` `list` (default), `keep_largest` (`keep`, default 1), `remove_small` (`minCells`), or `delete`, `move` (`offset`), `split` (`name` or `into`, `copy`, `makeActive`, `index`) of the part holding `seed`; with `anchor`, that part is first cut at its thinnest neck from the anchor's. Optional `connectivity` (6, 18, 26, the default), `reach` (default 8), `radius`. Replies with `count`, `largest`, `components`, `selected`, `seed`, `anchor`, `cut`, `changed`, `voxels`. One undo step. See [Cleaning up a generated mesh](#cleaning-up-a-generated-mesh) |
 | `deterrace` | | Remove the one-cell contour terraces of a voxelized smooth mesh: `mode` `blocks` (default) re-quantizes the active object into cubes of `size` cells (2..=4, default 2) on a grid through `origin`, solid where at least `fill` (default 0.5) of a cube is, within `tolerance` cells of the surface (default `size`); `stagger` moves the edges of one-cell steps on the top surface in teeth `run` cells long (default 2), `jitter` (default 0.3) of them left in place, by `seed`. Optional box `x0`..`z1`. Replies with `added`, `removed`, `steps` and `longestRun` before and after, `kept`, `changed`, `voxels`. One undo step. See [Terraces](#terraces) |
 | `reduce_palette` | | Clean up the colours of a voxelized mesh on the active object: `colors` clusters them into N (median cut and k-means in Oklab over the surface) with an accent guard (`accents`, `minShare`, `contrast`, `maxAccents`) that keeps eyes and mouths, or `palette` snaps them to slots or `#rrggbb` colours; `despeckle` passes of a surface majority filter (`minSame`, default 2) then recolour lone specks. `protect` slots stay. Optional box `x0`..`z1`. Replies with `slots` (before, after), `clusters`, `accents`, `despeckled`, `recolored`, `newSlots`, `changed`, `voxels`. One undo step. See [Cleaning up colours](#cleaning-up-colours) |
@@ -1090,6 +1092,35 @@ a box `x0`..`z1` limits the call.
 the same undo step; the import's new slots are then taken over in place, so
 only the cleaned colours reach the palette. `froxel run reduce_palette` runs it on
 a `.vox`, and `froxel run import_mesh --clean true` at import.
+
+#### Checking and repairing a model
+
+`check_model` runs the Model check section's check without the window:
+every object, or `object`, checked for being empty or hidden, for parts
+that touch nothing (26 neighbours: a shared face, edge, or corner joins
+cells), for pockets of empty cells walled in on every side (likely
+mistakes) and sealed hollow interiors at least a quarter of the solid
+(likely intentional), and with `symmetry` for voxels with no mirror across
+the middle of that axis. Each finding has its `text`, its `kind`, the
+counts of that kind, and the `repairs` it offers.
+
+`repair_model` applies one of them as one undo step, after a fresh check
+of the object, so it never acts on stale findings:
+
+- `remove_stray` erases parts under 8 voxels outside the largest part,
+  keeping separate details such as eyes and buttons;
+- `keep_largest` erases every voxel outside the largest part;
+- `fill_pockets` fills each pocket with the colour most of its walls have.
+
+Look first with `dryRun: true`: it replies with `removed`, `filled`, and
+`text` and changes nothing. A repair no finding offers is refused with what
+the check found.
+
+```json
+{"name": "check_model", "arguments": {"symmetry": "X"}}
+{"name": "repair_model", "arguments": {"repair": "remove_stray", "dryRun": true}}
+{"name": "repair_model", "arguments": {"repair": "remove_stray"}}
+```
 
 #### Cleaning up a generated mesh
 
@@ -3648,6 +3679,8 @@ Paint modes are `mode` `empty`, a carve, and `mode` `paint`; `mode`
 | `import_mesh` | File > Import Mesh… and the Import mesh section: File, Size, Voxel, or Scale, File is Z-up, Rotation, Position, Anchor, Solid, Parity, or Shell, Texture or Vertex colour, Slots, New slots, Tolerance, Mode, New object, Orient to views (with the Orient to views options), Clean, Coverage (share, Keep thin), Min feature |
 | `orient_to_views` | Orient to views section (the views of Carve from views): Turns (All 24 or Upright), Fine steps (step, range, Tilt), Size (Keep, Longest, Height), Orient |
 | `carve` | Remove mode with Box, Generator, or Tube |
+| `check_model` | Model check section: Symmetry, Check; each finding selects its object and picks its cells |
+| `repair_model` | Model check section: a finding's repair buttons (Remove stray voxels, Keep largest part, Fill pockets) preview the change, then Apply or Cancel |
 | `components` | Components section: Joined by, Keep, Min cells, Seed and Anchor (At selection), Offset, Name; List, Keep largest, Remove small, Delete, Move, Split |
 | `deterrace` | De-terrace section: Mode (Blocks: Size, Fill, Tolerance; Stagger: Run, Jitter, Seed), De-terrace over the selection's box or the whole object |
 | `reduce_palette` | Reduce palette section: Colours (Cluster with Colors and Keep accents, Snap with Palette, Despeckle only), Despeckle passes, Min same, Protect, Reduce palette over the selection's box or the whole object; Import mesh's Clean checkbox uses these options |

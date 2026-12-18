@@ -346,3 +346,80 @@ fn cancel_stale_scenes_and_failures_leave_the_model_alone() {
     assert!(doc.apply_repair().unwrap_err().contains("already solid"));
     assert!(doc.objects[0].cells == original && doc.can_undo() == undo);
 }
+
+#[test]
+fn mcp_checks_and_repairs_with_a_dry_run_first() {
+    use serde_json::json;
+    let mut doc = Session::new();
+    doc.objects[0].name = "Rock".into();
+    doc.objects[0].cells = islands().into();
+    let report = crate::remote::apply(&mut doc, "model.check", &json!({})).unwrap();
+    assert_eq!(report["count"], 1);
+    let finding = &report["findings"][0];
+    assert_eq!(finding["kind"], "disconnected");
+    assert_eq!(finding["parts"], 4);
+    assert_eq!(finding["details"], 1);
+    assert_eq!(finding["strayVoxels"], 10);
+    assert_eq!(finding["repairs"], json!(["remove_stray", "keep_largest"]));
+    let before = doc.objects[0].cells.clone();
+    let undo = doc.can_undo();
+    let dry = crate::remote::apply(
+        &mut doc,
+        "model.repair",
+        &json!({"repair": "remove_stray", "dryRun": true}),
+    )
+    .unwrap();
+    assert_eq!(dry["removed"], 2);
+    assert_eq!(dry["applied"], false);
+    assert!(doc.objects[0].cells == before && doc.can_undo() == undo);
+    let done = crate::remote::apply(
+        &mut doc,
+        "model.repair",
+        &json!({"repair": "remove_stray", "object": "Rock"}),
+    )
+    .unwrap();
+    assert_eq!(done["text"], "Remove stray voxels: removes 2 voxels.");
+    assert_eq!(done["voxels"], before.len() - 2);
+    // Fixed: the same repair no longer applies, and says why.
+    let again = crate::remote::apply(&mut doc, "model.repair", &json!({"repair": "remove_stray"}))
+        .unwrap_err();
+    assert!(
+        again.starts_with("remove_stray does not apply. Rock: 2 disconnected parts (1 separate details, 0 stray groups)"),
+        "{again}"
+    );
+    doc.undo();
+    assert!(doc.objects[0].cells == before);
+    let err =
+        crate::remote::apply(&mut doc, "model.repair", &json!({"repair": "glue"})).unwrap_err();
+    assert!(
+        err.contains("remove_stray, keep_largest, or fill_pockets"),
+        "{err}"
+    );
+    let sym = crate::remote::apply(&mut doc, "model.check", &json!({"symmetry": "x"})).unwrap();
+    assert!(sym["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|f| f["kind"] == "asymmetric"));
+}
+
+#[test]
+fn a_script_repairs_the_object_it_writes() {
+    let mut doc = Session::new();
+    doc.replace_empty();
+    doc.set_script(
+        0,
+        r#"fill_box(0, 0, 0, 2, 2, 2, 1);
+fill_box(9, 0, 0, 9, 0, 0, 2);
+let found = check_model();
+if found.len() != 1 || found[0].kind != "disconnected" { throw "check: " + found; }
+let plan = repair_model("remove_stray", #{ dryRun: true });
+if plan.applied || plan.removed != 1 { throw "dry: " + plan; }
+repair_model("remove_stray");"#,
+    )
+    .unwrap();
+    doc.regenerate_script(0).unwrap();
+    assert_eq!(doc.objects[0].cells.len(), 27);
+    assert!(doc.objects[0].cells.values().all(|&slot| slot == 1));
+    assert!(!doc.objects[0].cells.contains_key(&(9, 0, 0)));
+}

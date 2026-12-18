@@ -123,6 +123,9 @@ pub(super) const BINDINGS: &[Binding] = &[
         .without_options(),
     // `makeActive` is the window's; a run keeps writing its own object.
     Binding::new("components", "components", &[Str("op")]).excluded(&["index", "makeActive"]),
+    // Both act on the object being written.
+    Binding::new("check_model", "check_model", &[]).excluded(&["object"]),
+    Binding::new("repair_model", "repair_model", &[Str("repair")]).excluded(&["object"]),
     Binding::new(
         "split_parts",
         "split_parts",
@@ -275,6 +278,42 @@ fn components(
     Ok(Dynamic::from_map(out))
 }
 
+/// `check_model`: the findings of the object being written.
+fn check_model(state: &Rc<RefCell<Scratch>>, args: Args) -> Fallible<Dynamic> {
+    use crate::state::check;
+    let scratch = state.borrow();
+    let options = remote::model_check_options(&Value::Object(args)).map_err(runtime)?;
+    let cells = crate::state::Cells::from(scratch.cells().clone());
+    let findings = check::check(vec![(0, scratch.name(), false, cells)], options);
+    let list: Vec<Value> = findings.iter().map(remote::finding_json).collect();
+    Ok(dynamic(&json!(list)))
+}
+
+/// `repair_model`: one repair of the object being written; `dryRun` only
+/// reports it.
+fn repair_model(state: &Rc<RefCell<Scratch>>, args: Args) -> Fallible<Dynamic> {
+    let params = Value::Object(args);
+    let repair = remote::repair_arg(&params).map_err(runtime)?;
+    let dry = params
+        .get("dryRun")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let mut scratch = state.borrow_mut();
+    scratch.keep_going().map_err(runtime)?;
+    let name = scratch.name();
+    let (writes, mut reply) =
+        remote::repair_plan(0, &name, scratch.cells(), repair).map_err(runtime)?;
+    if !dry {
+        scratch.apply(&writes).map_err(runtime)?;
+    }
+    reply["applied"] = json!(!dry);
+    reply["voxels"] = json!(scratch.cells().len());
+    if let Some(map) = reply.as_object_mut() {
+        map.remove("object");
+    }
+    Ok(dynamic(&reply))
+}
+
 /// `get_voxels`: the box's solid cells as `[x, y, z, slot]`, in the cells
 /// the call gave (world cells with `space: "world"`).
 fn get_voxels(state: &Rc<RefCell<Scratch>>, args: Args) -> Fallible<Dynamic> {
@@ -318,6 +357,8 @@ pub(super) fn register(engine: &mut Engine, scratch: &Rc<RefCell<Scratch>>) {
             "get_voxels" => get_voxels(&state, args),
             "set_voxels" => set_voxels(&state, args),
             "components" => components(&state, ctx, args),
+            "check_model" => check_model(&state, args),
+            "repair_model" => repair_model(&state, args),
             "clear_object" if !args.contains_key("index") => {
                 let mut scratch = state.borrow_mut();
                 let cells = scratch.cells_mut();

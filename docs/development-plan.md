@@ -364,6 +364,11 @@ input, hardware gaze and pinch, and the store build remain unverified.
   model variations, repair geometry and assemble scenes. Start with a
   preview and one undoable edit. Evaluate text, reference image and motion
   generation separately. Preserve offline editing.
+  - Repair geometry, done 2026-12-17: MCP `check_model` and `repair_model`
+    (Rhai `check_model()`, `repair_model()`) give the Model check section's
+    findings and repairs to agents and scripts; a repair is checked afresh,
+    shown by `dryRun`, and applied as one undo step. Variations and scene
+    assembly are still open.
 - [ ] Explore material libraries, procedural generators, modular characters,
   interactive lessons and extensions. Validate ideas in a sample game with a small asset before expanding them.
 - [ ] Evaluate optional cloud sync and model sharing after local recovery

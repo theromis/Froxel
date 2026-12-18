@@ -62,7 +62,7 @@ pub struct Finding {
 }
 
 /// A repair's plan: the cells it removes and the cells it writes.
-type RepairPlan = (Vec<Cell>, Vec<(Cell, u8)>);
+pub(crate) type RepairPlan = (Vec<Cell>, Vec<(Cell, u8)>);
 
 impl Finding {
     /// The finding in English, as the status line and MCP give it.
@@ -187,6 +187,22 @@ pub enum Repair {
 }
 
 impl Repair {
+    /// Every repair, in the order the panel offers them.
+    pub const ALL: [Repair; 3] = [
+        Repair::RemoveStray,
+        Repair::KeepLargest,
+        Repair::FillPockets,
+    ];
+
+    /// The repair's name in MCP and Rhai.
+    pub fn name(self) -> &'static str {
+        match self {
+            Repair::RemoveStray => "remove_stray",
+            Repair::KeepLargest => "keep_largest",
+            Repair::FillPockets => "fill_pockets",
+        }
+    }
+
     pub fn label(self) -> &'static str {
         match self {
             Repair::RemoveStray => tr_mark!("Remove stray voxels"),
@@ -256,7 +272,11 @@ impl Finding {
     }
 
     /// The cells `repair` would remove and fill in `cells`.
-    fn plan(&self, repair: Repair, cells: &HashMap<Cell, u8>) -> Result<RepairPlan, String> {
+    pub(crate) fn plan(
+        &self,
+        repair: Repair,
+        cells: &HashMap<Cell, u8>,
+    ) -> Result<RepairPlan, String> {
         use crate::tools::{components, ComponentOp, ComponentSpec};
         if !self.repairs().contains(&repair) {
             return Err(format!("{} does not apply here.", repair.label()));

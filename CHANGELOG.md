@@ -4,6 +4,11 @@
 
 ### Added
 
+- MCP `check_model` and `repair_model`, and Rhai `check_model()` and
+  `repair_model()`: the Model check section's findings (disconnected parts,
+  pockets, hollows, asymmetry) and its repairs (remove stray voxels, keep
+  the largest part, fill pockets) without the window, a repair checked
+  afresh, shown by `dryRun`, and applied as one undo step.
 - Froxel Space (Apple Vision Pro) shows its whole interface in Froxel's
   22 languages, and the release workflow builds, self-tests, signs, and
   uploads it as an App Store app of its own.

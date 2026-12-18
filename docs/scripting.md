@@ -391,6 +391,22 @@ the options of the MCP tool (`connectivity`, `keep`, `minCells`, `seed`,
 the document, so it runs after the voxels are written, on the cells as
 the script left them, like `split_object`, and returns an empty map.
 
+### Checking and repairing
+
+```rhai
+let found = check_model(#{ symmetry: "X" });
+let plan = repair_model("remove_stray", #{ dryRun: true });
+repair_model("fill_pockets");
+```
+
+MCP `check_model` and `repair_model` on the object being written.
+`check_model` returns its findings as an array of maps (`kind`, `text`,
+`repairs`, and the counts of the kind). `repair_model` applies
+`remove_stray`, `keep_largest`, or `fill_pockets` at once, after a fresh
+check, and returns `#{name, repair, finding, removed, filled, text,
+applied, voxels}`; with `dryRun` it changes nothing. A repair no finding
+offers stops the script with what the check found.
+
 ### Shell plates
 
 ```rhai

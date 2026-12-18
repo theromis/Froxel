@@ -19,6 +19,10 @@ pub(crate) mod hierarchy;
 mod import;
 pub(crate) mod links;
 mod markers;
+mod model_check;
+pub(crate) use model_check::{
+    finding_json, options as model_check_options, plan as repair_plan, repair_arg,
+};
 mod modifiers;
 mod organic;
 mod preview;
@@ -452,6 +456,8 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
         "voxel.surface_stroke" => edit::surface_stroke(session, &params),
         "voxel.shell_plates" => edit::shell_plates(session, &params),
         "voxel.components" => edit::components(session, &params),
+        "model.check" => model_check::check_model(session, &params),
+        "model.repair" => model_check::repair_model(session, &params),
         "voxel.deterrace" => edit::deterrace(session, &params),
         "voxel.reduce_palette" => edit::reduce_palette(session, &params),
         "object.split_parts" => edit::split_parts(session, &params),
