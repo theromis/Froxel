@@ -601,12 +601,15 @@ updates only an app that exists: create the app and submit its first
 version by hand in the Developer Console (upload
 `froxel-<version>-android.apk` from the `store-<version>-android`
 artifact). An app in review cannot be changed; the job then fails with 412.
+Amazon signs the APK again with its own key, so a copy from another store
+does not update from this one. The listing and the secrets below are
+configured in Terraform, outside this repository.
 
 | Secret | Value |
 |---|---|
 | `AMAZON_CLIENT_ID` | The client ID of a security profile (Developer Console, Settings, API Access, App Submission API), `amzn1.application-oa2-client.<id>` |
 | `AMAZON_CLIENT_SECRET` | That profile's client secret |
-| `AMAZON_APP_ID` | The app's ID, `amzn1.devportal.mobileapp.<id>` (the app's page, Additional information) |
+| `AMAZON_APP_ID` | The app's ID, `amzn1.devportal.mobileapp.<id>` (the app's page, App Setup, Policies and Compliance, Additional information) |
 
 ### Galaxy Store
 
@@ -614,11 +617,16 @@ The `Galaxy Store` job (`upload-stores`) runs `tools/galaxy_upload.py` with
 the Content Publish API: it uploads the APK, opens an update of the app with
 the release notes as New features, adds the new binary with the device
 settings of the current one, and removes the older binaries from the update.
+The rest of the store page goes back as it was.
 The update stays in the Registering state in Seller Portal; with
 `submit-review` it is submitted for review. The API changes only an app that
 is registered and for sale, so register the app (`com.lonje.froxel`, no
 Google Mobile Services) and submit its first version by hand in
-[Seller Portal](https://seller.samsungapps.com).
+[Seller Portal](https://seller.samsungapps.com). Samsung asks for commercial
+seller status before it distributes any app, a free one too; the check takes
+several days. An app needs target API level 33 or higher, a 64-bit binary,
+and 16 KB page alignment. The store page and the secrets below are configured
+in Terraform, outside this repository.
 
 | Secret | Value |
 |---|---|

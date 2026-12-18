@@ -10,7 +10,8 @@ ID in Seller Portal. Only the standard library and the openssl command are
 used: openssl signs the token request.
 
 The script uploads the file, opens an update of the app (contentUpdate, with
-the release notes as "New features" from --notes-file), adds the new binary
+the release notes as "New features" from --notes-file and the rest of the store
+page repeated unchanged), adds the new binary
 with the device settings of the current one, and removes the older binaries
 from the update. Without --submit the update stays in the Registering state
 in Seller Portal. With --submit it is sent for review (contentSubmit); the
@@ -107,6 +108,51 @@ def check(reply, what):
         sys.exit(f"galaxy_upload: {what}: {json.dumps(reply)}")
 
 
+# What contentUpdate takes back from contentInfo. Samsung does not document what it does with a field left out, and the
+# store page (its 30 languages, countries and screenshots) is configured elsewhere, so an update repeats it unchanged.
+KEPT = (
+    "appTitle", "shortDescription", "longDescription", "newFeature", "ageLimit", "chinaAgeLimit", "openSourceURL",
+    "privatePolicyURL", "youTubeURL", "copyrightHolder", "supportEMail", "supportedSiteUrl", "standardPrice",
+    "autoAddCountry", "startPublicationDate", "stopPublicationDate", "usExportLaws", "reviewComment", "notifyResult",
+    "supportedLanguages", "sellCountryList",
+)
+
+
+def kept_screenshots(shots):
+    return [
+        {"screenshotPath": s["screenshotPath"], "screenshotKey": None, "reuseYn": True}
+        for s in shots or []
+        if s.get("screenshotPath")
+    ]
+
+
+def unchanged(content, info):
+    """A contentUpdate body that leaves the app's page as it is."""
+    update = {
+        "contentId": content,
+        "defaultLanguageCode": info["defaultLanguageCode"],
+        "paid": info.get("paid") or "N",
+        "publicationType": info.get("publicationType") or "01",
+    }
+    update.update({k: info[k] for k in KEPT if info.get(k) not in (None, [])})
+    if info.get("privatePolicyURL"):
+        update["privatePolicyURLYN"] = "Y"
+    if shots := kept_screenshots(info.get("screenshots")):
+        update["screenshots"] = shots
+    if languages := info.get("addLanguage"):
+        update["addLanguage"] = [
+            {
+                "languagecode": entry["languagecode"],
+                "appTitle": entry.get("appTitle"),
+                "description": entry.get("description"),
+                "newFeature": entry.get("newFeature"),
+                "screenshots": kept_screenshots(entry.get("screenshots")),
+            }
+            for entry in languages
+        ]
+    return update
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("apk", type=pathlib.Path)
@@ -139,13 +185,7 @@ def main():
         sys.exit(f"galaxy_upload: file upload: {json.dumps(upload)}")
     print(f"Galaxy Store: uploaded {args.apk.name} ({upload.get('fileSize', '?')} bytes)")
 
-    # Only the required fields; "null" and left-out fields keep their values.
-    update = {
-        "contentId": content,
-        "defaultLanguageCode": info["defaultLanguageCode"],
-        "paid": info.get("paid", "N"),
-        "publicationType": info.get("publicationType", "01"),
-    }
+    update = unchanged(content, info)
     notes = args.notes_file.read_text().strip() if args.notes_file else ""
     if notes:
         update["newFeature"] = notes.encode()[:4000].decode(errors="ignore")
