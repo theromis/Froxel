@@ -95,10 +95,9 @@ The draft's `.apk` on a moto g6 (Android 9, `armeabi-v7a`), 2026-12-18:
   the first switch in each launch took one update of 15 s; with the shaders
   built off the window's thread (`b8177f1`) the longest was 0.3 to 0.95 s in
   two launches, and the menu opened and closed meanwhile.
-- [x] On the final draft (`8d95bdb`) the edit view stays at "0 / 16", where the
-  untraced rows were black.
-- [ ] The final draft's change from the edit view to the first whole sample was
-  seen on the Mac, not yet on the phone: another app took the screen.
+- [x] On the final draft (`8d95bdb`) the edit view stays through "0 / 16",
+  where the untraced rows were black, and the first whole sample replaces it.
+  Later switches to Render mode are immediate. Longest update: 0.8 s.
 
 ## Not tested
 
