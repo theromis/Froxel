@@ -18,7 +18,8 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
   sheet's azimuth turns the light.
 - [x] iOS 27 simulator in CI: the app opens and stays open
   ([run 50455523957](https://github.com/theromis/Froxel/actions/runs/50455523957)).
-- [ ] The draft's files and checksums.
+- [x] The draft's 20 files match `SHA256SUMS.txt`
+  ([run 50457969639](https://github.com/theromis/Froxel/actions/runs/50457969639)).
 
 ## Not checked
 
