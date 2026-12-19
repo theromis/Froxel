@@ -110,6 +110,39 @@ fn every_inspector_row_fits_every_panel_width() {
     }
 }
 
+/// A section with nothing to show, such as Bone in a model without bones,
+/// leaves no second separator line.
+#[test]
+fn an_empty_inspector_section_draws_no_line() {
+    let mut session = Session::new();
+    assert!(session.skeleton.bones.is_empty());
+    let ctx = themed();
+    let mut lines = Vec::new();
+    for _ in 0..FRAMES {
+        let mut out = ctx.run_ui(input(320.0, 12000.0), |ui| {
+            right(ui, &mut session);
+        });
+        out.textures_delta.clear();
+        lines = out
+            .shapes
+            .iter()
+            .filter_map(|shape| match &shape.shape {
+                egui::Shape::LineSegment { points, .. }
+                    if points[0].y == points[1].y && points[1].x - points[0].x > 200.0 =>
+                {
+                    Some(points[0].y)
+                }
+                _ => None,
+            })
+            .collect();
+    }
+    lines.sort_by(f32::total_cmp);
+    assert!(lines.len() > 10, "{lines:?}");
+    for pair in lines.windows(2) {
+        assert!(pair[1] - pair[0] > 24.0, "two lines in a row: {pair:?}");
+    }
+}
+
 /// Lay the window out at `width` by `height` and check that the docks tile
 /// it: the Inspector against the right edge at an allowed width, the tool
 /// options, viewport, and palette between the strip and the Inspector and

@@ -8,6 +8,8 @@ const INSERT_TIP: &str = tr_mark!("Add visible cells beside this scene as static
 const OPEN_TIP: &str = tr_mark!("Open the full model, including its rig, as an unsaved copy");
 const PICK_TIP: &str =
     tr_mark!("Choose a folder of VOX files or a generated library containing library.json");
+/// A card's background.
+const CARD: Color32 = Color32::from_rgb(36, 43, 55);
 const SIDE: usize = 256;
 
 pub(super) struct Thumbnail {
@@ -178,7 +180,7 @@ impl Library {
             ui.ctx().request_repaint();
         }
         egui::Frame::new()
-            .fill(Color32::from_rgb(36, 43, 55))
+            .fill(CARD)
             .corner_radius(9)
             .inner_margin(10)
             .show(ui, |ui| {
@@ -551,9 +553,10 @@ impl Library {
             let columns = ((ui.available_width() / 255.) as usize).max(1);
             let rows = ids.len().div_ceil(columns);
             egui::ScrollArea::vertical().show_rows(ui, 295., rows, |ui, range| {
-                let width = ((ui.available_width() - 12.) / columns as f32
-                    - ui.spacing().item_spacing.x)
-                    .min(370.);
+                // The cards fill the row; a card is under 510 points wide, as
+                // a row of 510 takes two.
+                let width =
+                    (ui.available_width() - 12.) / columns as f32 - ui.spacing().item_spacing.x;
                 let visible = &ids[range.start * columns..(range.end * columns).min(ids.len())];
                 if self.images.len() > 64 {
                     self.images.retain(|key, _| visible.contains(key));
@@ -744,6 +747,42 @@ mod tests {
         }
         crate::i18n::set_for_this_thread("en");
         assert!(problems.is_empty(), "{}", problems.join("\n"));
+    }
+
+    /// The cards reach the window's right edge at every width, with no empty
+    /// strip beside them on a large phone.
+    #[test]
+    fn the_library_cards_fill_the_row() {
+        for w in [320., 440., 509., 768., 1024., 1280.] {
+            let mut library = Library {
+                assets: starters(),
+                ..Library::default()
+            };
+            let mut doc = Session::new();
+            let mut mobile = crate::mobile::MobileUi::default();
+            let ctx = egui::Context::default();
+            crate::apply_theme(&ctx);
+            crate::menu::Action::Library.run(&mut doc, &ctx);
+            let mut right = 0.0_f32;
+            for _ in 0..3 {
+                let input = egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(w, 900.))),
+                    ..Default::default()
+                };
+                let mut out = ctx.run_ui(input, |ui| library.show(ui, &mut doc, &mut mobile));
+                out.textures_delta.clear();
+                right = out
+                    .shapes
+                    .iter()
+                    .filter_map(|shape| match &shape.shape {
+                        egui::Shape::Rect(card) if card.fill == CARD => Some(card.rect.right()),
+                        _ => None,
+                    })
+                    .fold(0.0, f32::max);
+            }
+            assert!(right <= w, "{w} wide: the cards end at {right}");
+            assert!(right >= w - 40., "{w} wide: the cards end at {right}");
+        }
     }
 
     #[test]

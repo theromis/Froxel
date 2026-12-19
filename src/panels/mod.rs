@@ -171,17 +171,19 @@ pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
                 .show(ui, |ui| {
                     let width = ui.max_rect().width();
                     for (index, (name, show)) in INSPECTOR_SECTIONS.iter().enumerate() {
-                        if index > 0 {
-                            ui.separator();
-                        }
-                        let used = ui
+                        let drawn = ui
                             .scope(|ui| {
                                 ui.set_max_width(width);
                                 show(ui, session);
                             })
                             .response
-                            .rect
-                            .width();
+                            .rect;
+                        // A section with nothing to show (Bone in a model
+                        // without bones) leaves no line of its own.
+                        if drawn.height() > 0.0 && index + 1 < INSPECTOR_SECTIONS.len() {
+                            ui.separator();
+                        }
+                        let used = drawn.width();
                         if used - width > fit.overflow {
                             fit = InspectorFit {
                                 overflow: used - width,

@@ -21,7 +21,19 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
 - [x] The draft's 20 files match `SHA256SUMS.txt`
   ([run 50457969639](https://github.com/theromis/Froxel/actions/runs/50457969639)).
 
+## Delivered
+
+- [x] GitHub, Homebrew, Scoop, Snap, COPR, apt, the MCP Registry, and itch.io
+  (2026-12-19); winget and Chocolatey wait for their moderators.
+- [x] App Store Connect (iPhone and Mac, both processed) and Google Play's
+  internal track as a draft, without review
+  ([run 50467943139](https://github.com/theromis/Froxel/actions/runs/50467943139)).
+- [ ] Microsoft Store: refused while 0.6.0 is still being released.
+- [ ] Review for the App Store, the Mac App Store, and Google Play.
+
 ## Not checked
 
 - [ ] A real iPhone, Android phone, or Apple Vision Pro with 0.8.1.
-- [ ] Store screenshots still show 0.7.0.
+- [ ] Store screenshots still show 0.7.0. New ones of 0.8.1 for the App Store,
+  the Mac App Store, and Google Play wait in
+  [fastlane/screenshots-next](../fastlane/screenshots-next/README.md).

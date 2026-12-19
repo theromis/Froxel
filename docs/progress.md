@@ -1,11 +1,20 @@
 # Progress and hand-off
 
-State of the work as of 2026-12-17, for a contributor who
+State of the work as of 2026-12-19, for a contributor who
 picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
 formatting, release and Git rules apply to every agent. Update this file
 when the state below changes.
 
 ## Where things stand
+
+- 0.8.1 (store build 80199) was published on GitHub and to the package
+  catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
+  checked. App Store Connect has its iPhone and Mac builds and Google Play its
+  internal draft; none was sent for review. Microsoft Store takes no new
+  submission until its 0.6.0 is out. Froxel Space 0.8.0 is in Apple's review.
+  New store screenshots wait in `fastlane/screenshots-next/`. The next step is
+  a run on a real iPhone through TestFlight, then the review (each is the
+  owner's go-ahead).
 
 - The [privacy checks](releasing.md#source-and-binary-privacy) cover tracked
   content and Rust distribution builds. The scanner preserves NUL boundaries,
@@ -26,7 +35,6 @@ when the state below changes.
   share the same 14 built-in models. Linked edits, hierarchy, grid and
   connector snapping are integrated. Use the rustup toolchain for both
   Cargo and Clippy on this Mac (`PATH="$HOME/.cargo/bin:$PATH"`).
-  The release version stays unchanged until the release checklist runs.
 
 - The 0.8.0 development tree includes the native [Froxel Space](research/visionos-rust-progress.md)
   prototype alongside the iPad app. Run `visionos/build-simulator.sh` from
@@ -52,10 +60,8 @@ when the state below changes.
   check is partly done (desktop in 23 languages, the moto g6 in English;
   three interface fixes came of it); the iPhone was not attached, so it
   stays open. The plan entry lists what is left.
-- Version 0.7.0 (Android 70099) includes the changes in the
-  [changelog](../CHANGELOG.md). Recovery there keeps one copy; `main` keeps
-  one per document.
-- `cargo test --offline --bin froxel` passes 1009 tests (5 ignored).
+- Recovery in 0.7.0 keeps one copy, since 0.8.0 one per document.
+- `cargo test --offline --bin froxel` passes 1229 tests (8 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 runs a release build of `9e7b3d5` (2026-12-16); the iPhone

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The Model Library's cards fill the row on a large phone; an empty strip was
+  left beside them.
+- The Inspector no longer draws two lines in a row for a model without bones.
+
 ## 0.8.1 – 2026-12-18
 
 ### Added
