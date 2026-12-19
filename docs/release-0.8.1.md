@@ -29,7 +29,10 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
   internal track as a draft, without review
   ([run 50467943139](https://github.com/theromis/Froxel/actions/runs/50467943139)).
 - [ ] Microsoft Store: refused while 0.6.0 is still being released.
-- [ ] Review for the App Store, the Mac App Store, and Google Play.
+- [x] Google Play: build 80199 released to all users and internal testers on
+  2026-12-19, which sends it to Google's review. The API does not show the
+  review's state.
+- [ ] Review for the App Store and the Mac App Store.
 
 ## Not checked
 
