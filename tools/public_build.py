@@ -4,13 +4,21 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pe_imports
 import privacy
+
+
+def target_flags(triple):
+    """The C runtime goes into the Windows program, so it starts without the Visual C++ one."""
+    return ["-Ctarget-feature=+crt-static"] if triple.endswith("windows-msvc") else []
 
 
 def build(args):
     env = os.environ.copy()
+    triple = args[args.index("--target") + 1] if "--target" in args else ""
     encoded = env.get("CARGO_ENCODED_RUSTFLAGS")
     flags = encoded.split("\x1f") if encoded else env.get("RUSTFLAGS", "").split()
+    flags += target_flags(triple)
     # rustc uses the last matching prefix. Map the checkout last when nested.
     home = Path.home()
     root = Path(__file__).resolve().parents[1]
@@ -27,7 +35,6 @@ def build(args):
     target = Path(env.get("CARGO_TARGET_DIR", root / "target"))
     if "--target-dir" in args:
         target = Path(args[args.index("--target-dir") + 1])
-    triple = args[args.index("--target") + 1] if "--target" in args else ""
     profile = "release" if "--release" in args else "debug"
     if args[:2] == ["apk", "build"]:
         output = target / profile / "apk" / "froxel.apk"
@@ -41,6 +48,8 @@ def build(args):
         labels = list(privacy.findings(data, name, binary))
         if not data or labels:
             raise SystemExit(f"Unsafe or empty build: {name} {labels}")
+        if target_flags(triple) and (needed := pe_imports.runtime_imports(data)):
+            raise SystemExit(f"{name} needs the Visual C++ runtime: {needed}")
         print(f"Checked {name}")
 
 
