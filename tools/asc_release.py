@@ -110,6 +110,15 @@ class Client:
         return json.loads(text) if text else {}
 
 
+def find_app(client, bundle):
+    """The id of the app with exactly this bundle id: the filter also returns com.lonje.froxel.space for com.lonje.froxel."""
+    apps = client.call("GET", f"/v1/apps?filter[bundleId]={bundle}&limit=200")["data"]
+    for app in apps:
+        if app["attributes"]["bundleId"] == bundle:
+            return app["id"]
+    sys.exit(f"asc_release: App Store Connect has no app {bundle}; create its record first")
+
+
 def wait_for_build(client, app, platform, number, minutes):
     # The iOS and macOS builds of one version share the build number.
     deadline = time.time() + minutes * 60
@@ -194,10 +203,7 @@ def main():
     notes = (args.notes_file.read_text().strip() if args.notes_file else "") or DEFAULT_NOTES
 
     client = Client(args.dry_run)
-    apps = client.call("GET", f"/v1/apps?filter[bundleId]={args.bundle}")["data"]
-    if not apps:
-        sys.exit(f"asc_release: App Store Connect has no app {args.bundle}; create its record first")
-    app = apps[0]["id"]
+    app = find_app(client, args.bundle)
     platform = args.platform
     build = wait_for_build(client, app, platform, args.build, args.wait_minutes)
     print(f"build {args.build} is processed")
