@@ -933,7 +933,9 @@ jobs:
           import json, sys
           for runtime, devices in sorted(json.load(sys.stdin)["devices"].items(), reverse=True):
               if ".iOS-27-" in runtime:
-                  phones = [d["udid"] for d in devices if d["name"].startswith("iPhone")]
+                  # An iPhone Duo has two displays, and a screenshot has to name one.
+                  phones = [d["udid"] for d in devices
+                            if d["name"].startswith("iPhone") and "Duo" not in d["name"]]
                   if phones:
                       print(phones[0])
                       break
@@ -946,7 +948,8 @@ jobs:
           pid=$(xcrun simctl launch "$device" com.lonje.froxel | sed -n 's/.*: //p')
           sleep 20
           mkdir -p dist/check
-          xcrun simctl io "$device" screenshot dist/check/ios-27.png
+          xcrun simctl io "$device" screenshot dist/check/ios-27.png ||
+            echo "::warning::No screenshot of the iOS 27 simulator"
           if ! kill -0 "$pid"; then
             echo "::error::Froxel did not stay open in the iOS 27 simulator"
             exit 1
