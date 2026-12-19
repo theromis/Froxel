@@ -439,9 +439,11 @@ number prereleases across their kinds (`alpha.1`, `beta.2`, `rc.3`), keep
 minor and patch below 100, and end each prerelease in a number. The `Version`
 job fails early on a version without a build number.
 
-iOS: the `ios` and `App Store` jobs run on `macos-26`, since App Store Connect takes only
-builds made with Xcode 26 and the iOS 26 SDK or later; so do the two Mac
-App Store jobs. The app carries
+iOS: the `ios` job runs on the `xcode-27` image with Xcode 27.2, since from April 2027
+App Store Connect takes only iOS apps built with the iOS 27 SDK or later (its
+warning ITMS-90725 on 0.8.0). The job opens the app in an iOS 27 simulator and keeps a
+screenshot in the `check-<version>-ios` artifact. The `App Store` upload job and the two
+Mac App Store jobs run on `macos-26`. The app carries
 `packaging/ios/PrivacyInfo.xcprivacy`: no tracking, no collected data, and
 the required-reason APIs the binary links (file timestamps, `C617.1`; system
 boot time, `35F9.1`). After a dependency update, check the list again:

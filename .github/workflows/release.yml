@@ -773,10 +773,12 @@ jobs:
   ios:
     name: iOS
     needs: version
-    # App Store Connect takes builds made with Xcode 26 and the iOS 26 SDK or later.
-    runs-on: macos-26
+    # From April 2027 App Store Connect takes iOS apps built with the iOS 27 SDK or later
+    # only. The same image and Xcode as the Vision Pro job.
+    runs-on: xcode-27
     timeout-minutes: 90
     env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       VERSION: ${{ needs.version.outputs.version }}
       IPHONEOS_DEPLOYMENT_TARGET: "16.0"
       IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
@@ -802,7 +804,15 @@ jobs:
           password=$(openssl rand -hex 24)
           security create-keychain -p "$password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
-          security unlock-keychain -p "$password" "$keychain"
+          # Some Xcode 27 images refuse a new keychain's own password unless it is empty
+          # (actions/runner-images#14837); the keychain lives for this job only.
+          if ! security unlock-keychain -p "$password" "$keychain"; then
+            security delete-keychain "$keychain"
+            password=
+            security create-keychain -p "$password" "$keychain"
+            security set-keychain-settings -lut 21600 "$keychain"
+            security unlock-keychain -p "$password" "$keychain"
+          fi
           printf '%s' "$IOS_CERTIFICATE" | base64 --decode >"$RUNNER_TEMP/ios.p12"
           security import "$RUNNER_TEMP/ios.p12" -k "$keychain" \
             -P "$IOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
@@ -859,7 +869,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: oidn-ios
-          key: oidn-ios-xcode26-${{ hashFiles('tools/build_oidn.py', 'tools/oidn/*.patch') }}
+          key: oidn-ios-xcode27-${{ hashFiles('tools/build_oidn.py', 'tools/oidn/*.patch') }}
       - name: Build Open Image Denoise
         if: inputs.mobile-oidn && steps.oidn-ios-cache.outputs.cache-hit != 'true'
         run: |
@@ -913,6 +923,41 @@ jobs:
                 { echo "::error::The simulator app has no $file"; exit 1; }
             done
           fi
+      # iOS 27 ends an app built with its SDK that lacks the scene lifecycle, so the app has to
+      # stay up in an iOS 27 simulator. A simulator that does not start is a warning only.
+      - name: Open the app in an iOS 27 simulator
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          for runtime, devices in sorted(json.load(sys.stdin)["devices"].items(), reverse=True):
+              if ".iOS-27-" in runtime:
+                  phones = [d["udid"] for d in devices if d["name"].startswith("iPhone")]
+                  if phones:
+                      print(phones[0])
+                      break
+          ')
+          if [ -z "$device" ] || ! xcrun simctl bootstatus "$device" -b; then
+            echo "::warning::No iOS 27 simulator started: the app was not opened"
+            exit 0
+          fi
+          xcrun simctl install "$device" target/aarch64-apple-ios-sim/release/Froxel.app
+          pid=$(xcrun simctl launch "$device" com.lonje.froxel | sed -n 's/.*: //p')
+          sleep 20
+          mkdir -p dist/check
+          xcrun simctl io "$device" screenshot dist/check/ios-27.png
+          if ! kill -0 "$pid"; then
+            echo "::error::Froxel did not stay open in the iOS 27 simulator"
+            exit 1
+          fi
+          xcrun simctl shutdown "$device"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: check-${{ env.VERSION }}-ios
+          path: dist/check/*
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: froxel-${{ env.VERSION }}-ios
