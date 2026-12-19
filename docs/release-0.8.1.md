@@ -46,7 +46,11 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
   Render's buttons in German. No crash. The only arm64 image on this Mac is
   Android TV's: boot it in landscape and then set `adb shell wm size 1080x2160`
   and `wm density 420`; its system shell crashes in a loop when it starts in
-  portrait and blanks the screen. Not covered: an upgrade over 0.7.0, armv7.
+  portrait and blanks the screen. Not covered: armv7.
+- [x] Upgrade on that emulator (2026-12-19): 0.7.0 built from its tag, a file
+  saved, a stroke left unsaved, the new APK installed over it. The unsaved copy
+  was offered and recovered whole; `Tree.vox` opened with its 683 voxels and
+  old palette, and rendered.
 
 ## Not checked
 
