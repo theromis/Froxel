@@ -36,6 +36,18 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
   screenshots; released automatically once approved.
 - [ ] Mac App Store: waits until Apple has reviewed 0.7.0.
 
+## Checked after the release
+
+- [x] Android 14 emulator at a phone's 1080 x 2160 (2026-12-19), with an arm64
+  release APK built from `main`, which is 0.8.1 plus the two unreleased layout
+  fixes, not the store's own file: start, draw, undo, Render with the sun's
+  shadow, the Sun sheet, Save Render, recovery after a kill, save, reopen after
+  a restart, background and back, the Model Library, the language list, and
+  Render's buttons in German. No crash. The only arm64 image on this Mac is
+  Android TV's: boot it in landscape and then set `adb shell wm size 1080x2160`
+  and `wm density 420`; its system shell crashes in a loop when it starts in
+  portrait and blanks the screen. Not covered: an upgrade over 0.7.0, armv7.
+
 ## Not checked
 
 - [ ] A real iPhone, Android phone, or Apple Vision Pro with 0.8.1.
