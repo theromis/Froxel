@@ -9,11 +9,12 @@ when the state below changes.
 
 - 0.8.1 (store build 80199) was published on GitHub and to the package
   catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
-  checked. App Store Connect has its iPhone and Mac builds, not sent for
-  review. Google Play's production release was sent on 2026-12-19. Microsoft Store takes no new
+  checked. The iPhone and iPad version is in App Store review and Google
+  Play's production release was sent, both on 2026-12-19. The Mac build waits
+  in App Store Connect until 0.7.0 is reviewed. Microsoft Store takes no new
   submission until its 0.6.0 is out. Froxel Space 0.8.0 is in Apple's review.
-  New App Store screenshots wait in `fastlane/screenshots-next/`. The next step is
-  a run on a real iPhone through TestFlight, then Apple's review (each is the
+  New Mac App Store screenshots wait in `fastlane/screenshots-next/`. The next step is
+  a run on a real iPhone through TestFlight, then the Mac version's review (the
   owner's go-ahead).
 
 - The [privacy checks](releasing.md#source-and-binary-privacy) cover tracked

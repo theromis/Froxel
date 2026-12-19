@@ -32,12 +32,14 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
 - [x] Google Play: build 80199 released to all users and internal testers on
   2026-12-19, which sends it to Google's review. The API does not show the
   review's state.
-- [ ] Review for the App Store and the Mac App Store.
+- [x] App Store (iPhone and iPad): submitted for review on 2026-12-19 with the new
+  screenshots; released automatically once approved.
+- [ ] Mac App Store: waits until Apple has reviewed 0.7.0.
 
 ## Not checked
 
 - [ ] A real iPhone, Android phone, or Apple Vision Pro with 0.8.1.
-- [ ] Store screenshots still show 0.7.0. New ones of 0.8.1 for the App Store
-  and the Mac App Store wait in
+- [ ] Store screenshots on the Mac App Store and Google Play still show 0.7.0. The App
+  Store's new ones went in with 0.8.1; the Mac App Store's wait in
   [fastlane/screenshots-next](../fastlane/screenshots-next/README.md); Google
   Play's are in `fastlane/metadata/android/en-US/images/` and not yet sent.
