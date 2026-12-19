@@ -53,10 +53,8 @@ Checked with `v0.7.0` built from its tag, through MCP on both sides.
 3. Move `Unreleased` in `CHANGELOG.md` under `## 0.8.0 – <date>`.
 4. `<release version="0.8.0" date="<date>">` at the top of `<releases>` in
    `packaging/linux/com.lonje.Froxel.metainfo.xml`.
-5. Sync the winget fork ([winget](releasing.md#winget)). 2026-12-17: 1667
-   commits behind; `gh repo sync` needs the `workflow` scope the `gh` login
-   lacks (`gh auth refresh -s workflow`, the owner's step). Needed before
-   publication, not for the draft run.
+5. Sync the winget fork ([winget](releasing.md#winget)). Done
+   2026-12-18: `gh repo sync theromis/winget-pkgs`, 0 commits behind.
 6. `python3 tools/sync_versions.py`, then `--check`; commit and push.
 7. `gh workflow run release.yml` without `-f version`.
 
@@ -76,17 +74,34 @@ on the executables of the `.zip`, `.tar.gz`, and `.apk` files; the `.deb`,
 | Windows | x64, x86, arm64 `.zip`; Microsoft Store bundle; winget, Scoop, Chocolatey | built, not run |
 | Linux | `.tar.gz`, `.deb`, `.rpm`; apt, COPR, OBS, AUR, Snap, Flathub, Homebrew | built, not run |
 | FreeBSD | `.tar.gz` | built, not run |
-| Android | `.apk`; Google Play bundle; F-Droid, Amazon, Galaxy Store | built, not run |
+| Android | `.apk`; Google Play bundle; F-Droid, Amazon, Galaxy Store | runs on a moto g6 (below), not uploaded |
 | iOS | `.ipa`; App Store Connect with `upload-stores` | built, not uploaded |
 | Froxel Space | `vision-store=true`; `submit-review` for its first review | built, not uploaded |
 | Godot | `godot-addon.zip`, `godot-assetlib.zip` | packaged |
 | Blender | `blender-addon.zip` (Blender 4.2 LTS) | packaged |
 | itch.io, Steam | after the GitHub release | not run |
 
+## On the moto g6
+
+The draft's `.apk` on a moto g6 (Android 9, `armeabi-v7a`), 2026-12-18:
+
+- [x] Installs over 0.7.0; the saved file and the recovery copies 0.7.0 left
+  are still there.
+- [x] Draw, undo, save under a free name (the existing file is untouched),
+  restart, reopen.
+- [x] Library: insert a model. Object mode: the inserted part is selected.
+- [x] Unsaved work is offered, and recovers, after a forced stop.
+- [x] No crash in the log. An idle window draws no frames.
+- [ ] The first switch to Render mode in each launch stops the window for
+  15 s (one update of 15.0 s and 15.4 s in two launches): the tracer's
+  pipelines are built on the window's thread (`Tracer::new` in
+  `viewport.rs`). Later switches are immediate. The shader is the one in
+  0.7.0, so this is likely not new; 0.7.0 was not timed.
+
 ## Not tested
 
-- Physical devices: the 0.8.0 build has not run on an iPhone, an Android
-  phone, or Apple Vision Pro (Froxel Space is tested in the simulator only;
+- Physical devices: the 0.8.0 build has not run on an iPhone or Apple
+  Vision Pro (Froxel Space is tested in the simulator only;
   its keyboard shortcuts are unverified). The plan's device item stays open.
 - Store screenshots for Android, iOS, and macOS show 0.7.0's screens; the
   scene tools are not in them yet.
