@@ -20,8 +20,8 @@ pub struct ViewCache {
     trace: Background<crate::trace_gpu::Tracer>,
     trace_texture: Option<egui::TextureId>,
     trace_epoch: u64,
-    /// The tracer's texture has a picture: a new one is transparent until
-    /// its first sample, which a phone takes seconds to trace.
+    /// The tracer's texture has held a whole sample. Until then it is empty
+    /// or black below the bands traced so far, for seconds on a phone.
     trace_shown: bool,
     /// Two or more fingers are down, or were since the last time none were:
     /// the touch moves the camera and edits nothing.
@@ -204,10 +204,9 @@ pub fn show(
     // The edit view stays, and the window answers, until the tracer is built.
     let preparing = traced && render_state.is_some_and(|rs| cache.prepare_trace(ctx, rs));
     let painter = ui.painter().with_clip_rect(rect);
-    if preparing || (traced && render_state.is_some() && !cache.trace_shown) {
+    if preparing {
         paint_mesh(ctx, render_state, session, cache, rect, &painter);
-    }
-    if preparing || (traced && paint_gpu(ctx, render_state, session, cache, rect, &painter)) {
+    } else if traced && paint_gpu(ctx, render_state, session, cache, rect, &painter) {
     } else if traced {
         session.trace_on_gpu = false;
         advance_trace(ctx, session, rect);
@@ -479,7 +478,6 @@ fn paint_gpu(
     if !frame.gpu {
         return false;
     }
-    session.trace_on_gpu = true;
     if cache.trace_epoch != frame.epoch || cache.trace_texture.is_none() {
         let existing = cache.trace_texture;
         let id = {
@@ -505,27 +503,6 @@ fn paint_gpu(
         cache.trace_shown = false;
     }
     cache.trace_shown |= frame.samples > 0;
-    if let Some(id) = cache.trace_texture {
-        painter.image(
-            id,
-            rect,
-            egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
-            egui::Color32::WHITE,
-        );
-        painter.text(
-            rect.left_bottom() + egui::vec2(12.0, -18.0),
-            egui::Align2::LEFT_BOTTOM,
-            format!(
-                "{} / {}   {}×{}",
-                frame.samples,
-                session.max_samples.max(1),
-                frame.size[0],
-                frame.size[1]
-            ),
-            egui::FontId::proportional(13.0),
-            egui::Color32::from_rgb(244, 246, 250),
-        );
-    }
     if frame.repaint {
         ctx.request_repaint();
     }
@@ -546,6 +523,31 @@ fn paint_gpu(
             Err(err) => session.status = err,
         }
     }
+    match cache.trace_texture {
+        Some(id) if cache.trace_shown => {
+            painter.image(
+                id,
+                rect,
+                egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
+                egui::Color32::WHITE,
+            );
+        }
+        _ => paint_mesh(ctx, render_state, session, cache, rect, painter),
+    }
+    session.trace_on_gpu = true;
+    painter.text(
+        rect.left_bottom() + egui::vec2(12.0, -18.0),
+        egui::Align2::LEFT_BOTTOM,
+        format!(
+            "{} / {}   {}×{}",
+            frame.samples,
+            session.max_samples.max(1),
+            frame.size[0],
+            frame.size[1]
+        ),
+        egui::FontId::proportional(13.0),
+        egui::Color32::from_rgb(244, 246, 250),
+    );
     true
 }
 
