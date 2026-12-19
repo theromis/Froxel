@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex};
 
 use glam::{Mat4, Vec3, Vec4};
 
+use crate::background::Background;
 use crate::gpu::{self, SceneGpu, SharedGpu};
 use crate::state::{
     Cell, EditorMode, Grab, LineMode, ObjectBand, RenderMode, Session, Tool, ToolDrag, UiAction,
@@ -15,9 +16,13 @@ pub struct ViewCache {
     gpu: Option<SharedGpu>,
     texture: Option<egui::TextureId>,
     anchor: Option<egui::Pos2>,
-    trace: Option<crate::trace_gpu::Tracer>,
+    /// Built off the window's thread when Render mode first opens.
+    trace: Background<crate::trace_gpu::Tracer>,
     trace_texture: Option<egui::TextureId>,
     trace_epoch: u64,
+    /// The tracer's texture has a picture: a new one is transparent until
+    /// its first sample, which a phone takes seconds to trace.
+    trace_shown: bool,
     /// Two or more fingers are down, or were since the last time none were:
     /// the touch moves the camera and edits nothing.
     touch_gesture: bool,
@@ -31,9 +36,10 @@ impl ViewCache {
             gpu: None,
             texture: None,
             anchor: None,
-            trace: None,
+            trace: Background::Idle,
             trace_texture: None,
             trace_epoch: 0,
+            trace_shown: false,
             touch_gesture: false,
             silhouette: None,
         }
@@ -57,6 +63,18 @@ impl ViewCache {
             .insert(shared.clone());
         self.gpu = Some(shared);
         self.texture = Some(id);
+    }
+
+    /// Start building the path tracer, or take it once it is built. True
+    /// while it builds; a build that failed leaves the CPU tracer.
+    fn prepare_trace(&mut self, ctx: &egui::Context, rs: &crate::egui_wgpu::RenderState) -> bool {
+        let device = rs.device.clone();
+        let ctx = ctx.clone();
+        self.trace.poll(
+            move || crate::trace_gpu::Tracer::new(&device),
+            move || ctx.request_repaint(),
+        );
+        self.trace.is_building()
     }
 }
 
@@ -183,8 +201,13 @@ pub fn show(
         // Wake up to start the new frame once the view holds still.
         ctx.request_repaint_after(std::time::Duration::from_millis(100));
     }
+    // The edit view stays, and the window answers, until the tracer is built.
+    let preparing = traced && render_state.is_some_and(|rs| cache.prepare_trace(ctx, rs));
     let painter = ui.painter().with_clip_rect(rect);
-    if traced && paint_gpu(ctx, render_state, session, cache, rect, &painter) {
+    if preparing || (traced && render_state.is_some() && !cache.trace_shown) {
+        paint_mesh(ctx, render_state, session, cache, rect, &painter);
+    }
+    if preparing || (traced && paint_gpu(ctx, render_state, session, cache, rect, &painter)) {
     } else if traced {
         session.trace_on_gpu = false;
         advance_trace(ctx, session, rect);
@@ -215,47 +238,23 @@ pub fn show(
                 egui::Color32::from_rgb(244, 246, 250),
             );
         }
-    } else if let Some(rs) = render_state {
-        session.trace_on_gpu = false;
-        cache.ensure(rs);
-        if let (Some(gpu), Some(texture)) = (&cache.gpu, cache.texture) {
-            let [width, height] = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
-            let aspect = rect.width() / rect.height().max(1.0);
-            let view_proj = gpu_view_proj(session, aspect);
-            let mut scene = gpu.lock().expect("voxel viewport");
-            if scene.resize(&rs.device, width, height) {
-                let texture_handle = scene.color_texture().clone();
-                drop(scene);
-                let view = gpu::egui_view(&texture_handle);
-                rs.renderer.write().update_egui_texture_from_wgpu_texture(
-                    &rs.device,
-                    &view,
-                    crate::wgpu::FilterMode::Linear,
-                    texture,
-                );
-                scene = gpu.lock().expect("voxel viewport");
-            }
-            let time = ctx.input(|input| input.time) as f32;
-            scene.sync(&rs.device, &rs.queue, session, view_proj, time);
-            drop(scene);
-            painter.image(
-                texture,
-                rect,
-                egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
-                egui::Color32::WHITE,
-            );
-            // prepare() draws the texture before egui samples it. paint() is empty.
-            painter.add(gpu::paint_callback(rect));
-        }
     } else {
-        session.trace_on_gpu = false;
-        painter.rect_filled(rect, 0.0, egui::Color32::from_rgb(22, 24, 28));
+        paint_mesh(ctx, render_state, session, cache, rect, &painter);
     }
     if session.render_mode == RenderMode::Render && !traced {
         painter.text(
             rect.left_bottom() + egui::vec2(12.0, -18.0),
             egui::Align2::LEFT_BOTTOM,
             tr!("The view changed. A new frame starts once it holds still."),
+            egui::FontId::proportional(13.0),
+            egui::Color32::from_rgb(244, 246, 250),
+        );
+    }
+    if preparing {
+        painter.text(
+            rect.left_bottom() + egui::vec2(12.0, -18.0),
+            egui::Align2::LEFT_BOTTOM,
+            tr!("Preparing Render mode…"),
             egui::FontId::proportional(13.0),
             egui::Color32::from_rgb(244, 246, 250),
         );
@@ -413,6 +412,52 @@ fn hud_frame(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui)) {
         });
 }
 
+/// The edit view's mesh. A window without wgpu gets a plain backdrop.
+fn paint_mesh(
+    ctx: &egui::Context,
+    render_state: Option<&crate::egui_wgpu::RenderState>,
+    session: &mut Session,
+    cache: &mut ViewCache,
+    rect: egui::Rect,
+    painter: &egui::Painter,
+) {
+    session.trace_on_gpu = false;
+    if let Some(rs) = render_state {
+        cache.ensure(rs);
+        if let (Some(gpu), Some(texture)) = (&cache.gpu, cache.texture) {
+            let [width, height] = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
+            let aspect = rect.width() / rect.height().max(1.0);
+            let view_proj = gpu_view_proj(session, aspect);
+            let mut scene = gpu.lock().expect("voxel viewport");
+            if scene.resize(&rs.device, width, height) {
+                let texture_handle = scene.color_texture().clone();
+                drop(scene);
+                let view = gpu::egui_view(&texture_handle);
+                rs.renderer.write().update_egui_texture_from_wgpu_texture(
+                    &rs.device,
+                    &view,
+                    crate::wgpu::FilterMode::Linear,
+                    texture,
+                );
+                scene = gpu.lock().expect("voxel viewport");
+            }
+            let time = ctx.input(|input| input.time) as f32;
+            scene.sync(&rs.device, &rs.queue, session, view_proj, time);
+            drop(scene);
+            painter.image(
+                texture,
+                rect,
+                egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
+                egui::Color32::WHITE,
+            );
+            // prepare() draws the texture before egui samples it. paint() is empty.
+            painter.add(gpu::paint_callback(rect));
+        }
+    } else {
+        painter.rect_filled(rect, 0.0, egui::Color32::from_rgb(22, 24, 28));
+    }
+}
+
 fn paint_gpu(
     ctx: &egui::Context,
     render_state: Option<&crate::egui_wgpu::RenderState>,
@@ -426,10 +471,9 @@ fn paint_gpu(
     };
     let viewport = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
     let size = preview_pixels(viewport, true);
-    if cache.trace.is_none() {
-        cache.trace = Some(crate::trace_gpu::Tracer::new(&rs.device));
-    }
-    let tracer = cache.trace.as_mut().expect("tracer");
+    let Some(tracer) = cache.trace.ready() else {
+        return false;
+    };
     tracer.set_seed(session.render_seed);
     let frame = tracer.advance(&rs.device, &rs.queue, session, size);
     if !frame.gpu {
@@ -439,7 +483,7 @@ fn paint_gpu(
     if cache.trace_epoch != frame.epoch || cache.trace_texture.is_none() {
         let existing = cache.trace_texture;
         let id = {
-            let view = &gpu::egui_view(cache.trace.as_ref().expect("tracer").color_texture());
+            let view = &gpu::egui_view(tracer.color_texture());
             if let Some(id) = existing {
                 rs.renderer.write().update_egui_texture_from_wgpu_texture(
                     &rs.device,
@@ -458,7 +502,9 @@ fn paint_gpu(
         };
         cache.trace_texture = Some(id);
         cache.trace_epoch = frame.epoch;
+        cache.trace_shown = false;
     }
+    cache.trace_shown |= frame.samples > 0;
     if let Some(id) = cache.trace_texture {
         painter.image(
             id,
@@ -484,22 +530,12 @@ fn paint_gpu(
         ctx.request_repaint();
     }
     if crate::denoise::uses_oidn(session) || session.bloom {
-        if let Err(err) = cache
-            .trace
-            .as_mut()
-            .expect("tracer")
-            .finish_post(&rs.device, &rs.queue, session)
-        {
+        if let Err(err) = tracer.finish_post(&rs.device, &rs.queue, session) {
             session.status = err;
         }
     }
     if let Some(path) = session.take_finished_render(frame.samples) {
-        match cache
-            .trace
-            .as_ref()
-            .expect("tracer")
-            .save_png(&rs.device, &rs.queue, &path, session)
-        {
+        match tracer.save_png(&rs.device, &rs.queue, &path, session) {
             Ok(()) => {
                 let file = path
                     .file_name()

@@ -92,11 +92,10 @@ The draft's `.apk` on a moto g6 (Android 9, `armeabi-v7a`), 2026-12-18:
 - [x] Library: insert a model. Object mode: the inserted part is selected.
 - [x] Unsaved work is offered, and recovers, after a forced stop.
 - [x] No crash in the log. An idle window draws no frames.
-- [ ] The first switch to Render mode in each launch stops the window for
-  15 s (one update of 15.0 s and 15.4 s in two launches): the tracer's
-  pipelines are built on the window's thread (`Tracer::new` in
-  `viewport.rs`). Later switches are immediate. The shader is the one in
-  0.7.0, so this is likely not new; 0.7.0 was not timed.
+- [ ] On the first draft (`86e9ead`), the first switch to Render mode in each
+  launch stopped the window for 15 s while the tracer's shaders compiled.
+  They are now built off the window's thread (`background.rs`); check it on
+  the phone with the rebuilt draft.
 
 ## Not tested
 

@@ -1593,6 +1593,10 @@ jobs:
               exit 1
             fi
             gh release upload "$tag" --clobber -- *
+            # Publishing tags the draft's target: move it, and the notes, to this build.
+            edit=(--target "$GITHUB_SHA")
+            if [ -s ../notes.md ]; then edit+=(--notes-file ../notes.md); fi
+            gh release edit "$tag" "${edit[@]}"
           else
             flags=()
             if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi

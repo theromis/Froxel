@@ -124,6 +124,11 @@
 
 ### Fixed
 
+- Render mode no longer freezes the window when it first opens. The path
+  tracer's shaders are built in the background while the edit view stays
+  and answers; a phone such as the Moto G6 stopped for 15 s at each launch.
+  The edit view also stays under the frame until its first sample, where the
+  viewport was empty.
 - Short or narrow Oak Barrels (under 14 or 10 cells tall, under 4.5 cells
   in radius) are oak again: fewer hoops, and no iron rim on the ends.
 - Library parameter errors name the value and the range it must be in.

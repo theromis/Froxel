@@ -28,7 +28,8 @@ write, the `MVRG` rig chunk, the `MVAN` clip chunk, the `MVST` strand
 chunk, the `MVSK` skin chunk, and the `MVMD` modifier chunk), `modifiers`
 (an object's non-destructive modifier stack, `docs/modifiers.md`; MCP
 `set_modifiers`, `remote/modifiers.rs`), and `check` (the model check).
-`viewport.rs` is orbit and pointer input. `panels/` is the side
+`viewport.rs` is orbit and pointer input. `background.rs` builds a slow value off the window's
+thread (Render mode's tracer, so a phone's shader compiler does not freeze it). `panels/` is the side
 UI. `tools/` is brush shapes, generators (`generate.rs`: MCP `generate`,
 the Generator tool), and the MCP sculpt shapes
 (`sculpt.rs`: `fill_tube`, `carve`, `smooth`; `loft.rs`, `deform.rs`, and

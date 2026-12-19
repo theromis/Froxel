@@ -25,6 +25,7 @@
 #[macro_use]
 mod i18n;
 
+mod background;
 mod bevel;
 mod bridge;
 mod cli;
