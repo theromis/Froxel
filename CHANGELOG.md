@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 – 2026-12-18
 
 ### Added
 
@@ -16,8 +16,6 @@
   change with it; `sunIntensity: 0` and `skyIntensity: 1` give the old light.
   The edit viewport and `preview` look as before.
 - The starter tree's crown is a calmer green.
-- The iOS app is built with the iOS 27 SDK, which App Store Connect asks for
-  from April 2027.
 
 ### Fixed
 

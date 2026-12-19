@@ -1,0 +1,1 @@
+Renders have depth: a new scene is lit by a sun over a softer sky, so each cube shows its lit and shaded sides and casts a shadow. Render mode has a Sun button with the sun's strength and direction and the sky's strength. The starter tree is a calmer green. The Save Render button stays on screen on narrow phones in every language.
