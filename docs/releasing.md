@@ -502,11 +502,25 @@ holding a rejected item: App Store Connect refuses to send that again (a 409,
 "Version is not ready to be submitted yet"), so the script cancels it and
 makes a new submission. A reply App Review asked for still goes in App Store
 Connect by hand. The version's release type
-(manual or after approval) is kept. Both stores take their release notes from
+(manual or after approval) is kept. The App Store takes its release notes from
 the version's `CHANGELOG.md` section through `tools/release_notes.py`; without
-one, Play gets none and the App Store gets "Bug fixes and improvements." A
+one it gets "Bug fixes and improvements." Google Play takes
+`fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, as F-Droid
+does; more than 500 characters fails the `Version` job. A
 version still in review or waiting for release stops the iOS step; finish it
 first.
+
+A bundle that is already in Play Console, such as the internal draft, goes to
+more tracks without a build or an upload (0.8.1 went to production this way):
+
+```sh
+python3 tools/play_upload.py --version-code 80199 --version 0.8.1 \
+  --track internal --track production --status completed \
+  --notes-file fastlane/metadata/android/en-US/changelogs/80199.txt
+```
+
+This sends the release for Google's review and then to every user, so it needs
+the owner's go-ahead like a submission from the workflow.
 
 The App Store descriptions live only in App Store Connect. They name no
 non-Apple platform: iOS 0.3.3 (build 30399) was rejected on 2026-11-26 under
@@ -549,7 +563,7 @@ in 33 more languages, `fastlane/metadata/android/<language>/`, which Google Play
 also gets from these files through Terraform in the infrastructure repository) holds `title.txt`, `short_description.txt`
 (80 characters), `full_description.txt` (4000), `images/icon.png`,
 `images/featureGraphic.png`, `images/phoneScreenshots/`,
-`images/tenInchScreenshots/` (copies of `promo/store/play-*.png`), and
+`images/tenInchScreenshots/`, and
 `changelogs/<versionCode>.txt` (500 characters), the What's new of each
 release. The `Version` job fails a release without that file, or with
 `version_code` in `Cargo.toml` behind the version.

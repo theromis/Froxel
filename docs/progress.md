@@ -12,7 +12,7 @@ when the state below changes.
   checked. App Store Connect has its iPhone and Mac builds, not sent for
   review. Google Play's production release was sent on 2026-12-19. Microsoft Store takes no new
   submission until its 0.6.0 is out. Froxel Space 0.8.0 is in Apple's review.
-  New store screenshots wait in `fastlane/screenshots-next/`. The next step is
+  New App Store screenshots wait in `fastlane/screenshots-next/`. The next step is
   a run on a real iPhone through TestFlight, then Apple's review (each is the
   owner's go-ahead).
 

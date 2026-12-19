@@ -3,13 +3,12 @@
 New store screenshots, taken of 0.8.1 on 2026-12-19: the built-in Island
 Hamlet in Render and Edit mode, the Sun sheet, and the Model Library.
 
-They wait here because the store configuration reads `fastlane/screenshots/`
-and `fastlane/metadata/android/`, and a version that is in review or released
-refuses new pictures. Once App Store Connect has a 0.8.1 (or later) version
-that can be edited, replace the old pictures:
-
-- `ios/en-US/` and `macos/en-US/` go to `fastlane/screenshots/<platform>/en-US/`;
-- `android/en-US/images/` goes to `fastlane/metadata/android/en-US/images/`.
+They wait here because the store configuration reads `fastlane/screenshots/`,
+and a version that is in review or released refuses new pictures. Once App
+Store Connect has a 0.8.1 (or later) version that can be edited, replace the
+old pictures: `ios/en-US/` and `macos/en-US/` go to
+`fastlane/screenshots/<platform>/en-US/`. The Android set already moved to
+`fastlane/metadata/android/en-US/images/` with 0.8.1's Google Play release.
 
 Delete the old files of those folders first: the old sets have fewer or more
 pictures, and a leftover would be published too.

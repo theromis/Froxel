@@ -103,6 +103,9 @@ jobs:
               echo "::error::$notes is missing: F-Droid's What's new for $version (500 characters at most)"
               exit 1
             fi
+            if [ -s "$notes" ]; then
+              python3 tools/play_upload.py --check-notes "$notes"
+            fi
           fi
           # Flathub, GNOME Software, and KDE Discover read the release list from the
           # AppStream metadata in the tagged tree.
@@ -1240,6 +1243,7 @@ jobs:
     timeout-minutes: 30
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      BUILD: ${{ needs.version.outputs.build }}
       ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
       PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
       SUBMIT_REVIEW: ${{ inputs.submit-review }}
@@ -1262,10 +1266,14 @@ jobs:
           if [ "$SUBMIT_REVIEW" = true ]; then
             tracks=(--track internal --track production --status completed)
           fi
-          python3 -u tools/release_notes.py "$VERSION" >"$RUNNER_TEMP/notes.txt"
+          # Play takes 500 characters, so it gets the short What's new that F-Droid
+          # reads, not the CHANGELOG.md section. A prerelease may have none.
+          notes="fastlane/metadata/android/en-US/changelogs/$BUILD.txt"
+          if [ -s "$notes" ]; then
+            tracks+=(--notes-file "$notes")
+          fi
           python3 -u tools/play_upload.py "dist/store/froxel-$VERSION-android.aab" \
-            --version "$VERSION" "${tracks[@]}" --notes-file "$RUNNER_TEMP/notes.txt" \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+            --version "$VERSION" "${tracks[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # The Amazon Appstore and the Samsung Galaxy Store take the signed APK. Each skips with a
   # notice when its secrets are not set. Not run with store accounts yet

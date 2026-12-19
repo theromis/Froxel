@@ -37,6 +37,7 @@ iOS 27 SDK. The changes are in [CHANGELOG.md](../CHANGELOG.md).
 ## Not checked
 
 - [ ] A real iPhone, Android phone, or Apple Vision Pro with 0.8.1.
-- [ ] Store screenshots still show 0.7.0. New ones of 0.8.1 for the App Store,
-  the Mac App Store, and Google Play wait in
-  [fastlane/screenshots-next](../fastlane/screenshots-next/README.md).
+- [ ] Store screenshots still show 0.7.0. New ones of 0.8.1 for the App Store
+  and the Mac App Store wait in
+  [fastlane/screenshots-next](../fastlane/screenshots-next/README.md); Google
+  Play's are in `fastlane/metadata/android/en-US/images/` and not yet sent.
