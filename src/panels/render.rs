@@ -776,6 +776,14 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
     }
 }
 
+/// The phone's Sun sheet (`mobile.rs`).
+pub(crate) fn phone_light(ui: &mut Ui, session: &mut Session) {
+    op_slider_as(ui, session, tr!("Sun"), SliderTarget::SunIntensity);
+    op_slider(ui, session, SliderTarget::SunAzimuth);
+    op_slider(ui, session, SliderTarget::SunElevation);
+    op_slider_as(ui, session, tr!("Sky"), SliderTarget::SkyIntensity);
+}
+
 pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Path tracer"));
     op_slider(ui, session, SliderTarget::MaxBounces);

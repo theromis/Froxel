@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- The phone's Render mode has a Sun button: its sheet sets the sun's
+  strength, azimuth, and elevation, and the sky's strength.
+
+### Changed
+
+- A new document has a sun (intensity 2) over a sky at half strength, so a
+  render shows each cube's lit and shaded faces and a shadow. Before, the sun
+  was off and the sky lit every face nearly alike. MCP, Rhai, and
+  `froxel run` renders that leave `sunIntensity` and `skyIntensity` out
+  change with it; `sunIntensity: 0` and `skyIntensity: 1` give the old light.
+  The edit viewport and `preview` look as before.
+- The starter tree's crown is a calmer green.
+- The iOS app is built with the iOS 27 SDK, which App Store Connect asks for
+  from April 2027.
+
+### Fixed
+
+- On narrow phones the Save Render button no longer runs past the edge in
+  languages whose Denoise label is long.
+
 ## 0.8.0 – 2026-12-17
 
 ### Added

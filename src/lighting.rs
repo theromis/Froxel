@@ -89,6 +89,12 @@ impl Default for Lighting {
     }
 }
 
+/// How strongly the edit viewport and `preview` light a face toward the sun:
+/// the same up to a new document's sun, more above it.
+pub fn viewport_key(sun_intensity: f32) -> f32 {
+    (0.45 + (sun_intensity - crate::state::DEFAULT_SUN) * 0.35).clamp(0.45, 1.5)
+}
+
 pub fn to_linear(c: f32) -> f32 {
     if c <= 0.04045 {
         c / 12.92

@@ -1101,6 +1101,7 @@ impl UiRegion {
 pub(crate) mod check;
 pub(crate) mod dialog;
 mod document;
+pub use document::DEFAULT_SUN;
 mod drag;
 pub(crate) mod edit;
 mod export_profile;

@@ -9,7 +9,7 @@ implementation is `src/preview.rs`; both entry points call it.
   position and the preview pose.
 - **Light.** The viewport shader: palette colour in linear light times
   `0.30 + key·max(n·sun, 0) + 0.08·n.z`, clamped to 0.12..1.35, where `key`
-  grows with the document's sun intensity and `sun` is its sun direction.
+  grows with the document's sun intensity above a new document's 2 and `sun` is its sun direction.
   No shadows, sky, bounces, materials, or tonemap. `lighting` replaces it
   with a game's sun and ambient, below.
 - **Raster.** A CPU triangle rasteriser with a depth buffer. 2×2

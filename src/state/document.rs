@@ -17,6 +17,12 @@ const DEFAULT_SAMPLES: i32 = 16;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 const DEFAULT_SAMPLES: i32 = 1024;
 
+/// A new document's light: a sun over a sky at half strength, so a render
+/// shows each cube's lit and shaded faces and a shadow. A sky alone lights
+/// every face alike.
+pub const DEFAULT_SUN: f32 = 2.0;
+const DEFAULT_SKY: f32 = 0.5;
+
 impl Session {
     pub fn new() -> Self {
         let mut session = Self {
@@ -158,12 +164,12 @@ impl Session {
             ema_floor: 0.05,
             render_seed: 1,
             atmospheric_sky: false,
-            sky_intensity: 1.0,
+            sky_intensity: DEFAULT_SKY,
             horizon_softness: 3.0,
             sun_elevation: 30.0,
             sun_azimuth: 30.0,
             sun_disc: 30.0,
-            sun_intensity: 0.0,
+            sun_intensity: DEFAULT_SUN,
             sun_color: [1.0, 0.95, 0.85],
             render_background: None,
             render_background_pick: crate::trace::Background {

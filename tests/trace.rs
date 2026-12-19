@@ -198,6 +198,8 @@ fn save_render_writes_a_png() {
 fn atmospheric_session() -> Session {
     let mut session = Session::new();
     session.atmospheric_sky = true;
+    session.sky_intensity = 1.0;
+    session.sun_intensity = 0.0;
     session
 }
 
@@ -359,10 +361,39 @@ fn md5_matches_the_empty_string_and_a() {
     assert_eq!(md5(b"a"), "0cc175b9c0f1b6a831c399e269772661");
 }
 
+/// A new document's light tells the faces of a cube apart: the sunlit side is
+/// far brighter than the shaded one. Under a sky alone they are nearly equal.
+#[test]
+fn a_new_documents_light_shows_the_shape() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (0, 0, 0), 250);
+    session.target = Vec3::splat(0.5);
+    session.pitch = 0.0;
+    session.distance = 1.2;
+    // The face toward the camera at yaw 0 (+X, the sun's side) over the one
+    // at half a turn.
+    let contrast = |session: &mut Session| {
+        let mut face = |yaw: f32| {
+            session.yaw = yaw;
+            mean(render_still(session, 1, 1, 256, 1).mean()[0])
+        };
+        face(0.0) / face(std::f32::consts::PI)
+    };
+    assert!(session.sun_dir().x > 0.0);
+    let lit = contrast(&mut session);
+    assert!(lit > 2.0, "{lit}");
+    session.sun_intensity = 0.0;
+    let flat = contrast(&mut session);
+    assert!(flat < 1.2, "{flat}");
+}
+
 /// A fixed CPU still. The hash is the PNG, so a tracer change has to update it.
 #[test]
 fn a_fixed_cpu_still_has_a_stable_png() {
     let mut session = Session::new();
+    session.sky_intensity = 1.0;
+    session.sun_intensity = 0.0;
     session.objects[0].cells.clear();
     voxel(&mut session, (0, 0, 0), 36);
     voxel(&mut session, (1, 0, 0), 40);

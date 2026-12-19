@@ -746,6 +746,7 @@ use props::{
     choice_label, op_choice, op_combo, op_slider, op_slider_as, op_toggle, prop_action_checkbox,
     prop_check, prop_drag, prop_label, prop_slider,
 };
+pub(crate) use render::phone_light;
 pub(crate) use script::param_row as script_param_row;
 pub(crate) use sprite_studio::SpriteStudio;
 pub(crate) use tools::{mode_button, options as tool_options, tool_button};

@@ -206,6 +206,23 @@ pub fn paint_menu(ui: &egui::Ui, response: &egui::Response, selected: bool) {
     );
 }
 
+/// A sun over `response`, drawn, as the icon font's subset has none.
+pub fn paint_sun(ui: &egui::Ui, response: &egui::Response, selected: bool) {
+    let color = if selected || response.hovered() {
+        egui::Color32::WHITE
+    } else {
+        ui.visuals().widgets.inactive.fg_stroke.color
+    };
+    let stroke = egui::Stroke::new(1.6, color);
+    let center = response.rect.center();
+    ui.painter().circle_stroke(center, 4.6, stroke);
+    for ray in 0..8 {
+        let toward = egui::Vec2::angled(ray as f32 * std::f32::consts::FRAC_PI_4);
+        ui.painter()
+            .line_segment([center + toward * 7.6, center + toward * 10.4], stroke);
+    }
+}
+
 /// A button drawn as `glyph`, with `name` as its hover text and its
 /// accessible label, as tall as the text buttons beside it.
 pub fn button(ui: &mut egui::Ui, glyph: char, name: &str) -> egui::Response {

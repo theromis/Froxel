@@ -220,7 +220,7 @@ pub fn view_axes(yaw: f32, pitch: f32) -> (Vec3, Vec3) {
 /// One face lit like the viewport shader (`gpu.rs` `fs_main`), in linear.
 fn shade(color: [f32; 3], normal: Vec3, sun: Vec3, sun_intensity: f32) -> [f32; 3] {
     let ndl = normal.dot(sun).max(0.0);
-    let key = (0.45 + sun_intensity * 0.35).clamp(0.45, 1.5);
+    let key = crate::lighting::viewport_key(sun_intensity);
     let light = (0.30 + key * ndl + 0.08 * normal.z).clamp(0.12, 1.35);
     color.map(|c| to_linear(c) * light)
 }

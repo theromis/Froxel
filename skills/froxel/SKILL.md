@@ -536,7 +536,8 @@ makes the height follow the model (up to 4096 per side). `model_view` takes
 `pixelsPerVoxel` to size the picture to the model. The Render panel's light
 is arguments too (`sunElevation`, `sunAzimuth`, `sunDisc`, `sunColor`,
 `sunIntensity`, `skyIntensity`, `horizon`, ...) and holds for that still
-only. `background` puts a backdrop behind the model without changing its
+only. A new document has a sun (`sunIntensity` 2) over a soft sky
+(`skyIntensity` 0.5). `background` puts a backdrop behind the model without changing its
 light: `"#ffd84a"`, `[r, g, b]`, or `{top, bottom}` (a vertical gradient),
 written exactly as given (not tonemapped); use a bright colour that
 contrasts with the model (a white snowman on sky blue or yellow), since
@@ -551,7 +552,7 @@ about a third of the specks off at no visible cost, 2 dims their glow) and `clam
 lamps) cap, as Cycles' Clamping does; prefer them to more samples.
 Emissive cells are lamps: `emission` 20 shines at 4 times the slot colour
 and lights the cells round it (brightest close by); on a night look
-(`skyIntensity` 0.05 or so) they are the main light. `bloom: true` adds a
+(`sunIntensity` 0 and `skyIntensity` 0.05 or so) they are the main light. `bloom: true` adds a
 glow round anything brighter than `bloomThreshold` (default 1), spread by
 `bloomRadius` (default 0.04 of the frame height) times `bloomIntensity`
 (default 0.6), as Blender's Glare node and EEVEE's Bloom do; it suits

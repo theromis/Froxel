@@ -642,7 +642,7 @@ pub(super) fn demo_tree() -> HashMap<Cell, u8> {
         for y in -r..=r {
             for x in -r..=r {
                 if x * x + y * y + z * z <= r * r {
-                    cells.insert((x, y, z + 9), 150);
+                    cells.insert((x, y, z + 9), 161);
                 }
             }
         }

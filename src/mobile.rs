@@ -45,6 +45,8 @@ enum Sheet {
     Options,
     Color,
     Scene,
+    /// Render mode's sun and sky.
+    Light,
 }
 
 mod files;
@@ -117,6 +119,10 @@ impl MobileUi {
             };
             return true;
         }
+        if id == "mobile.light" {
+            self.sheet = light_tap(self.sheet);
+            return true;
+        }
         if id == "mobile.undo" {
             session.undo();
             return true;
@@ -184,6 +190,9 @@ pub fn show(
     let safe = ctx.content_rect();
     let wide = safe.width() >= WIDE;
     if wide && matches!(mobile.sheet, Sheet::Tools | Sheet::Options | Sheet::Color) {
+        mobile.sheet = Sheet::None;
+    }
+    if session.render_mode != RenderMode::Render && mobile.sheet == Sheet::Light {
         mobile.sheet = Sheet::None;
     }
     let top_inset = (safe.min.y - full.min.y).max(0.0);
@@ -348,7 +357,7 @@ fn strip(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, wide: bool) 
             render_icons(ui, session, Vec2::splat(TOUCH));
         }
         if session.render_mode == RenderMode::Render {
-            samples_save(ui, session);
+            samples_save(ui, session, mobile);
         } else if session.editor_mode == EditorMode::Object {
             axes(ui, session, mobile);
             undo_button(ui, session, mobile);
@@ -441,14 +450,29 @@ fn axes(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     }
 }
 
-fn samples_save(ui: &mut Ui, session: &mut Session) {
+fn samples_save(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
     let width = ui.available_width();
     let save = TOUCH;
-    let denoise = 76.0;
+    // The Denoise button's two lines are longer in some languages.
+    let oidn = crate::denoise::loaded().unwrap_or(true);
+    let text = denoise_text(session, oidn);
+    let padding = ui.spacing().button_padding.x * 2.0;
+    let denoise = egui::WidgetText::from(text)
+        .into_galley(
+            ui,
+            Some(egui::TextWrapMode::Extend),
+            f32::INFINITY,
+            egui::TextStyle::Button,
+        )
+        .size()
+        .x
+        .ceil()
+        .max(76.0 - padding)
+        + padding;
     let label = width >= 500.0;
     let label_w = if label { 72.0 } else { 0.0 };
-    let gaps = GAP * if label { 3.0 } else { 2.0 };
-    let step_w = (width - save - denoise - label_w - gaps).clamp(1.0, 180.0);
+    let gaps = GAP * if label { 4.0 } else { 3.0 };
+    let step_w = (width - save - TOUCH - denoise - label_w - gaps).clamp(1.0, 180.0);
     if label {
         ui.add_sized([label_w, TOUCH], egui::Label::new(tr!("Samples")));
     }
@@ -463,9 +487,27 @@ fn samples_save(ui: &mut Ui, session: &mut Session) {
         }
     });
     session.max_samples = samples;
+    let open = mobile.sheet == Sheet::Light;
+    let size = Vec2::splat(TOUCH);
+    let response = ui
+        .add_sized(size, egui::Button::new("").min_size(size).selected(open))
+        .on_hover_text(tr!("Sun"));
+    icons::paint_sun(ui, &response, open);
+    session.note_ui("mobile.light", "Sun", response.rect, UiAction::None);
+    if response.clicked() {
+        mobile.sheet = light_tap(mobile.sheet);
+    }
     denoise_button(ui, session, denoise);
     if icons::sized(ui, icons::glyph::DOWNLOAD, tr!("Save Render"), false, TOUCH).clicked() {
         session.save_render();
+    }
+}
+
+fn light_tap(sheet: Sheet) -> Sheet {
+    if sheet == Sheet::Light {
+        Sheet::None
+    } else {
+        Sheet::Light
     }
 }
 
@@ -477,8 +519,7 @@ fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
     // Never waits for the library (main.rs preloads it): while it loads,
     // the button steps as if it were there.
     let oidn = crate::denoise::loaded().unwrap_or(true);
-    let state = denoise_label(session.denoise, session.denoise_quality, oidn);
-    let text = RichText::new(trf!("Denoise\n{0}", state)).size(12.0);
+    let text = denoise_text(session, oidn);
     let response = ui
         .scope(|ui| {
             // Two lines: the strip truncates to one otherwise.
@@ -496,6 +537,11 @@ fn denoise_button(ui: &mut Ui, session: &mut Session, width: f32) {
     if response.clicked() {
         cycle_denoise(session, oidn);
     }
+}
+
+fn denoise_text(session: &Session, oidn: bool) -> RichText {
+    let state = denoise_label(session.denoise, session.denoise_quality, oidn);
+    RichText::new(trf!("Denoise\n{0}", state)).size(12.0)
 }
 
 fn denoise_label(denoise: bool, quality: crate::denoise::Quality, oidn: bool) -> &'static str {
@@ -645,6 +691,7 @@ fn sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, max_h: f32) 
         Sheet::Options => options_sheet(ui, session, max_h),
         Sheet::Color => color_sheet(ui, session, mobile, max_h),
         Sheet::Scene => scene_sheet(ui, session, mobile, max_h),
+        Sheet::Light => light_sheet(ui, session),
         Sheet::None => {}
     }
 }
@@ -655,6 +702,7 @@ fn sheet_height(sheet: Sheet, max_h: f32) -> f32 {
     match sheet {
         Sheet::Tools => tools.min(max_h),
         Sheet::Options => 300.0_f32.min(max_h),
+        Sheet::Light => 224.0_f32.min(max_h),
         Sheet::Color | Sheet::Scene => max_h,
         Sheet::None => 0.0,
     }
@@ -707,6 +755,20 @@ fn options_sheet(ui: &mut Ui, session: &mut Session, _max_h: f32) {
         spacing.item_spacing = Vec2::splat(6.0);
         spacing.button_padding = egui::vec2(10.0, 8.0);
         crate::panels::tool_options(ui, session);
+    });
+}
+
+/// The sun's strength and direction and the sky's strength: the Light
+/// section's own sliders, with touch-sized controls.
+fn light_sheet(ui: &mut Ui, session: &mut Session) {
+    scrolling(ui, |ui| {
+        let width = ui.available_width();
+        let spacing = ui.spacing_mut();
+        spacing.interact_size.y = TOUCH;
+        spacing.item_spacing = Vec2::new(6.0, 0.0);
+        // The label, the value, and the gaps take the rest of the row.
+        spacing.slider_width = (width - 168.0).max(80.0);
+        crate::panels::phone_light(ui, session);
     });
 }
 
@@ -1032,7 +1094,7 @@ fn tool_tap(sheet: Sheet) -> Sheet {
     match sheet {
         Sheet::Tools => Sheet::Options,
         Sheet::Options => Sheet::None,
-        Sheet::None | Sheet::Color | Sheet::Scene => Sheet::Tools,
+        Sheet::None | Sheet::Color | Sheet::Scene | Sheet::Light => Sheet::Tools,
     }
 }
 
@@ -1128,6 +1190,48 @@ mod tests {
         assert_eq!(tool_tap(Sheet::Options), Sheet::None);
     }
 
+    /// The render strip's Sun button opens the sheet with the sun and sky
+    /// sliders, which set the render's light; leaving Render mode closes it.
+    #[test]
+    fn the_sun_sheet_belongs_to_render_mode() {
+        let ctx = egui::Context::default();
+        let mut session = Session::new();
+        let mut mobile = MobileUi::default();
+        let mut cache = crate::viewport::ViewCache::new();
+        let mut frame = |session: &mut Session, mobile: &mut MobileUi| {
+            session.ui_regions.clear();
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(390.0, 844.0),
+                )),
+                ..Default::default()
+            };
+            ctx.run_ui(input, |ui| {
+                show(ui, None, session, &mut cache, mobile);
+            })
+            .textures_delta
+            .clear();
+        };
+        session.render_mode = RenderMode::Render;
+        assert!(mobile.activate("mobile.light", &mut session));
+        frame(&mut session, &mut mobile);
+        frame(&mut session, &mut mobile);
+        for id in [
+            "mobile.light",
+            "slider.sun-intensity",
+            "slider.sun-azimuth",
+            "slider.sun-elevation",
+            "slider.sky-intensity",
+        ] {
+            let region = session.ui_regions.iter().find(|region| region.id == id);
+            assert!(region.is_some(), "{id} is not on the phone's Sun sheet");
+        }
+        session.render_mode = RenderMode::Edit;
+        frame(&mut session, &mut mobile);
+        assert_eq!(mobile.sheet, Sheet::None);
+    }
+
     #[test]
     fn picking_the_current_tool_opens_options() {
         let (same, same_sheet) = pick_tool(Tool::Brush, Tool::Brush);
@@ -1216,6 +1320,7 @@ mod tests {
                 ("tools", Sheet::Tools, Tool::Brush, EditorMode::Model),
                 ("colour", Sheet::Color, Tool::Brush, EditorMode::Model),
                 ("scene", Sheet::Scene, Tool::Brush, EditorMode::Model),
+                ("light", Sheet::Light, Tool::Brush, EditorMode::Model),
             ];
             for tool in Tool::ALL {
                 screens.push(("options", Sheet::Options, tool, EditorMode::Model));
@@ -1227,6 +1332,9 @@ mod tests {
                     let mut session = Session::new();
                     session.tool = tool;
                     session.editor_mode = mode;
+                    if sheet == Sheet::Light {
+                        session.render_mode = RenderMode::Render;
+                    }
                     let mut mobile = MobileUi {
                         sheet,
                         ..MobileUi::default()

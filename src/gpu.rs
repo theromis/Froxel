@@ -213,7 +213,12 @@ impl SceneGpu {
         let sun = session.sun_dir();
         let uniforms = Uniforms {
             view_proj: view_proj.to_cols_array_2d(),
-            sun: [sun.x, sun.y, sun.z, session.sun_intensity],
+            sun: [
+                sun.x,
+                sun.y,
+                sun.z,
+                crate::lighting::viewport_key(session.sun_intensity),
+            ],
             anim: [
                 time,
                 if session.motion_preview { 1.0 } else { 0.0 },
@@ -1348,8 +1353,7 @@ fn vs_main(i: In) -> Out {
 fn fs_main(i: Out) -> @location(0) vec4<f32> {
     let n = normalize(i.normal);
     let ndl = max(dot(n, u.sun.xyz), 0.0);
-    let key = clamp(0.45 + u.sun.w * 0.35, 0.45, 1.5);
-    let shade = clamp(0.30 + key * ndl + 0.08 * n.z, 0.12, 1.35);
+    let shade = clamp(0.30 + u.sun.w * ndl + 0.08 * n.z, 0.12, 1.35);
     return vec4<f32>(to_linear(i.color) * shade, 1.0);
 }
 "#;
