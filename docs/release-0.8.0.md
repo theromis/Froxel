@@ -60,12 +60,11 @@ Checked with `v0.7.0` built from its tag, through MCP on both sides.
 
 ## Platforms
 
-Draft v0.8.0 comes from [run 50322236925](https://github.com/theromis/Froxel/actions/runs/50322236925)
-on `86e9ead` (2026-12-18): 20 files and `SHA256SUMS.txt`, every checksum
-verified after download. The first attempt lost iOS and Apple Vision Pro to a
-lack of `macos-26` runners; the second built them. The privacy check is clean
-on the executables of the `.zip`, `.tar.gz`, and `.apk` files; the `.deb`,
-`.rpm`, and `.dmg` were not unpacked.
+Draft v0.8.0 comes from [run 50429453809](https://github.com/theromis/Froxel/actions/runs/50429453809)
+on `8d95bdb` (2026-12-18): 20 files and `SHA256SUMS.txt`, every checksum
+verified after download. The privacy check is clean on the executables of the
+`.zip`, `.tar.gz`, and `.apk` files; the `.deb`, `.rpm`, and `.dmg` were not
+unpacked.
 
 | Platform | Release step | State |
 | --- | --- | --- |
@@ -92,10 +91,14 @@ The draft's `.apk` on a moto g6 (Android 9, `armeabi-v7a`), 2026-12-18:
 - [x] Library: insert a model. Object mode: the inserted part is selected.
 - [x] Unsaved work is offered, and recovers, after a forced stop.
 - [x] No crash in the log. An idle window draws no frames.
-- [ ] On the first draft (`86e9ead`), the first switch to Render mode in each
-  launch stopped the window for 15 s while the tracer's shaders compiled.
-  They are now built off the window's thread (`background.rs`); check it on
-  the phone with the rebuilt draft.
+- [x] Render mode no longer stops the window. On the first draft (`86e9ead`)
+  the first switch in each launch took one update of 15 s; with the shaders
+  built off the window's thread (`b8177f1`) the longest was 0.3 to 0.95 s in
+  two launches, and the menu opened and closed meanwhile.
+- [x] On the final draft (`8d95bdb`) the edit view stays at "0 / 16", where the
+  untraced rows were black.
+- [ ] The final draft's change from the edit view to the first whole sample was
+  seen on the Mac, not yet on the phone: another app took the screen.
 
 ## Not tested
 
