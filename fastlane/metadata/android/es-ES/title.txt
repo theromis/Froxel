@@ -1,1 +1,1 @@
-Froxel
+Froxel: Editor de vóxeles 3D

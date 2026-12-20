@@ -1,1 +1,1 @@
-Froxel
+Froxel: 3D वॉक्सेल एडिटर

@@ -1,1 +1,1 @@
-Froxel
+Froxel: 3D 복셀 에디터
