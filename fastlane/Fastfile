@@ -1,5 +1,5 @@
 # Store listings as files (fastlane/README.md): the App Store's through deliver, Google Play's through supply.
-# Read only: `pull` (the stores into metadata/ and screenshots/) and `diff` (what a push would change).
+# Read only: `pull` (the stores into metadata/) and `diff` (what a push would change).
 # They change a store: `push_apple` and `push_play`, each only on the user's yes.
 require "fileutils"
 require "tmpdir"
@@ -25,7 +25,7 @@ def apple_platforms(options)
   names
 end
 
-# Downloads every listing into root/metadata and root/screenshots.
+# Downloads every listing into root/metadata. Apple's screenshots are not here: Terraform holds them.
 def download(root, options)
   only = options[:only].to_s
   UI.user_error!("only must be apple or play") unless ["", "apple", "play"].include?(only)
@@ -39,13 +39,6 @@ def download(root, options)
       # (infra/appstore/app_info.tf), so no platform's files keep a copy for deliver to send.
       APP_INFO.each { |file| Dir.glob(File.join(meta, "**", file)).each { |path| FileUtils.rm_f(path) } }
       VERSION_TEXT.each { |file| Dir.glob(File.join(meta, "*", file)).each { |path| FileUtils.rm_f(path) } }
-      shots = File.join(root, "screenshots", name)
-      sh("fastlane", "deliver", "download_screenshots", "--platform", APPLE[name], "--screenshots_path", shots)
-      next unless Dir.glob(File.join(shots, "**", "*.{png,jpg,jpeg}")).empty?
-
-      # No version in preparation on this platform: the live one's screenshots then.
-      sh("fastlane", "deliver", "download_screenshots", "--platform", APPLE[name], "--screenshots_path", shots,
-         "--use_live_version", "true")
     end
   end
   unless only == "apple"
@@ -65,7 +58,7 @@ def download(root, options)
   end
 end
 
-desc "Download the stores' listings into metadata/ and screenshots/ (only:apple|play, platform:ios,macos,...)"
+desc "Download the stores' listings into metadata/ (only:apple|play, platform:ios,macos,...)"
 lane :pull do |options|
   Dir.mktmpdir("froxel-listings-") do |tmp|
     download(tmp, options)
@@ -79,7 +72,7 @@ lane :diff do |options|
   Dir.mktmpdir("store-") do |tmp|
     download(tmp, options)
     same = true
-    Dir.glob(File.join(tmp, "{metadata,screenshots}", "*")).sort.each do |store|
+    Dir.glob(File.join(tmp, "metadata", "*")).sort.each do |store|
       part = store.delete_prefix("#{tmp}/")
       # Text by its bytes; pictures by what they show (imagediff.py: the stores re-encode them on every download).
       text = ["diff", "-ruN", "--exclude=.DS_Store", "--exclude=changelogs", "--exclude=*.png", "--exclude=*.jpg", "--exclude=*.jpeg"]
@@ -92,23 +85,18 @@ lane :diff do |options|
   end
 end
 
-desc "Send the App Store text (screenshots:true also replaces the screenshots) of platform:ios|macos"
+desc "Send the App Store text of platform:ios|macos"
 lane :push_apple do |options|
   name = (options[:platform] || "ios").to_s
   UI.user_error!("one platform at a time: #{APPLE.keys.join(', ')}") unless APPLE.key?(name)
   shots = options[:screenshots] == true || options[:screenshots].to_s == "true"
-  # The App Store screenshots are placed by Terraform from these files (infra/appstore/screenshots.tf,
-  # App Asset Library, 2026-12-15); deliver would upload them again through the deprecated screenshot sets.
+  # The App Store screenshots are placed by Terraform (infra/appstore/screenshots.tf, App Asset Library,
+  # 2026-12-15) from its own repository; deliver would use the deprecated screenshot sets.
   UI.user_error!("App Store screenshots go through Terraform: infra/appstore (./tf plan)") if shots
-  if shots && Dir.glob(File.join(here, "screenshots", name, "**", "*.{png,jpg,jpeg}")).empty?
-    UI.user_error!("No screenshots for #{name}")
-  end
   deliver(
     platform: APPLE[name],
     metadata_path: File.join(here, "metadata", name),
-    screenshots_path: File.join(here, "screenshots", name),
-    skip_screenshots: !shots,
-    overwrite_screenshots: shots,
+    skip_screenshots: true,
     force: true # no HTML preview to confirm: `fastlane diff` is the check before a push
   )
 end

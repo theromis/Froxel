@@ -1,7 +1,0 @@
-{
-  "name": "Froxel Space",
-  "subtitle": "Build voxel models by hand",
-  "promotionalText": "Place a build plate on your real table and shape voxel models with your hands. Your models open in Froxel on Mac and iPad.",
-  "description": "Froxel Space turns the table in front of you into a voxel workshop. Place a build plate on a real table, walk around it, and add, paint, or erase cubes by looking and pinching, or with your fingertips.\n\n• Build on a real table: Froxel Space finds the tables in your room and anchors the plate to one.\n• Build with your hands: point with an index fingertip and pinch to add a cube; hold and drag to draw a row. Each stroke is one undo step.\n• Colours, brush size, and mirror: turn your other palm toward you for the palette.\n• Start from the library: bundled models, from a frog to a stone well, open as copies you move, turn, and scale with both hands.\n• Your files: models are saved as standard .vox files and open in Froxel on Mac and iPad. Export USDZ to share a model or view it in Quick Look.\n• Private: no account, no ads, no tracking. Room and hand data stay on Apple Vision Pro and are never saved in your files.\n\nFroxel Space shares its editing core with Froxel, the voxel editor for Mac, iPhone, and iPad.",
-  "keywords": "voxel,3D,modeling,editor,sculpt,cubes,blocks,spatial,build,game art,vox,usdz,hands"
-}

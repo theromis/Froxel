@@ -357,20 +357,20 @@ record is configured in Terraform in the private infrastructure repository,
    2027-10-26) is stored base64 as `VISIONOS_PROVISIONING_PROFILE`.
 3. App Store Connect: the visionOS app Froxel Space (6848886191, SKU
    `froxel-space`), free, everywhere but mainland China, 4+, no third-party
-   content, no high motion, with the listing from `packaging/visionos/store/`
+   content, no high motion, with the listing that repository keeps
    in 33 locales, and App Privacy "Data Not Collected" (room and hand data
    stay on the device, `PrivacyInfo.xcprivacy`). Screenshots: four 3840x2160
-   frames in `fastlane/screenshots/visionos/en-US/`, staged in the simulator
+   frames, kept there too, staged in the simulator
    with `-froxel-screenshot` (`visionos/CLAUDE.md`) and placed by that repository's
    `infra/appstore/screenshots.tf`. The
    record's first version is 1.0 until `asc_release.py` renames it to the
    build's version, Froxel's own.
 
-`packaging/visionos/store/<locale>.json` is the listing in each of the
+The infrastructure repository holds the listing in each of the
 studio's 33 App Store locales (English and 32 translations; the App Store has
 no Bulgarian), also where the app's interface has no catalog yet: `name`,
-`subtitle`, `promotionalText`, `description`, and `keywords`.
-`tests/store_listing.rs` checks App Store Connect's lengths (keywords in UTF-8
+`subtitle`, `promotional_text`, `description`, and `keywords`. A check
+beside it covers App Store Connect's lengths (keywords in UTF-8
 bytes), that every locale is there, that no text
 says AR, VR, XR, MR, headset, or another platform, and that Apple Vision Pro
 is always named in full with no ending on it.
@@ -556,11 +556,11 @@ has been run with a store account yet.
 ### F-Droid
 
 F-Droid builds the app from source and signs it with its own key, so its
-install does not update one from the other channels. The listing is in this
-repository, in the Fastlane layout that F-Droid reads:
+install does not update one from the other channels. The listing it reads is in
+this repository, in the Fastlane layout, a copy of the texts that the
+infrastructure repository holds for Google Play (edit them there, then copy):
 `fastlane/metadata/android/en-US/` (and since 2026-12-15 the same three texts
-in 33 more languages, `fastlane/metadata/android/<language>/`, which Google Play
-also gets from these files through Terraform in the infrastructure repository) holds `title.txt`, `short_description.txt`
+in 33 more languages, `fastlane/metadata/android/<language>/`) holds `title.txt`, `short_description.txt`
 (80 characters), `full_description.txt` (4000), `images/icon.png`,
 `images/featureGraphic.png`, `images/phoneScreenshots/`,
 `images/tenInchScreenshots/`, and
@@ -703,8 +703,8 @@ DRY_RUN=1 packaging/itch/push.sh dist/release 0.4.0   # prints the pushes
 One-time setup:
 
 1. On itch.io, create the project (Dashboard → Create new project), kind
-   **Downloadable**, classification **Tools**, with the store text of
-   `packaging/steam/store.md`. Leave it as a draft until the first push has
+   **Downloadable**, classification **Tools**, with the store text
+   kept in the infrastructure repository. Leave it as a draft until the first push has
    landed, then set its visibility.
 2. Create an API key (Settings → API keys, or `butler login` and copy
    `~/.config/itch/butler_creds`) and add it as the `BUTLER_API_KEY`
@@ -769,7 +769,7 @@ One-time setup:
    `STEAM_CONFIG_VDF`. The workflow never sees the password. Steam drops a
    cached login after a long time unused or after a password change; then
    log in again and replace the secret.
-7. Fill in the store page from `packaging/steam/store.md` and submit it
+7. Fill in the store page from the text in the infrastructure repository and submit it
    and the build for Valve's review before the first release.
 
 ## Windows channels
