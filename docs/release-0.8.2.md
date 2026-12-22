@@ -23,7 +23,8 @@ A patch on 0.8.1, made for Froxel Space: Apple rejected its 0.8.0 on
   relaunch, and the scripted self-test.
 - [ ] A real Apple Vision Pro.
 - [ ] A file of one's own through "Open…".
-- [ ] The build delivered to App Store Connect and sent to review.
+- [x] The build delivered to App Store Connect and sent to review
+  (2026-12-22).
 
 ## Other platforms
 

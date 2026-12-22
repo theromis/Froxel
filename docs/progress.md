@@ -7,7 +7,7 @@ when the state below changes.
 
 ## Where things stand
 
-- 0.8.2 (store build 80299) is prepared, not released;
+- 0.8.2 (store build 80299) is prepared; only Froxel Space is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist.
 - 0.8.1 (store build 80199) was published on GitHub and to the package
   catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
@@ -17,7 +17,8 @@ when the state below changes.
   submission until its 0.6.0 is out. Apple rejected Froxel Space 0.8.0 on
   2026-12-22 (2.1(a): "Save first" and "Discard changes" seemed to do nothing,
   a second library model did not show). Fixed on `main`, checked by taps in the
-  simulator and the self-test, not on a device; it needs a new build.
+  simulator and the self-test, not on a device. Froxel Space 0.8.2 went back
+  to App Store review the same day.
   New Mac App Store screenshots wait in the infrastructure repository. The next step is
   a run on a real iPhone through TestFlight, then the Mac version's review (the
   owner's go-ahead).
