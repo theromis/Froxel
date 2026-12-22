@@ -1,0 +1,1 @@
+The Model Library's cards fill the whole row on a large phone; an empty strip was left beside them.

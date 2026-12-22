@@ -7,6 +7,8 @@ when the state below changes.
 
 ## Where things stand
 
+- 0.8.2 (store build 80299) is prepared, not released;
+  [release-0.8.2.md](release-0.8.2.md) has its checklist.
 - 0.8.1 (store build 80199) was published on GitHub and to the package
   catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
   checked. The iPhone and iPad version is in App Store review and Google

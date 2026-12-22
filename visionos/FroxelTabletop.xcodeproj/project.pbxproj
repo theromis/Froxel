@@ -177,14 +177,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 80199;
+				CURRENT_PROJECT_VERSION = 80299;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FroxelTabletop/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/../target/visionos/$(FROXEL_RUST_TRIPLE)/debug";
 				FROXEL_RUST_TRIPLE = "aarch64-apple-visionos";
 				"FROXEL_RUST_TRIPLE[sdk=xrsimulator*]" = "aarch64-apple-visionos-sim";
-				MARKETING_VERSION = 0.8.1;
+				MARKETING_VERSION = 0.8.2;
 				OTHER_LDFLAGS = "$(inherited) -lfroxel";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.space;
@@ -200,14 +200,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 80199;
+				CURRENT_PROJECT_VERSION = 80299;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FroxelTabletop/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				LIBRARY_SEARCH_PATHS = "$(inherited) $(PROJECT_DIR)/../target/visionos/$(FROXEL_RUST_TRIPLE)/release";
 				FROXEL_RUST_TRIPLE = "aarch64-apple-visionos";
 				"FROXEL_RUST_TRIPLE[sdk=xrsimulator*]" = "aarch64-apple-visionos-sim";
-				MARKETING_VERSION = 0.8.1;
+				MARKETING_VERSION = 0.8.2;
 				OTHER_LDFLAGS = "$(inherited) -lfroxel";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lonje.froxel.space;
