@@ -1530,6 +1530,7 @@
 	Texture	Textur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textur: die Grundfarbtextur mal ihrem Faktor mal den Vertexfarben, am nächsten Punkt der Oberfläche. Vertex: nur Vertexfarben.
 	That name is taken. Choose another name.	Dieser Name ist vergeben. Wähle einen anderen Namen.
+	The table did not open. Try again.	Der Tisch wurde nicht geöffnet. Bitte erneut versuchen.
 	The Froxel core did not start: {0}	Der Froxel-Kern ist nicht gestartet: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Die Mac-App-Store-Version ist in einer Sandbox: MCP-Werkzeuge erreichen nur Dateien, die du hier geöffnet oder gespeichert hast, und die Ordner, die du freigibst. Ein freigegebener Ordner bleibt nach einem Neustart freigegeben.
 	The PNG of this view. Several views can be crops of one sheet.	Das PNG dieser Ansicht. Mehrere Ansichten können Ausschnitte eines Bogens sein.

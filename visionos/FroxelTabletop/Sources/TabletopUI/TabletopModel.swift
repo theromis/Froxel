@@ -31,6 +31,11 @@ public final class TabletopModel {
         case library(LibraryEntry)
     }
     var pendingReplacement: Replacement?
+    /// The library model on the table, marked in the list.
+    public private(set) var opened: LibraryEntry?
+    /// Counts the models put on the table. The window follows it and opens
+    /// the immersive space: outside it a new model is nowhere to be seen.
+    private(set) var shown = 0
 
     func replace(_ action: Replacement, discard: Bool = false) {
         guard discard || state?.unsaved == false else {
@@ -59,6 +64,8 @@ public final class TabletopModel {
     @ObservationIgnored private var anchorID: UUID?
     @ObservationIgnored private var restoring: (UUID, PlacementRecord)?
     @ObservationIgnored private var ticker: Task<Void, Never>?
+    /// ARKit's start (with its permission question) is over.
+    @ObservationIgnored private var arkitReady = false
     /// The placement epoch the world anchor was made for.
     @ObservationIgnored private var anchoredEpoch: UInt32 = 0
 
@@ -121,7 +128,11 @@ public final class TabletopModel {
             state = next
             renderer.update(state: next)
             renderer.apply(try core.syncMeshes())
-            if next.placementEpoch != anchoredEpoch {
+            // Not before world tracking runs: with the space closed (a model
+            // picked there moves the placement too) the new anchor would
+            // not be made and the table never found again. The next refresh,
+            // within a second, sees the difference still.
+            if next.placementEpoch != anchoredEpoch, trackedHead != nil {
                 anchoredEpoch = next.placementEpoch
                 // A grab or a library model moved the placement: the world
                 // anchor follows (only once placed; a candidate has none).
@@ -145,6 +156,9 @@ public final class TabletopModel {
             guard let record = try? core.placement(), let pose = try? core.anchorPose() else { return }
             anchorID = await arkit.addAnchor(at: pose)
             Self.keepRecord(anchorID, record)
+            // Its first report can come before its id is known here and be
+            // dropped; the anchor was just made where the table is.
+            if state?.stage == .lost { run { try $0.setTracking(true) } }
         }
     }
 
@@ -164,10 +178,66 @@ public final class TabletopModel {
             await arkit.setHands(true)
         }
         await arkit.start(planes: state?.stage != .placed)
+        arkitReady = true
+        // A table without a world anchor (the simulator makes none, and a
+        // device can refuse one) has nothing to be found by: it is where it
+        // was as soon as the head is tracked. One with an anchor waits for
+        // its report.
+        for _ in 0..<50 where immersiveOpen && state?.stage == .lost && anchorID == nil {
+            if trackedHead != nil {
+                run { try $0.setTracking(true) }
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+    }
+
+    /// The immersive space for a model did not open.
+    func immersiveRefused() { status = L("The table did not open. Try again.") }
+
+    /// Put the base in front of the person when a model came before any
+    /// placement, so the model shows at once and takes edits; "Place again"
+    /// moves it. A placement from an earlier launch gets a moment to return,
+    /// and one the person has begun stays theirs.
+    func placeForModel() async {
+        // The space reports itself open a moment after the system says so;
+        // ARKit then waits for the person's answer, however long it takes.
+        var closed = 0
+        while !arkitReady {
+            closed = immersiveOpen ? 0 : closed + 1
+            guard closed < 50 else { return }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        for _ in 0..<20 {
+            guard immersiveOpen, state?.stage == .unplaced else { return }
+            if restoring == nil, trackedHead != nil { break }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        guard immersiveOpen, state?.stage == .unplaced else { return }
+        if let (old, _) = restoring {
+            restoring = nil
+            await arkit.removeAnchor(old)
+        }
+        // Handing the core a head moved right, ahead and up puts the base
+        // beside the window, 0.8 m ahead and 0.35 m below the eyes. Nearer,
+        // a tall model hides the window's list and a low one is under the
+        // view of a person looking at the window.
+        if var head = trackedHead {
+            let right = simd_normalize(SIMD3(head.columns.0.x, 0, head.columns.0.z))
+            let ahead = SIMD3(right.z, 0, -right.x)
+            head.columns.3 += SIMD4(right * 0.4 + ahead * 0.3 + SIMD3(0, 0.1, 0), 0)
+            placeInFront(head: head)
+        } else {
+            placeInFront()
+        }
+        confirm()
+        // Again on the placed base, where its cells are fitted to it.
+        if let opened, state?.unsaved == false { openLibrary(opened) }
     }
 
     func immersiveDisappeared() {
         immersiveOpen = false
+        arkitReady = false
         arkit.stop()
         renderer.showHands(nil, mode: .add)
         run { core in
@@ -197,6 +267,7 @@ public final class TabletopModel {
             case let .planeRemoved(id):
                 try core.removePlane(id: id)
             case let .anchor(id, pose, tracked):
+                trace("anchor known=\(id == self.anchorID) tracked=\(tracked)")
                 if let restoring = self.restoring, restoring.0 == id {
                     try core.restorePlacement(restoring.1)
                     self.anchorID = id
@@ -389,6 +460,7 @@ public final class TabletopModel {
         run { core in
             try core.newDocument()
             status = ""
+            opened = nil
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()
@@ -422,8 +494,8 @@ public final class TabletopModel {
         return written
     }
 
-    /// Put library model `entry` on the table as an unsaved copy. With
-    /// unsaved changes the window asks first (`pendingReplacement`).
+    /// Put library model `entry` on the table as a copy. With unsaved
+    /// changes the window asks first (`pendingReplacement`).
     public func openLibrary(_ entry: LibraryEntry, discard: Bool = false) {
         guard let core else { return }
         trace("library \(entry.name) discard=\(discard)")
@@ -434,6 +506,8 @@ public final class TabletopModel {
             exported = nil
             try core.resetMeshes()
             pendingReplacement = nil
+            opened = entry
+            shown += 1
             status = L("Opened a copy of {0}. Pinch with both hands to move, turn or scale it.", entry.name)
         } catch let error as FroxelError where error.refusedInState {
             pendingReplacement = .library(entry)
@@ -451,6 +525,8 @@ public final class TabletopModel {
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()
+            opened = nil
+            shown += 1
             status = FroxelCore.fileText(opened: true, name: url.lastPathComponent)
         }
     }
@@ -459,6 +535,7 @@ public final class TabletopModel {
         run { core in
             try core.recover(index: 0)
             status = L("Recovered unsaved work.")
+            shown += 1
             renderer.removeAll()
             exported = nil
             try core.resetMeshes()

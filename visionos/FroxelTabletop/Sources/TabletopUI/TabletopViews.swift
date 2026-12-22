@@ -100,6 +100,7 @@ struct ControlPanel: View {
     @Environment(\.openImmersiveSpace) private var openSpace
     @Environment(\.dismissImmersiveSpace) private var dismissSpace
     @State private var importing = false
+    @State private var presenting = false
 
     var body: some View {
         NavigationStack {
@@ -116,12 +117,20 @@ struct ControlPanel: View {
                     library
                     files
                 }
-                if !model.status.isEmpty {
-                    Section { Text(model.status).font(.footnote) }
-                }
             }
             .navigationTitle("Froxel Space")
+            // Always in view: at the end of the form nobody saw it.
+            .safeAreaInset(edge: .bottom) {
+                if model.available, !model.status.isEmpty {
+                    Text(model.status)
+                        .font(.footnote)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding()
+                        .background(.regularMaterial)
+                }
+            }
         }
+        .onChange(of: model.shown) { Task { await present() } }
         .fileImporter(isPresented: $importing, allowedContentTypes: [UTType(filenameExtension: "vox") ?? .data]) { result in
             if case .success(let url) = result { model.replace(.file(url)) }
         }
@@ -155,6 +164,21 @@ struct ControlPanel: View {
             try? await Task.sleep(for: .seconds(2))
             await model.selfTest()
         }
+    }
+
+    /// Show the model just opened: the immersive space, and a base in front
+    /// of the person when there is none.
+    private func present() async {
+        guard !presenting else { return }
+        presenting = true
+        defer { presenting = false }
+        if !model.immersiveOpen {
+            guard case .opened = await openSpace(id: TabletopScenes.immersiveID) else {
+                model.immersiveRefused()
+                return
+            }
+        }
+        await model.placeForModel()
     }
 
     private var stage: Stage { model.state?.stage ?? .unplaced }
@@ -202,6 +226,9 @@ struct ControlPanel: View {
                 Button(L("Place again")) { model.replace() }
             case .lost:
                 Text(L("Hold still, finding your table."))
+                // The table may be in another room: never a dead end.
+                Button(L("Place again")) { model.replace() }
+                    .disabled(!model.immersiveOpen)
             }
         }
     }
@@ -292,11 +319,13 @@ struct ControlPanel: View {
                 } label: {
                     HStack {
                         Text(entry.name)
+                        if model.opened == entry { Image(systemName: "checkmark") }
                         Spacer()
                         Text(entry.category).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
                 .accessibilityLabel(L("Place {0} on the table", entry.name))
+                .accessibilityAddTraits(model.opened == entry ? .isSelected : [])
             }
             Text(L("Opens a copy on the base. Pinch with both hands to move, turn or scale it."))
                 .font(.footnote)

@@ -1530,6 +1530,7 @@
 	Texture	Tekstuuri
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstuuri: perusvärin tekstuuri kertaa sen kerroin kertaa verteksivärit pinnan lähimmässä kohdassa. Verteksi: vain verteksivärit.
 	That name is taken. Choose another name.	Nimi on varattu. Valitse toinen nimi.
+	The table did not open. Try again.	Pöytä ei avautunut. Yritä uudelleen.
 	The Froxel core did not start: {0}	Froxelin ydin ei käynnistynyt: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Storen versio on hiekkalaatikossa: MCP-työkalut ulottuvat vain tiedostoihin, jotka avasit tai tallensit täällä, ja kansioihin, joihin annat oikeuden. Myönnetty kansio pysyy myönnettynä uudelleenkäynnistyksen jälkeen.
 	The PNG of this view. Several views can be crops of one sheet.	Tämän näkymän PNG. Useat näkymät voivat olla saman arkin rajauksia.

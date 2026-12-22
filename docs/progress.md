@@ -12,7 +12,10 @@ when the state below changes.
   checked. The iPhone and iPad version is in App Store review and Google
   Play's production release was sent, both on 2026-12-19. The Mac build waits
   in App Store Connect until 0.7.0 is reviewed. Microsoft Store takes no new
-  submission until its 0.6.0 is out. Froxel Space 0.8.0 is in Apple's review.
+  submission until its 0.6.0 is out. Apple rejected Froxel Space 0.8.0 on
+  2026-12-22 (2.1(a): "Save first" and "Discard changes" seemed to do nothing,
+  a second library model did not show). Fixed on `main`, checked by taps in the
+  simulator and the self-test, not on a device; it needs a new build.
   New Mac App Store screenshots wait in the infrastructure repository. The next step is
   a run on a real iPhone through TestFlight, then the Mac version's review (the
   owner's go-ahead).

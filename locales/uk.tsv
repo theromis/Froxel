@@ -1530,6 +1530,7 @@
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: базова текстура кольору, помножена на коефіцієнт і вершинні кольори, у найближчій точці поверхні. Вершини: лише вершинні кольори.
 	That name is taken. Choose another name.	Це ім'я зайняте. Виберіть інше.
+	The table did not open. Try again.	Стіл не відкрився. Спробуйте ще раз.
 	The Froxel core did not start: {0}	Ядро Froxel не запустилося: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Збірка Mac App Store працює в пісочниці: інструменти MCP бачать лише файли, відкриті чи збережені тут, і теки, до яких ви надали доступ. Доступ до теки зберігається після перезапуску.
 	The PNG of this view. Several views can be crops of one sheet.	PNG цього виду. Кілька видів можуть бути обрізками одного аркуша.

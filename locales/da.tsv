@@ -1530,6 +1530,7 @@
 	Texture	Tekstur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstur: basisfarveteksturen gange dens faktor gange vertexfarver, ved overfladens nærmeste punkt. Vertex: kun vertexfarver.
 	That name is taken. Choose another name.	Det navn er optaget. Vælg et andet navn.
+	The table did not open. Try again.	Bordet åbnede ikke. Prøv igen.
 	The Froxel core did not start: {0}	Froxel-kernen startede ikke: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store-versionen kører i sandkasse: MCP-værktøjer når kun filer, du har åbnet eller gemt her, og de mapper, du giver adgang til. En mappe med adgang beholder den efter genstart.
 	The PNG of this view. Several views can be crops of one sheet.	PNG-filen til denne visning. Flere visninger kan være udsnit af ét ark.

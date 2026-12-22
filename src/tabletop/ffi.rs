@@ -1290,7 +1290,8 @@ pub unsafe extern "C" fn froxel_tt_library_entry(
     i32::from(entry.parametric())
 }
 
-/// Open library model `index` as an unsaved copy in place of the document.
+/// Open library model `index` as a copy in place of the document; it is
+/// unsaved from its first edit on.
 /// With unsaved changes and `discard` 0 it is refused with `FX_ERR_STATE`
 /// and the document is untouched.
 ///

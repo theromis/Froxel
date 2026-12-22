@@ -1530,6 +1530,7 @@
 	Texture	Doku
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Doku: yüzeyin en yakın noktasında temel renk dokusu çarpı çarpanı çarpı köşe renkleri. Köşe: yalnızca köşe renkleri.
 	That name is taken. Choose another name.	Bu ad alınmış. Başka bir ad seçin.
+	The table did not open. Try again.	Masa açılmadı. Yeniden deneyin.
 	The Froxel core did not start: {0}	Froxel çekirdeği başlamadı: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store sürümü korumalı alanda çalışır: MCP araçları yalnızca burada açtığınız veya kaydettiğiniz dosyalara ve erişim verdiğiniz klasörlere ulaşır. Erişim verilen bir klasör yeniden başlatmadan sonra da erişimli kalır.
 	The PNG of this view. Several views can be crops of one sheet.	Bu görünümün PNG'si. Birkaç görünüm tek bir sayfanın kırpmaları olabilir.

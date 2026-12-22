@@ -1,4 +1,4 @@
-//! Open the shared editor catalog as unsaved copies on the table.
+//! Open the shared editor catalog as copies on the table.
 use super::Tabletop;
 pub(super) use crate::state::library::BUNDLED as ENTRIES;
 
@@ -7,9 +7,11 @@ pub(super) use crate::state::library::BUNDLED as ENTRIES;
 pub const FIT_METRES: f32 = 0.3;
 
 impl Tabletop {
-    /// Open library model `index` as an unsaved copy in place of the
-    /// document. Refused (the document untouched) while it has unsaved
-    /// changes unless `discard`, so nothing is lost by a stray pinch. The
+    /// Open library model `index` as a copy in place of the document.
+    /// Refused (the document untouched) while it has unsaved changes unless
+    /// `discard`, so nothing is lost by a stray pinch. The copy has no file
+    /// and counts as unsaved from its first edit on: going through the
+    /// library asks nothing. The
     /// model stands on the middle of the base, its cells sized so its
     /// longest side is about [`FIT_METRES`] (one of the snapped sizes before
     /// placing, any size within the scale range once placed).
@@ -25,6 +27,7 @@ impl Tabletop {
         }
         let bytes = entry.bytes()?;
         self.session.open_library_copy(&entry.name, &bytes)?;
+        self.session.tabletop_accept();
         self.after_load();
         // Stand the copy on the anchor, whatever the old focus was.
         self.placement.focus = self.build.focus();

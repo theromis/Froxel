@@ -1530,6 +1530,7 @@
 	Texture	Υφή
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Υφή: η υφή βασικού χρώματος επί τον συντελεστή της επί τα χρώματα κορυφών, στο πλησιέστερο σημείο της επιφάνειας. Κορυφή: μόνο χρώματα κορυφών.
 	That name is taken. Choose another name.	Αυτό το όνομα είναι πιασμένο. Επιλέξτε άλλο όνομα.
+	The table did not open. Try again.	Το τραπέζι δεν άνοιξε. Δοκιμάστε ξανά.
 	The Froxel core did not start: {0}	Ο πυρήνας Froxel δεν ξεκίνησε: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Η έκδοση του Mac App Store εκτελείται σε sandbox: τα εργαλεία MCP φτάνουν μόνο αρχεία που ανοίξατε ή αποθηκεύσατε εδώ και τους φακέλους στους οποίους δίνετε πρόσβαση. Η πρόσβαση σε φάκελο διατηρείται και μετά από επανεκκίνηση.
 	The PNG of this view. Several views can be crops of one sheet.	Το PNG αυτής της όψης. Πολλές όψεις μπορούν να είναι περικοπές ενός φύλλου.

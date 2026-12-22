@@ -367,8 +367,8 @@ int32_t froxel_tt_set_brush_size(FxTabletop *tabletop, int32_t size);
 int32_t froxel_tt_set_mirror(FxTabletop *tabletop, uint32_t mirror);
 
 /* The bundled model library: entries need no handle; opening one replaces
- * the document with an unsaved copy (FX_ERR_STATE while unsaved changes
- * exist and discard is 0). */
+ * the document with a copy, unsaved from its first edit on (FX_ERR_STATE
+ * while unsaved changes exist and discard is 0). */
 uint32_t froxel_tt_library_count(void);
 int32_t froxel_tt_library_entry(uint32_t index, char *name, size_t name_capacity, char *category,
                                 size_t category_capacity);

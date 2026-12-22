@@ -1530,6 +1530,7 @@
 	Texture	Textúra
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textúra: az alapszín-textúra szorozva a tényezőjével és a csúcsszínekkel, a felület legközelebbi pontjában. Csúcs: csak csúcsszínek.
 	That name is taken. Choose another name.	Ez a név foglalt. Válasszon másik nevet.
+	The table did not open. Try again.	Az asztal nem nyílt meg. Próbálja újra.
 	The Froxel core did not start: {0}	A Froxel-mag nem indult el: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	A Mac App Store-os build homokozóban fut: az MCP eszközök csak az itt megnyitott vagy mentett fájlokat és a megadott mappákat érik el. A megadott mappa újraindítás után is elérhető marad.
 	The PNG of this view. Several views can be crops of one sheet.	E nézet PNG-je. Több nézet is lehet egyetlen lap kivágása.

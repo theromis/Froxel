@@ -1530,6 +1530,7 @@
 	Texture	Texture
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture: texture màu gốc nhân hệ số nhân màu đỉnh, tại điểm gần nhất của bề mặt. Đỉnh: chỉ màu đỉnh.
 	That name is taken. Choose another name.	Tên đó đã được dùng. Hãy chọn tên khác.
+	The table did not open. Try again.	Bàn không mở được. Hãy thử lại.
 	The Froxel core did not start: {0}	Lõi Froxel không khởi động: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Bản Mac App Store chạy trong sandbox: công cụ MCP chỉ truy cập tệp bạn đã mở hoặc lưu ở đây và các thư mục bạn cấp quyền. Thư mục đã cấp quyền vẫn giữ sau khi mở lại.
 	The PNG of this view. Several views can be crops of one sheet.	PNG của góc nhìn này. Nhiều góc nhìn có thể là vùng cắt của một bảng.

@@ -4,6 +4,16 @@
 
 ### Fixed
 
+- Froxel Space: picking a model from the library, opening a file or recovering
+  work opens the table and puts the base beside the window. Before, nothing
+  showed until "Build on a table" was chosen, so the list and the "Save first"
+  and "Discard changes" buttons seemed to do nothing.
+- Froxel Space: a library model you have not edited is replaced without a
+  question about unsaved changes. The list marks the model on the table, and
+  the status line is always in view.
+- Froxel Space: leaving the table and opening it again, or picking a model in
+  between, could leave the model see-through and locked. While the table is
+  being looked for, "Place again" puts the base down anew.
 - The Model Library's cards fill the row on a large phone; an empty strip was
   left beside them.
 - The Inspector no longer draws two lines in a row for a model without bones.

@@ -1530,6 +1530,7 @@
 	Texture	Textuur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textuur: de basiskleurtextuur maal de factor maal de vertexkleuren, op het dichtstbijzijnde punt van het oppervlak. Vertex: alleen vertexkleuren.
 	That name is taken. Choose another name.	Die naam is bezet. Kies een andere naam.
+	The table did not open. Try again.	De tafel is niet geopend. Probeer het opnieuw.
 	The Froxel core did not start: {0}	De Froxel-kern is niet gestart: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	De Mac App Store-versie draait in een sandbox: MCP-gereedschap bereikt alleen bestanden die je hier hebt geopend of opgeslagen en de mappen die je toegang geeft. Een map met toegang houdt die na een herstart.
 	The PNG of this view. Several views can be crops of one sheet.	De PNG van dit aanzicht. Meerdere aanzichten kunnen uitsneden van één blad zijn.

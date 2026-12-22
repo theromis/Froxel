@@ -59,6 +59,7 @@ pub const TEXTS: &[&str] = &[
     tr_mark!("Share {0}"),
     // Status lines.
     tr_mark!("The Froxel core did not start: {0}"),
+    tr_mark!("The table did not open. Try again."),
     tr_mark!("The move was cancelled."),
     tr_mark!("Exported {0}."),
     tr_mark!("Building {0}…"),

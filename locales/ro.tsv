@@ -1530,6 +1530,7 @@
 	Texture	Textură
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textură: textura de culoare de bază înmulțită cu factorul ei și cu culorile vârfurilor, în cel mai apropiat punct al suprafeței. Vârf: doar culorile vârfurilor.
 	That name is taken. Choose another name.	Numele este ocupat. Alegeți alt nume.
+	The table did not open. Try again.	Masa nu s-a deschis. Încercați din nou.
 	The Froxel core did not start: {0}	Nucleul Froxel nu a pornit: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Versiunea din Mac App Store rulează în sandbox: uneltele MCP ajung doar la fișierele deschise sau salvate aici și la folderele cărora le acordați acces. Un folder cu acces acordat rămâne așa și după o relansare.
 	The PNG of this view. Several views can be crops of one sheet.	PNG-ul acestei vederi. Mai multe vederi pot fi decupări dintr-o singură planșă.

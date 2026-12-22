@@ -44,6 +44,12 @@ impl Session {
         self.mark_clean();
     }
 
+    /// Take the document as it is for clean: a library copy nobody has
+    /// edited loses nothing when another model replaces it.
+    pub(crate) fn tabletop_accept(&mut self) {
+        self.mark_clean();
+    }
+
     /// Where a pinch along the world ray `(origin, dir)` would edit, aimed
     /// the way the Brush aims: at the cells as they were when the stroke in
     /// progress began, or at the live cells, then at the ground for Add.

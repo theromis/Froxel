@@ -1530,6 +1530,7 @@
 	Texture	Textura
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textura: a textura de cor base vezes seu fator vezes as cores de vértice, no ponto mais próximo da superfície. Vértice: só cores de vértice.
 	That name is taken. Choose another name.	Esse nome já existe. Escolha outro nome.
+	The table did not open. Try again.	A mesa não abriu. Tente novamente.
 	The Froxel core did not start: {0}	O núcleo do Froxel não iniciou: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	A versão da Mac App Store roda em sandbox: as ferramentas MCP só acessam arquivos que você abriu ou salvou aqui e as pastas que você conceder. Uma pasta concedida continua concedida após reabrir o app.
 	The PNG of this view. Several views can be crops of one sheet.	O PNG desta vista. Várias vistas podem ser recortes de uma mesma folha.

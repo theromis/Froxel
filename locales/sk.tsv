@@ -1530,6 +1530,7 @@
 	Texture	Textúra
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textúra: textúra základnej farby krát jej faktor krát farby vrcholov, v najbližšom bode povrchu. Vrchol: iba farby vrcholov.
 	That name is taken. Choose another name.	Tento názov je obsadený. Zvoľte iný názov.
+	The table did not open. Try again.	Stôl sa neotvoril. Skúste to znova.
 	The Froxel core did not start: {0}	Jadro Froxelu sa nespustilo: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Zostavenie pre Mac App Store je v sandboxe: nástroje MCP dosiahnu iba súbory, ktoré ste tu otvorili alebo uložili, a priečinky, ku ktorým udelíte prístup. Udelený priečinok zostane udelený aj po opätovnom spustení.
 	The PNG of this view. Several views can be crops of one sheet.	PNG tohto pohľadu. Viacero pohľadov môže byť výrezmi jedného hárku.

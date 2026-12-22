@@ -64,7 +64,7 @@ fn every_bundled_model_builds_and_matches_the_editor_library() {
 }
 
 #[test]
-fn a_library_model_opens_as_an_unsaved_copy_on_the_base_and_takes_edits() {
+fn a_library_model_opens_as_a_copy_on_the_base_and_takes_edits() {
     let mut t = placed();
     let epoch = t.placement_epoch();
     // Unsaved work is not thrown away by a stray pick.
@@ -79,7 +79,7 @@ fn a_library_model_opens_as_an_unsaved_copy_on_the_base_and_takes_edits() {
     t.open_library(0, true).unwrap();
     assert_eq!(t.stage(), Stage::Placed, "the placement stays");
     assert!(t.session.path.is_none());
-    assert!(t.has_unsaved_changes());
+    assert!(!t.has_unsaved_changes(), "nobody has edited the copy");
     assert_eq!(t.history(), (0, 0), "a fresh document, no history");
     assert!(t.placement_epoch() != epoch);
     let cells = world(&t);
@@ -105,7 +105,35 @@ fn a_library_model_opens_as_an_unsaved_copy_on_the_base_and_takes_edits() {
     assert_eq!(tap(&mut t, free), Outcome::Committed);
     assert_eq!(world(&t).len(), n + 1);
     assert_eq!(t.history(), (1, 0));
+    assert!(t.has_unsaved_changes());
+    assert!(
+        t.open_library(1, false).is_err(),
+        "now there is work to lose"
+    );
     assert!(t.open_library(99, true).is_err());
+}
+
+/// App Review picked one model after another and got a question about
+/// unsaved changes it had not made.
+#[test]
+fn going_through_the_library_asks_nothing_until_an_edit() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut t = placed();
+    t.start_recovery(dir.path().into());
+    for index in 0..3 {
+        t.open_library(index, false).unwrap();
+        t.tick().unwrap();
+        assert!(!t.has_unsaved_changes(), "{}", ENTRIES[index].name);
+    }
+    let shown = world(&t);
+    let b = t.build_box();
+    tap(&mut t, (b.min.0 + 1, b.min.1 + 1));
+    assert!(t.open_library(0, false).is_err());
+    // Undone, the copy is as it was opened: free to replace again.
+    assert!(t.undo());
+    assert_eq!(world(&t), shown);
+    assert!(!t.has_unsaved_changes());
+    t.open_library(0, false).unwrap();
 }
 
 #[test]
@@ -404,7 +432,7 @@ fn the_abi_opens_library_models_saves_aside_and_exports() {
         assert_eq!(froxel_tt_open_library(h, 99, 1), FX_ERR_RANGE);
         assert_eq!(froxel_tt_open_library(h, 0, 1), FX_OK);
         assert_eq!(froxel_tt_state(h, &mut state), FX_OK);
-        assert!(state.cell_count > 100 && state.unsaved == 1);
+        assert!(state.cell_count > 100 && state.unsaved == 0);
         assert_eq!(state.mirror, 1, "the mirror stays on for the new model");
 
         let dir = tempfile::tempdir().unwrap();
