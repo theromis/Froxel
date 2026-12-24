@@ -180,3 +180,45 @@ fn tab_switches_the_mode_and_leaves_the_keys_to_the_window() {
     window(&mut doc, &ctx, key(egui::Key::Tab, egui::Modifiers::NONE));
     assert!(doc.editor_mode == EditorMode::Model);
 }
+
+/// egui turns Ctrl+C, X, and V into these events, with no key.
+#[test]
+fn the_window_copies_and_pastes_voxels_by_the_clipboard_events() {
+    use crate::menu::Action;
+    // With no voxels picked the first two are for the text marked in a label.
+    for (event, picked, action) in [
+        (egui::Event::Copy, true, Some(Action::Copy)),
+        (egui::Event::Cut, true, Some(Action::Cut)),
+        (egui::Event::Paste("text".into()), true, Some(Action::Paste)),
+        (egui::Event::Copy, false, None),
+        (egui::Event::Cut, false, None),
+        (
+            egui::Event::Paste("text".into()),
+            false,
+            Some(Action::Paste),
+        ),
+    ] {
+        let mut input = egui::InputState::default();
+        input.events = vec![event];
+        assert_eq!(crate::menu::consume_shortcut(&mut input, picked), action);
+        assert_eq!(input.events.is_empty(), action.is_some());
+    }
+    if crate::menu::native() {
+        // The macOS menu has these keys, and `take_keys` leaves them to it.
+        return;
+    }
+    let mut doc = two_apart();
+    let ctx = egui::Context::default();
+    // Nothing picked: the system's clipboard keeps what it has.
+    assert!(window(&mut doc, &ctx, egui::Event::Copy).is_empty());
+    doc.picked.insert((0, 0, 0));
+    let commands = window(&mut doc, &ctx, egui::Event::Cut);
+    assert_eq!(doc.objects[0].cells.len(), 0);
+    // The window gets a Paste event only while the clipboard holds text.
+    assert!(
+        matches!(&commands[..], [egui::OutputCommand::CopyText(text)] if !text.is_empty()),
+        "{commands:?}"
+    );
+    window(&mut doc, &ctx, egui::Event::Paste("text".into()));
+    assert_eq!(doc.objects[0].cells.len(), 1);
+}

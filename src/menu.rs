@@ -262,8 +262,19 @@ impl Action {
             Action::Close | Action::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Action::Undo => session.undo(),
             Action::Redo => session.redo(),
-            Action::Cut => session.cut_picked(),
-            Action::Copy => session.copy_picked(),
+            Action::Cut | Action::Copy => {
+                let copies = !session.picked.is_empty();
+                if self == Action::Cut {
+                    session.cut_picked();
+                } else {
+                    session.copy_picked();
+                }
+                // The window gets Ctrl+V as egui's Paste, which comes only
+                // while the system's clipboard holds text.
+                if copies && !native() {
+                    ctx.copy_text(crate::i18n::tr_status(&session.status));
+                }
+            }
             Action::Paste => session.paste_clipboard(),
             Action::Delete => session.delete_picked(),
             Action::NewObject => session.new_object(),
@@ -307,7 +318,20 @@ pub fn language_items() -> Vec<(&'static str, String, bool)> {
 
 /// Consumes the first menu shortcut pressed this frame. Shortcuts with
 /// more modifiers go first, because egui matches Cmd+Z on Cmd+Shift+Z.
-pub fn consume_shortcut(input: &mut egui::InputState) -> Option<Action> {
+/// `picked` says that voxels are: without them Cut and Copy are for the text
+/// marked in a label.
+pub fn consume_shortcut(input: &mut egui::InputState, picked: bool) -> Option<Action> {
+    // egui gives the window these three as events, not as keys.
+    let clipboard = |event: &egui::Event| match event {
+        egui::Event::Cut if picked => Some(Action::Cut),
+        egui::Event::Copy if picked => Some(Action::Copy),
+        egui::Event::Paste(_) => Some(Action::Paste),
+        _ => None,
+    };
+    if let Some(action) = input.events.iter().find_map(clipboard) {
+        input.events.retain(|event| clipboard(event).is_none());
+        return Some(action);
+    }
     let mut actions = ALL;
     actions.sort_by_key(|action| std::cmp::Reverse(action.shortcut().modifiers.shift));
     actions
