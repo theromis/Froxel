@@ -493,6 +493,9 @@ impl eframe::App for Shell {
     /// Feed a queued `ui_click` pointer click: the press in one frame, the
     /// release in the next, so egui sees a click on whatever is there.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        if self.takes_keys() && !ctx.egui_wants_keyboard_input() {
+            self.session.take_tab(&mut raw_input.events);
+        }
         let Some(click) = self.pointer_clicks.front_mut() else {
             return;
         };
@@ -533,6 +536,11 @@ impl eframe::App for Shell {
 }
 
 impl Shell {
+    /// The editor itself has the keys, not a page over it.
+    fn takes_keys(&self) -> bool {
+        !(self.recovery.asking() || self.session.library_open || self.session.sprites_open)
+    }
+
     /// One frame of the window.
     fn draw(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = &ui.ctx().clone();
@@ -611,6 +619,8 @@ impl Shell {
         }
         if !self.session.library_open && !self.session.sprites_open {
             self.session.take_drops(ctx);
+        }
+        if self.takes_keys() {
             self.session.take_keys(ctx);
         }
         if self.session.sprites_open {

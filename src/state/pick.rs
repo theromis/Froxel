@@ -10,6 +10,23 @@ use super::*;
 use super::selection::Cmd;
 
 impl Session {
+    /// Take Tab out of a frame's input for [`Self::take_keys`], where it
+    /// switches the mode. egui would move the keyboard's focus to a button
+    /// besides, and that button then has every other key.
+    pub fn take_tab(&mut self, events: &mut Vec<egui::Event>) {
+        events.retain(|event| match event {
+            egui::Event::Key {
+                key: egui::Key::Tab,
+                pressed,
+                ..
+            } => {
+                self.tab_pressed |= pressed;
+                false
+            }
+            _ => true,
+        });
+    }
+
     pub fn deselect(&mut self) {
         if self.picked.is_empty() {
             return;
@@ -23,6 +40,7 @@ impl Session {
     }
 
     pub fn take_keys(&mut self, ctx: &egui::Context) {
+        let tab = std::mem::take(&mut self.tab_pressed);
         if ctx.egui_wants_keyboard_input() {
             return;
         }
@@ -42,7 +60,7 @@ impl Session {
             };
             if let Some(action) = action {
                 cmd = Some(Cmd::Menu(action));
-            } else if i.key_pressed(egui::Key::Tab) {
+            } else if tab {
                 cmd = Some(Cmd::Tab);
             } else if let Some(tool) = Tool::ALL
                 .into_iter()

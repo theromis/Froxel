@@ -1512,6 +1512,8 @@ pub struct Session {
     redo: Vec<history::Step>,
     /// Controls drawn last frame, in paint order. A click hits the last match.
     pub ui_regions: Vec<UiRegion>,
+    /// [`Session::take_tab`] took a press for the next `take_keys`.
+    tab_pressed: bool,
     recent: Vec<PathBuf>,
 }
 

@@ -140,3 +140,43 @@ fn the_period_and_home_keys_frame_the_selection_and_the_scene() {
         "no tool took the key"
     );
 }
+
+/// One frame of the window with `event`: the keys, then a button.
+fn window(doc: &mut Session, ctx: &egui::Context, event: egui::Event) -> Vec<egui::OutputCommand> {
+    let mut raw = egui::RawInput {
+        events: vec![event],
+        ..Default::default()
+    };
+    doc.take_tab(&mut raw.events);
+    let mut output = ctx.run_ui(raw, |ui| {
+        doc.take_keys(ui.ctx());
+        let _ = ui.button("Open");
+    });
+    output.textures_delta.clear();
+    output.platform_output.commands
+}
+
+fn key(key: egui::Key, modifiers: egui::Modifiers) -> egui::Event {
+    egui::Event::Key {
+        key,
+        physical_key: Some(key),
+        pressed: true,
+        repeat: false,
+        modifiers,
+    }
+}
+
+#[test]
+fn tab_switches_the_mode_and_leaves_the_keys_to_the_window() {
+    let mut doc = two_apart();
+    let ctx = egui::Context::default();
+    assert!(doc.editor_mode == EditorMode::Model);
+    window(&mut doc, &ctx, key(egui::Key::Tab, egui::Modifiers::NONE));
+    assert!(doc.editor_mode == EditorMode::Object);
+    assert_eq!(ctx.memory(|memory| memory.focused()), None);
+    // With the focus on a button this one would go to the button.
+    window(&mut doc, &ctx, key(egui::Key::N, egui::Modifiers::NONE));
+    assert!(doc.tool == crate::state::Tool::Generator);
+    window(&mut doc, &ctx, key(egui::Key::Tab, egui::Modifiers::NONE));
+    assert!(doc.editor_mode == EditorMode::Model);
+}

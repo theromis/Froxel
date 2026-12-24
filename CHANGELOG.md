@@ -13,6 +13,8 @@
 - A press on a menu, a list, or a window that lies over the model no longer
   draws on the model under it, and a press beside an open menu only closes
   the menu.
+- Tab switches between Model and Object mode every time. It also moved the
+  keyboard to a button, which then took the next keys.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.

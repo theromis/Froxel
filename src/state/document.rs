@@ -218,6 +218,7 @@ impl Session {
             load_warnings: Vec::new(),
             redo: Vec::new(),
             ui_regions: Vec::new(),
+            tab_pressed: false,
             recent: load_recent(),
         };
         session.objects.push(Volume {
