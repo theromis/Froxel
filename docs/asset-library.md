@@ -207,7 +207,8 @@ directory, preferably outside the input tree.
 Use `.froxel.json` for standalone recipes, and `.json` overlays with
 `--recipe`. Recipes are JSON only: a `.froxel.yaml`, `.froxel.yml`,
 `.yaml`, or `.yml` recipe is refused with a note to save it as JSON. The
-[tree](../examples/library/Alpine.froxel.json) is an example.
+[tree](../examples/library/Alpine.froxel.json) is an example. The Model Library's
+recipes of tool `steps` are the editor's: a folder's are skipped with a note.
 
 ```sh
 python3 tools/asset_library.py examples/library/Alpine.froxel.json --output target/tree

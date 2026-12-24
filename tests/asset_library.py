@@ -69,6 +69,9 @@ class LibraryTest(unittest.TestCase):
                     self.assertEqual(tile.getpixel((0, 0)), 0)
                     self.assertEqual(frame["pivot"], info["meta"]["pivot"])
 
+    def test_a_step_recipe_named_alone_is_refused(self):
+        self.build(ROOT / "examples/library/Island_Hamlet.froxel.json", ok=False)
+
     def test_source_kept_and_existing_output_refused(self):
         original = (ROOT / "examples/frog.vox").read_bytes()
         source = self.base / "a & b.vox"

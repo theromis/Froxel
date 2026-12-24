@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from PIL import Image
@@ -20,6 +21,17 @@ YAML_SUFFIXES = (".froxel.yaml", ".froxel.yml")
 
 def standalone(path):
     return path.name.lower().endswith(RECIPE_SUFFIXES + YAML_SUFFIXES)
+
+
+def step_recipe(path):
+    """A Model Library recipe of tool steps, which only the editor replays."""
+    if not path.name.lower().endswith(RECIPE_SUFFIXES):
+        return False
+    try:
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (ValueError, RecursionError):
+        return False
+    return isinstance(value, dict) and "steps" in value
 
 
 def read_recipe(path):
@@ -142,6 +154,13 @@ def build(args):
     sources = sorted({p.resolve() for src in args.inputs
                       for p in (src.rglob("*") if src.is_dir() else [src])
                       if p.is_file() and (p.suffix.lower() == ".vox" or standalone(p))})
+    # In a folder these stand beside the recipes this tool builds; one named
+    # on the command line is still refused.
+    named = {p.resolve() for p in args.inputs}
+    skipped = [p for p in sources if p not in named and step_recipe(p)]
+    for path in skipped:
+        print(f"Skipped {path.name}: a Model Library recipe of steps", file=sys.stderr)
+    sources = [p for p in sources if p not in skipped]
     if not sources:
         raise ValueError("No VOX files or standalone recipes found")
     if args.recipe and (len(sources) != 1 or sources[0].suffix.lower() != ".vox"):

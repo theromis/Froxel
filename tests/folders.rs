@@ -81,7 +81,7 @@ fn a_new_folder_opens_and_a_bad_name_makes_nothing() {
     folders.create(" Trees ").unwrap();
     assert_eq!(folders.open(), Some(made.as_path()));
     folders.go(folders.above().unwrap());
-    assert_eq!(folders.inside, [made.clone()]);
+    assert_eq!(folders.inside, std::slice::from_ref(&made));
     folders.create("Trees").unwrap();
     assert_eq!(folders.open(), Some(made.as_path()));
 }
