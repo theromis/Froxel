@@ -44,6 +44,7 @@ fn switch(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
     }
 }
 
+/// A file's name without its extension, if it can be one.
 fn stem(name: &str) -> Option<&str> {
     let name = name.trim();
     let name = if name.to_ascii_lowercase().ends_with(".vox") {
@@ -51,6 +52,12 @@ fn stem(name: &str) -> Option<&str> {
     } else {
         name
     };
+    plain_name(name)
+}
+
+/// `name` if it names something in the folder itself.
+pub(super) fn plain_name(name: &str) -> Option<&str> {
+    let name = name.trim();
     (!name.is_empty()
         && !matches!(name, "." | "..")
         && !name.contains(['/', '\\'])
@@ -82,13 +89,31 @@ pub(super) fn save(session: &mut Session, mobile: &mut MobileUi, next: Option<Ne
     }
 }
 
-fn ask_name(session: &mut Session, mobile: &mut MobileUi, next: Option<NextDocument>) {
+/// Ask for a name, and on a phone for the folder, beginning in the
+/// document's own.
+pub(super) fn ask_name(session: &mut Session, mobile: &mut MobileUi, next: Option<NextDocument>) {
+    if !session.asks_in_window {
+        mobile.folders.start();
+        match &session.path {
+            Some(path) => mobile.folders.go_to(path),
+            None => mobile.folders.refresh(),
+        }
+    }
     let hint = match &session.path {
         Some(path) => path.file_name().unwrap_or_default().to_string_lossy(),
         None => session.suggested_name().into(),
     };
-    let name = suggested(&documents(), &hint);
+    let dir = save_folder(session, mobile).unwrap_or_else(documents);
+    let name = suggested(&dir, &hint);
     mobile.prompt = Some(FilePrompt::Name(name, next, String::new()));
+}
+
+/// The folder a new file goes into; None while no folder is chosen.
+fn save_folder(session: &Session, mobile: &MobileUi) -> Option<PathBuf> {
+    if session.asks_in_window {
+        return Some(documents());
+    }
+    mobile.folders.open().map(Path::to_path_buf)
 }
 
 pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut MobileUi) {
@@ -110,13 +135,18 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
             FilePrompt::Name(name, _, error) => {
                 ui.label(tr!("Save a new model"));
                 let field = ui.text_edit_singleline(name);
-                if let Some(folder) = crate::paths::documents_label() {
-                    ui.label(trf!("Saved in {0}", folder));
-                }
                 if !error.is_empty() {
                     ui.label(crate::i18n::tr_status(error));
                 }
-                let fits = stem(name).is_some();
+                let mut fits = stem(name).is_some();
+                if !session.asks_in_window {
+                    // The rest of the question is about 290 points high.
+                    let height = (ui.ctx().content_rect().height() - 290.0).max(super::TOUCH * 2.0);
+                    egui::ScrollArea::vertical()
+                        .max_height(height)
+                        .show(ui, |ui| mobile.folders.show(ui, true));
+                    fits &= mobile.folders.open().is_some() && !mobile.folders.naming();
+                }
                 accept = ui.add_enabled(fits, touch(tr!("Save"), false)).clicked()
                     || fits
                         && field.lost_focus()
@@ -144,7 +174,8 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
         FilePrompt::Unsaved(next) if discard => switch(session, mobile, next),
         FilePrompt::Unsaved(next) if accept => save(session, mobile, Some(next)),
         FilePrompt::Name(name, next, _) if accept => {
-            let path = documents().join(format!("{}.vox", stem(&name).unwrap()));
+            let dir = save_folder(session, mobile).unwrap_or_else(documents);
+            let path = dir.join(format!("{}.vox", stem(&name).unwrap()));
             if let Err(error) = session.save_document_to(&path, true) {
                 let message = if crate::fs::exists(&path).unwrap_or(false) {
                     tr!("Name already in use. Choose another name.").into()
@@ -152,8 +183,13 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
                     error
                 };
                 mobile.prompt = Some(FilePrompt::Name(name, next, message));
-            } else if let Some(next) = next {
-                switch(session, mobile, next);
+            } else {
+                if !session.asks_in_window {
+                    mobile.folders.remember();
+                }
+                if let Some(next) = next {
+                    switch(session, mobile, next);
+                }
             }
         }
         other => mobile.prompt = Some(other),
@@ -284,6 +320,10 @@ fn every_language_fits_the_file_prompts() {
                 ),
             ),
             (
+                "new folder",
+                FilePrompt::Name("Model 2".into(), None, String::new()),
+            ),
+            (
                 "error",
                 FilePrompt::Error("The file could not be read: unexpected end of file.".into()),
             ),
@@ -296,6 +336,10 @@ fn every_language_fits_the_file_prompts() {
                 prompt: Some(prompt),
                 ..MobileUi::default()
             };
+            mobile.folders.start();
+            if name == "new folder" {
+                mobile.folders.name_new();
+            }
             let mut output = None;
             for _ in 0..3 {
                 let input = egui::RawInput {

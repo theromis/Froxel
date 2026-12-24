@@ -10,7 +10,8 @@ renders stay on the device, in the app's own documents folder on iOS and in
 `Documents/Froxel` (Android 11 and newer) or the app's folder under
 `Android/data` on Android. The app's log stays in the app's own folder. They
 leave the device only when you share or copy a file yourself. Other apps you
-gave access to all files can read `Documents/Froxel`.
+gave access to all files can read `Documents/Froxel` and any other folder you
+save into.
 
 ## Children
 

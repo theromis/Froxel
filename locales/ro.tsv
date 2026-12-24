@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Alege un .glb, .gltf sau .obj de importat.
 	Choose a file name without a path.	Alege un nume de fișier fără cale.
 	Choose a file of this kind: {0}.	Alegeți un fișier de acest tip: {0}.
+	Choose a folder	Alegeți un dosar
 	Choose a folder of VOX files or a generated library containing library.json	Alegeți un folder cu fișiere VOX sau o bibliotecă generată care conține library.json
 	Choose a mesh and import it.	Alegeți un mesh și importați-l.
 	Choose a model name without a path.	Alegeți un nume de model fără cale.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Acoperirea la baza benzii.
 	Coverage of the faces.	Acoperirea fețelor.
 	Cracks	Crăpături
+	Create folder	Creează dosarul
 	Crop	Decupare
 	Crown	Coroană
 	Cube length along the path, in cells	Lungimea cubului de-a lungul traseului, în celule
@@ -1075,6 +1077,7 @@
 	New	Nou
 	New Object	Obiect nou
 	New clip	Clip nou
+	New folder	Dosar nou
 	New object	Obiect nou
 	New skin	Piele nouă
 	New slots	Sloturi noi
@@ -1509,7 +1512,6 @@
 	Save to My models	Salvează în Modelele mele
 	Saved a contact sheet of {0} tiles to {1}.	Planșă de contact salvată în {1}; miniaturi: {0}.
 	Saved export profile {0}.	Profilul de export {0} a fost salvat.
-	Saved in {0}	Se salvează în {0}
 	Saved render to {0}.	Randarea a fost salvată în {0}.
 	Saved {0} voxels in {1} objects to {2}.	Voxeli salvați în {2}: {0}, în obiecte: {1}.
 	Saved {0} voxels to {1}.	Voxeli salvați în {1}: {0}.
@@ -1941,6 +1943,7 @@
 	Untitled	Fără titlu
 	Up	Sus
 	Up from the path.	În sus de la traseu.
+	Up one folder	Un dosar mai sus
 	Upright	Vertical
 	Use active palette slot	Folosește slotul de paletă activ
 	Use color	Folosește culoarea

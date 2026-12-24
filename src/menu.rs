@@ -280,6 +280,13 @@ impl Action {
             Action::Open => session.open_dialog(),
             Action::Files => session.file_request = Some(FileRequest::Files),
             Action::Library => session.library_open = !session.library_open,
+            // A phone's window asks for the name and the folder.
+            Action::Save if crate::mobile::active() && session.path.is_none() => {
+                session.file_request = Some(FileRequest::SaveAs)
+            }
+            Action::SaveAs if crate::mobile::active() => {
+                session.file_request = Some(FileRequest::SaveAs)
+            }
             Action::Save => session.save(),
             Action::SaveAs => session.save_as(),
             Action::Download => session.download(),

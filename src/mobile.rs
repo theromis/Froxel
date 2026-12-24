@@ -52,6 +52,7 @@ enum Sheet {
 mod files;
 #[cfg(any(target_arch = "wasm32", test))]
 pub(crate) mod fit;
+mod folders;
 use files::FilePrompt;
 
 use crate::state::NextDocument;
@@ -60,6 +61,8 @@ pub struct MobileUi {
     prompt: Option<FilePrompt>,
     /// The file of the browser whose deletion the next tap confirms.
     deleting: Option<PathBuf>,
+    /// The folder the files are in.
+    folders: folders::Folders,
     sheet: Sheet,
     /// Object-mode axis buttons flip instead of rotating.
     flip: bool,
@@ -81,6 +84,7 @@ impl Default for MobileUi {
         Self {
             prompt: None,
             deleting: None,
+            folders: folders::Folders::default(),
             sheet: Sheet::None,
             flip: false,
             redo_held: false,
@@ -887,8 +891,8 @@ fn swatch(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, slot: u8, c
 }
 
 fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h: f32) {
-    ui.horizontal(|ui| {
-        ui.spacing_mut().item_spacing.x = GAP;
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = Vec2::splat(GAP);
         if icons::sized(ui, icons::glyph::FILE_PLUS, tr!("New"), false, TOUCH).clicked() {
             files::request(session, mobile, NextDocument::New);
         }
@@ -899,6 +903,9 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         }
         if icons::sized(ui, icons::glyph::SAVE, tr!("Save"), false, TOUCH).clicked() {
             files::save(session, mobile, None);
+        }
+        if ui.add(touch(tr!("Save As…"), false)).clicked() {
+            files::ask_name(session, mobile, None);
         }
         if session.asks_in_window
             && icons::sized(ui, icons::glyph::DOWNLOAD, tr!("Download"), false, TOUCH).clicked()
@@ -911,16 +918,21 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         }
     });
     scrolling(ui, |ui| {
-        let saved = vox_files(&documents());
-        if !saved.is_empty() {
+        mobile.folders.start();
+        let folder = match session.asks_in_window {
+            true => Some(documents()),
+            false => mobile.folders.open().map(Path::to_path_buf),
+        };
+        let saved = folder.map(|dir| vox_files(&dir)).unwrap_or_default();
+        if !session.asks_in_window || !saved.is_empty() {
             caption(ui, tr!("Your files"));
-            if let Some(folder) = crate::paths::documents_label() {
-                caption(ui, folder);
-            }
-            for path in saved {
-                if files::file_row(ui, session, &path, &mut mobile.deleting) {
-                    files::request(session, mobile, NextDocument::Open(path));
-                }
+        }
+        if !session.asks_in_window {
+            mobile.folders.show(ui, false);
+        }
+        for path in saved {
+            if files::file_row(ui, session, &path, &mut mobile.deleting) {
+                files::request(session, mobile, NextDocument::Open(path));
             }
         }
         caption(ui, tr!("Objects"));

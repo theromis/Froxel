@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	İçe aktarmak için bir .glb, .gltf veya .obj seçin.
 	Choose a file name without a path.	Klasör yolu içermeyen bir dosya adı seçin.
 	Choose a file of this kind: {0}.	Bu türden bir dosya seçin: {0}.
+	Choose a folder	Bir klasör seçin
 	Choose a folder of VOX files or a generated library containing library.json	Bir VOX dosyaları klasörü veya library.json içeren oluşturulmuş bir kütüphane seçin
 	Choose a mesh and import it.	Bir mesh seçin ve içe aktarın.
 	Choose a model name without a path.	Yol içermeyen bir model adı seçin.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Bandın altındaki kaplama.
 	Coverage of the faces.	Yüzlerin kaplaması.
 	Cracks	Çatlaklar
+	Create folder	Klasör oluştur
 	Crop	Kırp
 	Crown	Taç
 	Cube length along the path, in cells	Yol boyunca küp uzunluğu, hücre cinsinden
@@ -1075,6 +1077,7 @@
 	New	Yeni
 	New Object	Yeni nesne
 	New clip	Yeni klip
+	New folder	Yeni klasör
 	New object	Yeni nesne
 	New skin	Yeni deri
 	New slots	Yeni yuvalar
@@ -1509,7 +1512,6 @@
 	Save to My models	Modellerim'e kaydet
 	Saved a contact sheet of {0} tiles to {1}.	{0} karolu önizleme sayfası kaydedildi, hedef {1}.
 	Saved export profile {0}.	{0} dışa aktarma profili kaydedildi.
-	Saved in {0}	Kayıt yeri: {0}
 	Saved render to {0}.	Render kaydedildi: {0}.
 	Saved {0} voxels in {1} objects to {2}.	{1} nesnede {0} voksel kaydedildi, hedef {2}.
 	Saved {0} voxels to {1}.	{0} voksel kaydedildi, hedef {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Adsız
 	Up	Yukarı
 	Up from the path.	Yoldan yukarı.
+	Up one folder	Bir klasör yukarı
 	Upright	Dik
 	Use active palette slot	Etkin palet yuvasını kullan
 	Use color	Rengi kullan

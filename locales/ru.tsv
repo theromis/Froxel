@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Выберите .glb, .gltf или .obj для импорта.
 	Choose a file name without a path.	Выберите имя файла без пути.
 	Choose a file of this kind: {0}.	Выберите файл такого вида: {0}.
+	Choose a folder	Выберите папку
 	Choose a folder of VOX files or a generated library containing library.json	Выберите папку файлов VOX или сгенерированную библиотеку с library.json
 	Choose a mesh and import it.	Выберите меш и импортируйте его.
 	Choose a model name without a path.	Выберите имя модели без пути.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Покрытие у низа полосы.
 	Coverage of the faces.	Покрытие граней.
 	Cracks	Трещины
+	Create folder	Создать папку
 	Crop	Обрезка
 	Crown	Гребень
 	Cube length along the path, in cells	Длина куба вдоль пути, в ячейках
@@ -1075,6 +1077,7 @@
 	New	Новый
 	New Object	Новый объект
 	New clip	Новый клип
+	New folder	Новая папка
 	New object	Новый объект
 	New skin	Новая оболочка
 	New slots	Новые слоты
@@ -1509,7 +1512,6 @@
 	Save to My models	Сохранить в Мои модели
 	Saved a contact sheet of {0} tiles to {1}.	Контактный лист сохранён в {1}, тайлов: {0}.
 	Saved export profile {0}.	Профиль экспорта {0} сохранён.
-	Saved in {0}	Сохраняется в {0}
 	Saved render to {0}.	Рендер сохранён в {0}.
 	Saved {0} voxels in {1} objects to {2}.	Сохранено вокселей: {0}, объектов: {1}, в {2}.
 	Saved {0} voxels to {1}.	Сохранено вокселей: {0} в {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Без имени
 	Up	Вверх
 	Up from the path.	Вверх от пути.
+	Up one folder	На папку выше
 	Upright	Вертикально
 	Use active palette slot	Использовать активный слот палитры
 	Use color	Использовать цвет

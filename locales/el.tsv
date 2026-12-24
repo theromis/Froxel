@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Επιλέξτε .glb, .gltf ή .obj για εισαγωγή.
 	Choose a file name without a path.	Επιλέξτε όνομα αρχείου χωρίς διαδρομή.
 	Choose a file of this kind: {0}.	Επιλέξτε αρχείο αυτού του τύπου: {0}.
+	Choose a folder	Επιλέξτε φάκελο
 	Choose a folder of VOX files or a generated library containing library.json	Επιλέξτε φάκελο με αρχεία VOX ή μια παραγμένη βιβλιοθήκη που περιέχει library.json
 	Choose a mesh and import it.	Επιλέξτε ένα πλέγμα και εισαγάγετέ το.
 	Choose a model name without a path.	Επιλέξτε όνομα μοντέλου χωρίς διαδρομή.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Κάλυψη στη βάση της ζώνης.
 	Coverage of the faces.	Κάλυψη των εδρών.
 	Cracks	Ρωγμές
+	Create folder	Δημιουργία φακέλου
 	Crop	Περικοπή
 	Crown	Στέψη
 	Cube length along the path, in cells	Μήκος κύβου κατά τη διαδρομή, σε κελιά
@@ -1075,6 +1077,7 @@
 	New	Νέο
 	New Object	Νέο αντικείμενο
 	New clip	Νέο κλιπ
+	New folder	Νέος φάκελος
 	New object	Νέο αντικείμενο
 	New skin	Νέα επένδυση
 	New slots	Νέες θέσεις
@@ -1509,7 +1512,6 @@
 	Save to My models	Αποθήκευση στα Μοντέλα μου
 	Saved a contact sheet of {0} tiles to {1}.	Αποθηκεύτηκε φύλλο επαφής στο {1}· πλακίδια: {0}.
 	Saved export profile {0}.	Αποθηκεύτηκε το προφίλ εξαγωγής {0}.
-	Saved in {0}	Αποθήκευση στο {0}
 	Saved render to {0}.	Η απόδοση αποθηκεύτηκε στο {0}.
 	Saved {0} voxels in {1} objects to {2}.	Αποθηκεύτηκαν voxel: {0}, σε αντικείμενα: {1}, στο {2}.
 	Saved {0} voxels to {1}.	Αποθηκεύτηκαν voxel: {0}, στο {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Χωρίς τίτλο
 	Up	Πάνω
 	Up from the path.	Προς τα πάνω από τη διαδρομή.
+	Up one folder	Ένας φάκελος πάνω
 	Upright	Όρθιο
 	Use active palette slot	Χρήση ενεργής θέσης παλέτας
 	Use color	Χρήση χρώματος

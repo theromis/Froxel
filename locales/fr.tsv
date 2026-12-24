@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Choisissez un fichier .glb, .gltf ou .obj à importer.
 	Choose a file name without a path.	Choisissez un nom de fichier sans chemin.
 	Choose a file of this kind: {0}.	Choisissez un fichier de ce type : {0}.
+	Choose a folder	Choisissez un dossier
 	Choose a folder of VOX files or a generated library containing library.json	Choisissez un dossier de fichiers VOX ou une bibliothèque générée contenant library.json
 	Choose a mesh and import it.	Choisissez un maillage et importez-le.
 	Choose a model name without a path.	Choisissez un nom de modèle sans chemin.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Couverture en bas de la bande.
 	Coverage of the faces.	Couverture des faces.
 	Cracks	Fissures
+	Create folder	Créer le dossier
 	Crop	Recadrer
 	Crown	Crête
 	Cube length along the path, in cells	Longueur des cubes le long du chemin, en cellules
@@ -1075,6 +1077,7 @@
 	New	Nouveau
 	New Object	Nouvel objet
 	New clip	Nouveau clip
+	New folder	Nouveau dossier
 	New object	Nouvel objet
 	New skin	Nouvelle peau
 	New slots	Nouveaux emplacements
@@ -1509,7 +1512,6 @@
 	Save to My models	Enregistrer dans Mes modèles
 	Saved a contact sheet of {0} tiles to {1}.	Planche contact enregistrée dans {1} ; vignettes : {0}.
 	Saved export profile {0}.	Profil d'export {0} enregistré.
-	Saved in {0}	Enregistré dans {0}
 	Saved render to {0}.	Rendu enregistré dans {0}.
 	Saved {0} voxels in {1} objects to {2}.	{0} voxels dans {1} objets enregistrés dans {2}.
 	Saved {0} voxels to {1}.	{0} voxels enregistrés dans {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Sans titre
 	Up	Haut
 	Up from the path.	Vers le haut depuis le chemin.
+	Up one folder	Dossier parent
 	Upright	Debout
 	Use active palette slot	Utiliser l'emplacement de palette actif
 	Use color	Utiliser la couleur

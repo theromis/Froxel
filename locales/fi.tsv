@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Valitse tuotava .glb, .gltf tai .obj.
 	Choose a file name without a path.	Valitse tiedostonimi ilman polkua.
 	Choose a file of this kind: {0}.	Valitse tämän tyyppinen tiedosto: {0}.
+	Choose a folder	Valitse kansio
 	Choose a folder of VOX files or a generated library containing library.json	Valitse VOX-tiedostojen kansio tai generoitu kirjasto, jossa on library.json
 	Choose a mesh and import it.	Valitse verkko ja tuo se.
 	Choose a model name without a path.	Valitse mallin nimi ilman polkua.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Peitto vyöhykkeen alaosassa.
 	Coverage of the faces.	Tahkojen peitto.
 	Cracks	Halkeamat
+	Create folder	Luo kansio
 	Crop	Rajaa
 	Crown	Kruunu
 	Cube length along the path, in cells	Kuution pituus polkua pitkin soluina
@@ -1075,6 +1077,7 @@
 	New	Uusi
 	New Object	Uusi objekti
 	New clip	Uusi leike
+	New folder	Uusi kansio
 	New object	Uusi objekti
 	New skin	Uusi pinta
 	New slots	Uudet paikat
@@ -1509,7 +1512,6 @@
 	Save to My models	Tallenna Omiin malleihin
 	Saved a contact sheet of {0} tiles to {1}.	Kontaktiarkki tallennettu, ruutuja {0}, kohteeseen {1}.
 	Saved export profile {0}.	Vientiprofiili {0} tallennettu.
-	Saved in {0}	Tallennetaan kansioon {0}
 	Saved render to {0}.	Renderöinti tallennettu kohteeseen {0}.
 	Saved {0} voxels in {1} objects to {2}.	Tallennettu vokseleita: {0}, objekteja {1}, kohteeseen {2}.
 	Saved {0} voxels to {1}.	Tallennettu vokseleita: {0}, kohteeseen {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Nimetön
 	Up	Ylös
 	Up from the path.	Ylös polusta.
+	Up one folder	Yksi kansio ylöspäin
 	Upright	Pysty
 	Use active palette slot	Käytä aktiivista paletin paikkaa
 	Use color	Käytä väriä

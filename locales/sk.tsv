@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Vyberte .glb, .gltf alebo .obj na import.
 	Choose a file name without a path.	Vyberte názov súboru bez cesty.
 	Choose a file of this kind: {0}.	Zvoľte súbor tohto druhu: {0}.
+	Choose a folder	Vyberte priečinok
 	Choose a folder of VOX files or a generated library containing library.json	Vyberte priečinok súborov VOX alebo vygenerovanú knižnicu obsahujúcu library.json
 	Choose a mesh and import it.	Vyberte sieť a importujte ju.
 	Choose a model name without a path.	Vyberte názov modelu bez cesty.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Pokrytie na spodku pásu.
 	Coverage of the faces.	Pokrytie stien.
 	Cracks	Praskliny
+	Create folder	Vytvoriť priečinok
 	Crop	Orezať
 	Crown	Koruna
 	Cube length along the path, in cells	Dĺžka kocky pozdĺž dráhy, v bunkách
@@ -1075,6 +1077,7 @@
 	New	Nový
 	New Object	Nový objekt
 	New clip	Nový klip
+	New folder	Nový priečinok
 	New object	Nový objekt
 	New skin	Nová koža
 	New slots	Nové sloty
@@ -1509,7 +1512,6 @@
 	Save to My models	Uložiť do Moje modely
 	Saved a contact sheet of {0} tiles to {1}.	Prehľadový hárok uložený do {1}, dlaždice: {0}.
 	Saved export profile {0}.	Profil exportu {0} uložený.
-	Saved in {0}	Ukladá sa do {0}
 	Saved render to {0}.	Render uložený do {0}.
 	Saved {0} voxels in {1} objects to {2}.	Uložené do {2}: voxely {0}, objekty {1}.
 	Saved {0} voxels to {1}.	Uložené voxely: {0} do {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Bez názvu
 	Up	Hore
 	Up from the path.	Hore od dráhy.
+	Up one folder	O priečinok vyššie
 	Upright	Vzpriamene
 	Use active palette slot	Použiť aktívny slot palety
 	Use color	Použiť farbu

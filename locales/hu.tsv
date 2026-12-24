@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Válasszon .glb, .gltf vagy .obj fájlt az importáláshoz.
 	Choose a file name without a path.	Válasszon fájlnevet útvonal nélkül.
 	Choose a file of this kind: {0}.	Válasszon ilyen típusú fájlt: {0}.
+	Choose a folder	Válasszon mappát
 	Choose a folder of VOX files or a generated library containing library.json	Válasszon VOX fájlokat tartalmazó mappát vagy library.json-t tartalmazó generált könyvtárat
 	Choose a mesh and import it.	Válasszon hálót, és importálja.
 	Choose a model name without a path.	Válasszon modellnevet útvonal nélkül.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Fedettség a sáv alján.
 	Coverage of the faces.	A lapok fedettsége.
 	Cracks	Repedések
+	Create folder	Mappa létrehozása
 	Crop	Kivágás
 	Crown	Korona
 	Cube length along the path, in cells	Kockahossz az útvonal mentén, cellákban
@@ -1075,6 +1077,7 @@
 	New	Új
 	New Object	Új objektum
 	New clip	Új klip
+	New folder	Új mappa
 	New object	Új objektum
 	New skin	Új bőr
 	New slots	Új helyek
@@ -1509,7 +1512,6 @@
 	Save to My models	Mentés a Saját modellekbe
 	Saved a contact sheet of {0} tiles to {1}.	{0} csempés kontaktlap mentve ide: {1}.
 	Saved export profile {0}.	Exportprofil mentve: {0}.
-	Saved in {0}	Mentés helye: {0}
 	Saved render to {0}.	Render mentve ide: {0}.
 	Saved {0} voxels in {1} objects to {2}.	{0} voxel mentve {1} objektumban ide: {2}.
 	Saved {0} voxels to {1}.	{0} voxel mentve ide: {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Névtelen
 	Up	Fel
 	Up from the path.	Felfelé az útvonaltól.
+	Up one folder	Egy mappával feljebb
 	Upright	Felállítva
 	Use active palette slot	Aktív palettahely használata
 	Use color	Szín használata

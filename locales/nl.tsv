@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Kies een .glb, .gltf of .obj om te importeren.
 	Choose a file name without a path.	Kies een bestandsnaam zonder pad.
 	Choose a file of this kind: {0}.	Kies een bestand van dit type: {0}.
+	Choose a folder	Kies een map
 	Choose a folder of VOX files or a generated library containing library.json	Een map met VOX-bestanden kiezen of een gegenereerde bibliotheek met library.json
 	Choose a mesh and import it.	Een mesh kiezen en importeren.
 	Choose a model name without a path.	Een modelnaam kiezen zonder pad.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Dekking onderaan de band.
 	Coverage of the faces.	Dekking van de vlakken.
 	Cracks	Scheuren
+	Create folder	Map maken
 	Crop	Bijsnijden
 	Crown	Kroon
 	Cube length along the path, in cells	Kubuslengte langs het pad, in cellen
@@ -1075,6 +1077,7 @@
 	New	Nieuw
 	New Object	Nieuw object
 	New clip	Nieuwe clip
+	New folder	Nieuwe map
 	New object	Nieuw object
 	New skin	Nieuwe huid
 	New slots	Nieuwe slots
@@ -1509,7 +1512,6 @@
 	Save to My models	Opslaan in Mijn modellen
 	Saved a contact sheet of {0} tiles to {1}.	Contactblad opgeslagen in {1}, tegels: {0}.
 	Saved export profile {0}.	Exportprofiel {0} opgeslagen.
-	Saved in {0}	Opgeslagen in {0}
 	Saved render to {0}.	Render opgeslagen in {0}.
 	Saved {0} voxels in {1} objects to {2}.	Opgeslagen in {2}: voxels {0}, objecten {1}.
 	Saved {0} voxels to {1}.	Voxels opgeslagen in {1}: {0}.
@@ -1941,6 +1943,7 @@
 	Untitled	Naamloos
 	Up	Omhoog
 	Up from the path.	Omhoog vanaf het pad.
+	Up one folder	Eén map omhoog
 	Upright	Rechtop
 	Use active palette slot	Actieve paletslot gebruiken
 	Use color	Kleur gebruiken

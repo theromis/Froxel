@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Velg en .glb, .gltf eller .obj å importere.
 	Choose a file name without a path.	Velg et filnavn uten sti.
 	Choose a file of this kind: {0}.	Velg en fil av denne typen: {0}.
+	Choose a folder	Velg en mappe
 	Choose a folder of VOX files or a generated library containing library.json	Velg en mappe med VOX-filer eller et generert bibliotek med library.json
 	Choose a mesh and import it.	Velg et mesh og importer det.
 	Choose a model name without a path.	Velg et modellnavn uten sti.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Dekning nederst i båndet.
 	Coverage of the faces.	Dekning av sidene.
 	Cracks	Sprekker
+	Create folder	Opprett mappe
 	Crop	Beskjær
 	Crown	Krone
 	Cube length along the path, in cells	Kubelengde langs banen, i celler
@@ -1075,6 +1077,7 @@
 	New	Ny
 	New Object	Nytt objekt
 	New clip	Nytt klipp
+	New folder	Ny mappe
 	New object	Nytt objekt
 	New skin	Ny hud
 	New slots	Nye plasser
@@ -1509,7 +1512,6 @@
 	Save to My models	Lagre i Mine modeller
 	Saved a contact sheet of {0} tiles to {1}.	Lagret et kontaktark med {0} ruter til {1}.
 	Saved export profile {0}.	Lagret eksportprofil {0}.
-	Saved in {0}	Lagres i {0}
 	Saved render to {0}.	Lagret renderen til {0}.
 	Saved {0} voxels in {1} objects to {2}.	Lagret {0} voksler i {1} objekter til {2}.
 	Saved {0} voxels to {1}.	Lagret voksler: {0} til {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Uten navn
 	Up	Opp
 	Up from the path.	Opp fra banen.
+	Up one folder	Én mappe opp
 	Upright	Oppreist
 	Use active palette slot	Bruk aktiv palettplass
 	Use color	Bruk farge

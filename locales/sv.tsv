@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Välj en .glb, .gltf eller .obj att importera.
 	Choose a file name without a path.	Välj ett filnamn utan sökväg.
 	Choose a file of this kind: {0}.	Välj en fil av den här typen: {0}.
+	Choose a folder	Välj en mapp
 	Choose a folder of VOX files or a generated library containing library.json	Välj en mapp med VOX-filer eller ett genererat bibliotek som innehåller library.json
 	Choose a mesh and import it.	Välj ett mesh och importera det.
 	Choose a model name without a path.	Välj ett modellnamn utan sökväg.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Täckning vid bandets botten.
 	Coverage of the faces.	Ytornas täckning.
 	Cracks	Sprickor
+	Create folder	Skapa mapp
 	Crop	Beskär
 	Crown	Krön
 	Cube length along the path, in cells	Kublängd längs banan, i celler
@@ -1075,6 +1077,7 @@
 	New	Ny
 	New Object	Nytt objekt
 	New clip	Nytt klipp
+	New folder	Ny mapp
 	New object	Nytt objekt
 	New skin	Nytt skinn
 	New slots	Nya platser
@@ -1509,7 +1512,6 @@
 	Save to My models	Spara i Mina modeller
 	Saved a contact sheet of {0} tiles to {1}.	Sparade ett kontaktark med {0} rutor till {1}.
 	Saved export profile {0}.	Sparade exportprofil {0}.
-	Saved in {0}	Sparas i {0}
 	Saved render to {0}.	Sparade renderingen till {0}.
 	Saved {0} voxels in {1} objects to {2}.	Sparade {0} voxlar i {1} objekt till {2}.
 	Saved {0} voxels to {1}.	Sparade voxlar: {0} till {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Namnlös
 	Up	Upp
 	Up from the path.	Upp från banan.
+	Up one folder	En mapp upp
 	Upright	Upprätt
 	Use active palette slot	Använd aktiv palettplats
 	Use color	Använd färg

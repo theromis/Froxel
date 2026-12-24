@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Изберете .glb, .gltf или .obj за импорт.
 	Choose a file name without a path.	Изберете име на файл без път.
 	Choose a file of this kind: {0}.	Изберете файл от този вид: {0}.
+	Choose a folder	Изберете папка
 	Choose a folder of VOX files or a generated library containing library.json	Изберете папка с VOX файлове или генерирана библиотека с library.json
 	Choose a mesh and import it.	Изберете мрежа и я внесете.
 	Choose a model name without a path.	Изберете име на модела без път.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Покритие в долната част на ивицата.
 	Coverage of the faces.	Покритие на стените.
 	Cracks	Пукнатини
+	Create folder	Създаване на папка
 	Crop	Изрязване на кадъра
 	Crown	Корона
 	Cube length along the path, in cells	Дължина на куба по пътя, в клетки
@@ -1075,6 +1077,7 @@
 	New	Нов
 	New Object	Нов обект
 	New clip	Нов клип
+	New folder	Нова папка
 	New object	Нов обект
 	New skin	Нова обвивка
 	New slots	Нови слотове
@@ -1509,7 +1512,6 @@
 	Save to My models	Запиши в Моите модели
 	Saved a contact sheet of {0} tiles to {1}.	Контактният лист е запазен в {1}, плочки: {0}.
 	Saved export profile {0}.	Профилът за експорт {0} е запазен.
-	Saved in {0}	Записва се в {0}
 	Saved render to {0}.	Рендерът е запазен в {0}.
 	Saved {0} voxels in {1} objects to {2}.	Запазени воксели: {0}, обекти: {1}, в {2}.
 	Saved {0} voxels to {1}.	Запазени воксели: {0} в {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Без име
 	Up	Нагоре
 	Up from the path.	Нагоре от пътя.
+	Up one folder	Една папка нагоре
 	Upright	Изправено
 	Use active palette slot	Използвай активния слот на палитрата
 	Use color	Използвай цвета

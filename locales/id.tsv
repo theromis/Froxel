@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Pilih .glb, .gltf, atau .obj untuk diimpor.
 	Choose a file name without a path.	Pilih nama file tanpa jalur.
 	Choose a file of this kind: {0}.	Pilih file jenis ini: {0}.
+	Choose a folder	Pilih folder
 	Choose a folder of VOX files or a generated library containing library.json	Pilih folder file VOX atau pustaka hasil generate yang berisi library.json
 	Choose a mesh and import it.	Pilih mesh lalu impor.
 	Choose a model name without a path.	Pilih nama model tanpa path.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Cakupan di dasar pita.
 	Coverage of the faces.	Cakupan sisi.
 	Cracks	Retakan
+	Create folder	Buat folder
 	Crop	Pangkas
 	Crown	Puncak
 	Cube length along the path, in cells	Panjang kubus sepanjang jalur, dalam sel
@@ -1075,6 +1077,7 @@
 	New	Baru
 	New Object	Objek Baru
 	New clip	Klip baru
+	New folder	Folder baru
 	New object	Objek baru
 	New skin	Kulit baru
 	New slots	Slot baru
@@ -1509,7 +1512,6 @@
 	Save to My models	Simpan ke Model saya
 	Saved a contact sheet of {0} tiles to {1}.	Lembar kontak berisi {0} petak disimpan ke {1}.
 	Saved export profile {0}.	Profil ekspor {0} disimpan.
-	Saved in {0}	Disimpan di {0}
 	Saved render to {0}.	Render disimpan ke {0}.
 	Saved {0} voxels in {1} objects to {2}.	{0} voxel dalam {1} objek disimpan ke {2}.
 	Saved {0} voxels to {1}.	{0} voxel disimpan ke {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Tanpa judul
 	Up	Atas
 	Up from the path.	Ke atas dari jalur.
+	Up one folder	Naik satu folder
 	Upright	Tegak
 	Use active palette slot	Gunakan slot palet aktif
 	Use color	Gunakan warna

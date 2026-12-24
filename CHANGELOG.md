@@ -10,6 +10,12 @@
   kept in the browser's storage, and **File > Download** hands them out.
   `python3 tools/build_web.py --serve 8080` builds the page and opens it on
   this machine ([docs/web.md](docs/web.md)).
+- Phones and tablets: Save As, in the Scene sheet, asks for the name and the
+  folder, with a button for a new folder; the first save of a model asks the
+  same. On Android 11 and newer the folders are `Documents` and `Download` and
+  everything inside them, on Android 7 to 10 and on iOS the app's own folder.
+  The Scene sheet opens the folders too, and the app begins in the one used
+  last.
 
 ### Fixed
 
@@ -17,8 +23,8 @@
   `Documents/Froxel` on Android 11 and newer, and
   `Android/data/com.lonje.froxel/files/Documents` on Android 7 to 10. Before,
   they were in the app's private folder, which no file manager shows. Files
-  saved by an earlier version move there on the first start. The save prompt,
-  the Scene sheet, and the message after a save or an export name the folder
+  saved by an earlier version move there on the first start. The Scene
+  sheet and the message after a save or an export name the folder
   ([issue 9](https://github.com/theromis/Froxel/issues/9)).
 - The status line is translated: its messages after an operation, its
   hints, and its errors from the panels' fields were English in every

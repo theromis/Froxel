@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Виберіть .glb, .gltf або .obj для імпорту.
 	Choose a file name without a path.	Виберіть ім'я файлу без шляху.
 	Choose a file of this kind: {0}.	Виберіть файл такого виду: {0}.
+	Choose a folder	Виберіть папку
 	Choose a folder of VOX files or a generated library containing library.json	Виберіть теку файлів VOX або згенеровану бібліотеку з library.json
 	Choose a mesh and import it.	Виберіть меш та імпортуйте його.
 	Choose a model name without a path.	Виберіть ім'я моделі без шляху.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Покриття біля низу смуги.
 	Coverage of the faces.	Покриття граней.
 	Cracks	Тріщини
+	Create folder	Створити папку
 	Crop	Обрізка
 	Crown	Гребінь
 	Cube length along the path, in cells	Довжина куба вздовж шляху, у комірках
@@ -1075,6 +1077,7 @@
 	New	Новий
 	New Object	Новий об'єкт
 	New clip	Новий кліп
+	New folder	Нова папка
 	New object	Новий об'єкт
 	New skin	Нова обшивка
 	New slots	Нові слоти
@@ -1509,7 +1512,6 @@
 	Save to My models	Зберегти в Мої моделі
 	Saved a contact sheet of {0} tiles to {1}.	Контактний аркуш збережено в {1}, тайлів: {0}.
 	Saved export profile {0}.	Профіль експорту {0} збережено.
-	Saved in {0}	Зберігається в {0}
 	Saved render to {0}.	Рендер збережено в {0}.
 	Saved {0} voxels in {1} objects to {2}.	Збережено вокселів: {0}, об'єктів: {1}, у {2}.
 	Saved {0} voxels to {1}.	Збережено вокселів: {0} у {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Без назви
 	Up	Угору
 	Up from the path.	Угору від шляху.
+	Up one folder	На папку вище
 	Upright	Вертикально
 	Use active palette slot	Використати активний слот палітри
 	Use color	Використати колір

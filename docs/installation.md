@@ -217,11 +217,15 @@ phone; Android asks once to allow installs from the browser or file manager.
 **Your files:** models, renders, and exports are in `Documents/Froxel` in the
 phone's storage on Android 11 and newer. On Android 7 to 10 they are in
 `Android/data/com.lonje.froxel/files/Documents`. Any file manager, or a
-computer over USB, can open the folder. On Android 11 and newer the files stay
-when the app is removed, but Android does not let a new install list them, nor
-files other apps put in the folder. On Android 7 to 10 removing the app
-deletes them. Version 0.8.2 and older kept the files in the app's private
-folder; a newer version moves them on its first start.
+computer over USB, can open the folder. **Save As…** in the Scene sheet (the
+menu button at the top left) saves a model into another folder: any one in
+`Documents` or `Download` on Android 11 and newer, and any one inside the
+app's own on Android 7 to 10. The sheet's file list opens the same folders. On
+Android 11 and newer the files stay when the app is removed, but Android does
+not let a new install list them, nor files other apps put in the folder. On
+Android 7 to 10 removing the app deletes them. Version 0.8.2 and older kept
+the files in the app's private folder; a newer version moves them on its first
+start.
 
 F-Droid, the Amazon Appstore, and the Galaxy Store are planned. F-Droid will
 build the app from source and sign it with its own key, so its install will
@@ -230,6 +234,9 @@ not update one from Google Play or the APK, and the other way round.
 ## iOS
 
 iOS 16 or newer. The App Store release is in review.
+
+Files are in Froxel's folder, which the Files app shows. **Save As…** in the
+Scene sheet saves a model into any folder inside it.
 
 `froxel-<version>-ios-simulator.zip` is the simulator build for developers:
 unzip it and drag `Froxel.app` onto a booted simulator.

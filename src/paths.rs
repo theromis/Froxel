@@ -133,38 +133,87 @@ pub fn documents_dir() -> PathBuf {
     dir
 }
 
+#[cfg(target_os = "android")]
+const ANDROID_SHARED_LABEL: &str = "Documents/Froxel";
 #[cfg(any(target_os = "android", test))]
 const ANDROID_DATA_LABEL: &str = "Android/data/com.lonje.froxel/files/Documents";
 
-/// The folder of [`documents_dir`] as a file manager shows it, for the
-/// window to name; None where the user cannot open it or needs no telling.
-pub fn documents_label() -> Option<&'static str> {
+/// A folder a phone lets the app use by path, and its name in a file manager.
+#[derive(Clone, Debug)]
+pub struct Place {
+    pub dir: PathBuf,
+    pub label: String,
+}
+
+/// Where a phone's Save As and file list may go, with every folder inside:
+/// - Android 11 and newer: `Documents` and `Download` of the shared storage,
+///   the only ones where an app may create files without a permission;
+/// - Android 7 to 10 and iOS: the app's own [`documents_dir`];
+/// - a browser: none, it keeps files in one folder.
+pub fn places() -> Vec<Place> {
+    let place = |dir: PathBuf, label: &str| Place {
+        dir,
+        label: label.to_owned(),
+    };
     #[cfg(target_os = "android")]
     {
-        android_documents().1
+        let (dir, label) = android_documents();
+        match (dir.parent(), *label) {
+            (Some(documents), Some(ANDROID_SHARED_LABEL)) => vec![
+                place(documents.to_path_buf(), "Documents"),
+                place(documents.with_file_name("Download"), "Download"),
+            ],
+            _ => vec![place(dir.clone(), label.unwrap_or("Froxel"))],
+        }
     }
-    // The tests lay the longest one out.
-    #[cfg(all(test, not(target_os = "android")))]
+    // The Files app shows the folder under the app's name.
+    #[cfg(target_os = "ios")]
+    return vec![place(documents_dir(), "Froxel")];
+    #[cfg(any(target_arch = "wasm32", target_os = "visionos"))]
     {
-        Some(ANDROID_DATA_LABEL)
+        let _ = place;
+        Vec::new()
     }
-    #[cfg(not(any(target_os = "android", test)))]
+    // The phone layout tried on a desktop; the tests lay the longest label out.
+    #[cfg(not(any(
+        target_os = "android",
+        target_os = "ios",
+        target_os = "visionos",
+        target_arch = "wasm32"
+    )))]
     {
-        None
+        #[cfg(test)]
+        let label = ANDROID_DATA_LABEL;
+        #[cfg(not(test))]
+        let label = "froxel-mobile";
+        vec![place(crate::fs::temp_dir().join("froxel-mobile"), label)]
     }
 }
 
-/// A written file as the status line names it: its name, then its folder
-/// where [`documents_label`] names one. The name goes first because a narrow
-/// phone cuts the end of the line.
+/// The name of `dir` for a person: the label of the place it is in, then the
+/// folders inside. None outside every place.
+pub fn label_in(places: &[Place], dir: &Path) -> Option<String> {
+    places.iter().find_map(|place| {
+        let rest = dir.strip_prefix(&place.dir).ok()?;
+        let mut label = place.label.clone();
+        for part in rest {
+            label.push('/');
+            label.push_str(&part.to_string_lossy());
+        }
+        Some(label)
+    })
+}
+
+/// A written file as the status line names it: its name, then on a phone its
+/// folder. The name goes first because a narrow phone cuts the end of the
+/// line.
 pub fn shown_name(path: &Path) -> String {
     let name = path
         .file_name()
         .map(|name| name.to_string_lossy().into_owned())
         .unwrap_or_else(|| path.display().to_string());
-    #[cfg(target_os = "android")]
-    if let (dir, Some(label)) = android_documents() {
-        if path.parent() == Some(dir.as_path()) {
+    if cfg!(any(target_os = "ios", target_os = "android")) {
+        if let Some(label) = path.parent().and_then(|dir| label_in(&places(), dir)) {
             return format!("{name} ({label})");
         }
     }
@@ -181,7 +230,7 @@ fn android_documents() -> &'static (PathBuf, Option<&'static str>) {
     CHOSEN.get_or_init(|| {
         let mut folders = Vec::new();
         if let Some(shared) = crate::android_shared_documents() {
-            folders.push((shared.join("Froxel"), Some("Documents/Froxel")));
+            folders.push((shared.join("Froxel"), Some(ANDROID_SHARED_LABEL)));
         }
         if let Some(external) = crate::android_external_dir() {
             folders.push((external.join("Documents"), Some(ANDROID_DATA_LABEL)));

@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Wähle eine .glb, .gltf oder .obj zum Importieren.
 	Choose a file name without a path.	Wähle einen Dateinamen ohne Pfad.
 	Choose a file of this kind: {0}.	Wähle eine Datei dieser Art: {0}.
+	Choose a folder	Ordner wählen
 	Choose a folder of VOX files or a generated library containing library.json	Einen Ordner mit VOX-Dateien oder eine erzeugte Bibliothek mit library.json wählen
 	Choose a mesh and import it.	Ein Mesh wählen und importieren.
 	Choose a model name without a path.	Einen Modellnamen ohne Pfad wählen.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Deckung am unteren Rand des Bands.
 	Coverage of the faces.	Deckung der Flächen.
 	Cracks	Risse
+	Create folder	Ordner erstellen
 	Crop	Zuschneiden
 	Crown	Krone
 	Cube length along the path, in cells	Würfellänge entlang des Pfads, in Zellen
@@ -1075,6 +1077,7 @@
 	New	Neu
 	New Object	Neues Objekt
 	New clip	Neuer Clip
+	New folder	Neuer Ordner
 	New object	Neues Objekt
 	New skin	Neue Haut
 	New slots	Neue Slots
@@ -1509,7 +1512,6 @@
 	Save to My models	In Meine Modelle speichern
 	Saved a contact sheet of {0} tiles to {1}.	Kontaktabzug nach {1} gespeichert, Kacheln: {0}.
 	Saved export profile {0}.	Exportprofil {0} gespeichert.
-	Saved in {0}	Gespeichert in {0}
 	Saved render to {0}.	Render nach {0} gespeichert.
 	Saved {0} voxels in {1} objects to {2}.	Nach {2} gespeichert: Voxel {0}, Objekte {1}.
 	Saved {0} voxels to {1}.	Voxel nach {1} gespeichert: {0}.
@@ -1941,6 +1943,7 @@
 	Untitled	Unbenannt
 	Up	Aufwärts
 	Up from the path.	Nach oben vom Pfad.
+	Up one folder	Eine Ebene höher
 	Upright	Aufrecht
 	Use active palette slot	Aktiven Paletten-Slot verwenden
 	Use color	Farbe verwenden

@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Scegli un file .glb, .gltf o .obj da importare.
 	Choose a file name without a path.	Scegli un nome di file senza percorso.
 	Choose a file of this kind: {0}.	Scegli un file di questo tipo: {0}.
+	Choose a folder	Scegli una cartella
 	Choose a folder of VOX files or a generated library containing library.json	Scegli una cartella di file VOX o una libreria generata contenente library.json
 	Choose a mesh and import it.	Scegli una mesh e importala.
 	Choose a model name without a path.	Scegli un nome di modello senza percorso.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Copertura in fondo alla fascia.
 	Coverage of the faces.	Copertura delle facce.
 	Cracks	Crepe
+	Create folder	Crea cartella
 	Crop	Ritaglio
 	Crown	Cresta
 	Cube length along the path, in cells	Lunghezza dei cubi lungo il percorso, in celle
@@ -1075,6 +1077,7 @@
 	New	Nuovo
 	New Object	Nuovo oggetto
 	New clip	Nuova clip
+	New folder	Nuova cartella
 	New object	Nuovo oggetto
 	New skin	Nuova pelle
 	New slots	Nuovi slot
@@ -1509,7 +1512,6 @@
 	Save to My models	Salva in I miei modelli
 	Saved a contact sheet of {0} tiles to {1}.	Foglio provini salvato in {1}; miniature: {0}.
 	Saved export profile {0}.	Profilo di esportazione {0} salvato.
-	Saved in {0}	Salvato in {0}
 	Saved render to {0}.	Render salvato in {0}.
 	Saved {0} voxels in {1} objects to {2}.	Salvati {0} voxel in {1} oggetti in {2}.
 	Saved {0} voxels to {1}.	Salvati {0} voxel in {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Senza titolo
 	Up	Su
 	Up from the path.	Verso l'alto dal percorso.
+	Up one folder	Cartella superiore
 	Upright	In piedi
 	Use active palette slot	Usa lo slot attivo della palette
 	Use color	Usa colore

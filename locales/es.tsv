@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Elige un archivo .glb, .gltf u .obj para importar.
 	Choose a file name without a path.	Elige un nombre de archivo sin ruta.
 	Choose a file of this kind: {0}.	Elige un archivo de este tipo: {0}.
+	Choose a folder	Elige una carpeta
 	Choose a folder of VOX files or a generated library containing library.json	Elige una carpeta de archivos VOX o una biblioteca generada que contenga library.json
 	Choose a mesh and import it.	Elige una malla e impórtala.
 	Choose a model name without a path.	Elige un nombre de modelo sin ruta.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Cobertura en la base de la banda.
 	Coverage of the faces.	Cobertura de las caras.
 	Cracks	Grietas
+	Create folder	Crear carpeta
 	Crop	Recortar
 	Crown	Corona
 	Cube length along the path, in cells	Longitud del cubo a lo largo de la trayectoria, en celdas
@@ -1075,6 +1077,7 @@
 	New	Nuevo
 	New Object	Nuevo objeto
 	New clip	Nuevo clip
+	New folder	Nueva carpeta
 	New object	Nuevo objeto
 	New skin	Nueva piel
 	New slots	Ranuras nuevas
@@ -1509,7 +1512,6 @@
 	Save to My models	Guardar en Mis modelos
 	Saved a contact sheet of {0} tiles to {1}.	Hoja de contactos guardada en {1}; mosaicos: {0}.
 	Saved export profile {0}.	Perfil de exportación {0} guardado.
-	Saved in {0}	Se guarda en {0}
 	Saved render to {0}.	Render guardado en {0}.
 	Saved {0} voxels in {1} objects to {2}.	{0} vóxeles en {1} objetos guardados en {2}.
 	Saved {0} voxels to {1}.	{0} vóxeles guardados en {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Sin título
 	Up	Arriba
 	Up from the path.	Hacia arriba desde la trayectoria.
+	Up one folder	Subir una carpeta
 	Upright	Erguido
 	Use active palette slot	Usar la ranura de paleta activa
 	Use color	Usar color

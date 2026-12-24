@@ -315,6 +315,7 @@
 	Choose a .glb, .gltf, or .obj to import.	Chọn tệp .glb, .gltf hoặc .obj để nhập.
 	Choose a file name without a path.	Chọn tên tệp không kèm đường dẫn.
 	Choose a file of this kind: {0}.	Hãy chọn tệp loại này: {0}.
+	Choose a folder	Chọn một thư mục
 	Choose a folder of VOX files or a generated library containing library.json	Chọn thư mục tệp VOX hoặc thư viện đã tạo có chứa library.json
 	Choose a mesh and import it.	Chọn một lưới và nhập nó.
 	Choose a model name without a path.	Chọn tên mô hình không kèm đường dẫn.
@@ -422,6 +423,7 @@
 	Coverage at the bottom of the band.	Độ phủ ở đáy dải.
 	Coverage of the faces.	Độ phủ của các mặt.
 	Cracks	Vết nứt
+	Create folder	Tạo thư mục
 	Crop	Cắt khung
 	Crown	Đỉnh
 	Cube length along the path, in cells	Chiều dài khối lập phương dọc đường dẫn, tính bằng ô
@@ -1075,6 +1077,7 @@
 	New	Mới
 	New Object	Đối tượng mới
 	New clip	Clip mới
+	New folder	Thư mục mới
 	New object	Đối tượng mới
 	New skin	Da mới
 	New slots	Ô màu mới
@@ -1509,7 +1512,6 @@
 	Save to My models	Lưu vào Mô hình của tôi
 	Saved a contact sheet of {0} tiles to {1}.	Đã lưu bảng xem trước gồm {0} ô vào {1}.
 	Saved export profile {0}.	Đã lưu hồ sơ xuất {0}.
-	Saved in {0}	Lưu trong {0}
 	Saved render to {0}.	Đã lưu render vào {0}.
 	Saved {0} voxels in {1} objects to {2}.	Đã lưu {0} voxel trong {1} đối tượng vào {2}.
 	Saved {0} voxels to {1}.	Đã lưu {0} voxel vào {1}.
@@ -1941,6 +1943,7 @@
 	Untitled	Chưa đặt tên
 	Up	Lên
 	Up from the path.	Hướng lên từ đường dẫn.
+	Up one folder	Lên một thư mục
 	Upright	Đứng thẳng
 	Use active palette slot	Dùng ô màu đang dùng
 	Use color	Dùng màu
