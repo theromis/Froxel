@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 – 2026-12-24
+
+### Store notes
+
+- Save As asks for the name and the folder, and can make a new folder. The app
+  opens in the folder you used last.
+- Tools and menus: a press on a menu or a list no longer draws on the model
+  under it, and every language in the Language list can be chosen.
+- Messages, hints, and reports are translated into all 23 languages.
+- Glass looks the same on every GPU, and Regenerate runs a script right after
+  you type in it.
 
 ### Added
 

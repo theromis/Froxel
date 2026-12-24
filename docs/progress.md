@@ -7,7 +7,7 @@ when the state below changes.
 
 ## Where things stand
 
-- The browser version ([web.md](web.md)) is new on `main` and in no release.
+- The browser version ([web.md](web.md)) is new in 0.9.0.
   It is tested on this Mac: the native suite, Clippy for
   `wasm32-unknown-unknown`, `tests/build_web.py`, and the built page in Chrome,
   by `tests/web_page.py` with WebGPU and WebGL 2 and by hand. Build it with
@@ -18,8 +18,12 @@ when the state below changes.
   2026-12-24; it must stay, or people lose sight of their files. The `apt` job
   of `linux-repos.yml` publishes it
   ([releasing.md](releasing.md#browser-version)).
-- 0.8.2 (store build 80299) is prepared; only Froxel Space is in review;
-  [release-0.8.2.md](release-0.8.2.md) has its checklist.
+- 0.9.0 (store build 90099) is being released from 2026-12-24;
+  [release-0.9.0.md](release-0.9.0.md) has its checklist and says what each
+  store took.
+- 0.8.2 (store build 80299) went only to Froxel Space, which is in review;
+  [release-0.8.2.md](release-0.8.2.md) has its checklist. Froxel Space goes to
+  the current version when Apple has answered.
 - 0.8.1 (store build 80199) was published on GitHub and to the package
   catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
   checked. The iPhone and iPad version is in App Store review and Google
@@ -79,7 +83,7 @@ when the state below changes.
   three interface fixes came of it); the iPhone was not attached, so it
   stays open. The plan entry lists what is left.
 - Recovery in 0.7.0 keeps one copy, since 0.8.0 one per document.
-- `cargo test --offline --bin froxel` passes 1292 tests (9 ignored).
+- `cargo test --offline --bin froxel` passes 1296 tests (9 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 runs a release build of `9e7b3d5` (2026-12-16); the iPhone
