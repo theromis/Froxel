@@ -81,7 +81,7 @@ pub(crate) fn check_round_trip(path: &std::path::Path) -> Result<(), String> {
         valid_rotations()
     );
     let mut first = Session::new();
-    first.open_vox(path)?;
+    first.read_vox(path, false)?;
     let bytes = first.export_bytes()?;
     // Reopen from a file of the same name, as a save over the file and an
     // open would: an unnamed object takes the file's name.
@@ -91,7 +91,7 @@ pub(crate) fn check_round_trip(path: &std::path::Path) -> Result<(), String> {
         .join(path.file_name().unwrap_or("copy.vox".as_ref()));
     std::fs::write(&copy, &bytes).map_err(|e| e.to_string())?;
     let mut second = Session::new();
-    second.open_vox(&copy)?;
+    second.read_vox(&copy, false)?;
     let mut failures = first.round_trip_differences(&second);
     let again = second.export_bytes()?;
     if bytes != again {
@@ -602,7 +602,7 @@ pub fn run_tool(args: &[String]) -> i32 {
     };
     let mut session = Session::new();
     let done = match &input {
-        Some(input) => session.open_vox(input).inspect(|()| {
+        Some(input) => session.read_vox(input, false).inspect(|()| {
             for warning in &session.load_warnings {
                 eprintln!("warning: {warning}");
             }

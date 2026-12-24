@@ -85,6 +85,13 @@ impl Session {
     }
 
     pub(crate) fn open_vox(&mut self, path: &Path) -> Result<(), String> {
+        self.read_vox(path, true)
+    }
+
+    /// [`Session::open_vox`], or with `own` off a file that a session of its
+    /// own only reads, for an export or a picture. That one does not go to
+    /// Open Recent.
+    pub(crate) fn read_vox(&mut self, path: &Path, own: bool) -> Result<(), String> {
         let bytes = std::fs::read(path)
             .map_err(|e| tr_fmt!("Could not read {0}: {1}", path.display(), e))?;
         let loaded = load_vox(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -133,7 +140,9 @@ impl Session {
             self.status.push(' ');
             self.status.push_str(&note);
         }
-        self.remember_path(path);
+        if own {
+            self.remember_path(path);
+        }
         Ok(())
     }
 

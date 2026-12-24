@@ -271,12 +271,12 @@ pub(super) fn export_model(session: &Session, given: &Value, full: bool) -> Resu
                 return Err(format!("source must be a .vox file ({source})"));
             }
             let mut loaded = Session::new();
-            loaded.open_vox(Path::new(&source))?;
+            loaded.read_vox(Path::new(&source), false)?;
             (loaded, Some(source))
         }
         None => {
             // The open document. Cloning the session would copy the undo stacks,
-            // so the export reads it in place. open_vox above uses its own session.
+            // so the export reads it in place. A file above has its own session.
             return finish_export(session, &path, &options, (lod, fill), None, full, budgeted);
         }
     };

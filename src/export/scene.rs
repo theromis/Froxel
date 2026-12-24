@@ -691,7 +691,7 @@ struct Source {
 
 fn load_source(path: &Path, export_hidden: bool) -> Result<Source, String> {
     let mut session = Session::new();
-    session.open_vox(path)?;
+    session.read_vox(path, false)?;
     if !session.skeleton.bones.is_empty() {
         return Err(format!(
             "{} has bones: a scene bake needs rigid models",

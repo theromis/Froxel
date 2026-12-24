@@ -1077,6 +1077,20 @@ fn unsaved_changes_follow_the_last_save() {
     let _ = std::fs::remove_file(path);
 }
 
+/// A model that an export or a contact sheet only reads was not opened.
+#[test]
+fn open_recent_has_the_opened_files_only() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("mine.vox");
+    let mut session = Session::new();
+    session.write_vox(&path).unwrap();
+    session.recent.clear();
+    session.read_vox(&path, false).unwrap();
+    assert!(session.recent.is_empty());
+    session.open_vox(&path).unwrap();
+    assert_eq!(session.recent, [path]);
+}
+
 #[test]
 fn the_status_line_shows_the_last_of_many_load_warnings() {
     let mut session = Session::new();

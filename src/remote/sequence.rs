@@ -388,7 +388,7 @@ fn render_frames(
             Some(path) => {
                 if loaded.as_ref().is_none_or(|(open, _)| open != path) {
                     let mut file = Session::new();
-                    file.open_vox(Path::new(path))
+                    file.read_vox(Path::new(path), false)
                         .map_err(|err| fail(format!("input {path}: {err}")))?;
                     orders.remove(&input);
                     loaded = Some((path.clone(), file));

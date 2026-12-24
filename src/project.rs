@@ -329,7 +329,7 @@ impl Project {
     fn build_one(&self, output: &Output) -> Result<(), String> {
         let source = self.root().join(&output.source);
         let mut session = Session::new();
-        session.open_vox(&source)?;
+        session.read_vox(&source, false)?;
         let args = self.resolved(output);
         let path = Path::new(args["path"].as_str().unwrap_or_default());
         crate::state::create_parent(path)?;

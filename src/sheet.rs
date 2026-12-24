@@ -441,7 +441,7 @@ pub fn contact_sheet(
         let (image, mut info) = match &source.path {
             Some(path) => {
                 let mut other = Session::new();
-                other.open_vox(path)?;
+                other.read_vox(path, false)?;
                 render(&mut other, source)
             }
             None => session.scratch_run(|session| render(session, source)),

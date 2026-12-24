@@ -19,6 +19,9 @@
   Windows and Linux. Only the Edit menu did.
 - Render mode: glass is computed the same way on every GPU. The shader took a
   power of a negative number, which graphics drivers may answer differently.
+- Open Recent lists the models that were opened. **Export Models…**, a contact
+  sheet of files, renders of files, a project's build, a scene bake, and
+  `froxel run` put theirs there too.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.

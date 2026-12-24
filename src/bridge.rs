@@ -383,7 +383,7 @@ fn serve(args: &ServeArgs) -> Result<(), String> {
 
 fn open_input(args: &ServeArgs) -> Result<Session, String> {
     let mut session = Session::new();
-    session.open_vox(&args.input)?;
+    session.read_vox(&args.input, false)?;
     session.export.color_atlas = args.color_atlas;
     session.export.ao_strength = args.ao_strength;
     session.export.ao_radius = args.ao_radius;
