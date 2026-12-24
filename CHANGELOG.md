@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- On a phone or tablet, a language in the upper part of the Language list
+  (English among them) can be chosen again: a tap on it closed the menu
+  without picking it, so the interface stayed in the language chosen before.
+
 ## 0.8.2 – 2026-12-22
 
 ### Fixed

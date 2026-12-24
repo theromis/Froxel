@@ -264,9 +264,21 @@ fn dismiss_on_press(ctx: &egui::Context, mobile: &mut MobileUi) {
             None
         }
     });
-    if pos.is_some_and(|at| mobile.viewport.contains(at)) {
+    let Some(at) = pos else {
+        return;
+    };
+    if dismisses(mobile.viewport, at, ctx.layer_id_at(at)) {
         mobile.sheet = Sheet::None;
     }
+}
+
+/// Whether a press at `at` closes the open sheet: it lands on the viewport
+/// itself, not on a popup drawn over it. A sheet's drop-down list (the
+/// Language choice) opens above the sheet, over the viewport; a press on
+/// one of its items closed the sheet before the list saw the click, so the
+/// choice was lost.
+fn dismisses(viewport: egui::Rect, at: egui::Pos2, layer: Option<egui::LayerId>) -> bool {
+    viewport.contains(at) && layer.is_none_or(|layer| layer.order == egui::Order::Background)
 }
 
 /// Keep a full-screen page (the library, the Sprite Studio, the recovery
@@ -1230,6 +1242,22 @@ mod tests {
         session.render_mode = RenderMode::Edit;
         frame(&mut session, &mut mobile);
         assert_eq!(mobile.sheet, Sheet::None);
+    }
+
+    #[test]
+    fn a_popup_over_the_viewport_keeps_the_sheet() {
+        let viewport = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 500.0));
+        let at = egui::pos2(100.0, 300.0);
+        let background = egui::LayerId::background();
+        let popup = egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("language"));
+        assert!(dismisses(viewport, at, Some(background)));
+        assert!(dismisses(viewport, at, None));
+        assert!(!dismisses(viewport, at, Some(popup)));
+        assert!(!dismisses(
+            viewport,
+            egui::pos2(100.0, 600.0),
+            Some(background)
+        ));
     }
 
     #[test]
