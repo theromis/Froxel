@@ -10,6 +10,9 @@
   the Model Library's messages, a phone's file prompts, and two file dialog
   titles are translated too. MCP `ui_inspect` still reports the status in
   English.
+- A press on a menu, a list, or a window that lies over the model no longer
+  draws on the model under it, and a press beside an open menu only closes
+  the menu.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.

@@ -125,7 +125,14 @@ pub fn show(
     );
     let pointer = ctx.input(|i| i.pointer.clone());
     let pointed = pointer.hover_pos().or(pointer.interact_pos());
-    let blocked = pointed.is_some_and(|p| block.iter().any(|area| area.contains(p)));
+    // What is drawn over the view (a menu, a prompt) takes the presses on it,
+    // and a press beside an open menu only closes the menu.
+    let covered = egui::Popup::is_any_open(ctx)
+        || pointed.is_some_and(|p| {
+            ctx.layer_id_at(p)
+                .is_some_and(|layer| layer.order != egui::Order::Background)
+        });
+    let blocked = covered || pointed.is_some_and(|p| block.iter().any(|area| area.contains(p)));
     let on_hud = blocked
         || (hud
             && pointer.hover_pos().is_some_and(|p| {

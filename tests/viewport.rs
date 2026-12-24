@@ -95,3 +95,76 @@ fn an_unbounded_or_empty_rect_has_no_pixel_size() {
     assert_eq!(pixel_size(at(0.0, 300.0), 2.0), None);
     assert_eq!(pixel_size(at(f32::NAN, 300.0), 2.0), None);
 }
+
+/// Frames of the viewport alone, with `over` drawn after it.
+fn view_frame(
+    ctx: &egui::Context,
+    session: &mut Session,
+    cache: &mut ViewCache,
+    events: Vec<egui::Event>,
+    over: impl Fn(&egui::Context),
+) {
+    let input = egui::RawInput {
+        screen_rect: Some(egui::Rect::from_min_size(
+            egui::Pos2::ZERO,
+            egui::vec2(800.0, 600.0),
+        )),
+        events,
+        ..Default::default()
+    };
+    ctx.run_ui(input, |ui| {
+        let ctx = &ui.ctx().clone();
+        show(ctx, ui, None, session, cache, true, &[]);
+        over(ctx);
+    })
+    .textures_delta
+    .clear();
+}
+
+/// The voxels a click in the middle of the view adds, with `over` over it.
+fn added_by_a_click(ctx: &egui::Context, over: impl Fn(&egui::Context)) -> usize {
+    let mut session = Session::new();
+    let mut cache = ViewCache::new();
+    let before = session.voxel_count();
+    let at = egui::pos2(400.0, 300.0);
+    let button = |pressed| egui::Event::PointerButton {
+        pos: at,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    for events in [
+        vec![],
+        vec![egui::Event::PointerMoved(at)],
+        vec![button(true)],
+        vec![button(false)],
+        vec![],
+    ] {
+        view_frame(ctx, &mut session, &mut cache, events, &over);
+    }
+    session.voxel_count() - before
+}
+
+#[test]
+fn a_press_on_a_menu_over_the_view_does_not_edit_the_model() {
+    let menu = |at: egui::Pos2| {
+        move |ctx: &egui::Context| {
+            egui::Area::new(egui::Id::unique("menu"))
+                .order(egui::Order::Foreground)
+                .fixed_pos(at)
+                .show(ctx, |ui| ui.allocate_space(egui::vec2(100.0, 100.0)));
+        }
+    };
+    let ctx = egui::Context::default();
+    assert!(added_by_a_click(&ctx, |_| {}) > 0, "the click adds voxels");
+    let ctx = egui::Context::default();
+    assert!(added_by_a_click(&ctx, menu(egui::pos2(10.0, 200.0))) > 0);
+    let ctx = egui::Context::default();
+    assert_eq!(added_by_a_click(&ctx, menu(egui::pos2(350.0, 250.0))), 0);
+    // An open menu elsewhere is closed by the press.
+    let ctx = egui::Context::default();
+    let open = |ctx: &egui::Context| {
+        egui::Popup::open_id(ctx, egui::Id::unique("list"));
+    };
+    assert_eq!(added_by_a_click(&ctx, open), 0);
+}
