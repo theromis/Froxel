@@ -100,7 +100,7 @@ struct Uniforms {
     misc1: [u32; 4],
     /// aperture, focus, sky intensity, horizon softness
     cam: [f32; 4],
-    /// sun disc cosine, unused, ema floor, seed bits
+    /// sun disc cosine, unused, ema floor, unused
     tone: [f32; 4],
     /// The background's top and bottom rows, 0..1 sRGB (flag 64).
     back_top: [f32; 4],
@@ -109,7 +109,7 @@ struct Uniforms {
     adapt: [f32; 4],
     /// Firefly clamp: direct, indirect, unused, unused.
     clamp: [f32; 4],
-    /// The trace pass's first row (its band), unused x3.
+    /// The trace pass's first row (its band), the seed, unused x2.
     band: [u32; 4],
 }
 
@@ -880,7 +880,7 @@ impl Tracer {
         display: bool,
     ) {
         let mut uniforms = uniforms_for(session, self, batch);
-        uniforms.band = [rows[0], 0, 0, 0];
+        uniforms.band[0] = rows[0];
         queue.write_buffer(&self.uniforms, 0, bytemuck::bytes_of(&uniforms));
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("path-trace"),
@@ -1026,7 +1026,7 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
             (session.sun_disc.max(0.1).to_radians() * 0.5).cos(),
             0.0,
             session.ema_floor.clamp(0.0, 1.0),
-            f32::from_bits(tracer.seed),
+            0.0,
         ],
         back_top,
         back_bottom,
@@ -1042,7 +1042,7 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
             0.0,
             0.0,
         ],
-        band: [0; 4],
+        band: [0, tracer.seed, 0, 0],
     }
 }
 

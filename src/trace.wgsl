@@ -76,10 +76,11 @@ struct Sample {
 @group(0) @binding(5) var<storage, read_write> pixels: array<Pixel>;
 @group(0) @binding(6) var display_tex: texture_storage_2d<rgba16float, write>;
 // Strand boxes (src/trace/boxes.rs): u.dims.w BVH nodes of two vec4 (min and
-// first, max and count, the integers as bits), then from vec4 u.origin.w the
-// boxes, four vec4 each (three rows mapping the world into the unit cube,
-// then the slot as bits).
-@group(0) @binding(7) var<storage, read> strands: array<vec4<f32>>;
+// first, max and count), then from vec4 u.origin.w the boxes, four vec4 each
+// (three rows mapping the world into the unit cube, then the slot). The
+// floats are read from their bits, not the integers: a small integer is a
+// denormal float, which a GPU may take for zero.
+@group(0) @binding(7) var<storage, read> strands: array<vec4<u32>>;
 // stats: the pixels adaptive sampling stopped, and the sum of the counts
 // they stopped at as a 64-bit number (low word, then carries).
 struct AdaptBuffer {
@@ -109,7 +110,7 @@ fn hash(x_in: u32) -> u32 {
 
 fn sampler(x: u32, y: u32, sample: u32) -> Rng {
     var rng: Rng;
-    rng.seed = hash(x + hash(y + hash(bitcast<u32>(u.tone.w))));
+    rng.seed = hash(x + hash(y + hash(u.band.y)));
     rng.index = sample;
     rng.dim = 0u;
     return rng;
@@ -349,9 +350,11 @@ fn strand_hit(origin: vec3<f32>, dir: vec3<f32>, limit: f32) -> Hit {
         let index = stack[top];
         let a = strands[index * 2u];
         let b = strands[index * 2u + 1u];
-        if (!node_hit(origin, inv, a.xyz, b.xyz, nearest)) { continue; }
-        let first = bitcast<u32>(a.w);
-        let count = bitcast<u32>(b.w);
+        let low = bitcast<vec3<f32>>(a.xyz);
+        let high = bitcast<vec3<f32>>(b.xyz);
+        if (!node_hit(origin, inv, low, high, nearest)) { continue; }
+        let first = a.w;
+        let count = b.w;
         if (count == 0u) {
             if (top + 2u > 64u) { continue; }
             stack[top] = first;
@@ -369,7 +372,7 @@ fn strand_hit(origin: vec3<f32>, dir: vec3<f32>, limit: f32) -> Hit {
             var far_sign = 1.0;
             var missed = false;
             for (var axis = 0; axis < 3; axis++) {
-                let row = strands[at + u32(axis)];
+                let row = bitcast<vec4<f32>>(strands[at + u32(axis)]);
                 let o = dot(row.xyz, origin) + row.w;
                 let d = dot(row.xyz, dir);
                 if (abs(d) < 1e-12) {
@@ -409,8 +412,9 @@ fn strand_hit(origin: vec3<f32>, dir: vec3<f32>, limit: f32) -> Hit {
             if (t >= BOX_MIN_T && t < nearest) {
                 nearest = t;
                 best.found = true;
-                best.slot = bitcast<u32>(strands[at + 3u].x);
-                best.normal = safe_norm(strands[at + u32(axis)].xyz * sign);
+                best.slot = strands[at + 3u].x;
+                let row = bitcast<vec3<f32>>(strands[at + u32(axis)].xyz);
+                best.normal = safe_norm(row * sign);
                 best.point = vec3<f32>(t, 0.0, 0.0);
             }
         }
@@ -476,7 +480,9 @@ fn transmittance(origin: vec3<f32>, dir: vec3<f32>, max_dist: f32) -> vec3<f32> 
 }
 
 fn schlick(cos_t: f32, ior: f32) -> f32 {
-    let r0 = pow((1.0 - ior) / (1.0 + ior), 2.0);
+    // Not pow: its base may not be negative.
+    let q = (1.0 - ior) / (1.0 + ior);
+    let r0 = q * q;
     return r0 + (1.0 - r0) * pow(1.0 - clamp(cos_t, 0.0, 1.0), 5.0);
 }
 

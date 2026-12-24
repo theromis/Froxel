@@ -17,6 +17,8 @@
   keyboard to a button, which then took the next keys.
 - Ctrl+C, Ctrl+X, and Ctrl+V copy, cut, and paste the selected voxels on
   Windows and Linux. Only the Edit menu did.
+- Render mode: glass is computed the same way on every GPU. The shader took a
+  power of a negative number, which graphics drivers may answer differently.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.
