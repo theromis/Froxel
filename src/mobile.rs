@@ -914,6 +914,9 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         let saved = vox_files(&documents());
         if !saved.is_empty() {
             caption(ui, tr!("Your files"));
+            if let Some(folder) = crate::paths::documents_label() {
+                caption(ui, folder);
+            }
             for path in saved {
                 if files::file_row(ui, session, &path, &mut mobile.deleting) {
                     files::request(session, mobile, NextDocument::Open(path));

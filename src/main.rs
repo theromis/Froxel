@@ -113,11 +113,12 @@ use mcp::ShotRegion;
 use state::{Session, UiAction};
 use viewport::ViewCache;
 
-/// Appends a line to `Documents/froxel.log` on a phone, which has no console.
+/// Appends a line to the log file (`paths::log_file`) on a phone, which has
+/// no console.
 #[cfg(any(target_os = "ios", target_os = "android"))]
 pub(crate) fn append_log(line: &str) {
     use std::io::Write;
-    let path = paths::documents_dir().join("froxel.log");
+    let path = paths::log_file();
     if let Ok(mut file) = crate::fs::OpenOptions::new()
         .create(true)
         .append(true)
@@ -127,8 +128,8 @@ pub(crate) fn append_log(line: &str) {
     }
 }
 
-/// Sends eframe's and wgpu's log records to `Documents/froxel.log` on a
-/// phone, where the app has no console.
+/// Sends eframe's and wgpu's log records to the log file on a phone, where
+/// the app has no console.
 #[cfg(any(target_os = "ios", target_os = "android"))]
 struct FileLog;
 
@@ -161,6 +162,49 @@ pub(crate) fn android_data_dir() -> Option<std::path::PathBuf> {
     ANDROID_APP.lock().ok()?.as_ref()?.internal_data_path()
 }
 
+/// The app's folder in the shared storage, `Android/data/com.lonje.froxel/files`.
+#[cfg(target_os = "android")]
+pub(crate) fn android_external_dir() -> Option<std::path::PathBuf> {
+    ANDROID_APP.lock().ok()?.as_ref()?.external_data_path()
+}
+
+/// The shared storage's `Documents`, from Android 11 (API 30) on: there an app
+/// may create files in it by path, with no permission.
+#[cfg(target_os = "android")]
+pub(crate) fn android_shared_documents() -> Option<std::path::PathBuf> {
+    use jni::objects::{JString, JValue};
+    use jni::{jni_sig, jni_str, JavaVM};
+
+    if android_activity::AndroidApp::sdk_version() < 30 {
+        return None;
+    }
+    let app = ANDROID_APP.lock().ok()?.clone()?;
+    let vm = unsafe { JavaVM::from_raw(app.vm_as_ptr().cast()) };
+    let path = vm.attach_current_thread(|env| -> jni::errors::Result<String> {
+        let kind = env.new_string("Documents")?;
+        let dir = env
+            .call_static_method(
+                jni_str!("android/os/Environment"),
+                jni_str!("getExternalStoragePublicDirectory"),
+                jni_sig!((java.lang.String) -> java.io.File),
+                &[JValue::Object(&kind)],
+            )?
+            .l()?;
+        let path = env
+            .call_method(
+                &dir,
+                jni_str!("getAbsolutePath"),
+                jni_sig!(() -> java.lang.String),
+                &[],
+            )?
+            .l()?;
+        env.cast_local::<JString>(path)?.try_to_string(env)
+    });
+    path.map(Into::into)
+        .map_err(|err| append_log(&format!("shared Documents: {err}")))
+        .ok()
+}
+
 #[cfg(target_os = "android")]
 #[unsafe(no_mangle)]
 fn android_main(app: winit::platform::android::activity::AndroidApp) {
@@ -170,6 +214,9 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
     // The render strip asks whether Open Image Denoise is there on every
     // frame; loading it then would stop the window for seconds.
     denoise::preload();
+    // The first use picks the folder and moves an older version's files into
+    // it, off this thread: there may be many.
+    std::thread::spawn(paths::documents_dir);
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| main(app))) {
         Ok(Ok(())) => {}
         Ok(Err(err)) => log::error!("Froxel could not start: {err}"),

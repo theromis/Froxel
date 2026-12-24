@@ -1509,6 +1509,7 @@
 	Save to My models	Tallenna Omiin malleihin
 	Saved a contact sheet of {0} tiles to {1}.	Kontaktiarkki tallennettu, ruutuja {0}, kohteeseen {1}.
 	Saved export profile {0}.	Vientiprofiili {0} tallennettu.
+	Saved in {0}	Tallennetaan kansioon {0}
 	Saved render to {0}.	Renderöinti tallennettu kohteeseen {0}.
 	Saved {0} voxels in {1} objects to {2}.	Tallennettu vokseleita: {0}, objekteja {1}, kohteeseen {2}.
 	Saved {0} voxels to {1}.	Tallennettu vokseleita: {0}, kohteeseen {1}.

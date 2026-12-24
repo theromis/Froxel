@@ -214,6 +214,15 @@ Google Play installs the library for the phone's ABI; the APK carries both.
 **APK:** download `froxel-<version>-android-arm64.apk` and open it on the
 phone; Android asks once to allow installs from the browser or file manager.
 
+**Your files:** models, renders, and exports are in `Documents/Froxel` in the
+phone's storage on Android 11 and newer. On Android 7 to 10 they are in
+`Android/data/com.lonje.froxel/files/Documents`. Any file manager, or a
+computer over USB, can open the folder. On Android 11 and newer the files stay
+when the app is removed, but Android does not let a new install list them, nor
+files other apps put in the folder. On Android 7 to 10 removing the app
+deletes them. Version 0.8.2 and older kept the files in the app's private
+folder; a newer version moves them on its first start.
+
 F-Droid, the Amazon Appstore, and the Galaxy Store are planned. F-Droid will
 build the app from source and sign it with its own key, so its install will
 not update one from Google Play or the APK, and the other way round.

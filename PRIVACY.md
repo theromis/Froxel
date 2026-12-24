@@ -5,10 +5,12 @@ no ads, and no analytics or crash-reporting services.
 
 ## Phones and tablets
 
-The iOS and Android apps make no network connections. Your models, renders,
-and the app's log stay in the app's own documents folder on the device. They
-leave it only when you share or copy a file yourself, for example through the
-Files app on iOS.
+The iOS and Android apps make no network connections. Your models and
+renders stay on the device, in the app's own documents folder on iOS and in
+`Documents/Froxel` (Android 11 and newer) or the app's folder under
+`Android/data` on Android. The app's log stays in the app's own folder. They
+leave the device only when you share or copy a file yourself. Other apps you
+gave access to all files can read `Documents/Froxel`.
 
 ## Children
 

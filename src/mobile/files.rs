@@ -110,6 +110,9 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
             FilePrompt::Name(name, _, error) => {
                 ui.label(tr!("Save a new model"));
                 let field = ui.text_edit_singleline(name);
+                if let Some(folder) = crate::paths::documents_label() {
+                    ui.label(trf!("Saved in {0}", folder));
+                }
                 if !error.is_empty() {
                     ui.label(crate::i18n::tr_status(error));
                 }

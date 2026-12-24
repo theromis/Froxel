@@ -1509,6 +1509,7 @@
 	Save to My models	Modellerim'e kaydet
 	Saved a contact sheet of {0} tiles to {1}.	{0} karolu önizleme sayfası kaydedildi, hedef {1}.
 	Saved export profile {0}.	{0} dışa aktarma profili kaydedildi.
+	Saved in {0}	Kayıt yeri: {0}
 	Saved render to {0}.	Render kaydedildi: {0}.
 	Saved {0} voxels in {1} objects to {2}.	{1} nesnede {0} voksel kaydedildi, hedef {2}.
 	Saved {0} voxels to {1}.	{0} voksel kaydedildi, hedef {1}.

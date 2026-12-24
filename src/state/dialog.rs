@@ -1,7 +1,7 @@
 //! File and message dialogs.
 //!
 //! The desktop uses native dialogs through `rfd`. Phones and tablets have
-//! none: a save goes to the app's Documents folder under the suggested name,
+//! none: a save goes to `paths::documents_dir` under the suggested name,
 //! open is the app's own file screen, and an unsaved document is saved
 //! rather than asked about. A browser picks files to open, but answers after
 //! the frame has ended, and downloads what is written (`web/files.rs`).

@@ -1509,6 +1509,7 @@
 	Save to My models	Αποθήκευση στα Μοντέλα μου
 	Saved a contact sheet of {0} tiles to {1}.	Αποθηκεύτηκε φύλλο επαφής στο {1}· πλακίδια: {0}.
 	Saved export profile {0}.	Αποθηκεύτηκε το προφίλ εξαγωγής {0}.
+	Saved in {0}	Αποθήκευση στο {0}
 	Saved render to {0}.	Η απόδοση αποθηκεύτηκε στο {0}.
 	Saved {0} voxels in {1} objects to {2}.	Αποθηκεύτηκαν voxel: {0}, σε αντικείμενα: {1}, στο {2}.
 	Saved {0} voxels to {1}.	Αποθηκεύτηκαν voxel: {0}, στο {1}.

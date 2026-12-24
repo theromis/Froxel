@@ -13,6 +13,13 @@
 
 ### Fixed
 
+- Android: saved models, renders, and exports go to a folder you can open:
+  `Documents/Froxel` on Android 11 and newer, and
+  `Android/data/com.lonje.froxel/files/Documents` on Android 7 to 10. Before,
+  they were in the app's private folder, which no file manager shows. Files
+  saved by an earlier version move there on the first start. The save prompt,
+  the Scene sheet, and the message after a save or an export name the folder
+  ([issue 9](https://github.com/theromis/Froxel/issues/9)).
 - The status line is translated: its messages after an operation, its
   hints, and its errors from the panels' fields were English in every
   language (on a phone or tablet even the idle hint). Sprite Studio's and

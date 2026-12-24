@@ -1509,6 +1509,7 @@
 	Save to My models	Запиши в Моите модели
 	Saved a contact sheet of {0} tiles to {1}.	Контактният лист е запазен в {1}, плочки: {0}.
 	Saved export profile {0}.	Профилът за експорт {0} е запазен.
+	Saved in {0}	Записва се в {0}
 	Saved render to {0}.	Рендерът е запазен в {0}.
 	Saved {0} voxels in {1} objects to {2}.	Запазени воксели: {0}, обекти: {1}, в {2}.
 	Saved {0} voxels to {1}.	Запазени воксели: {0} в {1}.

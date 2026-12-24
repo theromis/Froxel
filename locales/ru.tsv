@@ -1509,6 +1509,7 @@
 	Save to My models	Сохранить в Мои модели
 	Saved a contact sheet of {0} tiles to {1}.	Контактный лист сохранён в {1}, тайлов: {0}.
 	Saved export profile {0}.	Профиль экспорта {0} сохранён.
+	Saved in {0}	Сохраняется в {0}
 	Saved render to {0}.	Рендер сохранён в {0}.
 	Saved {0} voxels in {1} objects to {2}.	Сохранено вокселей: {0}, объектов: {1}, в {2}.
 	Saved {0} voxels to {1}.	Сохранено вокселей: {0} в {1}.

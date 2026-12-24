@@ -959,10 +959,7 @@ impl Session {
         self.name_hint = None;
         self.mark_clean();
         self.saves += 1;
-        let file = path
-            .file_name()
-            .map(|s| s.to_string_lossy().into_owned())
-            .unwrap_or_else(|| path.display().to_string());
+        let file = crate::paths::shown_name(path);
         self.status = if saved > 1 {
             tr_fmt!(
                 "Saved {0} voxels in {1} objects to {2}.",
@@ -995,10 +992,7 @@ impl Session {
         }
         match crate::export::export_glb(self, &path) {
             Ok((quads, level)) => {
-                let file = path
-                    .file_name()
-                    .map(|s| s.to_string_lossy().into_owned())
-                    .unwrap_or_else(|| path.display().to_string());
+                let file = crate::paths::shown_name(&path);
                 self.status = match level {
                     None => tr_fmt!("Exported {0} quads to {1}.", quads, file),
                     Some(level) => tr_fmt!("Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).", quads, file, self.export_lod, level["silhouette"]["top"], level["silhouette"]["front"], level["silhouette"]["side"]),
@@ -1015,10 +1009,7 @@ impl Session {
         params["path"] = path.to_string_lossy().into_owned().into();
         self.status = match crate::remote::apply(self, "mesh.export", &params) {
             Ok(reply) => {
-                let file = path
-                    .file_name()
-                    .map(|s| s.to_string_lossy().into_owned())
-                    .unwrap_or_else(|| path.display().to_string());
+                let file = crate::paths::shown_name(path);
                 let verdict = crate::export::profile::summary(&reply["budget"])
                     .unwrap_or_else(|| tr_fmt!("within budget"));
                 tr_fmt!(
@@ -1167,10 +1158,7 @@ impl Session {
     pub(crate) fn note_saved_render(&mut self, path: &Path, written: Result<(), String>) {
         match written {
             Ok(()) => {
-                let file = path
-                    .file_name()
-                    .map(|s| s.to_string_lossy().into_owned())
-                    .unwrap_or_else(|| path.display().to_string());
+                let file = crate::paths::shown_name(path);
                 self.status = tr_fmt!("Saved render to {0}.", file);
             }
             Err(err) => self.status = err,

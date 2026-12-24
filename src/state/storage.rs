@@ -40,8 +40,39 @@ pub(crate) fn snapshot(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let mut temp = NamedTempFile::new_in(path.parent().unwrap_or(Path::new(".")))?;
     temp.write_all(bytes)?;
     temp.as_file().sync_all()?;
-    temp.persist_noclobber(path)?;
+    match temp.persist_noclobber(path) {
+        Ok(_) => Ok(()),
+        Err(e) if e.error.kind() == io::ErrorKind::AlreadyExists => Err(e.error),
+        Err(e) => claim(e.file, path),
+    }
+}
+
+/// Publish `temp` as a new file where the file system has neither a rename
+/// that refuses to replace nor hard links (Android's shared storage, FAT):
+/// create `path` empty, which fails if it is taken, and rename over it.
+fn claim(temp: NamedTempFile, path: &Path) -> io::Result<()> {
+    fs::File::create_new(path)?;
+    if let Err(e) = temp.persist(path) {
+        let _ = fs::remove_file(path);
+        return Err(e.error);
+    }
     Ok(())
+}
+
+#[test]
+fn a_claimed_name_is_never_replaced() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("file.vox");
+    let staged = |bytes: &[u8]| {
+        let mut temp = NamedTempFile::new_in(dir.path()).unwrap();
+        temp.write_all(bytes).unwrap();
+        temp
+    };
+    claim(staged(b"first"), &path).unwrap();
+    let taken = claim(staged(b"second"), &path).unwrap_err();
+    assert_eq!(taken.kind(), io::ErrorKind::AlreadyExists);
+    assert_eq!(fs::read(&path).unwrap(), b"first");
+    assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
 }
 
 #[test]

@@ -5,7 +5,8 @@
 //! One place, so every file that needs a folder gets one the platform lets
 //! the app write. On iOS the app may write only inside its container's
 //! `Documents`, `Library`, and `tmp`; Android gives an app no `HOME` and a
-//! read-only working directory, only its own data folder.
+//! read-only working directory, only its own data folder and the shared
+//! storage's `Documents`.
 
 use std::path::{Path, PathBuf};
 
@@ -80,29 +81,6 @@ pub fn support_file(var: &str, name: &str) -> Option<PathBuf> {
     Some(support_dir()?.join(name))
 }
 
-/// Where a phone or tablet keeps the user's files: `Documents` in the app's
-/// container on iOS and visionOS, `Documents` in the app's data folder on
-/// Android. A browser's page has one too. The desktop picks paths in native
-/// dialogs instead.
-#[cfg(any(
-    target_os = "ios",
-    target_os = "android",
-    target_os = "visionos",
-    target_arch = "wasm32"
-))]
-pub fn documents_dir() -> PathBuf {
-    #[cfg(any(target_os = "ios", target_os = "visionos"))]
-    let base = home();
-    #[cfg(target_os = "android")]
-    let base = crate::android_data_dir();
-    #[cfg(not(target_arch = "wasm32"))]
-    let dir = base.unwrap_or_else(crate::fs::temp_dir).join("Documents");
-    #[cfg(target_arch = "wasm32")]
-    let dir = PathBuf::from("/Documents");
-    let _ = crate::fs::create_dir_all(&dir);
-    dir
-}
-
 /// The file `name` that one in `dir` names, by a path from there. A browser
 /// gives the picked files without their folders, so there it may also lie in
 /// `dir` itself.
@@ -121,4 +99,213 @@ pub fn shown(path: &Path) -> String {
         Some(name) if cfg!(target_arch = "wasm32") => name.to_string_lossy().into_owned(),
         _ => path.display().to_string(),
     }
+}
+
+/// Where a phone or tablet keeps the user's files. The desktop picks paths in
+/// native dialogs instead.
+/// - iOS and visionOS: `Documents` in the app's container, which the Files
+///   app shows;
+/// - Android 11 and newer: `Documents/Froxel` in the shared storage, where an
+///   app may keep files of its own without a permission;
+/// - Android 7 to 10: `Android/data/com.lonje.froxel/files/Documents`, which
+///   file managers there can open;
+/// - Android with neither: the app's internal data folder, which only the app
+///   can read;
+/// - a browser: `/Documents` of the files the page keeps.
+#[cfg(any(target_os = "ios", target_os = "visionos"))]
+pub fn documents_dir() -> PathBuf {
+    let dir = home().unwrap_or_else(crate::fs::temp_dir).join("Documents");
+    let _ = crate::fs::create_dir_all(&dir);
+    dir
+}
+
+#[cfg(target_os = "android")]
+pub fn documents_dir() -> PathBuf {
+    let dir = android_documents().0.clone();
+    let _ = crate::fs::create_dir_all(&dir);
+    dir
+}
+
+#[cfg(target_arch = "wasm32")]
+pub fn documents_dir() -> PathBuf {
+    let dir = PathBuf::from("/Documents");
+    let _ = crate::fs::create_dir_all(&dir);
+    dir
+}
+
+#[cfg(any(target_os = "android", test))]
+const ANDROID_DATA_LABEL: &str = "Android/data/com.lonje.froxel/files/Documents";
+
+/// The folder of [`documents_dir`] as a file manager shows it, for the
+/// window to name; None where the user cannot open it or needs no telling.
+pub fn documents_label() -> Option<&'static str> {
+    #[cfg(target_os = "android")]
+    {
+        android_documents().1
+    }
+    // The tests lay the longest one out.
+    #[cfg(all(test, not(target_os = "android")))]
+    {
+        Some(ANDROID_DATA_LABEL)
+    }
+    #[cfg(not(any(target_os = "android", test)))]
+    {
+        None
+    }
+}
+
+/// A written file as the status line names it: its name, then its folder
+/// where [`documents_label`] names one. The name goes first because a narrow
+/// phone cuts the end of the line.
+pub fn shown_name(path: &Path) -> String {
+    let name = path
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| path.display().to_string());
+    #[cfg(target_os = "android")]
+    if let (dir, Some(label)) = android_documents() {
+        if path.parent() == Some(dir.as_path()) {
+            return format!("{name} ({label})");
+        }
+    }
+    name
+}
+
+/// The folder and its label, chosen once per process. Files an earlier
+/// version, or a launch without the shared storage, left in the other
+/// folders move into it.
+#[cfg(target_os = "android")]
+fn android_documents() -> &'static (PathBuf, Option<&'static str>) {
+    static CHOSEN: std::sync::OnceLock<(PathBuf, Option<&'static str>)> =
+        std::sync::OnceLock::new();
+    CHOSEN.get_or_init(|| {
+        let mut folders = Vec::new();
+        if let Some(shared) = crate::android_shared_documents() {
+            folders.push((shared.join("Froxel"), Some("Documents/Froxel")));
+        }
+        if let Some(external) = crate::android_external_dir() {
+            folders.push((external.join("Documents"), Some(ANDROID_DATA_LABEL)));
+        }
+        folders.push((internal_documents(), None));
+        let at = folders
+            .iter()
+            .position(|(dir, _)| writable(dir))
+            .unwrap_or(folders.len() - 1);
+        let chosen = folders.swap_remove(at);
+        for (old, _) in &folders {
+            for problem in move_files(old, &chosen.0) {
+                crate::append_log(&problem);
+            }
+        }
+        chosen
+    })
+}
+
+#[cfg(target_os = "android")]
+fn internal_documents() -> PathBuf {
+    crate::android_data_dir()
+        .unwrap_or_else(crate::fs::temp_dir)
+        .join("Documents")
+}
+
+/// The app's log: beside the user's files on iOS, and in the internal data
+/// folder on Android.
+#[cfg(any(target_os = "ios", target_os = "android"))]
+pub fn log_file() -> PathBuf {
+    #[cfg(target_os = "ios")]
+    let dir = documents_dir();
+    #[cfg(target_os = "android")]
+    let dir = internal_documents();
+    let _ = crate::fs::create_dir_all(&dir);
+    dir.join(LOG_NAME)
+}
+
+#[cfg(any(target_os = "ios", target_os = "android", test))]
+const LOG_NAME: &str = "froxel.log";
+
+#[cfg(target_os = "android")]
+fn writable(dir: &Path) -> bool {
+    crate::fs::create_dir_all(dir).is_ok() && crate::fs::NamedTempFile::new_in(dir).is_ok()
+}
+
+/// Moves the files of `from` into `to`, keeping every file already there: a
+/// taken name gets a number. An original goes only once its copy is written.
+/// Returns what could not be moved, which stays where it was.
+#[cfg(any(target_os = "android", test))]
+fn move_files(from: &Path, to: &Path) -> Vec<String> {
+    let mut problems = Vec::new();
+    for entry in crate::fs::read_dir(from).into_iter().flatten().flatten() {
+        let name = entry.file_name();
+        let hidden = name.to_string_lossy().starts_with('.');
+        if hidden || name == LOG_NAME || !entry.file_type().is_ok_and(|kind| kind.is_file()) {
+            continue;
+        }
+        let path = entry.path();
+        let moved = crate::fs::read(&path)
+            .and_then(|bytes| copy_beside(&bytes, to, &path))
+            .and_then(|()| crate::fs::remove_file(&path));
+        if let Err(err) = moved {
+            problems.push(format!("Could not move {}: {err}", path.display()));
+        }
+    }
+    problems
+}
+
+/// Writes `bytes` into `to` under the name of `source`, numbered when another
+/// file has it. The same bytes under the name are an earlier, interrupted move.
+#[cfg(any(target_os = "android", test))]
+fn copy_beside(bytes: &[u8], to: &Path, source: &Path) -> std::io::Result<()> {
+    let stem = source.file_stem().unwrap_or_default().to_string_lossy();
+    let extension = source
+        .extension()
+        .map(|ext| format!(".{}", ext.to_string_lossy()))
+        .unwrap_or_default();
+    let mut target = to.join(source.file_name().unwrap_or_default());
+    for number in 2..1000 {
+        match crate::state::storage::snapshot(&target, bytes) {
+            Err(err) if err.kind() == std::io::ErrorKind::AlreadyExists => {
+                if crate::fs::read(&target).is_ok_and(|there| there == bytes) {
+                    return Ok(());
+                }
+                target = to.join(format!("{stem} {number}{extension}"));
+            }
+            done => return done,
+        }
+    }
+    Err(std::io::ErrorKind::AlreadyExists.into())
+}
+
+#[cfg(test)]
+#[test]
+fn moved_files_replace_nothing_and_lose_nothing() {
+    use crate::fs;
+    let (from, to) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+    let (old, new) = (from.path(), to.path());
+    for (name, bytes) in [
+        ("Tree.vox", "old tree"),
+        ("Same.vox", "same"),
+        ("Tree.glb", "mesh"),
+        (LOG_NAME, "log"),
+    ] {
+        fs::write(old.join(name), bytes).unwrap();
+    }
+    fs::write(new.join("Tree.vox"), "new tree").unwrap();
+    fs::write(new.join("Same.vox"), "same").unwrap();
+    assert!(move_files(old, new).is_empty());
+    for (name, bytes) in [
+        ("Tree.vox", "new tree"),
+        ("Tree 2.vox", "old tree"),
+        ("Same.vox", "same"),
+        ("Tree.glb", "mesh"),
+    ] {
+        assert_eq!(fs::read_to_string(new.join(name)).unwrap(), bytes);
+    }
+    assert_eq!(fs::read_dir(new).unwrap().count(), 4);
+    // The log stays, and a second launch moves nothing.
+    assert_eq!(fs::read_dir(old).unwrap().count(), 1);
+    assert!(move_files(old, new).is_empty());
+    // A folder that cannot take the files leaves them where they were.
+    fs::write(old.join("Kept.vox"), "kept").unwrap();
+    assert_eq!(move_files(old, &new.join("missing")).len(), 1);
+    assert_eq!(fs::read_to_string(old.join("Kept.vox")).unwrap(), "kept");
 }
