@@ -1019,11 +1019,21 @@ The `web` job of `release.yml` runs `tools/build_web.py` and puts
 changes what is in it. After a change of wasm-bindgen in `Cargo.lock`, add
 the new version's digests to `tools/build_web.py`.
 
-It is not on a site yet. The address has to be settled first and then kept,
-since a browser ties the files people save to it
-([web.md](web.md#put-it-on-a-site)). `https://theromis.github.io/Froxel/` is
-the apt repository, which each publish replaces as a whole: a page there has
-to be put into the same site by the `apt` job of `linux-repos.yml`.
+The public page is <https://theromis.github.io/Froxel/app/>. It is a folder in the
+GitHub Pages site of the apt repository, which each publish replaces as a
+whole, so the `apt` job of `linux-repos.yml` puts it there: the release's
+`web.zip`, or the page that a run of `web.yml` on `main` built. The job stops
+when it has neither, and the site stays as it was. To publish the page of
+`main` without a release, take the number of a finished run of `web.yml`:
+
+```sh
+gh run list --workflow web.yml --branch main --status success --limit 1
+gh workflow run linux-repos.yml -f channels=apt -f web-run=<number>
+```
+
+It puts the latest release's packages into the apt repository again and
+starts no other channel. The address must not change, since a browser ties
+the files people save to it ([web.md](web.md#put-it-on-a-site)).
 
 ## Linux channels
 

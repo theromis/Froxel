@@ -4,12 +4,12 @@
 
 ### Added
 
-- Froxel runs in a web browser, on the device and without a server: the
-  editor, scripts, the model library, Sprite Studio, mesh import, glTF
-  export, and Render mode, on the GPU where the browser has WebGPU. Files are
-  kept in the browser's storage, and **File > Download** hands them out.
-  `python3 tools/build_web.py --serve 8080` builds the page and opens it on
-  this machine ([docs/web.md](docs/web.md)).
+- Froxel runs in a web browser, at <https://theromis.github.io/Froxel/app/>,
+  on the device and without a server: the editor, scripts, the model library,
+  Sprite Studio, mesh import, glTF export, and Render mode, on the GPU where
+  the browser has WebGPU. Files are kept in the browser's storage, and
+  **File > Download** hands them out. `python3 tools/build_web.py --serve 8080`
+  builds the page and opens it on this machine ([docs/web.md](docs/web.md)).
 - Phones and tablets: Save As, in the Scene sheet, asks for the name and the
   folder, with a button for a new folder; the first save of a model asks the
   same. On Android 11 and newer the folders are `Documents` and `Download` and

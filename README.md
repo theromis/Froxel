@@ -126,9 +126,10 @@ left instead of the strip.
 
 ## In a browser
 
-The same editor compiles to WebAssembly and runs in a page, with the files
-kept in the browser's storage. Build it and open it on this machine, with
-Python 3.12 or newer (the `python3` that comes with macOS is older):
+Open <https://theromis.github.io/Froxel/app/>. It is the same editor, compiled to
+WebAssembly, and it keeps the files in the browser's storage. To build the
+page and open it on this machine, use Python 3.12 or newer (the `python3`
+that comes with macOS is older):
 
 ```sh
 rustup target add wasm32-unknown-unknown

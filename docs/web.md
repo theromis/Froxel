@@ -4,6 +4,8 @@ The browser version is the same editor, compiled to WebAssembly. It runs on
 the device: the page loads its own files and nothing else, and no model
 leaves the browser (see [PRIVACY.md](../PRIVACY.md)).
 
+Open it at <https://theromis.github.io/Froxel/app/>.
+
 - [What works](#what-works)
 - [Files](#files)
 - [Keys](#keys)
@@ -124,6 +126,10 @@ another `froxel.wasm` over it. If Cargo comes from Homebrew, put
 the script does that itself.
 
 ## Put it on a site
+
+The public page is <https://theromis.github.io/Froxel/app/>, in the same GitHub Pages site as
+the apt repository. [releasing.md](releasing.md#browser-version) says how it
+gets there. That address stays: the files people saved belong to it.
 
 Any web server can hand out the folder. It needs no special headers, only
 HTTPS: without it a page gets no WebGPU and cannot tell which tabs are open.

@@ -1,7 +1,8 @@
 # Publishes a GitHub Release's Linux files to the Linux channels: the apt
-# repository on GitHub Pages, COPR (Fedora, RHEL, EPEL), the openSUSE Build
-# Service, the AUR (froxel-bin), the Snap Store, Flathub (a pull request to
-# flathub/com.lonje.Froxel), and the Homebrew tap (macOS cask, Linux formula).
+# repository on GitHub Pages (with the browser version in app/), COPR (Fedora,
+# RHEL, EPEL), the openSUSE Build Service, the AUR (froxel-bin), the Snap Store,
+# Flathub (a pull request to flathub/com.lonje.Froxel), and the Homebrew tap
+# (macOS cask, Linux formula).
 # The recipes that go in by hand (Gentoo GURU, Void, FreeBSD ports) are an
 # artifact, `recipes-<version>`.
 # It runs when a release is published, or by hand for a tag. A channel whose
@@ -21,6 +22,10 @@ on:
         default: ""
       channels:
         description: "Only these, space-separated: apt copr obs homebrew recipes freebsd aur snap flathub (empty: all)"
+        type: string
+        default: ""
+      web-run:
+        description: "apt: the run of web.yml on main whose page goes to app/ (empty: the release's web.zip)"
         type: string
         default: ""
       freebsd-commit:
@@ -110,12 +115,14 @@ jobs:
           if-no-files-found: error
 
   apt:
-    name: apt repository (GitHub Pages)
+    name: apt repository and browser version (GitHub Pages)
     needs: assets
     if: needs.assets.outputs.apt == 'true' && needs.assets.outputs.prerelease != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
+      contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -139,6 +146,35 @@ jobs:
           owner=${GITHUB_REPOSITORY%%/*}
           base="https://${owner,,}.github.io/${GITHUB_REPOSITORY#*/}"
           packaging/linux/apt/build-repo.sh dist site "$base"
+      # A publish replaces the whole site, and people's files belong to the
+      # page's address: without the page this stops, and the old site stays.
+      - name: Add the browser version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.assets.outputs.tag }}
+          VERSION: ${{ needs.assets.outputs.version }}
+          WEB_RUN: ${{ inputs.web-run }}
+        run: |
+          set -euo pipefail
+          if [ -n "$WEB_RUN" ]; then
+            [[ $WEB_RUN =~ ^[0-9]+$ ]] || { echo "::error::web-run is the number of a run"; exit 1; }
+            # Not a pull request's: anyone can open one.
+            run=$(gh api "repos/$GH_REPO/actions/runs/$WEB_RUN" --jq '[.path, .head_branch, .event, .conclusion] | join(" ")')
+            case $run in
+              ".github/workflows/web.yml main push success" | ".github/workflows/web.yml main workflow_dispatch success") ;;
+              *) echo "::error::run $WEB_RUN is not a good run of web.yml on main: $run"; exit 1 ;;
+            esac
+            gh run download "$WEB_RUN" -n froxel-web -D site/app
+          else
+            gh release download "$TAG" -p "froxel-$VERSION-web.zip" -D web ||
+              { echo "::error::$TAG has no web.zip; name a run of web.yml in web-run"; exit 1; }
+            (cd web && sha256sum --check --ignore-missing ../dist/SHA256SUMS.txt)
+            unzip -q "web/froxel-$VERSION-web.zip" -d site/app
+          fi
+          ls -l site/app
+          test -s site/app/index.html
+          test -s "$(echo site/app/froxel-*_bg.wasm)"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site

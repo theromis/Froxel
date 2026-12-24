@@ -37,6 +37,10 @@ private window deletes them, and a browser may delete them itself (Safari
 after seven days of browsing without using the site), so download the files
 you want to keep. There are no cookies and no trackers.
 
+The page at <https://theromis.github.io/Froxel/app/> is hosted by GitHub Pages. As with
+any web server, GitHub sees the address of a computer that loads it, and says
+that it logs IP addresses for security (its privacy statement applies).
+
 ## Contact
 
 Questions about this policy:

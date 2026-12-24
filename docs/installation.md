@@ -243,9 +243,10 @@ unzip it and drag `Froxel.app` onto a booted simulator.
 
 ## Browser
 
-The browser version has no public address yet. Build it with Python 3.12 or
-newer (the `python3` that comes with macOS is older) and open it on your own
-machine, or put the folder on a site of yours ([web.md](web.md)):
+Open <https://theromis.github.io/Froxel/app/>; there is nothing to install. You can also
+build the page with Python 3.12 or newer (the `python3` that comes with macOS
+is older) and open it on your own machine, or put the folder on a site of
+yours ([web.md](web.md)):
 
 ```sh
 rustup target add wasm32-unknown-unknown

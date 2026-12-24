@@ -14,9 +14,10 @@ when the state below changes.
   `lockf -k "$HOME/.cache/one-build.lock" python3 tools/build_web.py`. Not
   tried yet: Firefox, Safari, a real touch screen, a trackpad, and Save Render
   with Bloom.
-  Its public address is not chosen; it cannot change afterwards without
-  people losing sight of their files
-  ([web.md](web.md#put-it-on-a-site)).
+  Its address is <https://theromis.github.io/Froxel/app/>, chosen on
+  2026-12-24; it must stay, or people lose sight of their files. The `apt` job
+  of `linux-repos.yml` publishes it
+  ([releasing.md](releasing.md#browser-version)).
 - 0.8.2 (store build 80299) is prepared; only Froxel Space is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist.
 - 0.8.1 (store build 80199) was published on GitHub and to the package
