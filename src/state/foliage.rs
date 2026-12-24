@@ -60,11 +60,12 @@ impl Default for FoliagePanel {
 
 impl FoliagePanel {
     pub(crate) fn args(&self, active: u8) -> Result<Value, String> {
-        let mut palettes = parse_slots(&self.palettes).map_err(|err| format!("Palettes: {err}"))?;
+        let mut palettes =
+            parse_slots(&self.palettes).map_err(|err| tr_fmt!("Palettes: {0}", err))?;
         if palettes.is_empty() {
             palettes.push(active.max(1));
         }
-        let protect = parse_slots(&self.protect).map_err(|err| format!("Protect: {err}"))?;
+        let protect = parse_slots(&self.protect).map_err(|err| tr_fmt!("Protect: {0}", err))?;
         let mut args = json!({
             "palettes": palettes,
             "size": [self.size[0], self.size[1].max(self.size[0])],
@@ -79,15 +80,18 @@ impl FoliagePanel {
             "seed": self.seed.max(0),
         });
         if self.source == 0 {
-            let shapes = rows(&self.ellipsoids, "Ellipsoids", 4..=6)?;
+            let shapes = rows(&self.ellipsoids, tr_mark!("Ellipsoids"), 4..=6)?;
             if shapes.is_empty() {
-                return Err("Ellipsoids: give at least one, x y z radius or x y z rx ry rz".into());
+                return Err(tr_mark!(
+                    "Ellipsoids: give at least one, x y z radius or x y z rx ry rz"
+                )
+                .into());
             }
             args["ellipsoids"] = json!(shapes);
         } else {
-            let from = parse_slots(&self.from).map_err(|err| format!("From: {err}"))?;
+            let from = parse_slots(&self.from).map_err(|err| tr_fmt!("From: {0}", err))?;
             if from.is_empty() {
-                return Err("From: name the slots of the crown to re-cluster".into());
+                return Err(tr_mark!("From: name the slots of the crown to re-cluster").into());
             }
             args["from"] = json!(from);
         }
@@ -126,9 +130,12 @@ impl Session {
             }
         }
         self.status = match crate::remote::apply(self, "voxel.foliage", &args) {
-            Ok(reply) => format!(
-                "Foliage: {} clumps, {} cells added, {} recoloured, {} removed.",
-                reply["clumps"], reply["added"], reply["recoloured"], reply["removed"]
+            Ok(reply) => tr_fmt!(
+                "Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.",
+                reply["clumps"],
+                reply["added"],
+                reply["recoloured"],
+                reply["removed"]
             ),
             Err(err) => err,
         };
@@ -138,7 +145,8 @@ impl Session {
     /// Add the selection's box as the next crown ellipsoid.
     pub fn foliage_ellipsoid_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to add the ellipsoid that fills their box.".into();
+            self.status =
+                tr_mark!("Select cells to add the ellipsoid that fills their box.").into();
             return;
         };
         let mid = |a: i32, b: i32| f64::from(a + b) / 2.0;

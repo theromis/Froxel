@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (overgeslagen: {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Dekking hield {0} van {1} geraakte cellen, {2} voor dunne delen.
+	 Neck cut: {0} cells.	 Halssnede, cellen: {0}.
+	 Split {0} cells into {1}.	 {0} cellen afgesplitst naar {1}.
+	 The mesh has {0} open edges.	 Open randen in de mesh: {0}.
+	 The runner-up turn scores within 0.01: check it.	 De op één na beste draaiing blijft minder dan 0.01 achter: controleer het resultaat.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 De tegels gebruiken de palettextuur: de kleuratlas heeft één mesh nodig.
+	 The tileset is {0}.	 De tegelset is {0}.
+	 This file carries a script.	 Dit bestand bevat een script.
+	 {0} cells are not joined to the apex and were left alone.	 {0} cellen hangen niet aan de top en zijn ongemoeid gelaten.
+	 {0} cells changed.	 Gewijzigde cellen: {0}.
+	 {0} cells in {1} parts are thinner than {2} cells.	 {0} cellen in {1} delen zijn dunner dan {2} cellen.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 {0} cellen in {1} delen zijn dunner dan {2} cellen{3}.
+	 {0} new slots.	 Nieuwe slots: {0}.
+	 {0} over budget.	 Boven budget: {0}.
+	 {0} picture cells ran off the surface.	 Beeldcellen buiten het oppervlak: {0}.
+	 {0} rays met too steep a surface.	 Stralen op een te steil oppervlak: {0}.
+	 {0} samples found no surface within reach.	 Samples zonder oppervlak binnen bereik: {0}.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(vorm volgt uit de grenzen)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, alle controles ok
 	, from the script	, uit het script
+	, {0} more on the mirrored side	, {0} meer aan de gespiegelde kant
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 alleen deuken, 0 deuken en bulten, 1 alleen bulten.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 houdt de basisstraal tot de punt; 1 versmalt hem tot één cel.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 verdeelt de stukken gelijkmatig over de box; 1 stapelt ze in het midden.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Opblazen en indrukken duwen tot sterkte × straal / 2 cellen per tik; grijpen verplaatst bij 1 de hele sleep.
+	1 object selected.	1 object geselecteerd.
 	2x2 supersampling; off keeps hard pixel edges	2x2-supersampling; uit houdt harde pixelranden
 	4-side	4 zijden
 	8-side	8 zijden
+	; the largest, {0} cells, spans {1} to {2}	; het grootste (cellen: {0}) loopt van {1} tot {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Een .glb, .gltf of .obj (met de .mtl en texturen). Elke primitief van de standaard glTF-scène wordt met zijn knooptransformaties gelezen.
+	A cell to fill is already solid.	Een te vullen cel is al vol.
+	A cell to remove is gone.	Een te verwijderen cel is er niet meer.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Een cel x y z van het deel waarop Verwijderen, Verplaatsen en Splitsen werken, in lokale cellen; hij springt naar de dichtstbijzijnde volle cel.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Een kleur onder dit aandeel van de aanzichtpixels (ogen, pupillen, neusgaten) houdt zijn cellen, en geen cel krijgt hem tenzij een aanzicht hem daar schildert.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Een kolom die onder de kroon eindigt, snijdt de muur erboven weg, zodat de kroon ongelijk wordt. Uit: kolommen voegen alleen cellen toe.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Een curve door de punten in plaats van rechte segmenten
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Een grijze dieptekaart van dezelfde uitsnede, wit dichtbij en zwart ver (de dieptepass van een beeldgenerator, of Depth Anything V2 met grijswaarde-uitvoer). Cellen vóór het oppervlak worden weggesneden, zodat een ronde vorm rond wordt. Zonder aanzichtbeeld wordt het silhouet van de kaart gebruikt.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Een masker-PNG: alleen de conceptpixels onder de inkt blijven (transparant of de randkleur is leeg, dus wit op zwart werkt); Omkeren laat ze juist vallen (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Een modifierstapel bevat hoogstens {0} modifiers, niet {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Een nieuw object op de positie van het actieve object, of een bestaand. De cellen houden in beide gevallen hun wereldposities.
+	A parent needs a unique name: {0}	Een ouder heeft een unieke naam nodig: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Een pixel stopt zodra de ruis eronder zit; lager is schoner
+	A pocket has no walls.	Een holte heeft geen wanden.
 	A point on the break plane, in local cells.	Een punt op het breukvlak, in lokale cellen.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Het camerapresets-JSON-bestand van een project: de game daarin is de camera van Spelaanzicht en Vergelijken › Spel, vóór de camera_presets.json van de gebruiker en de ingebouwde (MCP preview, compare_silhouette en set_view presets)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Het lichtpresets-JSON-bestand van een project, aangeboden in Voorbeeldlicht naast de lighting_presets.json van de gebruiker en de ingebouwde (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Aan favorieten toevoegen
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Zichtbare cellen naast deze scène toevoegen als statische objecten. Rig, scripts en strengen blijven in de bibliotheek.
 	Add, remove, or paint	Toevoegen, verwijderen of schilderen
+	Added a modifier stack. Its source is a copy of the cells now.	Modifierstapel toegevoegd. De bron is nu een kopie van de cellen.
 	Added {0} to My models.	{0} toegevoegd aan Mijn modellen.
 	After	Na
 	Algae	Algen
@@ -141,6 +169,8 @@
 	Bake scene…	Scène bakken…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Het script eenmaal per parameterset uit een varianten-JSON-bestand bakken en per set een .vox en een .glb met deze opties schrijven, dan het manifest van de map bijwerken: deze sets vervangen hun items op naam en de andere blijven (MCP export_variants)
 	Bake with the Light section's sun direction.	Bakken met de zonrichting van de sectie Licht.
+	Baked the modifiers into the voxels.	Modifiers in de voxels gebakken.
+	Baked {0} instances to {1}: {2} triangles.	Instanties naar {1} gebakken: {0}, driehoeken: {2}.
 	Balanced	Gebalanceerd
 	Band	Band
 	Band length along the tube in cells	Bandlengte langs de buis in cellen
@@ -150,6 +180,7 @@
 	Bare	Kaal
 	Bark	Schors
 	Bark slot	Schorsslot
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Schors: platen {0}, gesneden cellen {1}, met vuil {2}, scheuren {3}
 	Before	Voor
 	Bend	Buigen
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Buigen krult de cellen naar een richting; Versmallen schaalt ze dwars op de as; Verdraaien draait ze erom; Verplaatsing duwt het oppervlak met ruis in en uit, voor bulten en knoesten; Schalen vergroot een deel (kop, oog, vin) rond een punt met zachte afname, zodat de kenmerken van een klein wezen de nodige cellen krijgen.
@@ -163,8 +194,10 @@
 	Blend	Mengen
 	Blend shapes	Vormen mengen
 	Blend the shapes again mirrored across x about the object's centre.	De vormen nogmaals gespiegeld over x rond het objectmidden mengen.
+	Blended {0} shapes into {1} cells ({2} changed).	Vormen gemengd: {0}, cellen: {1} ({2} gewijzigd).
 	Blocks	Blokken
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Blokken kwantiseert de vorm opnieuw in kubussen van Grootte cellen, zodat elke trede Grootte hoog is (de blokkige conceptkubuslook). Verspringen verschuift de randen van eencellige treden op het bovenvlak tandvormig, zodat ze niet in lange gelijke contouren lopen.
+	Blocks:	Blokken:
 	Bloom	Bloom
 	Bloom chance	Bloeikans
 	Bloom slots beside the strands; empty grows none.	Bloeislots naast de strengen; leeg laat niets groeien.
@@ -194,6 +227,7 @@
 	Bricks	Stenen
 	Bricks: {0}	Stenen: {0}
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	De clips van een andere .vox op deze rig zetten op botnaam, verplaatsingen geschaald naar zijn grootte
+	Broke off {0} cells; {1} splinters.	Afgebroken cellen: {0}; splinters: {1}.
 	Broken	Gebroken
 	Browse models and add the current document	Modellen bladeren en het huidige document toevoegen
 	Brush	Penseel
@@ -209,6 +243,9 @@
 	Build {0} stale	Verouderde bouwen: {0}
 	Building the sheet…	Blad wordt gemaakt…
 	Building {0}…	{0} wordt gebouwd…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Terrein gebouwd: grondcellen {0}, watercellen {1}, piek {2}.
+	Built {0} outputs.	Gebouwde uitvoer: {0}.
+	Built {0} outputs; {1} failed: {2}: {3}	Gebouwde uitvoer: {0}; mislukt: {1}: {2}: {3}
 	Bump size in cells	Bultgrootte in cellen
 	Bump size in cells.	Bultgrootte in cellen.
 	Bytes	Bytes
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Elk gebied van de dieptekaart apart tegen de silhouetten kalibreren.
 	Camera	Camera
 	Camera presets	Camerapresets
+	Camera presets: {0}.	Camerapresets: {0}.
 	Camera presets…	Camerapresets…
 	Cancel	Annuleren
 	Cancelled: the last finished sheet is shown.	Geannuleerd: het laatst voltooide blad wordt getoond.
@@ -229,7 +267,9 @@
 	Carve	Uitsnijden
 	Carve from views	Uitsnijden uit aanzichten
 	Carve from views row	Rij Uitsnijden uit aanzichten
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Uitsnijden uit aanzichten: Pixel-art heeft Grootte nodig, zoals 0 20 0 voor 20 cellen lang.
 	Carve's views	Aanzichten van Uitsnijden
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Uitgesneden cellen: {0}, box {1}, grenzen {2} tot {3}.
 	Catalog	Catalogus
 	Cavity	Holtes
 	Cell	Cel
@@ -271,6 +311,8 @@
 	Children: {0}	Kinderen: {0}
 	Chip	Schilferen
 	Chip size	Schilfergrootte
+	Choose a .glb, .gltf, or .obj to import.	Kies een .glb, .gltf of .obj om te importeren.
+	Choose a file name without a path.	Kies een bestandsnaam zonder pad.
 	Choose a folder of VOX files or a generated library containing library.json	Een map met VOX-bestanden kiezen of een gegenereerde bibliotheek met library.json
 	Choose a mesh and import it.	Een mesh kiezen en importeren.
 	Choose a model name without a path.	Een modelnaam kiezen zonder pad.
@@ -291,6 +333,7 @@
 	Clear	Wissen
 	Clear object	Object wissen
 	Clear pose	Pose wissen
+	Cleared {0} cells of {1}.	Geleegde cellen van {1}: {0}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klik of sleep om de afspeelkop te verplaatsen; de markeringen zijn de sleutels van de clip: klik er een aan om hem te kiezen, sleep hem om hem te verplaatsen
 	Click points on a surface; click a strand to edit it.	Klik punten op een oppervlak; klik een streng om hem te bewerken.
 	Clips	Clips
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Spoelstraal als aandeel van de box
 	Collision	Botsing
 	Collision from voxels	Botsing uit voxels
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Botsing: boxen {0}, {1}% van het volle deel bedekt, gevulde lege cellen {2}.
 	Color	Kleur
+	Color {0}.	Kleur {0}.
 	Color. Long-press, then tap a voxel to pick its color	Kleur. Lang drukken en dan op een voxel tikken om de kleur op te nemen
 	Colors	Kleuren
 	Colour	Kleur
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolommen: verticale kolommen van willekeurige breedte met lintvoegen. Steenlagen: halfsteensverband. Scheuren: een onregelmatig scheurnetwerk.
 	Compare	Vergelijken
 	Compare silhouette	Silhouet vergelijken
+	Compare: choose a concept image.	Vergelijken: kies een conceptbeeld.
 	Components	Componenten
+	Components: select cells first.	Componenten: selecteer eerst cellen.
+	Components: set a seed cell of the part first (Seed at selection).	Componenten: stel eerst een startcel van het deel in (Seed bij selectie).
 	Concept	Concept
 	Cone	Kegel
 	Confirm delete	Verwijderen bevestigen
@@ -336,6 +384,8 @@
 	Connectivity	Connectiviteit
 	Connector	Connector
 	Constant	Constant
+	Copied palette {0}.	Palet {0} gekopieerd.
+	Copied {0} voxels.	Gekopieerde voxels: {0}.
 	Copies in all, the input first	Kopieën in totaal, de invoer eerst
 	Copies that share these voxels: editing one changes them all.	Kopieën die deze voxels delen: wie er één bewerkt, verandert ze allemaal.
 	Copy	Kopiëren
@@ -347,8 +397,11 @@
 	Corner rounding.	Hoekafronding.
 	Corners	Hoeken
 	Corners (26)	Hoeken (26)
+	Could not create {0}: {1}	Kon {0} niet maken: {1}
+	Could not read {0}: {1}	Kon {0} niet lezen: {1}
 	Could not remember folder: {0}	Map kon niet worden onthouden: {0}
 	Could not save favorites: {0}	Favorieten konden niet worden opgeslagen: {0}
+	Could not start the modifiers: {0}	Kon de modifiers niet starten: {0}
 	Could not write {0}: {1}	{0} kon niet worden geschreven: {1}
 	Count	Aantal
 	Count parts	Delen tellen
@@ -389,11 +442,18 @@
 	Cut recesses on object	Uitsparingen snijden op object
 	Cut recesses on selection	Uitsparingen snijden op selectie
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	De buis bij het eerste en laatste punt recht afsnijden in plaats van af te ronden, voor buizen, schijven, velgen en wielen
+	Cut {0} joint cells, {1} with dirt.	Gesneden voegcellen: {0}, met vuil: {1}.
+	Cut {0} voxels.	Geknipte voxels: {0}.
 	Cylinder	Cilinder
 	Dab radius in cells.	Tikstraal in cellen.
 	Dark	Donker
+	Darkened {0} cells, lightened {1}; {2} new shades.	Verdonkerde cellen: {0}, opgelichte: {1}; nieuwe tinten: {2}.
 	De-terrace	Ontterrassen
 	Decal	Decal
+	Decal: choose an image.	Decal: kies een beeld.
+	Decal: select cells first.	Decal: selecteer eerst cellen.
+	Decal: {0} `{1}` is not a number	Decal: {0} `{1}` is geen getal
+	Decal: {0} is x y z	Decal: {0} is x y z
 	Decide next launch	Bij volgende start beslissen
 	Deepest pit in cells.	Diepste put in cellen.
 	Deepest point of a recess, in cells in from the outer surface.	Diepste punt van een uitsparing, in cellen vanaf het buitenoppervlak.
@@ -403,6 +463,7 @@
 	Deform	Vervormen
 	Deform object	Object vervormen
 	Deform selection	Selectie vervormen
+	Deformed {0} cells into {1}: {2} added, {3} removed.	{0} cellen vervormd tot {1}: {2} toegevoegd, {3} verwijderd.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Graden die Rechtop de verticale as van de mesh mag verplaatsen. De dunste as van een vis ligt plat, dus een grotere kanteling legt hem op zijn zij; daarboven blijft de verticale as van het bestand.
 	Degrees about X, then Y, then Z, after the up axis.	Graden om X, dan Y, dan Z, na de verticale as.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Graden die het asset om de verticale as is gedraaid waar het in een level staat, als Godot rotation_degrees.y. Spelaanzicht, Vergelijken › Spel en de zon van een spellicht gebruiken het, zodat het asset eruitziet als in het level (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ellipsoïde
 	Ellipsoid at selection	Ellipsoïde bij selectie
 	Ellipsoids	Ellipsoïden
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Ellipsoïden: geef er minstens één, x y z straal of x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ellipsoïden: de vorm van de kroon, een breed midden en een paar lobben. Uit slots: de cellen van een al geboetseerde kroon, opnieuw geclusterd; wat geen pluk houdt, wordt verwijderd.
 	Emission	Emissie
 	Emissive	Emissief
 	Empty	Leeg
+	Empty document.	Leeg document.
 	End	Einde
 	Ends	Uiteinden
 	Erase	Gummen
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	De cellen van de streek wissen in plaats van de actieve slot te schilderen: een naad, Diepte cellen diep gesneden.
+	Erase: x y width height per line	Gummen: x y breedte hoogte per regel
+	Erased {0} of the {1} cells along {2} cells of path.	{0} van de {1} cellen gegumd langs een pad van {2} cellen.
 	Euclidean	Euclidisch
 	Even	Gelijkmatig
 	Every cube rounded, grooves between them	Elke kubus afgerond, groeven ertussen
@@ -497,13 +562,25 @@
 	Export mesh…	Mesh exporteren…
 	Export models…	Modellen exporteren…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportopties en een budget voor een soort spel: desktop, mobile, web of een opgeslagen profielbestand
+	Export profile {0}.	Exportprofiel {0}.
 	Export sprite animation	Sprite-animatie exporteren
 	Export sprite sheet	Spritesheet exporteren
 	Export the models to	Modellen exporteren naar
 	Export the variants to	Varianten exporteren naar
+	Export tileset — a glb with a node per tile and a .tileset.json	Tegelset exporteren — een glb met een knoop per tegel en een .tileset.json
 	Export tileset…	Tegelset exporteren…
 	Export variants…	Varianten exporteren…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varianten exporteren… schrijft een nieuw manifest met alleen de geëxporteerde sets in plaats van samen te voegen met dat in de map (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Varianten geëxporteerd naar {0}: {1}.
+	Exported {0} frames of {1} to {2}.	{0} frames van {1} geëxporteerd naar {2}.
+	Exported {0} frames to {1} and {2}.	Frames geëxporteerd naar {1} en {2}: {0}.
+	Exported {0} frames to {1}.	Frames geëxporteerd naar {1}: {0}.
+	Exported {0} models to {1}.{2}	Modellen geëxporteerd naar {1}: {0}.{2}
+	Exported {0} models; {1} failed: {2}	Geëxporteerde modellen: {0}; mislukt: {1}: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Quads geëxporteerd naar {1}: {0}, detail 1/{2} (silhouet boven {3}, voor {4}, zij {5}).
+	Exported {0} quads to {1}.	Quads geëxporteerd naar {1}: {0}.
+	Exported {0} tiles, {1} triangles, to {2}.	Geëxporteerd naar {2}: tegels {0}, driehoeken {1}.
+	Exported {0} triangles to {1}, {2}.	Driehoeken geëxporteerd naar {1}: {0}, {2}.
 	Exported {0}.	{0} geëxporteerd.
 	Exposure	Belichting
 	Extra cells between neighbouring clumps; larger shows more dark core.	Extra cellen tussen naburige plukken; groter toont meer donkere kern.
@@ -532,6 +609,7 @@
 	Fill holes	Gaten vullen
 	Fill pockets	Holtes vullen
 	Fill polygon	Polygoon vullen
+	Filled the outline: {0} cells changed.	Contour gevuld: gewijzigde cellen {0}.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Afrondingsbreedte in cellen waar vormen samenkomen: 0 is een harde vereniging, 2 tot 6 smelt ze samen als klei.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Vult putten en verwijdert pieken, met behoud van kleuren. Verwijdert ook alles wat één cel dik is.
 	Filter	Filter
@@ -549,12 +627,15 @@
 	Fit scale	Schaal passen
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Passen rekt het beeld over de box zoals gezien vanuit het aanzicht; uit plaatst het op Cellen / px, gecentreerd en op de bodem van de box staand, zoals Uitsnijden uit aanzichten doet.
 	Fit to views	Passen op aanzichten
+	Fit to views: turn on a view in Carve from views.	Passen op aanzichten: zet een aanzicht aan in Uitsnijden uit aanzichten.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Gepast: {0}; {1} toegevoegd, {2} verwijderd, {3} herkleurd.
 	Flat	Plat
 	Flat ends	Platte uiteinden
 	Flat palette colours, no light, from this camera angle	Effen paletkleuren, geen licht, vanuit deze camerahoek
 	Flat top	Platte bovenkant
 	Flatten	Afvlakken
 	Flip	Spiegelen
+	Flipped the object across {0}.	Object gespiegeld over {0}.
 	Flood	Vloedvullen
 	Flood Select	Vloedselectie
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	De achtergrond vanaf de rand van de uitsnede vloedvullen, naar buren binnen deze RGB-afstand, voor een fotoachtige of verloopachtergrond (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Focusafstand in cellen, met een diafragma boven 0.
 	Folder	Map
 	Foliage	Gebladerte
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Gebladerte: plukken {0}, cellen toegevoegd {1}, herkleurd {2}, verwijderd {3}.
 	Follow	Volgen
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Voor een klein wezen (20 tot 60 cellen): de aanzichten van Uitsnijden uit aanzichten, gepixeld op de box van het object.
 	Frame	Frame
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Uit het beeld: elke pixel gekwantiseerd naar de dichtstbijzijnde paletslot. Uit schildert de actieve slot waar het beeld ingekleurd is.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Uit de aanzichten: elke cel neemt de pixel van het aanzicht waarvan het oppervlak het dichtstbij is, gekwantiseerd naar het palet. Uit vult de actieve slot.
 	From views	Uit aanzichten
+	From: name the slots of the crown to re-cluster	Van: noem de slots van de kroon om opnieuw te clusteren
+	From: {0}	Van: {0}
 	Front	Voor
 	Front–back	Voor–achter
+	Froxel can now read and write {0} and everything in it.	Froxel kan nu {0} en alles daarin lezen en schrijven.
 	Froxel core	Froxel-kern
 	Froxel export profile	Froxel-exportprofiel
 	Froxel project	Froxel-project
 	Full	Volledig
 	Game	Spel
 	Game view	Spelaanzicht
+	Game view: yaw {0}, pitch {1}, orthographic.	Spelaanzicht: gieren {0}, kantelen {1}, orthografisch.
+	Game view: yaw {0}, pitch {1}, perspective.	Spelaanzicht: gieren {0}, kantelen {1}, perspectief.
 	Gap	Tussenruimte
 	Gap depth under the surface, in cells.	Voegdiepte onder het oppervlak, in cellen.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Bereik van de tussenruimte tussen planken, in cellen: leeg door de planken tot op het vuil.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Een lopende lus maken voor een tweebenige rig
 	Generate walk	Loop maken
 	Generator	Generator
+	Generator: {0}.	Generator: {0}.
 	Geodesic	Geodetisch
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisch: elke cel gaat naar de seed die door het volume het dichtstbij is, zodat een kaak niet de wang over de mond neemt. Uit: hemelsbrede afstand.
 	Geometry	Geometrie
@@ -605,9 +693,14 @@
 	Gores	Segmenten
 	Grab	Grijpen
 	Gradient	Verloop
+	Gradient from {0} to {1}.	Verloop van {0} naar {1}.
 	Grant Folder Access…	Maptoegang verlenen…
 	Grant Froxel access to a folder	Froxel toegang geven tot een map
 	Greedy-merge coplanar faces of one palette slot.	Coplanaire vlakken van één paletslot gretig samenvoegen.
+	Grew {0} cells, painted {1}.	Gegroeide cellen: {0}, geschilderd: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Gegroeide cellen: {0}, geschilderd: {1}; gordijnen: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Gegroeide cellen: {0}, geschilderd: {1}; kussens: {2}, draperieën: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Gegroeide cellen: {0}, geschilderd: {1}; strengen: {2}, bloesems: {3}.
 	Grid	Raster
 	Groove	Groef
 	Groove between bricks, in cells	Groef tussen stenen, in cellen
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Importeren in een nieuw object, of in het actieve.
 	Import mesh	Mesh importeren
 	Imported clips: {0}	Geïmporteerde clips: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Cellen geïmporteerd in {5}: {0} ({1} binnen, {2} x {3} x {4}), slots {6}, nieuw {7}.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Sleep in objectmodus in de viewport om gekoppelde kopieën langs de streek te tekenen, Tussenafstand uit elkaar; ze worden als één ongedaan-maakstap geplaatst wanneer de streek eindigt
 	Include hidden objects.	Verborgen objecten meenemen.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inclusieve boxen x0 y0 z0 x1 y1 z1, één per regel, in lokale cellen van het actieve object of, met Wereld, in wereldcellen. Een cel binnen een ervan wordt genomen. Leeg neemt alleen op slot.
@@ -702,17 +796,22 @@
 	Inflate	Opblazen
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	De achtergrondgebieden die het concept omsluit (tot een tiende van de inkt) opnieuw inkleuren in de eigen kleur van het beeld: witte ogen en tanden op een wit blad, die de achtergrondregel uitknipt (MCP fillHoles).
 	Insert voxels	Voxels invoegen
+	Inserted visible voxels from {0} as {1} static objects.	Zichtbare voxels uit {0} ingevoegd als statische objecten: {1}.
+	Insertion would exceed the editor's world bounds.	Invoegen zou de wereldgrenzen van de editor overschrijden.
 	Inset	Inspringing
+	Inset: one number, or z inset pairs	Inspringing: één getal, of paren van z en inspringing
 	Inspector	Inspector
 	Instances: {0}	Instanties: {0}
 	Intensity	Intensiteit
 	Intersect	Doorsnijden
+	Intersect: select the box the shape fills first.	Doorsnijden: selecteer eerst de box die de vorm vult.
 	Into	In
 	Invalid asset folder for {0}	Ongeldige assetmap voor {0}
 	Invert	Omkeren
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Omkeren neemt elke cel die de boxen en slots niet selecteren. Kopiëren laat de cellen ook in het actieve object.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   ontbrekend {1}%   overschot {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, ontbrekend {1}%, overschot {2}%. Overlay: {3}
 	Island	Eiland
 	Isolate	Isoleren
 	Isometric, 8 directions	Isometrisch, 8 richtingen
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Deze voxels houden en het sjabloon niet meer volgen
 	Keep thin	Dun houden
 	Keep this variation with its script and values as a template in My models	Deze variatie met script en waarden als sjabloon in Mijn modellen houden
+	Kept the cells inside; {0} removed.	Cellen binnen behouden; verwijderd: {0}.
 	Key	Key
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Sleutels van lopen op de plek in de gekozen clip of een nieuwe clip walk: voeten op de grond, knieën naar voren, deinende heupen
 	Key pose	Keypose
@@ -748,6 +848,8 @@
 	Knots	Knoesten
 	LOD	LOD
 	LOD fill	LOD-vulling
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	Gelegde cellen rond {2}: {0} ({1} gewijzigd), {3} meer aan de gespiegelde kant.
+	Laid {0} cells ({1} changed) around {2}.	Gelegde cellen rond {2}: {0} ({1} gewijzigd).
 	Language	Taal
 	Largest only	Alleen grootste
 	Last	Laatste
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Kleinste afstand tussen de basissen van twee kopieën, inclusief de al staande
 	Least weight a new live frame gets	Minste gewicht dat een nieuw live-frame krijgt
 	Leave out	Weglaten
+	Leave out: {0}	Weglaten: {0}
 	Leave the last key out: the first frame follows it	De laatste key weglaten: het eerste frame volgt erop
 	Leave the table	Tafel verlaten
 	Left	Links
@@ -784,6 +887,7 @@
 	Light presets…	Lichtpresets…
 	Lighten	Oplichten
 	Lighting presets	Belichtingspresets
+	Lighting presets: {0}.	Belichtingspresets: {0}.
 	Line	Lijn
 	Linear	Lineair
 	Lines	Lijnen
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Gekoppelde kopieën van dit object op willekeurige plekken eromheen, uit een seed.
 	Linked instance	Gekoppelde instantie
 	List	Lijst
+	Loaded {0} voxels from {1}.	Voxels geladen uit {1}: {0}.
+	Loaded {0} voxels in {1} objects from {2}.	Geladen uit {2}: voxels {0}, objecten {1}.
 	Loading…	Laden…
 	Load…	Laden…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lobben waarin de plukken zijn gegroepeerd, gescheiden door diepere groeven; 0 is geen.
 	Lock	Vergrendelen
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	Loft: {0} cellen langs een pad van {1} cellen.
 	Long-press to redo	Lang drukken voor opnieuw
 	Longest	Langste
 	Loop	Lus
@@ -869,8 +976,10 @@
 	Make gradient	Verloop maken
 	Make independent	Onafhankelijk maken
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Kleuren alleen op deze paletindexen afbeelden, het palet blijft ongemoeid. Leeg kwantiseert naar het palet.
+	Marker {0} set.	Marker {0} geplaatst.
 	Markers	Markers
 	Markers on preview	Markers in voorbeeld
+	Markers were not loaded: {0}	Markers zijn niet geladen: {0}
 	Marquee	Kader
 	Mask	Masker
 	Mask weight	Maskergewicht
@@ -881,13 +990,17 @@
 	Max boxes	Max. boxen
 	Max tilt	Max. kanteling
 	Measure	Meten
+	Measure a 2 x 2 sheet first.	Meet eerst een blad van 2 x 2.
 	Measure sheet	Blad meten
+	Measure: choose a views sheet.	Meten: kies een aanzichtenblad.
+	Measured {0} views{1}.	Gemeten aanzichten: {0}{1}.
 	Meet	Verbinden
 	Melt bumps and pits under the drag	Bulten en putten onder de sleep wegsmelten
 	Merge	Samenvoegen
 	Merge faces	Vlakken samenvoegen
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Vlakken van elke slot samenvoegen en elke cel in een kleuratlastextuur per mesh schilderen in plaats van het palet.
 	Merged faces in a colour atlas with baked occlusion, no budget	Samengevoegde vlakken in een kleuratlas met gebakken occlusie, zonder budget
+	Mesh	Mesh
 	Metadata	Metadata
 	Metal	Metaal
 	Metallic	Metallisch
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Het nabije oppervlak voor de achterkant spiegelen rond het midden van de omhulling.
 	Mirror the picture left to right.	Het beeld van links naar rechts spiegelen.
 	Mirror x	x spiegelen
+	Mirror: `{0}` is not a number	Spiegelen: `{0}` is geen getal
 	Missing or linked model for {0}	Ontbrekend of gekoppeld model voor {0}
 	Missing side	Ontbrekende zijde
 	Mode	Modus
@@ -963,9 +1077,14 @@
 	No markers.	Geen markers.
 	No matching models. Clear the search or filters.	Geen passende modellen. Wis de zoekopdracht of filters.
 	No presets file	Geen presetbestand
+	No recovery copy {0}	Geen herstelkopie {0}
 	No reference	Geen referentie
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Geen verwijdering maakt een cel dunner dan zoveel cellen (de kortste reeks langs x, y of z), tenzij hij dat al was. 1 is uit; 2 houdt poten en vinnen minstens twee cellen dik.
+	No sheet yet.	Nog geen blad.
 	No snap	Niet kleven
+	No such finding.	Geen dergelijke bevinding.
+	No such object.	Geen dergelijk object.
+	No visible voxel cells to insert.	Geen zichtbare voxelcellen om in te voegen.
 	Noise	Ruis
 	Noise feature size in cells	Ruiskenmerkgrootte in cellen
 	Noise layers	Ruislagen
@@ -976,10 +1095,14 @@
 	None	Geen
 	Normal	Normaal
 	Normal limit	Normaalgrens
+	Not enough free palette slots. Open a copy instead.	Niet genoeg vrije paletslots. Open in plaats daarvan een kopie.
 	Nothing to frame: the scene is empty.	Niets om in beeld te brengen: de scène is leeg.
 	Nothing to frame: the selection is empty.	Niets om in beeld te brengen: de selectie is leeg.
+	Nothing to repair.	Niets te repareren.
+	Nothing to smooth.	Niets glad te maken.
 	Number of splinters.	Aantal splinters.
 	Object	Object
+	Object `{0}` has two modifier stacks in the file; the second was left out.	Object `{0}` heeft twee modifierstapels in het bestand; de tweede is weggelaten.
 	Objects	Objecten
 	Objects below this one move, turn, and snap with it.	Objecten hieronder bewegen, draaien en klikken mee met dit object.
 	Occlusion	Occlusie
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Alleen cellen met z in deze band, zoals de waterlijn. Algen worden van onder naar boven dunner.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Alleen vlakken die binnen 60 graden van deze richting wijzen. +Z zet Boven aan en −Z Onder, de enige vlakken die die kant op wijzen.
 	Only the shape's outer edges rounded	Alleen de buitenranden van de vorm afgerond
+	Only {0} objects with modifier stacks can be saved.	Er kunnen maar {0} objecten met een modifierstapel worden opgeslagen.
+	Only: {0}	Alleen: {0}
 	Op	Op
 	Open	Openen
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Deze variatie openen als niet-opgeslagen kopie die script en parameters behoudt
 	Opened a copy of {0}.	Kopie van {0} geopend.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Kopie van {0} geopend. Knijp met beide handen om haar te verplaatsen, draaien of schalen.
+	Opened a copy of {0}. {1}	Kopie van {0} geopend. {1}
 	Opened {0}.	{0} geopend.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Opent een kopie op de basis. Knijp met beide handen om haar te verplaatsen, draaien of schalen.
 	Open…	Openen…
 	Optimize	Optimaliseren
 	Optimize to views	Optimaliseren op aanzichten
+	Optimize to views: turn on a view in Carve from views.	Optimaliseren op aanzichten: zet een aanzicht aan in Uitsnijden uit aanzichten.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Geoptimaliseerd, overeenkomst {0}; {1} toegevoegd, {2} verwijderd, {3} herkleurd.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Optioneel: een cel van het deel dat blijft. Het deel van de seed wordt eerst bij de dunste hals ertussen ervan afgesneden, zodat een berijder die een schild raakt loskomt. Leeg: geen snede.
 	Orient	Richten
 	Orient to views	Richten op aanzichten
+	Orient to views: turn on a view in Carve from views.	Richten op aanzichten: zet een aanzicht aan in Uitsnijden uit aanzichten.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Gericht: IoU {0} → {1}; x y z werd {2} (gieren {3}).
 	Origin	Oorsprong
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Oorsprong x y z en grootte x y z van de cellen die geschilderd mogen worden. Leeg zijn de grenzen van het object.
 	Orthographic	Orthografisch
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Uit het hout, naar het deel dat afbreekt.
 	Outline	Contour
 	Outline from selection	Omtrek uit selectie
+	Outline of {0} points from the selection.	Contour uit de selectie, punten: {0}.
 	Outline points, one u v pair per line, in order	Omtrekpunten, één u-v-paar per regel, op volgorde
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Omtrekken van de delen en het skelet bij de sleutels rond de afspeelkop: rood ervoor, groen erna
 	Outside the build area.	Buiten het bouwgebied.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Beide kanten in één stap schilderen: het gereedschap draait opnieuw aan de andere kant van een vlak dwars op de as, op het eigen oppervlak van die kant, met het beeld gespiegeld. Het vlak is het objectmidden tenzij Bij de coördinaat in cellen geeft (een veelvoud van 0.5; cel c loopt van c..c+1, dus 16 verwisselt cellen 15 en 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Elk zichtbaar object samen schilderen (rigdelen verbergen elkaar in de aanzichten), in plaats van het actieve.
 	Paint from view	Schilderen uit aanzicht
+	Paint from view: choose an image.	Schilderen uit aanzicht: kies een beeld.
 	Paint from views	Schilderen uit aanzichten
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Schilderen uit aanzichten: kies een blad, of zet aanzichten aan in Uitsnijden uit aanzichten.
+	Paint from views: list the slots to quantise into.	Schilderen uit aanzichten: noem de slots om naar te kwantiseren.
 	Paint plates	Platen schilderen
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Geraytracede occlusie en een zon met schaduwen in de kleuratlas schilderen, één texel per celvlak, om onbelicht te tekenen in een game. Vereist Kleuratlas.
 	Paint voxels with random selected colors	Voxels schilderen met willekeurige gekozen kleuren
 	Paint voxels with selected color	Voxels schilderen met gekozen kleur
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Geschilderde cellen uit het raster {2}: {0} ({1} gewijzigd){3}.
+	Painted {0} linked copies	Geschilderde gekoppelde kopieën: {0}
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	{0} van {1} oppervlaktecellen geschilderd ({2} gewijzigd, {3} gemengd bij naden); {4}, door geen aanzicht gezien, hielden hun slot.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Geschilderde platen: {0} over {1} cellen ({2} naadcellen, {3} gewijzigd).
 	Pairs	Paren
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Paren van>naar, zoals 3>5 4>6: elke cel van slot 3 wordt 5. 0 als doel wist. De paren gelden tegelijk, dus 3>4 4>3 verwisselt.
 	Palette	Palet
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Paletslots waarin de aanzichtkleuren landen, dichtstbijzijnde eerst, zoals 3 4 7. Leeg maakt een slot per aanzichtkleur.
 	Palette slots; 0 leaves one out.	Paletslots; 0 laat er een weg.
 	Palettes	Paletten
+	Palettes: {0}	Paletten: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Parallelle projectie in de viewport, de tracer en opgeslagen beelden.
 	Parametric	Parametrisch
 	Parent	Ouder
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Rondes: elke rondt de buitenranden en hoeken nog eens af
 	Paste	Plakken
 	Paste color	Kleur plakken
+	Pasted the copied color.	Gekopieerde kleur geplakt.
 	Patch	Stukje
 	Patches tried per round	Stukjes per ronde
 	Path	Pad
@@ -1118,6 +1258,11 @@
 	Pixel art	Pixel-art
 	Pixelate	Pixelen
 	Pixelate views	Aanzichten pixelen
+	Pixelate views: Size needs one axis, such as 0 20 0.	Aanzichten pixelen: Grootte heeft één as nodig, zoals 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Aanzichten pixelen: kies een blad, of zet aanzichten aan in Uitsnijden uit aanzichten.
+	Pixelated views PNG	Gepixelde aanzichten als PNG
+	Pixelated {0} views into {1} colours, box {2}.	Gepixelde aanzichten: {0}, kleuren: {1}, box {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Gepixelde aanzichten: {0}, kleuren: {1}, box {2}; {3} geschreven.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Pixels binnen de silhouetrand waaruit kleuren worden gelezen, zodat anti-aliased achtergrond nooit op het model landt.
 	Pixels kept clear inside each frame's edge	Pixels vrij gehouden binnen de rand van elk frame
 	Pixels near the key colour are background.	Pixels dicht bij de key-kleur zijn achtergrond.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Plaats de basis voor je of knijp op een gemarkeerde tafel.
 	Place the planned copies, as one undo step	De geplande kopieën plaatsen als één ongedaan-maakstap
 	Place {0} on the table	{0} op de tafel zetten
+	Placed {0} joint pivots	Geplaatste gewrichtsdraaipunten: {0}
 	Placement	Plaatsing
 	Placement turn	Plaatsingsdraaiing
 	Plane	Vlak
 	Planks	Planken
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Planken: {0}, rijen {1}, kopse naden {2}, gesneden cellen {3}, met vuil {4}.
 	Planned: {0}	Gepland: {0}
 	Plant	Plant
 	Plate length range in cells along the grain.	Bereik van de plaatlengte in cellen langs de nerf.
 	Plate slots	Plaatslots
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Plaatslots, enkele schorstinten; elke plaat neemt er één, zodat de tint per plaat wisselt, niet in strepen. Leeg is de actieve slot.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Bereik van de plaatbreedte in cellen rond het hout, of over een platte plaat zoals een dek.
+	Plates	Platen
 	Plates in the band.	Platen in de band.
 	Plates per ring from the centre out, such as 5 9.	Platen per ring van het midden naar buiten, zoals 5 9.
+	Plates: ring `{0}` is not a plate count	Platen: ring `{0}` is geen aantal platen
 	Play	Afspelen
 	Play the clip in the viewport from the playhead	Speel de clip in de weergave af vanaf de afspeelkop
 	Point	Punt
 	Point at selection	Punt bij selectie
+	Point removed.	Punt verwijderd.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Wijs met de top van je wijsvinger; knijp duim en wijsvinger om te bouwen. Knijpen met je blik wordt niet gebruikt.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punt: het bovenmidden van de selectie. Box: een botsingsbox over de selectie. Connector: een verbindingseinde in het midden van de selectie.
 	Points	Punten
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Renderen voorbereiden…
 	Preset…	Voorinstelling…
 	Preview	Voorbeeld
+	Preview a repair first.	Bekijk eerst een voorbeeld van de reparatie.
 	Preview failed	Voorbeeld mislukt
 	Preview failed.	Voorbeeld mislukt.
 	Preview light	Voorbeeldlicht
 	Preview the cells this changes before applying it	De cellen die dit verandert vóór het toepassen bekijken
 	Preview variations before opening or inserting	Variaties bekijken voor openen of invoegen
+	Preview {0} triangles (unmerged).	Voorbeeld: {0} driehoeken (niet samengevoegd).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Voorbeeld: {0} driehoeken (niet samengevoegd); export: {1} driehoeken, {2} quads met de opties van het exportpaneel.
+	Preview {0} triangles (unmerged); export: {1}	Voorbeeld: {0} driehoeken (niet samengevoegd); export: {1}
 	Prism	Prisma
 	Probabilistic	Probabilistisch
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Probabilistisch glas breekt en weerkaatst volgens Fresnel; Absorptie is een getinte rechte straal.
 	Profile	Profiel
 	Project	Projecteren
+	Project {0}: {1} outputs, {2} stale.	Project {0}: uitvoer {1}, verouderd {2}.
 	Protect	Beschermen
+	Protect: at most {0} boxes	Beschermen: hoogstens {0} boxen
+	Protect: {0}	Beschermen: {0}
 	Pull the cells under the press along the drag, in the view plane	De cellen onder de druk langs de sleep trekken, in het beeldvlak
 	Push the surface in (dig) along the drag	Het oppervlak langs de sleep indrukken (graven)
 	Push the surface out along the drag	Het oppervlak langs de sleep naar buiten duwen
@@ -1192,6 +1349,7 @@
 	Raggedness	Rafeligheid
 	Raise columns on object	Kolommen verheffen op object
 	Raise columns on selection	Kolommen verheffen op selectie
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Kolommen verhoogd bij kroon {1}: {0}; cellen toegevoegd {2}, weggesneden {3}.
 	Random	Willekeurig
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Willekeurige wijziging van diepte en plaats van elke uitsparing, uit Seed. 0 houdt het regelmatig.
 	Random change of each brick's height	Willekeurige wijziging van de hoogte van elke steen
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Uitsparingen gelijkmatig rond de as. Een vierkante schacht met zijde s heeft 4 (s - 1) oppervlaktecellen rondom, dus 2 (s - 1) cannelures wisselen cannelure en rug af.
 	Recolor	Herkleuren
 	Recolor to the active palette slot	Herkleuren naar de actieve paletslot
+	Recolor: `{0}` is not a slot 0..255	Herkleuren: `{0}` is geen slot 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Herkleuren: `{0}` is geen from>to, zoals 3>5
+	Recolor: give pairs from>to, such as 3>5	Herkleuren: geef paren from>to, zoals 3>5
+	Recolored {0} voxels.	Herkleurde voxels: {0}.
 	Recolour the surface instead of adding a layer on it.	Het oppervlak herkleuren in plaats van er een laag op te leggen.
+	Recoloured {0} of {1} matching cells{2}.	{0} van {1} overeenkomende cellen herkleurd{2}.
 	Recover	Herstellen
 	Recover unsaved work	Niet-opgeslagen werk herstellen
 	Recover unsaved work?	Niet-bewaard werk herstellen?
+	Recovered a copy. Save it under a new name.	Kopie hersteld. Sla die op onder een nieuwe naam.
 	Recovered unsaved work.	Niet-bewaard werk hersteld.
+	Recovery copy failed: {0}	Herstelkopie mislukt: {0}
 	Rectangle	Rechthoek
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rechthoeken om te laten vallen, zoals een berijder: x y breedte hoogte per regel, in beeldpixels zoals Bijsnijden (MCP erase).
 	Redo	Opnieuw
 	Reduce palette	Palet reduceren
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Palet reduceren: noem de slots of #rrggbb-kleuren om naar toe te trekken.
 	Reference	Referentie
 	Reference…	Referentie…
 	Refresh	Vernieuwen
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Verwijder de op de tijdlijn gekozen sleutel uit alle botten
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	De volle cellen die de sweep bedekt verwijderen in plaats van te vullen: een schuine snede langs een gesloten of gebogen omtrek. Paletten, Patroon, Periode, Modus en Seed gelden niet.
 	Remove this marker (MCP remove_marker).	Deze marker verwijderen (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Modifierstapel verwijderd; de bron is terug. Ongedaan maken herstelt de gewijzigde voxels.
 	Render	Renderen
 	Render frame	Frame renderen
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	De rendermodus toont het path-traced beeld. Schakel naar Bewerken om voxels te wijzigen.
+	Repair cancelled; the model is unchanged.	Reparatie geannuleerd; het model is ongewijzigd.
 	Replace	Vervangen
 	Replace manifest	Manifest vervangen
 	Replace the ground in this box, as one undo step	De grond in deze box vervangen, als één ongedaan-maakstap
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Vervangen schrijft elke cel; Leeg voegt alleen toe in lege cellen; Schilderen herkleurt volle cellen; Doorsnijden wist de volle cellen buiten de menging.
 	Replace, fill only empty cells, or paint solid ones	Vervangen, alleen lege cellen vullen of volle schilderen
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Wachtende opslag vervangen. Opslaan zodra het beeld {0} samples bereikt.
 	Reset	Resetten
 	Reset bone	Bot resetten
 	Rest	Rust
@@ -1266,12 +1436,16 @@
 	Road	Weg
 	Road width	Wegbreedte
 	Road width in cells	Wegbreedte in cellen
+	Road {0}: at least two x y points.	Weg {0}: minstens twee x y-punten.
+	Road {0}: numbers only, in x y pairs.	Weg {0}: alleen getallen, in x y-paren.
 	Roads	Wegen
 	Rock	Rots
 	Roll	Rollen
 	Rolling hills, or an island that falls to the floor at the edge	Glooiende heuvels, of een eiland dat aan de rand naar de vloer zakt
 	Root	Wortel
 	Rotate 90°	90° draaien
+	Rotated the object 90° clockwise about {0}.	Object 90° met de klok mee gedraaid om {0}.
+	Rotated the object 90° counterclockwise about {0}.	Object 90° tegen de klok in gedraaid om {0}.
 	Rotation	Rotatie
 	Roughness	Ruwheid
 	Round	Rond
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Sampling-seed: dezelfde seed geeft frame na frame dezelfde ruis
 	Sand	Zand
 	Sapwood	Spinthout
+	Sapwood: {0}	Spinthout: {0}
 	Save	Opslaan
 	Save As…	Opslaan als…
 	Save Render	Render opslaan
+	Save Render cancelled: {0}.	Render opslaan geannuleerd: {0}.
 	Save a new model	Een nieuw model opslaan
 	Save changes to {0} before closing?	Wijzigingen in {0} bewaren voor het sluiten?
 	Save changes to {0}?	Wijzigingen in {0} opslaan?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Deze draaiing opslaan als Rust van het bot, zodat het deel de hoek in het bestand en de glTF-export houdt (MCP set_bone restFromPose)
 	Save to Documents	Bewaren in Documenten
 	Save to My models	Opslaan in Mijn modellen
+	Saved a contact sheet of {0} tiles to {1}.	Contactblad opgeslagen in {1}, tegels: {0}.
+	Saved export profile {0}.	Exportprofiel {0} opgeslagen.
+	Saved render to {0}.	Render opgeslagen in {0}.
+	Saved {0} voxels in {1} objects to {2}.	Opgeslagen in {2}: voxels {0}, objecten {1}.
+	Saved {0} voxels to {1}.	Voxels opgeslagen in {1}: {0}.
 	Saved {0}.	{0} bewaard.
+	Saved {0}. {1}	{0} opgeslagen. {1}
 	Save…	Opslaan…
+	Saving when the frame reaches {0} samples.	Opslaan zodra het beeld {0} samples bereikt.
 	Scale	Schaal
 	Scale across the axis at the origin.	Schaal dwars op de as bij de oorsprong.
 	Scale at the end of the length.	Schaal aan het einde van de lengte.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Kopieën verspreiden
 	Scatter over object	Strooien over object
 	Scatter over selection	Strooien over selectie
+	Scattered {0} linked copies	Verspreide gekoppelde kopieën: {0}
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	{0} van {1} gekoppelde kopieën verspreid; de tussenruimte laat geen plaats voor meer
+	Scattered {0} pieces; {1} found no room.	Verspreide stukken: {0}; zonder plaats: {1}.
 	Scene	Scène
 	Scene JSON	Scène-JSON
 	Script	Script
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Seed van het willekeurige patroon.
 	Select a bone to pose it.	Selecteer een bot om het te poseren.
 	Select a clip to play.	Kies een clip om af te spelen.
+	Select a region or add voxels first.	Selecteer eerst een gebied of voeg voxels toe.
+	Select a region or add voxels to scatter onto.	Selecteer een gebied of voeg voxels toe om op te strooien.
+	Select cells to add an ellipsoid over their box.	Selecteer cellen om een ellipsoïde over hun box toe te voegen.
+	Select cells to add the ellipsoid that fills their box.	Selecteer cellen om de ellipsoïde toe te voegen die hun box vult.
+	Select cells to add their centre as a point.	Selecteer cellen om hun midden als punt toe te voegen.
+	Select cells to place the marker.	Selecteer cellen om de marker te plaatsen.
 	Select connected cells.	Verbonden cellen selecteren.
 	Select every instance of this template	Alle instanties van dit sjabloon selecteren
 	Select instances	Instanties selecteren
+	Select the cells to keep clear, such as a ledge top.	Selecteer de cellen die vrij moeten blijven, zoals de bovenkant van een richel.
 	Select the object and pick the voxels this is about	Het object selecteren en de bijbehorende voxels kiezen
+	Select the outline's corner cells first.	Selecteer eerst de hoekcellen van de contour.
 	Select the preview to rotate	Selecteer het voorbeeld om te draaien
 	Select voxels by color	Voxels selecteren op kleur
 	Selection	Selectie
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Stel Afschuining in de sectie Export in om het hier te bekijken, in de bewerkweergave.
 	Set the directions, camera, frame, and rows a kind of game uses	De richtingen, camera, beeld en rijen instellen die een soort spel gebruikt
 	Set the export options and budget from a profile .json file	Exportopties en budget instellen uit een profielbestand .json
+	Set {0} Carve from views rows from the sheet.	Rijen van Uitsnijden uit aanzichten ingesteld uit het blad: {0}.
 	Shade	Schaduw
 	Shade cavities on object	Holtes beschaduwen op object
 	Shade cavities on selection	Holtes beschaduwen op selectie
@@ -1374,6 +1569,10 @@
 	Shape at selection	Vorm bij selectie
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Vorm: overtollige stralen wissen en op een ontbrekende straal één cel toevoegen (het lichaam rakend, binnen elk ander aanzicht), alleen behouden als de aanzichten beter overeenkomen. Kleur: elke oppervlaktecel neemt de slot waarover de aanzichten die hem zien het eens zijn, gewogen naar hoe recht elk ernaar kijkt, gladgestreken tot vlekken. Uitsnijden: een cel op een rand die twee aanzichten verschillend schilderen, verdwijnt als beide nog het lichaam erachter raken en beter overeenkomen.
 	Shapes	Vormen
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Vormen: `{0}` in `{1}` is geen getal, sub, int, k=, slot= of rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Vormen: `{0}` moet beginnen met sphere, ellipsoid, box, capsule of torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Vormen: ellipsoid neemt x y z r of x y z rx ry rz in `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Vormen: {0} neemt {1} tot {2} getallen, niet {3} in `{4}`
 	Shard	Scherf
 	Share of boards with a knot along the middle, with Dark.	Aandeel planken met een knoest in het midden, met Donker.
 	Share of boards with a nail near each end, with Dark.	Aandeel planken met een spijker bij elk uiteinde, met Donker.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Slot van de kolommen, meestal de steen. 0 is de actieve slot.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Slot van het donkere binnenste dat in de ruimtes tussen plukken te zien is. 0 is de eerste van de paletten.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Slot van de lijnen tussen uitsparingen (koepelribben, kolomlijsten), hun breedte voor segmenten en het aantal cellen waarmee ze worden verhoogd. Slot 0 laat ze ongemoeid.
+	Slot {0} is {1}.	Slot {0} is {1}.
 	Slots	Slots
 	Slots both passes leave alone, such as the eyes.	Slots die beide rondes ongemoeid laten, zoals de ogen.
 	Slots laid out by the pattern; empty is the active slot.	Slots verdeeld door het patroon; leeg is de actieve slot.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Te negeren slots, zoals mos, ranken en touw.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Slots waarvan de cellen nooit worden verwijderd of herkleurd, zoals met de hand gezette ogen 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Slots waarvan het passen de cellen nooit verwijdert of herkleurt, zoals met de hand gezette ogen 9 10. Ze bedekken en verbergen nog wel.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Slots {0} → {1}; gewijzigde cellen {2}, ontspikkeld {3}.
+	Slots: {0}	Slots: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Kleine opvallende kleuren (ogen, een mond) krijgen een eigen slot in plaats van in een groot cluster op te gaan.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Kleine opvallende kleuren (ogen, een mond) houden een eigen slot.
 	Smooth	Gladmaken
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Gladmaakrondes over de omhulling.
 	Smooth selection	Selectie gladmaken
 	Smooth weight	Gladgewicht
+	Smoothed: {0} filled, {1} removed in 1 pass.	Gladgemaakt: {0} gevuld, {1} verwijderd in 1 doorgang.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Gladgemaakt: {0} gevuld, {1} verwijderd; doorgangen: {2}.
 	Snap	Kleven
 	Snap to grid	Op raster uitlijnen
 	Snapshot check	Momentopnamecontrole
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Splinterstraal aan de basis.
 	Splinters	Splinters
 	Split	Splitsen
+	Split into {0} ({1} cells no path reached).	Gesplitst in {0} (cellen zonder pad: {1}).
 	Split object	Object splitsen
 	Split parts	Delen splitsen
+	Split parts: add a line per part, such as `head 12 30 14`.	Delen splitsen: voeg een regel per deel toe, zoals `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Delen splitsen: regel {0} is naam x y z [x y z ...], naam bone=NAME of naam marker=NAME
+	Split parts: line {0} needs a name	Delen splitsen: regel {0} heeft een naam nodig
+	Split parts: line {0}: `{1}` is not a number	Delen splitsen: regel {0}: `{1}` is geen getal
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Delen splitsen: regel {0}: een vlak is nx ny nz ax ay az
+	Split parts: select cells first.	Delen splitsen: selecteer eerst cellen.
+	Split {0} cells into {1} (object {2}).	{0} cellen afgesplitst naar {1} (object {2}).
+	Split: `{0}` is not a whole number	Splitsen: `{0}` is geen geheel getal
+	Split: a box is 6 whole numbers, not `{0}`	Splitsen: een box is 6 gehele getallen, niet `{0}`
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: het model vanuit 4, 8 of 16 richtingen in een spritesheet tekenen
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Vierkant
 	Stack on	Stapelen op
 	Stagger	Verspringen
+	Staggered:	Verspringend:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Zet de kopieën op een ander object, zoals een terrein, in plaats van op een vlak bij de basis van dit object
 	Start	Start
 	Start the clip over at its end instead of stopping	Begin de clip aan het eind opnieuw in plaats van te stoppen
@@ -1486,9 +1701,17 @@
 	Straight	Recht
 	Straight spans between the points instead of a smooth curve	Rechte stukken tussen de punten in plaats van een gladde curve
 	Strand	Streng
+	Strand cancelled.	Streng geannuleerd.
 	Strand length range in cells.	Bereik van de strenglengte in cellen.
+	Strand removed.	Streng verwijderd.
 	Strand {0}	Streng {0}
 	Strand {0} of {1}	Streng {0} van {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Streng {0} van {1}: sleep een punt of de streng, Shift-klik voegt een punt in, Delete verwijdert.
+	Strand: click the next point.	Streng: klik op het volgende punt.
+	Strand: place at least two points.	Streng: plaats minstens twee punten.
+	Strand: point inserted.	Streng: punt ingevoegd.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Streng: punten: {0}. Enter of Voltooien voegt hem toe, Esc annuleert.
+	Strand: {0}.	Streng: {0}.
 	Strands	Strengen
 	Strands: {0}, boxes: {1}	Strengen: {0}, boxen: {1}
 	Strength	Sterkte
@@ -1498,6 +1721,11 @@
 	Stripes	Strepen
 	Stripes around the tube	Strepen rond de buis
 	Stroke	Streek
+	Stroke: `{0}` is not a number	Streek: `{0}` is geen getal
+	Stroke: a point is x y z, not `{0}`	Streek: een punt is x y z, niet `{0}`
+	Stroke: give at least two points, one per line.	Streek: geef minstens twee punten, één per regel.
+	Stroke: select cells first.	Streek: selecteer eerst cellen.
+	Stroked {0} cells ({1} changed){2}.	Getrokken cellen: {0} ({1} gewijzigd){2}.
 	Style	Stijl
 	Sun	Zon
 	Sun colour	Zonkleur
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Zwaaien en deinen van paletslots met beweging, alleen in de bewerkweergave
 	Sweep	Sweep
 	Sweeps	Doorlopen
+	Swept {0} cells along {1} cells of path.	Sweep: {0} cellen langs een pad van {1} cellen.
+	Switch to Render and wait for a sample.	Schakel naar Renderen en wacht op een sample.
 	Symmetric	Symmetrisch
 	Symmetry	Symmetrie
 	System Language	Systeemtaal
 	TEXCOORD_0 steps for a face-by-face twinkle shader	TEXCOORD_0-stappen voor een fonkelshader per vlak
 	Take	Overnemen
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Zon en omgevingslicht van een lichtpreset overnemen, zoals old_pond.
+	Tap a voxel to pick its color.	Tik op een voxel om zijn kleur te kiezen.
 	Tap a voxel, or tap here to cancel	Tik op een voxel, of tik hier om te annuleren
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Tik: uit, Snel, Hoog (kwaliteit van Open Image Denoise); Snel kost ongeveer de helft van de tijd
 	Taper	Versmallen
 	Target	Doel
 	Template	Sjabloon
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	Sjabloon `{0}` heeft {1} voxels; een opgeslagen sjabloon bevat hoogstens {2}.
 	Temporal smooth	Temporeel gladmaken
 	Terrain	Terrein
 	Texture	Textuur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textuur: de basiskleurtextuur maal de factor maal de vertexkleuren, op het dichtstbijzijnde punt van het oppervlak. Vertex: alleen vertexkleuren.
 	That name is taken. Choose another name.	Die naam is bezet. Kies een andere naam.
-	The table did not open. Try again.	De tafel is niet geopend. Probeer het opnieuw.
 	The Froxel core did not start: {0}	De Froxel-kern is niet gestart: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	De Mac App Store-versie draait in een sandbox: MCP-gereedschap bereikt alleen bestanden die je hier hebt geopend of opgeslagen en de mappen die je toegang geeft. Een map met toegang houdt die na een herstart.
 	The PNG of this view. Several views can be crops of one sheet.	De PNG van dit aanzicht. Meerdere aanzichten kunnen uitsneden van één blad zijn.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	De grootste omvang van het glb-bestand; 0 is geen limiet
 	The leaves' slot	De slot van de bladeren
 	The length of a tooth along a step, in cells.	De lengte van een tand langs een trede, in cellen.
+	The linked instance `{0}` has no object in the file; its link was left out.	De gekoppelde instantie `{0}` heeft geen object in het bestand; de koppeling is weggelaten.
+	The linked instances could not be read ({0}); each object was kept independent.	De gekoppelde instanties konden niet worden gelezen ({0}); elk object is zelfstandig gebleven.
 	The map's range spans the box along the view.	Het bereik van de kaart beslaat de box langs het aanzicht.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	De naam van de marker, zoals ledge_top_4m; een marker met dezelfde naam wordt vervangen. De glTF-knoop neemt hem over.
+	The modifier stack of `{0}` has no object in the file; it was left out.	De modifierstapel van `{0}` heeft geen object in het bestand; hij is weggelaten.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	De modifierstapels konden niet worden gelezen ({0}); ze zijn weggelaten en de voxels behouden.
+	The modifiers failed.	De modifiers zijn mislukt.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	De modifiers zouden {0} of meer voxels maken, boven de limiet van {1}.
+	The modifiers would put voxels outside the editor's world.	De modifiers zouden voxels buiten de wereld van de editor plaatsen.
 	The most the surface moves, in cells	De grootste verplaatsing van het oppervlak, in cellen
 	The most the surface moves, in cells.	De grootste verplaatsing van het oppervlak, in cellen.
 	The most triangles the glb may have; 0 is no limit	De meeste driehoeken in de glb; 0 is geen limiet
 	The move was cancelled.	Het verplaatsen is geannuleerd.
 	The needles' slot	De slot van de naalden
+	The object changed while the modifiers ran; that stack change was dropped.	Het object veranderde terwijl de modifiers liepen; die stapelwijziging is verworpen.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	De objecthiërarchie kon niet worden gelezen ({0}); elk object is op het hoogste niveau gebleven.
 	The outline's plane; it is extruded along the other axis	Het vlak van de omtrek; hij wordt langs de andere as geëxtrudeerd
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	De ouder `{0}` van `{1}` staat niet in het bestand; het object is op het hoogste niveau gebleven.
+	The parent of `{0}` was left out: the object is not in the file.	De ouder van `{0}` is weggelaten: het object staat niet in het bestand.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Het beeld om op het oppervlak te leggen: een oog, een mond, een markering. Achtergrondpixels laten het oppervlak ongemoeid.
 	The plane's cell edge on this axis	De celrand van het vlak op deze as
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	De coördinaat van het vlak langs de as in cellen; leeg is het midden van de objectgrenzen.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Het voorbeeld laadt nog.
 	The preview pose as it is in the editor	De voorbeeldpose zoals in de editor
 	The same seed gives the same voxels	Dezelfde seed geeft dezelfde voxels
+	The scene changed since the check. Check again.	De scène is sinds de controle veranderd. Controleer opnieuw.
 	The scene changed since this check. Check again.	De scène is sinds deze controle gewijzigd. Controleer opnieuw.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	De naadslot, of Groef om de naden Naaddiepte cellen diep te snijden.
+	The selection lies on a line in this plane; pick another plane or more cells.	De selectie ligt op een lijn in dit vlak; kies een ander vlak of meer cellen.
 	The selection's centre.	Het midden van de selectie.
 	The shape generated inside the box	De vorm die binnen de box wordt gegenereerd
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	De vorm ingeschreven in de selectiebox. Het actieve object houdt zijn cellen erbinnen ongewijzigd en verliest de rest.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	De slots waarin kleuren worden gekwantiseerd, zoals 3 4 7.
 	The sprite build stopped unexpectedly.	Het maken van de sprites is onverwacht gestopt.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	De halve hoek van de zonneschijf in graden; 0 is een harde schaduw.
+	The table did not open. Try again.	De tafel is niet geopend. Probeer het opnieuw.
 	The table has changes that are not saved.	De tafel heeft wijzigingen die niet bewaard zijn.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Het sjabloon van `{0}` ontbreekt in het bestand; het is opnieuw opgebouwd uit de voxels van dat object.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	De tolerantie: geen box bevat een leeg blok van deze breedte op elke as, zodat een ruim, een luik of een gat van minstens deze breedte open blijft. Groter betekent minder boxen en meer gevuld leeg volume; 1 vult niets.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	De bovenste laag van de planken. Uit: de bovenkant van de selectiebox, of van het object.
 	The top of the ground	De bovenkant van de grond
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Het beeld is veranderd. Een nieuw frame begint zodra het stilstaat.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	De rechthoek van het aanzicht in het concept, in pixels: x y breedte hoogte. Leeg is het hele beeld.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	De rechthoek van het aanzicht in het beeld, in pixels: x y breedte hoogte. Leeg is het hele beeld.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	De voxels zijn bewerkt nadat de modifiers liepen. Bak de stapel om ze te behouden, of verwijder hem om terug te gaan naar de bron.
 	The water cells	De watercellen
 	The way the boards run.	De richting waarin de planken lopen.
 	The way the cells curl, across the axis.	De richting waarin de cellen krullen, dwars op de as.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Deze froxel is gebouwd zonder de feature clip (cargo build --release --features clip-metal).
 	This model has no parameters.	Dit model heeft geen parameters.
 	This model has no script.	Dit model heeft geen script.
+	This object already has a modifier stack.	Dit object heeft al een modifierstapel.
 	This object carries a script. It runs when you regenerate.	Dit object heeft een script. Het draait bij opnieuw genereren.
+	This object has no modifier stack.	Dit object heeft geen modifierstapel.
 	Threshold	Drempel
 	Through the solid	Door het volume
 	Tiers	Etages
@@ -1652,6 +1901,7 @@
 	Trim	Trimmen
 	Trim object	Object trimmen
 	Trim selection	Selectie trimmen
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Getrimde cellen: {0}; de huid schilderde {1} en voegde {2} toe.
 	Trunk	Stam
 	Trunk thickness	Stamdikte
 	Tube	Buis
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	Voxels: {0}
 	Voxels: {0} · objects: {1}	Voxels: {0} · objecten: {1}
 	Wait for the sheet to finish	Wachten tot het blad klaar is
+	Wait for the sheet to finish.	Wacht tot het blad klaar is.
 	Waiting for permission to follow your hands.	Wachten op toestemming om je handen te volgen.
 	Walk cycle	Loopcyclus
 	Wall	Muur
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Zonder paren: de donkerdere en lichtere tint als factoren van de slotkleur.
 	World	Wereld
 	World cells	Wereldcellen
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Wereldposities, markers en exports zijn verschoven met ({0}, {1}, {2}) ten opzichte van de nodeposities in het bestand, door de centrering van een import of een opslag die die behield. Een glb of manifest geschreven in het eigen assenstelsel van het bestand sluit niet aan; trek de verschuiving af van de positie van elk object om daarheen terug te keren.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Elke cel van een streek nogmaals over een vlak schrijven, zodat één streek beide kanten bewerkt (MCP mirror bij set_voxels en de vullingen). Het vlak is het midden van het actieve object tenzij Bij het opgeeft.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Twee driehoekaantallen in de hoek van Voorbeeld opslaan en elke tegel van het contactblad schrijven: de niet-samengevoegde mesh die het voorbeeld tekent, en wat Bestand > Exporteren schrijft met de opties van het Export-paneel (samenvoegen, kleuratlas). De statusregel geeft ook beide (MCP preview countsLabel en export)
 	Written with Vertex colors only	Alleen geschreven met Vertexkleuren
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Z-banden
+	Z bands: give whole numbers, such as 0 3 8 12	Z-banden: geef gehele getallen op, zoals 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-vlakken voor de horizontale sneden in plaats van Laag, oplopend, zoals 0 3 8 12. Leg er één op elk dek en loopniveau.
 	Z up	Z omhoog
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` en `{1}` noemen elkaar als ouder; die koppeling is weggelaten.
+	`{0}` is not a palette index 1..255	`{0}` is geen paletindex 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` komt niet meer overeen met het sjabloon `{1}` (buiten Froxel bewerkt); het is als zelfstandig object behouden.
+	a pattern needs its palette slots, such as 2 3 4	een patroon heeft zijn paletslots nodig, zoals 2 3 4
 	active slot	actieve slot
 	all slots	alle slots
 	amount	hoeveelheid
@@ -1777,6 +2034,7 @@
 	box	box
 	box {0}..{1} {2}..{3} {4}..{5}	box {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
+	bytes {0} of {1}	bytes {0} van {1}
 	central	centraal
 	centre	midden
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	key
 	keys	keys
 	leaf slots	bladslots
+	left Render mode	rendermodus verlaten
+	link	koppeling
 	make shades	tinten maken
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	modifierstapel
 	never built	nooit gebouwd
 	no noise	geen ruis
 	no reference	geen referentie
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	uit
 	origin	oorsprong
+	over budget: {0}	boven budget: {0}
 	padding	marge
 	passes	rondes
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	seed
 	seed 	seed 
 	size	grootte
+	skin	huid
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot donkerder [lichter] per slot, gescheiden door puntkomma's; slots zonder paar blijven. Leeg maakt tinten van de eigen kleur van elke slot in vrije paletslots.
 	square	recht
+	strands	strengen
 	taper	taps
 	texture	textuur
+	texture {0} of {1}	textuur {0} van {1}
+	the manifest	het manifest
+	the object	het object
 	the output is missing	de uitvoer ontbreekt
 	the output was changed by hand	de uitvoer is met de hand veranderd
+	the picture changed before it finished	het beeld veranderde voordat het klaar was
 	the recipe changed	het recept is veranderd
 	the source changed	de bron is veranderd
 	the source is missing	de bron ontbreekt
+	the view changed	de weergave is veranderd
 	to	naar
+	triangles {0} of {1}	driehoeken {0} van {1}
 	u v pairs separated by semicolons.	u-v-paren gescheiden door puntkomma's.
 	use Layer	Laag gebruiken
 	vertex	vertex
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	hele rechthoek
+	within budget	binnen budget
 	x takes the values 0, 1/steps .. 1	x neemt de waarden 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z dicht bij het oppervlak, in lokale cellen van het actieve object (of wereldcellen met Wereld): de decal centreert op de dichtstbijzijnde oppervlaktecel.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: de bovenkant van het beeld, bij het punt op het oppervlak gelegd. 0 0 1 houdt een gezicht rechtop.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, één box per regel
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 andere kopie wacht op de volgende start.
+	{0} Apply to change the model, or Cancel.	{0} Toepassen wijzigt het model, Annuleren laat het ongemoeid.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Klaar; Ongedaan maken draait het terug. Controleer opnieuw om de bevindingen bij te werken.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} De {1} omsluitende voxels gekozen; een gat door een vlak opent een holte.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Voxels buiten het grootste deel van {2} gekozen: {1}. {3}
+	{0} added, {1} replaced, {2} kept	{0} toegevoegd, {1} vervangen, {2} behouden
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Schilfers: {0}, putten: {1}; blootgelegde vlakken: {2}, herkleurde cellen: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kon niet worden gecontroleerd: {1}
+	{0} does not edit voxels in this preview yet.	{0} bewerkt in dit voorbeeld nog geen voxels.
 	{0} enclosed pockets of {1} empty cells.	{0} ingesloten holtes van {1} lege cellen.
 	{0} is empty.	{0} is leeg.
 	{0} is hidden and was not checked.	{0} is verborgen en niet gecontroleerd.
+	{0} more warnings.	Overige waarschuwingen: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Objecten met de naam `{1}`: {0}; het bestand zegt niet bij welk daarvan dit gegeven hoort: {2}. Het gegeven is weggelaten en de voxels zijn behouden. Geef een van de objecten een andere naam en stel het gegeven opnieuw in.
+	{0} objects selected.	Geselecteerde objecten: {0}.
+	{0} parts ({1}).	Delen: {0} ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Uitsparingen: {0}; uitgesneden cellen: {1}, getinte: {2}, toegevoegde ribcellen: {3}; nieuwe tinten: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} versie {1} is nieuwer dan deze Froxel leest ({2}); die is weggelaten en gaat bij opslaan verloren. Werk Froxel bij om die te behouden.
+	{0} voxels selected.	Geselecteerde voxels: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · frames: {2} · {3} px/voxel · draaipunt {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} cellen toegevoegd: {1}, verwijderd: {2}; eencellige treden {3} → {4}, langste rechte stuk {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} Andere kopieën wachten op de volgende start: {1}.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · frame {1} · {2} s · gieren {3}°
 	{0} · triangles: {1}	{0} · driehoeken: {1}
 	{0} · {1} d ago	{0} · {1} d geleden
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (cellen: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, op {1}{2}. Lokale mesh-eenheden: cel (x, y, z) loopt van x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` is geen getal
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` is geen slot 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` is geen geheel getal
+	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` heeft {2} tot {3} getallen nodig
+	{0}: a cell is x y z, not `{1}`	{0}: een cel is x y z, niet `{1}`
+	{0}: choose an image or a depth map.	{0}: kies een beeld of een dieptekaart.
 	{0}: fills {1} cells.	{0}: vult {1} cellen.
+	{0}: give {1} whole numbers	{0}: geef {1} gehele getallen op
 	{0}: removes {1} voxels, fills {2}.	{0}: verwijdert {1} voxels, vult {2}.
 	{0}: removes {1} voxels.	{0}: verwijdert {1} voxels.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} losse delen ({2} aparte details, {3} losse groepjes), voxels buiten het grootste: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels zonder spiegelbeeld over {2}, {3} gespiegelde paren met andere kleur.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-slepen verplaatst het. Plakken landt op het vlak onder de aanwijzer.

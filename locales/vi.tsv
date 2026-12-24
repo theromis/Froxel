@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (đã bỏ qua {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Độ phủ giữ {0} trên {1} ô được chạm tới, {2} cho các phần mỏng.
+	 Neck cut: {0} cells.	 Cắt tại cổ: {0} ô.
+	 Split {0} cells into {1}.	 Đã tách {0} ô thành {1}.
+	 The mesh has {0} open edges.	 Lưới có {0} cạnh hở.
+	 The runner-up turn scores within 0.01: check it.	 Hướng xoay tốt thứ nhì chỉ kém dưới 0.01: hãy kiểm tra kết quả.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Các ô dùng texture bảng màu: atlas màu cần một lưới.
+	 The tileset is {0}.	 Bộ ô {0}.
+	 This file carries a script.	 Tệp này có kèm một script.
+	 {0} cells are not joined to the apex and were left alone.	 {0} ô không nối với đỉnh nên được giữ nguyên.
+	 {0} cells changed.	 Đã thay đổi {0} ô.
+	 {0} cells in {1} parts are thinner than {2} cells.	 {0} ô trong {1} phần mỏng hơn {2} ô.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 {0} ô trong {1} phần mỏng hơn {2} ô{3}.
+	 {0} new slots.	 {0} ô màu mới.
+	 {0} over budget.	 Vượt ngân sách: {0}.
+	 {0} picture cells ran off the surface.	 {0} ô ảnh nằm ngoài bề mặt.
+	 {0} rays met too steep a surface.	 {0} tia gặp bề mặt quá dốc.
+	 {0} samples found no surface within reach.	 {0} mẫu không tìm thấy bề mặt trong tầm với.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(hình dạng lấy từ giới hạn)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, mọi kiểm tra đều ổn
 	, from the script	, từ script
+	, {0} more on the mirrored side	, thêm {0} ở phía đối xứng
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 chỉ lõm, 0 lõm và lồi, 1 chỉ lồi.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 giữ bán kính gốc đến đầu mút; 1 thu nhỏ còn một ô.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 rải các mảnh đều trong hộp; 1 dồn chúng vào giữa.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Phồng và xẹp đẩy tối đa cường độ × bán kính / 2 ô mỗi lần chấm; kéo dời toàn bộ khoảng kéo ở mức 1.
+	1 object selected.	Đã chọn 1 đối tượng.
 	2x2 supersampling; off keeps hard pixel edges	Siêu lấy mẫu 2x2; tắt giữ cạnh pixel sắc nét
 	4-side	4 cạnh
 	8-side	8 cạnh
+	; the largest, {0} cells, spans {1} to {2}	; phần lớn nhất, {0} ô, trải từ {1} đến {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Tệp .glb, .gltf hoặc .obj (kèm .mtl và texture). Mọi primitive của cảnh glTF mặc định được đọc theo phép biến đổi của nút.
+	A cell to fill is already solid.	Một ô cần lấp đã đặc sẵn.
+	A cell to remove is gone.	Một ô cần xóa không còn nữa.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Một ô x y z của phần mà Xóa, Di chuyển và Tách tác động, theo ô cục bộ; nó bắt vào ô đặc gần nhất.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Màu chiếm ít hơn tỉ lệ này trong số pixel của các góc nhìn (mắt, con ngươi, lỗ mũi) giữ nguyên ô của nó, và không ô nào nhận màu đó trừ khi một góc nhìn tô nó ở đó.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Cột kết thúc dưới đỉnh tường sẽ cắt tường phía trên, nên đỉnh không đều. Tắt: cột chỉ thêm ô.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Đường cong qua các điểm thay vì đoạn thẳng
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Bản đồ độ sâu xám của cùng vùng cắt, trắng là gần và đen là xa (lượt độ sâu của trình tạo ảnh, hoặc Depth Anything V2 với đầu ra xám). Các ô phía trước bề mặt của nó bị khoét đi, nên hình tròn ra tròn. Không có ảnh góc nhìn thì dùng hình bóng của bản đồ.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	PNG mặt nạ: chỉ giữ pixel ý tưởng nằm dưới nét mực (trong suốt hoặc màu viền là rỗng, nên trắng trên đen dùng được); Đảo ngược thì loại bỏ chúng (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Một chồng bộ điều chỉnh chứa tối đa {0} bộ điều chỉnh, không phải {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Đối tượng mới tại vị trí đối tượng đang hoạt động, hoặc một đối tượng có sẵn. Dù cách nào các ô vẫn giữ vị trí thế giới.
+	A parent needs a unique name: {0}	Đối tượng cha cần một tên duy nhất: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Pixel dừng khi nhiễu của nó dưới mức này; thấp hơn thì sạch hơn
+	A pocket has no walls.	Một hốc không có thành.
 	A point on the break plane, in local cells.	Một điểm trên mặt phẳng bẻ, theo ô cục bộ.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Tệp JSON preset máy quay của dự án: game của nó là chế độ xem Game của máy quay và Game của So sánh, ưu tiên hơn camera_presets.json của người dùng và preset dựng sẵn (MCP preview, compare_silhouette và preset set_view)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Tệp JSON preset ánh sáng của dự án, có trong Ánh sáng xem trước bên cạnh lighting_presets.json của người dùng và các preset dựng sẵn (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Thêm vào yêu thích
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Thêm các ô hiển thị cạnh cảnh này thành đối tượng tĩnh. Rig, script và sợi vẫn ở trong thư viện.
 	Add, remove, or paint	Thêm, xóa hoặc tô
+	Added a modifier stack. Its source is a copy of the cells now.	Đã thêm chồng bộ điều chỉnh. Nguồn của nó giờ là bản sao của các ô.
 	Added {0} to My models.	Đã thêm {0} vào Mô hình của tôi.
 	After	Sau
 	Algae	Tảo
@@ -141,6 +169,8 @@
 	Bake scene…	Bake cảnh…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Bake script một lần cho mỗi bộ tham số trong tệp JSON biến thể và ghi một .vox và một .glb với các tùy chọn này cho mỗi bộ, rồi cập nhật manifest của thư mục: các bộ này thay mục cùng tên và giữ các mục khác (MCP export_variants)
 	Bake with the Light section's sun direction.	Bake theo hướng mặt trời của mục Ánh sáng.
+	Baked the modifiers into the voxels.	Đã bake các bộ điều chỉnh vào voxel.
+	Baked {0} instances to {1}: {2} triangles.	Đã bake {0} bản thể vào {1}: {2} tam giác.
 	Balanced	Cân bằng
 	Band	Dải
 	Band length along the tube in cells	Chiều dài dải dọc ống, tính bằng ô
@@ -150,6 +180,7 @@
 	Bare	Trơ trụi
 	Bark	Vỏ cây
 	Bark slot	Ô màu vỏ cây
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Vỏ cây: {0} tấm, khắc {1} ô, {2} có bụi bẩn, {3} vết nứt
 	Before	Trước
 	Bend	Uốn
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Uốn cong các ô về một hướng; thu nhỏ co giãn chúng ngang trục; xoắn xoay chúng quanh trục; dịch chuyển đẩy bề mặt ra vào bằng nhiễu, cho cục u và mấu gỗ; tỉ lệ phóng to một phần (đầu, mắt, vây) quanh một điểm với suy giảm mượt, để đặc điểm của sinh vật nhỏ có đủ ô cần thiết.
@@ -163,8 +194,10 @@
 	Blend	Pha trộn
 	Blend shapes	Pha trộn hình
 	Blend the shapes again mirrored across x about the object's centre.	Pha trộn hình lần nữa, đối xứng qua x quanh tâm đối tượng.
+	Blended {0} shapes into {1} cells ({2} changed).	Đã hòa {0} hình thành {1} ô ({2} thay đổi).
 	Blocks	Khối
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Khối lượng tử hóa lại hình thành các khối lập phương Kích thước ô, nên mỗi bậc cao bằng Kích thước (vẻ khối thô kiểu concept). So le dời cạnh các bậc một ô trên mặt trên thành răng cưa, để chúng không chạy thành đường đồng mức dài đều.
+	Blocks:	Khối:
 	Bloom	Bloom
 	Bloom chance	Xác suất nở hoa
 	Bloom slots beside the strands; empty grows none.	Ô màu hoa bên cạnh sợi; để trống thì không mọc.
@@ -194,6 +227,7 @@
 	Bricks	Gạch
 	Bricks: {0}	{0} viên gạch
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Đưa các clip của tệp .vox khác vào bộ xương này theo tên xương, dịch chuyển theo kích thước bộ xương
+	Broke off {0} cells; {1} splinters.	Đã bẻ rời {0} ô; {1} dăm gỗ.
 	Broken	Gãy vỡ
 	Browse models and add the current document	Duyệt mô hình và thêm tài liệu hiện tại
 	Brush	Cọ
@@ -209,6 +243,9 @@
 	Build {0} stale	Dựng các mục cũ: {0}
 	Building the sheet…	Đang dựng bảng…
 	Building {0}…	Đang dựng {0}…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Đã dựng địa hình: {0} ô đất và {1} ô nước, đỉnh {2}.
+	Built {0} outputs.	Đã dựng {0} đầu ra.
+	Built {0} outputs; {1} failed: {2}: {3}	Đã dựng {0} đầu ra; {1} thất bại: {2}: {3}
 	Bump size in cells	Kích thước u tính bằng ô
 	Bump size in cells.	Kích thước u tính bằng ô.
 	Bytes	Byte
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Hiệu chỉnh riêng từng vùng của bản đồ độ sâu theo hình bóng.
 	Camera	Máy quay
 	Camera presets	Thiết lập sẵn của camera
+	Camera presets: {0}.	Thiết lập sẵn camera: {0}.
 	Camera presets…	Preset máy quay…
 	Cancel	Hủy
 	Cancelled: the last finished sheet is shown.	Đã hủy: hiển thị bảng hoàn tất gần nhất.
@@ -229,7 +267,9 @@
 	Carve	Khoét
 	Carve from views	Khoét từ góc nhìn
 	Carve from views row	Hàng Khoét từ góc nhìn
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Khoét từ góc nhìn: Pixel art cần Kích thước, như 0 20 0 cho dài 20 ô.
 	Carve's views	Góc nhìn của Khoét
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Đã khoét {0} ô trong hộp {1}, giới hạn {2} đến {3}.
 	Catalog	Danh mục
 	Cavity	Hốc
 	Cell	Ô
@@ -271,6 +311,8 @@
 	Children: {0}	Con: {0}
 	Chip	Sứt
 	Chip size	Kích thước sứt
+	Choose a .glb, .gltf, or .obj to import.	Chọn tệp .glb, .gltf hoặc .obj để nhập.
+	Choose a file name without a path.	Chọn tên tệp không kèm đường dẫn.
 	Choose a folder of VOX files or a generated library containing library.json	Chọn thư mục tệp VOX hoặc thư viện đã tạo có chứa library.json
 	Choose a mesh and import it.	Chọn một lưới và nhập nó.
 	Choose a model name without a path.	Chọn tên mô hình không kèm đường dẫn.
@@ -291,6 +333,7 @@
 	Clear	Xóa
 	Clear object	Xóa đối tượng
 	Clear pose	Xóa tư thế
+	Cleared {0} cells of {1}.	Đã xóa {0} ô của {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Nhấp hoặc kéo để di chuyển đầu phát; các dấu là khóa của clip: nhấp để chọn, kéo để di chuyển
 	Click points on a surface; click a strand to edit it.	Nhấp các điểm trên bề mặt; nhấp vào sợi để sửa nó.
 	Clips	Clip
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Bán kính cuộn theo tỉ lệ của hộp
 	Collision	Va chạm
 	Collision from voxels	Va chạm từ voxel
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Va chạm: {0} hộp, phủ {1}% phần đặc, lấp {2} ô trống.
 	Color	Màu
+	Color {0}.	Màu {0}.
 	Color. Long-press, then tap a voxel to pick its color	Màu. Nhấn giữ, rồi chạm vào voxel để lấy màu
 	Colors	Số màu
 	Colour	Màu
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Cột: các cột đứng rộng ngẫu nhiên với mạch ngang. Lớp: khối xây kiểu so le. Nứt: mạng vết nứt không đều.
 	Compare	So sánh
 	Compare silhouette	So sánh hình bóng
+	Compare: choose a concept image.	So sánh: chọn một ảnh ý tưởng.
 	Components	Thành phần
+	Components: select cells first.	Thành phần: hãy chọn ô trước.
+	Components: set a seed cell of the part first (Seed at selection).	Thành phần: hãy đặt trước một ô seed của phần (Seed tại vùng chọn).
 	Concept	Ý tưởng
 	Cone	Hình nón
 	Confirm delete	Xác nhận xóa
@@ -336,6 +384,8 @@
 	Connectivity	Kết nối
 	Connector	Đầu nối
 	Constant	Không đổi
+	Copied palette {0}.	Đã sao chép bảng màu {0}.
+	Copied {0} voxels.	Đã sao chép {0} voxel.
 	Copies in all, the input first	Tổng số bản sao, kể cả đầu vào
 	Copies that share these voxels: editing one changes them all.	Các bản sao dùng chung voxel này: sửa một bản là sửa tất cả.
 	Copy	Sao chép
@@ -347,8 +397,11 @@
 	Corner rounding.	Bo góc.
 	Corners	Góc
 	Corners (26)	Góc (26)
+	Could not create {0}: {1}	Không thể tạo {0}: {1}
+	Could not read {0}: {1}	Không thể đọc {0}: {1}
 	Could not remember folder: {0}	Không thể ghi nhớ thư mục: {0}
 	Could not save favorites: {0}	Không thể lưu yêu thích: {0}
+	Could not start the modifiers: {0}	Không thể khởi chạy bộ điều chỉnh: {0}
 	Could not write {0}: {1}	Không thể ghi {0}: {1}
 	Count	Số lượng
 	Count parts	Đếm phần
@@ -389,11 +442,18 @@
 	Cut recesses on object	Khắc hốc trên đối tượng
 	Cut recesses on selection	Khắc hốc trên vùng chọn
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Cắt vuông ống tại điểm đầu và cuối thay vì bo tròn, cho ống, đĩa, vành và bánh xe
+	Cut {0} joint cells, {1} with dirt.	Đã khắc {0} ô mạch, {1} có bụi bẩn.
+	Cut {0} voxels.	Đã cắt {0} voxel.
 	Cylinder	Hình trụ
 	Dab radius in cells.	Bán kính chấm tính bằng ô.
 	Dark	Tối
+	Darkened {0} cells, lightened {1}; {2} new shades.	Đã làm tối {0} ô, làm sáng {1}; {2} sắc độ mới.
 	De-terrace	Bỏ bậc thang
 	Decal	Decal
+	Decal: choose an image.	Decal: chọn một ảnh.
+	Decal: select cells first.	Decal: hãy chọn ô trước.
+	Decal: {0} `{1}` is not a number	Decal: {0} `{1}` không phải là số
+	Decal: {0} is x y z	Decal: {0} là x y z
 	Decide next launch	Quyết định lần chạy sau
 	Deepest pit in cells.	Hố sâu nhất tính bằng ô.
 	Deepest point of a recess, in cells in from the outer surface.	Điểm sâu nhất của hốc, tính bằng ô từ bề mặt ngoài vào.
@@ -403,6 +463,7 @@
 	Deform	Biến dạng
 	Deform object	Biến dạng đối tượng
 	Deform selection	Biến dạng vùng chọn
+	Deformed {0} cells into {1}: {2} added, {3} removed.	Đã biến dạng {0} ô thành {1}: thêm {2}, xóa {3}.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Số độ mà Đứng thẳng có thể dời hướng lên của lưới. Trục mỏng nhất của con cá nằm phẳng, nên nghiêng lớn hơn sẽ đặt nó nằm nghiêng; quá mức này thì giữ hướng lên của tệp.
 	Degrees about X, then Y, then Z, after the up axis.	Số độ quanh X, rồi Y, rồi Z, sau trục lên.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Số độ quanh trục lên mà tài nguyên được xoay khi đặt trong màn chơi, như rotation_degrees.y của Godot. Chế độ xem Game, Game của So sánh và mặt trời của ánh sáng game dùng nó, để tài nguyên trông như trong màn chơi (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ellipsoid
 	Ellipsoid at selection	Ellipsoid tại vùng chọn
 	Ellipsoids	Các ellipsoid
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Các ellipsoid: cho ít nhất một, x y z bán kính hoặc x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Các ellipsoid: hình dạng tán, phần giữa rộng và vài thùy. Từ ô màu: các ô của tán đã điêu khắc, được phân cụm lại; những ô không cụm nào giữ thì bị xóa.
 	Emission	Phát sáng
 	Emissive	Phát sáng
 	Empty	Rỗng
+	Empty document.	Tài liệu trống.
 	End	Cuối
 	Ends	Hai đầu
 	Erase	Tẩy
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Tẩy các ô của nét thay vì tô ô màu đang dùng: một đường nối cắt sâu Độ sâu ô.
+	Erase: x y width height per line	Tẩy: x y rộng cao mỗi dòng
+	Erased {0} of the {1} cells along {2} cells of path.	Đã tẩy {0} trong {1} ô dọc theo đường dẫn {2} ô.
 	Euclidean	Euclid
 	Even	Đều
 	Every cube rounded, grooves between them	Mọi khối lập phương bo tròn, có rãnh giữa chúng
@@ -497,13 +562,25 @@
 	Export mesh…	Xuất lưới…
 	Export models…	Xuất mô hình…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Tùy chọn xuất và ngân sách cho một loại game: desktop, mobile, web hoặc một tệp hồ sơ đã lưu
+	Export profile {0}.	Hồ sơ xuất {0}.
 	Export sprite animation	Xuất hoạt ảnh sprite
 	Export sprite sheet	Xuất sprite sheet
 	Export the models to	Xuất các mô hình vào
 	Export the variants to	Xuất các biến thể vào
+	Export tileset — a glb with a node per tile and a .tileset.json	Xuất bộ ô — một glb với một node cho mỗi ô và một .tileset.json
 	Export tileset…	Xuất bộ ô…
 	Export variants…	Xuất biến thể…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Xuất biến thể… ghi manifest mới chỉ với các bộ đã xuất thay vì gộp vào manifest trong thư mục (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Đã xuất các biến thể vào {0}: {1}.
+	Exported {0} frames of {1} to {2}.	Đã xuất {0} khung hình của {1} vào {2}.
+	Exported {0} frames to {1} and {2}.	Đã xuất {0} khung hình vào {1} và {2}.
+	Exported {0} frames to {1}.	Đã xuất {0} khung hình vào {1}.
+	Exported {0} models to {1}.{2}	Đã xuất {0} mô hình vào {1}.{2}
+	Exported {0} models; {1} failed: {2}	Đã xuất {0} mô hình; {1} thất bại: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Đã xuất {0} tứ giác vào {1} ở mức chi tiết 1/{2} (hình bóng {3} trên, {4} trước, {5} bên).
+	Exported {0} quads to {1}.	Đã xuất {0} tứ giác vào {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	Đã xuất {0} ô, {1} tam giác, vào {2}.
+	Exported {0} triangles to {1}, {2}.	Đã xuất {0} tam giác vào {1}, {2}.
 	Exported {0}.	Đã xuất {0}.
 	Exposure	Phơi sáng
 	Extra cells between neighbouring clumps; larger shows more dark core.	Thêm ô giữa các cụm lân cận; lớn hơn thì lộ nhiều lõi tối hơn.
@@ -532,6 +609,7 @@
 	Fill holes	Lấp lỗ
 	Fill pockets	Lấp hốc
 	Fill polygon	Lấp đa giác
+	Filled the outline: {0} cells changed.	Đã lấp viền: {0} ô thay đổi.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Độ rộng bo nối tính bằng ô nơi các hình gặp nhau: 0 là hợp cứng, 2 đến 6 làm chúng hòa vào nhau như đất sét.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Lấp hố và xóa gai, giữ màu. Nó cũng xóa mọi thứ dày một ô.
 	Filter	Bộ lọc
@@ -549,12 +627,15 @@
 	Fit scale	Tỉ lệ khớp
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Khớp kéo giãn ảnh lên hộp như nhìn từ góc nhìn; tắt thì đặt nó theo Ô / px, căn giữa và đứng trên đáy hộp, như Khoét từ góc nhìn làm.
 	Fit to views	Khớp với góc nhìn
+	Fit to views: turn on a view in Carve from views.	Khớp với góc nhìn: hãy bật một góc nhìn trong Khoét từ góc nhìn.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Đã khớp: {0}; thêm {1}, xóa {2}, tô lại màu {3}.
 	Flat	Phẳng
 	Flat ends	Đầu phẳng
 	Flat palette colours, no light, from this camera angle	Màu bảng màu phẳng, không ánh sáng, từ góc máy quay này
 	Flat top	Đỉnh phẳng
 	Flatten	Làm phẳng
 	Flip	Lật
+	Flipped the object across {0}.	Đã lật đối tượng qua {0}.
 	Flood	Loang
 	Flood Select	Chọn loang
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Loang nền từ viền vùng cắt, lan sang lân cận trong khoảng cách RGB này, cho nền kiểu ảnh chụp hoặc chuyển sắc (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Khoảng cách lấy nét tính bằng ô, khi khẩu độ trên 0.
 	Folder	Thư mục
 	Foliage	Tán lá
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Tán lá: {0} cụm, thêm {1} ô, tô lại màu {2}, xóa {3}.
 	Follow	Bám theo
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Cho sinh vật nhỏ (20 đến 60 ô): các góc nhìn của Khoét từ góc nhìn, pixel hóa theo hộp của đối tượng.
 	Frame	Khung hình
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Từ ảnh: mỗi pixel được lượng tử hóa về ô màu gần nhất. Tắt thì tô ô màu đang dùng nơi ảnh có nét mực.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Từ góc nhìn: mỗi ô lấy pixel của góc nhìn có bề mặt gần nhất, lượng tử hóa theo bảng màu. Tắt thì lấp bằng ô màu đang dùng.
 	From views	Từ góc nhìn
+	From: name the slots of the crown to re-cluster	Từ: nêu các ô màu của tán cần gom cụm lại
+	From: {0}	Từ: {0}
 	Front	Trước
 	Front–back	Trước–sau
+	Froxel can now read and write {0} and everything in it.	Froxel giờ có thể đọc và ghi {0} cùng mọi thứ trong đó.
 	Froxel core	Lõi Froxel
 	Froxel export profile	Hồ sơ xuất Froxel
 	Froxel project	Dự án Froxel
 	Full	Đầy đủ
 	Game	Game
 	Game view	Chế độ xem Game
+	Game view: yaw {0}, pitch {1}, orthographic.	Chế độ xem Game: yaw {0}, pitch {1}, trực giao.
+	Game view: yaw {0}, pitch {1}, perspective.	Chế độ xem Game: yaw {0}, pitch {1}, phối cảnh.
 	Gap	Khe hở
 	Gap depth under the surface, in cells.	Độ sâu khe dưới bề mặt, tính bằng ô.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Khoảng khe giữa các ván, tính bằng ô: rỗng xuyên qua ván xuống đất.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Tạo vòng đi bộ lặp cho bộ xương hai chân
 	Generate walk	Tạo dáng đi
 	Generator	Trình tạo
+	Generator: {0}.	Trình tạo: {0}.
 	Geodesic	Trắc địa
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Trắc địa: mỗi ô thuộc về seed gần nhất xuyên qua khối đặc, nên hàm không lấy má băng qua miệng. Tắt: khoảng cách đường thẳng.
 	Geometry	Hình học
@@ -605,9 +693,14 @@
 	Gores	Múi
 	Grab	Kéo
 	Gradient	Chuyển sắc
+	Gradient from {0} to {1}.	Chuyển sắc từ {0} đến {1}.
 	Grant Folder Access…	Cấp quyền truy cập thư mục…
 	Grant Froxel access to a folder	Cấp cho Froxel quyền truy cập thư mục
 	Greedy-merge coplanar faces of one palette slot.	Gộp tham lam các mặt đồng phẳng của cùng một ô màu.
+	Grew {0} cells, painted {1}.	Đã mọc {0} ô, tô {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Đã mọc {0} ô, tô {1}; rèm: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Đã mọc {0} ô, tô {1}; đệm: {2}, rèm phủ: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Đã mọc {0} ô, tô {1}; sợi: {2}, hoa: {3}.
 	Grid	Lưới
 	Groove	Rãnh
 	Groove between bricks, in cells	Rãnh giữa các viên gạch, tính bằng ô
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Nhập vào đối tượng mới, hoặc vào đối tượng đang hoạt động.
 	Import mesh	Nhập lưới
 	Imported clips: {0}	Đã nhập clip: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Đã nhập {0} ô ({1} bên trong, {2} x {3} x {4}) vào {5}, {6} ô màu, {7} mới.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Ở chế độ đối tượng, kéo trong khung nhìn để vẽ các bản sao liên kết dọc nét, cách nhau Khoảng cách; chúng được đặt trong một bước hoàn tác khi nét kết thúc
 	Include hidden objects.	Bao gồm đối tượng ẩn.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Các hộp bao gồm x0 y0 z0 x1 y1 z1, mỗi dòng một hộp, theo ô cục bộ của đối tượng hoạt động hoặc, với Thế giới, theo ô thế giới. Ô nằm trong bất kỳ hộp nào được lấy. Để trống thì chỉ lấy theo ô màu.
@@ -702,17 +796,22 @@
 	Inflate	Phồng
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Tô mực lại, bằng màu riêng của ảnh, các vùng nền mà ý tưởng bao quanh (tối đa một phần mười nét mực): mắt và răng trắng trên nền trắng, mà quy tắc nền loại bỏ (MCP fillHoles).
 	Insert voxels	Chèn voxel
+	Inserted visible voxels from {0} as {1} static objects.	Đã chèn các voxel hiển thị từ {0} thành {1} đối tượng tĩnh.
+	Insertion would exceed the editor's world bounds.	Việc chèn sẽ vượt quá giới hạn thế giới của trình chỉnh sửa.
 	Inset	Lùi vào
+	Inset: one number, or z inset pairs	Lùi vào: một số, hoặc các cặp z lùi vào
 	Inspector	Thanh thuộc tính
 	Instances: {0}	Bản thể: {0}
 	Intensity	Cường độ
 	Intersect	Giao
+	Intersect: select the box the shape fills first.	Giao: hãy chọn trước hộp mà hình sẽ lấp.
 	Into	Vào
 	Invalid asset folder for {0}	Thư mục tài nguyên không hợp lệ cho {0}
 	Invert	Đảo ngược
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Đảo ngược lấy mọi ô mà hộp và ô màu không chọn. Sao chép thì vẫn để các ô trong đối tượng hoạt động.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   thiếu {1}%   thừa {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, thiếu {1}%, thừa {2}%. Lớp phủ: {3}
 	Island	Đảo
 	Isolate	Cô lập
 	Isometric, 8 directions	Isometric, 8 hướng
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Giữ các voxel này và thôi theo mẫu
 	Keep thin	Giữ phần mỏng
 	Keep this variation with its script and values as a template in My models	Giữ biến thể này cùng script và giá trị làm mẫu trong Mô hình của tôi
+	Kept the cells inside; {0} removed.	Đã giữ các ô bên trong; xóa {0}.
 	Key	Khóa
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Đặt khóa đi tại chỗ vào clip đang chọn hoặc clip mới walk: chân chạm đất, đầu gối hướng trước, hông nhún
 	Key pose	Tư thế khóa
@@ -748,6 +848,8 @@
 	Knots	Mắt gỗ
 	LOD	LOD
 	LOD fill	Độ lấp LOD
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	Đã đặt {0} ô ({1} thay đổi) quanh {2}, thêm {3} ở phía đối xứng.
+	Laid {0} cells ({1} changed) around {2}.	Đã đặt {0} ô ({1} thay đổi) quanh {2}.
 	Language	Ngôn ngữ
 	Largest only	Chỉ lớn nhất
 	Last	Cuối
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Khoảng cách nhỏ nhất giữa đáy hai bản sao, tính cả các bản sao đã có
 	Least weight a new live frame gets	Trọng số tối thiểu khung hình trực tiếp mới nhận
 	Leave out	Bỏ ra
+	Leave out: {0}	Bỏ ra: {0}
 	Leave the last key out: the first frame follows it	Bỏ khóa cuối: khung đầu theo sau nó
 	Leave the table	Rời bàn
 	Left	Trái
@@ -784,6 +887,7 @@
 	Light presets…	Preset ánh sáng…
 	Lighten	Làm sáng
 	Lighting presets	Thiết lập sẵn ánh sáng
+	Lighting presets: {0}.	Thiết lập sẵn ánh sáng: {0}.
 	Line	Đường thẳng
 	Linear	Tuyến tính
 	Lines	Đường nét
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Các bản sao liên kết của đối tượng này ở những chỗ ngẫu nhiên quanh nó, theo một hạt giống.
 	Linked instance	Bản thể liên kết
 	List	Danh sách
+	Loaded {0} voxels from {1}.	Đã tải {0} voxel từ {1}.
+	Loaded {0} voxels in {1} objects from {2}.	Đã tải {0} voxel trong {1} đối tượng từ {2}.
 	Loading…	Đang tải…
 	Load…	Tải…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Số thùy mà các cụm được nhóm vào, chia bởi rãnh sâu hơn; 0 là không có.
 	Lock	Khóa
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	Đã loft {0} ô dọc theo đường dẫn {1} ô.
 	Long-press to redo	Nhấn giữ để làm lại
 	Longest	Dài nhất
 	Loop	Lặp
@@ -869,8 +976,10 @@
 	Make gradient	Tạo chuyển sắc
 	Make independent	Tách riêng
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Chỉ ánh xạ màu vào các chỉ số bảng màu này, không đổi bảng màu. Để trống thì lượng tử hóa vào bảng màu.
+	Marker {0} set.	Đã đặt điểm đánh dấu {0}.
 	Markers	Điểm đánh dấu
 	Markers on preview	Điểm đánh dấu trên xem trước
+	Markers were not loaded: {0}	Không tải được điểm đánh dấu: {0}
 	Marquee	Khung chọn
 	Mask	Mặt nạ
 	Mask weight	Trọng số mặt nạ
@@ -881,13 +990,17 @@
 	Max boxes	Số hộp tối đa
 	Max tilt	Độ nghiêng tối đa
 	Measure	Đo
+	Measure a 2 x 2 sheet first.	Hãy đo một bảng 2 x 2 trước.
 	Measure sheet	Đo bảng
+	Measure: choose a views sheet.	Đo: chọn một bảng góc nhìn.
+	Measured {0} views{1}.	Đã đo {0} góc nhìn{1}.
 	Meet	Nối
 	Melt bumps and pits under the drag	Làm tan chỗ lồi và lõm dưới vùng kéo
 	Merge	Gộp
 	Merge faces	Gộp mặt
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Gộp mặt của mọi ô màu và tô mỗi ô vào texture atlas màu riêng mỗi lưới thay vì bảng màu.
 	Merged faces in a colour atlas with baked occlusion, no budget	Các mặt gộp trong atlas màu có che khuất nướng sẵn, không có ngân sách
+	Mesh	Lưới
 	Metadata	Siêu dữ liệu
 	Metal	Kim loại
 	Metallic	Độ kim loại
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Đối xứng bề mặt gần qua giữa bao cho mặt xa.
 	Mirror the picture left to right.	Lật hình từ trái sang phải.
 	Mirror x	Đối xứng x
+	Mirror: `{0}` is not a number	Đối xứng: `{0}` không phải là số
 	Missing or linked model for {0}	Thiếu mô hình hoặc mô hình liên kết cho {0}
 	Missing side	Cạnh còn thiếu
 	Mode	Chế độ
@@ -963,9 +1077,14 @@
 	No markers.	Không có điểm đánh dấu.
 	No matching models. Clear the search or filters.	Không có mô hình phù hợp. Xóa tìm kiếm hoặc bộ lọc.
 	No presets file	Không có tệp preset
+	No recovery copy {0}	Không có bản khôi phục {0}
 	No reference	Không có tham chiếu
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Không phép xóa nào để lại ô mỏng hơn chừng này ô (đoạn ngắn nhất theo x, y hoặc z) trừ khi nó vốn đã vậy. 1 là tắt; 2 giữ chân và vây ít nhất hai ô.
+	No sheet yet.	Chưa có bảng.
 	No snap	Không bắt dính
+	No such finding.	Không có phát hiện này.
+	No such object.	Không có đối tượng này.
+	No visible voxel cells to insert.	Không có ô voxel hiển thị nào để chèn.
 	Noise	Nhiễu
 	Noise feature size in cells	Kích thước đặc điểm nhiễu tính bằng ô
 	Noise layers	Số lớp nhiễu
@@ -976,10 +1095,14 @@
 	None	Không
 	Normal	Pháp tuyến
 	Normal limit	Giới hạn pháp tuyến
+	Not enough free palette slots. Open a copy instead.	Không đủ ô màu trống trong bảng màu. Hãy mở một bản sao.
 	Nothing to frame: the scene is empty.	Không có gì để khung: cảnh trống.
 	Nothing to frame: the selection is empty.	Không có gì để khung: vùng chọn trống.
+	Nothing to repair.	Không có gì để sửa.
+	Nothing to smooth.	Không có gì để làm mịn.
 	Number of splinters.	Số dăm gỗ.
 	Object	Đối tượng
+	Object `{0}` has two modifier stacks in the file; the second was left out.	Đối tượng `{0}` có hai chồng bộ điều chỉnh trong tệp; chồng thứ hai bị bỏ ra.
 	Objects	Các đối tượng
 	Objects below this one move, turn, and snap with it.	Các đối tượng bên dưới đối tượng này di chuyển, xoay và bám theo nó.
 	Occlusion	Che khuất
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Chỉ ô có z trong dải này, như mực nước. Tảo thưa dần từ đáy lên đỉnh.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Chỉ các mặt hướng trong phạm vi 60 độ của hướng này. +Z bật Trên và −Z bật Dưới, những mặt duy nhất hướng như vậy.
 	Only the shape's outer edges rounded	Chỉ bo tròn cạnh ngoài của hình
+	Only {0} objects with modifier stacks can be saved.	Chỉ lưu được {0} đối tượng có chồng bộ điều chỉnh.
+	Only: {0}	Chỉ: {0}
 	Op	Thao tác
 	Open	Mở
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Mở biến thể này thành bản sao chưa lưu, giữ script và tham số
 	Opened a copy of {0}.	Đã mở một bản sao của {0}.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Đã mở một bản sao của {0}. Chụm bằng cả hai tay để di chuyển, xoay hoặc đổi tỉ lệ.
+	Opened a copy of {0}. {1}	Đã mở một bản sao của {0}. {1}
 	Opened {0}.	Đã mở {0}.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Mở một bản sao trên đế. Chụm bằng cả hai tay để di chuyển, xoay hoặc đổi tỉ lệ.
 	Open…	Mở…
 	Optimize	Tối ưu
 	Optimize to views	Tối ưu theo góc nhìn
+	Optimize to views: turn on a view in Carve from views.	Tối ưu theo góc nhìn: hãy bật một góc nhìn trong Khoét từ góc nhìn.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Đã tối ưu, độ khớp {0}; thêm {1}, xóa {2}, tô lại màu {3}.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Tùy chọn: một ô của phần được giữ lại. Phần của seed được cắt khỏi nó trước tại cổ mảnh nhất giữa hai phần, để người cưỡi chạm vào vỏ được tách ra. Để trống: không cắt.
 	Orient	Định hướng
 	Orient to views	Định hướng theo góc nhìn
+	Orient to views: turn on a view in Carve from views.	Định hướng theo góc nhìn: hãy bật một góc nhìn trong Khoét từ góc nhìn.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Đã định hướng: IoU {0} → {1}; x y z chuyển thành {2} (yaw {3}).
 	Origin	Gốc
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Gốc x y z và kích thước x y z của các ô có thể tô. Để trống là giới hạn của đối tượng.
 	Orthographic	Trực giao
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Ra khỏi gỗ, về phía phần bị gãy ra.
 	Outline	Viền
 	Outline from selection	Viền từ vùng chọn
+	Outline of {0} points from the selection.	Viền gồm {0} điểm từ vùng chọn.
 	Outline points, one u v pair per line, in order	Các điểm đường viền, mỗi dòng một cặp u v, theo thứ tự
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Viền các phần và bộ xương tại các khóa quanh đầu phát: đỏ trước, xanh sau
 	Outside the build area.	Ngoài vùng xây dựng.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Tô cả hai phía trong một bước: công cụ chạy lại ở phía bên kia mặt phẳng ngang trục, trên bề mặt của phía đó, với hình được lật. Mặt phẳng là tâm đối tượng trừ khi Tại cho tọa độ tính bằng ô (bội số của 0.5; ô c trải từ c..c+1, nên 16 hoán đổi ô 15 và 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Tô mọi đối tượng hiển thị cùng lúc (các phần rig che nhau khỏi góc nhìn), thay vì chỉ đối tượng hoạt động.
 	Paint from view	Tô từ góc nhìn
+	Paint from view: choose an image.	Tô từ góc nhìn: chọn một ảnh.
 	Paint from views	Tô từ các góc nhìn
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Tô từ các góc nhìn: chọn một bảng, hoặc bật góc nhìn trong Khoét từ góc nhìn.
+	Paint from views: list the slots to quantise into.	Tô từ các góc nhìn: liệt kê các ô màu để lượng tử hóa vào.
 	Paint plates	Tô tấm
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Tô che khuất dò tia và mặt trời có bóng vào atlas màu, mỗi mặt ô một texel, để vẽ không đổ bóng trong game. Cần Atlas màu.
 	Paint voxels with random selected colors	Tô voxel bằng các màu đã chọn ngẫu nhiên
 	Paint voxels with selected color	Tô voxel bằng màu đã chọn
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Đã tô {0} ô ({1} thay đổi) từ lưới {2}{3}.
+	Painted {0} linked copies	Đã vẽ {0} bản sao liên kết
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	Đã tô {0} trên {1} ô bề mặt ({2} thay đổi, {3} hòa ở đường nối); {4} ô không góc nhìn nào thấy giữ nguyên ô màu.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Đã tô {0} tấm trên {1} ô ({2} ô đường nối, {3} thay đổi).
 	Pairs	Các cặp
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Các cặp từ>đến, như 3>5 4>6: mọi ô của ô màu 3 thành 5. Đích 0 là xóa. Các cặp áp dụng cùng lúc, nên 3>4 4>3 hoán đổi.
 	Palette	Bảng màu
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Ô màu mà màu góc nhìn rơi vào, gần nhất trước, như 3 4 7. Để trống thì tạo một ô màu cho mỗi màu góc nhìn.
 	Palette slots; 0 leaves one out.	Các ô màu; 0 bỏ qua một lớp.
 	Palettes	Các bảng màu
+	Palettes: {0}	Các bảng màu: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Phép chiếu song song trong khung nhìn, bộ dò tia và ảnh đã lưu.
 	Parametric	Tham số
 	Parent	Cha
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Số lượt: mỗi lượt bo tròn thêm một lần các cạnh và góc ngoài
 	Paste	Dán
 	Paste color	Dán màu
+	Pasted the copied color.	Đã dán màu đã sao chép.
 	Patch	Mảng
 	Patches tried per round	Số mảng thử mỗi vòng
 	Path	Đường dẫn
@@ -1118,6 +1258,11 @@
 	Pixel art	Pixel art
 	Pixelate	Pixel hóa
 	Pixelate views	Pixel hóa góc nhìn
+	Pixelate views: Size needs one axis, such as 0 20 0.	Pixel hóa góc nhìn: Kích thước cần một trục, như 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Pixel hóa góc nhìn: chọn một bảng, hoặc bật góc nhìn trong Khoét từ góc nhìn.
+	Pixelated views PNG	PNG góc nhìn đã pixel hóa
+	Pixelated {0} views into {1} colours, box {2}.	Đã pixel hóa {0} góc nhìn thành {1} màu, hộp {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Đã pixel hóa {0} góc nhìn thành {1} màu, hộp {2}; đã ghi {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Số pixel bên trong mép mỗi hình bóng mà màu được đọc từ đó, để nền khử răng cưa không rơi lên mô hình.
 	Pixels kept clear inside each frame's edge	Số pixel để trống bên trong mép mỗi khung hình
 	Pixels near the key colour are background.	Pixel gần màu khóa là nền.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Đặt đế trước mặt bạn, hoặc chụm vào một chiếc bàn được làm nổi bật.
 	Place the planned copies, as one undo step	Đặt các bản sao dự kiến trong một bước hoàn tác
 	Place {0} on the table	Đặt {0} lên bàn
+	Placed {0} joint pivots	Đã đặt {0} pivot khớp
 	Placement	Vị trí
 	Placement turn	Hướng xoay khi đặt
 	Plane	Mặt phẳng
 	Planks	Ván
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Ván: {0} tấm ván trong {1} hàng, {2} mạch đầu, khắc {3} ô, {4} có bụi bẩn.
 	Planned: {0}	Dự kiến: {0}
 	Plant	Cây
 	Plate length range in cells along the grain.	Khoảng chiều dài tấm tính bằng ô dọc thớ.
 	Plate slots	Ô màu tấm
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Ô màu tấm, vài tông vỏ cây; mỗi tấm lấy một, nên tông đổi theo từng tấm, không thành sọc. Để trống là ô màu đang dùng.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Khoảng chiều rộng tấm tính bằng ô quanh gỗ, hoặc ngang tấm phẳng như sàn tàu.
+	Plates	Tấm
 	Plates in the band.	Số tấm trong dải.
 	Plates per ring from the centre out, such as 5 9.	Số tấm mỗi vòng từ tâm ra, như 5 9.
+	Plates: ring `{0}` is not a plate count	Tấm: vòng `{0}` không phải là số tấm
 	Play	Phát
 	Play the clip in the viewport from the playhead	Phát clip trong khung nhìn từ đầu phát
 	Point	Điểm
 	Point at selection	Điểm tại vùng chọn
+	Point removed.	Đã xóa điểm.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Chỉ bằng đầu ngón trỏ; chụm ngón cái và ngón trỏ để xây. Các cú chụm bằng ánh nhìn không được dùng.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Điểm: tâm trên cùng của vùng chọn. Hộp: hộp va chạm trên vùng chọn. Đầu nối: đầu ghép nối tại tâm vùng chọn.
 	Points	Các điểm
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Đang chuẩn bị render…
 	Preset…	Thiết lập sẵn…
 	Preview	Xem trước
+	Preview a repair first.	Hãy xem trước một lần sửa trước.
 	Preview failed	Xem trước thất bại
 	Preview failed.	Xem trước thất bại.
 	Preview light	Ánh sáng xem trước
 	Preview the cells this changes before applying it	Xem trước các ô thao tác này thay đổi trước khi áp dụng
 	Preview variations before opening or inserting	Xem trước biến thể trước khi mở hoặc chèn
+	Preview {0} triangles (unmerged).	Xem trước {0} tam giác (chưa gộp).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Xem trước {0} tam giác (chưa gộp); xuất {1} tam giác, {2} tứ giác với tùy chọn của bảng Xuất.
+	Preview {0} triangles (unmerged); export: {1}	Xem trước {0} tam giác (chưa gộp); xuất: {1}
 	Prism	Lăng trụ
 	Probabilistic	Xác suất
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Thủy tinh xác suất khúc xạ và phản xạ theo Fresnel; Hấp thụ là tia thẳng có nhuộm màu.
 	Profile	Biên dạng
 	Project	Chiếu
+	Project {0}: {1} outputs, {2} stale.	Dự án {0}: {1} đầu ra, {2} đã cũ.
 	Protect	Bảo vệ
+	Protect: at most {0} boxes	Bảo vệ: tối đa {0} hộp
+	Protect: {0}	Bảo vệ: {0}
 	Pull the cells under the press along the drag, in the view plane	Kéo các ô dưới chỗ nhấn theo hướng kéo, trong mặt phẳng nhìn
 	Push the surface in (dig) along the drag	Đẩy bề mặt vào (đào) theo hướng kéo
 	Push the surface out along the drag	Đẩy bề mặt ra theo hướng kéo
@@ -1192,6 +1349,7 @@
 	Raggedness	Độ lởm chởm
 	Raise columns on object	Dựng cột trên đối tượng
 	Raise columns on selection	Dựng cột trên vùng chọn
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Đã nâng {0} cột ở đỉnh {1}: thêm {2} ô, cắt {3}.
 	Random	Ngẫu nhiên
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Thay đổi ngẫu nhiên độ sâu và vị trí mỗi hốc, theo Seed. 0 giữ đều đặn.
 	Random change of each brick's height	Thay đổi ngẫu nhiên chiều cao mỗi viên gạch
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Các hốc đều quanh trục. Trụ vuông cạnh s có 4 (s - 1) ô bề mặt một vòng, nên 2 (s - 1) rãnh xen kẽ rãnh và gờ.
 	Recolor	Tô lại màu
 	Recolor to the active palette slot	Tô lại bằng ô màu đang dùng
+	Recolor: `{0}` is not a slot 0..255	Tô lại màu: `{0}` không phải ô màu 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Tô lại màu: `{0}` không phải from>to, như 3>5
+	Recolor: give pairs from>to, such as 3>5	Tô lại màu: cho các cặp from>to, như 3>5
+	Recolored {0} voxels.	Đã tô lại màu {0} voxel.
 	Recolour the surface instead of adding a layer on it.	Tô lại bề mặt thay vì thêm lớp lên trên.
+	Recoloured {0} of {1} matching cells{2}.	Đã tô lại màu {0} trên {1} ô khớp{2}.
 	Recover	Khôi phục
 	Recover unsaved work	Khôi phục công việc chưa lưu
 	Recover unsaved work?	Khôi phục phần việc chưa lưu?
+	Recovered a copy. Save it under a new name.	Đã khôi phục một bản sao. Hãy lưu nó với tên mới.
 	Recovered unsaved work.	Đã khôi phục phần việc chưa lưu.
+	Recovery copy failed: {0}	Bản khôi phục thất bại: {0}
 	Rectangle	Hình chữ nhật
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Các hình chữ nhật cần bỏ, như người cưỡi: x y width height mỗi dòng, tính bằng pixel ảnh như Cắt khung (MCP erase).
 	Redo	Làm lại
 	Reduce palette	Giảm bảng màu
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Giảm bảng màu: liệt kê các ô màu hoặc màu #rrggbb để bám vào.
 	Reference	Tham chiếu
 	Reference…	Tham chiếu…
 	Refresh	Làm mới
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Xóa khóa đã chọn trên dòng thời gian khỏi mọi xương
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Xóa các ô đặc mà phép quét phủ thay vì lấp: vết cắt xiên dọc đường viền khép kín hoặc cong. Bảng màu, Họa tiết, Chu kỳ, Chế độ và Seed không áp dụng.
 	Remove this marker (MCP remove_marker).	Xóa điểm đánh dấu này (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Đã gỡ chồng bộ điều chỉnh; nguồn đã trở lại. Hoàn tác sẽ khôi phục các voxel đã điều chỉnh.
 	Render	Render
 	Render frame	Render khung hình
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	Chế độ Render hiển thị khung hình dò tia. Chuyển sang Chỉnh sửa để thay đổi voxel.
+	Repair cancelled; the model is unchanged.	Đã hủy sửa; mô hình không thay đổi.
 	Replace	Thay thế
 	Replace manifest	Thay manifest
 	Replace the ground in this box, as one undo step	Thay mặt đất trong hộp này, thành một bước hoàn tác
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Thay thế ghi mọi ô; Rỗng chỉ thêm vào ô rỗng; Tô thì tô lại ô đặc.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Thay thế ghi mọi ô; Rỗng chỉ thêm vào ô rỗng; Tô thì tô lại ô đặc; Giao xóa các ô đặc ngoài vùng pha trộn.
 	Replace, fill only empty cells, or paint solid ones	Thay thế, chỉ lấp ô rỗng, hoặc tô ô đặc
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Đã thay lần lưu đang chờ. Sẽ lưu khi khung hình đạt {0} mẫu.
 	Reset	Đặt lại
 	Reset bone	Đặt lại xương
 	Rest	Nghỉ
@@ -1266,12 +1436,16 @@
 	Road	Đường
 	Road width	Độ rộng đường
 	Road width in cells	Độ rộng đường tính bằng ô
+	Road {0}: at least two x y points.	Đường {0}: ít nhất hai điểm x y.
+	Road {0}: numbers only, in x y pairs.	Đường {0}: chỉ nhập số, theo cặp x y.
 	Roads	Các con đường
 	Rock	Đá
 	Roll	Lăn
 	Rolling hills, or an island that falls to the floor at the edge	Đồi thoải, hoặc đảo dốc xuống sàn ở rìa
 	Root	Gốc
 	Rotate 90°	Xoay 90°
+	Rotated the object 90° clockwise about {0}.	Đã xoay đối tượng 90° theo chiều kim đồng hồ quanh {0}.
+	Rotated the object 90° counterclockwise about {0}.	Đã xoay đối tượng 90° ngược chiều kim đồng hồ quanh {0}.
 	Rotation	Xoay
 	Roughness	Độ nhám
 	Round	Tròn
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Seed lấy mẫu: cùng seed cho cùng nhiễu, khung hình này qua khung hình khác
 	Sand	Cát
 	Sapwood	Gỗ dác
+	Sapwood: {0}	Gỗ dác: {0}
 	Save	Lưu
 	Save As…	Lưu thành…
 	Save Render	Lưu render
+	Save Render cancelled: {0}.	Đã hủy Lưu render: {0}.
 	Save a new model	Lưu mô hình mới
 	Save changes to {0} before closing?	Lưu thay đổi trong {0} trước khi đóng?
 	Save changes to {0}?	Lưu thay đổi cho {0}?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lưu hướng xoay này làm Nghỉ của xương, để phần giữ góc trong tệp và bản xuất glTF (MCP set_bone restFromPose)
 	Save to Documents	Lưu vào Tài liệu
 	Save to My models	Lưu vào Mô hình của tôi
+	Saved a contact sheet of {0} tiles to {1}.	Đã lưu bảng xem trước gồm {0} ô vào {1}.
+	Saved export profile {0}.	Đã lưu hồ sơ xuất {0}.
+	Saved render to {0}.	Đã lưu render vào {0}.
+	Saved {0} voxels in {1} objects to {2}.	Đã lưu {0} voxel trong {1} đối tượng vào {2}.
+	Saved {0} voxels to {1}.	Đã lưu {0} voxel vào {1}.
 	Saved {0}.	Đã lưu {0}.
+	Saved {0}. {1}	Đã lưu {0}. {1}
 	Save…	Lưu…
+	Saving when the frame reaches {0} samples.	Sẽ lưu khi khung hình đạt {0} mẫu.
 	Scale	Tỉ lệ
 	Scale across the axis at the origin.	Tỉ lệ ngang trục tại gốc.
 	Scale at the end of the length.	Tỉ lệ ở cuối chiều dài.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Rải bản sao
 	Scatter over object	Rải trên đối tượng
 	Scatter over selection	Rải trên vùng chọn
+	Scattered {0} linked copies	Đã rải {0} bản sao liên kết
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	Đã rải {0} trên {1} bản sao liên kết; khoảng cách không còn chỗ cho thêm
+	Scattered {0} pieces; {1} found no room.	Đã rải {0} mảnh; {1} không tìm được chỗ.
 	Scene	Cảnh
 	Scene JSON	JSON cảnh
 	Script	Script
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Seed của họa tiết ngẫu nhiên.
 	Select a bone to pose it.	Chọn một xương để tạo tư thế.
 	Select a clip to play.	Chọn một clip để phát.
+	Select a region or add voxels first.	Hãy chọn một vùng hoặc thêm voxel trước.
+	Select a region or add voxels to scatter onto.	Hãy chọn một vùng hoặc thêm voxel để rải lên.
+	Select cells to add an ellipsoid over their box.	Chọn ô để thêm một ellipsoid lên hộp bao của chúng.
+	Select cells to add the ellipsoid that fills their box.	Chọn ô để thêm ellipsoid lấp đầy hộp bao của chúng.
+	Select cells to add their centre as a point.	Chọn ô để thêm tâm của chúng làm một điểm.
+	Select cells to place the marker.	Chọn ô để đặt điểm đánh dấu.
 	Select connected cells.	Chọn các ô liền kề.
 	Select every instance of this template	Chọn mọi bản thể của mẫu này
 	Select instances	Chọn các bản thể
+	Select the cells to keep clear, such as a ledge top.	Chọn các ô cần để trống, như mặt trên của một gờ.
 	Select the object and pick the voxels this is about	Chọn đối tượng và chọn các voxel liên quan
+	Select the outline's corner cells first.	Hãy chọn trước các ô góc của viền.
 	Select the preview to rotate	Chọn xem trước để xoay
 	Select voxels by color	Chọn voxel theo màu
 	Selection	Vùng chọn
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Đặt Vát cạnh trong mục Xuất để xem trước tại đây, trong khung nhìn chỉnh sửa.
 	Set the directions, camera, frame, and rows a kind of game uses	Đặt hướng, camera, khung hình và các hàng mà một loại game dùng
 	Set the export options and budget from a profile .json file	Đặt tùy chọn xuất và ngân sách từ một tệp hồ sơ .json
+	Set {0} Carve from views rows from the sheet.	Đã đặt {0} hàng Khoét từ góc nhìn từ bảng.
 	Shade	Đổ bóng
 	Shade cavities on object	Đổ bóng hốc trên đối tượng
 	Shade cavities on selection	Đổ bóng hốc trên vùng chọn
@@ -1374,6 +1569,10 @@
 	Shape at selection	Hình tại vùng chọn
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Hình dạng: xóa tia thừa và thêm một ô trên tia thiếu (chạm thân, bên trong mọi góc nhìn khác), chỉ giữ khi các góc nhìn khớp hơn. Màu: mỗi ô bề mặt lấy ô màu mà các góc nhìn thấy nó đồng thuận, theo trọng số mức hướng thẳng, làm mịn thành mảng. Khoét: ô trên cạnh mà hai góc nhìn tô khác nhau bị bỏ khi cả hai vẫn chạm thân phía sau và khớp hơn.
 	Shapes	Các hình
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Các hình: `{0}` trong `{1}` không phải số, sub, int, k=, slot= hoặc rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Các hình: `{0}` phải bắt đầu bằng sphere, ellipsoid, box, capsule hoặc torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Các hình: ellipsoid nhận x y z r hoặc x y z rx ry rz trong `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Các hình: {0} nhận {1} đến {2} số, không phải {3} trong `{4}`
 	Shard	Mảnh vỡ
 	Share of boards with a knot along the middle, with Dark.	Tỉ lệ ván có mắt gỗ ở giữa, với Tối.
 	Share of boards with a nail near each end, with Dark.	Tỉ lệ ván có đinh gần mỗi đầu, với Tối.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Ô màu của cột, thường là đá. 0 là ô màu đang dùng.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Ô màu của phần tối bên trong thấy qua khe giữa các cụm. 0 là ô đầu tiên của bảng màu.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Ô màu của đường giữa các hốc (gân vòm, gờ cột), độ rộng của chúng với múi, và số ô để nâng chúng lên. Ô màu 0 để nguyên chúng.
+	Slot {0} is {1}.	Ô màu {0} là {1}.
 	Slots	Ô màu
 	Slots both passes leave alone, such as the eyes.	Ô màu mà cả hai lượt bỏ qua, như mắt.
 	Slots laid out by the pattern; empty is the active slot.	Ô màu được xếp theo họa tiết; để trống là ô màu đang dùng.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Ô màu bỏ qua, như rêu, dây leo và dây thừng.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Ô màu có các ô không bao giờ bị xóa hay tô lại, như mắt đặt tay 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Ô màu có các ô mà việc khớp không bao giờ xóa hay tô lại, như mắt đặt tay 9 10. Chúng vẫn che và ẩn.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Ô màu {0} → {1}; {2} ô thay đổi, khử đốm {3}.
+	Slots: {0}	Ô màu: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Màu nhỏ riêng biệt (mắt, miệng) có ô màu riêng thay vì hòa vào cụm lớn.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Màu nhỏ riêng biệt (mắt, miệng) giữ ô màu riêng.
 	Smooth	Làm mịn
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Số lượt làm mịn trên bao.
 	Smooth selection	Làm mịn vùng chọn
 	Smooth weight	Trọng số mịn
+	Smoothed: {0} filled, {1} removed in 1 pass.	Đã làm mịn: lấp {0}, xóa {1} trong 1 lượt.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Đã làm mịn: lấp {0}, xóa {1} trong {2} lượt.
 	Snap	Bắt dính
 	Snap to grid	Bám vào lưới
 	Snapshot check	Kiểm tra bản chụp
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Bán kính dăm ở gốc.
 	Splinters	Dăm gỗ
 	Split	Tách
+	Split into {0} ({1} cells no path reached).	Đã tách thành {0} ({1} ô không đường dẫn nào tới được).
 	Split object	Tách đối tượng
 	Split parts	Tách phần
+	Split parts: add a line per part, such as `head 12 30 14`.	Tách phần: thêm một dòng cho mỗi phần, như `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Tách phần: dòng {0} là tên x y z [x y z ...], tên bone=NAME, hoặc tên marker=NAME
+	Split parts: line {0} needs a name	Tách phần: dòng {0} cần một tên
+	Split parts: line {0}: `{1}` is not a number	Tách phần: dòng {0}: `{1}` không phải là số
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Tách phần: dòng {0}: một mặt phẳng là nx ny nz ax ay az
+	Split parts: select cells first.	Tách phần: hãy chọn ô trước.
+	Split {0} cells into {1} (object {2}).	Đã tách {0} ô thành {1} (đối tượng {2}).
+	Split: `{0}` is not a whole number	Tách: `{0}` không phải số nguyên
+	Split: a box is 6 whole numbers, not `{0}`	Tách: một hộp là 6 số nguyên, không phải `{0}`
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: vẽ mô hình từ 4, 8 hoặc 16 hướng thành sprite sheet
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Hình vuông
 	Stack on	Xếp chồng lên
 	Stagger	So le
+	Staggered:	So le:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Đặt các bản sao lên trên một đối tượng khác, như địa hình, thay vì một mặt phẳng ở đáy đối tượng này
 	Start	Bắt đầu
 	Start the clip over at its end instead of stopping	Bắt đầu lại clip ở cuối thay vì dừng
@@ -1486,9 +1701,17 @@
 	Straight	Thẳng
 	Straight spans between the points instead of a smooth curve	Đoạn thẳng giữa các điểm thay vì đường cong mịn
 	Strand	Sợi
+	Strand cancelled.	Đã hủy sợi.
 	Strand length range in cells.	Khoảng chiều dài sợi tính bằng ô.
+	Strand removed.	Đã xóa sợi.
 	Strand {0}	Sợi {0}
 	Strand {0} of {1}	Sợi {0} / {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Sợi {0} trên {1}: kéo một điểm hoặc cả sợi, Shift-click chèn điểm, Delete xóa.
+	Strand: click the next point.	Sợi: nhấp điểm tiếp theo.
+	Strand: place at least two points.	Sợi: đặt ít nhất hai điểm.
+	Strand: point inserted.	Sợi: đã chèn điểm.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Sợi: {0} điểm. Enter hoặc Hoàn tất để thêm, Esc để hủy.
+	Strand: {0}.	Sợi: {0}.
 	Strands	Các sợi
 	Strands: {0}, boxes: {1}	{0} sợi, {1} hộp
 	Strength	Cường độ
@@ -1498,6 +1721,11 @@
 	Stripes	Sọc
 	Stripes around the tube	Sọc quanh ống
 	Stroke	Nét
+	Stroke: `{0}` is not a number	Nét: `{0}` không phải là số
+	Stroke: a point is x y z, not `{0}`	Nét: một điểm là x y z, không phải `{0}`
+	Stroke: give at least two points, one per line.	Nét: cho ít nhất hai điểm, mỗi dòng một điểm.
+	Stroke: select cells first.	Nét: hãy chọn ô trước.
+	Stroked {0} cells ({1} changed){2}.	Đã vẽ nét {0} ô ({1} thay đổi){2}.
 	Style	Kiểu
 	Sun	Mặt trời
 	Sun colour	Màu mặt trời
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Đung đưa và nhấp nhô của ô màu có chuyển động, chỉ trong khung nhìn chỉnh sửa
 	Sweep	Quét
 	Sweeps	Các lượt quét
+	Swept {0} cells along {1} cells of path.	Đã quét {0} ô dọc theo đường dẫn {1} ô.
+	Switch to Render and wait for a sample.	Chuyển sang Render và chờ một mẫu.
 	Symmetric	Đối xứng
 	Symmetry	Đối xứng
 	System Language	Ngôn ngữ hệ thống
 	TEXCOORD_0 steps for a face-by-face twinkle shader	Bước TEXCOORD_0 cho shader lấp lánh từng mặt
 	Take	Lấy
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Lấy mặt trời và ánh sáng môi trường của preset ánh sáng, như old_pond.
+	Tap a voxel to pick its color.	Chạm vào một voxel để lấy màu của nó.
 	Tap a voxel, or tap here to cancel	Chạm vào voxel, hoặc chạm vào đây để hủy
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Chạm: tắt, Nhanh, Cao (chất lượng Open Image Denoise); Nhanh mất khoảng nửa thời gian
 	Taper	Thu nhỏ dần
 	Target	Đích
 	Template	Mẫu
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	Mẫu `{0}` có {1} voxel; một mẫu đã lưu chứa tối đa {2}.
 	Temporal smooth	Làm mịn theo thời gian
 	Terrain	Địa hình
 	Texture	Texture
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Texture: texture màu gốc nhân hệ số nhân màu đỉnh, tại điểm gần nhất của bề mặt. Đỉnh: chỉ màu đỉnh.
 	That name is taken. Choose another name.	Tên đó đã được dùng. Hãy chọn tên khác.
-	The table did not open. Try again.	Bàn không mở được. Hãy thử lại.
 	The Froxel core did not start: {0}	Lõi Froxel không khởi động: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Bản Mac App Store chạy trong sandbox: công cụ MCP chỉ truy cập tệp bạn đã mở hoặc lưu ở đây và các thư mục bạn cấp quyền. Thư mục đã cấp quyền vẫn giữ sau khi mở lại.
 	The PNG of this view. Several views can be crops of one sheet.	PNG của góc nhìn này. Nhiều góc nhìn có thể là vùng cắt của một bảng.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	Kích thước lớn nhất của tệp glb; 0 là không giới hạn
 	The leaves' slot	Ô màu của lá
 	The length of a tooth along a step, in cells.	Chiều dài một răng dọc theo bậc, tính bằng ô.
+	The linked instance `{0}` has no object in the file; its link was left out.	Bản thể liên kết `{0}` không có đối tượng trong tệp; liên kết của nó bị bỏ ra.
+	The linked instances could not be read ({0}); each object was kept independent.	Không đọc được các bản thể liên kết ({0}); mỗi đối tượng được giữ độc lập.
 	The map's range spans the box along the view.	Phạm vi bản đồ trải theo hộp dọc góc nhìn.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Tên điểm đánh dấu, như ledge_top_4m; điểm cùng tên sẽ bị thay. Nút glTF lấy tên này.
+	The modifier stack of `{0}` has no object in the file; it was left out.	Chồng bộ điều chỉnh của `{0}` không có đối tượng trong tệp; nó bị bỏ ra.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Không đọc được các chồng bộ điều chỉnh ({0}); chúng bị bỏ ra và voxel được giữ.
+	The modifiers failed.	Bộ điều chỉnh thất bại.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Bộ điều chỉnh sẽ tạo {0} voxel trở lên, vượt giới hạn {1}.
+	The modifiers would put voxels outside the editor's world.	Bộ điều chỉnh sẽ đặt voxel ra ngoài thế giới của trình chỉnh sửa.
 	The most the surface moves, in cells	Bề mặt dịch chuyển tối đa, tính bằng ô
 	The most the surface moves, in cells.	Bề mặt dịch chuyển tối đa, tính bằng ô.
 	The most triangles the glb may have; 0 is no limit	Số tam giác nhiều nhất trong glb; 0 là không giới hạn
 	The move was cancelled.	Đã hủy di chuyển.
 	The needles' slot	Ô màu của lá kim
+	The object changed while the modifiers ran; that stack change was dropped.	Đối tượng đã thay đổi khi bộ điều chỉnh đang chạy; thay đổi chồng đó đã bị bỏ.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Không đọc được phân cấp đối tượng ({0}); mọi đối tượng được giữ ở cấp trên cùng.
 	The outline's plane; it is extruded along the other axis	Mặt phẳng của đường viền; nó được đùn theo trục còn lại
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	Đối tượng cha `{0}` của `{1}` không có trong tệp; đối tượng được để ở cấp trên cùng.
+	The parent of `{0}` was left out: the object is not in the file.	Đối tượng `{0}` không có trong tệp, nên đối tượng cha của nó bị bỏ ra.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Hình để dán lên bề mặt: mắt, miệng, vằn. Pixel nền để nguyên bề mặt.
 	The plane's cell edge on this axis	Mép ô của mặt phẳng trên trục này
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Tọa độ mặt phẳng dọc trục tính bằng ô; để trống là giữa giới hạn đối tượng.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Xem trước vẫn đang tải.
 	The preview pose as it is in the editor	Tư thế xem trước như trong trình chỉnh sửa
 	The same seed gives the same voxels	Cùng seed cho cùng voxel
+	The scene changed since the check. Check again.	Cảnh đã thay đổi từ lần kiểm tra. Hãy kiểm tra lại.
 	The scene changed since this check. Check again.	Cảnh đã thay đổi từ lần kiểm tra này. Hãy kiểm tra lại.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Ô màu đường nối, hoặc Rãnh để cắt đường nối sâu Độ sâu đường nối ô.
+	The selection lies on a line in this plane; pick another plane or more cells.	Vùng chọn nằm trên một đường thẳng trong mặt phẳng này; hãy chọn mặt phẳng khác hoặc thêm ô.
 	The selection's centre.	Tâm vùng chọn.
 	The shape generated inside the box	Hình được tạo bên trong hộp
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Hình nội tiếp trong hộp vùng chọn. Đối tượng hoạt động giữ nguyên các ô bên trong nó, và mất phần còn lại.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Các ô màu mà màu được lượng tử hóa vào, như 3 4 7.
 	The sprite build stopped unexpectedly.	Việc dựng sprite dừng bất ngờ.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Nửa góc đĩa mặt trời tính bằng độ; 0 là bóng sắc.
+	The table did not open. Try again.	Bàn không mở được. Hãy thử lại.
 	The table has changes that are not saved.	Bàn có thay đổi chưa được lưu.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Mẫu của `{0}` bị thiếu trong tệp; nó được dựng lại từ voxel của đối tượng đó.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Dung sai: không hộp nào chứa khối rỗng rộng chừng này trên mỗi trục, nên khoang, cửa sập hoặc lỗ ít nhất rộng chừng này vẫn để mở. Lớn hơn thì ít hộp hơn và lấp nhiều thể tích rỗng hơn; 1 không lấp gì.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lớp trên cùng của ván. Tắt: đỉnh hộp vùng chọn, hoặc của đối tượng.
 	The top of the ground	Lớp trên của mặt đất
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Khung nhìn đã thay đổi. Khung hình mới bắt đầu khi nó đứng yên.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Hình chữ nhật của góc nhìn trong ý tưởng, tính bằng pixel: x y width height. Để trống là toàn bộ ảnh.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Hình chữ nhật của góc nhìn trong ảnh, tính bằng pixel: x y width height. Để trống là toàn bộ ảnh.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Voxel đã bị chỉnh sửa sau khi bộ điều chỉnh chạy. Bake chồng để giữ chúng, hoặc gỡ chồng để trở về nguồn.
 	The water cells	Các ô nước
 	The way the boards run.	Hướng chạy của ván.
 	The way the cells curl, across the axis.	Hướng các ô cuộn, ngang trục.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Bản froxel này được dựng không có tính năng clip (cargo build --release --features clip-metal).
 	This model has no parameters.	Mô hình này không có tham số.
 	This model has no script.	Mô hình này không có script.
+	This object already has a modifier stack.	Đối tượng này đã có chồng bộ điều chỉnh.
 	This object carries a script. It runs when you regenerate.	Đối tượng này mang script. Nó chạy khi bạn tạo lại.
+	This object has no modifier stack.	Đối tượng này không có chồng bộ điều chỉnh.
 	Threshold	Ngưỡng
 	Through the solid	Xuyên qua khối đặc
 	Tiers	Các tầng
@@ -1652,6 +1901,7 @@
 	Trim	Cắt tỉa
 	Trim object	Cắt tỉa đối tượng
 	Trim selection	Cắt tỉa vùng chọn
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Đã cắt tỉa {0} ô; lớp da đã tô {1} và thêm {2}.
 	Trunk	Thân cây
 	Trunk thickness	Độ dày thân
 	Tube	Ống
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	{0} voxel
 	Voxels: {0} · objects: {1}	{0} voxel · {1} đối tượng
 	Wait for the sheet to finish	Đợi bảng hoàn tất
+	Wait for the sheet to finish.	Hãy chờ bảng hoàn tất.
 	Waiting for permission to follow your hands.	Đang chờ quyền theo dõi tay của bạn.
 	Walk cycle	Chu kỳ đi
 	Wall	Tường
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Không có cặp: sắc tối và sáng hơn theo hệ số của màu ô màu.
 	World	Thế giới
 	World cells	Ô thế giới
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Vị trí thế giới, điểm đánh dấu và bản xuất bị dịch ({0}, {1}, {2}) so với vị trí node trong tệp, do căn giữa khi nhập hoặc do lần lưu đã giữ nó. Một glb hoặc manifest ghi theo hệ tọa độ riêng của tệp sẽ không khớp; hãy trừ độ dịch khỏi vị trí của từng đối tượng để trở về hệ đó.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Ghi lại mọi ô của nét qua một mặt phẳng, để một nét sửa cả hai phía (MCP mirror trên set_voxels và các phép lấp). Mặt phẳng là tâm đối tượng hoạt động trừ khi Tại chỉ định.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Ghi hai số tam giác ở góc Lưu xem trước và mỗi ô của bảng xem trước: lưới chưa gộp mà xem trước vẽ, và lưới mà Tệp > Xuất ghi với tùy chọn của bảng Xuất (gộp, atlas màu). Dòng trạng thái cũng cho cả hai (MCP preview countsLabel và export)
 	Written with Vertex colors only	Chỉ được ghi với Màu đỉnh
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Dải Z
+	Z bands: give whole numbers, such as 0 3 8 12	Dải Z: nhập các số nguyên, ví dụ 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Mặt phẳng Z cho các vết cắt ngang thay cho Lớp, tăng dần, như 0 3 8 12. Đặt một cái ở mỗi sàn và mặt đi lại.
 	Z up	Z hướng lên
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` và `{1}` chỉ định lẫn nhau làm đối tượng cha; liên kết đó bị bỏ ra.
+	`{0}` is not a palette index 1..255	`{0}` không phải chỉ số bảng màu 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` không còn khớp với mẫu `{1}` của nó (đã sửa ngoài Froxel); nó được giữ làm đối tượng độc lập.
+	a pattern needs its palette slots, such as 2 3 4	họa tiết cần các ô màu của nó, ví dụ 2 3 4
 	active slot	ô màu đang dùng
 	all slots	mọi ô màu
 	amount	lượng
@@ -1777,6 +2034,7 @@
 	box	hộp
 	box {0}..{1} {2}..{3} {4}..{5}	hộp {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	cầu nối {0}
+	bytes {0} of {1}	byte {0} trên {1}
 	central	trung tâm
 	centre	tâm
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	khóa
 	keys	khóa
 	leaf slots	ô màu lá
+	left Render mode	đã rời chế độ Render
+	link	liên kết
 	make shades	tạo sắc độ
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	chồng bộ điều chỉnh
 	never built	chưa từng dựng
 	no noise	không nhiễu
 	no reference	không tham chiếu
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	tắt
 	origin	gốc
+	over budget: {0}	vượt ngân sách: {0}
 	padding	đệm
 	passes	số lượt
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	seed
 	seed 	seed 
 	size	kích thước
+	skin	da
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	ô_màu tối [sáng] cho mỗi ô màu, cách nhau bằng dấu chấm phẩy; ô màu không có cặp giữ nguyên. Để trống thì tạo sắc độ của màu riêng mỗi ô màu vào ô màu trống.
 	square	vuông
+	strands	các sợi
 	taper	thon
 	texture	texture
+	texture {0} of {1}	texture {0} trên {1}
+	the manifest	manifest
+	the object	đối tượng
 	the output is missing	thiếu đầu ra
 	the output was changed by hand	đầu ra bị sửa tay
+	the picture changed before it finished	hình ảnh đã thay đổi trước khi hoàn tất
 	the recipe changed	công thức đã đổi
 	the source changed	nguồn đã đổi
 	the source is missing	thiếu nguồn
+	the view changed	khung nhìn đã thay đổi
 	to	đến
+	triangles {0} of {1}	tam giác {0} trên {1}
 	u v pairs separated by semicolons.	Các cặp u v cách nhau bằng dấu chấm phẩy.
 	use Layer	dùng Lớp
 	vertex	đỉnh
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	toàn bộ hình chữ nhật
+	within budget	trong ngân sách
 	x takes the values 0, 1/steps .. 1	x nhận các giá trị 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z gần bề mặt, theo ô cục bộ của đối tượng hoạt động (hoặc ô thế giới với Thế giới): decal căn tâm vào ô bề mặt gần nhất.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: hướng lên của hình, đặt lên bề mặt tại điểm. 0 0 1 giữ mặt đứng thẳng.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, mỗi dòng một hộp
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 bản sao khác chờ lần khởi chạy tiếp theo.
+	{0} Apply to change the model, or Cancel.	{0} Áp dụng để thay đổi mô hình, hoặc Hủy.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Xong; Hoàn tác sẽ đảo lại. Hãy kiểm tra lại để cập nhật các phát hiện.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Đã chọn {1} voxel bao quanh chúng; một lỗ xuyên qua mặt sẽ mở hốc.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Đã chọn {1} voxel ngoài phần lớn nhất của {2}. {3}
+	{0} added, {1} replaced, {2} kept	thêm {0}, thay {1}, giữ {2}
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Vết sứt: {0}, hố: {1}; mặt lộ ra: {2}, ô được tô lại màu: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	Không thể kiểm tra {0}: {1}
+	{0} does not edit voxels in this preview yet.	{0} chưa chỉnh sửa voxel trong bản xem trước này.
 	{0} enclosed pockets of {1} empty cells.	{0} hốc kín gồm {1} ô trống.
 	{0} is empty.	{0} trống.
 	{0} is hidden and was not checked.	{0} đang ẩn và không được kiểm tra.
+	{0} more warnings.	Cảnh báo khác: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Số đối tượng có tên `{1}`: {0}; tệp không cho biết mục này thuộc về đối tượng nào: {2}. Mục đó bị bỏ ra và voxel được giữ. Hãy đổi tên một đối tượng rồi đặt lại mục đó.
+	{0} objects selected.	Đã chọn {0} đối tượng.
+	{0} parts ({1}).	{0} phần ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Hốc: {0}; ô bị khắc: {1}, được nhuộm: {2}, ô gân được thêm: {3}; sắc độ mới: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} phiên bản {1} mới hơn phiên bản mà Froxel này đọc được ({2}); phần này bị bỏ ra và sẽ mất khi lưu. Hãy cập nhật Froxel để giữ lại.
+	{0} voxels selected.	Đã chọn {0} voxel.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} khung hình · {3} px/voxel · pivot {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} thêm {1} ô, xóa {2}; bậc một ô {3} → {4}, đoạn thẳng dài nhất {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} {1} bản sao khác chờ lần khởi chạy tiếp theo.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · khung hình {1} · {2} s · yaw {3}°
 	{0} · triangles: {1}	{0} · {1} tam giác
 	{0} · {1} d ago	{0} · {1} ngày trước
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} ô)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, trên {1}{2}. Đơn vị lưới cục bộ: ô (x, y, z) trải từ x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` không phải là số
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` không phải ô màu 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` không phải số nguyên
+	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` cần {2} đến {3} số
+	{0}: a cell is x y z, not `{1}`	{0}: một ô là x y z, không phải `{1}`
+	{0}: choose an image or a depth map.	{0}: chọn một ảnh hoặc một bản đồ độ sâu.
 	{0}: fills {1} cells.	{0}: lấp {1} ô.
+	{0}: give {1} whole numbers	{0}: nhập {1} số nguyên
 	{0}: removes {1} voxels, fills {2}.	{0}: xóa {1} voxel, lấp {2}.
 	{0}: removes {1} voxels.	{0}: xóa {1} voxel.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} phần rời ({2} chi tiết riêng, {3} nhóm lạc), voxel ngoài phần lớn nhất: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel không có ảnh gương qua {2}, {3} cặp gương khác màu.
 	⌘-drag moves it. Paste lands on the hovered face.	Kéo với ⌘ để di chuyển. Dán sẽ đặt lên mặt đang trỏ chuột.

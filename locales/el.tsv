@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (παραλείφθηκαν: {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Η κάλυψη κράτησε {0} από {1} αγγιγμένα κελιά, {2} για λεπτά τμήματα.
+	 Neck cut: {0} cells.	 Τομή λαιμού, κελιά: {0}.
+	 Split {0} cells into {1}.	 Διαχωρίστηκαν κελιά: {0}, σε {1}.
+	 The mesh has {0} open edges.	 Ανοιχτές ακμές του πλέγματος: {0}.
+	 The runner-up turn scores within 0.01: check it.	 Η δεύτερη καλύτερη περιστροφή υπολείπεται κατά λιγότερο από 0.01: ελέγξτε το αποτέλεσμα.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Τα πλακίδια χρησιμοποιούν την υφή της παλέτας: ο άτλαντας χρωμάτων χρειάζεται ένα πλέγμα.
+	 The tileset is {0}.	 Το σετ πλακιδίων είναι {0}.
+	 This file carries a script.	 Αυτό το αρχείο περιέχει σενάριο.
+	 {0} cells are not joined to the apex and were left alone.	 Κελιά που δεν συνδέονται με την κορυφή και έμειναν ως είχαν: {0}.
+	 {0} cells changed.	 Κελιά που άλλαξαν: {0}.
+	 {0} cells in {1} parts are thinner than {2} cells.	 Λεπτότερα από {2} κελιά: {0} κελιά σε τμήματα: {1}.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 Λεπτότερα από {2} κελιά: {0} κελιά σε τμήματα: {1}{3}.
+	 {0} new slots.	 Νέες θέσεις: {0}.
+	 {0} over budget.	 Πάνω από τον προϋπολογισμό: {0}.
+	 {0} picture cells ran off the surface.	 Κελιά εικόνας εκτός επιφάνειας: {0}.
+	 {0} rays met too steep a surface.	 Ακτίνες που βρήκαν πολύ απότομη επιφάνεια: {0}.
+	 {0} samples found no surface within reach.	 Δείγματα χωρίς επιφάνεια εντός εμβέλειας: {0}.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(το σχήμα προκύπτει από τα όρια)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, όλοι οι έλεγχοι εντάξει
 	, from the script	, από το σενάριο
+	, {0} more on the mirrored side	, και {0} ακόμη στην κατοπτρική πλευρά
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 μόνο βαθουλώματα, 0 βαθουλώματα και εξογκώματα, 1 μόνο εξογκώματα.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 διατηρεί τη βασική ακτίνα ως την άκρη· 1 τη λεπταίνει σε ένα κελί.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 απλώνει τα κομμάτια ομοιόμορφα στο κουτί· 1 τα στοιβάζει στη μέση του.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Το φούσκωμα και το ξεφούσκωμα σπρώχνουν έως ισχύς × ακτίνα / 2 κελιά ανά πινελιά· το πιάσιμο μετακινεί όλο το σύρσιμο στο 1.
+	1 object selected.	Επιλέχθηκε 1 αντικείμενο.
 	2x2 supersampling; off keeps hard pixel edges	Υπερδειγματοληψία 2x2· απενεργοποιημένη κρατά αιχμηρές τις άκρες των pixel
 	4-side	4 πλευρές
 	8-side	8 πλευρές
+	; the largest, {0} cells, spans {1} to {2}	· το μεγαλύτερο, {0} κελιά, εκτείνεται από {1} έως {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Ένα .glb, .gltf ή .obj (με το .mtl και τις υφές του). Κάθε πρωτογενές στοιχείο της προεπιλεγμένης σκηνής glTF διαβάζεται με τους μετασχηματισμούς των κόμβων του.
+	A cell to fill is already solid.	Ένα κελί προς γέμισμα είναι ήδη συμπαγές.
+	A cell to remove is gone.	Ένα κελί προς αφαίρεση δεν υπάρχει πια.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Ένα κελί x y z του τμήματος στο οποίο δρουν η Διαγραφή, η Μετακίνηση και ο Διαχωρισμός, σε τοπικά κελιά· προσκολλάται στο πλησιέστερο συμπαγές κελί.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Ένα χρώμα κάτω από αυτό το μερίδιο των pixel των όψεων (μάτια, κόρες, ρουθούνια) κρατά τα κελιά του, και κανένα κελί δεν το παίρνει, εκτός αν μια όψη το βάφει εκεί.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Μια στήλη που τελειώνει κάτω από τη στέψη κόβει τον τοίχο από πάνω της, ώστε η στέψη να είναι ανώμαλη. Ανενεργό: οι στήλες μόνο προσθέτουν κελιά.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Καμπύλη μέσα από τα σημεία αντί για ευθύγραμμα τμήματα
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Ένας γκρι χάρτης βάθους της ίδιας περικοπής, λευκό κοντά και μαύρο μακριά (πέρασμα βάθους γεννήτριας εικόνων ή Depth Anything V2 σε κλίμακα του γκρι). Τα κελιά μπροστά από την επιφάνειά του σκαλίζονται, ώστε ένα στρογγυλό σχήμα να βγαίνει στρογγυλό. Χωρίς εικόνα όψης χρησιμοποιείται η σιλουέτα του χάρτη.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Ένα PNG μάσκας: μένουν μόνο τα pixel του σχεδίου κάτω από το μελάνι της (το διαφανές ή το χρώμα του περιγράμματος είναι κενό, οπότε λευκό σε μαύρο λειτουργεί)· η Αντιστροφή τα αφαιρεί (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Μια στοίβα τροποποιητών χωράει έως {0} τροποποιητές, όχι {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Ένα νέο αντικείμενο στη θέση του ενεργού αντικειμένου ή ένα υπάρχον. Τα κελιά κρατούν τις θέσεις τους στον κόσμο σε κάθε περίπτωση.
+	A parent needs a unique name: {0}	Ένας γονέας χρειάζεται μοναδικό όνομα: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Ένα pixel σταματά μόλις ο θόρυβός του πέσει κάτω από αυτό· χαμηλότερο είναι καθαρότερο
+	A pocket has no walls.	Ένας θύλακας δεν έχει τοιχώματα.
 	A point on the break plane, in local cells.	Ένα σημείο στο επίπεδο θραύσης, σε τοπικά κελιά.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Αρχείο JSON με προρυθμίσεις κάμερας του έργου: το game του είναι η όψη Game της κάμερας και το Game της Σύγκρισης, πάνω από το camera_presets.json του χρήστη και το ενσωματωμένο (MCP preview, compare_silhouette και set_view presets)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Αρχείο JSON με προρυθμίσεις φωτισμού του έργου, διαθέσιμο στο Φως προεπισκόπησης δίπλα στο lighting_presets.json του χρήστη και τα ενσωματωμένα (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Προσθήκη στα αγαπημένα
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Προσθέτει τα ορατά κελιά δίπλα σε αυτή τη σκηνή ως στατικά αντικείμενα. Ο σκελετός, τα σενάρια και τα νήματα μένουν στη βιβλιοθήκη.
 	Add, remove, or paint	Προσθήκη, αφαίρεση ή βάψιμο
+	Added a modifier stack. Its source is a copy of the cells now.	Προστέθηκε στοίβα τροποποιητών. Η πηγή της είναι τώρα αντίγραφο των κελιών.
 	Added {0} to My models.	Το {0} προστέθηκε στα Μοντέλα μου.
 	After	Μετά
 	Algae	Φύκια
@@ -141,6 +169,8 @@
 	Bake scene…	Ψήσιμο σκηνής…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Ψήνει το σενάριο μία φορά ανά σύνολο παραμέτρων από αρχείο JSON παραλλαγών και γράφει ένα .vox και ένα .glb με αυτές τις επιλογές ανά σύνολο, μετά ενημερώνει το manifest του φακέλου: αυτά τα σύνολα αντικαθιστούν τις καταχωρίσεις τους κατά όνομα και τα άλλα διατηρούνται (MCP export_variants)
 	Bake with the Light section's sun direction.	Ψήνει με την κατεύθυνση του ήλιου από την ενότητα Φως.
+	Baked the modifiers into the voxels.	Οι τροποποιητές ψήθηκαν στα voxel.
+	Baked {0} instances to {1}: {2} triangles.	Ψήθηκαν αντίγραφα: {0}, στο {1}· τρίγωνα: {2}.
 	Balanced	Ισορροπημένο
 	Band	Ζώνη
 	Band length along the tube in cells	Μήκος ζώνης κατά μήκος του σωλήνα σε κελιά
@@ -150,6 +180,7 @@
 	Bare	Γυμνό
 	Bark	Φλοιός
 	Bark slot	Θέση φλοιού
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Φλοιός: πλάκες {0}, χαραγμένα κελιά {1}, με χώμα {2}, ρωγμές {3}
 	Before	Πριν
 	Bend	Κάμψη
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Η κάμψη λυγίζει τα κελιά προς μια κατεύθυνση· η κωνικότητα τα κλιμακώνει εγκάρσια στον άξονα· η συστροφή τα περιστρέφει γύρω του· η μετατόπιση σπρώχνει την επιφάνεια μέσα και έξω με θόρυβο, για εξογκώματα και ρόζους· η κλίμακα μεγαλώνει ένα τμήμα (κεφάλι, μάτι, πτερύγιο) γύρω από ένα σημείο με ομαλή εξασθένηση, ώστε τα χαρακτηριστικά ενός μικρού πλάσματος να παίρνουν τα κελιά που χρειάζονται.
@@ -163,8 +194,10 @@
 	Blend	Ανάμειξη
 	Blend shapes	Ανάμειξη σχημάτων
 	Blend the shapes again mirrored across x about the object's centre.	Αναμειγνύει ξανά τα σχήματα κατοπτρικά κατά x ως προς το κέντρο του αντικειμένου.
+	Blended {0} shapes into {1} cells ({2} changed).	Αναμίχθηκαν σχήματα: {0}, σε κελιά: {1} (άλλαξαν: {2}).
 	Blocks	Κύβοι
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Το Κύβοι επανακβαντίζει τη μορφή σε κύβους Size κελιών, ώστε κάθε σκαλί να έχει ύψος Size (η χοντροκομμένη όψη κύβων σχεδίου). Το Κλιμάκωση μετακινεί τις ακμές των σκαλιών ενός κελιού στην πάνω επιφάνεια σε δόντια, ώστε να μη σχηματίζουν μακριές ομοιόμορφες ισοϋψείς.
+	Blocks:	Κύβοι:
 	Bloom	Λάμψη
 	Bloom chance	Πιθανότητα άνθους
 	Bloom slots beside the strands; empty grows none.	Θέσεις ανθών δίπλα στα νήματα· κενό δεν φυτρώνει κανένα.
@@ -194,6 +227,7 @@
 	Bricks	Τούβλα
 	Bricks: {0}	Τούβλα: {0}
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Μεταφορά των κλιπ άλλου .vox σε αυτόν τον σκελετό ανά όνομα οστού, με κινήσεις στο μέγεθός του
+	Broke off {0} cells; {1} splinters.	Αποκόπηκαν κελιά: {0}· σχίζες: {1}.
 	Broken	Σπασμένο
 	Browse models and add the current document	Περιήγηση στα μοντέλα και προσθήκη του τρέχοντος εγγράφου
 	Brush	Πινέλο
@@ -209,6 +243,9 @@
 	Build {0} stale	Δημιουργία παρωχημένων: {0}
 	Building the sheet…	Κατασκευή φύλλου…
 	Building {0}…	Κατασκευάζεται {0}…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Δημιουργήθηκε έδαφος: κελιά εδάφους {0} και νερού {1}, κορυφή {2}.
+	Built {0} outputs.	Δημιουργήθηκαν έξοδοι: {0}.
+	Built {0} outputs; {1} failed: {2}: {3}	Δημιουργήθηκαν έξοδοι: {0}· απέτυχαν: {1}: {2}: {3}
 	Bump size in cells	Μέγεθος εξογκώματος σε κελιά
 	Bump size in cells.	Μέγεθος εξογκώματος σε κελιά.
 	Bytes	Byte
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Βαθμονομεί κάθε περιοχή του χάρτη βάθους ξεχωριστά ως προς τις σιλουέτες.
 	Camera	Κάμερα
 	Camera presets	Προεπιλογές κάμερας
+	Camera presets: {0}.	Προρυθμίσεις κάμερας: {0}.
 	Camera presets…	Προρυθμίσεις κάμερας…
 	Cancel	Άκυρο
 	Cancelled: the last finished sheet is shown.	Ακυρώθηκε: εμφανίζεται το τελευταίο ολοκληρωμένο φύλλο.
@@ -229,7 +267,9 @@
 	Carve	Σκάλισμα
 	Carve from views	Σκάλισμα από όψεις
 	Carve from views row	Γραμμή Σκαλίσματος από όψεις
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Σκάλισμα από όψεις: το Pixel art χρειάζεται Μέγεθος, όπως 0 20 0 για μήκος 20 κελιών.
 	Carve's views	Όψεις του Σκαλίσματος
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Σκαλίστηκαν κελιά: {0}, σε κουτί {1}, όρια {2} έως {3}.
 	Catalog	Κατάλογος
 	Cavity	Κοιλότητες
 	Cell	Κελί
@@ -271,6 +311,8 @@
 	Children: {0}	Παιδιά: {0}
 	Chip	Θραύσμα
 	Chip size	Μέγεθος θραύσματος
+	Choose a .glb, .gltf, or .obj to import.	Επιλέξτε .glb, .gltf ή .obj για εισαγωγή.
+	Choose a file name without a path.	Επιλέξτε όνομα αρχείου χωρίς διαδρομή.
 	Choose a folder of VOX files or a generated library containing library.json	Επιλέξτε φάκελο με αρχεία VOX ή μια παραγμένη βιβλιοθήκη που περιέχει library.json
 	Choose a mesh and import it.	Επιλέξτε ένα πλέγμα και εισαγάγετέ το.
 	Choose a model name without a path.	Επιλέξτε όνομα μοντέλου χωρίς διαδρομή.
@@ -291,6 +333,7 @@
 	Clear	Εκκαθάριση
 	Clear object	Εκκαθάριση αντικειμένου
 	Clear pose	Εκκαθάριση πόζας
+	Cleared {0} cells of {1}.	Καθαρίστηκαν κελιά: {0}, από {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Κάντε κλικ ή σύρετε για να μετακινήσετε τον δείκτη χρόνου· τα σημάδια είναι τα κλειδιά του κλιπ: κλικ σε ένα το επιλέγει, σύρσιμο το μετακινεί
 	Click points on a surface; click a strand to edit it.	Κάντε κλικ σε σημεία μιας επιφάνειας· κάντε κλικ σε νήμα για να το επεξεργαστείτε.
 	Clips	Κλιπ
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Ακτίνα σπείρας ως μερίδιο του κουτιού
 	Collision	Σύγκρουση
 	Collision from voxels	Σύγκρουση από voxel
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Σύγκρουση: κουτιά {0}, καλύπτεται το {1}% του συμπαγούς, γεμίστηκαν κενά κελιά: {2}.
 	Color	Χρώμα
+	Color {0}.	Χρώμα {0}.
 	Color. Long-press, then tap a voxel to pick its color	Χρώμα. Πατήστε παρατεταμένα και μετά πατήστε ένα voxel για να πάρετε το χρώμα του
 	Colors	Χρώματα
 	Colour	Χρώμα
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Στήλες: κατακόρυφες στήλες τυχαίου πλάτους με οριζόντιους αρμούς. Σειρές: δόμηση με εναλλασσόμενους αρμούς. Ρωγμές: ακανόνιστο δίκτυο ρωγμών.
 	Compare	Σύγκριση
 	Compare silhouette	Σύγκριση σιλουέτας
+	Compare: choose a concept image.	Σύγκριση: επιλέξτε εικόνα σχεδίου.
 	Components	Συνιστώσες
+	Components: select cells first.	Συνιστώσες: επιλέξτε πρώτα κελιά.
+	Components: set a seed cell of the part first (Seed at selection).	Συνιστώσες: ορίστε πρώτα ένα κελί-σπόρο του τμήματος (Σπόρος στην επιλογή).
 	Concept	Σχέδιο
 	Cone	Κώνος
 	Confirm delete	Επιβεβαίωση διαγραφής
@@ -336,6 +384,8 @@
 	Connectivity	Συνδεσιμότητα
 	Connector	Σύνδεσμος
 	Constant	Σταθερό
+	Copied palette {0}.	Αντιγράφηκε η παλέτα {0}.
+	Copied {0} voxels.	Αντιγράφηκαν voxel: {0}.
 	Copies in all, the input first	Αντίγραφα συνολικά, πρώτο η είσοδος
 	Copies that share these voxels: editing one changes them all.	Αντίγραφα με κοινά voxel: η αλλαγή ενός αλλάζει όλα.
 	Copy	Αντιγραφή
@@ -347,8 +397,11 @@
 	Corner rounding.	Στρογγύλεμα γωνιών.
 	Corners	Γωνίες
 	Corners (26)	Γωνίες (26)
+	Could not create {0}: {1}	Δεν ήταν δυνατή η δημιουργία του {0}: {1}
+	Could not read {0}: {1}	Δεν ήταν δυνατή η ανάγνωση του {0}: {1}
 	Could not remember folder: {0}	Δεν ήταν δυνατή η απομνημόνευση του φακέλου: {0}
 	Could not save favorites: {0}	Δεν ήταν δυνατή η αποθήκευση των αγαπημένων: {0}
+	Could not start the modifiers: {0}	Δεν ήταν δυνατή η εκκίνηση των τροποποιητών: {0}
 	Could not write {0}: {1}	Δεν ήταν δυνατή η εγγραφή του {0}: {1}
 	Count	Πλήθος
 	Count parts	Καταμέτρηση τμημάτων
@@ -389,11 +442,18 @@
 	Cut recesses on object	Χάραξη εσοχών στο αντικείμενο
 	Cut recesses on selection	Χάραξη εσοχών στην επιλογή
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Κόβει τον σωλήνα ίσια στο πρώτο και το τελευταίο σημείο του αντί να τα στρογγυλεύει, για σωλήνες, δίσκους, στεφάνες και τροχούς
+	Cut {0} joint cells, {1} with dirt.	Χαράχτηκαν κελιά αρμών: {0}, με χώμα: {1}.
+	Cut {0} voxels.	Αποκόπηκαν voxel: {0}.
 	Cylinder	Κύλινδρος
 	Dab radius in cells.	Ακτίνα πινελιάς σε κελιά.
 	Dark	Σκούρο
+	Darkened {0} cells, lightened {1}; {2} new shades.	Σκουρύνθηκαν κελιά: {0}, φωτίστηκαν: {1}· νέες αποχρώσεις: {2}.
 	De-terrace	Αφαίρεση αναβαθμίδων
 	Decal	Χαλκομανία
+	Decal: choose an image.	Χαλκομανία: επιλέξτε εικόνα.
+	Decal: select cells first.	Χαλκομανία: επιλέξτε πρώτα κελιά.
+	Decal: {0} `{1}` is not a number	Χαλκομανία: {0} `{1}` δεν είναι αριθμός
+	Decal: {0} is x y z	Χαλκομανία: {0} είναι x y z
 	Decide next launch	Απόφαση στην επόμενη εκκίνηση
 	Deepest pit in cells.	Ο βαθύτερος λάκκος σε κελιά.
 	Deepest point of a recess, in cells in from the outer surface.	Το βαθύτερο σημείο μιας εσοχής, σε κελιά από την εξωτερική επιφάνεια.
@@ -403,6 +463,7 @@
 	Deform	Παραμόρφωση
 	Deform object	Παραμόρφωση αντικειμένου
 	Deform selection	Παραμόρφωση επιλογής
+	Deformed {0} cells into {1}: {2} added, {3} removed.	Παραμορφώθηκαν κελιά: {0}, σε {1}: προστέθηκαν {2}, αφαιρέθηκαν {3}.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Μοίρες που μπορεί να μετακινήσει το Όρθιο τον πάνω άξονα του πλέγματος. Ο λεπτότερος άξονας ενός ψαριού είναι οριζόντιος, οπότε μεγαλύτερη κλίση θα το ξάπλωνε στο πλάι· πέρα από αυτό μένει ο πάνω άξονας του αρχείου.
 	Degrees about X, then Y, then Z, after the up axis.	Μοίρες γύρω από το X, μετά το Y, μετά το Z, μετά τον πάνω άξονα.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Μοίρες γύρω από τον κατακόρυφο κατά τις οποίες το στοιχείο είναι περιστραμμένο εκεί όπου τοποθετείται σε ένα επίπεδο, ως rotation_degrees.y του Godot. Η όψη Game, το Game της Σύγκρισης και ο ήλιος ενός φωτισμού παιχνιδιού το χρησιμοποιούν, ώστε το στοιχείο να φαίνεται όπως στο επίπεδο (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ελλειψοειδές
 	Ellipsoid at selection	Ελλειψοειδές στην επιλογή
 	Ellipsoids	Ελλειψοειδή
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Ελλειψοειδή: δώστε τουλάχιστον ένα, x y z ακτίνα ή x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ελλειψοειδή: το σχήμα της στέψης, ένα φαρδύ μέσο και μερικοί λοβοί. Από θέσεις: τα κελιά μιας ήδη σμιλεμένης στέψης, ξαναομαδοποιημένα· όσα δεν κρατά κανένας θύσανος αφαιρούνται.
 	Emission	Εκπομπή
 	Emissive	Εκπέμπον
 	Empty	Κενό
+	Empty document.	Κενό έγγραφο.
 	End	Τέλος
 	Ends	Άκρα
 	Erase	Σβήσιμο
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Σβήνει τα κελιά της πινελιάς αντί να βάφει με την ενεργή θέση: μια ραφή βάθους Depth κελιών.
+	Erase: x y width height per line	Σβήσιμο: x y πλάτος ύψος ανά γραμμή
+	Erased {0} of the {1} cells along {2} cells of path.	Σβήστηκαν {0} από τα {1} κελιά κατά μήκος διαδρομής {2} κελιών.
 	Euclidean	Ευκλείδεια
 	Even	Ομοιόμορφα
 	Every cube rounded, grooves between them	Κάθε κύβος στρογγυλεμένος, με αυλάκια ανάμεσα
@@ -497,13 +562,25 @@
 	Export mesh…	Εξαγωγή πλέγματος…
 	Export models…	Εξαγωγή μοντέλων…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Επιλογές εξαγωγής και προϋπολογισμός για ένα είδος παιχνιδιού: desktop, mobile, web ή ένα αποθηκευμένο αρχείο προφίλ
+	Export profile {0}.	Προφίλ εξαγωγής {0}.
 	Export sprite animation	Εξαγωγή κίνησης sprite
 	Export sprite sheet	Εξαγωγή φύλλου sprite
 	Export the models to	Εξαγωγή των μοντέλων σε
 	Export the variants to	Εξαγωγή των παραλλαγών σε
+	Export tileset — a glb with a node per tile and a .tileset.json	Εξαγωγή σετ πλακιδίων — ένα glb με έναν κόμβο ανά πλακίδιο και ένα .tileset.json
 	Export tileset…	Εξαγωγή σετ πλακιδίων…
 	Export variants…	Εξαγωγή παραλλαγών…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Η Εξαγωγή παραλλαγών… γράφει νέο manifest μόνο με τα εξαγόμενα σύνολα αντί να τα συγχωνεύει σε αυτό του φακέλου (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Εξήχθησαν παραλλαγές στο {0}: {1}.
+	Exported {0} frames of {1} to {2}.	Εξήχθησαν καρέ: {0} του {1}, στο {2}.
+	Exported {0} frames to {1} and {2}.	Εξήχθησαν καρέ: {0}, στο {1} και στο {2}.
+	Exported {0} frames to {1}.	Εξήχθησαν καρέ: {0}, στο {1}.
+	Exported {0} models to {1}.{2}	Εξήχθησαν μοντέλα: {0}, στο {1}.{2}
+	Exported {0} models; {1} failed: {2}	Εξήχθησαν μοντέλα: {0}· απέτυχαν: {1}: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Εξήχθησαν τετράπλευρα: {0}, στο {1} με λεπτομέρεια 1/{2} (σιλουέτα: πάνω {3}, μπροστά {4}, πλάι {5}).
+	Exported {0} quads to {1}.	Εξήχθησαν τετράπλευρα: {0}, στο {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	Εξήχθησαν πλακίδια: {0}, τρίγωνα: {1}, στο {2}.
+	Exported {0} triangles to {1}, {2}.	Εξήχθησαν τρίγωνα: {0}, στο {1}, {2}.
 	Exported {0}.	Εξήχθη {0}.
 	Exposure	Έκθεση
 	Extra cells between neighbouring clumps; larger shows more dark core.	Επιπλέον κελιά μεταξύ γειτονικών θυσάνων· περισσότερα δείχνουν περισσότερο σκούρο πυρήνα.
@@ -532,6 +609,7 @@
 	Fill holes	Γέμισμα οπών
 	Fill pockets	Γέμισμα θυλάκων
 	Fill polygon	Γέμισμα πολυγώνου
+	Filled the outline: {0} cells changed.	Το περίγραμμα γέμισε· κελιά που άλλαξαν: {0}.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Πλάτος καμπύλωσης σε κελιά όπου συναντώνται τα σχήματα: 0 είναι σκληρή ένωση, 2 έως 6 τα λιώνει μαζί σαν πηλό.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Γεμίζει τους λάκκους και αφαιρεί τις αιχμές, κρατώντας τα χρώματα. Αφαιρεί επίσης οτιδήποτε έχει πάχος ενός κελιού.
 	Filter	Φίλτρο
@@ -549,12 +627,15 @@
 	Fit scale	Κλίμακα προσαρμογής
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Η Προσαρμογή τεντώνει την εικόνα στο κουτί όπως φαίνεται από την όψη· ανενεργή την τοποθετεί στα Κελιά / px, κεντραρισμένη και πατώντας στη βάση του κουτιού, όπως κάνει το Σκάλισμα από όψεις.
 	Fit to views	Προσαρμογή στις όψεις
+	Fit to views: turn on a view in Carve from views.	Προσαρμογή στις όψεις: ενεργοποιήστε μια όψη στο Σκάλισμα από όψεις.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Προσαρμόστηκε: {0}· προστέθηκαν {1}, αφαιρέθηκαν {2}, επαναχρωματίστηκαν {3}.
 	Flat	Επίπεδο
 	Flat ends	Επίπεδα άκρα
 	Flat palette colours, no light, from this camera angle	Επίπεδα χρώματα παλέτας, χωρίς φως, από αυτή τη γωνία κάμερας
 	Flat top	Επίπεδη κορυφή
 	Flatten	Ισοπέδωση
 	Flip	Αναστροφή
+	Flipped the object across {0}.	Το αντικείμενο αναστράφηκε κατά {0}.
 	Flood	Πλημμύρα
 	Flood Select	Επιλογή με πλημμύρα
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Πλημμυρίζει το φόντο από το περίγραμμα της περικοπής, περνώντας σε γείτονες εντός αυτής της απόστασης RGB, για φόντο σαν φωτογραφία ή με διαβάθμιση (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Απόσταση εστίασης σε κελιά, με διάφραγμα πάνω από 0.
 	Folder	Φάκελος
 	Foliage	Φύλλωμα
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Φύλλωμα: θύσανοι {0}, προστέθηκαν κελιά {1}, επαναχρωματίστηκαν {2}, αφαιρέθηκαν {3}.
 	Follow	Ακολούθηση
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Για μικρό πλάσμα (20 έως 60 κελιά): οι όψεις του Σκαλίσματος από όψεις, εικονοστοιχειοποιημένες στο κουτί του αντικειμένου.
 	Frame	Καρέ
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Από την εικόνα: κάθε pixel κβαντίζεται στην πλησιέστερη θέση παλέτας. Ανενεργό βάφει με την ενεργή θέση όπου η εικόνα έχει μελάνι.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Από τις όψεις: κάθε κελί παίρνει το pixel της όψης της οποίας η επιφάνεια είναι πλησιέστερη, κβαντισμένο στην παλέτα. Ανενεργό γεμίζει με την ενεργή θέση.
 	From views	Από όψεις
+	From: name the slots of the crown to re-cluster	Από: ονομάστε τις θέσεις της στέψης για νέα ομαδοποίηση
+	From: {0}	Από: {0}
 	Front	Μπροστά
 	Front–back	Μπρος–πίσω
+	Froxel can now read and write {0} and everything in it.	Το Froxel μπορεί πλέον να διαβάζει και να γράφει το {0} και ό,τι περιέχει.
 	Froxel core	Πυρήνας Froxel
 	Froxel export profile	Προφίλ εξαγωγής Froxel
 	Froxel project	Έργο Froxel
 	Full	Πλήρες
 	Game	Παιχνίδι
 	Game view	Όψη Game
+	Game view: yaw {0}, pitch {1}, orthographic.	Όψη Game: εκτροπή {0}, κλίση {1}, ορθογραφική.
+	Game view: yaw {0}, pitch {1}, perspective.	Όψη Game: εκτροπή {0}, κλίση {1}, προοπτική.
 	Gap	Διάκενο
 	Gap depth under the surface, in cells.	Βάθος διακένου κάτω από την επιφάνεια, σε κελιά.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Εύρος διακένων μεταξύ σανίδων, σε κελιά: κενό προς τα κάτω μέσα από τις σανίδες ως το χώμα.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Δημιουργία βρόχου βαδίσματος για δίποδο σκελετό
 	Generate walk	Δημιουργία βαδίσματος
 	Generator	Γεννήτρια
+	Generator: {0}.	Γεννήτρια: {0}.
 	Geodesic	Γεωδαιτική
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Γεωδαιτική: κάθε κελί πηγαίνει στον πλησιέστερο σπόρο μέσα από το συμπαγές, ώστε το σαγόνι να μην παίρνει το μάγουλο απέναντι από το στόμα. Ανενεργό: απόσταση σε ευθεία.
 	Geometry	Γεωμετρία
@@ -605,9 +693,14 @@
 	Gores	Άτρακτοι
 	Grab	Πιάσιμο
 	Gradient	Διαβάθμιση
+	Gradient from {0} to {1}.	Διαβάθμιση από {0} έως {1}.
 	Grant Folder Access…	Παραχώρηση πρόσβασης σε φάκελο…
 	Grant Froxel access to a folder	Δώστε στο Froxel πρόσβαση σε φάκελο
 	Greedy-merge coplanar faces of one palette slot.	Συγχωνεύει τις συνεπίπεδες έδρες μιας θέσης παλέτας.
+	Grew {0} cells, painted {1}.	Αναπτύχθηκαν κελιά: {0}, βάφτηκαν: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Αναπτύχθηκαν κελιά: {0}, βάφτηκαν: {1}· κουρτίνες: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Αναπτύχθηκαν κελιά: {0}, βάφτηκαν: {1}· μαξιλάρια: {2}, κρεμάμενα: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Αναπτύχθηκαν κελιά: {0}, βάφτηκαν: {1}· νήματα: {2}, άνθη: {3}.
 	Grid	Πλέγμα
 	Groove	Αυλάκι
 	Groove between bricks, in cells	Αυλάκι μεταξύ τούβλων, σε κελιά
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Εισάγει σε νέο αντικείμενο ή στο ενεργό.
 	Import mesh	Εισαγωγή πλέγματος
 	Imported clips: {0}	Εισήχθησαν κλιπ: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Εισήχθησαν κελιά: {0} ({1} στο εσωτερικό, {2} x {3} x {4}) στο {5}, θέσεις: {6}, νέες: {7}.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Σε λειτουργία αντικειμένων, σύρετε στην προβολή για να ζωγραφίσετε συνδεδεμένα αντίγραφα κατά μήκος της πινελιάς, σε Απόσταση μεταξύ τους· τοποθετούνται ως ένα βήμα αναίρεσης όταν τελειώσει η πινελιά
 	Include hidden objects.	Περιλαμβάνει τα κρυφά αντικείμενα.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Κουτιά συμπεριλαμβανομένων ορίων x0 y0 z0 x1 y1 z1, ένα ανά γραμμή, σε τοπικά κελιά του ενεργού αντικειμένου ή, με το Κόσμος, σε κελιά κόσμου. Λαμβάνεται κάθε κελί μέσα σε οποιοδήποτε από αυτά. Κενό λαμβάνει μόνο κατά θέση.
@@ -702,17 +796,22 @@
 	Inflate	Φούσκωμα
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Ξαναβάζει μελάνι, στο χρώμα της ίδιας της εικόνας, στις περιοχές φόντου που περικλείει το σχέδιο (έως το ένα δέκατο του μελανιού του): λευκά μάτια και δόντια σε λευκό φύλλο, που ο κανόνας φόντου αφαιρεί (MCP fillHoles).
 	Insert voxels	Εισαγωγή voxel
+	Inserted visible voxels from {0} as {1} static objects.	Εισήχθησαν τα ορατά voxel από το {0} ως στατικά αντικείμενα: {1}.
+	Insertion would exceed the editor's world bounds.	Η εισαγωγή θα ξεπερνούσε τα όρια του κόσμου του επεξεργαστή.
 	Inset	Εσοχή
+	Inset: one number, or z inset pairs	Εσοχή: ένας αριθμός ή ζεύγη z εσοχή
 	Inspector	Επιθεωρητής
 	Instances: {0}	Αντίγραφα: {0}
 	Intensity	Ένταση
 	Intersect	Τομή
+	Intersect: select the box the shape fills first.	Τομή: επιλέξτε πρώτα το κουτί που γεμίζει το σχήμα.
 	Into	Σε
 	Invalid asset folder for {0}	Μη έγκυρος φάκελος στοιχείων για {0}
 	Invert	Αντιστροφή
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Η Αντιστροφή παίρνει κάθε κελί που δεν επιλέγουν τα κουτιά και οι θέσεις. Το Αντίγραφο αφήνει τα κελιά και στο ενεργό αντικείμενο.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   λείπουν {1}%   πλεόνασμα {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, λείπει {1}%, περίσσεια {2}%. Επικάλυψη: {3}
 	Island	Νησί
 	Isolate	Απομόνωση
 	Isometric, 8 directions	Ισομετρικό, 8 κατευθύνσεις
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Διατήρηση αυτών των voxel χωρίς να ακολουθεί πια το πρότυπο
 	Keep thin	Διατήρηση λεπτών
 	Keep this variation with its script and values as a template in My models	Κρατά αυτή την παραλλαγή με το σενάριο και τις τιμές της ως πρότυπο στα Μοντέλα μου
+	Kept the cells inside; {0} removed.	Κρατήθηκαν τα εσωτερικά κελιά· αφαιρέθηκαν: {0}.
 	Key	Κλειδί
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Κλειδιά βαδίσματος επί τόπου στο επιλεγμένο κλιπ ή σε νέο κλιπ walk: πόδια στο έδαφος, γόνατα μπροστά, λεκάνη που ταλαντεύεται
 	Key pose	Πόζα-κλειδί
@@ -748,6 +848,8 @@
 	Knots	Ρόζοι
 	LOD	LOD
 	LOD fill	Πλήρωση LOD
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	Τοποθετήθηκαν κελιά: {0} (άλλαξαν {1}) γύρω από {2}, και {3} ακόμη στην κατοπτρική πλευρά.
+	Laid {0} cells ({1} changed) around {2}.	Τοποθετήθηκαν κελιά: {0} (άλλαξαν {1}) γύρω από {2}.
 	Language	Γλώσσα
 	Largest only	Μόνο το μεγαλύτερο
 	Last	Τελευταίο
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Ελάχιστη απόσταση μεταξύ των βάσεων δύο αντιγράφων, μετρώντας και όσα ήδη υπάρχουν
 	Least weight a new live frame gets	Ελάχιστο βάρος που παίρνει ένα νέο ζωντανό καρέ
 	Leave out	Παράλειψη
+	Leave out: {0}	Παράλειψη: {0}
 	Leave the last key out: the first frame follows it	Παραλείπει το τελευταίο κλειδί: το πρώτο καρέ το ακολουθεί
 	Leave the table	Έξοδος από το τραπέζι
 	Left	Αριστερά
@@ -784,6 +887,7 @@
 	Light presets…	Προρυθμίσεις φωτός…
 	Lighten	Φώτισμα
 	Lighting presets	Προεπιλογές φωτισμού
+	Lighting presets: {0}.	Προρυθμίσεις φωτισμού: {0}.
 	Line	Γραμμή
 	Linear	Γραμμικό
 	Lines	Γραμμές
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Συνδεδεμένα αντίγραφα αυτού του αντικειμένου σε τυχαίες θέσεις γύρω του, από σπόρο.
 	Linked instance	Συνδεδεμένο αντίγραφο
 	List	Λίστα
+	Loaded {0} voxels from {1}.	Φορτώθηκαν voxel: {0}, από {1}.
+	Loaded {0} voxels in {1} objects from {2}.	Φορτώθηκαν voxel: {0}, σε αντικείμενα: {1}, από {2}.
 	Loading…	Φόρτωση…
 	Load…	Φόρτωση…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Λοβοί στους οποίους ομαδοποιούνται οι θύσανοι, χωρισμένοι με βαθύτερα αυλάκια· 0 σημαίνει κανένας.
 	Lock	Κλείδωμα
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	Loft κελιών: {0}, κατά μήκος διαδρομής {1} κελιών.
 	Long-press to redo	Πατήστε παρατεταμένα για επανάληψη
 	Longest	Μακρύτερος
 	Loop	Βρόχος
@@ -869,8 +976,10 @@
 	Make gradient	Δημιουργία διαβάθμισης
 	Make independent	Ανεξαρτητοποίηση
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Αντιστοιχίζει τα χρώματα μόνο σε αυτούς τους δείκτες παλέτας, αφήνοντας την παλέτα ανέγγιχτη. Κενό κβαντίζει στην παλέτα.
+	Marker {0} set.	Ορίστηκε ο δείκτης {0}.
 	Markers	Δείκτες
 	Markers on preview	Δείκτες στην προεπισκόπηση
+	Markers were not loaded: {0}	Οι δείκτες δεν φορτώθηκαν: {0}
 	Marquee	Ορθογώνια επιλογή
 	Mask	Μάσκα
 	Mask weight	Βάρος μάσκας
@@ -881,13 +990,17 @@
 	Max boxes	Μέγ. κουτιά
 	Max tilt	Μέγ. κλίση
 	Measure	Μέτρηση
+	Measure a 2 x 2 sheet first.	Μετρήστε πρώτα ένα φύλλο 2 x 2.
 	Measure sheet	Μέτρηση φύλλου
+	Measure: choose a views sheet.	Μέτρηση: επιλέξτε φύλλο όψεων.
+	Measured {0} views{1}.	Μετρήθηκαν όψεις: {0}{1}.
 	Meet	Σύνδεση
 	Melt bumps and pits under the drag	Λιώνει τα εξογκώματα και τους λάκκους κάτω από το σύρσιμο
 	Merge	Συγχώνευση
 	Merge faces	Συγχώνευση εδρών
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Συγχωνεύει τις έδρες κάθε θέσης και βάφει κάθε κελί σε υφή άτλαντα χρωμάτων ανά πλέγμα αντί για την παλέτα.
 	Merged faces in a colour atlas with baked occlusion, no budget	Συγχωνευμένες έδρες σε άτλαντα χρωμάτων με ψημένη απόκρυψη, χωρίς προϋπολογισμό
+	Mesh	Πλέγμα
 	Metadata	Μεταδεδομένα
 	Metal	Μέταλλο
 	Metallic	Μεταλλικότητα
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Κατοπτρίζει την κοντινή επιφάνεια ως προς τη μέση του περιβλήματος για την απέναντι πλευρά.
 	Mirror the picture left to right.	Κατοπτρίζει την εικόνα από αριστερά προς τα δεξιά.
 	Mirror x	Κατοπτρισμός x
+	Mirror: `{0}` is not a number	Κάτοπτρο: `{0}` δεν είναι αριθμός
 	Missing or linked model for {0}	Λείπει ή είναι συνδεδεμένο το μοντέλο για {0}
 	Missing side	Πλευρά που λείπει
 	Mode	Λειτουργία
@@ -963,9 +1077,14 @@
 	No markers.	Δεν υπάρχουν δείκτες.
 	No matching models. Clear the search or filters.	Δεν βρέθηκαν μοντέλα. Καθαρίστε την αναζήτηση ή τα φίλτρα.
 	No presets file	Δεν υπάρχει αρχείο προρυθμίσεων
+	No recovery copy {0}	Δεν υπάρχει αντίγραφο ανάκτησης {0}
 	No reference	Χωρίς αναφορά
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Καμία αφαίρεση δεν αφήνει ένα κελί λεπτότερο από τόσα κελιά (η μικρότερη σειρά του κατά x, y ή z), εκτός αν ήταν ήδη. 1 είναι ανενεργό· 2 κρατά πόδια και πτερύγια τουλάχιστον δύο κελιά.
+	No sheet yet.	Δεν υπάρχει ακόμη φύλλο.
 	No snap	Χωρίς προσκόλληση
+	No such finding.	Δεν υπάρχει τέτοιο εύρημα.
+	No such object.	Δεν υπάρχει τέτοιο αντικείμενο.
+	No visible voxel cells to insert.	Δεν υπάρχουν ορατά κελιά voxel για εισαγωγή.
 	Noise	Θόρυβος
 	Noise feature size in cells	Μέγεθος λεπτομέρειας θορύβου σε κελιά
 	Noise layers	Στρώσεις θορύβου
@@ -976,10 +1095,14 @@
 	None	Κανένα
 	Normal	Κανονικό
 	Normal limit	Όριο κάθετου
+	Not enough free palette slots. Open a copy instead.	Δεν υπάρχουν αρκετές ελεύθερες θέσεις παλέτας. Ανοίξτε αντίγραφο.
 	Nothing to frame: the scene is empty.	Τίποτα για εστίαση: η σκηνή είναι κενή.
 	Nothing to frame: the selection is empty.	Τίποτα για εστίαση: η επιλογή είναι κενή.
+	Nothing to repair.	Τίποτα προς επιδιόρθωση.
+	Nothing to smooth.	Τίποτα προς εξομάλυνση.
 	Number of splinters.	Πλήθος σχιζών.
 	Object	Αντικείμενο
+	Object `{0}` has two modifier stacks in the file; the second was left out.	Το αντικείμενο `{0}` έχει δύο στοίβες τροποποιητών στο αρχείο· η δεύτερη παραλείφθηκε.
 	Objects	Αντικείμενα
 	Objects below this one move, turn, and snap with it.	Τα αντικείμενα κάτω από αυτό μετακινούνται, περιστρέφονται και κουμπώνουν μαζί του.
 	Occlusion	Απόφραξη
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Μόνο κελιά με z σε αυτή τη ζώνη, όπως η γραμμή του νερού. Τα φύκια αραιώνουν από τη βάση της ως την κορυφή της.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Μόνο έδρες που δείχνουν εντός 60 μοιρών από αυτή την κατεύθυνση. Το +Z ενεργοποιεί το Πάνω και το −Z το Κάτω, τις μόνες έδρες που δείχνουν προς τα εκεί.
 	Only the shape's outer edges rounded	Στρογγυλεμένες μόνο οι εξωτερικές ακμές του σχήματος
+	Only {0} objects with modifier stacks can be saved.	Μπορούν να αποθηκευτούν μόνο έως {0} αντικείμενα με στοίβες τροποποιητών.
+	Only: {0}	Μόνο: {0}
 	Op	Λειτ.
 	Open	Άνοιγμα
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Ανοίγει αυτή την παραλλαγή ως μη αποθηκευμένο αντίγραφο που κρατά το σενάριο και τις παραμέτρους της
 	Opened a copy of {0}.	Άνοιξε αντίγραφο του {0}.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Άνοιξε αντίγραφο του {0}. Τσιμπήστε με τα δύο χέρια για μετακίνηση, περιστροφή ή αλλαγή μεγέθους.
+	Opened a copy of {0}. {1}	Άνοιξε αντίγραφο του {0}. {1}
 	Opened {0}.	Άνοιξε το {0}.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Ανοίγει αντίγραφο στη βάση. Τσιμπήστε με τα δύο χέρια για μετακίνηση, περιστροφή ή αλλαγή μεγέθους.
 	Open…	Άνοιγμα…
 	Optimize	Βελτιστοποίηση
 	Optimize to views	Βελτιστοποίηση στις όψεις
+	Optimize to views: turn on a view in Carve from views.	Βελτιστοποίηση στις όψεις: ενεργοποιήστε μια όψη στο Σκάλισμα από όψεις.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Βελτιστοποιήθηκε, συμφωνία {0}· προστέθηκαν {1}, αφαιρέθηκαν {2}, επαναχρωματίστηκαν {3}.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Προαιρετικό: ένα κελί του τμήματος που μένει. Το τμήμα του σπόρου κόβεται πρώτα από αυτό στον λεπτότερο λαιμό μεταξύ τους, ώστε ένας αναβάτης που αγγίζει ένα κέλυφος να αποσπάται. Κενό: χωρίς τομή.
 	Orient	Προσανατολισμός
 	Orient to views	Προσανατολισμός στις όψεις
+	Orient to views: turn on a view in Carve from views.	Προσανατολισμός στις όψεις: ενεργοποιήστε μια όψη στο Σκάλισμα από όψεις.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Προσανατολίστηκε: IoU {0} → {1}· τα x y z έγιναν {2} (εκτροπή {3}).
 	Origin	Αρχή
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Αρχή x y z και μέγεθος x y z των κελιών που μπορούν να βαφτούν. Κενό είναι τα όρια του αντικειμένου.
 	Orthographic	Ορθογραφική
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Έξω από το ξύλο, προς το τμήμα που αποσπάται.
 	Outline	Περίγραμμα
 	Outline from selection	Περίγραμμα από επιλογή
+	Outline of {0} points from the selection.	Περίγραμμα από την επιλογή, σημεία: {0}.
 	Outline points, one u v pair per line, in order	Σημεία περιγράμματος, ένα ζεύγος u v ανά γραμμή, με τη σειρά
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Περιγράμματα των μερών και του σκελετού στα κλειδιά γύρω από τον δείκτη χρόνου: κόκκινο πριν, πράσινο μετά
 	Outside the build area.	Εκτός της περιοχής κατασκευής.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Βάφει και τις δύο πλευρές σε ένα βήμα: το εργαλείο εκτελείται ξανά στην απέναντι πλευρά ενός επιπέδου εγκάρσια στον άξονα, στη δική της επιφάνεια, με την εικόνα κατοπτρισμένη. Το επίπεδο είναι το κέντρο του αντικειμένου, εκτός αν το Στο δίνει τη συντεταγμένη του σε κελιά (πολλαπλάσιο του 0.5· το κελί c εκτείνεται c..c+1, οπότε το 16 εναλλάσσει τα κελιά 15 και 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Βάφει όλα τα ορατά αντικείμενα μαζί (τα τμήματα του σκελετού κρύβουν το ένα το άλλο από τις όψεις), αντί για το ενεργό.
 	Paint from view	Βάψιμο από όψη
+	Paint from view: choose an image.	Βάψιμο από όψη: επιλέξτε εικόνα.
 	Paint from views	Βάψιμο από όψεις
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Βάψιμο από όψεις: επιλέξτε φύλλο ή ενεργοποιήστε όψεις στο Σκάλισμα από όψεις.
+	Paint from views: list the slots to quantise into.	Βάψιμο από όψεις: απαριθμήστε τις θέσεις για την κβάντιση.
 	Paint plates	Βάψιμο πλακών
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Βάφει ιχνηλατημένη απόφραξη και ήλιο με σκιές στον άτλαντα χρωμάτων, ένα texel ανά έδρα κελιού, για σχεδίαση χωρίς σκίαση σε παιχνίδι. Χρειάζεται τον Άτλαντα χρωμάτων.
 	Paint voxels with random selected colors	Βάφει voxel με τυχαία επιλεγμένα χρώματα
 	Paint voxels with selected color	Βάφει voxel με το επιλεγμένο χρώμα
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Βάφτηκαν κελιά: {0} (άλλαξαν {1}) από το πλέγμα {2}{3}.
+	Painted {0} linked copies	Ζωγραφίστηκαν συνδεδεμένα αντίγραφα: {0}
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	Βάφτηκαν {0} από {1} επιφανειακά κελιά (άλλαξαν {2}, αναμίχθηκαν στις ραφές {3})· {4} που δεν φαίνονται από καμία όψη κράτησαν τη θέση τους.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Βάφτηκαν πλάκες: {0}, σε κελιά: {1} (κελιά ραφής {2}, άλλαξαν {3}).
 	Pairs	Ζεύγη
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Ζεύγη from>to, όπως 3>5 4>6: κάθε κελί της θέσης 3 γίνεται 5. Το 0 ως στόχος σβήνει. Τα ζεύγη εφαρμόζονται ταυτόχρονα, οπότε το 3>4 4>3 εναλλάσσει.
 	Palette	Παλέτα
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Θέσεις παλέτας όπου καταλήγουν τα χρώματα των όψεων, πρώτα η πλησιέστερη, όπως 3 4 7. Κενό φτιάχνει μία θέση ανά χρώμα όψης.
 	Palette slots; 0 leaves one out.	Θέσεις παλέτας· το 0 παραλείπει μία.
 	Palettes	Παλέτες
+	Palettes: {0}	Παλέτες: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Παράλληλη προβολή στην προβολή, στον ιχνηλάτη και στις αποθηκευμένες εικόνες.
 	Parametric	Παραμετρικό
 	Parent	Γονέας
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Περάσματα: το καθένα στρογγυλεύει άλλη μία φορά τις εξωτερικές ακμές και γωνίες
 	Paste	Επικόλληση
 	Paste color	Επικόλληση χρώματος
+	Pasted the copied color.	Επικολλήθηκε το αντιγραμμένο χρώμα.
 	Patch	Μπάλωμα
 	Patches tried per round	Μπαλώματα που δοκιμάζονται ανά γύρο
 	Path	Διαδρομή
@@ -1118,6 +1258,11 @@
 	Pixel art	Pixel art
 	Pixelate	Εικονοστοιχειοποίηση
 	Pixelate views	Εικονοστοιχειοποίηση όψεων
+	Pixelate views: Size needs one axis, such as 0 20 0.	Εικονοστοιχειοποίηση όψεων: το Μέγεθος χρειάζεται έναν άξονα, όπως 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Εικονοστοιχειοποίηση όψεων: επιλέξτε φύλλο ή ενεργοποιήστε όψεις στο Σκάλισμα από όψεις.
+	Pixelated views PNG	PNG εικονοστοιχειοποιημένων όψεων
+	Pixelated {0} views into {1} colours, box {2}.	Εικονοστοιχειοποιήθηκαν όψεις: {0}, σε χρώματα: {1}, κουτί {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Εικονοστοιχειοποιήθηκαν όψεις: {0}, σε χρώματα: {1}, κουτί {2}· γράφτηκε το {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Pixel προς τα μέσα από την ακμή κάθε σιλουέτας από τα οποία διαβάζονται τα χρώματα, ώστε το εξομαλυσμένο φόντο να μην καταλήγει ποτέ στο μοντέλο.
 	Pixels kept clear inside each frame's edge	Pixel που μένουν κενά μέσα από την ακμή κάθε καρέ
 	Pixels near the key colour are background.	Τα pixel κοντά στο χρώμα κλειδί είναι φόντο.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Βάλτε τη βάση μπροστά σας ή τσιμπήστε ένα επισημασμένο τραπέζι.
 	Place the planned copies, as one undo step	Τοποθέτηση των σχεδιασμένων αντιγράφων ως ένα βήμα αναίρεσης
 	Place {0} on the table	Τοποθέτηση {0} στο τραπέζι
+	Placed {0} joint pivots	Τοποθετήθηκαν άξονες περιστροφής αρθρώσεων: {0}
 	Placement	Τοποθέτηση
 	Placement turn	Στροφή τοποθέτησης
 	Plane	Επίπεδο
 	Planks	Σανίδες
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Σανίδες: {0} σανίδες σε {1} σειρές, αρμοί άκρων: {2}, χαραγμένα κελιά: {3}, με χώμα: {4}.
 	Planned: {0}	Σχεδιασμένα: {0}
 	Plant	Φυτό
 	Plate length range in cells along the grain.	Εύρος μήκους πλακών σε κελιά κατά τα νερά του ξύλου.
 	Plate slots	Θέσεις πλακών
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Θέσεις πλακών, μερικοί τόνοι φλοιού· κάθε πλάκα παίρνει έναν, ώστε ο τόνος να αλλάζει από πλάκα σε πλάκα, όχι σε λωρίδες. Κενό είναι η ενεργή θέση.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Εύρος πλάτους πλακών σε κελιά γύρω από το ξύλο ή εγκάρσια σε επίπεδη πλάκα όπως ένα κατάστρωμα.
+	Plates	Πλάκες
 	Plates in the band.	Πλάκες στη ζώνη.
 	Plates per ring from the centre out, such as 5 9.	Πλάκες ανά δακτύλιο από το κέντρο προς τα έξω, όπως 5 9.
+	Plates: ring `{0}` is not a plate count	Πλάκες: ο δακτύλιος `{0}` δεν είναι πλήθος πλακών
 	Play	Αναπαραγωγή
 	Play the clip in the viewport from the playhead	Αναπαραγωγή του κλιπ στην προβολή από τον δείκτη χρόνου
 	Point	Σημείο
 	Point at selection	Σημείο στην επιλογή
+	Point removed.	Το σημείο αφαιρέθηκε.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Δείξτε με την άκρη του δείκτη· ενώστε αντίχειρα και δείκτη για να χτίσετε. Τα τσιμπήματα με το βλέμμα δεν χρησιμοποιούνται.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Σημείο: το πάνω κέντρο της επιλογής. Κουτί: κουτί σύγκρουσης πάνω στην επιλογή. Σύνδεσμος: άκρο σύνδεσης στο κέντρο της επιλογής.
 	Points	Σημεία
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Προετοιμασία απόδοσης…
 	Preset…	Προρύθμιση…
 	Preview	Προεπισκόπηση
+	Preview a repair first.	Κάντε πρώτα προεπισκόπηση μιας επιδιόρθωσης.
 	Preview failed	Η προεπισκόπηση απέτυχε
 	Preview failed.	Η προεπισκόπηση απέτυχε.
 	Preview light	Φως προεπισκόπησης
 	Preview the cells this changes before applying it	Προεπισκόπηση των κελιών που αλλάζει αυτό πριν εφαρμοστεί
 	Preview variations before opening or inserting	Προεπισκόπηση παραλλαγών πριν από το άνοιγμα ή την εισαγωγή
+	Preview {0} triangles (unmerged).	Προεπισκόπηση: τρίγωνα {0} (μη συγχωνευμένα).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Προεπισκόπηση: τρίγωνα {0} (μη συγχωνευμένα)· εξαγωγή: τρίγωνα {1}, τετράπλευρα {2} με τις επιλογές του πάνελ Εξαγωγή.
+	Preview {0} triangles (unmerged); export: {1}	Προεπισκόπηση: τρίγωνα {0} (μη συγχωνευμένα)· εξαγωγή: {1}
 	Prism	Πρίσμα
 	Probabilistic	Πιθανοτικό
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Το πιθανοτικό γυαλί διαθλά και ανακλά κατά Fresnel· η Απορρόφηση είναι χρωματισμένη ευθεία ακτίνα.
 	Profile	Προφίλ
 	Project	Προβολή
+	Project {0}: {1} outputs, {2} stale.	Έργο {0}: έξοδοι {1}, παρωχημένες {2}.
 	Protect	Προστασία
+	Protect: at most {0} boxes	Προστασία: έως {0} κουτιά
+	Protect: {0}	Προστασία: {0}
 	Pull the cells under the press along the drag, in the view plane	Τραβά τα κελιά κάτω από το πάτημα κατά το σύρσιμο, στο επίπεδο της όψης
 	Push the surface in (dig) along the drag	Σπρώχνει την επιφάνεια προς τα μέσα (σκάβει) κατά το σύρσιμο
 	Push the surface out along the drag	Σπρώχνει την επιφάνεια προς τα έξω κατά το σύρσιμο
@@ -1192,6 +1349,7 @@
 	Raggedness	Τραχύτητα άκρων
 	Raise columns on object	Ανύψωση στηλών στο αντικείμενο
 	Raise columns on selection	Ανύψωση στηλών στην επιλογή
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Υψώθηκαν στήλες: {0}, στη στέψη {1}: προστέθηκαν κελιά {2}, αποκόπηκαν {3}.
 	Random	Τυχαίο
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Τυχαία αλλαγή στο βάθος και τη θέση κάθε εσοχής, από τον Σπόρο. 0 την κρατά κανονική.
 	Random change of each brick's height	Τυχαία αλλαγή του ύψους κάθε τούβλου
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Εσοχές ομοιόμορφα γύρω από τον άξονα. Ένας τετράγωνος κορμός πλευράς s έχει 4 (s - 1) κελιά επιφάνειας γύρω του, οπότε 2 (s - 1) ραβδώσεις εναλλάσσουν ράβδωση και ράχη.
 	Recolor	Επαναχρωματισμός
 	Recolor to the active palette slot	Επαναχρωματισμός με την ενεργή θέση παλέτας
+	Recolor: `{0}` is not a slot 0..255	Επαναχρωματισμός: `{0}` δεν είναι θέση 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Επαναχρωματισμός: `{0}` δεν είναι from>to, όπως 3>5
+	Recolor: give pairs from>to, such as 3>5	Επαναχρωματισμός: δώστε ζεύγη from>to, όπως 3>5
+	Recolored {0} voxels.	Επαναχρωματίστηκαν voxel: {0}.
 	Recolour the surface instead of adding a layer on it.	Επαναχρωματίζει την επιφάνεια αντί να προσθέτει στρώση πάνω της.
+	Recoloured {0} of {1} matching cells{2}.	Επαναχρωματίστηκαν {0} από {1} κελιά που ταιριάζουν{2}.
 	Recover	Ανάκτηση
 	Recover unsaved work	Ανάκτηση μη αποθηκευμένης εργασίας
 	Recover unsaved work?	Ανάκτηση μη αποθηκευμένης εργασίας;
+	Recovered a copy. Save it under a new name.	Ανακτήθηκε αντίγραφο. Αποθηκεύστε το με νέο όνομα.
 	Recovered unsaved work.	Η μη αποθηκευμένη εργασία ανακτήθηκε.
+	Recovery copy failed: {0}	Το αντίγραφο ανάκτησης απέτυχε: {0}
 	Rectangle	Ορθογώνιο
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Ορθογώνια προς αφαίρεση, όπως ένας αναβάτης: x y width height ανά γραμμή, σε pixel εικόνας όπως η Περικοπή (MCP erase).
 	Redo	Επανάληψη
 	Reduce palette	Μείωση παλέτας
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Μείωση παλέτας: απαριθμήστε τις θέσεις ή τα χρώματα #rrggbb στα οποία θα κουμπώσουν.
 	Reference	Αναφορά
 	Reference…	Αναφορά…
 	Refresh	Ανανέωση
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Αφαίρεση του κλειδιού που επιλέχθηκε στη γραμμή χρόνου από όλα τα οστά
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Αφαιρεί τα συμπαγή κελιά που καλύπτει η σάρωση αντί να γεμίζει: λοξή τομή κατά μήκος κλειστού ή καμπύλου περιγράμματος. Οι Παλέτες, το Μοτίβο, η Περίοδος, η Λειτουργία και ο Σπόρος δεν εφαρμόζονται.
 	Remove this marker (MCP remove_marker).	Αφαιρεί αυτόν τον δείκτη (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Η στοίβα τροποποιητών αφαιρέθηκε· η πηγή επανήλθε. Η Αναίρεση επαναφέρει τα τροποποιημένα voxel.
 	Render	Απόδοση
 	Render frame	Απόδοση καρέ
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	Η λειτουργία Απόδοση δείχνει το καρέ ιχνηλάτησης διαδρομών. Μεταβείτε στην Επεξεργασία για να αλλάξετε voxel.
+	Repair cancelled; the model is unchanged.	Η επιδιόρθωση ακυρώθηκε· το μοντέλο δεν άλλαξε.
 	Replace	Αντικατάσταση
 	Replace manifest	Αντικατάσταση manifest
 	Replace the ground in this box, as one undo step	Αντικαθιστά το έδαφος σε αυτό το κουτί, ως ένα βήμα αναίρεσης
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Η Αντικατάσταση γράφει κάθε κελί· το Κενό προσθέτει μόνο σε κενά κελιά· το Βάψιμο επαναχρωματίζει συμπαγή κελιά.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Η Αντικατάσταση γράφει κάθε κελί· το Κενό προσθέτει μόνο σε κενά κελιά· το Βάψιμο επαναχρωματίζει συμπαγή κελιά· η Τομή σβήνει τα συμπαγή κελιά έξω από την ανάμειξη.
 	Replace, fill only empty cells, or paint solid ones	Αντικατάσταση, γέμισμα μόνο κενών κελιών ή βάψιμο συμπαγών
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Η εκκρεμής αποθήκευση αντικαταστάθηκε. Αποθήκευση όταν το καρέ φτάσει τα {0} δείγματα.
 	Reset	Επαναφορά
 	Reset bone	Επαναφορά οστού
 	Rest	Ηρεμία
@@ -1266,12 +1436,16 @@
 	Road	Δρόμος
 	Road width	Πλάτος δρόμου
 	Road width in cells	Πλάτος δρόμου σε κελιά
+	Road {0}: at least two x y points.	Δρόμος {0}: τουλάχιστον δύο σημεία x y.
+	Road {0}: numbers only, in x y pairs.	Δρόμος {0}: μόνο αριθμοί, σε ζεύγη x y.
 	Roads	Δρόμοι
 	Rock	Βράχος
 	Roll	Διατοιχισμός
 	Rolling hills, or an island that falls to the floor at the edge	Ήπιοι λόφοι ή νησί που κατεβαίνει στο δάπεδο στην άκρη
 	Root	Ρίζα
 	Rotate 90°	Περιστροφή 90°
+	Rotated the object 90° clockwise about {0}.	Το αντικείμενο περιστράφηκε 90° δεξιόστροφα γύρω από {0}.
+	Rotated the object 90° counterclockwise about {0}.	Το αντικείμενο περιστράφηκε 90° αριστερόστροφα γύρω από {0}.
 	Rotation	Περιστροφή
 	Roughness	Τραχύτητα
 	Round	Στρογγυλό
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Σπόρος δειγματοληψίας: ο ίδιος σπόρος δίνει τον ίδιο θόρυβο, καρέ μετά από καρέ
 	Sand	Άμμος
 	Sapwood	Σομφό ξύλο
+	Sapwood: {0}	Σομφό ξύλο: {0}
 	Save	Αποθήκευση
 	Save As…	Αποθήκευση ως…
 	Save Render	Αποθήκευση απόδοσης
+	Save Render cancelled: {0}.	Η Αποθήκευση απόδοσης ακυρώθηκε: {0}.
 	Save a new model	Αποθήκευση νέου μοντέλου
 	Save changes to {0} before closing?	Αποθήκευση αλλαγών στο {0} πριν από το κλείσιμο;
 	Save changes to {0}?	Αποθήκευση αλλαγών στο {0};
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Αποθηκεύει αυτή την περιστροφή ως Ηρεμία του οστού, ώστε το τμήμα να κρατά τη γωνία στο αρχείο και στην εξαγωγή glTF (MCP set_bone restFromPose)
 	Save to Documents	Αποθήκευση στα Έγγραφα
 	Save to My models	Αποθήκευση στα Μοντέλα μου
+	Saved a contact sheet of {0} tiles to {1}.	Αποθηκεύτηκε φύλλο επαφής στο {1}· πλακίδια: {0}.
+	Saved export profile {0}.	Αποθηκεύτηκε το προφίλ εξαγωγής {0}.
+	Saved render to {0}.	Η απόδοση αποθηκεύτηκε στο {0}.
+	Saved {0} voxels in {1} objects to {2}.	Αποθηκεύτηκαν voxel: {0}, σε αντικείμενα: {1}, στο {2}.
+	Saved {0} voxels to {1}.	Αποθηκεύτηκαν voxel: {0}, στο {1}.
 	Saved {0}.	Αποθηκεύτηκε το {0}.
+	Saved {0}. {1}	Αποθηκεύτηκε το {0}. {1}
 	Save…	Αποθήκευση…
+	Saving when the frame reaches {0} samples.	Αποθήκευση όταν το καρέ φτάσει τα {0} δείγματα.
 	Scale	Κλίμακα
 	Scale across the axis at the origin.	Κλίμακα εγκάρσια στον άξονα στην αρχή.
 	Scale at the end of the length.	Κλίμακα στο τέλος του μήκους.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Διασπορά αντιγράφων
 	Scatter over object	Διασπορά στο αντικείμενο
 	Scatter over selection	Διασπορά στην επιλογή
+	Scattered {0} linked copies	Διασκορπίστηκαν συνδεδεμένα αντίγραφα: {0}
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	Διασκορπίστηκαν {0} από {1} συνδεδεμένα αντίγραφα· η απόσταση δεν αφήνει χώρο για περισσότερα
+	Scattered {0} pieces; {1} found no room.	Διασκορπίστηκαν κομμάτια: {0}· δεν βρήκαν χώρο: {1}.
 	Scene	Σκηνή
 	Scene JSON	JSON σκηνής
 	Script	Σενάριο
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Σπόρος του τυχαίου μοτίβου.
 	Select a bone to pose it.	Επιλέξτε ένα οστό για να το ποζάρετε.
 	Select a clip to play.	Επιλέξτε ένα κλιπ για αναπαραγωγή.
+	Select a region or add voxels first.	Επιλέξτε πρώτα μια περιοχή ή προσθέστε voxel.
+	Select a region or add voxels to scatter onto.	Επιλέξτε μια περιοχή ή προσθέστε voxel πάνω στα οποία θα γίνει διασπορά.
+	Select cells to add an ellipsoid over their box.	Επιλέξτε κελιά για να προσθέσετε ένα ελλειψοειδές πάνω στο κουτί τους.
+	Select cells to add the ellipsoid that fills their box.	Επιλέξτε κελιά για να προσθέσετε το ελλειψοειδές που γεμίζει το κουτί τους.
+	Select cells to add their centre as a point.	Επιλέξτε κελιά για να προσθέσετε το κέντρο τους ως σημείο.
+	Select cells to place the marker.	Επιλέξτε κελιά για να τοποθετήσετε τον δείκτη.
 	Select connected cells.	Επιλέγει τα συνδεδεμένα κελιά.
 	Select every instance of this template	Επιλογή όλων των αντιγράφων του προτύπου
 	Select instances	Επιλογή αντιγράφων
+	Select the cells to keep clear, such as a ledge top.	Επιλέξτε τα κελιά που θα μείνουν ελεύθερα, όπως την κορυφή μιας προεξοχής.
 	Select the object and pick the voxels this is about	Επιλέξτε το αντικείμενο και τα voxel που αφορά
+	Select the outline's corner cells first.	Επιλέξτε πρώτα τα γωνιακά κελιά του περιγράμματος.
 	Select the preview to rotate	Επιλέξτε την προεπισκόπηση για περιστροφή
 	Select voxels by color	Επιλογή voxel κατά χρώμα
 	Selection	Επιλογή
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Ορίστε τη Λοξότμηση στην ενότητα Εξαγωγή για να την προεπισκοπήσετε εδώ, στην όψη επεξεργασίας.
 	Set the directions, camera, frame, and rows a kind of game uses	Ορισμός κατευθύνσεων, κάμερας, καρέ και σειρών που χρησιμοποιεί ένα είδος παιχνιδιού
 	Set the export options and budget from a profile .json file	Ορισμός επιλογών εξαγωγής και προϋπολογισμού από αρχείο προφίλ .json
+	Set {0} Carve from views rows from the sheet.	Ορίστηκαν από το φύλλο γραμμές του Σκαλίσματος από όψεις: {0}.
 	Shade	Σκιά
 	Shade cavities on object	Σκίαση κοιλοτήτων στο αντικείμενο
 	Shade cavities on selection	Σκίαση κοιλοτήτων στην επιλογή
@@ -1374,6 +1569,10 @@
 	Shape at selection	Σχήμα στην επιλογή
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Σχήμα: καθαρίζει τις πλεονάζουσες ακτίνες και προσθέτει ένα κελί σε ακτίνα που λείπει (αγγίζοντας το σώμα, μέσα σε κάθε άλλη όψη), που κρατιέται μόνο όταν οι όψεις συμφωνούν καλύτερα. Χρώμα: κάθε κελί επιφάνειας παίρνει τη θέση στην οποία συμφωνούν οι όψεις που το βλέπουν, σταθμισμένη κατά το πόσο κατά μέτωπο το κοιτά η καθεμία, εξομαλυσμένη σε μπαλώματα. Σκάλισμα: ένα κελί σε ακμή που δύο όψεις βάφουν διαφορετικά φεύγει όταν και οι δύο εξακολουθούν να συναντούν το σώμα πίσω του και συμφωνούν καλύτερα.
 	Shapes	Σχήματα
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Σχήματα: `{0}` στο `{1}` δεν είναι αριθμός, sub, int, k=, slot= ή rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Σχήματα: `{0}` πρέπει να αρχίζει με sphere, ellipsoid, box, capsule ή torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Σχήματα: το ellipsoid παίρνει x y z r ή x y z rx ry rz στο `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Σχήματα: το {0} παίρνει {1} έως {2} αριθμούς, όχι {3}, στο `{4}`
 	Shard	Θρύψαλο
 	Share of boards with a knot along the middle, with Dark.	Μερίδιο σανίδων με ρόζο στη μέση, με το Σκούρο.
 	Share of boards with a nail near each end, with Dark.	Μερίδιο σανίδων με καρφί κοντά σε κάθε άκρο, με το Σκούρο.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Θέση των στηλών, συνήθως η πέτρα. 0 είναι η ενεργή θέση.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Θέση του σκούρου εσωτερικού που φαίνεται στα κενά μεταξύ θυσάνων. 0 είναι η πρώτη από τις παλέτες.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Θέση των γραμμών μεταξύ εσοχών (νευρώσεις θόλου, ταινίες κίονα), το πλάτος τους για ατράκτους και τα κελιά κατά τα οποία ανυψώνονται. Η θέση 0 τις αφήνει ανέγγιχτες.
+	Slot {0} is {1}.	Η θέση {0} είναι {1}.
 	Slots	Θέσεις
 	Slots both passes leave alone, such as the eyes.	Θέσεις που αφήνουν ανέγγιχτες και τα δύο περάσματα, όπως τα μάτια.
 	Slots laid out by the pattern; empty is the active slot.	Θέσεις που διατάσσει το μοτίβο· κενό είναι η ενεργή θέση.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Θέσεις προς αγνόηση, όπως βρύα, αναρριχητικά και σχοινί.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Θέσεις των οποίων τα κελιά δεν αφαιρούνται ούτε επαναχρωματίζονται ποτέ, όπως χειροποίητα μάτια 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Θέσεις των οποίων τα κελιά η προσαρμογή δεν αφαιρεί ούτε επαναχρωματίζει ποτέ, όπως χειροποίητα μάτια 9 10. Εξακολουθούν να καλύπτουν και να κρύβουν.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Θέσεις {0} → {1}· άλλαξαν κελιά: {2}, αποκηλιδώθηκαν: {3}.
+	Slots: {0}	Θέσεις: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Μικρά διακριτά χρώματα (μάτια, στόμα) παίρνουν δική τους θέση αντί να λιώνουν σε μια μεγάλη συστάδα.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Μικρά διακριτά χρώματα (μάτια, στόμα) κρατούν δική τους θέση.
 	Smooth	Εξομάλυνση
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Περάσματα εξομάλυνσης στο περίβλημα.
 	Smooth selection	Εξομάλυνση επιλογής
 	Smooth weight	Βάρος λειότητας
+	Smoothed: {0} filled, {1} removed in 1 pass.	Εξομαλύνθηκε: γεμίστηκαν {0}, αφαιρέθηκαν {1} σε 1 πέρασμα.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Εξομαλύνθηκε: γεμίστηκαν {0}, αφαιρέθηκαν {1}· περάσματα: {2}.
 	Snap	Προσκόλληση
 	Snap to grid	Κούμπωμα στο πλέγμα
 	Snapshot check	Έλεγχος στιγμιότυπου
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Ακτίνα σχίζας στη βάση της.
 	Splinters	Σχίζες
 	Split	Διαχωρισμός
+	Split into {0} ({1} cells no path reached).	Διαχωρίστηκε σε {0} (κελιά που δεν έφτασε καμία διαδρομή: {1}).
 	Split object	Διαχωρισμός αντικειμένου
 	Split parts	Διαχωρισμός σε τμήματα
+	Split parts: add a line per part, such as `head 12 30 14`.	Διαχωρισμός σε τμήματα: προσθέστε μια γραμμή ανά τμήμα, όπως `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Διαχωρισμός σε τμήματα: η γραμμή {0} είναι όνομα x y z [x y z ...], όνομα bone=NAME ή όνομα marker=NAME
+	Split parts: line {0} needs a name	Διαχωρισμός σε τμήματα: η γραμμή {0} χρειάζεται όνομα
+	Split parts: line {0}: `{1}` is not a number	Διαχωρισμός σε τμήματα: γραμμή {0}: `{1}` δεν είναι αριθμός
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Διαχωρισμός σε τμήματα: γραμμή {0}: ένα επίπεδο είναι nx ny nz ax ay az
+	Split parts: select cells first.	Διαχωρισμός σε τμήματα: επιλέξτε πρώτα κελιά.
+	Split {0} cells into {1} (object {2}).	Διαχωρίστηκαν κελιά: {0}, σε {1} (αντικείμενο {2}).
+	Split: `{0}` is not a whole number	Διαχωρισμός: `{0}` δεν είναι ακέραιος αριθμός
+	Split: a box is 6 whole numbers, not `{0}`	Διαχωρισμός: ένα κουτί είναι 6 ακέραιοι αριθμοί, όχι `{0}`
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: σχεδιάζει το μοντέλο από 4, 8 ή 16 κατευθύνσεις σε φύλλο sprite
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Τετράγωνο
 	Stack on	Στοίβαξη σε
 	Stagger	Κλιμάκωση
+	Staggered:	Κλιμάκωση:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Τοποθέτηση των αντιγράφων πάνω σε άλλο αντικείμενο, όπως ένα έδαφος, αντί για επίπεδο στη βάση αυτού του αντικειμένου
 	Start	Αρχή
 	Start the clip over at its end instead of stopping	Ξεκινά το κλιπ από την αρχή στο τέλος του αντί να σταματά
@@ -1486,9 +1701,17 @@
 	Straight	Ευθύ
 	Straight spans between the points instead of a smooth curve	Ευθύγραμμα τμήματα μεταξύ των σημείων αντί για λεία καμπύλη
 	Strand	Νήμα
+	Strand cancelled.	Το νήμα ακυρώθηκε.
 	Strand length range in cells.	Εύρος μήκους νημάτων σε κελιά.
+	Strand removed.	Το νήμα αφαιρέθηκε.
 	Strand {0}	Νήμα {0}
 	Strand {0} of {1}	Νήμα {0} από {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Νήμα {0} από {1}: σύρετε ένα σημείο ή το νήμα, το Shift-κλικ εισάγει σημείο, το Delete αφαιρεί.
+	Strand: click the next point.	Νήμα: κάντε κλικ στο επόμενο σημείο.
+	Strand: place at least two points.	Νήμα: τοποθετήστε τουλάχιστον δύο σημεία.
+	Strand: point inserted.	Νήμα: το σημείο εισήχθη.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Νήμα: σημεία {0}. Το Enter ή η Ολοκλήρωση το προσθέτει, το Esc ακυρώνει.
+	Strand: {0}.	Νήμα: {0}.
 	Strands	Νήματα
 	Strands: {0}, boxes: {1}	Νήματα: {0}, κουτιά: {1}
 	Strength	Ισχύς
@@ -1498,6 +1721,11 @@
 	Stripes	Λωρίδες
 	Stripes around the tube	Λωρίδες γύρω από τον σωλήνα
 	Stroke	Πινελιά
+	Stroke: `{0}` is not a number	Πινελιά: `{0}` δεν είναι αριθμός
+	Stroke: a point is x y z, not `{0}`	Πινελιά: ένα σημείο είναι x y z, όχι `{0}`
+	Stroke: give at least two points, one per line.	Πινελιά: δώστε τουλάχιστον δύο σημεία, ένα ανά γραμμή.
+	Stroke: select cells first.	Πινελιά: επιλέξτε πρώτα κελιά.
+	Stroked {0} cells ({1} changed){2}.	Πινελιά σε κελιά: {0} (άλλαξαν {1}){2}.
 	Style	Στυλ
 	Sun	Ήλιος
 	Sun colour	Χρώμα ήλιου
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Ταλάντευση και αναπήδηση των θέσεων παλέτας με κίνηση, μόνο στην όψη επεξεργασίας
 	Sweep	Σάρωση
 	Sweeps	Σαρώσεις
+	Swept {0} cells along {1} cells of path.	Σαρώθηκαν κελιά: {0}, κατά μήκος διαδρομής {1} κελιών.
+	Switch to Render and wait for a sample.	Μεταβείτε στην Απόδοση και περιμένετε ένα δείγμα.
 	Symmetric	Συμμετρικό
 	Symmetry	Συμμετρία
 	System Language	Γλώσσα συστήματος
 	TEXCOORD_0 steps for a face-by-face twinkle shader	Βήματα TEXCOORD_0 για shader τρεμοπαίγματος έδρα προς έδρα
 	Take	Λήψη
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Παίρνει τον ήλιο και το φως περιβάλλοντος μιας προρύθμισης φωτισμού, όπως old_pond.
+	Tap a voxel to pick its color.	Πατήστε ένα voxel για να πάρετε το χρώμα του.
 	Tap a voxel, or tap here to cancel	Πατήστε ένα voxel ή πατήστε εδώ για ακύρωση
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Πάτημα: ανενεργό, Γρήγορο, Υψηλό (ποιότητα του Open Image Denoise)· το Γρήγορο παίρνει περίπου τον μισό χρόνο
 	Taper	Κωνικότητα
 	Target	Στόχος
 	Template	Πρότυπο
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	Το πρότυπο `{0}` έχει {1} voxel· ένα αποθηκευμένο χωράει έως {2}.
 	Temporal smooth	Χρονική εξομάλυνση
 	Terrain	Έδαφος
 	Texture	Υφή
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Υφή: η υφή βασικού χρώματος επί τον συντελεστή της επί τα χρώματα κορυφών, στο πλησιέστερο σημείο της επιφάνειας. Κορυφή: μόνο χρώματα κορυφών.
 	That name is taken. Choose another name.	Αυτό το όνομα είναι πιασμένο. Επιλέξτε άλλο όνομα.
-	The table did not open. Try again.	Το τραπέζι δεν άνοιξε. Δοκιμάστε ξανά.
 	The Froxel core did not start: {0}	Ο πυρήνας Froxel δεν ξεκίνησε: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Η έκδοση του Mac App Store εκτελείται σε sandbox: τα εργαλεία MCP φτάνουν μόνο αρχεία που ανοίξατε ή αποθηκεύσατε εδώ και τους φακέλους στους οποίους δίνετε πρόσβαση. Η πρόσβαση σε φάκελο διατηρείται και μετά από επανεκκίνηση.
 	The PNG of this view. Several views can be crops of one sheet.	Το PNG αυτής της όψης. Πολλές όψεις μπορούν να είναι περικοπές ενός φύλλου.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	Το μεγαλύτερο μέγεθος του αρχείου glb· 0 χωρίς όριο
 	The leaves' slot	Η θέση των φύλλων
 	The length of a tooth along a step, in cells.	Το μήκος ενός δοντιού κατά ένα σκαλί, σε κελιά.
+	The linked instance `{0}` has no object in the file; its link was left out.	Το συνδεδεμένο αντίγραφο `{0}` δεν έχει αντικείμενο στο αρχείο· ο σύνδεσμός του παραλείφθηκε.
+	The linked instances could not be read ({0}); each object was kept independent.	Τα συνδεδεμένα αντίγραφα δεν ήταν δυνατό να διαβαστούν ({0})· κάθε αντικείμενο έμεινε ανεξάρτητο.
 	The map's range spans the box along the view.	Το εύρος του χάρτη καλύπτει το κουτί κατά την όψη.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Το όνομα του δείκτη, όπως ledge_top_4m· δείκτης με το ίδιο όνομα αντικαθίσταται. Ο κόμβος glTF το παίρνει.
+	The modifier stack of `{0}` has no object in the file; it was left out.	Η στοίβα τροποποιητών του `{0}` δεν έχει αντικείμενο στο αρχείο· παραλείφθηκε.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Οι στοίβες τροποποιητών δεν ήταν δυνατό να διαβαστούν ({0})· παραλείφθηκαν και τα voxel διατηρήθηκαν.
+	The modifiers failed.	Οι τροποποιητές απέτυχαν.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Οι τροποποιητές θα έφτιαχναν {0} ή περισσότερα voxel, πάνω από το όριο των {1}.
+	The modifiers would put voxels outside the editor's world.	Οι τροποποιητές θα έβαζαν voxel έξω από τον κόσμο του επεξεργαστή.
 	The most the surface moves, in cells	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά
 	The most the surface moves, in cells.	Η μέγιστη μετακίνηση της επιφάνειας, σε κελιά.
 	The most triangles the glb may have; 0 is no limit	Τα περισσότερα τρίγωνα στο glb· 0 χωρίς όριο
 	The move was cancelled.	Η μετακίνηση ακυρώθηκε.
 	The needles' slot	Η θέση των βελονών
+	The object changed while the modifiers ran; that stack change was dropped.	Το αντικείμενο άλλαξε ενώ έτρεχαν οι τροποποιητές· αυτή η αλλαγή της στοίβας απορρίφθηκε.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Η ιεραρχία αντικειμένων δεν ήταν δυνατό να διαβαστεί ({0})· κάθε αντικείμενο έμεινε στο ανώτατο επίπεδο.
 	The outline's plane; it is extruded along the other axis	Το επίπεδο του περιγράμματος· εξωθείται κατά τον άλλο άξονα
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	Ο γονέας `{0}` του `{1}` δεν υπάρχει στο αρχείο· το αντικείμενο έμεινε στο ανώτατο επίπεδο.
+	The parent of `{0}` was left out: the object is not in the file.	Ο γονέας του `{0}` παραλείφθηκε: το αντικείμενο δεν υπάρχει στο αρχείο.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Η εικόνα που τοποθετείται στην επιφάνεια: μάτι, στόμα, σημάδι. Τα pixel του φόντου αφήνουν την επιφάνεια ανέγγιχτη.
 	The plane's cell edge on this axis	Η ακμή κελιού του επιπέδου σε αυτόν τον άξονα
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Η συντεταγμένη του επιπέδου κατά τον άξονα σε κελιά· κενό είναι η μέση των ορίων του αντικειμένου.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Η προεπισκόπηση φορτώνει ακόμα.
 	The preview pose as it is in the editor	Η πόζα προεπισκόπησης όπως είναι στον επεξεργαστή
 	The same seed gives the same voxels	Ο ίδιος σπόρος δίνει τα ίδια voxel
+	The scene changed since the check. Check again.	Η σκηνή άλλαξε μετά τον έλεγχο. Ελέγξτε ξανά.
 	The scene changed since this check. Check again.	Η σκηνή άλλαξε μετά από αυτόν τον έλεγχο. Ελέγξτε ξανά.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Η θέση της ραφής ή Αυλάκι για χάραξη των ραφών σε βάθος Seam depth κελιών.
+	The selection lies on a line in this plane; pick another plane or more cells.	Η επιλογή βρίσκεται σε μια ευθεία σε αυτό το επίπεδο· διαλέξτε άλλο επίπεδο ή περισσότερα κελιά.
 	The selection's centre.	Το κέντρο της επιλογής.
 	The shape generated inside the box	Το σχήμα που παράγεται μέσα στο κουτί
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Το σχήμα εγγεγραμμένο στο κουτί της επιλογής. Το ενεργό αντικείμενο κρατά τα κελιά του μέσα σε αυτό, όπως είναι, και χάνει τα υπόλοιπα.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Οι θέσεις στις οποίες κβαντίζονται τα χρώματα, όπως 3 4 7.
 	The sprite build stopped unexpectedly.	Η κατασκευή των sprite σταμάτησε απροσδόκητα.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Η μισή γωνία του ηλιακού δίσκου σε μοίρες· 0 είναι σκληρή σκιά.
+	The table did not open. Try again.	Το τραπέζι δεν άνοιξε. Δοκιμάστε ξανά.
 	The table has changes that are not saved.	Το τραπέζι έχει μη αποθηκευμένες αλλαγές.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Το πρότυπο του `{0}` λείπει από το αρχείο· ξαναχτίστηκε από τα voxel εκείνου του αντικειμένου.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Η ανοχή: κανένα κουτί δεν περιέχει κενό μπλοκ τόσο φαρδύ σε κάθε άξονα, ώστε αμπάρι, καταπακτή ή οπή τουλάχιστον τόσο φαρδιά να μένουν ανοιχτά. Μεγαλύτερη σημαίνει λιγότερα κουτιά και περισσότερο γεμισμένο κενό όγκο· 1 δεν γεμίζει τίποτα.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Η πάνω στρώση των σανίδων. Ανενεργό: η κορυφή του κουτιού της επιλογής ή του αντικειμένου.
 	The top of the ground	Η επιφάνεια του εδάφους
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Η όψη άλλαξε. Νέο καρέ ξεκινά μόλις σταθεροποιηθεί.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Το ορθογώνιο της όψης στο σχέδιο, σε pixel: x y width height. Κενό είναι όλη η εικόνα.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Το ορθογώνιο της όψης στην εικόνα, σε pixel: x y width height. Κενό είναι όλη η εικόνα.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Τα voxel επεξεργάστηκαν αφού έτρεξαν οι τροποποιητές. Ψήστε τη στοίβα για να τα κρατήσετε ή αφαιρέστε την για να επιστρέψετε στην πηγή της.
 	The water cells	Τα κελιά νερού
 	The way the boards run.	Η φορά των σανίδων.
 	The way the cells curl, across the axis.	Η φορά προς την οποία καμπυλώνουν τα κελιά, εγκάρσια στον άξονα.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Αυτό το froxel έχει κατασκευαστεί χωρίς τη δυνατότητα clip (cargo build --release --features clip-metal).
 	This model has no parameters.	Αυτό το μοντέλο δεν έχει παραμέτρους.
 	This model has no script.	Αυτό το μοντέλο δεν έχει σενάριο.
+	This object already has a modifier stack.	Αυτό το αντικείμενο έχει ήδη στοίβα τροποποιητών.
 	This object carries a script. It runs when you regenerate.	Αυτό το αντικείμενο φέρει σενάριο. Εκτελείται όταν κάνετε αναδημιουργία.
+	This object has no modifier stack.	Αυτό το αντικείμενο δεν έχει στοίβα τροποποιητών.
 	Threshold	Κατώφλι
 	Through the solid	Μέσα από το συμπαγές
 	Tiers	Όροφοι
@@ -1652,6 +1901,7 @@
 	Trim	Περικοπή περιγράμματος
 	Trim object	Περικοπή αντικειμένου
 	Trim selection	Περικοπή επιλογής
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Περικόπηκαν κελιά: {0}· η επένδυση έβαψε {1} και πρόσθεσε {2}.
 	Trunk	Κορμός
 	Trunk thickness	Πάχος κορμού
 	Tube	Σωλήνας
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	Voxel: {0}
 	Voxels: {0} · objects: {1}	Voxel: {0} · αντικείμενα: {1}
 	Wait for the sheet to finish	Αναμονή για ολοκλήρωση του φύλλου
+	Wait for the sheet to finish.	Περιμένετε να ολοκληρωθεί το φύλλο.
 	Waiting for permission to follow your hands.	Αναμονή άδειας για παρακολούθηση των χεριών σας.
 	Walk cycle	Κύκλος βαδίσματος
 	Wall	Τοίχος
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Χωρίς ζεύγη: η σκουρότερη και η ανοιχτότερη απόχρωση ως συντελεστές του χρώματος της θέσης.
 	World	Κόσμος
 	World cells	Κελιά κόσμου
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Οι θέσεις στον κόσμο, οι δείκτες και οι εξαγωγές είναι μετατοπισμένες κατά ({0}, {1}, {2}) από τις θέσεις των κόμβων στο αρχείο, λόγω του κεντραρίσματος μιας εισαγωγής ή μιας αποθήκευσης που το διατήρησε. Ένα glb ή manifest γραμμένο στο πλαίσιο του ίδιου του αρχείου δεν θα ευθυγραμμιστεί· αφαιρέστε τη μετατόπιση από τη θέση κάθε αντικειμένου για να επιστρέψετε σε αυτό.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Γράφει κάθε κελί μιας πινελιάς ξανά απέναντι από ένα επίπεδο, ώστε μία πινελιά να επεξεργάζεται και τις δύο πλευρές (MCP mirror στο set_voxels και στα γεμίσματα). Το επίπεδο είναι το κέντρο του ενεργού αντικειμένου, εκτός αν το δίνει το Στο.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Γράφει δύο πλήθη τριγώνων στη γωνία της Αποθήκευσης προεπισκόπησης και κάθε πλακιδίου του φύλλου επαφής: το μη συγχωνευμένο πλέγμα που σχεδιάζει η προεπισκόπηση και ό,τι γράφει το Αρχείο > Εξαγωγή με τις επιλογές του πάνελ Εξαγωγή (συγχώνευση, άτλαντας χρωμάτων). Η γραμμή κατάστασης δίνει επίσης και τα δύο (MCP preview countsLabel και export)
 	Written with Vertex colors only	Γράφεται μόνο με Χρώματα κορυφών
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Ζώνες Z
+	Z bands: give whole numbers, such as 0 3 8 12	Ζώνες Z: δώστε ακέραιους αριθμούς, όπως 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Επίπεδα Z για τις οριζόντιες τομές αντί για τη Στρώση, σε αύξουσα σειρά, όπως 0 3 8 12. Βάλτε ένα σε κάθε κατάστρωμα και επίπεδο βάδισης.
 	Z up	Z πάνω
+	`{0}` and `{1}` name each other as parents; that link was left out.	Τα `{0}` και `{1}` ορίζουν το ένα το άλλο ως γονέα· αυτός ο σύνδεσμος παραλείφθηκε.
+	`{0}` is not a palette index 1..255	`{0}` δεν είναι δείκτης παλέτας 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	Το `{0}` δεν ταιριάζει πια με το πρότυπό του `{1}` (επεξεργασία εκτός Froxel)· έμεινε ως ανεξάρτητο αντικείμενο.
+	a pattern needs its palette slots, such as 2 3 4	ένα μοτίβο χρειάζεται τις θέσεις παλέτας του, όπως 2 3 4
 	active slot	ενεργή θέση
 	all slots	όλες οι θέσεις
 	amount	ποσότητα
@@ -1777,6 +2034,7 @@
 	box	κουτί
 	box {0}..{1} {2}..{3} {4}..{5}	κουτί {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	γέφυρα {0}
+	bytes {0} of {1}	byte {0} από {1}
 	central	κεντρική
 	centre	κέντρο
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	κλειδί
 	keys	κλειδιά
 	leaf slots	θέσεις φύλλων
+	left Render mode	έξοδος από τη λειτουργία Απόδοση
+	link	σύνδεσμος
 	make shades	δημιουργία αποχρώσεων
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	στοίβα τροποποιητών
 	never built	δεν δημιουργήθηκε ποτέ
 	no noise	χωρίς θόρυβο
 	no reference	χωρίς αναφορά
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	ανενεργό
 	origin	αρχή
+	over budget: {0}	πάνω από τον προϋπολογισμό: {0}
 	padding	περιθώριο
 	passes	περάσματα
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	σπόρος
 	seed 	σπόρος 
 	size	μέγεθος
+	skin	επένδυση
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot darker [lighter] ανά θέση, χωρισμένα με ερωτηματικό· οι θέσεις χωρίς ζεύγος μένουν. Κενό φτιάχνει αποχρώσεις του χρώματος κάθε θέσης σε ελεύθερες θέσεις παλέτας.
 	square	τετράγωνο
+	strands	νήματα
 	taper	κωνικότητα
 	texture	υφή
+	texture {0} of {1}	υφή {0} από {1}
+	the manifest	το manifest
+	the object	το αντικείμενο
 	the output is missing	η έξοδος λείπει
 	the output was changed by hand	η έξοδος άλλαξε με το χέρι
+	the picture changed before it finished	η εικόνα άλλαξε πριν ολοκληρωθεί
 	the recipe changed	η συνταγή άλλαξε
 	the source changed	η πηγή άλλαξε
 	the source is missing	η πηγή λείπει
+	the view changed	η όψη άλλαξε
 	to	σε
+	triangles {0} of {1}	τρίγωνα {0} από {1}
 	u v pairs separated by semicolons.	ζεύγη u v χωρισμένα με ερωτηματικό.
 	use Layer	χρήση Στρώσης
 	vertex	κορυφή
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	όλο το ορθογώνιο
+	within budget	εντός προϋπολογισμού
 	x takes the values 0, 1/steps .. 1	το x παίρνει τις τιμές 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z κοντά στην επιφάνεια, σε τοπικά κελιά του ενεργού αντικειμένου (ή κελιά κόσμου με το Κόσμος): η χαλκομανία κεντράρεται στο πλησιέστερο κελί επιφάνειας.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: το πάνω της εικόνας, τοποθετημένο στην επιφάνεια στο σημείο. Το 0 0 1 κρατά ένα πρόσωπο όρθιο.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, ένα κουτί ανά γραμμή
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 ακόμη αντίγραφο περιμένει την επόμενη εκκίνηση.
+	{0} Apply to change the model, or Cancel.	{0} Εφαρμογή για να αλλάξει το μοντέλο, ή Άκυρο.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Έγινε· η Αναίρεση το αναιρεί. Ελέγξτε ξανά για να ενημερωθούν τα ευρήματα.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Επιλέχθηκαν τα {1} voxel που τα περικλείουν· μια τρύπα σε μια έδρα ανοίγει θύλακα.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Επιλέχθηκαν {1} voxel έξω από το μεγαλύτερο τμήμα του {2}. {3}
+	{0} added, {1} replaced, {2} kept	προστέθηκαν {0}, αντικαταστάθηκαν {1}, διατηρήθηκαν {2}
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Θραύσματα: {0}, λάκκοι: {1}· έδρες που αποκαλύφθηκαν: {2}, κελιά που επαναχρωματίστηκαν: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	Το {0} δεν ελέγχθηκε: {1}
+	{0} does not edit voxels in this preview yet.	Το {0} δεν επεξεργάζεται ακόμη voxel σε αυτή την προεπισκόπηση.
 	{0} enclosed pockets of {1} empty cells.	{0} κλειστοί θύλακες {1} κενών κελιών.
 	{0} is empty.	Το {0} είναι κενό.
 	{0} is hidden and was not checked.	Το {0} είναι κρυφό και δεν ελέγχθηκε.
+	{0} more warnings.	Επιπλέον προειδοποιήσεις: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Αντικείμενα με όνομα `{1}`: {0}· το αρχείο δεν αναφέρει σε ποιο από αυτά ανήκει η εγγραφή «{2}». Η εγγραφή παραλείφθηκε και τα voxel διατηρήθηκαν. Μετονομάστε ένα από τα αντικείμενα και ορίστε ξανά την εγγραφή.
+	{0} objects selected.	Επιλεγμένα αντικείμενα: {0}.
+	{0} parts ({1}).	Τμήματα: {0} ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Εσοχές: {0}· κομμένα κελιά: {1}, χρωματισμένα: {2}, πρόσθετα κελιά νευρώσεων: {3}· νέες αποχρώσεις: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	Η έκδοση {1} του {0} είναι νεότερη από αυτήν που διαβάζει αυτό το Froxel ({2})· παραλείφθηκε και θα χαθεί με την αποθήκευση. Ενημερώστε το Froxel για να τη διατηρήσετε.
+	{0} voxels selected.	Επιλεγμένα voxel: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · καρέ: {2} · {3} px/voxel · άξονας {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} προστέθηκαν κελιά {1}, αφαιρέθηκαν {2}· σκαλιά ενός κελιού {3} → {4}, μεγαλύτερη ευθεία σειρά {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} Αντίγραφα που περιμένουν την επόμενη εκκίνηση: {1}.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · καρέ {1} · {2} s · στροφή {3}°
 	{0} · triangles: {1}	{0} · τρίγωνα: {1}
 	{0} · {1} d ago	{0} · πριν από {1} ημ.
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (κελιά: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, στο {1}{2}. Τοπικές μονάδες πλέγματος: το κελί (x, y, z) εκτείνεται x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` δεν είναι αριθμός
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` δεν είναι θέση 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` δεν είναι ακέραιος αριθμός
+	{0}: `{1}` needs {2} to {3} numbers	{0}: το `{1}` χρειάζεται {2} έως {3} αριθμούς
+	{0}: a cell is x y z, not `{1}`	{0}: ένα κελί είναι x y z, όχι `{1}`
+	{0}: choose an image or a depth map.	{0}: επιλέξτε εικόνα ή χάρτη βάθους.
 	{0}: fills {1} cells.	{0}: γεμίζει {1} κελιά.
+	{0}: give {1} whole numbers	{0}: δώστε {1} ακέραιους αριθμούς
 	{0}: removes {1} voxels, fills {2}.	{0}: αφαιρεί {1} voxel, γεμίζει {2}.
 	{0}: removes {1} voxels.	{0}: αφαιρεί {1} voxel.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ασύνδετα μέρη ({2} ξεχωριστές λεπτομέρειες, {3} σκόρπιες ομάδες), voxel έξω από το μεγαλύτερο: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel χωρίς κατοπτρικό ως προς {2}, {3} κατοπτρικά ζεύγη με άλλο χρώμα.
 	⌘-drag moves it. Paste lands on the hovered face.	Το ⌘-σύρσιμο το μετακινεί. Η επικόλληση πέφτει στην έδρα κάτω από τον δείκτη.

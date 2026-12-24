@@ -1078,6 +1078,17 @@ fn unsaved_changes_follow_the_last_save() {
 }
 
 #[test]
+fn the_status_line_shows_the_last_of_many_load_warnings() {
+    let mut session = Session::new();
+    session.load_warnings = (0..50).map(|n| format!("Warning {n}.")).collect();
+    let shown = session.shown_warnings();
+    assert!(shown.starts_with("Warning 30. Warning 31. "), "{shown}");
+    assert!(shown.ends_with(" Warning 49. 30 more warnings."), "{shown}");
+    session.load_warnings.truncate(2);
+    assert_eq!(session.shown_warnings(), "Warning 0. Warning 1.");
+}
+
+#[test]
 fn name_hint_titles_an_unsaved_example_until_it_has_a_path() {
     let path = std::env::temp_dir().join(format!("froxel-hint-{}.vox", std::process::id()));
     let mut session = Session::new();

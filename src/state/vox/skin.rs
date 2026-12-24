@@ -137,7 +137,9 @@ pub(super) fn install(
         match owner(objects, trn, &name) {
             Owner::At(index) => objects[index].skin = Some(skin),
             Owner::Missing => {}
-            Owner::Ambiguous(count) => warnings.push(ambiguous_warning("skin", &name, count)),
+            Owner::Ambiguous(count) => {
+                warnings.push(ambiguous_warning(tr_mark!("skin"), &name, count))
+            }
         }
     }
 }

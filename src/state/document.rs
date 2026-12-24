@@ -526,7 +526,7 @@ impl Session {
             return;
         }
         self.color_clipboard = Some(self.palette[slot as usize]);
-        self.status = format!("Copied palette {slot}.");
+        self.status = tr_fmt!("Copied palette {0}.", slot);
     }
 
     pub fn paste_palette_color(&mut self, anchor: u8) {
@@ -542,7 +542,7 @@ impl Session {
         }
         self.commit();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status = "Pasted the copied color.".into();
+        self.status = tr_mark!("Pasted the copied color.").into();
     }
 
     pub fn make_palette_gradient(&mut self, anchor: u8) {
@@ -576,7 +576,7 @@ impl Session {
         }
         self.commit();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status = format!("Gradient from {lo} to {hi}.");
+        self.status = tr_fmt!("Gradient from {0} to {1}.", lo, hi);
     }
 
     pub fn select_voxels_by_color(&mut self, anchor: u8) {
@@ -646,7 +646,7 @@ impl Session {
         }
         self.commit();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status = format!("Recolored {} voxels.", self.picked.len());
+        self.status = tr_fmt!("Recolored {0} voxels.", self.picked.len());
     }
 
     pub fn material_mut(&mut self) -> &mut Material {

@@ -85,8 +85,8 @@ impl Session {
     }
 
     pub(crate) fn open_vox(&mut self, path: &Path) -> Result<(), String> {
-        let bytes =
-            std::fs::read(path).map_err(|e| format!("Could not read {}: {e}", path.display()))?;
+        let bytes = std::fs::read(path)
+            .map_err(|e| tr_fmt!("Could not read {0}: {1}", path.display(), e))?;
         let loaded = load_vox(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
         self.commit();
         let n: usize = loaded.objects.iter().map(|object| object.cells.len()).sum();
@@ -108,20 +108,26 @@ impl Session {
         self.cancel_script();
         self.script_due = None;
         self.status = if models > 1 {
-            format!("Loaded {n} voxels in {models} objects from {file}.")
+            tr_fmt!(
+                "Loaded {0} voxels in {1} objects from {2}.",
+                n,
+                models,
+                file
+            )
         } else {
-            format!("Loaded {n} voxels from {file}.")
+            tr_fmt!("Loaded {0} voxels from {1}.", n, file)
         };
-        for warning in &self.load_warnings {
+        if !self.load_warnings.is_empty() {
             self.status.push(' ');
-            self.status.push_str(warning);
+            self.status.push_str(&self.shown_warnings());
         }
         if self
             .objects
             .iter()
             .any(|object| !object.script.source.is_empty())
         {
-            self.status.push_str(" This file carries a script.");
+            self.status
+                .push_str(tr_mark!(" This file carries a script."));
         }
         if let Some(note) = self.scene_shift_note() {
             self.status.push(' ');
@@ -129,6 +135,20 @@ impl Session {
         }
         self.remember_path(path);
         Ok(())
+    }
+
+    /// The load warnings as the status line has room for them. A file may
+    /// have thousands, one for each linked copy: of those the last ones,
+    /// which are still known to the translator.
+    pub(super) fn shown_warnings(&self) -> String {
+        const SHOWN: usize = 20;
+        let more = self.load_warnings.len().saturating_sub(SHOWN);
+        let mut shown = self.load_warnings[more..].join(" ");
+        if more > 0 {
+            shown.push(' ');
+            shown.push_str(&tr_fmt!("{0} more warnings.", more));
+        }
+        shown
     }
 
     fn install(&mut self, loaded: Loaded, stem: &str) {
@@ -206,7 +226,7 @@ impl Session {
         self.load_warnings = loaded.warnings;
         if let Some(body) = loaded.markers {
             if let Err(err) = self.decode_markers(&body) {
-                self.status = format!("Markers were not loaded: {err}");
+                self.status = tr_fmt!("Markers were not loaded: {0}", err);
             }
         }
         self.pose.clear();
@@ -227,8 +247,11 @@ impl Session {
     /// The scene shift in words, for an open or an export to state plainly.
     pub(crate) fn scene_shift_note(&self) -> Option<String> {
         let [x, y, z] = self.scene_shift()?;
-        Some(format!(
-            "World positions, markers, and exports are shifted by ({x}, {y}, {z}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it."
+        Some(tr_fmt!(
+            "World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.",
+            x,
+            y,
+            z
         ))
     }
 
@@ -410,7 +433,7 @@ impl Session {
         self.hover = None;
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         self.frame_camera();
-        self.status = "Empty document.".into();
+        self.status = tr_mark!("Empty document.").into();
     }
 
     pub(crate) fn can_undo(&self) -> bool {
@@ -455,7 +478,7 @@ impl Session {
         let sapwood = match parse_slots(&panel.sapwood) {
             Ok(slots) => slots,
             Err(err) => {
-                self.status = format!("Sapwood: {err}");
+                self.status = tr_fmt!("Sapwood: {0}", err);
                 return;
             }
         };
@@ -477,9 +500,10 @@ impl Session {
             seed: panel.seed.max(0) as u64,
         };
         self.status = match self.break_active(&spec) {
-            Ok(broken) => format!(
-                "Broke off {} cells; {} splinters.",
-                broken.removed, broken.splinters
+            Ok(broken) => tr_fmt!(
+                "Broke off {0} cells; {1} splinters.",
+                broken.removed,
+                broken.splinters
             ),
             Err(err) => err,
         };
@@ -531,7 +555,7 @@ impl Session {
             Ok(slots) if slots.is_empty() => vec![self.active_slot.max(1)],
             Ok(slots) => slots,
             Err(err) => {
-                self.status = format!("Palettes: {err}");
+                self.status = tr_fmt!("Palettes: {0}", err);
                 return;
             }
         };
@@ -542,7 +566,7 @@ impl Session {
             cell_bounds(self.picked.iter().copied())
         };
         let Some((min, max)) = region else {
-            self.status = "Select a region or add voxels to scatter onto.".into();
+            self.status = tr_mark!("Select a region or add voxels to scatter onto.").into();
             return;
         };
         let kinds: Vec<_> = crate::tools::PieceKind::ALL
@@ -564,9 +588,10 @@ impl Session {
             exclude,
         };
         self.status = match self.scatter_active(&spec) {
-            Ok(done) => format!(
-                "Scattered {} pieces; {} found no room.",
-                done.placed, done.skipped
+            Ok(done) => tr_fmt!(
+                "Scattered {0} pieces; {1} found no room.",
+                done.placed,
+                done.skipped
             ),
             Err(err) => err,
         };
@@ -753,7 +778,7 @@ impl Session {
         };
         #[cfg(any(target_os = "ios", target_os = "android"))]
         if Path::new(&name).file_name() != Some(name.as_ref()) {
-            self.status = "Choose a file name without a path.".into();
+            self.status = tr_mark!("Choose a file name without a path.").into();
             return;
         }
         let _ = self.save_document_to(
@@ -781,7 +806,7 @@ impl Session {
         let bytes = self.vox_bytes()?;
         super::create_parent(path)?;
         super::storage::snapshot(path, &bytes)
-            .map_err(|e| format!("Could not write {}: {e}", path.display()))
+            .map_err(|e| tr_fmt!("Could not write {0}: {1}", path.display(), e))
     }
 
     pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
@@ -812,7 +837,7 @@ impl Session {
             } else {
                 super::storage::replace(path, &bytes)
             }
-            .map_err(|e| format!("Could not write {}: {e}", path.display()))
+            .map_err(|e| tr_fmt!("Could not write {0}: {1}", path.display(), e))
         }) {
             self.status = e.clone();
             return Err(e);
@@ -826,9 +851,14 @@ impl Session {
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| path.display().to_string());
         self.status = if saved > 1 {
-            format!("Saved {count} voxels in {saved} objects to {file}.")
+            tr_fmt!(
+                "Saved {0} voxels in {1} objects to {2}.",
+                count,
+                saved,
+                file
+            )
         } else {
-            format!("Saved {count} voxels to {file}.")
+            tr_fmt!("Saved {0} voxels to {1}.", count, file)
         };
         self.remember_path(path);
         Ok(())
@@ -852,14 +882,8 @@ impl Session {
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| path.display().to_string());
                 self.status = match level {
-                    None => format!("Exported {quads} quads to {file}."),
-                    Some(level) => format!(
-                        "Exported {quads} quads to {file} at 1/{} detail (silhouette {} top, {} front, {} side).",
-                        self.export_lod,
-                        level["silhouette"]["top"],
-                        level["silhouette"]["front"],
-                        level["silhouette"]["side"]
-                    ),
+                    None => tr_fmt!("Exported {0} quads to {1}.", quads, file),
+                    Some(level) => tr_fmt!("Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).", quads, file, self.export_lod, level["silhouette"]["top"], level["silhouette"]["front"], level["silhouette"]["side"]),
                 };
             }
             Err(err) => self.status = err,
@@ -878,10 +902,12 @@ impl Session {
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| path.display().to_string());
                 let verdict = crate::export::profile::summary(&reply["budget"])
-                    .unwrap_or_else(|| "within budget".into());
-                format!(
-                    "Exported {} triangles to {file}, {verdict}.",
-                    reply["triangles"]
+                    .unwrap_or_else(|| tr_fmt!("within budget"));
+                tr_fmt!(
+                    "Exported {0} triangles to {1}, {2}.",
+                    reply["triangles"],
+                    file,
+                    verdict
                 )
             }
             Err(err) => err,
@@ -924,7 +950,7 @@ impl Session {
     /// Leaving Render mode, or an edit that starts the frame over, cancels it.
     pub fn save_render(&mut self) {
         if self.render_mode != RenderMode::Render {
-            self.status = "Switch to Render and wait for a sample.".into();
+            self.status = tr_mark!("Switch to Render and wait for a sample.").into();
             return;
         }
         let Some(path) = self.pick_render_path() else {
@@ -944,9 +970,12 @@ impl Session {
         let replaced = self.render_save_path.replace(path).is_some();
         self.render_save_seen = None;
         self.status = if replaced {
-            format!("Replaced the pending save. Saving when the frame reaches {cap} samples.")
+            tr_fmt!(
+                "Replaced the pending save. Saving when the frame reaches {0} samples.",
+                cap
+            )
         } else {
-            format!("Saving when the frame reaches {cap} samples.")
+            tr_fmt!("Saving when the frame reaches {0} samples.", cap)
         };
     }
 
@@ -954,7 +983,7 @@ impl Session {
     pub(crate) fn cancel_pending_render(&mut self, why: &str) {
         if self.render_save_path.take().is_some() {
             self.render_save_seen = None;
-            self.status = format!("Save Render cancelled: {why}.");
+            self.status = tr_fmt!("Save Render cancelled: {0}.", crate::i18n::Name(why));
         }
     }
 
@@ -1000,7 +1029,7 @@ impl Session {
     pub(crate) fn take_finished_render(&mut self, samples: u32) -> Option<PathBuf> {
         self.render_save_path.as_ref()?;
         if self.render_save_seen.is_some_and(|seen| samples < seen) {
-            self.cancel_pending_render("the picture changed before it finished");
+            self.cancel_pending_render(tr_mark!("the picture changed before it finished"));
             return None;
         }
         self.render_save_seen = Some(samples);
@@ -1018,7 +1047,7 @@ impl Session {
                     .file_name()
                     .map(|s| s.to_string_lossy().into_owned())
                     .unwrap_or_else(|| path.display().to_string());
-                self.status = format!("Saved render to {file}.");
+                self.status = tr_fmt!("Saved render to {0}.", file);
             }
             Err(err) => self.status = err,
         }
@@ -1038,7 +1067,7 @@ impl Session {
             cell_bounds(self.picked.iter().copied())
         };
         let Some((min, max)) = region else {
-            self.status = "Nothing to smooth.".into();
+            self.status = tr_mark!("Nothing to smooth.").into();
             return;
         };
         let result = self.smooth_region(
@@ -1049,16 +1078,16 @@ impl Session {
             self.smooth_remove_at,
         );
         self.status = match result {
-            Ok(report) => format!(
-                "Smoothed: {} filled, {} removed in {} {}.",
+            Ok(report) if report.iterations == 1 => tr_fmt!(
+                "Smoothed: {0} filled, {1} removed in 1 pass.",
+                report.filled,
+                report.removed
+            ),
+            Ok(report) => tr_fmt!(
+                "Smoothed: {0} filled, {1} removed in {2} passes.",
                 report.filled,
                 report.removed,
-                report.iterations,
-                if report.iterations == 1 {
-                    "pass"
-                } else {
-                    "passes"
-                }
+                report.iterations
             ),
             Err(err) => err,
         };
@@ -1088,9 +1117,9 @@ impl Session {
         }
         self.status = match crate::remote::apply(self, method, &params) {
             Ok(reply) if method == "render.preview" => {
-                format!("Saved {}. {}", path.display(), counts_status(&reply))
+                tr_fmt!("Saved {0}. {1}", path.display(), counts_status(&reply))
             }
-            Ok(_) => format!("Saved {}.", path.display()),
+            Ok(_) => tr_fmt!("Saved {0}.", path.display()),
             Err(err) => err,
         };
     }
@@ -1140,8 +1169,8 @@ impl Session {
         };
         params["path"] = serde_json::json!(path.to_string_lossy());
         self.status = match crate::remote::apply(self, "render.preview", &params) {
-            Ok(reply) => format!(
-                "Saved a contact sheet of {} tiles to {}.",
+            Ok(reply) => tr_fmt!(
+                "Saved a contact sheet of {0} tiles to {1}.",
                 reply["tiles"].as_array().map_or(0, Vec::len),
                 path.display()
             ),
@@ -1183,7 +1212,7 @@ impl Session {
             self.status = match crate::lighting::Presets::load(Some(&file)) {
                 Ok(presets) => {
                     self.preview_lighting_file = Some(path.clone());
-                    format!("Lighting presets: {}.", presets.names().join(", "))
+                    tr_fmt!("Lighting presets: {0}.", presets.names().join(", "))
                 }
                 Err(err) => err,
             };
@@ -1204,16 +1233,15 @@ impl Session {
         let mut params = serde_json::json!({"preset": "game"});
         self.add_camera_presets(&mut params);
         self.status = match crate::remote::apply(self, "view.set", &params) {
-            Ok(reply) => format!(
-                "Game view: yaw {:.1}, pitch {:.1}, {}.",
-                reply["yaw"].as_f64().unwrap_or_default(),
-                reply["pitch"].as_f64().unwrap_or_default(),
+            Ok(reply) => {
+                let yaw = format!("{:.1}", reply["yaw"].as_f64().unwrap_or_default());
+                let pitch = format!("{:.1}", reply["pitch"].as_f64().unwrap_or_default());
                 if self.orthographic {
-                    "orthographic"
+                    tr_fmt!("Game view: yaw {0}, pitch {1}, orthographic.", yaw, pitch)
                 } else {
-                    "perspective"
+                    tr_fmt!("Game view: yaw {0}, pitch {1}, perspective.", yaw, pitch)
                 }
-            ),
+            }
             Err(err) => err,
         };
     }
@@ -1243,7 +1271,7 @@ impl Session {
             self.status = match names {
                 Ok(names) => {
                     self.camera_presets_file = Some(path.clone());
-                    format!("Camera presets: {}.", names.join(", "))
+                    tr_fmt!("Camera presets: {0}.", names.join(", "))
                 }
                 Err(err) => err,
             };
@@ -1275,9 +1303,11 @@ impl Session {
         params["dir"] = folder.to_string_lossy().into_owned().into();
         params["replace"] = self.variants_replace.into();
         self.status = match crate::remote::apply(self, "mesh.export_variants", &params) {
-            Ok(reply) => format!(
-                "Exported variants to {}: {}.",
-                reply["manifest"].as_str().unwrap_or("the manifest"),
+            Ok(reply) => tr_fmt!(
+                "Exported variants to {0}: {1}.",
+                reply["manifest"]
+                    .as_str()
+                    .map_or_else(|| tr_fmt!("the manifest"), str::to_owned),
                 crate::variants::summary(&reply)
             ),
             Err(err) => err,
@@ -1308,8 +1338,8 @@ impl Session {
             params["bake"] = bake.json();
         }
         self.status = match crate::remote::bake_scene(&params) {
-            Ok(reply) => format!(
-                "Baked {} instances to {}: {} triangles.",
+            Ok(reply) => tr_fmt!(
+                "Baked {0} instances to {1}: {2} triangles.",
                 reply["instances"],
                 path.display(),
                 reply["triangles"]
@@ -1368,15 +1398,22 @@ impl Session {
             }
         }
         let over = if over > 0 {
-            format!(" {over} over budget.")
+            tr_fmt!(" {0} over budget.", over)
         } else {
             String::new()
         };
         self.status = match errors.first() {
-            None => format!("Exported {written} models to {}.{over}", folder.display()),
-            Some(first) => format!(
-                "Exported {written} models; {} failed: {first}",
-                errors.len()
+            None => tr_fmt!(
+                "Exported {0} models to {1}.{2}",
+                written,
+                folder.display(),
+                over
+            ),
+            Some(first) => tr_fmt!(
+                "Exported {0} models; {1} failed: {2}",
+                written,
+                errors.len(),
+                first
             ),
         };
     }
@@ -1402,8 +1439,8 @@ impl Session {
             return;
         };
         self.status = match crate::sandbox::grant_folder(&folder) {
-            Ok(()) => format!(
-                "Froxel can now read and write {} and everything in it.",
+            Ok(()) => tr_fmt!(
+                "Froxel can now read and write {0} and everything in it.",
                 folder.display()
             ),
             Err(err) => err,
@@ -1499,14 +1536,16 @@ fn graph_differences(left: Option<&VoxGraph>, right: Option<&VoxGraph>) -> Vec<S
 
 /// The two triangle counts of a preview reply for the status line.
 fn counts_status(reply: &serde_json::Value) -> String {
-    let preview = format!("Preview {} triangles (unmerged)", reply["previewTriangles"]);
+    let preview = &reply["previewTriangles"];
     let export = &reply["export"];
     match export["error"].as_str() {
-        Some(err) => format!("{preview}; export: {err}"),
-        None if export.is_null() => format!("{preview}."),
-        None => format!(
-            "{preview}; export {} triangles, {} quads with the Export panel's options.",
-            export["triangles"], export["quads"]
+        Some(err) => tr_fmt!("Preview {0} triangles (unmerged); export: {1}", preview, err),
+        None if export.is_null() => tr_fmt!("Preview {0} triangles (unmerged).", preview),
+        None => tr_fmt!(
+            "Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.",
+            preview,
+            export["triangles"],
+            export["quads"]
         ),
     }
 }

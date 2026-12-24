@@ -49,10 +49,11 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
         };
         if !templates.iter().any(|t| t.id == link.template.id) {
             if link.template.cells.len() > MAX_CELLS {
-                return Err(format!(
-                    "Template `{}` has {} voxels; a saved one holds at most {MAX_CELLS}.",
+                return Err(tr_fmt!(
+                    "Template `{0}` has {1} voxels; a saved one holds at most {2}.",
                     link.template.name,
-                    link.template.cells.len()
+                    link.template.cells.len(),
+                    MAX_CELLS
                 ));
             }
             templates.push(&link.template);
@@ -293,14 +294,14 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
         let target = match owner(objects, Some(entry.trn), &entry.name) {
             Owner::At(index) => index,
             Owner::Missing => {
-                warnings.push(format!(
-                    "The linked instance `{}` has no object in the file; its link was left out.",
+                warnings.push(tr_fmt!(
+                    "The linked instance `{0}` has no object in the file; its link was left out.",
                     entry.name
                 ));
                 continue;
             }
             Owner::Ambiguous(count) => {
-                warnings.push(ambiguous_warning("link", &entry.name, count));
+                warnings.push(ambiguous_warning(tr_mark!("link"), &entry.name, count));
                 continue;
             }
         };
@@ -341,10 +342,7 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
                     name: object.name.clone(),
                     cells,
                 });
-                warnings.push(format!(
-                    "The template of `{}` is missing from the file; it was rebuilt from that object's voxels.",
-                    object.name
-                ));
+                warnings.push(tr_fmt!("The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.", object.name));
                 templates.push(template.clone());
                 let link = Link {
                     template,
@@ -367,9 +365,10 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
         if link.materialize() == object.cells {
             object.link = Some(link);
         } else {
-            warnings.push(format!(
-                "`{}` no longer matches its template `{}` (edited outside Froxel); it was kept as an independent object.",
-                object.name, link.template.name
+            warnings.push(tr_fmt!(
+                "`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.",
+                object.name,
+                link.template.name
             ));
         }
     }

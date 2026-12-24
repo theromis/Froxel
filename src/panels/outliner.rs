@@ -928,7 +928,7 @@ fn reach(ui: &mut Ui, session: &mut Session, index: usize) {
             pole,
         ) {
             Ok(reach) if reach.distance >= crate::state::ik::REACHED => {
-                session.status = trf!(
+                session.status = tr_fmt!(
                     "Out of reach by {0} cells",
                     format!("{:.2}", reach.distance)
                 );

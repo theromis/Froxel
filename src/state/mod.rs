@@ -183,7 +183,7 @@ pub fn parse_slots(text: &str) -> Result<Vec<u8>, String> {
             part.parse::<u8>()
                 .ok()
                 .filter(|slot| *slot > 0)
-                .ok_or_else(|| format!("`{part}` is not a palette index 1..255"))
+                .ok_or_else(|| tr_fmt!("`{0}` is not a palette index 1..255", part))
         })
         .collect()
 }
@@ -1561,7 +1561,7 @@ pub fn create_parent(path: &std::path::Path) -> Result<(), String> {
         .filter(|parent| !parent.as_os_str().is_empty())
     {
         Some(parent) => std::fs::create_dir_all(parent)
-            .map_err(|err| format!("Could not create {}: {err}", parent.display())),
+            .map_err(|err| tr_fmt!("Could not create {0}: {1}", parent.display(), err)),
         None => Ok(()),
     }
 }

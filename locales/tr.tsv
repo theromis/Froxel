@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (atlandı: {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Kaplama, dokunulan {1} hücrenin {0} tanesini tuttu, {2} tanesi ince parçalar için.
+	 Neck cut: {0} cells.	 Boyun kesimi: {0} hücre.
+	 Split {0} cells into {1}.	 {0} hücre {1} nesnesine ayrıldı.
+	 The mesh has {0} open edges.	 Mesh'te {0} açık kenar var.
+	 The runner-up turn scores within 0.01: check it.	 İkinci en iyi dönüş 0.01'den az geride: sonucu kontrol edin.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Karolar palet dokusunu kullanıyor: renk atlası tek bir mesh gerektirir.
+	 The tileset is {0}.	 Karo seti {0}.
+	 This file carries a script.	 Bu dosya bir betik taşıyor.
+	 {0} cells are not joined to the apex and were left alone.	 {0} hücre tepe noktasına bağlı değil ve olduğu gibi bırakıldı.
+	 {0} cells changed.	 {0} hücre değişti.
+	 {0} cells in {1} parts are thinner than {2} cells.	 {1} parçadaki {0} hücre {2} hücreden ince.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 {1} parçadaki {0} hücre {2} hücreden ince{3}.
+	 {0} new slots.	 {0} yeni yuva.
+	 {0} over budget.	 Bütçeyi aşan: {0}.
+	 {0} picture cells ran off the surface.	 {0} resim hücresi yüzeyin dışına taştı.
+	 {0} rays met too steep a surface.	 {0} ışın fazla dik bir yüzeye denk geldi.
+	 {0} samples found no surface within reach.	 {0} örnek erişim mesafesinde yüzey bulamadı.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(şekil sınırlardan türetilir)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, tüm denetimler tamam
 	, from the script	, betikten
+	, {0} more on the mirrored side	, aynalı tarafta {0} tane daha
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 yalnızca çukur, 0 çukur ve tümsek, 1 yalnızca tümsek.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 taban yarıçapını uca kadar korur; 1 onu tek hücreye inceltir.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 parçaları kutuya eşit yayar; 1 onları ortasında yığar.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Şişirme ve söndürme fırça darbesi başına güç × yarıçap / 2 hücreye kadar iter; tutma 1'de sürüklemenin tamamını taşır.
+	1 object selected.	1 nesne seçildi.
 	2x2 supersampling; off keeps hard pixel edges	2x2 süper örnekleme; kapalıyken piksel kenarları sert kalır
 	4-side	4 yön
 	8-side	8 yön
+	; the largest, {0} cells, spans {1} to {2}	; en büyüğü, {0} hücre, {1} ile {2} arasında uzanıyor
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Bir .glb, .gltf veya .obj (.mtl dosyası ve dokularıyla). Varsayılan glTF sahnesinin her primitifi düğüm dönüşümleri altında okunur.
+	A cell to fill is already solid.	Doldurulacak bir hücre zaten dolu.
+	A cell to remove is gone.	Kaldırılacak bir hücre artık yok.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Sil, Taşı ve Böl'ün etki ettiği parçanın bir x y z hücresi, yerel hücrelerde; en yakın dolu hücreye yapışır.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Görünümlerin piksellerinin bu oranından az olan bir renk (gözler, göz bebekleri, burun delikleri) hücrelerini korur ve bir görünüm onu orada boyamadıkça hiçbir hücre bu rengi almaz.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Taç seviyesinin altında biten bir sütun üstündeki duvarı keser, böylece taç düzensiz olur. Kapalı: sütunlar yalnızca hücre ekler.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Düz parçalar yerine noktalardan geçen bir eğri
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Aynı kırpmanın gri derinlik haritası, yakın beyaz ve uzak siyah (bir görüntü üretecinin derinlik geçişi veya gri tonlamalı çıktılı Depth Anything V2). Yüzeyinin önündeki hücreler oyulur, böylece yuvarlak bir form yuvarlak çıkar. Görünüm görüntüsü yoksa haritanın silueti kullanılır.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Bir maske PNG'si: konseptin yalnızca mürekkebi altındaki pikselleri kalır (saydam veya kenar rengi boştur, yani siyah üzerine beyaz çalışır); Ters Çevir bunun yerine onları atar (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Bir değiştirici yığını en fazla {0} değiştirici tutar, {1} değil.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Etkin nesnenin konumunda yeni bir nesne veya mevcut bir nesne. Hücreler her iki durumda da dünya konumlarını korur.
+	A parent needs a unique name: {0}	Bir üst öğenin benzersiz bir adı olmalı: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Bir piksel gürültüsü bunun altına düşünce durur; daha düşük daha temizdir
+	A pocket has no walls.	Bir cebin duvarı yok.
 	A point on the break plane, in local cells.	Kırılma düzlemi üzerinde bir nokta, yerel hücrelerde.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Bir projenin kamera ön ayarları JSON dosyası: oyunu, Oyun görünümü ve Karşılaştır'ın Oyun'unun kullandığı kameradır; kullanıcının camera_presets.json dosyasını ve yerleşik olanı geçersiz kılar (MCP preview, compare_silhouette ve set_view ön ayarları)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Bir projenin aydınlatma ön ayarları JSON dosyası, Önizleme ışığı içinde kullanıcının lighting_presets.json dosyası ve yerleşik olanların yanında sunulur (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Favorilere ekle
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Görünür hücreleri bu sahnenin yanına statik nesneler olarak ekler. Rig, betikler ve teller kütüphanede kalır.
 	Add, remove, or paint	Ekle, kaldır veya boya
+	Added a modifier stack. Its source is a copy of the cells now.	Değiştirici yığını eklendi. Kaynağı artık hücrelerin bir kopyası.
 	Added {0} to My models.	{0} Modellerim'e eklendi.
 	After	Sonra
 	Algae	Yosun
@@ -141,6 +169,8 @@
 	Bake scene…	Sahneyi pişir…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Betiği bir varyant JSON dosyasındaki her parametre seti için bir kez pişirir ve set başına bu seçeneklerle bir .vox ve bir .glb yazar, ardından klasörün manifestini günceller: bu setler girdilerini adlarına göre değiştirir, diğerleri korunur (MCP export_variants)
 	Bake with the Light section's sun direction.	Işık bölümünün güneş yönüyle pişirir.
+	Baked the modifiers into the voxels.	Değiştiriciler voksellere pişirildi.
+	Baked {0} instances to {1}: {2} triangles.	{0} örnek {1} dosyasına pişirildi: {2} üçgen.
 	Balanced	Dengeli
 	Band	Bant
 	Band length along the tube in cells	Tüp boyunca bant uzunluğu, hücre cinsinden
@@ -150,6 +180,7 @@
 	Bare	Çıplak
 	Bark	Kabuk
 	Bark slot	Kabuk yuvası
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Kabuk: {0} plaka, {1} hücre kesildi, {2} tanesi kirli, {3} çatlak
 	Before	Önce
 	Bend	Bük
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Bükme hücreleri bir yöne kıvırır; daraltma onları eksen boyunca ölçekler; burma onları eksen etrafında döndürür; kaydırma yüzeyi gürültüyle içeri ve dışarı iterek yumrular ve budaklar oluşturur; ölçek bir parçayı (baş, göz, yüzgeç) bir nokta etrafında yumuşak bir azalmayla büyütür, böylece küçük bir yaratığın özellikleri ihtiyaç duydukları hücreleri alır.
@@ -163,8 +194,10 @@
 	Blend	Harmanla
 	Blend shapes	Şekilleri harmanla
 	Blend the shapes again mirrored across x about the object's centre.	Şekilleri nesnenin merkezine göre x boyunca yansıtarak yeniden harmanlar.
+	Blended {0} shapes into {1} cells ({2} changed).	{0} şekil {1} hücrede harmanlandı ({2} değişti).
 	Blocks	Bloklar
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Bloklar formu Boyut hücrelik küplere yeniden nicemler, böylece her basamak Boyut yüksekliğinde olur (konseptteki iri küp görünümü). Kaydır, üst yüzeydeki tek hücrelik basamakların kenarlarını dişler halinde kaydırır, böylece uzun ve düzgün konturlar oluşturmazlar.
+	Blocks:	Bloklar:
 	Bloom	Parlama
 	Bloom chance	Çiçek olasılığı
 	Bloom slots beside the strands; empty grows none.	Tellerin yanındaki çiçek yuvaları; boş ise hiçbiri büyümez.
@@ -194,6 +227,7 @@
 	Bricks	Tuğlalar
 	Bricks: {0}	{0} tuğla
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Başka bir .vox'un kliplerini kemik adına göre bu iskelete aktar, hareketler iskeletin boyutuna göre
+	Broke off {0} cells; {1} splinters.	{0} hücre koparıldı; {1} kıymık.
 	Broken	Kırık
 	Browse models and add the current document	Modellere göz at ve geçerli belgeyi ekle
 	Brush	Fırça
@@ -209,6 +243,9 @@
 	Build {0} stale	Eskimişleri derle: {0}
 	Building the sheet…	Sayfa oluşturuluyor…
 	Building {0}…	{0} inşa ediliyor…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Arazi oluşturuldu: {0} zemin ve {1} su hücresi, zirve {2}.
+	Built {0} outputs.	{0} çıktı derlendi.
+	Built {0} outputs; {1} failed: {2}: {3}	{0} çıktı derlendi; {1} başarısız: {2}: {3}
 	Bump size in cells	Tümsek boyutu, hücre cinsinden
 	Bump size in cells.	Tümsek boyutu, hücre cinsinden.
 	Bytes	Bayt
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Derinlik haritasının her bölgesini siluetlere göre ayrı ayrı kalibre eder.
 	Camera	Kamera
 	Camera presets	Kamera hazır ayarları
+	Camera presets: {0}.	Kamera ön ayarları: {0}.
 	Camera presets…	Kamera ön ayarları…
 	Cancel	İptal
 	Cancelled: the last finished sheet is shown.	İptal edildi: son tamamlanan sayfa gösteriliyor.
@@ -229,7 +267,9 @@
 	Carve	Oyma
 	Carve from views	Görünümlerden oyma
 	Carve from views row	Görünümlerden oyma satırı
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Görünümlerden oyma: Piksel sanatı Boyut gerektirir, örneğin 20 hücre uzunluk için 0 20 0.
 	Carve's views	Oymanın görünümleri
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	{1} kutusunda {0} hücre oyuldu, sınırlar {2} ile {3} arası.
 	Catalog	Katalog
 	Cavity	Oyuk
 	Cell	Hücre
@@ -271,6 +311,8 @@
 	Children: {0}	Alt öğeler: {0}
 	Chip	Yonga
 	Chip size	Yonga boyutu
+	Choose a .glb, .gltf, or .obj to import.	İçe aktarmak için bir .glb, .gltf veya .obj seçin.
+	Choose a file name without a path.	Klasör yolu içermeyen bir dosya adı seçin.
 	Choose a folder of VOX files or a generated library containing library.json	Bir VOX dosyaları klasörü veya library.json içeren oluşturulmuş bir kütüphane seçin
 	Choose a mesh and import it.	Bir mesh seçin ve içe aktarın.
 	Choose a model name without a path.	Yol içermeyen bir model adı seçin.
@@ -291,6 +333,7 @@
 	Clear	Boşalt
 	Clear object	Nesneyi boşalt
 	Clear pose	Pozu temizle
+	Cleared {0} cells of {1}.	{1} içinden {0} hücre temizlendi.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Oynatma imlecini taşımak için tıklayın veya sürükleyin; işaretler klibin anahtarlarıdır: seçmek için birine tıklayın, taşımak için sürükleyin
 	Click points on a surface; click a strand to edit it.	Bir yüzey üzerinde noktalara tıklayın; düzenlemek için bir tele tıklayın.
 	Clips	Klipler
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Kutunun oranı olarak sarmal yarıçapı
 	Collision	Çarpışma
 	Collision from voxels	Vokselden çarpışma
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Çarpışma: {0} kutu, katının %{1} kadarı kaplandı, {2} boş hücre dolduruldu.
 	Color	Renk
+	Color {0}.	Renk {0}.
 	Color. Long-press, then tap a voxel to pick its color	Renk. Uzun basın, ardından rengini almak için bir voksele dokunun
 	Colors	Renkler
 	Colour	Renk
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Sütunlar: yatak derzli rastgele genişlikte dikey sütunlar. Sıralar: şaşırtmalı bağda bloklar. Çatlaklar: düzensiz bir çatlak ağı.
 	Compare	Karşılaştır
 	Compare silhouette	Silueti karşılaştır
+	Compare: choose a concept image.	Karşılaştır: bir konsept görseli seçin.
 	Components	Bileşenler
+	Components: select cells first.	Bileşenler: önce hücreleri seçin.
+	Components: set a seed cell of the part first (Seed at selection).	Bileşenler: önce parçanın bir tohum hücresini belirleyin (Seçimde tohum).
 	Concept	Konsept
 	Cone	Koni
 	Confirm delete	Silmeyi onayla
@@ -336,6 +384,8 @@
 	Connectivity	Bağlantı
 	Connector	Bağlayıcı
 	Constant	Sabit
+	Copied palette {0}.	{0} paleti kopyalandı.
+	Copied {0} voxels.	{0} voksel kopyalandı.
 	Copies in all, the input first	Toplam kopya, ilki girdi
 	Copies that share these voxels: editing one changes them all.	Bu vokselleri paylaşan kopyalar: birini düzenlemek hepsini değiştirir.
 	Copy	Kopyala
@@ -347,8 +397,11 @@
 	Corner rounding.	Köşe yuvarlatma.
 	Corners	Köşeler
 	Corners (26)	Köşeler (26)
+	Could not create {0}: {1}	Oluşturulamadı: {0}: {1}
+	Could not read {0}: {1}	Okunamadı: {0}: {1}
 	Could not remember folder: {0}	Klasör hatırlanamadı: {0}
 	Could not save favorites: {0}	Favoriler kaydedilemedi: {0}
+	Could not start the modifiers: {0}	Değiştiriciler başlatılamadı: {0}
 	Could not write {0}: {1}	{0} yazılamadı: {1}
 	Count	Sayı
 	Count parts	Parçaları say
@@ -389,11 +442,18 @@
 	Cut recesses on object	Nesnede girinti kes
 	Cut recesses on selection	Seçimde girinti kes
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Tüpü ilk ve son noktalarında yuvarlamak yerine düz keser; borular, diskler, jantlar ve tekerlekler için
+	Cut {0} joint cells, {1} with dirt.	{0} derz hücresi kesildi, {1} tanesi kirli.
+	Cut {0} voxels.	{0} voksel kesildi.
 	Cylinder	Silindir
 	Dab radius in cells.	Fırça darbesi yarıçapı, hücre cinsinden.
 	Dark	Koyu
+	Darkened {0} cells, lightened {1}; {2} new shades.	{0} hücre koyulaştırıldı, {1} hücre açıldı; {2} yeni ton.
 	De-terrace	Teras gider
 	Decal	Çıkartma
+	Decal: choose an image.	Çıkartma: bir görsel seçin.
+	Decal: select cells first.	Çıkartma: önce hücreleri seçin.
+	Decal: {0} `{1}` is not a number	Çıkartma: {0} `{1}` bir sayı değil
+	Decal: {0} is x y z	Çıkartma: {0} x y z biçimindedir
 	Decide next launch	Sonraki açılışta karar ver
 	Deepest pit in cells.	En derin çukur, hücre cinsinden.
 	Deepest point of a recess, in cells in from the outer surface.	Bir girintinin en derin noktası, dış yüzeyden içeri hücre cinsinden.
@@ -403,6 +463,7 @@
 	Deform	Deforme et
 	Deform object	Nesneyi deforme et
 	Deform selection	Seçimi deforme et
+	Deformed {0} cells into {1}: {2} added, {3} removed.	{0} hücre deforme edilerek {1} hücre oldu: {2} eklendi, {3} kaldırıldı.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Dik'in mesh'in yukarı yönünü değiştirebileceği derece. Bir balığın en ince ekseni yatay durur, bu yüzden daha büyük bir eğim onu yan yatırır; bunun ötesinde dosyanın yukarı yönü kalır.
 	Degrees about X, then Y, then Z, after the up axis.	Yukarı ekseninden sonra X, ardından Y, ardından Z etrafında derece.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Varlığın bir seviyeye yerleştirildiği yerde yukarı ekseni etrafında döndürüldüğü derece, Godot rotation_degrees.y olarak. Oyun görünümü, Karşılaştır'ın Oyun'u ve bir oyun ışığının güneşi bunu kullanır, böylece varlık seviyedeki gibi görünür (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Elipsoit
 	Ellipsoid at selection	Seçimde elipsoit
 	Ellipsoids	Elipsoitler
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Elipsoitler: en az bir tane verin, x y z yarıçap veya x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Elipsoitler: tacın şekli, geniş bir orta ve birkaç lob. Yuvalardan: zaten şekillendirilmiş bir tacın hücreleri, yeniden kümelenir; hiçbir kümenin korumadıkları kaldırılır.
 	Emission	Işıma
 	Emissive	Işıyan
 	Empty	Boş
+	Empty document.	Boş belge.
 	End	Son
 	Ends	Uçlar
 	Erase	Sil
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Etkin yuvayı boyamak yerine fırça darbesinin hücrelerini siler: Derinlik hücre derinliğinde bir derz kesiği.
+	Erase: x y width height per line	Sil: her satıra x y genişlik yükseklik
+	Erased {0} of the {1} cells along {2} cells of path.	{2} hücrelik yol boyunca {1} hücrenin {0} tanesi silindi.
 	Euclidean	Öklid
 	Even	Eşit
 	Every cube rounded, grooves between them	Her küp yuvarlatılır, aralarında oluklar
@@ -497,13 +562,25 @@
 	Export mesh…	Mesh'i dışa aktar…
 	Export models…	Modelleri dışa aktar…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Bir oyun türü için dışa aktarma seçenekleri ve bütçe: desktop, mobile, web veya kayıtlı bir profil dosyası
+	Export profile {0}.	Dışa aktarma profili {0}.
 	Export sprite animation	Sprite animasyonunu dışa aktar
 	Export sprite sheet	Sprite sayfasını dışa aktar
 	Export the models to	Modelleri şuraya dışa aktar
 	Export the variants to	Varyantları şuraya dışa aktar
+	Export tileset — a glb with a node per tile and a .tileset.json	Karo setini dışa aktar — karo başına bir düğüm içeren bir glb ve bir .tileset.json
 	Export tileset…	Karo setini dışa aktar…
 	Export variants…	Varyantları dışa aktar…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Varyantları dışa aktar…, klasördekiyle birleştirmek yerine yalnızca dışa aktarılan setleri içeren yeni bir manifest yazar (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Varyantlar dışa aktarıldı, hedef {0}: {1}.
+	Exported {0} frames of {1} to {2}.	{1} için {0} kare dışa aktarıldı, hedef {2}.
+	Exported {0} frames to {1} and {2}.	{0} kare dışa aktarıldı, hedef {1} ve {2}.
+	Exported {0} frames to {1}.	{0} kare dışa aktarıldı, hedef {1}.
+	Exported {0} models to {1}.{2}	{0} model dışa aktarıldı, hedef {1}.{2}
+	Exported {0} models; {1} failed: {2}	{0} model dışa aktarıldı; {1} başarısız: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	{0} dörtgen dışa aktarıldı, hedef {1}, 1/{2} ayrıntıda (siluet üst {3}, ön {4}, yan {5}).
+	Exported {0} quads to {1}.	{0} dörtgen dışa aktarıldı, hedef {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	{0} karo, {1} üçgen dışa aktarıldı, hedef {2}.
+	Exported {0} triangles to {1}, {2}.	{0} üçgen dışa aktarıldı, hedef {1}, {2}.
 	Exported {0}.	{0} dışa aktarıldı.
 	Exposure	Pozlama
 	Extra cells between neighbouring clumps; larger shows more dark core.	Komşu kümeler arasında ek hücreler; daha büyüğü koyu çekirdeği daha çok gösterir.
@@ -532,6 +609,7 @@
 	Fill holes	Delikleri doldur
 	Fill pockets	Cepleri doldur
 	Fill polygon	Çokgen doldur
+	Filled the outline: {0} cells changed.	Dış hat dolduruldu: {0} hücre değişti.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Şekillerin buluştuğu yerde hücre cinsinden yuvarlama genişliği: 0 sert bir birleşimdir, 2 ile 6 onları kil gibi birbirine eritir.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Renkleri koruyarak çukurları doldurur ve dikenleri kaldırır. Bir hücre kalınlığındaki her şeyi de kaldırır.
 	Filter	Filtre
@@ -549,12 +627,15 @@
 	Fit scale	Ölçeği sığdır
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Sığdır, görüntüyü görünümden görüldüğü gibi kutuya yayar; kapalıyken onu Görünümlerden oyma'nın yaptığı gibi Hücre / px ile ortalanmış ve kutunun tabanında duracak şekilde yerleştirir.
 	Fit to views	Görünümlere uydur
+	Fit to views: turn on a view in Carve from views.	Görünümlere uydur: Görünümlerden oyma içinde bir görünümü açın.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Uyduruldu: {0}; {1} eklendi, {2} kaldırıldı, {3} yeniden renklendirildi.
 	Flat	Düz
 	Flat ends	Düz uçlar
 	Flat palette colours, no light, from this camera angle	Bu kamera açısından ışıksız düz palet renkleri
 	Flat top	Düz üst
 	Flatten	Düzleştir
 	Flip	Çevir
+	Flipped the object across {0}.	Nesne {0} boyunca çevrildi.
 	Flood	Taşma
 	Flood Select	Taşma seçimi
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Arka planı kırpmanın kenarından, bu RGB mesafesi içindeki komşulara geçerek doldurur; fotoğraf benzeri veya degrade arka plan için (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Odak mesafesi, hücre cinsinden; diyafram 0'ın üstündeyken.
 	Folder	Klasör
 	Foliage	Yapraklar
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Yapraklar: {0} küme, {1} hücre eklendi, {2} yeniden renklendirildi, {3} kaldırıldı.
 	Follow	İzle
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Küçük bir yaratık için (20 ile 60 hücre): Görünümlerden oyma'nın görünümleri, nesnenin kutusunda pikselleştirilmiş.
 	Frame	Kare
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Görüntüden: her piksel en yakın palet yuvasına nicemlenir. Kapalıyken görüntünün mürekkepli olduğu yerde etkin yuvayı boyar.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Görünümlerden: her hücre, yüzeyi en yakın olan görünümün pikselini alır, palete nicemlenir. Kapalıyken etkin yuvayı doldurur.
 	From views	Görünümlerden
+	From: name the slots of the crown to re-cluster	Kaynak: yeniden kümelenecek tacın yuvalarını yazın
+	From: {0}	Kaynak: {0}
 	Front	Ön
 	Front–back	Ön–arka
+	Froxel can now read and write {0} and everything in it.	Froxel artık {0} klasörünü ve içindeki her şeyi okuyup yazabilir.
 	Froxel core	Froxel çekirdeği
 	Froxel export profile	Froxel dışa aktarma profili
 	Froxel project	Froxel projesi
 	Full	Tam
 	Game	Oyun
 	Game view	Oyun görünümü
+	Game view: yaw {0}, pitch {1}, orthographic.	Oyun görünümü: yaw {0}, eğim {1}, ortografik.
+	Game view: yaw {0}, pitch {1}, perspective.	Oyun görünümü: yaw {0}, eğim {1}, perspektif.
 	Gap	Aralık
 	Gap depth under the surface, in cells.	Yüzeyin altındaki aralık derinliği, hücre cinsinden.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Tahtalar arasındaki aralık aralığı, hücre cinsinden: tahtaların içinden toprağa kadar boş.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	İki ayaklı iskelet için döngülü yürüyüş oluştur
 	Generate walk	Yürüyüş oluştur
 	Generator	Üreteç
+	Generator: {0}.	Üreteç: {0}.
 	Geodesic	Jeodezik
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Jeodezik: her hücre katının içinden en yakın tohuma gider, böylece bir çene ağzın karşısındaki yanağı almaz. Kapalı: düz çizgi mesafesi.
 	Geometry	Geometri
@@ -605,9 +693,14 @@
 	Gores	Dilimler
 	Grab	Tut
 	Gradient	Degrade
+	Gradient from {0} to {1}.	Degrade: {0}–{1}.
 	Grant Folder Access…	Klasör erişimi ver…
 	Grant Froxel access to a folder	Froxel’e bir klasöre erişim ver
 	Greedy-merge coplanar faces of one palette slot.	Aynı palet yuvasının eş düzlemli yüzlerini açgözlü yöntemle birleştirir.
+	Grew {0} cells, painted {1}.	Büyütülen hücre: {0}, boyanan: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Büyütülen hücre: {0}, boyanan: {1}; perde: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Büyütülen hücre: {0}, boyanan: {1}; minder: {2}, örtü: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Büyütülen hücre: {0}, boyanan: {1}; tel: {2}, çiçek: {3}.
 	Grid	Izgara
 	Groove	Oluk
 	Groove between bricks, in cells	Tuğlalar arasındaki oluk, hücre cinsinden
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Yeni bir nesneye veya etkin olana içe aktarır.
 	Import mesh	Mesh içe aktar
 	Imported clips: {0}	İçe aktarılan klipler: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	{0} hücre içe aktarıldı ({1} içeride, {2} x {3} x {4}), hedef {5}, {6} yuva, {7} yeni.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Nesne kipinde, vuruş boyunca Aralık kadar arayla bağlı kopyalar boyamak için görünümde sürükleyin; vuruş bitince tek geri alma adımında yerleştirilirler
 	Include hidden objects.	Gizli nesneleri dahil eder.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Dahil kutular x0 y0 z0 x1 y1 z1, satır başına bir tane, etkin nesnenin yerel hücrelerinde veya Dünya ile dünya hücrelerinde. Herhangi birinin içindeki hücre alınır. Boş ise yalnızca yuvaya göre alır.
@@ -702,17 +796,22 @@
 	Inflate	Şişir
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Konseptin çevrelediği arka plan bölgelerini (mürekkebinin onda birine kadar) görüntünün kendi renginde yeniden mürekkepler: beyaz sayfadaki beyaz gözler ve dişler, arka plan kuralının ayıkladıkları (MCP fillHoles).
 	Insert voxels	Voksel ekle
+	Inserted visible voxels from {0} as {1} static objects.	{0} içindeki görünür vokseller {1} statik nesne olarak eklendi.
+	Insertion would exceed the editor's world bounds.	Ekleme, düzenleyicinin dünya sınırlarını aşar.
 	Inset	İçe kayma
+	Inset: one number, or z inset pairs	İçe kayma: tek sayı veya z içe kayma çiftleri
 	Inspector	Denetçi
 	Instances: {0}	Örnekler: {0}
 	Intensity	Yoğunluk
 	Intersect	Kesişim
+	Intersect: select the box the shape fills first.	Kesişim: önce şeklin dolduracağı kutuyu seçin.
 	Into	İçine
 	Invalid asset folder for {0}	{0} için geçersiz varlık klasörü
 	Invert	Ters çevir
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Ters çevir, kutuların ve yuvaların seçmediği her hücreyi alır. Kopyala, hücreleri etkin nesnede de bırakır.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   eksik %{1}   fazla %{2}
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, eksik %{1}, fazla %{2}. Kaplama: {3}
 	Island	Ada
 	Isolate	Yalıt
 	Isometric, 8 directions	İzometrik, 8 yön
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Bu vokselleri koru ve şablonu izlemeyi bırak
 	Keep thin	İnceleri koru
 	Keep this variation with its script and values as a template in My models	Bu varyasyonu betiği ve değerleriyle Modellerim'de şablon olarak saklar
+	Kept the cells inside; {0} removed.	İçerideki hücreler korundu; {0} kaldırıldı.
 	Key	Anahtar
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Seçili klibe ya da yeni walk klibine yerinde yürüyüş anahtarla: ayaklar yerde, dizler önde, kalça salınıyor
 	Key pose	Anahtar poz
@@ -748,6 +848,8 @@
 	Knots	Budaklar
 	LOD	LOD
 	LOD fill	LOD doluluğu
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	{2} çevresine {0} hücre yerleştirildi ({1} değişti), aynalı tarafta {3} tane daha.
+	Laid {0} cells ({1} changed) around {2}.	{2} çevresine {0} hücre yerleştirildi ({1} değişti).
 	Language	Dil
 	Largest only	Yalnızca en büyük
 	Last	Son
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Zaten duranlar dahil, iki kopyanın tabanları arasındaki en kısa mesafe
 	Least weight a new live frame gets	Yeni bir canlı karenin aldığı en düşük ağırlık
 	Leave out	Dışarıda bırak
+	Leave out: {0}	Dışarıda bırak: {0}
 	Leave the last key out: the first frame follows it	Son anahtarı dışarıda bırakır: ilk kare onu izler
 	Leave the table	Masadan ayrıl
 	Left	Sol
@@ -784,6 +887,7 @@
 	Light presets…	Işık ön ayarları…
 	Lighten	Aydınlat
 	Lighting presets	Aydınlatma hazır ayarları
+	Lighting presets: {0}.	Aydınlatma ön ayarları: {0}.
 	Line	Çizgi
 	Linear	Doğrusal
 	Lines	Çizgiler
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Bu nesnenin bağlı kopyaları, bir tohumdan, çevresinde rastgele yerlerde.
 	Linked instance	Bağlı örnek
 	List	Liste
+	Loaded {0} voxels from {1}.	{0} voksel yüklendi, kaynak {1}.
+	Loaded {0} voxels in {1} objects from {2}.	{1} nesnede {0} voksel yüklendi, kaynak {2}.
 	Loading…	Yükleniyor…
 	Load…	Yükle…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Kümelerin gruplandığı, daha derin oluklarla ayrılan loblar; 0 hiçbiridir.
 	Lock	Kilitle
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	{1} hücrelik yol boyunca {0} hücre loft edildi.
 	Long-press to redo	Yinelemek için uzun basın
 	Longest	En uzun
 	Loop	Döngü
@@ -869,8 +976,10 @@
 	Make gradient	Degrade oluştur
 	Make independent	Bağımsız yap
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Renkleri paleti değiştirmeden yalnızca bu palet dizinlerine eşler. Boş ise palete nicemler.
+	Marker {0} set.	{0} işaretçisi ayarlandı.
 	Markers	İşaretçiler
 	Markers on preview	Önizlemede işaretçiler
+	Markers were not loaded: {0}	İşaretçiler yüklenmedi: {0}
 	Marquee	Seçim çerçevesi
 	Mask	Maske
 	Mask weight	Maske ağırlığı
@@ -881,13 +990,17 @@
 	Max boxes	Maks. kutu
 	Max tilt	Maks. eğiklik
 	Measure	Ölç
+	Measure a 2 x 2 sheet first.	Önce 2 x 2 bir sayfayı ölçün.
 	Measure sheet	Sayfayı ölç
+	Measure: choose a views sheet.	Ölç: bir görünüm sayfası seçin.
+	Measured {0} views{1}.	{0} görünüm ölçüldü{1}.
 	Meet	Birleştir
 	Melt bumps and pits under the drag	Sürüklemenin altındaki tümsekleri ve çukurları eritir
 	Merge	Birleştir
 	Merge faces	Yüzleri birleştir
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Her yuvanın yüzlerini birleştirir ve her hücreyi palet yerine mesh başına bir renk atlası dokusuna boyar.
 	Merged faces in a colour atlas with baked occlusion, no budget	Pişirilmiş oklüzyonlu bir renk atlasında birleştirilmiş yüzler, bütçesiz
+	Mesh	Mesh
 	Metadata	Meta veriler
 	Metal	Metal
 	Metallic	Metalik
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Uzak taraf için yakın yüzeyi zarfın ortasına göre yansıtır.
 	Mirror the picture left to right.	Resmi soldan sağa yansıtır.
 	Mirror x	x'te yansıt
+	Mirror: `{0}` is not a number	Ayna: `{0}` bir sayı değil
 	Missing or linked model for {0}	{0} için eksik veya bağlantılı model
 	Missing side	Eksik yan
 	Mode	Kip
@@ -963,9 +1077,14 @@
 	No markers.	İşaretçi yok.
 	No matching models. Clear the search or filters.	Eşleşen model yok. Aramayı veya filtreleri temizleyin.
 	No presets file	Ön ayar dosyası yok
+	No recovery copy {0}	Kurtarma kopyası yok: {0}
 	No reference	Referans yok
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Hiçbir kaldırma bir hücreyi bu kadar hücreden ince bırakmaz (x, y veya z boyunca en kısa uzantısı), zaten öyle değilse. 1 kapalıdır; 2 bacakları ve yüzgeçleri en az iki hücre tutar.
+	No sheet yet.	Henüz sayfa yok.
 	No snap	Yapışma yok
+	No such finding.	Böyle bir bulgu yok.
+	No such object.	Böyle bir nesne yok.
+	No visible voxel cells to insert.	Eklenecek görünür voksel hücresi yok.
 	Noise	Gürültü
 	Noise feature size in cells	Gürültü ayrıntı boyutu, hücre cinsinden
 	Noise layers	Gürültü katmanları
@@ -976,10 +1095,14 @@
 	None	Hiçbiri
 	Normal	Normal
 	Normal limit	Normal sınırı
+	Not enough free palette slots. Open a copy instead.	Yeterli boş palet yuvası yok. Bunun yerine bir kopya açın.
 	Nothing to frame: the scene is empty.	Çerçevelenecek bir şey yok: sahne boş.
 	Nothing to frame: the selection is empty.	Çerçevelenecek bir şey yok: seçim boş.
+	Nothing to repair.	Onarılacak bir şey yok.
+	Nothing to smooth.	Yumuşatılacak bir şey yok.
 	Number of splinters.	Kıymık sayısı.
 	Object	Nesne
+	Object `{0}` has two modifier stacks in the file; the second was left out.	`{0}` nesnesinin dosyada iki değiştirici yığını var; ikincisi dışarıda bırakıldı.
 	Objects	Nesneler
 	Objects below this one move, turn, and snap with it.	Bunun altındaki nesneler onunla birlikte taşınır, döner ve hizalanır.
 	Occlusion	Kapanma
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Yalnızca z değeri bu bantta olan hücreler, örneğin su çizgisi. Su yosunu bandın altından üstüne seyrelir.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Yalnızca bu yöne 60 derece içinde bakan yüzler. +Z Üst'ü, −Z Alt'ı açar; o yöne bakan tek yüzler bunlardır.
 	Only the shape's outer edges rounded	Yalnızca şeklin dış kenarları yuvarlatılır
+	Only {0} objects with modifier stacks can be saved.	Değiştirici yığınlı en fazla {0} nesne kaydedilebilir.
+	Only: {0}	Yalnızca: {0}
 	Op	İşlem
 	Open	Aç
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Bu varyasyonu betiğini ve parametrelerini koruyan kaydedilmemiş bir kopya olarak açar
 	Opened a copy of {0}.	{0} kopyası açıldı.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	{0} kopyası açıldı. Taşımak, döndürmek veya ölçeklemek için iki elinizle kıstırın.
+	Opened a copy of {0}. {1}	{0} kopyası açıldı. {1}
 	Opened {0}.	{0} açıldı.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Tabanda bir kopya açar. Taşımak, döndürmek veya ölçeklemek için iki elinizle kıstırın.
 	Open…	Aç…
 	Optimize	Optimize et
 	Optimize to views	Görünümlere göre optimize et
+	Optimize to views: turn on a view in Carve from views.	Görünümlere göre optimize et: Görünümlerden oyma içinde bir görünümü açın.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Optimize edildi, uyum {0}; {1} eklendi, {2} kaldırıldı, {3} yeniden renklendirildi.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	İsteğe bağlı: parçanın kalan bir hücresi. Tohumun parçası önce aralarındaki en ince boyundan ondan kesilir, böylece bir kabuğa değen bir binici ayrılır. Boş: kesim yok.
 	Orient	Yönlendir
 	Orient to views	Görünümlere yönlendir
+	Orient to views: turn on a view in Carve from views.	Görünümlere yönlendir: Görünümlerden oyma içinde bir görünümü açın.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Yönlendirildi: IoU {0} → {1}; x y z şuna dönüştü: {2} (yaw {3}).
 	Origin	Orijin
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Boyanabilecek hücrelerin x y z orijini ve x y z boyutu. Boş, nesnenin sınırlarıdır.
 	Orthographic	Ortografik
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Ahşabın dışına, kopan parçaya doğru.
 	Outline	Dış hat
 	Outline from selection	Seçimden dış hat
+	Outline of {0} points from the selection.	Seçimden {0} noktalı dış hat.
 	Outline points, one u v pair per line, in order	Dış hat noktaları, satır başına bir u v çifti, sırayla
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Oynatma imleci çevresindeki anahtarlarda parçaların ve iskeletin ana hatları: önce kırmızı, sonra yeşil
 	Outside the build area.	Yapı alanının dışında.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Her iki tarafı tek adımda boyar: araç, eksene dik bir düzlemin uzak tarafında, o tarafın kendi yüzeyinde, resim yansıtılmış olarak yeniden çalışır. Konum koordinatını hücre cinsinden vermedikçe düzlem nesnenin merkezidir (0.5'in katı; c hücresi c..c+1 aralığını kaplar, yani 16, 15 ve 16 hücrelerini takas eder).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Etkin olan yerine tüm görünür nesneleri birlikte boyar (rig parçaları görünümlerde birbirini gizler).
 	Paint from view	Görünümden boya
+	Paint from view: choose an image.	Görünümden boya: bir görsel seçin.
 	Paint from views	Görünümlerden boya
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Görünümlerden boya: bir sayfa seçin veya Görünümlerden oyma içinde görünümleri açın.
+	Paint from views: list the slots to quantise into.	Görünümlerden boya: renklerin nicemleneceği yuvaları listeleyin.
 	Paint plates	Plakaları boya
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Işın izlenmiş kapanmayı ve gölgeli bir güneşi renk atlasına, hücre yüzü başına bir teksel olarak boyar; oyunda gölgelendirmesiz çizmek için. Renk atlası gerektirir.
 	Paint voxels with random selected colors	Vokselleri rastgele seçili renklerle boyar
 	Paint voxels with selected color	Vokselleri seçili renkle boyar
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	{2} ızgarasından {0} hücre boyandı ({1} değişti){3}.
+	Painted {0} linked copies	{0} bağlı kopya boyandı
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	{1} yüzey hücresinin {0} tanesi boyandı ({2} değişti, {3} tanesi derzlerde harmanlandı); hiçbir görünümün görmediği {4} hücre yuvasını korudu.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	{1} hücre üzerine {0} plaka boyandı ({2} derz hücresi, {3} değişti).
 	Pairs	Çiftler
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	kaynak>hedef çiftleri, örneğin 3>5 4>6: yuva 3'ün her hücresi 5 olur. Hedef olarak 0 siler. Çiftler aynı anda uygulanır, yani 3>4 4>3 takas eder.
 	Palette	Palet
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Görünüm renklerinin düştüğü palet yuvaları, en yakını önce, örneğin 3 4 7. Boş ise görünüm rengi başına bir yuva oluşturur.
 	Palette slots; 0 leaves one out.	Palet yuvaları; 0 birini atlar.
 	Palettes	Paletler
+	Palettes: {0}	Paletler: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Görüntü alanında, izleyicide ve kaydedilen görüntülerde paralel izdüşüm.
 	Parametric	Parametrik
 	Parent	Ebeveyn
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Geçişler: her biri dış kenarları ve köşeleri bir kez daha yuvarlar
 	Paste	Yapıştır
 	Paste color	Rengi yapıştır
+	Pasted the copied color.	Kopyalanan renk yapıştırıldı.
 	Patch	Yama
 	Patches tried per round	Tur başına denenen yamalar
 	Path	Yol
@@ -1118,6 +1258,11 @@
 	Pixel art	Piksel sanatı
 	Pixelate	Pikselleştir
 	Pixelate views	Görünümleri pikselleştir
+	Pixelate views: Size needs one axis, such as 0 20 0.	Görünümleri pikselleştir: Boyut tek eksen gerektirir, örneğin 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Görünümleri pikselleştir: bir sayfa seçin veya Görünümlerden oyma içinde görünümleri açın.
+	Pixelated views PNG	Pikselleştirilmiş görünümler PNG
+	Pixelated {0} views into {1} colours, box {2}.	{0} görünüm {1} renge pikselleştirildi, kutu {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	{0} görünüm {1} renge pikselleştirildi, kutu {2}; yazıldı: {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Renklerin okunduğu, her siluetin kenarının içindeki pikseller; böylece kenar yumuşatmalı arka plan asla modele düşmez.
 	Pixels kept clear inside each frame's edge	Her karenin kenarının içinde boş bırakılan pikseller
 	Pixels near the key colour are background.	Anahtar renge yakın pikseller arka plandır.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Tabanı önünüze koyun veya vurgulanan bir masayı kıstırın.
 	Place the planned copies, as one undo step	Planlanan kopyaları tek geri alma adımında yerleştir
 	Place {0} on the table	{0} masaya koy
+	Placed {0} joint pivots	{0} eklem pivotu yerleştirildi
 	Placement	Yerleşim
 	Placement turn	Yerleşim dönüşü
 	Plane	Düzlem
 	Planks	Tahtalar
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Tahtalar: {1} sırada {0} tahta, {2} uç derzi, {3} hücre kesildi, {4} tanesi kirli.
 	Planned: {0}	Planlanan: {0}
 	Plant	Bitki
 	Plate length range in cells along the grain.	Lif boyunca plaka uzunluğu aralığı, hücre cinsinden.
 	Plate slots	Plaka yuvaları
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Plaka yuvaları, birkaç kabuk tonu; her plaka birini alır, böylece ton şerit şerit değil plakadan plakaya değişir. Boş, etkin yuvadır.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Ahşabın çevresinde veya güverte gibi düz bir plakanın karşısında plaka genişliği aralığı, hücre cinsinden.
+	Plates	Plakalar
 	Plates in the band.	Banttaki plakalar.
 	Plates per ring from the centre out, such as 5 9.	Merkezden dışa doğru halka başına plakalar, örneğin 5 9.
+	Plates: ring `{0}` is not a plate count	Plakalar: `{0}` halkası bir plaka sayısı değil
 	Play	Oynat
 	Play the clip in the viewport from the playhead	Klibi görünümde oynatma imlecinden oynat
 	Point	Nokta
 	Point at selection	Seçimde nokta
+	Point removed.	Nokta kaldırıldı.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	İşaret parmağının ucuyla gösterin; inşa etmek için başparmak ile işaret parmağını birleştirin. Bakışla yapılan çimdikler kullanılmaz.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Nokta: seçimin üst merkezi. Kutu: seçim üzerinde bir çarpışma kutusu. Bağlayıcı: seçimin merkezinde bir birleşme ucu.
 	Points	Noktalar
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Render hazırlanıyor…
 	Preset…	Ön ayar…
 	Preview	Önizleme
+	Preview a repair first.	Önce bir onarımın önizlemesini yapın.
 	Preview failed	Önizleme başarısız
 	Preview failed.	Önizleme başarısız oldu.
 	Preview light	Önizleme ışığı
 	Preview the cells this changes before applying it	Uygulamadan önce değiştireceği hücreleri önizler
 	Preview variations before opening or inserting	Açmadan veya eklemeden önce varyasyonları önizler
+	Preview {0} triangles (unmerged).	Önizleme: {0} üçgen (birleştirilmemiş).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Önizleme: {0} üçgen (birleştirilmemiş); Dışa aktar panelinin seçenekleriyle dışa aktarma: {1} üçgen, {2} dörtgen.
+	Preview {0} triangles (unmerged); export: {1}	Önizleme: {0} üçgen (birleştirilmemiş); dışa aktarma: {1}
 	Prism	Prizma
 	Probabilistic	Olasılıksal
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Olasılıksal cam Fresnel'e göre kırar ve yansıtır; Soğurma renkli düz bir ışındır.
 	Profile	Profil
 	Project	İzdüşür
+	Project {0}: {1} outputs, {2} stale.	Proje {0}: {1} çıktı, {2} eskimiş.
 	Protect	Koruma
+	Protect: at most {0} boxes	Koruma: en fazla {0} kutu
+	Protect: {0}	Koruma: {0}
 	Pull the cells under the press along the drag, in the view plane	Basılan yerin altındaki hücreleri görünüm düzleminde sürükleme boyunca çeker
 	Push the surface in (dig) along the drag	Yüzeyi sürükleme boyunca içeri iter (kazar)
 	Push the surface out along the drag	Yüzeyi sürükleme boyunca dışarı iter
@@ -1192,6 +1349,7 @@
 	Raggedness	Düzensizlik
 	Raise columns on object	Nesnede sütun yükselt
 	Raise columns on selection	Seçimde sütun yükselt
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	{1} tacında {0} sütun yükseltildi: {2} hücre eklendi, {3} kesildi.
 	Random	Rastgele
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Her girintinin derinliğinde ve yerinde Tohum'dan rastgele değişim. 0 düzenli tutar.
 	Random change of each brick's height	Her tuğlanın yüksekliğinde rastgele değişim
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Eksen çevresinde eşit girintiler. Kenarı s olan kare bir şaftın çevresinde 4 (s - 1) yüzey hücresi vardır, yani 2 (s - 1) yiv, yiv ve sırtı sırayla değiştirir.
 	Recolor	Yeniden renklendir
 	Recolor to the active palette slot	Etkin palet yuvasına yeniden renklendir
+	Recolor: `{0}` is not a slot 0..255	Yeniden renklendir: `{0}` 0..255 aralığında bir yuva değil
+	Recolor: `{0}` is not from>to, such as 3>5	Yeniden renklendir: `{0}` from>to değil, örneğin 3>5
+	Recolor: give pairs from>to, such as 3>5	Yeniden renklendir: from>to çiftleri verin, örneğin 3>5
+	Recolored {0} voxels.	{0} voksel yeniden renklendirildi.
 	Recolour the surface instead of adding a layer on it.	Üzerine katman eklemek yerine yüzeyi yeniden renklendirir.
+	Recoloured {0} of {1} matching cells{2}.	Eşleşen {1} hücrenin {0} tanesi yeniden renklendirildi{2}.
 	Recover	Kurtar
 	Recover unsaved work	Kaydedilmemiş çalışmayı kurtar
 	Recover unsaved work?	Kaydedilmemiş iş kurtarılsın mı?
+	Recovered a copy. Save it under a new name.	Bir kopya kurtarıldı. Yeni bir adla kaydedin.
 	Recovered unsaved work.	Kaydedilmemiş iş kurtarıldı.
+	Recovery copy failed: {0}	Kurtarma kopyası başarısız: {0}
 	Rectangle	Dikdörtgen
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Atılacak dikdörtgenler, örneğin bir binici: satır başına x y width height, Kırp gibi görüntü pikselinde (MCP erase).
 	Redo	Yinele
 	Reduce palette	Paleti azalt
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Paleti azalt: yapışılacak yuvaları veya #rrggbb renklerini listeleyin.
 	Reference	Referans
 	Reference…	Referans…
 	Refresh	Yenile
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Zaman çizelgesinde seçilen anahtarı tüm kemiklerden kaldır
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Doldurmak yerine süpürmenin kapsadığı dolu hücreleri kaldırır: kapalı veya kavisli bir dış hat boyunca eğik bir kesim. Paletler, Desen, Periyot, Kip ve Tohum uygulanmaz.
 	Remove this marker (MCP remove_marker).	Bu işaretçiyi kaldırır (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Değiştirici yığını kaldırıldı; kaynak geri geldi. Geri al, değiştirilmiş vokselleri geri getirir.
 	Render	Render
 	Render frame	Kareyi render et
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	Render kipi yol izlemeli kareyi gösterir. Vokselleri değiştirmek için Düzenle'ye geçin.
+	Repair cancelled; the model is unchanged.	Onarım iptal edildi; model değişmedi.
 	Replace	Değiştir
 	Replace manifest	Manifesti değiştir
 	Replace the ground in this box, as one undo step	Bu kutudaki zemini tek bir geri alma adımında değiştirir
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Değiştir her hücreyi yazar; Boş yalnızca boş hücrelere ekler; Boya dolu hücreleri yeniden renklendirir; Kesişim harmanın dışındaki dolu hücreleri siler.
 	Replace, fill only empty cells, or paint solid ones	Değiştir, yalnızca boş hücreleri doldur veya dolu olanları boya
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Bekleyen kayıt değiştirildi. Kare {0} örneğe ulaşınca kaydedilecek.
 	Reset	Sıfırla
 	Reset bone	Kemiği sıfırla
 	Rest	Dinlenme
@@ -1266,12 +1436,16 @@
 	Road	Yol
 	Road width	Yol genişliği
 	Road width in cells	Yol genişliği, hücre cinsinden
+	Road {0}: at least two x y points.	Yol {0}: en az iki x y noktası.
+	Road {0}: numbers only, in x y pairs.	Yol {0}: yalnızca sayılar, x y çiftleri halinde.
 	Roads	Yollar
 	Rock	Kaya
 	Roll	Yuvarlanma
 	Rolling hills, or an island that falls to the floor at the edge	Yumuşak tepeler veya kenarda tabana inen bir ada
 	Root	Kök
 	Rotate 90°	90° döndür
+	Rotated the object 90° clockwise about {0}.	Nesne {0} etrafında saat yönünde 90° döndürüldü.
+	Rotated the object 90° counterclockwise about {0}.	Nesne {0} etrafında saat yönünün tersine 90° döndürüldü.
 	Rotation	Dönüş
 	Roughness	Pürüzlülük
 	Round	Yuvarlak
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Örnekleme tohumu: aynı tohum kareden kareye aynı gürültüyü verir
 	Sand	Kum
 	Sapwood	Diri odun
+	Sapwood: {0}	Diri odun: {0}
 	Save	Kaydet
 	Save As…	Farklı kaydet…
 	Save Render	Render'ı kaydet
+	Save Render cancelled: {0}.	Render'ı kaydet iptal edildi: {0}.
 	Save a new model	Yeni bir model kaydet
 	Save changes to {0} before closing?	{0} kapatılmadan önce değişiklikler kaydedilsin mi?
 	Save changes to {0}?	{0} dosyasındaki değişiklikler kaydedilsin mi?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Bu dönüşü kemiğin Dinlenme'si olarak kaydeder, böylece parça açıyı dosyada ve glTF dışa aktarımında korur (MCP set_bone restFromPose)
 	Save to Documents	Belgeler'e kaydet
 	Save to My models	Modellerim'e kaydet
+	Saved a contact sheet of {0} tiles to {1}.	{0} karolu önizleme sayfası kaydedildi, hedef {1}.
+	Saved export profile {0}.	{0} dışa aktarma profili kaydedildi.
+	Saved render to {0}.	Render kaydedildi: {0}.
+	Saved {0} voxels in {1} objects to {2}.	{1} nesnede {0} voksel kaydedildi, hedef {2}.
+	Saved {0} voxels to {1}.	{0} voksel kaydedildi, hedef {1}.
 	Saved {0}.	{0} kaydedildi.
+	Saved {0}. {1}	{0} kaydedildi. {1}
 	Save…	Kaydet…
+	Saving when the frame reaches {0} samples.	Kare {0} örneğe ulaşınca kaydedilecek.
 	Scale	Ölçek
 	Scale across the axis at the origin.	Orijinde eksen boyunca ölçek.
 	Scale at the end of the length.	Uzunluğun sonundaki ölçek.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Kopyaları dağıt
 	Scatter over object	Nesne üzerine saç
 	Scatter over selection	Seçim üzerine saç
+	Scattered {0} linked copies	{0} bağlı kopya saçıldı
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	{1} bağlı kopyanın {0} tanesi saçıldı; aralık daha fazlasına yer bırakmıyor
+	Scattered {0} pieces; {1} found no room.	{0} parça saçıldı; {1} tanesi yer bulamadı.
 	Scene	Sahne
 	Scene JSON	Sahne JSON’u
 	Script	Betik
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Rastgele desenin tohumu.
 	Select a bone to pose it.	Poz vermek için bir kemik seçin.
 	Select a clip to play.	Oynatmak için bir klip seçin.
+	Select a region or add voxels first.	Önce bir bölge seçin veya voksel ekleyin.
+	Select a region or add voxels to scatter onto.	Üzerine saçmak için bir bölge seçin veya voksel ekleyin.
+	Select cells to add an ellipsoid over their box.	Kutularının üzerine bir elipsoit eklemek için hücreleri seçin.
+	Select cells to add the ellipsoid that fills their box.	Kutularını dolduran elipsoidi eklemek için hücreleri seçin.
+	Select cells to add their centre as a point.	Merkezlerini nokta olarak eklemek için hücreleri seçin.
+	Select cells to place the marker.	İşaretçiyi yerleştirmek için hücreleri seçin.
 	Select connected cells.	Bağlı hücreleri seçer.
 	Select every instance of this template	Bu şablonun tüm örneklerini seç
 	Select instances	Örnekleri seç
+	Select the cells to keep clear, such as a ledge top.	Boş tutulacak hücreleri seçin, örneğin bir çıkıntının üstü.
 	Select the object and pick the voxels this is about	Nesneyi seçer ve bunun ilgili olduğu vokselleri seçer
+	Select the outline's corner cells first.	Önce dış hattın köşe hücrelerini seçin.
 	Select the preview to rotate	Döndürülecek önizlemeyi seçin
 	Select voxels by color	Vokselleri renge göre seçer
 	Selection	Seçim
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Burada, düzenleme görünümünde önizlemek için Dışa aktar bölümünde Pah'ı ayarlayın.
 	Set the directions, camera, frame, and rows a kind of game uses	Bir oyun türünün kullandığı yönleri, kamerayı, kareyi ve satırları ayarla
 	Set the export options and budget from a profile .json file	Dışa aktarma seçeneklerini ve bütçeyi bir .json profil dosyasından ayarla
+	Set {0} Carve from views rows from the sheet.	Sayfadan {0} Görünümlerden oyma satırı ayarlandı.
 	Shade	Gölge
 	Shade cavities on object	Nesnede oyukları gölgelendir
 	Shade cavities on selection	Seçimde oyukları gölgelendir
@@ -1374,6 +1569,10 @@
 	Shape at selection	Seçimde şekil
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Şekil: fazla ışınları temizler ve eksik bir ışına bir hücre ekler (gövdeye değen, diğer tüm görünümlerin içinde), yalnızca görünümler daha iyi uyuştuğunda korunur. Renk: her yüzey hücresi onu gören görünümlerin üzerinde uzlaştığı yuvayı alır, her birinin ona ne kadar dik baktığına göre ağırlıklandırılır, lekeler halinde yumuşatılır. Oyma: iki görünümün farklı boyadığı bir kenardaki hücre, ikisi de arkasındaki gövdeyle hâlâ buluşuyor ve daha iyi uyuşuyorsa kaldırılır.
 	Shapes	Şekiller
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Şekiller: `{1}` içindeki `{0}` bir sayı, sub, int, k=, slot= veya rot= değil
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Şekiller: `{0}` sphere, ellipsoid, box, capsule veya torus ile başlamalı
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Şekiller: `{0}` içinde ellipsoid x y z r veya x y z rx ry rz alır
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Şekiller: `{4}` içinde {0} en az {1}, en çok {2} sayı alır, {3} değil
 	Shard	Kırıntı
 	Share of boards with a knot along the middle, with Dark.	Ortasında budak olan tahtaların oranı, Koyu ile.
 	Share of boards with a nail near each end, with Dark.	Her ucunun yakınında çivi olan tahtaların oranı, Koyu ile.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Sütunların yuvası, genellikle taş. 0 etkin yuvadır.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Kümeler arasındaki aralıklarda görülen koyu içerinin yuvası. 0 paletlerin ilkidir.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Girintiler arasındaki çizgilerin yuvası (bir kubbenin kaburgaları, bir sütunun silmeleri), dilimler için genişlikleri ve onları yükseltecek hücreler. Yuva 0 onlara dokunmaz.
+	Slot {0} is {1}.	Yuva {0}: {1}.
 	Slots	Yuvalar
 	Slots both passes leave alone, such as the eyes.	Her iki geçişin de dokunmadığı yuvalar, örneğin gözler.
 	Slots laid out by the pattern; empty is the active slot.	Desenin dizdiği yuvalar; boş, etkin yuvadır.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Yok sayılacak yuvalar, örneğin yosun, sarmaşık ve halat.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Hücreleri asla kaldırılmayan veya yeniden renklendirilmeyen yuvalar, örneğin elle yerleştirilmiş gözler 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Uydurmanın hücrelerini asla kaldırmadığı veya yeniden renklendirmediği yuvalar, örneğin elle yerleştirilmiş gözler 9 10. Yine de örter ve gizlerler.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Yuvalar {0} → {1}; {2} hücre değişti, {3} benek temizlendi.
+	Slots: {0}	Yuvalar: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Küçük belirgin renkler (gözler, ağız) büyük bir kümeye erimek yerine kendi yuvalarını alır.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Küçük belirgin renkler (gözler, ağız) kendi yuvalarını korur.
 	Smooth	Yumuşat
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Zarf üzerinde yumuşatma geçişleri.
 	Smooth selection	Seçimi yumuşat
 	Smooth weight	Yumuşatma ağırlığı
+	Smoothed: {0} filled, {1} removed in 1 pass.	Yumuşatıldı: 1 geçişte {0} dolduruldu, {1} kaldırıldı.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Yumuşatıldı: {2} geçişte {0} dolduruldu, {1} kaldırıldı.
 	Snap	Yapış
 	Snap to grid	Izgaraya hizala
 	Snapshot check	Anlık görüntü denetimi
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Kıymığın tabanındaki yarıçapı.
 	Splinters	Kıymıklar
 	Split	Böl
+	Split into {0} ({1} cells no path reached).	Parçalara bölündü: {0} (hiçbir yolun ulaşmadığı {1} hücre).
 	Split object	Nesneyi böl
 	Split parts	Parçalara böl
+	Split parts: add a line per part, such as `head 12 30 14`.	Parçalara böl: her parça için bir satır ekleyin, örneğin `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Parçalara böl: {0}. satır ad x y z [x y z ...], ad bone=NAME veya ad marker=NAME biçimindedir
+	Split parts: line {0} needs a name	Parçalara böl: {0}. satırın bir ada ihtiyacı var
+	Split parts: line {0}: `{1}` is not a number	Parçalara böl: {0}. satır: `{1}` bir sayı değil
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Parçalara böl: {0}. satır: bir düzlem nx ny nz ax ay az biçimindedir
+	Split parts: select cells first.	Parçalara böl: önce hücreleri seçin.
+	Split {0} cells into {1} (object {2}).	{0} hücre {1} nesnesine ayrıldı (nesne {2}).
+	Split: `{0}` is not a whole number	Böl: `{0}` bir tam sayı değil
+	Split: a box is 6 whole numbers, not `{0}`	Böl: bir kutu 6 tam sayıdır, `{0}` değil
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: modeli 4, 8 veya 16 yönden bir sprite sayfasına çizer
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Kare
 	Stack on	Üzerine yığ
 	Stagger	Şaşırt
+	Staggered:	Şaşırt:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Kopyaları bu nesnenin tabanındaki bir düzlem yerine arazi gibi başka bir nesnenin üstüne koy
 	Start	Başlangıç
 	Start the clip over at its end instead of stopping	Durmak yerine klibi sonunda baştan başlat
@@ -1486,9 +1701,17 @@
 	Straight	Düz
 	Straight spans between the points instead of a smooth curve	Düzgün bir eğri yerine noktalar arasında düz açıklıklar
 	Strand	Tel
+	Strand cancelled.	Tel iptal edildi.
 	Strand length range in cells.	Tel uzunluğu aralığı, hücre cinsinden.
+	Strand removed.	Tel kaldırıldı.
 	Strand {0}	Tel {0}
 	Strand {0} of {1}	Tel {0} / {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Tel {0} / {1}: bir noktayı veya teli sürükleyin, Shift-tıklama nokta ekler, Delete kaldırır.
+	Strand: click the next point.	Tel: sonraki noktaya tıklayın.
+	Strand: place at least two points.	Tel: en az iki nokta yerleştirin.
+	Strand: point inserted.	Tel: nokta eklendi.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Tel: {0} nokta. Enter veya Bitir ekler, Esc iptal eder.
+	Strand: {0}.	Tel: {0}.
 	Strands	Teller
 	Strands: {0}, boxes: {1}	{0} tel, {1} kutu
 	Strength	Güç
@@ -1498,6 +1721,11 @@
 	Stripes	Şeritler
 	Stripes around the tube	Tüpün çevresinde şeritler
 	Stroke	Darbe
+	Stroke: `{0}` is not a number	Darbe: `{0}` bir sayı değil
+	Stroke: a point is x y z, not `{0}`	Darbe: bir nokta x y z biçimindedir, `{0}` değil
+	Stroke: give at least two points, one per line.	Darbe: her satıra bir tane olmak üzere en az iki nokta verin.
+	Stroke: select cells first.	Darbe: önce hücreleri seçin.
+	Stroked {0} cells ({1} changed){2}.	Darbeyle {0} hücre işlendi ({1} değişti){2}.
 	Style	Stil
 	Sun	Güneş
 	Sun colour	Güneş rengi
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Hareketli palet yuvalarının salınımı ve sallanması, yalnızca düzenleme görünümünde
 	Sweep	Süpürme
 	Sweeps	Süpürmeler
+	Swept {0} cells along {1} cells of path.	{1} hücrelik yol boyunca {0} hücre süpürüldü.
+	Switch to Render and wait for a sample.	Render'a geçin ve bir örnek bekleyin.
 	Symmetric	Simetrik
 	Symmetry	Simetri
 	System Language	Sistem dili
 	TEXCOORD_0 steps for a face-by-face twinkle shader	Yüz yüz pırıltı gölgelendiricisi için TEXCOORD_0 adımları
 	Take	Al
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Bir aydınlatma ön ayarının güneşini ve ortam ışığını alır, örneğin old_pond.
+	Tap a voxel to pick its color.	Rengini almak için bir voksele dokunun.
 	Tap a voxel, or tap here to cancel	Bir voksele dokunun veya iptal etmek için buraya dokunun
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Dokunun: kapalı, Hızlı, Yüksek (Open Image Denoise kalitesi); Hızlı yaklaşık yarı süre alır
 	Taper	Daralt
 	Target	Hedef
 	Template	Şablon
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	`{0}` şablonunda {1} voksel var; kaydedilen bir şablon en fazla {2} tutar.
 	Temporal smooth	Zamansal yumuşatma
 	Terrain	Arazi
 	Texture	Doku
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Doku: yüzeyin en yakın noktasında temel renk dokusu çarpı çarpanı çarpı köşe renkleri. Köşe: yalnızca köşe renkleri.
 	That name is taken. Choose another name.	Bu ad alınmış. Başka bir ad seçin.
-	The table did not open. Try again.	Masa açılmadı. Yeniden deneyin.
 	The Froxel core did not start: {0}	Froxel çekirdeği başlamadı: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store sürümü korumalı alanda çalışır: MCP araçları yalnızca burada açtığınız veya kaydettiğiniz dosyalara ve erişim verdiğiniz klasörlere ulaşır. Erişim verilen bir klasör yeniden başlatmadan sonra da erişimli kalır.
 	The PNG of this view. Several views can be crops of one sheet.	Bu görünümün PNG'si. Birkaç görünüm tek bir sayfanın kırpmaları olabilir.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	glb dosyasının en büyük boyutu; 0 sınırsız
 	The leaves' slot	Yaprakların yuvası
 	The length of a tooth along a step, in cells.	Bir basamak boyunca bir dişin uzunluğu, hücre cinsinden.
+	The linked instance `{0}` has no object in the file; its link was left out.	`{0}` bağlı örneğinin dosyada nesnesi yok; bağlantısı dışarıda bırakıldı.
+	The linked instances could not be read ({0}); each object was kept independent.	Bağlı örnekler okunamadı ({0}); her nesne bağımsız tutuldu.
 	The map's range spans the box along the view.	Haritanın aralığı görünüm boyunca kutuyu kaplar.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	İşaretçinin adı, örneğin ledge_top_4m; aynı adlı işaretçi değiştirilir. glTF düğümü bu adı alır.
+	The modifier stack of `{0}` has no object in the file; it was left out.	`{0}` nesnesinin değiştirici yığınının dosyada nesnesi yok; dışarıda bırakıldı.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Değiştirici yığınları okunamadı ({0}); dışarıda bırakıldı ve vokseller korundu.
+	The modifiers failed.	Değiştiriciler başarısız oldu.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Değiştiriciler {0} veya daha fazla voksel üretecekti, {1} sınırının üzerinde.
+	The modifiers would put voxels outside the editor's world.	Değiştiriciler vokselleri düzenleyicinin dünyasının dışına koyacaktı.
 	The most the surface moves, in cells	Yüzeyin en fazla ne kadar hareket ettiği, hücre cinsinden
 	The most the surface moves, in cells.	Yüzeyin en fazla ne kadar hareket ettiği, hücre cinsinden.
 	The most triangles the glb may have; 0 is no limit	glb'deki en fazla üçgen; 0 sınırsız
 	The move was cancelled.	Taşıma iptal edildi.
 	The needles' slot	İğnelerin yuvası
+	The object changed while the modifiers ran; that stack change was dropped.	Değiştiriciler çalışırken nesne değişti; o yığın değişikliği atıldı.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Nesne hiyerarşisi okunamadı ({0}); her nesne en üst düzeyde tutuldu.
 	The outline's plane; it is extruded along the other axis	Dış hattın düzlemi; diğer eksen boyunca ekstrüde edilir
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	`{1}` nesnesinin üst öğesi `{0}` dosyada yok; nesne en üst düzeyde bırakıldı.
+	The parent of `{0}` was left out: the object is not in the file.	`{0}` nesnesinin üst öğesi dışarıda bırakıldı: nesne dosyada yok.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Yüzeye serilecek resim: bir göz, bir ağız, bir işaret. Arka plan pikselleri yüzeye dokunmaz.
 	The plane's cell edge on this axis	Düzlemin bu eksendeki hücre kenarı
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Düzlemin eksen boyunca koordinatı, hücre cinsinden; boş, nesnenin sınırlarının ortasıdır.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Önizleme hâlâ yükleniyor.
 	The preview pose as it is in the editor	Düzenleyicideki haliyle önizleme pozu
 	The same seed gives the same voxels	Aynı tohum aynı vokselleri verir
+	The scene changed since the check. Check again.	Sahne denetimden beri değişti. Yeniden denetleyin.
 	The scene changed since this check. Check again.	Bu denetimden beri sahne değişti. Yeniden denetleyin.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Derz yuvası veya derzleri Derz derinliği hücre derinliğinde kesmek için Oluk.
+	The selection lies on a line in this plane; pick another plane or more cells.	Seçim bu düzlemde bir doğru üzerinde; başka bir düzlem veya daha fazla hücre seçin.
 	The selection's centre.	Seçimin merkezi.
 	The shape generated inside the box	Kutunun içinde oluşturulan şekil
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Seçimin kutusuna çizilmiş şekil. Etkin nesne içindeki hücrelerini olduğu gibi korur, gerisini kaybeder.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Renklerin nicemlendiği yuvalar, örneğin 3 4 7.
 	The sprite build stopped unexpectedly.	Sprite oluşturma beklenmedik şekilde durdu.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Güneş diskinin yarım açısı, derece cinsinden; 0 sert bir gölgedir.
+	The table did not open. Try again.	Masa açılmadı. Yeniden deneyin.
 	The table has changes that are not saved.	Masada kaydedilmemiş değişiklikler var.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	`{0}` nesnesinin şablonu dosyada yok; o nesnenin voksellerinden yeniden oluşturuldu.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Tolerans: hiçbir kutu her eksende bu genişlikte boş bir blok içermez, böylece en az bu genişlikte bir ambar, kapak veya delik açık kalır. Daha büyüğü daha az kutu ve daha çok doldurulmuş boş hacim demektir; 1 hiçbir şey doldurmaz.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Tahtaların üst katmanı. Kapalı: seçimin kutusunun veya nesnenin üstü.
 	The top of the ground	Zeminin üstü
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Görünüm değişti. Sabitlendiğinde yeni bir kare başlar.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Görünümün konseptteki dikdörtgeni, piksel cinsinden: x y width height. Boş, tüm görüntüdür.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Görünümün görüntüdeki dikdörtgeni, piksel cinsinden: x y width height. Boş, tüm görüntüdür.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Vokseller değiştiriciler çalıştıktan sonra düzenlendi. Korumak için yığını pişirin ya da kaynağına dönmek için yığını kaldırın.
 	The water cells	Su hücreleri
 	The way the boards run.	Tahtaların uzanma yönü.
 	The way the cells curl, across the axis.	Hücrelerin eksen boyunca kıvrılma yönü.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Bu froxel clip özelliği olmadan derlenmiş (cargo build --release --features clip-metal).
 	This model has no parameters.	Bu modelin parametresi yok.
 	This model has no script.	Bu modelin betiği yok.
+	This object already has a modifier stack.	Bu nesnenin zaten bir değiştirici yığını var.
 	This object carries a script. It runs when you regenerate.	Bu nesne bir betik taşıyor. Yeniden oluşturduğunuzda çalışır.
+	This object has no modifier stack.	Bu nesnenin değiştirici yığını yok.
 	Threshold	Eşik
 	Through the solid	Katının içinden
 	Tiers	Katlar
@@ -1652,6 +1901,7 @@
 	Trim	Buda
 	Trim object	Nesneyi buda
 	Trim selection	Seçimi buda
+	Trimmed {0} cells; the skin painted {1} and added {2}.	{0} hücre budandı; deri {1} hücre boyadı ve {2} ekledi.
 	Trunk	Gövde
 	Trunk thickness	Gövde kalınlığı
 	Tube	Tüp
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	{0} voksel
 	Voxels: {0} · objects: {1}	{0} voksel · {1} nesne
 	Wait for the sheet to finish	Sayfanın bitmesini bekleyin
+	Wait for the sheet to finish.	Sayfanın bitmesini bekleyin.
 	Waiting for permission to follow your hands.	Ellerinizi izleme izni bekleniyor.
 	Walk cycle	Yürüme döngüsü
 	Wall	Duvar
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Çiftler olmadan: daha koyu ve daha açık ton, yuvanın renginin çarpanları olarak.
 	World	Dünya
 	World cells	Dünya hücreleri
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Dünya konumları, işaretçiler ve dışa aktarımlar, bir içe aktarmanın merkezlemesi veya onu koruyan bir kayıt nedeniyle dosyadaki düğüm konumlarından ({0}, {1}, {2}) kadar kaydırılmış. Dosyanın kendi çerçevesinde yazılmış bir glb veya manifest hizalanmaz; ona dönmek için kaydırmayı her nesnenin konumundan çıkarın.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Bir darbenin her hücresini bir düzlemin karşısına yeniden yazar, böylece tek darbe iki tarafı da düzenler (set_voxels ve dolgularda MCP mirror). Konum vermedikçe düzlem etkin nesnenin merkezidir.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Önizlemeyi kaydet'in ve her önizleme sayfası karosunun köşesine iki üçgen sayısı yazar: önizlemenin çizdiği birleştirilmemiş mesh ve Dosya > Dışa aktar'ın Dışa aktar panelinin seçenekleriyle (birleştirme, renk atlası) yazdığı. Durum satırı da ikisini verir (MCP preview countsLabel ve export)
 	Written with Vertex colors only	Yalnızca Köşe renkleri ile yazılır
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Z bantları
+	Z bands: give whole numbers, such as 0 3 8 12	Z bantları: tam sayılar girin, örneğin 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Yatay kesimler için Katman yerine artan sırada Z düzlemleri, örneğin 0 3 8 12. Her güverteye ve yürüme seviyesine bir tane koyun.
 	Z up	Z yukarı
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` ve `{1}` birbirini üst öğe olarak gösteriyor; bu bağlantı dışarıda bırakıldı.
+	`{0}` is not a palette index 1..255	`{0}` 1..255 aralığında bir palet dizini değil
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}`, şablonu `{1}` ile artık eşleşmiyor (Froxel dışında düzenlenmiş); bağımsız nesne olarak tutuldu.
+	a pattern needs its palette slots, such as 2 3 4	bir desen palet yuvalarını gerektirir, örneğin 2 3 4
 	active slot	etkin yuva
 	all slots	tüm yuvalar
 	amount	miktar
@@ -1777,6 +2034,7 @@
 	box	kutu
 	box {0}..{1} {2}..{3} {4}..{5}	kutu {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
+	bytes {0} of {1}	bayt {0} / {1}
 	central	merkezi
 	centre	merkez
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	anahtar
 	keys	anahtarlar
 	leaf slots	yaprak yuvaları
+	left Render mode	Render kipinden çıkıldı
+	link	bağlantı
 	make shades	tonlar oluştur
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	değiştirici yığını
 	never built	hiç derlenmedi
 	no noise	gürültü yok
 	no reference	referans yok
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	kapalı
 	origin	orijin
+	over budget: {0}	bütçe aşıldı: {0}
 	padding	kenar boşluğu
 	passes	geçişler
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	tohum
 	seed 	tohum 
 	size	boyut
+	skin	deri
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	yuva başına yuva daha_koyu [daha_açık], noktalı virgülle ayrılmış; çifti olmayan yuvalar kalır. Boş ise her yuvanın kendi renginin tonlarını boş palet yuvalarında oluşturur.
 	square	kare
+	strands	teller
 	taper	daralan
 	texture	doku
+	texture {0} of {1}	doku {0} / {1}
+	the manifest	manifest
+	the object	nesne
 	the output is missing	çıktı yok
 	the output was changed by hand	çıktı elle değiştirildi
+	the picture changed before it finished	görüntü tamamlanmadan değişti
 	the recipe changed	tarif değişti
 	the source changed	kaynak değişti
 	the source is missing	kaynak yok
+	the view changed	görünüm değişti
 	to	hedef
+	triangles {0} of {1}	üçgenler {0} / {1}
 	u v pairs separated by semicolons.	noktalı virgülle ayrılmış u v çiftleri.
 	use Layer	Katman'ı kullan
 	vertex	köşe
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	tüm dikdörtgen
+	within budget	bütçe içinde
 	x takes the values 0, 1/steps .. 1	x 0, 1/steps .. 1 değerlerini alır
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	Yüzeye yakın x y z, etkin nesnenin yerel hücrelerinde (veya Dünya ile dünya hücrelerinde): çıkartma en yakın yüzey hücresine ortalanır.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: resmin yukarı yönü, noktada yüzeye serilir. 0 0 1 bir yüzü dik tutar.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, satır başına bir kutu
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 kopya daha bir sonraki açılışı bekliyor.
+	{0} Apply to change the model, or Cancel.	{0} Modeli değiştirmek için Uygula, ya da İptal.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Tamam; Geri al bunu geri çevirir. Bulguları güncellemek için yeniden denetleyin.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Onları çevreleyen {1} voksel seçildi; bir yüzdeki delik bir cep açar.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} {2} öğesinin en büyük parçasının dışındaki {1} voksel seçildi. {3}
+	{0} added, {1} replaced, {2} kept	{0} eklendi, {1} değiştirildi, {2} korundu
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Yonga: {0}, çukur: {1}; açığa çıkan yüz: {2}, yeniden renklendirilen hücre: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} denetlenemedi: {1}
+	{0} does not edit voxels in this preview yet.	{0} bu önizlemede henüz voksel düzenlemiyor.
 	{0} enclosed pockets of {1} empty cells.	{1} boş hücrelik {0} kapalı cep.
 	{0} is empty.	{0} boş.
 	{0} is hidden and was not checked.	{0} gizli, denetlenmedi.
+	{0} more warnings.	Diğer uyarılar: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	`{1}` adlı nesne sayısı: {0}; dosya, şu kaydın hangisine ait olduğunu belirtmiyor: {2}. Kayıt dışarıda bırakıldı ve vokseller korundu. Nesnelerden birini yeniden adlandırın ve kaydı yeniden ayarlayın.
+	{0} objects selected.	{0} nesne seçildi.
+	{0} parts ({1}).	{0} parça ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Girinti: {0}; kesilen hücre: {1}, tonlanan: {2}, eklenen kaburga hücresi: {3}; yeni ton: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} sürüm {1}, bu Froxel'in okuduğundan ({2}) daha yeni; dışarıda bırakıldı ve kaydederken kaybolacak. Korumak için Froxel'i güncelleyin.
+	{0} voxels selected.	{0} voksel seçildi.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} kare · {3} px/voksel · pivot {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} hücre eklendi, {2} kaldırıldı; tek hücrelik basamaklar {3} → {4}, en uzun düz bölüm {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} {1} kopya daha bir sonraki açılışı bekliyor.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · kare {1} · {2} sn · yaw {3}°
 	{0} · triangles: {1}	{0} · {1} üçgen
 	{0} · {1} d ago	{0} · {1} gün önce
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} hücre)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, {1}{2} üzerinde. Yerel mesh birimleri: (x, y, z) hücresi x..x+1 aralığını kaplar.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` bir sayı değil
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` 1..255 aralığında bir yuva değil
+	{0}: `{1}` is not a whole number	{0}: `{1}` bir tam sayı değil
+	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` en az {2}, en çok {3} sayı gerektirir
+	{0}: a cell is x y z, not `{1}`	{0}: bir hücre x y z biçimindedir, `{1}` değil
+	{0}: choose an image or a depth map.	{0}: bir görsel veya derinlik haritası seçin.
 	{0}: fills {1} cells.	{0}: {1} hücreyi doldurur.
+	{0}: give {1} whole numbers	{0}: {1} tam sayı girin
 	{0}: removes {1} voxels, fills {2}.	{0}: {1} vokseli kaldırır, {2} hücreyi doldurur.
 	{0}: removes {1} voxels.	{0}: {1} vokseli kaldırır.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ayrık parça ({2} ayrı ayrıntı, {3} başıboş grup), en büyüğün dışındaki voksel: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {2} ekseninde {1} vokselin aynası yok, {3} ayna çiftinin rengi farklı.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-sürükleme onu taşır. Yapıştırma imlecin altındaki yüze yapılır.

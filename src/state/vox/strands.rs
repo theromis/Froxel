@@ -202,7 +202,7 @@ pub(super) fn install(
             Owner::At(index) => Some(index),
             Owner::Missing => None,
             Owner::Ambiguous(count) => {
-                warnings.push(ambiguous_warning("strands", &entry.name, count));
+                warnings.push(ambiguous_warning(tr_mark!("strands"), &entry.name, count));
                 continue;
             }
         };

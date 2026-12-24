@@ -353,7 +353,7 @@ impl SpriteStudio {
             });
             if !self.message.is_empty() {
                 ui.label(
-                    RichText::new(&self.message)
+                    RichText::new(crate::i18n::tr_status(&self.message))
                         .small()
                         .color(Color32::from_rgb(255, 190, 120)),
                 );
@@ -699,10 +699,10 @@ impl SpriteStudio {
     /// the path's extension.
     pub(crate) fn export_animation_to(&self, path: &std::path::Path) -> Result<String, String> {
         if self.busy() {
-            return Err("Wait for the sheet to finish.".into());
+            return Err(tr_mark!("Wait for the sheet to finish.").into());
         }
-        let built = self.built.as_ref().ok_or("No sheet yet.")?;
-        let source = self.shown_source().ok_or("No sheet yet.")?;
+        let built = self.built.as_ref().ok_or(tr_mark!("No sheet yet."))?;
+        let source = self.shown_source().ok_or(tr_mark!("No sheet yet."))?;
         let direction = self.direction.min(built.sheet.directions - 1);
         let animation = crate::sprite_anim::cut(&built.sheet, &source, direction, 1)?;
         let backdrop = match self.settings.background {
@@ -710,9 +710,10 @@ impl SpriteStudio {
             _ => [22, 24, 28],
         };
         crate::sprite_anim::write(&animation, path, backdrop)?;
-        Ok(format!(
-            "Exported {} frames of {source} to {}.",
+        Ok(tr_fmt!(
+            "Exported {0} frames of {1} to {2}.",
             animation.frames.len(),
+            source,
             path.display()
         ))
     }
@@ -720,19 +721,19 @@ impl SpriteStudio {
     /// Write the shown sheet. Refused while a newer one builds.
     pub(crate) fn export_to(&self, path: &std::path::Path) -> Result<String, String> {
         if self.busy() {
-            return Err("Wait for the sheet to finish.".into());
+            return Err(tr_mark!("Wait for the sheet to finish.").into());
         }
-        let built = self.built.as_ref().ok_or("No sheet yet.")?;
-        let extra = built
-            .sheet
-            .write(path, self.metadata)?
-            .map(|p| format!(" and {}", p.display()))
-            .unwrap_or_default();
-        Ok(format!(
-            "Exported {} frames to {}{extra}.",
-            built.sheet.frames.len(),
-            path.display()
-        ))
+        let built = self.built.as_ref().ok_or(tr_mark!("No sheet yet."))?;
+        let frames = built.sheet.frames.len();
+        Ok(match built.sheet.write(path, self.metadata)? {
+            Some(metadata) => tr_fmt!(
+                "Exported {0} frames to {1} and {2}.",
+                frames,
+                path.display(),
+                metadata.display()
+            ),
+            None => tr_fmt!("Exported {0} frames to {1}.", frames, path.display()),
+        })
     }
 }
 

@@ -7,6 +7,7 @@ use serde_json::{json, Value};
 
 use super::geom::cell_bounds;
 use super::{parse_slots, Session};
+use crate::i18n::Name;
 use crate::tools::JointPattern;
 
 /// The Joints panel.
@@ -58,7 +59,7 @@ impl JointsPanel {
             "spacing": [self.spacing[0], self.spacing[1].max(self.spacing[0])],
             "width": self.width,
             "depth": self.depth,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "density": self.density,
             "seed": self.seed.max(0),
         });
@@ -176,10 +177,10 @@ impl WeatherPanel {
             "chipSize": self.chip_size,
             "pits": self.pits,
             "pitDepth": self.pit_depth,
-            "noise": slots("Noise", &self.noise)?,
+            "noise": slots(tr_mark!("Noise"), &self.noise)?,
             "noiseDensity": self.noise_density,
             "noiseScale": self.noise_scale,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "seed": self.seed.max(0),
         });
         if self.broken > 0 {
@@ -233,7 +234,8 @@ impl Default for BarkPanel {
 
 impl BarkPanel {
     fn args(&self, active: u8) -> Result<Value, String> {
-        let mut palettes = parse_slots(&self.palettes).map_err(|err| format!("Palettes: {err}"))?;
+        let mut palettes =
+            parse_slots(&self.palettes).map_err(|err| tr_fmt!("Palettes: {0}", err))?;
         if palettes.is_empty() {
             palettes.push(active.max(1));
         }
@@ -243,7 +245,7 @@ impl BarkPanel {
             "length": [self.length[0], self.length[1].max(self.length[0])],
             "depth": [self.depth[0], self.depth[1].max(self.depth[0])],
             "cracks": self.cracks,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "seed": self.seed.max(0),
         });
         match self.along {
@@ -251,7 +253,7 @@ impl BarkPanel {
             1 => args["axis"] = json!("y"),
             2 => args["axis"] = json!("z"),
             _ => {
-                args["points"] = json!(rows(&self.points, "Points", 3..=5)?);
+                args["points"] = json!(rows(&self.points, tr_mark!("Points"), 3..=5)?);
                 args["curve"] = json!(if self.smooth { "smooth" } else { "polyline" });
             }
         }
@@ -313,13 +315,13 @@ impl PlanksPanel {
     fn args(&self) -> Result<Value, String> {
         let mut args = json!({
             "axis": if self.axis == 0 { "x" } else { "y" },
-            "palettes": slots("Palettes", &self.palettes)?,
+            "palettes": slots(tr_mark!("Palettes"), &self.palettes)?,
             "width": [self.width[0], self.width[1].max(self.width[0])],
             "length": [self.length[0], self.length[1].max(self.length[0])],
             "gap": [self.gap[0], self.gap[1].max(self.gap[0])],
             "thickness": self.thickness,
             "ragged": self.ragged,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "seed": self.seed.max(0),
         });
         if self.dirt > 0 {
@@ -373,9 +375,9 @@ impl CavityPanel {
             "light": self.light,
             "darken": self.darken,
             "brighten": self.brighten,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
         });
-        let pairs = rows(&self.pairs, "Pairs", 2..=3)?;
+        let pairs = rows(&self.pairs, tr_mark!("Pairs"), 2..=3)?;
         if !pairs.is_empty() {
             args["pairs"] = json!(pairs
                 .iter()
@@ -484,7 +486,7 @@ impl RadialPanel {
             "light": tone(self.light_on, self.light),
             "ribWidth": self.rib_width,
             "ribHeight": self.rib_height,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "jitter": self.jitter,
             "seed": self.seed,
         });
@@ -620,7 +622,8 @@ impl GrowthPanel {
     }
 
     fn args(&self, active: u8) -> Result<Value, String> {
-        let mut palettes = parse_slots(&self.palettes).map_err(|err| format!("Palettes: {err}"))?;
+        let mut palettes =
+            parse_slots(&self.palettes).map_err(|err| tr_fmt!("Palettes: {0}", err))?;
         if palettes.is_empty() {
             palettes.push(active.max(1));
         }
@@ -635,7 +638,7 @@ impl GrowthPanel {
             "amount": self.amount,
             "noise": self.noise,
             "faces": faces,
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
             "seed": self.seed.max(0),
         });
         if let Some(facing) = FACINGS[self.facing.min(FACINGS.len() - 1)].1 {
@@ -667,7 +670,7 @@ impl GrowthPanel {
             }
             Plant::Vines => {
                 args["length"] = length;
-                args["blooms"] = slots("Blooms", &self.blooms)?;
+                args["blooms"] = slots(tr_mark!("Blooms"), &self.blooms)?;
                 args["bloomChance"] = json!(self.bloom_chance);
             }
         }
@@ -736,14 +739,16 @@ pub(super) fn rows(
                 .filter(|part| !part.is_empty())
                 .map(|part| {
                     part.parse::<f64>()
-                        .map_err(|_| format!("{what}: `{part}` is not a number"))
+                        .map_err(|_| tr_fmt!("{0}: `{1}` is not a number", Name(what), part))
                 })
                 .collect::<Result<Vec<_>, _>>()?;
             if sizes.contains(&numbers.len()) {
                 Ok(numbers)
             } else {
-                Err(format!(
-                    "{what}: `{row}` needs {} to {} numbers",
+                Err(tr_fmt!(
+                    "{0}: `{1}` needs {2} to {3} numbers",
+                    Name(what),
+                    row,
                     sizes.start(),
                     sizes.end()
                 ))
@@ -754,14 +759,15 @@ pub(super) fn rows(
 
 impl SweepPanel {
     fn args(&self, active: u8) -> Result<Value, String> {
-        let mut palettes = parse_slots(&self.palettes).map_err(|err| format!("Palettes: {err}"))?;
+        let mut palettes =
+            parse_slots(&self.palettes).map_err(|err| tr_fmt!("Palettes: {0}", err))?;
         if palettes.is_empty() {
             palettes.push(active.max(1));
         }
         let pattern = ["bands", "rings", "random"][self.pattern.min(2)];
         let mode = ["replace", "empty", "paint"][self.mode.min(2)];
         let mut args = json!({
-            "points": rows(&self.points, "Points", 3..=5)?,
+            "points": rows(&self.points, tr_mark!("Points"), 3..=5)?,
             "curve": if self.smooth { "smooth" } else { "polyline" },
             "palettes": palettes,
             "pattern": pattern,
@@ -777,7 +783,7 @@ impl SweepPanel {
             args["palette"] = json!(0);
         }
         if self.polygon {
-            args["profile"] = json!(rows(&self.profile, "Profile", 2..=2)?);
+            args["profile"] = json!(rows(&self.profile, tr_mark!("Profile"), 2..=2)?);
         } else {
             args["width"] = json!(self.width);
             args["height"] = json!(self.height);
@@ -821,19 +827,19 @@ impl Default for TrimPanel {
 
 impl TrimPanel {
     fn args(&self, active: u8) -> Result<Value, String> {
-        let inset = rows(&self.inset, "Inset", 1..=2)?;
+        let inset = rows(&self.inset, tr_mark!("Inset"), 1..=2)?;
         let inset = match inset.as_slice() {
             [one] if one.len() == 1 => json!(one[0]),
             _ if inset.iter().any(|row| row.len() != 2) => {
-                return Err("Inset: one number, or z inset pairs".into())
+                return Err(tr_mark!("Inset: one number, or z inset pairs").into())
             }
             _ => json!(inset),
         };
         let mut args = json!({
-            "outline": rows(&self.outline, "Outline", 2..=2)?,
+            "outline": rows(&self.outline, tr_mark!("Outline"), 2..=2)?,
             "inset": inset,
             "curve": if self.smooth { "smooth" } else { "polyline" },
-            "only": slots("Only", &self.only)?,
+            "only": slots(tr_mark!("Only"), &self.only)?,
         });
         if self.skin {
             let slot = if self.slot > 0 {
@@ -890,9 +896,9 @@ impl Default for MarkersPanel {
 impl MarkersPanel {
     /// The panel's fields as MCP `collision_from_voxels` arguments.
     fn collision_args(&self, object: usize) -> Result<Value, String> {
-        let only = parse_slots(&self.collision_only).map_err(|err| format!("Only: {err}"))?;
+        let only = parse_slots(&self.collision_only).map_err(|err| tr_fmt!("Only: {0}", err))?;
         let exclude =
-            parse_slots(&self.collision_exclude).map_err(|err| format!("Leave out: {err}"))?;
+            parse_slots(&self.collision_exclude).map_err(|err| tr_fmt!("Leave out: {0}", err))?;
         let mut args = json!({
             "object": object,
             "minFeature": self.collision_min_feature,
@@ -910,7 +916,7 @@ impl MarkersPanel {
             .filter(|part| !part.is_empty())
             .map(|part| part.parse::<i32>())
             .collect::<Result<Vec<_>, _>>()
-            .map_err(|_| "Z bands: give whole numbers, such as 0 3 8 12".to_string())?;
+            .map_err(|_| tr_mark!("Z bands: give whole numbers, such as 0 3 8 12").to_owned())?;
         if bands.is_empty() {
             args["layer"] = json!(self.collision_layer);
         } else {
@@ -956,10 +962,10 @@ pub struct StonePanels {
 impl StonePanels {
     /// The Protect boxes as MCP `exclude`.
     pub(crate) fn exclude_arg(&self) -> Result<Value, String> {
-        let boxes = rows(&self.exclude, "Protect", 6..=6)?;
+        let boxes = rows(&self.exclude, tr_mark!("Protect"), 6..=6)?;
         if boxes.len() > crate::tools::MAX_EXCLUDE {
-            return Err(format!(
-                "Protect: at most {} boxes",
+            return Err(tr_fmt!(
+                "Protect: at most {0} boxes",
                 crate::tools::MAX_EXCLUDE
             ));
         }
@@ -973,7 +979,7 @@ impl StonePanels {
 fn slots(what: &str, text: &str) -> Result<Value, String> {
     parse_slots(text)
         .map(|list| json!(list))
-        .map_err(|err| format!("{what}: {err}"))
+        .map_err(|err| tr_fmt!("{0}: {1}", Name(what), err))
 }
 
 impl Session {
@@ -981,9 +987,10 @@ impl Session {
     pub fn joints_from_panel(&mut self) {
         let args = self.stone.joints.args();
         self.stone_from_panel("voxel.joints", args, |reply| {
-            format!(
-                "Cut {} joint cells, {} with dirt.",
-                reply["removed"], reply["dirtied"]
+            tr_fmt!(
+                "Cut {0} joint cells, {1} with dirt.",
+                reply["removed"],
+                reply["dirtied"]
             )
         });
     }
@@ -995,9 +1002,12 @@ impl Session {
         let pad = panel.out[1].max(panel.top[1]).max(1);
         let args = panel.args(self.active_slot);
         self.stone_from_panel_padded("voxel.column_relief", args, pad, |reply| {
-            format!(
-                "Raised {} columns at crown {}: {} cells added, {} cut.",
-                reply["columns"], reply["crown"], reply["added"], reply["removed"]
+            tr_fmt!(
+                "Raised {0} columns at crown {1}: {2} cells added, {3} cut.",
+                reply["columns"],
+                reply["crown"],
+                reply["added"],
+                reply["removed"]
             )
         });
     }
@@ -1006,9 +1016,12 @@ impl Session {
     pub fn weather_from_panel(&mut self) {
         let args = self.stone.weather.args();
         self.stone_from_panel("voxel.weather", args, |reply| {
-            format!(
-                "{} chips and {} pits; {} faces broken, {} cells recoloured.",
-                reply["chips"], reply["pits"], reply["broken"], reply["recoloured"]
+            tr_fmt!(
+                "{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.",
+                reply["chips"],
+                reply["pits"],
+                reply["broken"],
+                reply["recoloured"]
             )
         });
     }
@@ -1017,9 +1030,12 @@ impl Session {
     pub fn bark_from_panel(&mut self) {
         let args = self.stone.bark.args(self.active_slot);
         self.stone_from_panel("voxel.bark", args, |reply| {
-            let text = format!(
-                "Bark: {} plates, {} cells cut, {} with dirt, {} cracks",
-                reply["plates"], reply["removed"], reply["dirtied"], reply["cracks"]
+            let text = tr_fmt!(
+                "Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks",
+                reply["plates"],
+                reply["removed"],
+                reply["dirtied"],
+                reply["cracks"]
             );
             match reply.get("warning").and_then(Value::as_str) {
                 Some(warning) => format!("{text}. {warning}."),
@@ -1052,7 +1068,7 @@ impl Session {
             cell_bounds(self.picked.iter().copied())
         };
         let Some((min, max)) = region else {
-            self.status = "Select a region or add voxels first.".into();
+            self.status = tr_mark!("Select a region or add voxels first.").into();
             return;
         };
         for (key, value) in ["x0", "y0", "x1", "y1"]
@@ -1064,9 +1080,13 @@ impl Session {
         let panel = &self.stone.planks;
         args["z"] = json!(if panel.height_on { panel.height } else { max.2 });
         self.status = match crate::remote::apply(self, "voxel.planks", &args) {
-            Ok(reply) => format!(
-                "Planks: {} boards in {} rows, {} end joints, {} cells cut, {} with dirt.",
-                reply["boards"], reply["rows"], reply["joints"], reply["removed"], reply["dirtied"]
+            Ok(reply) => tr_fmt!(
+                "Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.",
+                reply["boards"],
+                reply["rows"],
+                reply["joints"],
+                reply["removed"],
+                reply["dirtied"]
             ),
             Err(err) => err,
         };
@@ -1085,9 +1105,11 @@ impl Session {
         let args = self.stone.cavity.args();
         self.stone_from_panel("voxel.cavity_tint", args, |reply| {
             let made = reply["shades"].as_array().map_or(0, Vec::len);
-            format!(
-                "Darkened {} cells, lightened {}; {made} new shades.",
-                reply["darkened"], reply["lightened"]
+            tr_fmt!(
+                "Darkened {0} cells, lightened {1}; {2} new shades.",
+                reply["darkened"],
+                reply["lightened"],
+                made
             )
         });
     }
@@ -1098,9 +1120,13 @@ impl Session {
         let args = self.stone.radial.args();
         self.stone_from_panel_padded("voxel.radial_relief", args, pad, |reply| {
             let made = reply["shades"].as_array().map_or(0, Vec::len);
-            let text = format!(
-                "{} recesses: {} cells cut, {} toned, {} rib cells added; {made} new shades",
-                reply["recesses"], reply["removed"], reply["painted"], reply["added"]
+            let text = tr_fmt!(
+                "{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades",
+                reply["recesses"],
+                reply["removed"],
+                reply["painted"],
+                reply["added"],
+                made
             );
             match reply.get("warning").and_then(Value::as_str) {
                 Some(warning) => format!("{text}. {warning}."),
@@ -1115,22 +1141,36 @@ impl Session {
         let method = panel.method();
         let args = panel.args(self.active_slot);
         self.stone_from_panel(method, args, |reply| {
-            let mut text = format!(
-                "Grew {} cells, painted {}",
-                reply["added"], reply["painted"]
-            );
-            if let Some(curtains) = reply.get("curtains") {
-                text += &format!(", {curtains} curtains");
-            }
-            if let Some(cushions) = reply.get("cushions") {
-                text += &format!(", {cushions} cushions, {} drapes", reply["drapes"]);
-            }
-            if let Some(strands) = reply.get("strands") {
-                text += &format!(", {strands} strands, {} blooms", reply["blooms"]);
-            }
+            let (added, painted) = (&reply["added"], &reply["painted"]);
+            let text = if let Some(curtains) = reply.get("curtains") {
+                tr_fmt!(
+                    "Grew {0} cells, painted {1}; curtains: {2}.",
+                    added,
+                    painted,
+                    curtains
+                )
+            } else if let Some(cushions) = reply.get("cushions") {
+                tr_fmt!(
+                    "Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.",
+                    added,
+                    painted,
+                    cushions,
+                    reply["drapes"]
+                )
+            } else if let Some(strands) = reply.get("strands") {
+                tr_fmt!(
+                    "Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.",
+                    added,
+                    painted,
+                    strands,
+                    reply["blooms"]
+                )
+            } else {
+                tr_fmt!("Grew {0} cells, painted {1}.", added, painted)
+            };
             match reply.get("warning").and_then(Value::as_str) {
-                Some(warning) => format!("{text}. {warning}."),
-                None => text + ".",
+                Some(warning) => format!("{text} {warning}."),
+                None => text,
             }
         });
     }
@@ -1146,13 +1186,16 @@ impl Session {
         };
         self.status = match crate::remote::apply(self, "voxel.sweep", &args) {
             Ok(reply) => match reply.get("removed") {
-                Some(removed) => format!(
-                    "Erased {removed} of the {} cells along {} cells of path.",
-                    reply["cells"], reply["length"]
+                Some(removed) => tr_fmt!(
+                    "Erased {0} of the {1} cells along {2} cells of path.",
+                    removed,
+                    reply["cells"],
+                    reply["length"]
                 ),
-                None => format!(
-                    "Swept {} cells along {} cells of path.",
-                    reply["cells"], reply["length"]
+                None => tr_fmt!(
+                    "Swept {0} cells along {1} cells of path.",
+                    reply["cells"],
+                    reply["length"]
                 ),
             },
             Err(err) => err,
@@ -1180,9 +1223,11 @@ impl Session {
         }
         self.status = match crate::remote::apply(self, "voxel.trim_outline", &args) {
             Ok(reply) => {
-                let text = format!(
-                    "Trimmed {} cells; the skin painted {} and added {}.",
-                    reply["removed"], reply["painted"], reply["added"]
+                let text = tr_fmt!(
+                    "Trimmed {0} cells; the skin painted {1} and added {2}.",
+                    reply["removed"],
+                    reply["painted"],
+                    reply["added"]
                 );
                 match reply.get("warning").and_then(Value::as_str) {
                     Some(warning) => format!("{text} {warning}."),
@@ -1197,7 +1242,7 @@ impl Session {
     /// Add the selection's centre as the next Trim outline point.
     pub fn trim_point_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to add their centre as a point.".into();
+            self.status = tr_mark!("Select cells to add their centre as a point.").into();
             return;
         };
         let mid = |a: i32, b: i32| f64::from(a + b) / 2.0;
@@ -1212,7 +1257,7 @@ impl Session {
     /// Add the selection's box to the Protect boxes.
     pub fn protect_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select the cells to keep clear, such as a ledge top.".into();
+            self.status = tr_mark!("Select the cells to keep clear, such as a ledge top.").into();
             return;
         };
         let line = format!(
@@ -1229,7 +1274,7 @@ impl Session {
     /// Add the selection's centre as the next Sweep point.
     pub fn sweep_point_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to add their centre as a point.".into();
+            self.status = tr_mark!("Select cells to add their centre as a point.").into();
             return;
         };
         let mid = |a: i32, b: i32| f64::from(a + b) / 2.0;
@@ -1251,7 +1296,7 @@ impl Session {
     /// or a connector at its centre.
     pub fn marker_from_panel(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to place the marker.".into();
+            self.status = tr_mark!("Select cells to place the marker.").into();
             return;
         };
         let panel = &self.stone.markers;
@@ -1282,7 +1327,7 @@ impl Session {
             }
         }
         self.status = match crate::remote::apply(self, "marker.set", &args) {
-            Ok(reply) => format!("Marker {} set.", reply["marker"]["name"]),
+            Ok(reply) => tr_fmt!("Marker {0} set.", reply["marker"]["name"]),
             Err(err) => err,
         };
     }
@@ -1294,9 +1339,11 @@ impl Session {
         self.status =
             match args.and_then(|args| crate::remote::apply(self, "marker.collision", &args)) {
                 Ok(reply) => {
-                    let mut status = format!(
-                        "Collision: {} boxes, {}% of the solid covered, {} empty cells filled.",
-                        reply["boxes"], reply["coveredPercent"], reply["emptyFilledCells"]
+                    let mut status = tr_fmt!(
+                        "Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.",
+                        reply["boxes"],
+                        reply["coveredPercent"],
+                        reply["emptyFilledCells"]
                     );
                     if let Some(warning) = reply["warning"].as_str() {
                         status = format!("{status} {warning}");
@@ -1355,7 +1402,7 @@ impl Session {
             cell_bounds(self.picked.iter().copied())
         };
         let Some((min, max)) = region else {
-            self.status = "Select a region or add voxels first.".into();
+            self.status = tr_mark!("Select a region or add voxels first.").into();
             return;
         };
         for (key, value) in ["x0", "y0", "z0", "x1", "y1", "z1"]

@@ -50,10 +50,10 @@ impl Session {
     /// Local cells move; the translation of that center stays put.
     pub fn rotate_object(&mut self, axis: Axis, clockwise: bool) {
         let name = axis_name(axis);
-        let verb = if clockwise {
-            "clockwise"
+        let status = if clockwise {
+            tr_fmt!("Rotated the object 90° clockwise about {0}.", name)
         } else {
-            "counterclockwise"
+            tr_fmt!("Rotated the object 90° counterclockwise about {0}.", name)
         };
         self.transform_object(
             |c, pivot| {
@@ -62,7 +62,7 @@ impl Session {
                 (q.0 + pivot.0, q.1 + pivot.1, q.2 + pivot.2)
             },
             axis_matrix(axis, clockwise),
-            &format!("Rotated the object 90° {verb} about {name}."),
+            &status,
         );
     }
 
@@ -76,7 +76,7 @@ impl Session {
                 Axis::Z => (c.0, c.1, pivot.2 * 2 - c.2),
             },
             mirror_matrix(axis),
-            &format!("Flipped the object across {name}."),
+            &tr_fmt!("Flipped the object across {0}.", name),
         );
     }
 
@@ -230,7 +230,7 @@ impl Session {
         }
         let n = cells.len();
         self.clipboard = Some(VoxelClipboard { origin, cells });
-        self.status = format!("Copied {n} voxels.");
+        self.status = tr_fmt!("Copied {0} voxels.", n);
     }
 
     pub fn cut_picked(&mut self) {
@@ -245,7 +245,7 @@ impl Session {
             .unwrap_or(0);
         self.delete_picked();
         if n > 0 {
-            self.status = format!("Cut {n} voxels.");
+            self.status = tr_fmt!("Cut {0} voxels.", n);
         }
     }
 

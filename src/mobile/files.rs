@@ -108,14 +108,14 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
                 ui.label(tr!("Save a new model"));
                 ui.text_edit_singleline(name);
                 if !error.is_empty() {
-                    ui.label(error.as_str());
+                    ui.label(crate::i18n::tr_status(error));
                 }
                 accept = ui
                     .add_enabled(stem(name).is_some(), touch(tr!("Save"), false))
                     .clicked();
             }
             FilePrompt::Error(message) => {
-                ui.label(message.as_str());
+                ui.label(crate::i18n::tr_status(message));
             }
         }
         cancel = ui.add(touch(tr!("Cancel"), false)).clicked();

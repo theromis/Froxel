@@ -526,7 +526,7 @@ impl eframe::App for Shell {
     /// copy now, since the system may stop the app without another frame.
     fn suspended(&mut self) {
         if let Err(e) = self.recovery.flush(&mut self.session) {
-            self.session.status = format!("Recovery copy failed: {e}");
+            self.session.status = tr_fmt!("Recovery copy failed: {0}", e);
             eprintln!("{}", self.session.status);
         }
     }
@@ -654,10 +654,10 @@ impl Shell {
                 {
                     self.session.sprites_open = true;
                 }
-                // The idle hint is translated; operation messages stay
-                // English, as MCP reads them.
+                // The session keeps the message in English, as MCP reads
+                // it; it is translated here.
                 ui.label(
-                    RichText::new(i18n::tr(&self.session.status))
+                    RichText::new(i18n::tr_status(&self.session.status))
                         .small()
                         .color(Color32::from_rgb(196, 206, 220)),
                 );

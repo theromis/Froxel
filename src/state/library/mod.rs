@@ -618,7 +618,7 @@ impl Session {
         self.name_hint = Some(format!("{} copy", name.replace(['/', '\\', ':'], "_")));
         self.mark_unsaved();
         self.frame_camera();
-        self.status = format!("Opened a copy of {name}. {}", self.load_warnings.join(" "));
+        self.status = tr_fmt!("Opened a copy of {0}. {1}", name, self.shown_warnings());
         Ok(())
     }
 
@@ -640,7 +640,7 @@ impl Session {
             .filter(|o| !o.hidden && !o.cells.is_empty())
             .collect::<Vec<_>>();
         if visible.is_empty() {
-            return Err("No visible voxel cells to insert.".into());
+            return Err(tr_mark!("No visible voxel cells to insert.").into());
         }
         // The world box of the visible cells, to place them by.
         let mut low = [i64::MAX; 3];
@@ -691,7 +691,9 @@ impl Session {
             let dest = (1..256)
                 .find(|&i| palette[i] == src.palette[slot] && materials[i] == src.materials[slot])
                 .or_else(|| (1..256).rev().find(|&i| !used[i]))
-                .ok_or("Not enough free palette slots. Open a copy instead.")?;
+                .ok_or(tr_mark!(
+                    "Not enough free palette slots. Open a copy instead."
+                ))?;
             used[dest] = true;
             palette[dest] = src.palette[slot];
             materials[dest] = src.materials[slot];
@@ -711,7 +713,9 @@ impl Session {
                     .zip(position)
                     .all(|(v, t)| (-1024..1024).contains(&(v as i64 + t as i64)))
                 {
-                    return Err("Insertion would exceed the editor's world bounds.".into());
+                    return Err(
+                        tr_mark!("Insertion would exceed the editor's world bounds.").into(),
+                    );
                 }
             }
             let cells: super::Cells = obj
@@ -754,8 +758,9 @@ impl Session {
             Ok(())
         })?;
         self.frame_camera();
-        self.status = format!(
-            "Inserted visible voxels from {name} as {} static objects.",
+        self.status = tr_fmt!(
+            "Inserted visible voxels from {0} as {1} static objects.",
+            name,
             visible.len()
         );
         Ok(first..self.objects.len())

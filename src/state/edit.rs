@@ -9,6 +9,7 @@ use serde_json::{json, Value};
 use super::geom::*;
 use super::vox::*;
 use super::*;
+use crate::i18n::Name;
 
 /// Where `split_object` puts the cells it takes.
 #[derive(Clone, Debug, PartialEq)]
@@ -75,7 +76,9 @@ impl Session {
     pub fn clear_from_panel(&mut self) {
         let args = json!({"index": self.selected});
         self.status = match crate::remote::apply(self, "object.clear", &args) {
-            Ok(reply) => format!("Cleared {} cells of {}.", reply["removed"], reply["name"]),
+            Ok(reply) => {
+                tr_fmt!("Cleared {0} cells of {1}.", reply["removed"], reply["name"])
+            }
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -274,8 +277,8 @@ impl SplitPanel {
                 continue;
             }
             if parts.len() != 6 {
-                return Err(format!(
-                    "Split: a box is 6 whole numbers, not `{}`",
+                return Err(tr_fmt!(
+                    "Split: a box is 6 whole numbers, not `{0}`",
                     line.trim()
                 ));
             }
@@ -283,7 +286,7 @@ impl SplitPanel {
                 .iter()
                 .map(|part| {
                     part.parse::<i32>()
-                        .map_err(|_| format!("Split: `{part}` is not a whole number"))
+                        .map_err(|_| tr_fmt!("Split: `{0}` is not a whole number", part))
                 })
                 .collect::<Result<Vec<_>, _>>()?;
             boxes.push(corners);
@@ -294,7 +297,7 @@ impl SplitPanel {
                 args["space"] = json!("world");
             }
         }
-        let slots = slot_field("Split", &self.slots)?;
+        let slots = slot_field(tr_mark!("Split"), &self.slots)?;
         if !slots.is_empty() {
             args["slots"] = json!(slots);
         }
@@ -314,7 +317,7 @@ pub(crate) fn slot_field(what: &str, text: &str) -> Result<Vec<u8>, String> {
             part.parse::<u8>()
                 .ok()
                 .filter(|slot| *slot > 0)
-                .ok_or_else(|| format!("{what}: `{part}` is not a slot 1..255"))
+                .ok_or_else(|| tr_fmt!("{0}: `{1}` is not a slot 1..255", Name(what), part))
         })
         .collect()
 }
@@ -339,16 +342,16 @@ impl RecolorPanel {
         {
             let (from, to) = part
                 .split_once('>')
-                .ok_or_else(|| format!("Recolor: `{part}` is not from>to, such as 3>5"))?;
+                .ok_or_else(|| tr_fmt!("Recolor: `{0}` is not from>to, such as 3>5", part))?;
             let slot = |text: &str| {
                 text.trim()
                     .parse::<u8>()
-                    .map_err(|_| format!("Recolor: `{text}` is not a slot 0..255"))
+                    .map_err(|_| tr_fmt!("Recolor: `{0}` is not a slot 0..255", text))
             };
             pairs.push([slot(from)?, slot(to)?]);
         }
         if pairs.is_empty() {
-            return Err("Recolor: give pairs from>to, such as 3>5".into());
+            return Err(tr_mark!("Recolor: give pairs from>to, such as 3>5").into());
         }
         let mut args = json!({"map": pairs});
         if let Some((min, max)) = region {
@@ -421,7 +424,7 @@ impl MirrorField {
         }
         let value: f64 = at
             .parse()
-            .map_err(|_| format!("Mirror: `{at}` is not a number"))?;
+            .map_err(|_| tr_fmt!("Mirror: `{0}` is not a number", at))?;
         crate::tools::Mirror::at(self.axis.min(2), value)?;
         Ok(Some(json!({ "axis": axis, "at": value })))
     }
@@ -495,19 +498,19 @@ impl StrokePanel {
                 continue;
             }
             if parts.len() != 3 {
-                return Err(format!("Stroke: a point is x y z, not `{}`", line.trim()));
+                return Err(tr_fmt!("Stroke: a point is x y z, not `{0}`", line.trim()));
             }
             let point = parts
                 .iter()
                 .map(|part| {
                     part.parse::<f64>()
-                        .map_err(|_| format!("Stroke: `{part}` is not a number"))
+                        .map_err(|_| tr_fmt!("Stroke: `{0}` is not a number", part))
                 })
                 .collect::<Result<Vec<_>, _>>()?;
             points.push(point);
         }
         if points.len() < 2 {
-            return Err("Stroke: give at least two points, one per line.".into());
+            return Err(tr_mark!("Stroke: give at least two points, one per line.").into());
         }
         let mut args = json!({
             "points": points,
@@ -517,7 +520,7 @@ impl StrokePanel {
             "depth": self.depth.max(1),
             "reach": self.reach,
         });
-        let only = slot_field("Stroke", &self.only)?;
+        let only = slot_field(tr_mark!("Stroke"), &self.only)?;
         if !only.is_empty() {
             args["only"] = json!(only);
         }
@@ -597,10 +600,10 @@ impl PlatesPanel {
             .filter(|part| !part.is_empty())
             .map(|part| {
                 part.parse::<u32>()
-                    .map_err(|_| format!("Plates: ring `{part}` is not a plate count"))
+                    .map_err(|_| tr_fmt!("Plates: ring `{0}` is not a plate count", part))
             })
             .collect::<Result<_, _>>()?;
-        let mut ring = slot_field("Plates", &self.ring_slots)?;
+        let mut ring = slot_field(tr_mark!("Plates"), &self.ring_slots)?;
         if ring.is_empty() {
             ring.push(active.max(1));
         }
@@ -613,7 +616,7 @@ impl PlatesPanel {
             ("band", &self.band_slots),
             ("rim", &self.rim_slots),
         ] {
-            let slots = slot_field("Plates", text)?;
+            let slots = slot_field(tr_mark!("Plates"), text)?;
             if !slots.is_empty() {
                 palettes[key] = json!(slots);
             }
@@ -634,7 +637,7 @@ impl PlatesPanel {
             "symmetric": self.symmetric,
             "seed": self.seed.max(0),
         });
-        let only = slot_field("Plates", &self.only)?;
+        let only = slot_field(tr_mark!("Plates"), &self.only)?;
         if !only.is_empty() {
             args["only"] = json!(only);
         }
@@ -653,7 +656,7 @@ impl PlatesPanel {
 /// `, N on the mirrored side` when a reply has `mirrored`.
 pub(crate) fn mirrored_note(reply: &Value) -> String {
     match reply.get("mirrored").and_then(Value::as_u64) {
-        Some(count) => format!(", {count} more on the mirrored side"),
+        Some(count) => tr_fmt!(", {0} more on the mirrored side", count),
         None => String::new(),
     }
 }
@@ -697,13 +700,17 @@ fn point_field(what: &str, text: &str) -> Result<Option<Vec<f64>>, String> {
         return Ok(None);
     }
     if parts.len() != 3 {
-        return Err(format!("{what}: a cell is x y z, not `{}`", text.trim()));
+        return Err(tr_fmt!(
+            "{0}: a cell is x y z, not `{1}`",
+            Name(what),
+            text.trim()
+        ));
     }
     parts
         .iter()
         .map(|part| {
             part.parse::<f64>()
-                .map_err(|_| format!("{what}: `{part}` is not a number"))
+                .map_err(|_| tr_fmt!("{0}: `{1}` is not a number", Name(what), part))
         })
         .collect::<Result<Vec<_>, _>>()
         .map(Some)
@@ -720,10 +727,11 @@ impl ComponentsPanel {
             _ => {}
         }
         if matches!(op, "delete" | "move" | "split") {
-            let seed = point_field("Seed", &self.seed)?
-                .ok_or("Components: set a seed cell of the part first (Seed at selection).")?;
+            let seed = point_field(tr_mark!("Seed"), &self.seed)?.ok_or(tr_mark!(
+                "Components: set a seed cell of the part first (Seed at selection)."
+            ))?;
             args["seed"] = json!(seed);
-            if let Some(anchor) = point_field("Anchor", &self.anchor)? {
+            if let Some(anchor) = point_field(tr_mark!("Anchor"), &self.anchor)? {
                 args["anchor"] = json!(anchor);
             }
         }
@@ -838,15 +846,16 @@ impl ReducePanel {
                     })
                     .collect();
                 if list.is_empty() {
-                    return Err(
-                        "Reduce palette: list the slots or #rrggbb colours to snap to.".into(),
-                    );
+                    return Err(tr_mark!(
+                        "Reduce palette: list the slots or #rrggbb colours to snap to."
+                    )
+                    .into());
                 }
                 args["palette"] = json!(list);
             }
             _ => {}
         }
-        let protect = slot_field("Reduce palette", &self.protect)?;
+        let protect = slot_field(tr_mark!("Reduce palette"), &self.protect)?;
         if !protect.is_empty() {
             args["protect"] = json!(protect);
         }
@@ -906,7 +915,7 @@ impl PartsPanel {
             let mut words = head.split_whitespace();
             let name = words
                 .next()
-                .ok_or_else(|| format!("Split parts: line {} needs a name", n + 1))?;
+                .ok_or_else(|| tr_fmt!("Split parts: line {0} needs a name", n + 1))?;
             let rest: Vec<&str> = words.collect();
             let mut part = json!({"name": name});
             if let Some(bone) = rest.iter().find_map(|w| w.strip_prefix("bone=")) {
@@ -918,15 +927,12 @@ impl PartsPanel {
                     .iter()
                     .map(|w| {
                         w.trim_matches(',').parse::<f64>().map_err(|_| {
-                            format!("Split parts: line {}: `{w}` is not a number", n + 1)
+                            tr_fmt!("Split parts: line {0}: `{1}` is not a number", n + 1, w)
                         })
                     })
                     .collect::<Result<_, _>>()?;
                 if numbers.is_empty() || !numbers.len().is_multiple_of(3) {
-                    return Err(format!(
-                        "Split parts: line {} is name x y z [x y z ...], name bone=NAME, or name marker=NAME",
-                        n + 1
-                    ));
+                    return Err(tr_fmt!("Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME", n + 1));
                 }
                 let points: Vec<Value> = numbers.chunks(3).map(|p| json!(p)).collect();
                 part["points"] = json!(points);
@@ -938,11 +944,11 @@ impl PartsPanel {
                     .map(|w| w.trim_matches(',').parse::<f64>())
                     .collect::<Result<_, _>>()
                     .map_err(|_| {
-                        format!("Split parts: line {}: a plane is nx ny nz ax ay az", n + 1)
+                        tr_fmt!("Split parts: line {0}: a plane is nx ny nz ax ay az", n + 1)
                     })?;
                 if numbers.len() != 6 {
-                    return Err(format!(
-                        "Split parts: line {}: a plane is nx ny nz ax ay az",
+                    return Err(tr_fmt!(
+                        "Split parts: line {0}: a plane is nx ny nz ax ay az",
                         n + 1
                     ));
                 }
@@ -954,7 +960,9 @@ impl PartsPanel {
             parts.push(part);
         }
         if parts.is_empty() {
-            return Err("Split parts: add a line per part, such as `head 12 30 14`.".into());
+            return Err(
+                tr_mark!("Split parts: add a line per part, such as `head 12 30 14`.").into(),
+            );
         }
         let mut args = json!({
             "parts": parts,
@@ -1002,8 +1010,8 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.recolor", &args) {
-            Ok(reply) => format!(
-                "Recoloured {} of {} matching cells{}.",
+            Ok(reply) => tr_fmt!(
+                "Recoloured {0} of {1} matching cells{2}.",
                 reply["changed"],
                 reply["matched"],
                 mirrored_note(&reply)
@@ -1035,9 +1043,11 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.terrain", &args) {
-            Ok(reply) => format!(
-                "Built terrain: {} ground and {} water cells, peak {}.",
-                reply["ground"], reply["water"], reply["peak"]
+            Ok(reply) => tr_fmt!(
+                "Built terrain: {0} ground and {1} water cells, peak {2}.",
+                reply["ground"],
+                reply["water"],
+                reply["peak"]
             ),
             Err(err) => err,
         };
@@ -1048,12 +1058,12 @@ impl Session {
     /// in the selection's box (MCP fill with `mode: "intersect"`).
     pub fn intersect_from_panel(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Intersect: select the box the shape fills first.".into();
+            self.status = tr_mark!("Intersect: select the box the shape fills first.").into();
             return;
         };
         let (method, args) = self.edit.intersect.args(min, max);
         self.status = match crate::remote::apply(self, method, &args) {
-            Ok(reply) => format!("Kept the cells inside; {} removed.", reply["changed"]),
+            Ok(reply) => tr_fmt!("Kept the cells inside; {0} removed.", reply["changed"]),
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1123,7 +1133,7 @@ impl Session {
     /// line, named `part`.
     pub fn parts_seed_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Split parts: select cells first.".into();
+            self.status = tr_mark!("Split parts: select cells first.").into();
             return;
         };
         let by = if self.edit.parts.world {
@@ -1162,8 +1172,8 @@ impl Session {
                     .flatten()
                     .map(|p| format!("{} {}", p["name"].as_str().unwrap_or("?"), p["cells"]))
                     .collect();
-                format!(
-                    "Split into {} ({} cells no path reached).",
+                tr_fmt!(
+                    "Split into {0} ({1} cells no path reached).",
                     parts.join(", "),
                     reply["unreached"]
                 )
@@ -1185,8 +1195,8 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.reduce_palette", &args) {
-            Ok(reply) => format!(
-                "Slots {} → {}; {} cells changed, {} despeckled.",
+            Ok(reply) => tr_fmt!(
+                "Slots {0} → {1}; {2} cells changed, {3} despeckled.",
                 reply["slots"]["before"],
                 reply["slots"]["after"],
                 reply["changed"],
@@ -1203,16 +1213,22 @@ impl Session {
         let region = cell_bounds(self.picked.iter().copied());
         let args = self.edit.terrace.args(region);
         self.status = match crate::remote::apply(self, "voxel.deterrace", &args) {
-            Ok(reply) => format!(
-                "{} {} cells added, {} removed; one-cell steps {} → {}, longest straight run {} → {}.",
-                if reply["mode"] == "stagger" { "Staggered:" } else { "Blocks:" },
-                reply["added"],
-                reply["removed"],
-                reply["steps"]["before"],
-                reply["steps"]["after"],
-                reply["longestRun"]["before"],
-                reply["longestRun"]["after"]
-            ),
+            Ok(reply) => {
+                let mode = if reply["mode"] == "stagger" {
+                    Name(tr_mark!("Staggered:"))
+                } else {
+                    Name(tr_mark!("Blocks:"))
+                };
+                tr_fmt!("{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.",
+                    mode,
+                    reply["added"],
+                    reply["removed"],
+                    reply["steps"]["before"],
+                    reply["steps"]["after"],
+                    reply["longestRun"]["before"],
+                    reply["longestRun"]["after"]
+                )
+            }
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1236,26 +1252,22 @@ impl Session {
                     .take(6)
                     .map(|part| part["cells"].to_string())
                     .collect();
-                let mut text = format!(
-                    "{} parts ({}{}).",
-                    reply["count"],
-                    sizes.join(", "),
-                    if reply["count"].as_u64().unwrap_or(0) > 6 {
-                        ", ..."
-                    } else {
-                        ""
-                    }
-                );
+                let mut sizes = sizes.join(", ");
+                if reply["count"].as_u64().unwrap_or(0) > 6 {
+                    sizes.push_str(", ...");
+                }
+                let mut text = tr_fmt!("{0} parts ({1}).", reply["count"], sizes);
                 match op {
                     "list" => {}
-                    "split" => text.push_str(&format!(
-                        " Split {} cells into {}.",
-                        reply["selected"], reply["name"]
+                    "split" => text.push_str(&tr_fmt!(
+                        " Split {0} cells into {1}.",
+                        reply["selected"],
+                        reply["name"]
                     )),
-                    _ => text.push_str(&format!(" {} cells changed.", reply["changed"])),
+                    _ => text.push_str(&tr_fmt!(" {0} cells changed.", reply["changed"])),
                 }
                 if reply.get("cut").is_some() {
-                    text.push_str(&format!(" Neck cut: {} cells.", reply["cut"]));
+                    text.push_str(&tr_fmt!(" Neck cut: {0} cells.", reply["cut"]));
                 }
                 text
             }
@@ -1267,7 +1279,7 @@ impl Session {
     /// Set the Components seed (or anchor) to the selection's centre.
     pub fn components_cell_at_selection(&mut self, anchor: bool) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Components: select cells first.".into();
+            self.status = tr_mark!("Components: select cells first.").into();
             return;
         };
         let centre = |a: i32, b: i32| (a + b).div_euclid(2);
@@ -1296,15 +1308,15 @@ impl Session {
         };
         self.status = match crate::remote::apply(self, "voxel.surface_stroke", &args) {
             Ok(reply) => {
-                let mut text = format!(
-                    "Stroked {} cells ({} changed){}.",
+                let mut text = tr_fmt!(
+                    "Stroked {0} cells ({1} changed){2}.",
                     reply["cells"],
                     reply["changed"],
                     mirrored_note(&reply)
                 );
                 if reply["missed"].as_u64().unwrap_or(0) > 0 {
-                    text.push_str(&format!(
-                        " {} samples found no surface within reach.",
+                    text.push_str(&tr_fmt!(
+                        " {0} samples found no surface within reach.",
                         reply["missed"]
                     ));
                 }
@@ -1328,13 +1340,16 @@ impl Session {
         };
         self.status = match crate::remote::apply(self, "voxel.shell_plates", &args) {
             Ok(reply) => {
-                let mut text = format!(
-                    "Painted {} plates over {} cells ({} seam cells, {} changed).",
-                    reply["plates"], reply["taken"], reply["seams"], reply["changed"]
+                let mut text = tr_fmt!(
+                    "Painted {0} plates over {1} cells ({2} seam cells, {3} changed).",
+                    reply["plates"],
+                    reply["taken"],
+                    reply["seams"],
+                    reply["changed"]
                 );
                 if reply["unreached"].as_u64().unwrap_or(0) > 0 {
-                    text.push_str(&format!(
-                        " {} cells are not joined to the apex and were left alone.",
+                    text.push_str(&tr_fmt!(
+                        " {0} cells are not joined to the apex and were left alone.",
                         reply["unreached"]
                     ));
                 }
@@ -1348,7 +1363,7 @@ impl Session {
     /// Add the selection's centre as the stroke's next point.
     pub fn stroke_point_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Stroke: select cells first.".into();
+            self.status = tr_mark!("Stroke: select cells first.").into();
             return;
         };
         let centre = |a: i32, b: i32| f64::from(a + b) / 2.0;
@@ -1372,8 +1387,8 @@ impl Session {
         self.status = match crate::remote::apply(self, "palette.set", &args) {
             Ok(_) => {
                 self.edit.hex.clear();
-                format!(
-                    "Slot {} is {}.",
+                tr_fmt!(
+                    "Slot {0} is {1}.",
                     self.active_slot,
                     args["color"].as_str().unwrap_or("")
                 )
@@ -1393,9 +1408,11 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "object.split", &args) {
-            Ok(reply) => format!(
-                "Split {} cells into {} (object {}).",
-                reply["cells"], reply["name"], reply["target"]
+            Ok(reply) => tr_fmt!(
+                "Split {0} cells into {1} (object {2}).",
+                reply["cells"],
+                reply["name"],
+                reply["target"]
             ),
             Err(err) => err,
         };
@@ -1416,9 +1433,9 @@ pub(crate) fn parse_roads(text: &str) -> Result<Vec<Vec<[f64; 2]>>, String> {
                 .filter(|part| !part.is_empty())
                 .map(|part| part.parse::<f64>())
                 .collect::<Result<_, _>>()
-                .map_err(|_| format!("Road {}: numbers only, in x y pairs.", at + 1))?;
+                .map_err(|_| tr_fmt!("Road {0}: numbers only, in x y pairs.", at + 1))?;
             if numbers.len() < 4 || !numbers.len().is_multiple_of(2) {
-                return Err(format!("Road {}: at least two x y points.", at + 1));
+                return Err(tr_fmt!("Road {0}: at least two x y points.", at + 1));
             }
             Ok(numbers.chunks(2).map(|p| [p[0], p[1]]).collect())
         })

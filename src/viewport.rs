@@ -189,7 +189,7 @@ pub fn show(
     }
 
     if session.render_mode != RenderMode::Render {
-        session.cancel_pending_render("left Render mode");
+        session.cancel_pending_render(tr_mark!("left Render mode"));
         // Entering Render traces a frame at once.
         session.request_render_frame();
     }
@@ -197,7 +197,7 @@ pub fn show(
     let traced =
         session.render_mode == RenderMode::Render && session.render_traces(now, pointer.any_down());
     if session.render_mode == RenderMode::Render && !traced {
-        session.cancel_pending_render("the view changed");
+        session.cancel_pending_render(tr_mark!("the view changed"));
         // Wake up to start the new frame once the view holds still.
         ctx.request_repaint_after(std::time::Duration::from_millis(100));
     }
@@ -518,7 +518,7 @@ fn paint_gpu(
                     .file_name()
                     .map(|name| name.to_string_lossy().into_owned())
                     .unwrap_or_else(|| path.display().to_string());
-                session.status = format!("Saved render to {file}.");
+                session.status = tr_fmt!("Saved render to {0}.", file);
             }
             Err(err) => session.status = err,
         }

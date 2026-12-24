@@ -302,7 +302,7 @@ impl Variation {
                 }
                 if !self.error.is_empty() {
                     ui.label(
-                        RichText::new(&self.error)
+                        RichText::new(crate::i18n::tr_status(&self.error))
                             .small()
                             .color(Color32::from_rgb(255, 150, 140)),
                     );

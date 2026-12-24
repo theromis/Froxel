@@ -754,7 +754,7 @@ impl Session {
             return;
         }
         self.status = match self.place_planned(stroke.source, &stroke.placements, false) {
-            Ok(made) => format!("Painted {} linked copies", made.len()),
+            Ok(made) => tr_fmt!("Painted {0} linked copies", made.len()),
             Err(err) => err,
         };
         self.instance_scatter.preview_key = None;
@@ -776,10 +776,10 @@ impl Session {
         let spec = self.panel_scatter_spec();
         self.status = match self.scatter_instances(self.selected, &spec, false) {
             Ok(made) if made.len() == spec.count => {
-                format!("Scattered {} linked copies", made.len())
+                tr_fmt!("Scattered {0} linked copies", made.len())
             }
-            Ok(made) => format!(
-                "Scattered {} of {} linked copies; the spacing leaves no room for more",
+            Ok(made) => tr_fmt!(
+                "Scattered {0} of {1} linked copies; the spacing leaves no room for more",
                 made.len(),
                 spec.count
             ),

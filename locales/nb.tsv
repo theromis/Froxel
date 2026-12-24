@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (hoppet over {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Dekning beholdt {0} av {1} berørte celler, {2} for tynne deler.
+	 Neck cut: {0} cells.	 Halskutt: {0} celler.
+	 Split {0} cells into {1}.	 Flyttet {0} celler til {1}.
+	 The mesh has {0} open edges.	 Meshet har åpne kanter: {0}.
+	 The runner-up turn scores within 0.01: check it.	 Den nest beste dreiningen er mindre enn 0.01 bak: kontroller resultatet.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Flisene bruker palett-teksturen: fargeatlaset trenger ett enkelt mesh.
+	 The tileset is {0}.	 Flissettet er {0}.
+	 This file carries a script.	 Denne filen inneholder et skript.
+	 {0} cells are not joined to the apex and were left alone.	 Celler som ikke henger sammen med toppunktet og ble latt være: {0}.
+	 {0} cells changed.	 Endrede celler: {0}.
+	 {0} cells in {1} parts are thinner than {2} cells.	 {0} celler i {1} deler er tynnere enn {2} celler.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 {0} celler i {1} deler er tynnere enn {2} celler{3}.
+	 {0} new slots.	 Nye plasser: {0}.
+	 {0} over budget.	 Over budsjett: {0}.
+	 {0} picture cells ran off the surface.	 Bildeceller som havnet utenfor overflaten: {0}.
+	 {0} rays met too steep a surface.	 Stråler som traff en for bratt overflate: {0}.
+	 {0} samples found no surface within reach.	 Prøver uten overflate innen rekkevidde: {0}.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(formen følger grensene)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, alle sjekker ok
 	, from the script	, fra skriptet
+	, {0} more on the mirrored side	, {0} til på den speilede siden
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 gir bare bulker inn, 0 bulker inn og ut, 1 bare bulker ut.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 beholder grunnradien til spissen; 1 tynner den til én celle.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 sprer bitene jevnt i boksen; 1 hoper dem i midten.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Blås opp og tøm skyver opptil styrke × radius / 2 celler per strøk; grip flytter hele dragningen ved 1.
+	1 object selected.	1 objekt valgt.
 	2x2 supersampling; off keeps hard pixel edges	2x2 supersampling; av beholder skarpe pikselkanter
 	4-side	4-sidig
 	8-side	8-sidig
+	; the largest, {0} cells, spans {1} to {2}	; den største, {0} celler, strekker seg fra {1} til {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	En .glb, .gltf eller .obj (med .mtl og teksturer). Alle primitiver i standard glTF-scenen leses med nodetransformasjonene.
+	A cell to fill is already solid.	En celle som skal fylles, er allerede fast.
+	A cell to remove is gone.	En celle som skal fjernes, er borte.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	En celle x y z i delen som Slett, Flytt og Del virker på, i lokale celler; den fester seg til nærmeste faste celle.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	En farge under denne andelen av visningenes piksler (øyne, pupiller, nesebor) beholder cellene sine, og ingen celle får den med mindre en visning maler den der.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	En søyle som slutter under kronen kutter veggen over seg, så kronen blir ujevn. Av: søyler legger bare til celler.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	En kurve gjennom punktene i stedet for rette segmenter
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Et grått dybdekart av samme utsnitt, hvitt nært og svart fjernt (en bildegenerators dybdepass, eller Depth Anything V2 med gråtoneutdata). Celler foran overflaten skjæres bort, så en rund form blir rund. Uten visningsbilde brukes kartets silhuett.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	En maske-PNG: bare konseptets piksler under blekket blir (gjennomsiktig eller kantfargen er tomt, så hvitt på svart virker); Inverter fjerner dem i stedet (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	En modifikatorstabel rommer høyst {0} modifikatorer, ikke {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Et nytt objekt ved det aktive objektets posisjon, eller et eksisterende. Cellene beholder verdensposisjonene sine uansett.
+	A parent needs a unique name: {0}	En forelder trenger et unikt navn: {0}
 	A pixel stops once its noise is under this; lower is cleaner	En piksel stopper når støyen er under dette; lavere er renere
+	A pocket has no walls.	En lomme har ingen vegger.
 	A point on the break plane, in local cells.	Et punkt på bruddplanet, i lokale celler.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Et prosjekts JSON-fil med kameraforvalg: dets game er kameraets spillvisning og Sammenlign sin spillbruk, over brukerens camera_presets.json og den innebygde (MCP preview, compare_silhouette og set_view presets)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Et prosjekts JSON-fil med lysforvalg, tilbudt i Forhåndsvis lys ved siden av brukerens lighting_presets.json og de innebygde (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Legg til i favoritter
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Legg synlige celler ved siden av denne scenen som statiske objekter. Rigg, skript og tråder blir i biblioteket.
 	Add, remove, or paint	Legg til, fjern eller mal
+	Added a modifier stack. Its source is a copy of the cells now.	La til en modifikatorstabel. Kilden er nå en kopi av cellene.
 	Added {0} to My models.	La til {0} i Mine modeller.
 	After	Etter
 	Algae	Alger
@@ -141,6 +169,8 @@
 	Bake scene…	Bak scene…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Bak skriptet én gang per parametersett i en varianter-JSON-fil og skriv en .vox og en .glb med disse valgene per sett, oppdater så mappens manifest: disse settene erstatter oppføringene sine etter navn og de andre beholdes (MCP export_variants)
 	Bake with the Light section's sun direction.	Bak med Lys-delens solretning.
+	Baked the modifiers into the voxels.	Bakte modifikatorene inn i vokslene.
+	Baked {0} instances to {1}: {2} triangles.	Bakte {0} forekomster til {1}: {2} trekanter.
 	Balanced	Balansert
 	Band	Bånd
 	Band length along the tube in cells	Båndlengde langs røret i celler
@@ -150,6 +180,7 @@
 	Bare	Bar
 	Bark	Bark
 	Bark slot	Barkplass
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Bark: {0} plater, {1} celler kuttet, {2} med skitt, {3} sprekker
 	Before	Før
 	Bend	Bøy
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Bøy krøller cellene mot en retning; avsmalning skalerer dem på tvers av aksen; vri dreier dem om den; forskyv skyver overflaten inn og ut med støy, for klumper og knaster; skaler forstørrer en del (et hode, et øye, en finne) om et punkt med jevn avtagning, så et lite vesens trekk får cellene de trenger.
@@ -163,8 +194,10 @@
 	Blend	Bland
 	Blend shapes	Bland former
 	Blend the shapes again mirrored across x about the object's centre.	Bland formene igjen speilet over x om objektets sentrum.
+	Blended {0} shapes into {1} cells ({2} changed).	Blandet {0} former til {1} celler ({2} endret).
 	Blocks	Blokker
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Blokker kvantiserer formen på nytt til kuber på Størrelse celler, så hvert trinn er Størrelse høyt (det klumpete konseptkube-utseendet). Forskyv flytter kantene på trinn på én celle i toppflaten i tenner, så de ikke går i lange jevne konturer.
+	Blocks:	Blokker:
 	Bloom	Glød
 	Bloom chance	Blomstringssjanse
 	Bloom slots beside the strands; empty grows none.	Blomsterplasser ved siden av trådene; tom gror ingen.
@@ -194,6 +227,7 @@
 	Bricks	Murstein
 	Bricks: {0}	Mursteiner: {0}
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Overfør klippene fra en annen .vox til denne riggen etter knokkelnavn, med bevegelser skalert til riggens størrelse
+	Broke off {0} cells; {1} splinters.	Brakk av {0} celler; {1} fliser.
 	Broken	Brutt
 	Browse models and add the current document	Bla i modeller og legg til gjeldende dokument
 	Brush	Pensel
@@ -209,6 +243,9 @@
 	Build {0} stale	Bygg utdaterte: {0}
 	Building the sheet…	Bygger arket…
 	Building {0}…	Bygger {0}…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Bygde terreng: {0} bakke- og {1} vannceller, topp {2}.
+	Built {0} outputs.	Bygde utdata: {0}.
+	Built {0} outputs; {1} failed: {2}: {3}	Bygde utdata: {0}; mislyktes: {1}: {2}: {3}
 	Bump size in cells	Ujevnhetsstørrelse i celler
 	Bump size in cells.	Ujevnhetsstørrelse i celler.
 	Bytes	Byte
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibrer hvert område av dybdekartet for seg mot silhuettene.
 	Camera	Kamera
 	Camera presets	Kamerainnstillinger
+	Camera presets: {0}.	Kameraforvalg: {0}.
 	Camera presets…	Kameraforvalg…
 	Cancel	Avbryt
 	Cancelled: the last finished sheet is shown.	Avbrutt: det sist fullførte arket vises.
@@ -229,7 +267,9 @@
 	Carve	Skjær
 	Carve from views	Skjær fra visninger
 	Carve from views row	Rad for Skjær fra visninger
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Skjær fra visninger: Pikselkunst trenger Størrelse, for eksempel 0 20 0 for 20 celler lang.
 	Carve's views	Skjærets visninger
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Skar {0} celler i en {1}-boks, grenser {2} til {3}.
 	Catalog	Katalog
 	Cavity	Hulrom
 	Cell	Celle
@@ -271,6 +311,8 @@
 	Children: {0}	Barn: {0}
 	Chip	Flis
 	Chip size	Flisstørrelse
+	Choose a .glb, .gltf, or .obj to import.	Velg en .glb, .gltf eller .obj å importere.
+	Choose a file name without a path.	Velg et filnavn uten sti.
 	Choose a folder of VOX files or a generated library containing library.json	Velg en mappe med VOX-filer eller et generert bibliotek med library.json
 	Choose a mesh and import it.	Velg et mesh og importer det.
 	Choose a model name without a path.	Velg et modellnavn uten sti.
@@ -291,6 +333,7 @@
 	Clear	Tøm
 	Clear object	Tøm objekt
 	Clear pose	Tøm positur
+	Cleared {0} cells of {1}.	Tømte {0} celler av {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Klikk eller dra for å flytte avspillingshodet; merkene er klippets nøkler: klikk på en for å velge den, dra den for å flytte den
 	Click points on a surface; click a strand to edit it.	Klikk punkter på en overflate; klikk en tråd for å redigere den.
 	Clips	Klipp
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Spiralradius som andel av boksen
 	Collision	Kollisjon
 	Collision from voxels	Kollisjon fra voksler
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Kollisjon: {0} bokser, {1}% av det faste dekket, {2} tomme celler fylt.
 	Color	Farge
+	Color {0}.	Farge {0}.
 	Color. Long-press, then tap a voxel to pick its color	Farge. Hold inne, og trykk så på en voksel for å velge fargen
 	Colors	Farger
 	Colour	Farge
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Søyler: loddrette søyler med tilfeldig bredde og liggefuger. Skift: blokker i løpende forband. Sprekker: et uregelmessig sprekknett.
 	Compare	Sammenlign
 	Compare silhouette	Sammenlign silhuett
+	Compare: choose a concept image.	Sammenlign: velg et konseptbilde.
 	Components	Komponenter
+	Components: select cells first.	Komponenter: velg celler først.
+	Components: set a seed cell of the part first (Seed at selection).	Komponenter: angi først en frøcelle i delen (Frø ved utvalg).
 	Concept	Konsept
 	Cone	Kjegle
 	Confirm delete	Bekreft sletting
@@ -336,6 +384,8 @@
 	Connectivity	Tilkobling
 	Connector	Kobling
 	Constant	Konstant
+	Copied palette {0}.	Kopierte palett {0}.
+	Copied {0} voxels.	Kopierte voksler: {0}.
 	Copies in all, the input first	Antall kopier i alt, inndata først
 	Copies that share these voxels: editing one changes them all.	Kopier som deler disse vokslene: redigerer du én, endres alle.
 	Copy	Kopier
@@ -347,8 +397,11 @@
 	Corner rounding.	Hjørneavrunding.
 	Corners	Hjørner
 	Corners (26)	Hjørner (26)
+	Could not create {0}: {1}	Kunne ikke opprette {0}: {1}
+	Could not read {0}: {1}	Kunne ikke lese {0}: {1}
 	Could not remember folder: {0}	Kunne ikke huske mappen: {0}
 	Could not save favorites: {0}	Kunne ikke lagre favoritter: {0}
+	Could not start the modifiers: {0}	Kunne ikke starte modifikatorene: {0}
 	Could not write {0}: {1}	Kunne ikke skrive {0}: {1}
 	Count	Antall
 	Count parts	Tell deler
@@ -389,11 +442,18 @@
 	Cut recesses on object	Skjær fordypninger på objekt
 	Cut recesses on selection	Skjær fordypninger på utvalg
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Kutt røret rett av ved første og siste punkt i stedet for å runde dem, for rør, skiver, felger og hjul
+	Cut {0} joint cells, {1} with dirt.	Kuttet {0} fugeceller, {1} med skitt.
+	Cut {0} voxels.	Klippet ut voksler: {0}.
 	Cylinder	Sylinder
 	Dab radius in cells.	Strøkradius i celler.
 	Dark	Mørk
+	Darkened {0} cells, lightened {1}; {2} new shades.	Mørknet {0} celler, lysnet {1}; {2} nye nyanser.
 	De-terrace	Fjern terrasser
 	Decal	Dekal
+	Decal: choose an image.	Dekal: velg et bilde.
+	Decal: select cells first.	Dekal: velg celler først.
+	Decal: {0} `{1}` is not a number	Dekal: {0} `{1}` er ikke et tall
+	Decal: {0} is x y z	Dekal: {0} er x y z
 	Decide next launch	Avgjør ved neste start
 	Deepest pit in cells.	Dypeste grop i celler.
 	Deepest point of a recess, in cells in from the outer surface.	Dypeste punkt i en fordypning, i celler inn fra ytterflaten.
@@ -403,6 +463,7 @@
 	Deform	Deformer
 	Deform object	Deformer objekt
 	Deform selection	Deformer utvalg
+	Deformed {0} cells into {1}: {2} added, {3} removed.	Deformerte {0} celler til {1}: {2} lagt til, {3} fjernet.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Grader Oppreist kan flytte meshets opp. En fisks tynneste akse ligger flatt, så større helling ville legge den på siden; utover dette beholdes filens opp.
 	Degrees about X, then Y, then Z, after the up axis.	Grader om X, så Y, så Z, etter opp-aksen.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Grader om opp som ressursen dreies der den plasseres i et nivå, som en Godot rotation_degrees.y. Spillvisning, Sammenlign sitt Spill og et spillys' sol bruker den, så ressursen ser ut som i nivået (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ellipsoide
 	Ellipsoid at selection	Ellipsoide ved utvalg
 	Ellipsoids	Ellipsoider
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Ellipsoider: oppgi minst én, x y z radius eller x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ellipsoider: kronens form, en bred midte og noen få lober. Fra plasser: cellene i en allerede skulpturert krone, klynget på nytt; de ingen klase beholder fjernes.
 	Emission	Emisjon
 	Emissive	Selvlysende
 	Empty	Tom
+	Empty document.	Tomt dokument.
 	End	Slutt
 	Ends	Ender
 	Erase	Visk ut
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Visk ut strøkets celler i stedet for å male den aktive plassen: en fuge skåret Dybde celler dyp.
+	Erase: x y width height per line	Visk ut: x y bredde høyde per linje
+	Erased {0} of the {1} cells along {2} cells of path.	Visket ut {0} av de {1} cellene langs {2} celler av banen.
 	Euclidean	Euklidsk
 	Even	Jevn
 	Every cube rounded, grooves between them	Hver kube avrundet, riller mellom dem
@@ -497,13 +562,25 @@
 	Export mesh…	Eksporter mesh…
 	Export models…	Eksporter modeller…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Eksportvalg og et budsjett for en type spill: desktop, mobile, web eller en lagret profilfil
+	Export profile {0}.	Eksportprofil {0}.
 	Export sprite animation	Eksporter sprite-animasjon
 	Export sprite sheet	Eksporter spriteark
 	Export the models to	Eksporter modellene til
 	Export the variants to	Eksporter variantene til
+	Export tileset — a glb with a node per tile and a .tileset.json	Eksporter flissett — en glb med en node per flis og en .tileset.json
 	Export tileset…	Eksporter flissett…
 	Export variants…	Eksporter varianter…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Eksporter varianter… skriver et nytt manifest med bare de eksporterte settene i stedet for å flette inn i det i mappen (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Eksporterte varianter til {0}: {1}.
+	Exported {0} frames of {1} to {2}.	Eksporterte {0} bilder av {1} til {2}.
+	Exported {0} frames to {1} and {2}.	Eksporterte {0} bilder til {1} og {2}.
+	Exported {0} frames to {1}.	Eksporterte {0} bilder til {1}.
+	Exported {0} models to {1}.{2}	Eksporterte {0} modeller til {1}.{2}
+	Exported {0} models; {1} failed: {2}	Eksporterte modeller: {0}; mislyktes: {1}: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Eksporterte {0} firkanter til {1} med 1/{2} detalj (silhuett {3} topp, {4} front, {5} side).
+	Exported {0} quads to {1}.	Eksporterte {0} firkanter til {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	Eksporterte {0} fliser, {1} trekanter, til {2}.
+	Exported {0} triangles to {1}, {2}.	Eksporterte {0} trekanter til {1}, {2}.
 	Exported {0}.	{0} eksportert.
 	Exposure	Eksponering
 	Extra cells between neighbouring clumps; larger shows more dark core.	Ekstra celler mellom nabokaser; større viser mer mørk kjerne.
@@ -532,6 +609,7 @@
 	Fill holes	Fyll hull
 	Fill pockets	Fyll lommer
 	Fill polygon	Fyll polygon
+	Filled the outline: {0} cells changed.	Fylte omrisset: {0} celler endret.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Avrundingsbredde i celler der former møtes: 0 er en hard union, 2 til 6 smelter dem sammen som leire.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Fyller groper og fjerner pigger, beholder fargene. Fjerner også alt som er én celle tykt.
 	Filter	Filter
@@ -549,12 +627,15 @@
 	Fit scale	Tilpass skala
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Tilpass strekker bildet over boksen sett fra visningen; av plasserer det ved Celler / px, sentrert og stående på boksens bunn, slik Skjær fra visninger gjør.
 	Fit to views	Tilpass til visninger
+	Fit to views: turn on a view in Carve from views.	Tilpass til visninger: slå på en visning i Skjær fra visninger.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Tilpasset: {0}; {1} lagt til, {2} fjernet, {3} omfarget.
 	Flat	Flat
 	Flat ends	Flate ender
 	Flat palette colours, no light, from this camera angle	Flate palettfarger, uten lys, fra denne kameravinkelen
 	Flat top	Flat topp
 	Flatten	Flat ut
 	Flip	Speilvend
+	Flipped the object across {0}.	Speilet objektet over {0}.
 	Flood	Flom
 	Flood Select	Flomutvalg
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Flomfyll bakgrunnen fra utsnittets kant, med steg til naboer innen denne RGB-avstanden, for en fotoaktig bakgrunn eller gradientbakgrunn (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Fokusavstand i celler, med en blender over 0.
 	Folder	Mappe
 	Foliage	Løvverk
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Løvverk: {0} klaser, {1} celler lagt til, {2} omfarget, {3} fjernet.
 	Follow	Følg
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	For et lite vesen (20 til 60 celler): visningene fra Skjær fra visninger, pikselert i objektets boks.
 	Frame	Bilde
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Fra bildet: hver piksel kvantisert til nærmeste palettplass. Av maler den aktive plassen der bildet er farget.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Fra visningene: hver celle tar pikselen fra visningen med nærmeste overflate, kvantisert til paletten. Av fyller den aktive plassen.
 	From views	Fra visninger
+	From: name the slots of the crown to re-cluster	Fra: angi plassene i kronen som skal klynges på nytt
+	From: {0}	Fra: {0}
 	Front	Forfra
 	Front–back	Foran–bak
+	Froxel can now read and write {0} and everything in it.	Froxel kan nå lese og skrive {0} og alt i den.
 	Froxel core	Froxel-kjerne
 	Froxel export profile	Froxel-eksportprofil
 	Froxel project	Froxel-prosjekt
 	Full	Full
 	Game	Spill
 	Game view	Spillvisning
+	Game view: yaw {0}, pitch {1}, orthographic.	Spillvisning: yaw {0}, pitch {1}, ortografisk.
+	Game view: yaw {0}, pitch {1}, perspective.	Spillvisning: yaw {0}, pitch {1}, perspektiv.
 	Gap	Mellomrom
 	Gap depth under the surface, in cells.	Mellomromsdybde under overflaten, i celler.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Mellomromsområde mellom bord, i celler: tomt ned gjennom bordene til jorda.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Lag en gange i løkke for en tobeint rigg
 	Generate walk	Lag gange
 	Generator	Generator
+	Generator: {0}.	Generator: {0}.
 	Geodesic	Geodetisk
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodetisk: hver celle går til frøet nærmest gjennom det faste, så en kjeve ikke tar kinnet over munnen. Av: rettlinjet avstand.
 	Geometry	Geometri
@@ -605,9 +693,14 @@
 	Gores	Kiler
 	Grab	Grip
 	Gradient	Gradient
+	Gradient from {0} to {1}.	Gradient fra {0} til {1}.
 	Grant Folder Access…	Gi mappetilgang…
 	Grant Froxel access to a folder	Gi Froxel tilgang til en mappe
 	Greedy-merge coplanar faces of one palette slot.	Slå sammen koplanære sider i samme palettplass.
+	Grew {0} cells, painted {1}.	Nye celler: {0}, malte: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Nye celler: {0}, malte: {1}; gardiner: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Nye celler: {0}, malte: {1}; puter: {2}, draperinger: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Nye celler: {0}, malte: {1}; tråder: {2}, blomster: {3}.
 	Grid	Rutenett
 	Groove	Rille
 	Groove between bricks, in cells	Rille mellom mursteiner, i celler
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Importer til et nytt objekt, eller til det aktive.
 	Import mesh	Importer mesh
 	Imported clips: {0}	Importerte klipp: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Importerte {0} celler ({1} inni, {2} x {3} x {4}) til {5}, {6} plasser, {7} nye.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	I objektmodus dra i visningen for å male lenkede kopier langs strøket med Avstand mellom; de plasseres som ett angresteg når strøket slutter
 	Include hidden objects.	Ta med skjulte objekter.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Inkluderende bokser x0 y0 z0 x1 y1 z1, én per linje, i det aktive objektets lokale celler eller, med Verden, i verdensceller. En celle inne i noen av dem tas. Tom tar bare etter plass.
@@ -702,17 +796,22 @@
 	Inflate	Blås opp
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Farg igjen, i bildets egen farge, bakgrunnsområdene konseptet omslutter (opptil en tidel av blekket): hvite øyne og tenner på et hvitt ark, som bakgrunnsregelen nøkler ut (MCP fillHoles).
 	Insert voxels	Sett inn voksler
+	Inserted visible voxels from {0} as {1} static objects.	Satte inn synlige voksler fra {0} som {1} statiske objekter.
+	Insertion would exceed the editor's world bounds.	Innsettingen ville overskride redigeringsprogrammets verdensgrenser.
 	Inset	Innfelling
+	Inset: one number, or z inset pairs	Innfelling: ett tall, eller par av z og innfelling
 	Inspector	Inspektør
 	Instances: {0}	Forekomster: {0}
 	Intensity	Intensitet
 	Intersect	Snitt
+	Intersect: select the box the shape fills first.	Snitt: velg først boksen som formen fyller.
 	Into	Inn i
 	Invalid asset folder for {0}	Ugyldig ressursmappe for {0}
 	Invert	Inverter
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverter tar alle celler boksene og plassene ikke velger. Kopier lar cellene også bli i det aktive objektet.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mangler {1}%   overskudd {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, mangler {1}%, overskudd {2}%. Overlegg: {3}
 	Island	Øy
 	Isolate	Isoler
 	Isometric, 8 directions	Isometrisk, 8 retninger
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Behold disse vokslene og slutt å følge malen
 	Keep thin	Behold tynne
 	Keep this variation with its script and values as a template in My models	Behold denne variasjonen med skript og verdier som mal i Mine modeller
+	Kept the cells inside; {0} removed.	Beholdt cellene inni; {0} fjernet.
 	Key	Nøkkel
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Nøkle en gange på stedet i valgt klipp eller et nytt klipp walk: føtter på bakken, knær frem, hofter som vugger
 	Key pose	Nøkkelpositur
@@ -748,6 +848,8 @@
 	Knots	Kvister
 	LOD	LOD
 	LOD fill	LOD-fyll
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	La {0} celler ({1} endret) rundt {2}, {3} til på den speilede siden.
+	Laid {0} cells ({1} changed) around {2}.	La {0} celler ({1} endret) rundt {2}.
 	Language	Språk
 	Largest only	Bare største
 	Last	Siste
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Minste avstand mellom to kopiers baser, medregnet dem som allerede står
 	Least weight a new live frame gets	Minste vekt et nytt levende bilde får
 	Leave out	Utelat
+	Leave out: {0}	Utelat: {0}
 	Leave the last key out: the first frame follows it	Utelat siste nøkkel: første bilde følger den
 	Leave the table	Forlat bordet
 	Left	Venstre
@@ -784,6 +887,7 @@
 	Light presets…	Lysforvalg…
 	Lighten	Lysne
 	Lighting presets	Lysinnstillinger
+	Lighting presets: {0}.	Lysforvalg: {0}.
 	Line	Linje
 	Linear	Lineær
 	Lines	Linjer
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Lenkede kopier av dette objektet på tilfeldige steder rundt det, fra et seed.
 	Linked instance	Koblet forekomst
 	List	Liste
+	Loaded {0} voxels from {1}.	Lastet voksler: {0} fra {1}.
+	Loaded {0} voxels in {1} objects from {2}.	Lastet {0} voksler i {1} objekter fra {2}.
 	Loading…	Laster…
 	Load…	Last inn…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lober klasene grupperes i, delt av dypere riller; 0 er ingen.
 	Lock	Lås
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	Loftet {0} celler langs {1} celler av banen.
 	Long-press to redo	Hold inne for å gjøre om
 	Longest	Lengste
 	Loop	Løkke
@@ -869,8 +976,10 @@
 	Make gradient	Lag gradient
 	Make independent	Gjør uavhengig
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Tilordne farger bare til disse palettindeksene, og la paletten være. Tom kvantiserer inn i paletten.
+	Marker {0} set.	Markør {0} satt.
 	Markers	Markører
 	Markers on preview	Markører på forhåndsvisning
+	Markers were not loaded: {0}	Markørene ble ikke lastet: {0}
 	Marquee	Markering
 	Mask	Maske
 	Mask weight	Maskevekt
@@ -881,13 +990,17 @@
 	Max boxes	Maks bokser
 	Max tilt	Maks helling
 	Measure	Mål
+	Measure a 2 x 2 sheet first.	Mål et 2 x 2-ark først.
 	Measure sheet	Mål ark
+	Measure: choose a views sheet.	Mål: velg et visningsark.
+	Measured {0} views{1}.	Målte visninger: {0}{1}.
 	Meet	Koble
 	Melt bumps and pits under the drag	Smelt ujevnheter og groper under dragningen
 	Merge	Slå sammen
 	Merge faces	Slå sammen sider
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Slå sammen sidene til alle plasser og mal hver celle inn i en fargeatlas-tekstur per mesh i stedet for paletten.
 	Merged faces in a colour atlas with baked occlusion, no budget	Sammenslåtte flater i et fargeatlas med bakt okklusjon, uten budsjett
+	Mesh	Mesh
 	Metadata	Metadata
 	Metal	Metall
 	Metallic	Metallisk
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Speil den nære overflaten om skallets midte for baksiden.
 	Mirror the picture left to right.	Speil bildet fra venstre til høyre.
 	Mirror x	Speil x
+	Mirror: `{0}` is not a number	Speil: `{0}` er ikke et tall
 	Missing or linked model for {0}	Manglende eller lenket modell for {0}
 	Missing side	Manglende side
 	Mode	Modus
@@ -963,9 +1077,14 @@
 	No markers.	Ingen markører.
 	No matching models. Clear the search or filters.	Ingen samsvarende modeller. Tøm søket eller filtrene.
 	No presets file	Ingen forvalgsfil
+	No recovery copy {0}	Ingen gjenopprettingskopi {0}
 	No reference	Ingen referanse
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Ingen fjerning gjør en celle tynnere enn så mange celler (dens korteste løp langs x, y eller z) med mindre den allerede var det. 1 er av; 2 holder bein og finner minst to celler.
+	No sheet yet.	Ikke noe ark ennå.
 	No snap	Ingen festing
+	No such finding.	Ikke noe slikt funn.
+	No such object.	Ikke noe slikt objekt.
+	No visible voxel cells to insert.	Ingen synlige vokselceller å sette inn.
 	Noise	Støy
 	Noise feature size in cells	Støydetaljstørrelse i celler
 	Noise layers	Støylag
@@ -976,10 +1095,14 @@
 	None	Ingen
 	Normal	Normal
 	Normal limit	Normalgrense
+	Not enough free palette slots. Open a copy instead.	Ikke nok ledige palettplasser. Åpne en kopi i stedet.
 	Nothing to frame: the scene is empty.	Ingenting å vise: scenen er tom.
 	Nothing to frame: the selection is empty.	Ingenting å vise: utvalget er tomt.
+	Nothing to repair.	Ingenting å reparere.
+	Nothing to smooth.	Ingenting å glatte.
 	Number of splinters.	Antall fliser.
 	Object	Objekt
+	Object `{0}` has two modifier stacks in the file; the second was left out.	Objektet `{0}` har to modifikatorstabler i filen; den andre ble utelatt.
 	Objects	Objekter
 	Objects below this one move, turn, and snap with it.	Objekter under dette flytter, dreier og festes sammen med det.
 	Occlusion	Okklusjon
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Bare celler med z i dette båndet, som vannlinjen. Alger tynnes fra bunnen mot toppen.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Bare sider som peker innen 60 grader fra denne retningen. +Z slår på Topp og −Z slår på Bunn, de eneste sidene som peker den veien.
 	Only the shape's outer edges rounded	Bare formens ytterkanter avrundet
+	Only {0} objects with modifier stacks can be saved.	Bare {0} objekter med modifikatorstabler kan lagres.
+	Only: {0}	Bare: {0}
 	Op	Op
 	Open	Åpne
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Åpne denne variasjonen som en ulagret kopi som beholder skript og parametere
 	Opened a copy of {0}.	Åpnet en kopi av {0}.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Åpnet en kopi av {0}. Knip med begge hender for å flytte, snu eller skalere den.
+	Opened a copy of {0}. {1}	Åpnet en kopi av {0}. {1}
 	Opened {0}.	{0} åpnet.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Åpner en kopi på platen. Knip med begge hender for å flytte, snu eller skalere den.
 	Open…	Åpne…
 	Optimize	Optimaliser
 	Optimize to views	Optimaliser etter visninger
+	Optimize to views: turn on a view in Carve from views.	Optimaliser etter visninger: slå på en visning i Skjær fra visninger.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Optimalisert, samsvar {0}; {1} lagt til, {2} fjernet, {3} omfarget.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Valgfritt: en celle i delen som blir. Frøets del kuttes først fra den ved den tynneste halsen mellom dem, så en rytter som berører et skall løsner. Tom: ingen kutt.
 	Orient	Orienter
 	Orient to views	Orienter etter visninger
+	Orient to views: turn on a view in Carve from views.	Orienter etter visninger: slå på en visning i Skjær fra visninger.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Orientert: IoU {0} → {1}; x y z ble {2} (yaw {3}).
 	Origin	Origo
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Origo x y z og størrelse x y z av cellene som kan males. Tom er objektets grenser.
 	Orthographic	Ortografisk
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Ut av treverket, mot delen som brekker av.
 	Outline	Omriss
 	Outline from selection	Omriss fra utvalg
+	Outline of {0} points from the selection.	Omriss med {0} punkter fra utvalget.
 	Outline points, one u v pair per line, in order	Omrisspunkter, ett u v-par per linje, i rekkefølge
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Omriss av deler og skjelett ved nøklene rundt avspillingshodet: rødt før, grønt etter
 	Outside the build area.	Utenfor byggeområdet.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Mal begge sider i ett steg: verktøyet kjører igjen på andre siden av et plan på tvers av aksen, på den sidens egen overflate, med bildet speilet. Planet er objektets sentrum med mindre Ved gir koordinaten i celler (et multiplum av 0.5; celle c spenner c..c+1, så 16 bytter celle 15 og 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Mal alle synlige objekter sammen (riggdeler skjuler hverandre for visningene), i stedet for det aktive.
 	Paint from view	Mal fra visning
+	Paint from view: choose an image.	Mal fra visning: velg et bilde.
 	Paint from views	Mal fra visninger
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Mal fra visninger: velg et ark, eller slå på visninger i Skjær fra visninger.
+	Paint from views: list the slots to quantise into.	Mal fra visninger: angi plassene som skal kvantiseres til.
 	Paint plates	Mal plater
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Mal strålesporet okklusjon og en sol med skygger inn i fargeatlaset, én teksel per celleside, for å tegnes uten skyggelegging i et spill. Trenger Fargeatlas.
 	Paint voxels with random selected colors	Mal voksler med tilfeldige valgte farger
 	Paint voxels with selected color	Mal voksler med valgt farge
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Malte {0} celler ({1} endret) fra {2}-rutenettet{3}.
+	Painted {0} linked copies	Malte koblede kopier: {0}
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	Malte {0} av {1} overflateceller ({2} endret, {3} blandet i skjøter); {4} som ingen visning så, beholdt plassen sin.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Malte plater: {0}, celler: {1} (skjøtceller: {2}, endret: {3}).
 	Pairs	Par
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Par fra>til, som 3>5 4>6: hver celle i plass 3 blir 5. 0 som mål sletter. Parene gjelder samtidig, så 3>4 4>3 bytter.
 	Palette	Palett
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Palettplasser visningsfargene havner i, nærmeste først, som 3 4 7. Tom lager en plass per visningsfarge.
 	Palette slots; 0 leaves one out.	Palettplasser; 0 utelater én.
 	Palettes	Paletter
+	Palettes: {0}	Paletter: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Parallellprojeksjon i visningsporten, sporeren og lagrede bilder.
 	Parametric	Parametrisk
 	Parent	Forelder
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Pass: hvert runder av ytterkanter og hjørner én gang til
 	Paste	Lim inn
 	Paste color	Lim inn farge
+	Pasted the copied color.	Limte inn den kopierte fargen.
 	Patch	Flekk
 	Patches tried per round	Flekker prøvd per runde
 	Path	Bane
@@ -1118,6 +1258,11 @@
 	Pixel art	Pikselkunst
 	Pixelate	Pikseler
 	Pixelate views	Pikseler visninger
+	Pixelate views: Size needs one axis, such as 0 20 0.	Pikseler visninger: Størrelse trenger én akse, for eksempel 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Pikseler visninger: velg et ark, eller slå på visninger i Skjær fra visninger.
+	Pixelated views PNG	Pikselerte visninger PNG
+	Pixelated {0} views into {1} colours, box {2}.	Pikselerte {0} visninger til {1} farger, boks {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Pikselerte {0} visninger til {1} farger, boks {2}; skrev {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Piksler innenfor hver silhuetts kant som farger leses fra, så kantutjevnet bakgrunn aldri havner på modellen.
 	Pixels kept clear inside each frame's edge	Piksler holdt fri innenfor hvert bildes kant
 	Pixels near the key colour are background.	Piksler nær nøkkelfargen er bakgrunn.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Plasser platen foran deg, eller knip på et uthevet bord.
 	Place the planned copies, as one undo step	Plasser de planlagte kopiene som ett angresteg
 	Place {0} on the table	Sett {0} på bordet
+	Placed {0} joint pivots	Plasserte leddpivoter: {0}
 	Placement	Plassering
 	Placement turn	Plasseringsvending
 	Plane	Plan
 	Planks	Planker
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Planker: bord {0}, rader {1}, endeskjøter {2}, kuttede celler {3}, med skitt {4}.
 	Planned: {0}	Planlagt: {0}
 	Plant	Plante
 	Plate length range in cells along the grain.	Platelengdeområde i celler langs fibrene.
 	Plate slots	Plateplasser
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Plateplasser, noen få barktoner; hver plate tar én, så tonen skifter plate for plate, ikke i striper. Tom er den aktive plassen.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Platebreddeområde i celler rundt treverket, eller på tvers av en flat plate som et dekk.
+	Plates	Plater
 	Plates in the band.	Plater i båndet.
 	Plates per ring from the centre out, such as 5 9.	Plater per ring fra sentrum og ut, som 5 9.
+	Plates: ring `{0}` is not a plate count	Plater: ringen `{0}` er ikke et antall plater
 	Play	Spill av
 	Play the clip in the viewport from the playhead	Spill av klippet i visningen fra avspillingshodet
 	Point	Punkt
 	Point at selection	Punkt ved utvalg
+	Point removed.	Punktet fjernet.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Pek med pekefingertuppen; knip tommel og pekefinger for å bygge. Knip med blikket brukes ikke.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Punkt: toppsenteret av utvalget. Boks: en kollisjonsboks over utvalget. Kobling: en tilkoblingsende ved utvalgets sentrum.
 	Points	Punkter
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Forbereder rendering…
 	Preset…	Forhåndsinnstilling…
 	Preview	Forhåndsvisning
+	Preview a repair first.	Forhåndsvis en reparasjon først.
 	Preview failed	Forhåndsvisning mislyktes
 	Preview failed.	Forhåndsvisning mislyktes.
 	Preview light	Forhåndsvis lys
 	Preview the cells this changes before applying it	Forhåndsvis cellene dette endrer før det brukes
 	Preview variations before opening or inserting	Forhåndsvis variasjoner før åpning eller innsetting
+	Preview {0} triangles (unmerged).	Forhåndsvisning: {0} trekanter (ikke sammenslått).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Forhåndsvisning: {0} trekanter (ikke sammenslått); eksport {1} trekanter, {2} firkanter med Eksport-panelets innstillinger.
+	Preview {0} triangles (unmerged); export: {1}	Forhåndsvisning: {0} trekanter (ikke sammenslått); eksport: {1}
 	Prism	Prisme
 	Probabilistic	Probabilistisk
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Probabilistisk glass bryter og reflekterer etter Fresnel; Absorpsjon er en farget rett stråle.
 	Profile	Profil
 	Project	Projiser
+	Project {0}: {1} outputs, {2} stale.	Prosjekt {0}: {1} utdata, {2} utdaterte.
 	Protect	Beskytt
+	Protect: at most {0} boxes	Beskytt: høyst {0} bokser
+	Protect: {0}	Beskytt: {0}
 	Pull the cells under the press along the drag, in the view plane	Trekk cellene under trykket langs dragningen, i visningsplanet
 	Push the surface in (dig) along the drag	Skyv overflaten inn (grav) langs dragningen
 	Push the surface out along the drag	Skyv overflaten ut langs dragningen
@@ -1192,6 +1349,7 @@
 	Raggedness	Fillethet
 	Raise columns on object	Reis søyler på objekt
 	Raise columns on selection	Reis søyler på utvalg
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Hevet {0} søyler ved krone {1}: {2} celler lagt til, {3} kuttet.
 	Random	Tilfeldig
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Tilfeldig endring i hver fordypnings dybde og plassering, fra Frø. 0 holder den regelmessig.
 	Random change of each brick's height	Tilfeldig endring av hver mursteins høyde
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Fordypninger jevnt rundt aksen. Et kvadratisk skaft med side s har 4 (s - 1) overflateceller rundt, så 2 (s - 1) riller veksler mellom rille og rygg.
 	Recolor	Farg om
 	Recolor to the active palette slot	Farg om til den aktive palettplassen
+	Recolor: `{0}` is not a slot 0..255	Farg om: `{0}` er ikke en plass 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Farg om: `{0}` er ikke from>to, for eksempel 3>5
+	Recolor: give pairs from>to, such as 3>5	Farg om: oppgi par from>to, for eksempel 3>5
+	Recolored {0} voxels.	Omfargede voksler: {0}.
 	Recolour the surface instead of adding a layer on it.	Farg om overflaten i stedet for å legge et lag på den.
+	Recoloured {0} of {1} matching cells{2}.	Omfarget {0} av {1} samsvarende celler{2}.
 	Recover	Gjenopprett
 	Recover unsaved work	Gjenopprett ulagret arbeid
 	Recover unsaved work?	Gjenopprette ulagret arbeid?
+	Recovered a copy. Save it under a new name.	Gjenopprettet en kopi. Lagre den under et nytt navn.
 	Recovered unsaved work.	Ulagret arbeid er gjenopprettet.
+	Recovery copy failed: {0}	Gjenopprettingskopien mislyktes: {0}
 	Rectangle	Rektangel
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Rektangler som skal fjernes, som en rytter: x y bredde høyde per linje, i bildepiksler som Beskjær (MCP erase).
 	Redo	Gjør om
 	Reduce palette	Reduser palett
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Reduser palett: angi plassene eller #rrggbb-fargene det skal festes til.
 	Reference	Referanse
 	Reference…	Referanse…
 	Refresh	Oppdater
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Fjern nøkkelen valgt på tidslinjen fra alle knokler
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Fjern de faste cellene sveipet dekker i stedet for å fylle: et skrått kutt langs et lukket eller buet omriss. Paletter, Mønster, Periode, Modus og Frø gjelder ikke.
 	Remove this marker (MCP remove_marker).	Fjern denne markøren (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Fjernet modifikatorstabelen; kilden er tilbake. Angre gjenoppretter de modifiserte vokslene.
 	Render	Render
 	Render frame	Render bilde
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	Render-modus viser det strålesporede bildet. Bytt til Rediger for å endre voksler.
+	Repair cancelled; the model is unchanged.	Reparasjonen ble avbrutt; modellen er uendret.
 	Replace	Erstatt
 	Replace manifest	Erstatt manifest
 	Replace the ground in this box, as one undo step	Erstatt grunnen i denne boksen, som ett angresteg
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Erstatt skriver alle celler; Tom legger bare til i tomme celler; Mal farger om faste celler.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Erstatt skriver alle celler; Tom legger bare til i tomme celler; Mal farger om faste celler; Snitt sletter de faste cellene utenfor blandingen.
 	Replace, fill only empty cells, or paint solid ones	Erstatt, fyll bare tomme celler, eller mal faste
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Erstattet den ventende lagringen. Lagrer når bildet når {0} prøver.
 	Reset	Tilbakestill
 	Reset bone	Tilbakestill bein
 	Rest	Hvile
@@ -1266,12 +1436,16 @@
 	Road	Vei
 	Road width	Veibredde
 	Road width in cells	Veibredde i celler
+	Road {0}: at least two x y points.	Vei {0}: minst to x y-punkter.
+	Road {0}: numbers only, in x y pairs.	Vei {0}: bare tall, i x y-par.
 	Roads	Veier
 	Rock	Fjell
 	Roll	Rull
 	Rolling hills, or an island that falls to the floor at the edge	Bølgende åser, eller en øy som faller til gulvet ved kanten
 	Root	Rot
 	Rotate 90°	Roter 90°
+	Rotated the object 90° clockwise about {0}.	Roterte objektet 90° med klokken om {0}.
+	Rotated the object 90° counterclockwise about {0}.	Roterte objektet 90° mot klokken om {0}.
 	Rotation	Rotasjon
 	Roughness	Ruhet
 	Round	Rund
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Samplingsfrø: samme frø gir samme støy, bilde etter bilde
 	Sand	Sand
 	Sapwood	Yteved
+	Sapwood: {0}	Yteved: {0}
 	Save	Lagre
 	Save As…	Lagre som…
 	Save Render	Lagre render
+	Save Render cancelled: {0}.	Lagre render avbrutt: {0}.
 	Save a new model	Lagre en ny modell
 	Save changes to {0} before closing?	Lagre endringer i {0} før lukking?
 	Save changes to {0}?	Lagre endringer i {0}?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Lagre denne vendingen som beinets Hvile, så delen beholder vinkelen i filen og glTF-eksporten (MCP set_bone restFromPose)
 	Save to Documents	Lagre i Dokumenter
 	Save to My models	Lagre i Mine modeller
+	Saved a contact sheet of {0} tiles to {1}.	Lagret et kontaktark med {0} ruter til {1}.
+	Saved export profile {0}.	Lagret eksportprofil {0}.
+	Saved render to {0}.	Lagret renderen til {0}.
+	Saved {0} voxels in {1} objects to {2}.	Lagret {0} voksler i {1} objekter til {2}.
+	Saved {0} voxels to {1}.	Lagret voksler: {0} til {1}.
 	Saved {0}.	{0} lagret.
+	Saved {0}. {1}	Lagret {0}. {1}
 	Save…	Lagre…
+	Saving when the frame reaches {0} samples.	Lagrer når bildet når {0} prøver.
 	Scale	Skala
 	Scale across the axis at the origin.	Skala på tvers av aksen ved origo.
 	Scale at the end of the length.	Skala ved slutten av lengden.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Spre kopier
 	Scatter over object	Spre over objekt
 	Scatter over selection	Spre over utvalg
+	Scattered {0} linked copies	Spredte koblede kopier: {0}
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	Spredte {0} av {1} koblede kopier; avstanden gir ikke plass til flere
+	Scattered {0} pieces; {1} found no room.	Spredte {0} biter; {1} fikk ikke plass.
 	Scene	Scene
 	Scene JSON	Scene-JSON
 	Script	Skript
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Frø for det tilfeldige mønsteret.
 	Select a bone to pose it.	Velg et bein for å posere det.
 	Select a clip to play.	Velg et klipp å spille av.
+	Select a region or add voxels first.	Velg et område eller legg til voksler først.
+	Select a region or add voxels to scatter onto.	Velg et område eller legg til voksler å spre på.
+	Select cells to add an ellipsoid over their box.	Velg celler for å legge til en ellipsoide over boksen deres.
+	Select cells to add the ellipsoid that fills their box.	Velg celler for å legge til ellipsoiden som fyller boksen deres.
+	Select cells to add their centre as a point.	Velg celler for å legge til midten deres som et punkt.
+	Select cells to place the marker.	Velg celler for å plassere markøren.
 	Select connected cells.	Velg sammenhengende celler.
 	Select every instance of this template	Velg alle forekomster av denne malen
 	Select instances	Velg forekomster
+	Select the cells to keep clear, such as a ledge top.	Velg cellene som skal holdes fri, for eksempel toppen av en hylle.
 	Select the object and pick the voxels this is about	Velg objektet og vokslene dette gjelder
+	Select the outline's corner cells first.	Velg hjørnecellene i omrisset først.
 	Select the preview to rotate	Velg forhåndsvisningen som skal roteres
 	Select voxels by color	Velg voksler etter farge
 	Selection	Utvalg
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Sett Avfasing i Eksport-delen for å forhåndsvise den her, i redigeringsvisningen.
 	Set the directions, camera, frame, and rows a kind of game uses	Sett retninger, kamera, bilde og rader en type spill bruker
 	Set the export options and budget from a profile .json file	Sett eksportvalg og budsjett fra en profilfil .json
+	Set {0} Carve from views rows from the sheet.	Satte rader i Skjær fra visninger fra arket: {0}.
 	Shade	Skygge
 	Shade cavities on object	Skyggelegg hulrom på objekt
 	Shade cavities on selection	Skyggelegg hulrom på utvalg
@@ -1374,6 +1569,10 @@
 	Shape at selection	Form ved utvalg
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Form: fjern overflødige stråler og legg til én celle på en manglende stråle (som berører kroppen, innenfor alle andre visninger), beholdt bare når visningene stemmer bedre. Farge: hver overflatecelle tar plassen visningene som ser den er enige om, vektet etter hvor rett hver vender mot den, jevnet ut i flekker. Skjær: en celle på en kant som to visninger maler ulikt fjernes når begge fortsatt møter kroppen bak den og stemmer bedre.
 	Shapes	Former
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Former: `{0}` i `{1}` er ikke et tall, sub, int, k=, slot= eller rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Former: `{0}` må begynne med sphere, ellipsoid, box, capsule eller torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Former: ellipsoid tar x y z r eller x y z rx ry rz i `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Former: {0} tar {1} til {2} tall, ikke {3} i `{4}`
 	Shard	Skår
 	Share of boards with a knot along the middle, with Dark.	Andel bord med en kvist langs midten, med Mørk.
 	Share of boards with a nail near each end, with Dark.	Andel bord med en spiker nær hver ende, med Mørk.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Søylenes plass, vanligvis steinen. 0 er den aktive plassen.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Plassen for det mørke indre som ses i mellomrommene mellom klasene. 0 er den første av palettene.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Plass for linjene mellom fordypninger (en kuppels ribber, en søyles lister), bredden for kiler, og celler å heve dem med. Plass 0 lar dem være.
+	Slot {0} is {1}.	Plass {0} er {1}.
 	Slots	Plasser
 	Slots both passes leave alone, such as the eyes.	Plasser begge pass lar være, som øynene.
 	Slots laid out by the pattern; empty is the active slot.	Plasser lagt ut av mønsteret; tom er den aktive plassen.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Plasser som skal ignoreres, som mose, slyngplanter og tau.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Plasser hvis celler aldri fjernes eller farges om, som håndsatte øyne 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Plasser hvis celler tilpasningen aldri fjerner eller farger om, som håndsatte øyne 9 10. De dekker og skjuler fortsatt.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Plasser {0} → {1}; endrede celler: {2}, fjernede prikker: {3}.
+	Slots: {0}	Plasser: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Små tydelige farger (øyne, en munn) får sin egen plass i stedet for å smelte inn i en stor klynge.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Små tydelige farger (øyne, en munn) beholder sin egen plass.
 	Smooth	Glatt
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Utjevningspass over skallet.
 	Smooth selection	Jevn ut utvalg
 	Smooth weight	Glatthetsvekt
+	Smoothed: {0} filled, {1} removed in 1 pass.	Glattet: {0} fylt, {1} fjernet i 1 omgang.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Glattet: {0} fylt, {1} fjernet i {2} omganger.
 	Snap	Fest
 	Snap to grid	Fest til rutenett
 	Snapshot check	Øyeblikksbilde-sjekk
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Flisradius ved basen.
 	Splinters	Fliser
 	Split	Del
+	Split into {0} ({1} cells no path reached).	Delt i {0} ({1} celler som ingen bane nådde).
 	Split object	Del objekt
 	Split parts	Del opp deler
+	Split parts: add a line per part, such as `head 12 30 14`.	Del opp deler: legg til en linje per del, for eksempel `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Del opp deler: linje {0} er navn x y z [x y z ...], navn bone=NAME eller navn marker=NAME
+	Split parts: line {0} needs a name	Del opp deler: linje {0} trenger et navn
+	Split parts: line {0}: `{1}` is not a number	Del opp deler: linje {0}: `{1}` er ikke et tall
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Del opp deler: linje {0}: et plan er nx ny nz ax ay az
+	Split parts: select cells first.	Del opp deler: velg celler først.
+	Split {0} cells into {1} (object {2}).	Celler lagt i {1} (objekt {2}): {0}.
+	Split: `{0}` is not a whole number	Del: `{0}` er ikke et heltall
+	Split: a box is 6 whole numbers, not `{0}`	Del: en boks er 6 heltall, ikke `{0}`
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: tegn modellen fra 4, 8 eller 16 retninger til et spriteark
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Firkant
 	Stack on	Stable på
 	Stagger	Forskyv
+	Staggered:	Forskjøvet:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Sett kopiene oppå et annet objekt, som et terreng, i stedet for et plan ved dette objektets base
 	Start	Start
 	Start the clip over at its end instead of stopping	Start klippet på nytt ved slutten i stedet for å stoppe
@@ -1486,9 +1701,17 @@
 	Straight	Rett
 	Straight spans between the points instead of a smooth curve	Rette spenn mellom punktene i stedet for en glatt kurve
 	Strand	Tråd
+	Strand cancelled.	Tråden avbrutt.
 	Strand length range in cells.	Trådlengdeområde i celler.
+	Strand removed.	Tråden fjernet.
 	Strand {0}	Tråd {0}
 	Strand {0} of {1}	Tråd {0} av {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Tråd {0} av {1}: dra et punkt eller tråden, Shift-klikk setter inn et punkt, Delete fjerner.
+	Strand: click the next point.	Tråd: klikk neste punkt.
+	Strand: place at least two points.	Tråd: plasser minst to punkter.
+	Strand: point inserted.	Tråd: punkt satt inn.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Tråd: punkter: {0}. Enter eller Fullfør legger den til, Esc avbryter.
+	Strand: {0}.	Tråd: {0}.
 	Strands	Tråder
 	Strands: {0}, boxes: {1}	Tråder: {0}, bokser: {1}
 	Strength	Styrke
@@ -1498,6 +1721,11 @@
 	Stripes	Striper
 	Stripes around the tube	Striper rundt røret
 	Stroke	Strøk
+	Stroke: `{0}` is not a number	Strøk: `{0}` er ikke et tall
+	Stroke: a point is x y z, not `{0}`	Strøk: et punkt er x y z, ikke `{0}`
+	Stroke: give at least two points, one per line.	Strøk: oppgi minst to punkter, ett per linje.
+	Stroke: select cells first.	Strøk: velg celler først.
+	Stroked {0} cells ({1} changed){2}.	Celler i strøket: {0} ({1} endret){2}.
 	Style	Stil
 	Sun	Sol
 	Sun colour	Solfarge
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Svai og vugg for palettplasser med bevegelse, bare i redigeringsvisningen
 	Sweep	Sveip
 	Sweeps	Sveip
+	Swept {0} cells along {1} cells of path.	Sveipet {0} celler langs {1} celler av banen.
+	Switch to Render and wait for a sample.	Bytt til Render og vent på en prøve.
 	Symmetric	Symmetrisk
 	Symmetry	Symmetri
 	System Language	Systemspråk
 	TEXCOORD_0 steps for a face-by-face twinkle shader	TEXCOORD_0-trinn for en blinkeshader side for side
 	Take	Ta
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Ta solen og omgivelseslyset fra et lysforvalg, som old_pond.
+	Tap a voxel to pick its color.	Trykk på en voksel for å hente fargen.
 	Tap a voxel, or tap here to cancel	Trykk på en voksel, eller trykk her for å avbryte
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Trykk: av, Rask, Høy (Open Image Denoises kvalitet); Rask tar omtrent halve tiden
 	Taper	Avsmalning
 	Target	Mål
 	Template	Mal
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	Malen `{0}` har {1} voksler; en lagret rommer høyst {2}.
 	Temporal smooth	Temporal utjevning
 	Terrain	Terreng
 	Texture	Tekstur
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstur: grunnfarge-teksturen ganger faktoren ganger vertexfarger, ved overflatens nærmeste punkt. Vertex: bare vertexfarger.
 	That name is taken. Choose another name.	Det navnet er tatt. Velg et annet navn.
-	The table did not open. Try again.	Bordet ble ikke åpnet. Prøv igjen.
 	The Froxel core did not start: {0}	Froxel-kjernen startet ikke: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Store-versjonen kjører i sandkasse: MCP-verktøy når bare filer du åpnet eller lagret her og mappene du gir tilgang til. En mappe med tilgang beholder den etter omstart.
 	The PNG of this view. Several views can be crops of one sheet.	PNG-en for denne visningen. Flere visninger kan være utsnitt av ett ark.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	Den største størrelsen på glb-filen; 0 er ingen grense
 	The leaves' slot	Bladenes plass
 	The length of a tooth along a step, in cells.	Lengden på en tann langs et trinn, i celler.
+	The linked instance `{0}` has no object in the file; its link was left out.	Den koblede forekomsten `{0}` har ikke noe objekt i filen; koblingen ble utelatt.
+	The linked instances could not be read ({0}); each object was kept independent.	De koblede forekomstene kunne ikke leses ({0}); hvert objekt ble beholdt uavhengig.
 	The map's range spans the box along the view.	Kartets område spenner over boksen langs visningen.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Markørens navn, som ledge_top_4m; en markør med samme navn erstattes. glTF-noden får det.
+	The modifier stack of `{0}` has no object in the file; it was left out.	Modifikatorstabelen til `{0}` har ikke noe objekt i filen; den ble utelatt.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Modifikatorstablene kunne ikke leses ({0}); de ble utelatt og vokslene beholdt.
+	The modifiers failed.	Modifikatorene mislyktes.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Modifikatorene ville lage {0} eller flere voksler, over grensen på {1}.
+	The modifiers would put voxels outside the editor's world.	Modifikatorene ville plassere voksler utenfor redigeringsprogrammets verden.
 	The most the surface moves, in cells	Det meste overflaten flyttes, i celler
 	The most the surface moves, in cells.	Det meste overflaten flyttes, i celler.
 	The most triangles the glb may have; 0 is no limit	Flest trekanter i glb; 0 er ingen grense
 	The move was cancelled.	Flyttingen ble avbrutt.
 	The needles' slot	Nålenes plass
+	The object changed while the modifiers ran; that stack change was dropped.	Objektet ble endret mens modifikatorene kjørte; den stabelendringen ble forkastet.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Objekthierarkiet kunne ikke leses ({0}); hvert objekt ble beholdt på toppnivå.
 	The outline's plane; it is extruded along the other axis	Omrissets plan; det ekstruderes langs den andre aksen
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	Forelderen `{0}` til `{1}` finnes ikke i filen; objektet ble latt være på toppnivå.
+	The parent of `{0}` was left out: the object is not in the file.	Forelderen til `{0}` ble utelatt: objektet finnes ikke i filen.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Bildet som skal legges på overflaten: et øye, en munn, et merke. Bakgrunnspiksler lar overflaten være.
 	The plane's cell edge on this axis	Planets cellekant på denne aksen
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Planets koordinat langs aksen i celler; tom er midten av objektets grenser.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Forhåndsvisningen lastes fortsatt.
 	The preview pose as it is in the editor	Forhåndsvisningsposituren slik den er i editoren
 	The same seed gives the same voxels	Samme frø gir samme voksler
+	The scene changed since the check. Check again.	Scenen er endret siden sjekken. Sjekk igjen.
 	The scene changed since this check. Check again.	Scenen er endret siden denne sjekken. Sjekk igjen.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Skjøtplassen, eller Rille for å skjære skjøtene Skjøtdybde celler dypt.
+	The selection lies on a line in this plane; pick another plane or more cells.	Utvalget ligger på en linje i dette planet; velg et annet plan eller flere celler.
 	The selection's centre.	Utvalgets sentrum.
 	The shape generated inside the box	Formen generert inne i boksen
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Formen innskrevet i utvalgets boks. Det aktive objektet beholder cellene inne i den, som de er, og mister resten.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Plassene fargene kvantiseres til, som 3 4 7.
 	The sprite build stopped unexpectedly.	Spritebyggingen stoppet uventet.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Solskivens halve vinkel i grader; 0 er en hard skygge.
+	The table did not open. Try again.	Bordet ble ikke åpnet. Prøv igjen.
 	The table has changes that are not saved.	Bordet har endringer som ikke er lagret.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Malen til `{0}` mangler i filen; den ble gjenoppbygd fra objektets voksler.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleransen: ingen boks rommer en tom blokk så bred på hver akse, så et lasterom, en luke eller et hull minst så bredt forblir åpent. Større gir færre bokser og mer tomt volum fylt; 1 fyller ingenting.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Bordenes øverste lag. Av: toppen av utvalgets boks, eller objektets.
 	The top of the ground	Toppen av grunnen
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Visningen er endret. Et nytt bilde starter når den står stille.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Visningens rektangel i konseptet, i piksler: x y bredde høyde. Tom er hele bildet.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Visningens rektangel i bildet, i piksler: x y bredde høyde. Tom er hele bildet.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Vokslene ble redigert etter at modifikatorene kjørte. Bak inn stabelen for å beholde dem, eller fjern den for å gå tilbake til kilden.
 	The water cells	Vanncellene
 	The way the boards run.	Retningen bordene går.
 	The way the cells curl, across the axis.	Retningen cellene krøller, på tvers av aksen.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Denne froxel er bygget uten clip-funksjonen (cargo build --release --features clip-metal).
 	This model has no parameters.	Denne modellen har ingen parametere.
 	This model has no script.	Denne modellen har ikke noe skript.
+	This object already has a modifier stack.	Dette objektet har allerede en modifikatorstabel.
 	This object carries a script. It runs when you regenerate.	Dette objektet har et skript. Det kjører når du genererer på nytt.
+	This object has no modifier stack.	Dette objektet har ingen modifikatorstabel.
 	Threshold	Terskel
 	Through the solid	Gjennom det faste
 	Tiers	Etasjer
@@ -1652,6 +1901,7 @@
 	Trim	Trim
 	Trim object	Trim objekt
 	Trim selection	Trim utvalg
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Trimmet {0} celler; huden malte {1} og la til {2}.
 	Trunk	Stamme
 	Trunk thickness	Stammetykkelse
 	Tube	Rør
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	Voksler: {0}
 	Voxels: {0} · objects: {1}	Voksler: {0} · objekter: {1}
 	Wait for the sheet to finish	Vent til arket er ferdig
+	Wait for the sheet to finish.	Vent til arket er ferdig.
 	Waiting for permission to follow your hands.	Venter på tillatelse til å følge hendene dine.
 	Walk cycle	Gangsyklus
 	Wall	Vegg
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Uten par: den mørkere og lysere nyansen som faktorer av plassens farge.
 	World	Verden
 	World cells	Verdensceller
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Verdensposisjoner, markører og eksporter er forskjøvet med ({0}, {1}, {2}) fra nodeposisjonene i filen, av en imports sentrering eller en lagring som beholdt den. En glb eller et manifest skrevet i filens eget koordinatsystem vil ikke stemme; trekk forskyvningen fra hvert objekts posisjon for å komme tilbake til det.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Skriv hver celle i et strøk igjen over et plan, så ett strøk redigerer begge sider (MCP mirror på set_voxels og fyllene). Planet er det aktive objektets sentrum med mindre Ved angir det.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Skriv to trekanttall i hjørnet av Lagre forhåndsvisning og hver rute i kontaktarket: det usammenslåtte meshet forhåndsvisningen tegner, og det Fil > Eksporter skriver med Eksport-panelets valg (sammenslåing, fargeatlas). Statuslinjen gir også begge (MCP preview countsLabel og export)
 	Written with Vertex colors only	Skrives bare med Vertexfarger
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Z-bånd
+	Z bands: give whole numbers, such as 0 3 8 12	Z-bånd: oppgi heltall, for eksempel 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-plan for de vannrette kuttene i stedet for Lag, stigende, som 0 3 8 12. Legg ett på hvert dekk og gangnivå.
 	Z up	Z opp
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` og `{1}` oppgir hverandre som forelder; den koblingen ble utelatt.
+	`{0}` is not a palette index 1..255	`{0}` er ikke en palettindeks 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` samsvarer ikke lenger med malen `{1}` (redigert utenfor Froxel); det ble beholdt som et uavhengig objekt.
+	a pattern needs its palette slots, such as 2 3 4	et mønster trenger palettplassene sine, for eksempel 2 3 4
 	active slot	aktiv plass
 	all slots	alle plasser
 	amount	mengde
@@ -1777,6 +2034,7 @@
 	box	boks
 	box {0}..{1} {2}..{3} {4}..{5}	boks {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bro {0}
+	bytes {0} of {1}	byte {0} av {1}
 	central	sentral
 	centre	sentrum
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	nøkkel
 	keys	nøkler
 	leaf slots	bladplasser
+	left Render mode	Render-modus ble forlatt
+	link	kobling
 	make shades	lag nyanser
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	modifikatorstabel
 	never built	aldri bygget
 	no noise	ingen støy
 	no reference	ingen referanse
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	av
 	origin	origo
+	over budget: {0}	over budsjett: {0}
 	padding	marg
 	passes	pass
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	frø
 	seed 	frø 
 	size	størrelse
+	skin	hud
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	plass mørkere [lysere] per plass, adskilt med semikolon; plasser uten par blir. Tom lager nyanser av hver plass' egen farge i ledige palettplasser.
 	square	firkantet
+	strands	tråder
 	taper	avsmalning
 	texture	tekstur
+	texture {0} of {1}	tekstur {0} av {1}
+	the manifest	manifestet
+	the object	objektet
 	the output is missing	utdataene mangler
 	the output was changed by hand	utdataene er endret for hånd
+	the picture changed before it finished	bildet ble endret før det var ferdig
 	the recipe changed	oppskriften er endret
 	the source changed	kilden er endret
 	the source is missing	kilden mangler
+	the view changed	visningen ble endret
 	to	til
+	triangles {0} of {1}	trekanter {0} av {1}
 	u v pairs separated by semicolons.	u v-par adskilt med semikolon.
 	use Layer	bruk Lag
 	vertex	vertex
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	hele rektangelet
+	within budget	innenfor budsjett
 	x takes the values 0, 1/steps .. 1	x tar verdiene 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z nær overflaten, i det aktive objektets lokale celler (eller verdensceller med Verden): dekalen sentreres på nærmeste overflatecelle.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: bildets opp, lagt på overflaten ved punktet. 0 0 1 holder en side oppreist.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, én boks per linje
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 annen kopi venter på neste oppstart.
+	{0} Apply to change the model, or Cancel.	{0} Bruk for å endre modellen, eller Avbryt.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Ferdig; Angre tilbakestiller det. Sjekk igjen for å oppdatere funnene.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Valgte de {1} vokslene som stenger dem inne; et hull gjennom en flate åpner en lomme.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Valgte {1} voksler utenfor den største delen av {2}. {3}
+	{0} added, {1} replaced, {2} kept	{0} lagt til, {1} erstattet, {2} beholdt
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Fliser: {0}, groper: {1}; avdekkede sider: {2}, omfargede celler: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kunne ikke kontrolleres: {1}
+	{0} does not edit voxels in this preview yet.	{0} redigerer ikke voksler i denne forhåndsvisningen ennå.
 	{0} enclosed pockets of {1} empty cells.	{0} lukkede lommer med {1} tomme celler.
 	{0} is empty.	{0} er tom.
 	{0} is hidden and was not checked.	{0} er skjult og ble ikke kontrollert.
+	{0} more warnings.	Flere advarsler: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Objekter med navnet `{1}`: {0}; filen sier ikke hvilket av dem denne oppføringen tilhører: {2}. Oppføringen ble utelatt og vokslene beholdt. Gi ett av objektene nytt navn og angi oppføringen på nytt.
+	{0} objects selected.	Valgte objekter: {0}.
+	{0} parts ({1}).	{0} deler ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Fordypninger: {0}; utskårne celler: {1}, tonede: {2}, tilføyde ribbeceller: {3}; nye nyanser: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} versjon {1} er nyere enn det denne Froxel leser ({2}); den ble utelatt og går tapt når du lagrer. Oppdater Froxel for å beholde den.
+	{0} voxels selected.	Valgte voksler: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · bilder: {2} · {3} px/voksel · pivot {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} celler lagt til, {2} fjernet; trinn på én celle {3} → {4}, lengste rette strekning {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} {1} andre kopier venter på neste oppstart.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · bilde {1} · {2} s · yaw {3}°
 	{0} · triangles: {1}	{0} · trekanter: {1}
 	{0} · {1} d ago	{0} · for {1} d siden
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celler: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokale mesh-enheter: celle (x, y, z) spenner x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` er ikke et tall
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` er ikke en plass 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` er ikke et heltall
+	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` må ha {2} til {3} tall
+	{0}: a cell is x y z, not `{1}`	{0}: en celle er x y z, ikke `{1}`
+	{0}: choose an image or a depth map.	{0}: velg et bilde eller et dybdekart.
 	{0}: fills {1} cells.	{0}: fyller {1} celler.
+	{0}: give {1} whole numbers	{0}: oppgi {1} heltall
 	{0}: removes {1} voxels, fills {2}.	{0}: fjerner {1} voksler, fyller {2}.
 	{0}: removes {1} voxels.	{0}: fjerner {1} voksler.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte deler ({2} separate detaljer, {3} løse grupper), voksler utenfor den største: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksler uten speilbilde over {2}, {3} speilede par med annen farge.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flytter den. Lim inn havner på siden under pekeren.

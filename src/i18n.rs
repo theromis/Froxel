@@ -4,15 +4,17 @@
 //!
 //! Panels wrap a literal in [`tr!`] (or [`trf!`] when it has `{0}`, `{1}`
 //! placeholders, [`trc!`] when it needs a context, or [`tr_mark!`] when it
-//! is translated later, where drawn) and pass schema labels and hints through [`tr`] where they
-//! are drawn. Only what a person reads in the window is translated: MCP,
-//! the command line, Rhai, status replies, file formats, and `ui_inspect`
-//! ids stay English. `docs/localization.md` describes adding a language and
-//! a string; `tests/i18n.rs` fails when a catalog misses a string.
+//! is translated later, where drawn) and pass schema labels and hints through
+//! [`tr`] where they are drawn. The session keeps its messages in English,
+//! built with [`tr_fmt!`], and [`tr_status`] translates them where they are
+//! drawn. Only what a person reads in the window is translated: MCP, the
+//! command line, Rhai, file formats, and `ui_inspect` stay English.
+//! `docs/localization.md` describes adding a language and a string;
+//! `tests/i18n.rs` fails when a catalog misses a string.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::OnceLock;
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
 
 /// One interface language.
 pub struct Language {
@@ -134,7 +136,7 @@ pub(crate) fn key(context: &str, text: &str) -> String {
 
 /// `template` with `{0}`, `{1}`, ... replaced by `args`, so a translation
 /// may put them in another order.
-pub fn fill(template: &str, args: &[&dyn std::fmt::Display]) -> String {
+pub fn fill(template: &str, args: &[&dyn Arg]) -> String {
     let mut out = String::with_capacity(template.len() + 16);
     let mut rest = template;
     while let Some(open) = rest.find('{') {
@@ -146,7 +148,7 @@ pub fn fill(template: &str, args: &[&dyn std::fmt::Display]) -> String {
         });
         match arg {
             Some((value, close)) => {
-                out.push_str(&value.to_string());
+                out.push_str(&value.text());
                 rest = &after[close + 1..];
             }
             None => {
@@ -175,7 +177,7 @@ macro_rules! trf {
     ($text:literal $(, $arg:expr)* $(,)?) => {
         $crate::i18n::fill(
             $crate::i18n::tr($text),
-            &[$(&$arg as &dyn ::std::fmt::Display),*],
+            &[$(&$arg as &dyn $crate::i18n::Arg),*],
         )
     };
 }
@@ -198,6 +200,296 @@ macro_rules! tr_mark {
     ($text:literal) => {
         $text
     };
+}
+
+/// An English message built from a template with `{0}`, `{1}`, ...
+/// placeholders, such as a status line message that MCP and `ui_inspect`
+/// read in English. The template is a catalog key (`tests/i18n.rs` reads it
+/// as it does [`tr!`]), and [`message`] keeps what the text was built from,
+/// so [`tr_status`] can translate it where it is drawn, with the messages
+/// among its arguments. A label of the interface goes in as a [`Name`].
+#[macro_export]
+macro_rules! tr_fmt {
+    ($text:literal $(, $arg:expr)* $(,)?) => {
+        $crate::i18n::message($text, &[$(&$arg as &dyn $crate::i18n::Arg),*])
+    };
+}
+
+/// An argument of [`trf!`] and [`tr_fmt!`].
+pub trait Arg {
+    /// The argument in English.
+    fn text(&self) -> String;
+
+    /// Whether it is a [`Name`].
+    fn is_name(&self) -> bool {
+        false
+    }
+}
+
+impl<T: std::fmt::Display> Arg for T {
+    fn text(&self) -> String {
+        self.to_string()
+    }
+}
+
+/// A marked label ([`tr_mark!`]) as an argument of [`tr_fmt!`], such as the
+/// field a message is about. Any other argument is a value (`Body`,
+/// `frog.vox`), which stays as it is, or a message of its own: one from
+/// [`tr_fmt!`], or a marked sentence with its full stop.
+pub struct Name<'a>(pub &'a str);
+
+impl Arg for Name<'_> {
+    fn text(&self) -> String {
+        self.0.to_owned()
+    }
+
+    fn is_name(&self) -> bool {
+        true
+    }
+}
+
+/// [`fill`] for [`tr_fmt!`]: the English text, remembering its template and
+/// arguments for [`tr_status`].
+pub fn message(template: &'static str, args: &[&dyn Arg]) -> String {
+    let text = fill(template, args);
+    let args = args.iter().map(|arg| (arg.text(), arg.is_name())).collect();
+    built().add(text.trim(), Parts { template, args });
+    text
+}
+
+/// What a message was built from.
+#[derive(Clone)]
+struct Parts {
+    template: &'static str,
+    /// Each argument in English, and whether it is a [`Name`].
+    args: Vec<(String, bool)>,
+}
+
+/// The messages built lately, by their English text without the space
+/// around it.
+#[derive(Default)]
+struct Built {
+    messages: HashMap<Arc<str>, Parts>,
+    /// The same texts, the oldest first.
+    order: VecDeque<Arc<str>>,
+}
+
+/// More messages than a status line ever holds.
+const MAX_BUILT: usize = 4096;
+
+impl Built {
+    fn add(&mut self, text: &str, parts: Parts) {
+        if let Some(known) = self.messages.get_mut(text) {
+            *known = parts;
+            // Now it is the newest: a message built right before the one it
+            // is an argument of must not make room for that.
+            let at = self.order.iter().rposition(|old| **old == *text);
+            let text = at.and_then(|at| self.order.remove(at));
+            self.order.extend(text);
+            return;
+        }
+        if self.order.len() >= MAX_BUILT {
+            if let Some(oldest) = self.order.pop_front() {
+                self.messages.remove(&oldest);
+            }
+        }
+        let text: Arc<str> = text.into();
+        self.order.push_back(text.clone());
+        self.messages.insert(text, parts);
+    }
+}
+
+fn built() -> MutexGuard<'static, Built> {
+    static BUILT: OnceLock<Mutex<Built>> = OnceLock::new();
+    BUILT
+        .get_or_init(Mutex::default)
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+/// A status line message (English, as the session keeps it for MCP) in the
+/// language shown: each marked text ([`tr_mark!`]) and each message built
+/// with [`tr_fmt!`] in it, alone or joined with others. Anything else, such
+/// as a file name or an operation's own error, stays as it is.
+pub fn tr_status(text: &str) -> String {
+    let index = shown_index();
+    if index == 0 || text.is_empty() {
+        return text.to_owned();
+    }
+    // The messages on the screen are drawn every frame: the last ones drawn
+    // stay here, the latest at the end.
+    type Drawn = (usize, Vec<(String, String)>);
+    static DRAWN: OnceLock<Mutex<Drawn>> = OnceLock::new();
+    let mut drawn = DRAWN
+        .get_or_init(Mutex::default)
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    if drawn.0 != index {
+        *drawn = (index, Vec::new());
+    }
+    let list = &mut drawn.1;
+    let entry = match list.iter().position(|(english, _)| english == text) {
+        Some(at) => list.remove(at),
+        None => (text.to_owned(), translate(index, text)),
+    };
+    let shown = entry.1.clone();
+    if list.len() >= 64 {
+        list.remove(0);
+    }
+    list.push(entry);
+    shown
+}
+
+/// [`tr_status`] in `LANGUAGES[index]`.
+fn translate(index: usize, text: &str) -> String {
+    // A message alone may be any marked text, a label too.
+    match trimmed(index).get(text.trim()) {
+        Some(shown) => in_place_of(text, shown),
+        None => translate_joined(index, text, 0),
+    }
+}
+
+/// `text` with each message in it translated, and what is between them, or
+/// in no catalog, kept. `depth` counts the messages it is an argument of.
+fn translate_joined(index: usize, text: &str, depth: usize) -> String {
+    if let Some(shown) = translate_message(index, text, depth) {
+        return shown;
+    }
+    if !text.trim().contains(' ') {
+        return text.to_owned();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while !rest.is_empty() {
+        let found = leading_message(index, rest)
+            .and_then(|len| Some((len, translate_message(index, &rest[..len], depth)?)));
+        let len = match found {
+            Some((len, shown)) => {
+                out.push_str(&shown);
+                len
+            }
+            None => {
+                let len = next_start(rest);
+                out.push_str(&rest[..len]);
+                len
+            }
+        };
+        rest = &rest[len..];
+    }
+    out
+}
+
+/// `text` translated when it is one message: one that [`message`] built, or
+/// a marked sentence.
+fn translate_message(index: usize, text: &str, depth: usize) -> Option<String> {
+    let core = text.trim();
+    let catalog = trimmed(index);
+    // The lock ends with the statement: the arguments look messages up too.
+    let parts = built().messages.get(core).cloned();
+    let Some(parts) = parts else {
+        // In an argument a phrase ("edge filter") may be an object's name.
+        let message = is_sentence(core) && (depth == 0 || ends_sentence(core));
+        let shown = catalog.get(core).filter(|_| message)?;
+        return Some(in_place_of(text, shown));
+    };
+    // Messages nest a few deep; more would be one that holds itself.
+    if depth >= 8 {
+        return None;
+    }
+    let template = catalog.get(parts.template.trim())?;
+    let args: Vec<String> = parts
+        .args
+        .into_iter()
+        .map(|(arg, is_name)| {
+            if is_name {
+                catalog.get(arg.trim()).map_or(arg, |shown| (*shown).into())
+            } else {
+                translate_joined(index, &arg, depth + 1)
+            }
+        })
+        .collect();
+    let args: Vec<&dyn Arg> = args.iter().map(|arg| arg as &dyn Arg).collect();
+    Some(in_place_of(text, &fill(template, &args)))
+}
+
+/// `shown` with the space that `text` has around it.
+fn in_place_of(text: &str, shown: &str) -> String {
+    let start = text.len() - text.trim_start().len();
+    let end = text.trim_end().len().max(start);
+    format!("{}{shown}{}", &text[..start], &text[end..])
+}
+
+/// Whether a marked text reads as a message. A label ("Rounded box") or a
+/// single word is as likely an object's name or a value.
+fn is_sentence(text: &str) -> bool {
+    text.contains(' ') && (!text.starts_with(char::is_uppercase) || text.contains(['.', ':']))
+}
+
+fn ends_sentence(text: &str) -> bool {
+    text.ends_with(['.', ':', '!', '?'])
+}
+
+/// The length of the longest message `text` starts with, after any space.
+fn leading_message(index: usize, text: &str) -> Option<usize> {
+    let core = text.trim_start();
+    let built = built();
+    let messages = built.messages.keys().map(|message| &**message);
+    let sentences = trimmed(index)
+        .keys()
+        .map(String::as_str)
+        .filter(|sentence| is_sentence(sentence))
+        // One without a full stop is a message only where the text ends one.
+        .filter(|sentence| {
+            ends_sentence(sentence)
+                || core
+                    .strip_prefix(sentence)
+                    .is_some_and(|rest| !rest.starts_with(char::is_whitespace))
+        });
+    let longest = messages
+        .chain(sentences)
+        .filter(|message| core.strip_prefix(message).is_some_and(ends_message))
+        .map(str::len)
+        .max()?;
+    (longest > 0).then_some(text.len() - core.len() + longest)
+}
+
+/// Whether a message may end where `rest` begins.
+fn ends_message(rest: &str) -> bool {
+    let mut chars = rest.chars();
+    match chars.next() {
+        None => true,
+        Some('.' | ',' | ';' | ':' | ')') => chars.next().is_none_or(|c| !c.is_alphanumeric()),
+        Some(c) => c.is_whitespace(),
+    }
+}
+
+/// How much of `text` to keep as it is before a message may start again:
+/// past a sentence, a colon, or whatever is not a word.
+fn next_start(text: &str) -> usize {
+    if !text.starts_with(char::is_alphanumeric) {
+        return text.chars().next().map_or(0, char::len_utf8);
+    }
+    [". ", ": ", "; ", "! ", "? ", "\n"]
+        .iter()
+        .filter_map(|mark| Some(text.find(mark)? + mark.len()))
+        .min()
+        .unwrap_or(text.len())
+}
+
+/// `LANGUAGES[index]`'s catalog without contexts, the space around each
+/// source and translation trimmed: a message such as
+/// `" This file carries a script."` is marked with the space that joins it
+/// to the one before it.
+fn trimmed(index: usize) -> &'static HashMap<String, &'static str> {
+    static ALL: OnceLock<Vec<OnceLock<HashMap<String, &'static str>>>> = OnceLock::new();
+    let all = ALL.get_or_init(|| LANGUAGES.iter().map(|_| OnceLock::new()).collect());
+    all[index].get_or_init(|| {
+        catalog(index)
+            .iter()
+            .filter(|(source, _)| !source.contains('\u{4}'))
+            .map(|(source, shown)| (source.trim().to_owned(), shown.trim()))
+            .collect()
+    })
 }
 
 /// The parsed catalog of `LANGUAGES[index]`, read once.

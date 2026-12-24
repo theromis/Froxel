@@ -4,6 +4,7 @@
 //! same highlight as Marquee, so the palette never changes. Any change to the
 //! checked objects makes the findings stale until the next check.
 use super::{Cell, Cells, EditorMode, Session, Volume};
+use crate::i18n::{Arg, Name};
 use std::collections::HashMap;
 use std::thread::JoinHandle;
 
@@ -67,7 +68,7 @@ pub(crate) type RepairPlan = (Vec<Cell>, Vec<(Cell, u8)>);
 impl Finding {
     /// The finding in English, as the status line and MCP give it.
     pub fn text(&self) -> String {
-        self.describe(|template, args| crate::i18n::fill(template, args))
+        self.describe(crate::i18n::message)
     }
 
     /// The finding in the interface language, as the panel shows it.
@@ -76,7 +77,7 @@ impl Finding {
     }
 
     /// The finding's sentences, each an English template filled by `fill`.
-    fn describe(&self, fill: impl Fn(&'static str, &[&dyn std::fmt::Display]) -> String) -> String {
+    fn describe(&self, fill: impl Fn(&'static str, &[&dyn Arg]) -> String) -> String {
         let name = &self.name;
         match &self.kind {
             Kind::Empty => fill(tr_mark!("{0} is empty."), &[name]),
@@ -224,9 +225,7 @@ pub struct Preview {
 impl Preview {
     /// The repair's effect in English, as the status line gives it.
     pub fn text(&self) -> String {
-        self.describe(self.repair.label(), |template, args| {
-            crate::i18n::fill(template, args)
-        })
+        self.describe(self.repair.label(), crate::i18n::message)
     }
 
     /// The repair's effect in the interface language, as the panel shows it.
@@ -236,17 +235,13 @@ impl Preview {
         })
     }
 
-    fn describe(
-        &self,
-        label: &str,
-        fill: impl Fn(&'static str, &[&dyn std::fmt::Display]) -> String,
-    ) -> String {
+    fn describe(&self, label: &str, fill: impl Fn(&'static str, &[&dyn Arg]) -> String) -> String {
         match (self.remove.len(), self.fill.len()) {
-            (n, 0) => fill(tr_mark!("{0}: removes {1} voxels."), &[&label, &n]),
-            (0, n) => fill(tr_mark!("{0}: fills {1} cells."), &[&label, &n]),
+            (n, 0) => fill(tr_mark!("{0}: removes {1} voxels."), &[&Name(label), &n]),
+            (0, n) => fill(tr_mark!("{0}: fills {1} cells."), &[&Name(label), &n]),
             (r, f) => fill(
                 tr_mark!("{0}: removes {1} voxels, fills {2}."),
-                &[&label, &r, &f],
+                &[&Name(label), &r, &f],
             ),
         }
     }
@@ -321,12 +316,13 @@ impl Finding {
                     let slot = (1..256)
                         .max_by_key(|&s| (votes[s], std::cmp::Reverse(s)))
                         .filter(|&s| votes[s] > 0)
-                        .ok_or("A pocket has no walls.")? as u8;
+                        .ok_or(tr_mark!("A pocket has no walls."))?
+                        as u8;
                     fill.extend(pocket.iter().map(|c| (*c, slot)));
                 }
                 Ok((Vec::new(), fill))
             }
-            _ => Err("Nothing to repair.".into()),
+            _ => Err(tr_mark!("Nothing to repair.").into()),
         }
     }
 }
@@ -619,7 +615,7 @@ impl Session {
     /// its largest part and frame them. Refused once the scene has changed.
     pub fn focus_finding(&mut self, index: usize) -> Result<(), String> {
         if self.model_check.stale(&self.objects) {
-            return Err("The scene changed since the check. Check again.".into());
+            return Err(tr_mark!("The scene changed since the check. Check again.").into());
         }
         self.model_check.preview = None;
         let finding = self
@@ -628,7 +624,7 @@ impl Session {
             .as_ref()
             .and_then(|list| list.get(index))
             .cloned()
-            .ok_or("No such finding.")?;
+            .ok_or(tr_mark!("No such finding."))?;
         self.select_object(finding.object);
         self.editor_mode = EditorMode::Model;
         let cells = &self.objects[finding.object].cells;
@@ -651,14 +647,15 @@ impl Session {
             self.distance = (ext * 3.0).clamp(6.0, 800.0);
         }
         self.status = match finding.kind {
-            Kind::Disconnected { .. } => format!(
-                "{} Picked {} voxels outside the largest part of {}. {CONTACT}",
+            Kind::Disconnected { .. } => tr_fmt!(
+                "{0} Picked {1} voxels outside the largest part of {2}. {3}",
                 finding.text(),
                 picks.len(),
-                finding.name
+                finding.name,
+                CONTACT
             ),
-            Kind::Cavities { .. } if !picks.is_empty() => format!(
-                "{} Picked the {} voxels walling them in; a hole through a face opens a pocket.",
+            Kind::Cavities { .. } if !picks.is_empty() => tr_fmt!(
+                "{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.",
                 finding.text(),
                 picks.len()
             ),
@@ -686,7 +683,7 @@ impl Session {
         if !preview.remove.is_empty() {
             self.set_picked(preview.remove.iter().copied().collect());
         }
-        self.status = format!("{} Apply to change the model, or Cancel.", preview.text());
+        self.status = tr_fmt!("{0} Apply to change the model, or Cancel.", preview.text());
         self.model_check.preview = Some(preview.clone());
         Ok(preview)
     }
@@ -698,20 +695,22 @@ impl Session {
             .model_check
             .preview
             .take()
-            .ok_or("Preview a repair first.")?;
+            .ok_or(tr_mark!("Preview a repair first."))?;
         if self.model_check.stale(&self.objects) {
             self.clear_picked();
-            return Err("The scene changed since the check. Check again.".into());
+            return Err(tr_mark!("The scene changed since the check. Check again.").into());
         }
         let object = self.model_check.findings.as_ref().expect("checked")[preview.finding].object;
         self.transaction(|doc| {
             let cells = &mut doc.objects[object].cells;
             for c in &preview.remove {
-                cells.remove(c).ok_or("A cell to remove is gone.")?;
+                cells
+                    .remove(c)
+                    .ok_or(tr_mark!("A cell to remove is gone."))?;
             }
             for (c, slot) in &preview.fill {
                 if cells.insert(*c, *slot).is_some() {
-                    return Err("A cell to fill is already solid.".into());
+                    return Err(tr_mark!("A cell to fill is already solid.").into());
                 }
             }
             Ok(())
@@ -719,8 +718,8 @@ impl Session {
         self.clear_picked();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         let changed = preview.remove.len() + preview.fill.len();
-        self.status = format!(
-            "{} Done; Undo reverts it. Check again to update the findings.",
+        self.status = tr_fmt!(
+            "{0} Done; Undo reverts it. Check again to update the findings.",
             preview.text()
         );
         Ok(changed)
@@ -730,7 +729,7 @@ impl Session {
     pub fn cancel_repair(&mut self) {
         if self.model_check.preview.take().is_some() {
             self.clear_picked();
-            self.status = "Repair cancelled; the model is unchanged.".into();
+            self.status = tr_mark!("Repair cancelled; the model is unchanged.").into();
         }
     }
 }

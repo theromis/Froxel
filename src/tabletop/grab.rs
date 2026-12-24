@@ -134,7 +134,7 @@ impl Tabletop {
             b1: pb,
             start: self.placement,
         });
-        self.status = "Move, turn or scale with both hands.".into();
+        self.status = tr!("Move, turn or scale with both hands.").into();
         Outcome::Grabbed
     }
 
@@ -189,7 +189,7 @@ impl Tabletop {
         self.ignore(grab.a);
         self.ignore(grab.b);
         self.placement = grab.start;
-        self.status = "The move was cancelled.".into();
+        self.status = tr!("The move was cancelled.").into();
         true
     }
 }

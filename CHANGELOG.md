@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- The status line is translated: its messages after an operation, its
+  hints, and its errors from the panels' fields were English in every
+  language (on a phone or tablet even the idle hint). Sprite Studio's and
+  the Model Library's messages, a phone's file prompts, and two file dialog
+  titles are translated too. MCP `ui_inspect` still reports the status in
+  English.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.

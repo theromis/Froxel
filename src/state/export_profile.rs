@@ -21,7 +21,7 @@ impl Session {
         self.export_budget = profile.budget.clone();
         self.export_profile = Some(profile.name.clone());
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status = format!("Export profile {}.", profile.name);
+        self.status = tr_fmt!("Export profile {0}.", profile.name);
         Ok(())
     }
 
@@ -72,9 +72,9 @@ impl Session {
         self.status = match super::storage::replace(&path, format!("{text}\n").as_bytes()) {
             Ok(()) => {
                 self.export_profile = Some(stem);
-                format!("Saved export profile {}.", path.display())
+                tr_fmt!("Saved export profile {0}.", path.display())
             }
-            Err(e) => format!("Could not write {}: {e}", path.display()),
+            Err(e) => tr_fmt!("Could not write {0}: {1}", path.display(), e),
         };
     }
 
@@ -104,7 +104,9 @@ impl Session {
     /// section's options, budget, origin, and collision (MCP export_tileset).
     pub fn export_tileset_dialog(&mut self) {
         let Some(path) = dialog::pick_save(
-            Some("Export tileset — a glb with a node per tile and a .tileset.json"),
+            Some(tr_mark!(
+                "Export tileset — a glb with a node per tile and a .tileset.json"
+            )),
             "glTF",
             &["glb"],
             "tiles.glb",
@@ -146,19 +148,21 @@ impl Session {
         params["collision"] = self.tileset_collision.into();
         let reply = crate::remote::apply(self, "mesh.export_tileset", &params)?;
         let tiles = reply["tiles"].as_array().map_or(0, Vec::len);
-        let verdict = crate::export::profile::summary(&reply["budget"])
-            .map(|over| format!(", {over}"))
-            .unwrap_or_default();
-        let palette = if atlas {
-            " with the palette texture (the colour atlas needs one mesh)"
-        } else {
-            ""
-        };
-        Ok(format!(
-            "Exported {tiles} tiles, {} triangles, to {}{palette}{verdict}.",
+        let mut message = tr_fmt!(
+            "Exported {0} tiles, {1} triangles, to {2}.",
+            tiles,
             reply["triangles"],
             path.display()
-        ))
+        );
+        if atlas {
+            message.push_str(tr_mark!(
+                " The tiles use the palette texture: the colour atlas needs one mesh."
+            ));
+        }
+        if let Some(over) = crate::export::profile::summary(&reply["budget"]) {
+            message.push_str(&tr_fmt!(" The tileset is {0}.", over));
+        }
+        Ok(message)
     }
 
     pub fn export_budget_mut(&mut self) -> Option<&mut Budget> {

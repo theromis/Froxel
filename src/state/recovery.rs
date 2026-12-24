@@ -144,7 +144,7 @@ impl CopyFile {
         session.name_hint = Some(self.recovered_name());
         session.mark_unsaved();
         session.frame_camera();
-        session.status = "Recovered a copy. Save it under a new name.".into();
+        session.status = tr_mark!("Recovered a copy. Save it under a new name.").into();
         Ok(())
     }
 }
@@ -514,7 +514,7 @@ impl Recovery {
         session: &mut Session,
     ) -> Result<(), String> {
         if i >= self.pending.len() {
-            return Err(format!("No recovery copy {i}"));
+            return Err(tr_fmt!("No recovery copy {0}", i));
         }
         self.recover(i, session)
     }
@@ -552,7 +552,7 @@ impl Recovery {
         }
         if self.pending.is_empty() {
             if let Err(e) = self.tick(session) {
-                session.status = format!("Recovery copy failed: {e}");
+                session.status = tr_fmt!("Recovery copy failed: {0}", e);
                 eprintln!("{}", session.status);
             }
             ctx.request_repaint_after(if self.writer.is_some() {
@@ -651,12 +651,18 @@ impl Recovery {
         self.owned.push(copy);
         let others = self.pending.len();
         if others > 0 {
-            let others = if others == 1 {
-                "1 other copy waits".to_owned()
+            session.status = if others == 1 {
+                tr_fmt!(
+                    "{0} 1 other copy waits for the next launch.",
+                    session.status
+                )
             } else {
-                format!("{others} other copies wait")
+                tr_fmt!(
+                    "{0} {1} other copies wait for the next launch.",
+                    session.status,
+                    others
+                )
             };
-            session.status = format!("{} {others} for the next launch.", session.status);
         }
         self.pending.clear();
         Ok(())

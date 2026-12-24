@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (kihagyva: {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 A Fedettség {1} érintett cellából {0} cellát tartott meg, ebből {2} cellát a vékony részekért.
+	 Neck cut: {0} cells.	 Nyaknál levágott cellák: {0}.
+	 Split {0} cells into {1}.	 {0} cella leválasztva ide: {1}.
+	 The mesh has {0} open edges.	 A háló nyitott élei: {0}.
+	 The runner-up turn scores within 0.01: check it.	 A második legjobb forgatás kevesebb mint 0.01-dal marad el: ellenőrizze az eredményt.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 A csempék a paletta textúráját használják: a színatlaszhoz egy háló kell.
+	 The tileset is {0}.	 A csempekészlet: {0}.
+	 This file carries a script.	 Ez a fájl szkriptet tartalmaz.
+	 {0} cells are not joined to the apex and were left alone.	 {0} cella nem kapcsolódik a csúcshoz, ezek változatlanok maradtak.
+	 {0} cells changed.	 {0} cella megváltozott.
+	 {0} cells in {1} parts are thinner than {2} cells.	 {0} cella {1} részben vékonyabb {2} cellánál.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 {0} cella {1} részben vékonyabb {2} cellánál{3}.
+	 {0} new slots.	 {0} új hely.
+	 {0} over budget.	 Kereten felül: {0}.
+	 {0} picture cells ran off the surface.	 {0} képcella lecsúszott a felületről.
+	 {0} rays met too steep a surface.	 {0} sugár túl meredek felületbe ütközött.
+	 {0} samples found no surface within reach.	 {0} minta nem talált felületet elérhető távolságban.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(az alak a határokból adódik)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, minden ellenőrzés rendben
 	, from the script	, a szkriptből
+	, {0} more on the mirrored side	, további {0} a tükrözött oldalon
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 csak horpaszt, 0 horpaszt és domborít, 1 csak domborít.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 az alapsugarat a csúcsig tartja; 1 egy cellára vékonyítja.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 egyenletesen szórja a darabokat a dobozban; 1 a közepére halmozza őket.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. A felfújás és leeresztés ecsetvonásonként legfeljebb erősség × sugár / 2 cellát tol; a megragadás 1-nél a teljes húzást mozgatja.
+	1 object selected.	1 objektum kijelölve.
 	2x2 supersampling; off keeps hard pixel edges	2x2 szuperszámpling; kikapcsolva éles pixelszélek
 	4-side	4 oldalú
 	8-side	8 oldalú
+	; the largest, {0} cells, spans {1} to {2}	; a legnagyobb, {0} cellás rész kiterjedése {1} – {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Egy .glb, .gltf vagy .obj fájl (a .mtl fájljával és textúráival). Az alapértelmezett glTF-jelenet minden primitívje a csomópont-transzformációival olvasódik be.
+	A cell to fill is already solid.	A kitöltendő cella már tömör.
+	A cell to remove is gone.	Az eltávolítandó cella már nincs meg.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Annak a résznek egy x y z cellája, amelyen a Törlés, Mozgatás és Felosztás dolgozik, helyi cellákban; a legközelebbi tömör cellához illeszkedik.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Az a szín, amely a nézetek pixeleinek ennél kisebb hányadát fedi (szemek, pupillák, orrlyukak), megtartja celláit, és egyetlen cella sem kapja meg, hacsak egy nézet oda nem festi.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	A korona alatt végződő oszlop levágja a falat maga fölött, így a korona egyenetlen. Ki: az oszlopok csak cellákat adnak hozzá.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Görbe a pontokon át egyenes szakaszok helyett
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Ugyanannak a kivágásnak szürke mélységtérképe, közel fehér, távol fekete (egy képgenerátor mélységmenete, vagy Depth Anything V2 szürkeárnyalatos kimenettel). A felülete előtti cellák kifaragódnak, így a kerek forma kereknek adódik. Nézetkép nélkül a térkép sziluettje használatos.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Maszk-PNG: csak a koncepció tintája alatti pixelei maradnak (az átlátszó vagy a szegélyszín üres, így fekete alapon fehér is működik); az Invertálás ehelyett elveti őket (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Egy módosítóverem legfeljebb {0} módosítót tartalmazhat; ebben {1} van.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Új objektum az aktív objektum helyén, vagy egy meglévő. A cellák mindkét esetben megtartják világbeli helyüket.
+	A parent needs a unique name: {0}	A szülőnek egyedi név kell: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Egy pixel leáll, ha a zaja ez alá esik; alacsonyabb tisztább
+	A pocket has no walls.	Egy zsebnek nincsenek falai.
 	A point on the break plane, in local cells.	Egy pont a törési síkon, helyi cellákban.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	A projekt kamera-előbeállítás JSON fájlja: a game eleme a kamera Játéknézete és az Összevetés Játéka, a felhasználó camera_presets.json fájlja és a beépített fölött (MCP preview, compare_silhouette és set_view presets)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	A projekt fény-előbeállítás JSON fájlja, az Előnézeti fényben kínálva a felhasználó lighting_presets.json fájlja és a beépítettek mellett (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Hozzáadás a kedvencekhez
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	A látható cellák hozzáadása a jelenet mellé statikus objektumokként. A rig, a szkriptek és a szálak a könyvtárban maradnak.
 	Add, remove, or paint	Hozzáadás, eltávolítás vagy festés
+	Added a modifier stack. Its source is a copy of the cells now.	Módosítóverem hozzáadva. A forrása most a cellák másolata.
 	Added {0} to My models.	{0} hozzáadva a Saját modellekhez.
 	After	Után
 	Algae	Alga
@@ -141,6 +169,8 @@
 	Bake scene…	Jelenet sütése…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	A szkript sütése egy variáns-JSON fájl minden paraméterkészletére egyszer, készletenként .vox és .glb írása ezekkel a beállításokkal, majd a mappa manifesztjének frissítése: ezek a készletek név szerint lecserélik bejegyzéseiket, a többi megmarad (MCP export_variants)
 	Bake with the Light section's sun direction.	Sütés a Fény szakasz napirányával.
+	Baked the modifiers into the voxels.	A módosítók beégetve a voxelekbe.
+	Baked {0} instances to {1}: {2} triangles.	{0} példány kisütve ide: {1}, {2} háromszög.
 	Balanced	Kiegyensúlyozott
 	Band	Sáv
 	Band length along the tube in cells	Sávhossz a cső mentén cellákban
@@ -150,6 +180,7 @@
 	Bare	Csupasz
 	Bark	Kéreg
 	Bark slot	Kéreghely
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Kéreg: {0} lemez, {1} cella vágva, {2} kosszal, {3} repedés
 	Before	Előtte
 	Bend	Hajlítás
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	A hajlítás egy irányba görbíti a cellákat; a szűkítés a tengelyen keresztben méretezi őket; a csavarás körülötte forgatja; az elmozdítás zajjal ki-be tolja a felületet, dudorokhoz és göcsökhöz; a lépték egy részt (fejet, szemet, uszonyt) nagyít egy pont körül sima lecsengéssel, hogy egy kis lény részletei megkapják a szükséges cellákat.
@@ -163,8 +194,10 @@
 	Blend	Keverés
 	Blend shapes	Alakzatok keverése
 	Blend the shapes again mirrored across x about the object's centre.	Az alakzatok újrakeverése x mentén tükrözve az objektum középpontja körül.
+	Blended {0} shapes into {1} cells ({2} changed).	{0} alakzat összekeverve {1} cellába ({2} megváltozott).
 	Blocks	Blokkok
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	A Blokkok a formát Méret cellás kockákba kvantálja újra, így minden lépcső Méret magas (a darabos koncepciókocka-hatás). A Lépcsőzés a felső felület egycellás lépcsőinek széleit fogakba tolja, hogy ne fussanak hosszú, egyenletes szintvonalakban.
+	Blocks:	Blokkok:
 	Bloom	Bloom
 	Bloom chance	Virágzás esélye
 	Bloom slots beside the strands; empty grows none.	Virághelyek a szálak mellett; üresen nem nő virág.
@@ -194,6 +227,7 @@
 	Bricks	Téglák
 	Bricks: {0}	{0} tégla
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Egy másik .vox klipjeinek átvitele erre a csontvázra csontnév szerint, a mozgások a méretéhez igazítva
+	Broke off {0} cells; {1} splinters.	{0} cella letörve; {1} szilánk.
 	Broken	Törött
 	Browse models and add the current document	Modellek böngészése és a jelenlegi dokumentum hozzáadása
 	Brush	Ecset
@@ -209,6 +243,9 @@
 	Build {0} stale	Elavultak építése: {0}
 	Building the sheet…	A lap készül…
 	Building {0}…	{0} épül…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Terep építve: {0} talaj- és {1} vízcella, csúcs {2}.
+	Built {0} outputs.	{0} kimenet felépítve.
+	Built {0} outputs; {1} failed: {2}: {3}	{0} kimenet felépítve; {1} sikertelen: {2}: {3}
 	Bump size in cells	Dudorméret cellákban
 	Bump size in cells.	Dudorméret cellákban.
 	Bytes	Bájt
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	A mélységtérkép minden tartományának külön kalibrálása a sziluettekhez.
 	Camera	Kamera
 	Camera presets	Kamera-előbeállítások
+	Camera presets: {0}.	Kamera-előbeállítások: {0}.
 	Camera presets…	Kamera-előbeállítások…
 	Cancel	Mégse
 	Cancelled: the last finished sheet is shown.	Megszakítva: az utolsó kész lap látható.
@@ -229,7 +267,9 @@
 	Carve	Faragás
 	Carve from views	Faragás nézetekből
 	Carve from views row	Faragás nézetekből sor
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Faragás nézetekből: a Pixel arthoz Méret kell, például 0 20 0 a 20 cella hosszúsághoz.
 	Carve's views	A faragás nézetei
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	{0} cella kifaragva egy {1} dobozban, határok: {2} – {3}.
 	Catalog	Katalógus
 	Cavity	Üregek
 	Cell	Cella
@@ -271,6 +311,8 @@
 	Children: {0}	Gyermekek: {0}
 	Chip	Csorba
 	Chip size	Csorbaméret
+	Choose a .glb, .gltf, or .obj to import.	Válasszon .glb, .gltf vagy .obj fájlt az importáláshoz.
+	Choose a file name without a path.	Válasszon fájlnevet útvonal nélkül.
 	Choose a folder of VOX files or a generated library containing library.json	Válasszon VOX fájlokat tartalmazó mappát vagy library.json-t tartalmazó generált könyvtárat
 	Choose a mesh and import it.	Válasszon hálót, és importálja.
 	Choose a model name without a path.	Válasszon modellnevet útvonal nélkül.
@@ -291,6 +333,7 @@
 	Clear	Ürítés
 	Clear object	Objektum ürítése
 	Clear pose	Póz törlése
+	Cleared {0} cells of {1}.	{0} cella törölve innen: {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Kattintson vagy húzza a lejátszófej mozgatásához; a jelek a klip kulcsai: kattintással kijelöl, húzással áthelyez egyet
 	Click points on a surface; click a strand to edit it.	Kattintson pontokra egy felületen; egy szálra kattintva szerkesztheti.
 	Clips	Klipek
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Tekercssugár a doboz hányadaként
 	Collision	Ütközés
 	Collision from voxels	Ütközők voxelekből
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Ütközés: {0} doboz, a tömör rész {1}%-a lefedve, {2} üres cella kitöltve.
 	Color	Szín
+	Color {0}.	Szín: {0}.
 	Color. Long-press, then tap a voxel to pick its color	Szín. Hosszan nyomja, majd koppintson egy voxelre a színe felvételéhez
 	Colors	Színek
 	Colour	Szín
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Oszlopok: véletlen szélességű függőleges oszlopok fekvőhézagokkal. Kötéssorok: futókötéses blokkok. Repedések: szabálytalan repedéshálózat.
 	Compare	Összevetés
 	Compare silhouette	Sziluett összevetése
+	Compare: choose a concept image.	Összevetés: válasszon koncepcióképet.
 	Components	Komponensek
+	Components: select cells first.	Komponensek: előbb jelöljön ki cellákat.
+	Components: set a seed cell of the part first (Seed at selection).	Komponensek: előbb adja meg a rész egy magcelláját (Mag a kijelölésnél).
 	Concept	Koncepció
 	Cone	Kúp
 	Confirm delete	Törlés megerősítése
@@ -336,6 +384,8 @@
 	Connectivity	Összefüggőség
 	Connector	Csatlakozó
 	Constant	Állandó
+	Copied palette {0}.	Paletta másolva: {0}.
+	Copied {0} voxels.	{0} voxel másolva.
 	Copies in all, the input first	Másolatok összesen, az eredetivel együtt
 	Copies that share these voxels: editing one changes them all.	Közös voxelű másolatok: az egyik szerkesztése mindet módosítja.
 	Copy	Másolás
@@ -347,8 +397,11 @@
 	Corner rounding.	Sarkok lekerekítése.
 	Corners	Sarkok
 	Corners (26)	Sarkok (26)
+	Could not create {0}: {1}	Nem sikerült létrehozni: {0}: {1}
+	Could not read {0}: {1}	Nem sikerült beolvasni: {0}: {1}
 	Could not remember folder: {0}	A mappa megjegyzése sikertelen: {0}
 	Could not save favorites: {0}	A kedvencek mentése sikertelen: {0}
+	Could not start the modifiers: {0}	A módosítók nem indíthatók: {0}
 	Could not write {0}: {1}	{0} írása sikertelen: {1}
 	Count	Darabszám
 	Count parts	Részek számlálása
@@ -389,11 +442,18 @@
 	Cut recesses on object	Mélyedések vágása az objektumon
 	Cut recesses on selection	Mélyedések vágása a kijelölésen
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	A cső egyenesre vágása az első és utolsó pontjánál lekerekítés helyett, csövekhez, korongokhoz, peremekhez és kerekekhez
+	Cut {0} joint cells, {1} with dirt.	{0} illesztéscella vágva, {1} kosszal.
+	Cut {0} voxels.	{0} voxel kivágva.
 	Cylinder	Henger
 	Dab radius in cells.	Ecsetfolt sugara cellákban.
 	Dark	Sötét
+	Darkened {0} cells, lightened {1}; {2} new shades.	{0} cella sötétítve, {1} világosítva; {2} új árnyalat.
 	De-terrace	Teraszosság eltüntetése
 	Decal	Matrica
+	Decal: choose an image.	Matrica: válasszon képet.
+	Decal: select cells first.	Matrica: előbb jelöljön ki cellákat.
+	Decal: {0} `{1}` is not a number	Matrica: {0} `{1}` nem szám
+	Decal: {0} is x y z	Matrica: {0} formája x y z
 	Decide next launch	Döntés a következő indításkor
 	Deepest pit in cells.	Legmélyebb gödör cellákban.
 	Deepest point of a recess, in cells in from the outer surface.	A mélyedés legmélyebb pontja, cellákban a külső felülettől befelé.
@@ -403,6 +463,7 @@
 	Deform	Deformálás
 	Deform object	Objektum deformálása
 	Deform selection	Kijelölés deformálása
+	Deformed {0} cells into {1}: {2} added, {3} removed.	{0} cella deformálva {1} cellává: {2} hozzáadva, {3} eltávolítva.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Ennyi fokkal mozdíthatja el a Felállítva a háló felfelé irányát. Egy hal legvékonyabb tengelye laposan fekszik, így nagyobb dőlés az oldalára fektetné; ezen túl a fájl felfelé iránya marad.
 	Degrees about X, then Y, then Z, after the up axis.	Fok X, majd Y, majd Z körül, a felfelé tengely után.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Fok a felfelé tengely körül, amellyel az asset el van fordítva a pálya elhelyezési pontján, Godot rotation_degrees.y értékként. A Játéknézet, az Összevetés Játéka és a játékfény napja használja, így az asset úgy néz ki, mint a pályán (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ellipszoid
 	Ellipsoid at selection	Ellipszoid a kijelölésnél
 	Ellipsoids	Ellipszoidok
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Ellipszoidok: adjon meg legalább egyet, x y z sugár vagy x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ellipszoidok: a korona alakja, széles közép és néhány lebeny. Helyekből: egy már megformált korona cellái, újraklaszterezve; amelyeket egy csomó sem tart meg, eltávolításra kerülnek.
 	Emission	Kibocsátás
 	Emissive	Emisszív
 	Empty	Üres
+	Empty document.	Üres dokumentum.
 	End	Vég
 	Ends	Végek
 	Erase	Radír
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	A vonás celláinak törlése az aktív hellyel festés helyett: Mélység cella mély varrat.
+	Erase: x y width height per line	Radír: soronként x y szélesség magasság
+	Erased {0} of the {1} cells along {2} cells of path.	{1} cellából {0} kiradírozva egy {2} cellás útvonal mentén.
 	Euclidean	Euklideszi
 	Even	Egyenletes
 	Every cube rounded, grooves between them	Minden kocka lekerekítve, köztük hornyokkal
@@ -497,13 +562,25 @@
 	Export mesh…	Háló exportálása…
 	Export models…	Modellek exportálása…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Exportbeállítások és keret egy játéktípushoz: desktop, mobile, web vagy egy mentett profilfájl
+	Export profile {0}.	Exportprofil: {0}.
 	Export sprite animation	Sprite-animáció exportálása
 	Export sprite sheet	Sprite-lap exportálása
 	Export the models to	Modellek exportálása ide
 	Export the variants to	Változatok exportálása ide
+	Export tileset — a glb with a node per tile and a .tileset.json	Csempekészlet exportálása — glb csempénként egy csomóponttal és egy .tileset.json
 	Export tileset…	Csempekészlet exportálása…
 	Export variants…	Variánsok exportálása…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	A Variánsok exportálása… új manifesztet ír csak az exportált készletekkel ahelyett, hogy a mappában lévőbe olvasztaná (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Változatok exportálva ide: {0}: {1}.
+	Exported {0} frames of {1} to {2}.	{0} képkocka exportálva (forrás: {1}) ide: {2}.
+	Exported {0} frames to {1} and {2}.	{0} képkocka exportálva ide: {1} és {2}.
+	Exported {0} frames to {1}.	{0} képkocka exportálva ide: {1}.
+	Exported {0} models to {1}.{2}	{0} modell exportálva ide: {1}.{2}
+	Exported {0} models; {1} failed: {2}	{0} modell exportálva; {1} sikertelen: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	{0} négyszög exportálva ide: {1}, 1/{2} részletességgel (sziluett: {3} felül, {4} elöl, {5} oldalt).
+	Exported {0} quads to {1}.	{0} négyszög exportálva ide: {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	{0} csempe, {1} háromszög exportálva ide: {2}.
+	Exported {0} triangles to {1}, {2}.	{0} háromszög exportálva ide: {1}, {2}.
 	Exported {0}.	{0} exportálva.
 	Exposure	Expozíció
 	Extra cells between neighbouring clumps; larger shows more dark core.	Extra cellák a szomszédos csomók között; nagyobb érték több sötét magot mutat.
@@ -532,6 +609,7 @@
 	Fill holes	Lyukak kitöltése
 	Fill pockets	Zsebek kitöltése
 	Fill polygon	Sokszög kitöltése
+	Filled the outline: {0} cells changed.	Körvonal kitöltve: {0} cella megváltozott.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Lekerekítés szélessége cellákban, ahol az alakzatok találkoznak: 0 éles egyesítés, 2–6 agyagként olvasztja össze őket.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Kitölti a gödröket és eltávolítja a tüskéket, a színek megtartásával. Minden egy cella vastagságú részt is eltávolít.
 	Filter	Szűrő
@@ -549,12 +627,15 @@
 	Fit scale	Illesztési lépték
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Az Illesztés a nézetből látott dobozra nyújtja a képet; kikapcsolva Cella / px szerint helyezi el, középre és a doboz aljára állítva, ahogy a Faragás nézetekből teszi.
 	Fit to views	Illesztés nézetekhez
+	Fit to views: turn on a view in Carve from views.	Illesztés nézetekhez: kapcsoljon be egy nézetet a Faragás nézetekből részben.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Illesztve: {0}; {1} hozzáadva, {2} eltávolítva, {3} átszínezve.
 	Flat	Lapos
 	Flat ends	Lapos végek
 	Flat palette colours, no light, from this camera angle	Lapos palettaszínek, fény nélkül, ebből a kameraszögből
 	Flat top	Lapos tető
 	Flatten	Lapítás
 	Flip	Átfordítás
+	Flipped the object across {0}.	Objektum tükrözve ezen át: {0}.
 	Flood	Elárasztás
 	Flood Select	Elárasztásos kijelölés
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	A háttér elárasztása a kivágás széléről, az ezen RGB-távolságon belüli szomszédokra lépve, fotószerű vagy színátmenetes háttérhez (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Fókusztávolság cellákban, 0 feletti rekesznél.
 	Folder	Mappa
 	Foliage	Lombozat
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Lombozat: {0} csomó, {1} cella hozzáadva, {2} átszínezve, {3} eltávolítva.
 	Follow	Követés
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Kis lényhez (20–60 cella): a Faragás nézetekből nézetei, az objektum dobozára pixelesítve.
 	Frame	Képkocka
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Képből: minden pixel a legközelebbi palettahelyre kvantálva. Kikapcsolva az aktív hellyel fest, ahol a kép tintás.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Nézetekből: minden cella annak a nézetnek a pixelét kapja, amelynek felülete a legközelebb van, a palettára kvantálva. Kikapcsolva az aktív hellyel tölt ki.
 	From views	Nézetekből
+	From: name the slots of the crown to re-cluster	Honnan: adja meg a korona újracsoportosítandó helyeit
+	From: {0}	Honnan: {0}
 	Front	Elöl
 	Front–back	Elöl–hátul
+	Froxel can now read and write {0} and everything in it.	A Froxel mostantól olvasni és írni tudja ezt: {0}, a teljes tartalmával.
 	Froxel core	Froxel-mag
 	Froxel export profile	Froxel exportprofil
 	Froxel project	Froxel-projekt
 	Full	Teljes
 	Game	Játék
 	Game view	Játéknézet
+	Game view: yaw {0}, pitch {1}, orthographic.	Játéknézet: elfordulás {0}, dőlés {1}, ortografikus.
+	Game view: yaw {0}, pitch {1}, perspective.	Játéknézet: elfordulás {0}, dőlés {1}, perspektivikus.
 	Gap	Rés
 	Gap depth under the surface, in cells.	Résmélység a felület alatt, cellákban.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Réstartomány a deszkák között, cellákban: üres a deszkákon át a földig.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Ismétlődő járás létrehozása kétlábú csontvázhoz
 	Generate walk	Járás létrehozása
 	Generator	Generátor
+	Generator: {0}.	Generátor: {0}.
 	Geodesic	Geodéziai
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodéziai: minden cella a tömör testen át legközelebbi maghoz kerül, így az állkapocs nem veszi el az arcot a szájon át. Ki: egyenes vonalú távolság.
 	Geometry	Geometria
@@ -605,9 +693,14 @@
 	Gores	Gerezdek
 	Grab	Megragadás
 	Gradient	Színátmenet
+	Gradient from {0} to {1}.	Színátmenet: {0}–{1}.
 	Grant Folder Access…	Mappahozzáférés megadása…
 	Grant Froxel access to a folder	Mappa-hozzáférés a Froxelnek
 	Greedy-merge coplanar faces of one palette slot.	Egy palettahely egysíkú lapjainak mohó összevonása.
+	Grew {0} cells, painted {1}.	Növesztett cellák: {0}, festett: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Növesztett cellák: {0}, festett: {1}; függönyök: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Növesztett cellák: {0}, festett: {1}; párnák: {2}, lelógások: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Növesztett cellák: {0}, festett: {1}; szálak: {2}, virágok: {3}.
 	Grid	Rács
 	Groove	Horony
 	Groove between bricks, in cells	Horony a téglák között, cellákban
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Importálás új objektumba vagy az aktívba.
 	Import mesh	Háló importálása
 	Imported clips: {0}	Importált klipek: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	{0} cella importálva ({1} belül, {2} x {3} x {4}) ide: {5}, {6} hely, {7} új.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Objektum módban húzzon a nézetben, hogy összekapcsolt másolatokat fessen a vonás mentén Térköz távolságra; a vonás végén egyetlen visszavonási lépésként kerülnek a helyükre
 	Include hidden objects.	Rejtett objektumok bevonása.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Zárt dobozok x0 y0 z0 x1 y1 z1, soronként egy, az aktív objektum helyi celláiban, vagy a Világ opcióval világcellákban. Bármelyikükön belüli cella kiválasztódik. Üresen csak hely szerint választ.
@@ -702,17 +796,22 @@
 	Inflate	Felfújás
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	A koncepció által körülzárt háttértartományok újratintázása a kép saját színével (a tintája legfeljebb tizedéig): fehér szemek és fogak fehér lapon, amelyeket a háttérszabály kiszűr (MCP fillHoles).
 	Insert voxels	Voxelek beszúrása
+	Inserted visible voxels from {0} as {1} static objects.	Látható voxelek beszúrva innen: {0}, {1} statikus objektumként.
+	Insertion would exceed the editor's world bounds.	A beszúrás túllépné a szerkesztő világhatárait.
 	Inset	Behúzás
+	Inset: one number, or z inset pairs	Behúzás: egy szám, vagy z behúzás párok
 	Inspector	Felügyelő
 	Instances: {0}	Példányok: {0}
 	Intensity	Intenzitás
 	Intersect	Metszet
+	Intersect: select the box the shape fills first.	Metszet: előbb jelölje ki a dobozt, amelyet az alakzat kitölt.
 	Into	Ebbe
 	Invalid asset folder for {0}	Érvénytelen asset-mappa: {0}
 	Invert	Invertálás
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Az Invertálás minden cellát kiválaszt, amelyet a dobozok és helyek nem. A Másolás a cellákat az aktív objektumban is meghagyja.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   hiányzik {1}%   többlet {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, hiányzik {1}%, többlet {2}%. Átfedés: {3}
 	Island	Sziget
 	Isolate	Izolálás
 	Isometric, 8 directions	Izometrikus, 8 irány
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Ezek a voxelek maradnak, és nem követi tovább a sablont
 	Keep thin	Vékony megtartása
 	Keep this variation with its script and values as a template in My models	E variáció megtartása a szkriptjével és értékeivel sablonként a Saját modellekben
+	Kept the cells inside; {0} removed.	A belső cellák megmaradtak; {0} eltávolítva.
 	Key	Kulcs
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Helyben járás kulcsai a kijelölt klipbe vagy egy új walk klipbe: talp a földön, térd előre, ringó csípő
 	Key pose	Kulcspóz
@@ -748,6 +848,8 @@
 	Knots	Göcsök
 	LOD	LOD
 	LOD fill	LOD kitöltés
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	{0} cella lerakva ({1} megváltozott) ekörül: {2}, további {3} a tükrözött oldalon.
+	Laid {0} cells ({1} changed) around {2}.	{0} cella lerakva ({1} megváltozott) ekörül: {2}.
 	Language	Nyelv
 	Largest only	Csak a legnagyobb
 	Last	Utolsó
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Két másolat alapja közötti legkisebb távolság, a már állókat is számítva
 	Least weight a new live frame gets	Egy új élő képkocka legkisebb súlya
 	Leave out	Kihagyás
+	Leave out: {0}	Kihagyás: {0}
 	Leave the last key out: the first frame follows it	Az utolsó kulcs kihagyása: az első képkocka követi
 	Leave the table	Asztal elhagyása
 	Left	Bal
@@ -784,6 +887,7 @@
 	Light presets…	Fény-előbeállítások…
 	Lighten	Világosítás
 	Lighting presets	Megvilágítási előbeállítások
+	Lighting presets: {0}.	Megvilágítási előbeállítások: {0}.
 	Line	Vonal
 	Linear	Lineáris
 	Lines	Vonalak
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Ennek az objektumnak összekapcsolt másolatai véletlen helyeken körülötte, egy magból.
 	Linked instance	Csatolt példány
 	List	Lista
+	Loaded {0} voxels from {1}.	{0} voxel betöltve innen: {1}.
+	Loaded {0} voxels in {1} objects from {2}.	{0} voxel betöltve {1} objektumban innen: {2}.
 	Loading…	Betöltés…
 	Load…	Betöltés…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lebenyek, amelyekbe a csomók csoportosulnak, mélyebb hornyokkal elválasztva; 0 nincs.
 	Lock	Zárolás
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	{0} cella loftolva egy {1} cellás útvonal mentén.
 	Long-press to redo	Hosszan nyomva újra
 	Longest	Leghosszabb
 	Loop	Ismétlés
@@ -869,8 +976,10 @@
 	Make gradient	Színátmenet készítése
 	Make independent	Önállóvá tétel
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Színek leképezése csak ezekre a palettaindexekre, a palettát érintetlenül hagyva. Üresen a palettába kvantál.
+	Marker {0} set.	Jelölő beállítva: {0}.
 	Markers	Jelölők
 	Markers on preview	Jelölők az előnézeten
+	Markers were not loaded: {0}	A jelölők nem töltődtek be: {0}
 	Marquee	Téglalapos kijelölés
 	Mask	Maszk
 	Mask weight	Maszksúly
@@ -881,13 +990,17 @@
 	Max boxes	Max dobozok
 	Max tilt	Max dőlés
 	Measure	Mérés
+	Measure a 2 x 2 sheet first.	Előbb mérjen meg egy 2 x 2-es lapot.
 	Measure sheet	Lap mérése
+	Measure: choose a views sheet.	Mérés: válasszon nézetlapot.
+	Measured {0} views{1}.	{0} nézet lemérve{1}.
 	Meet	Összeillesztés
 	Melt bumps and pits under the drag	Dudorok és gödrök elolvasztása a húzás alatt
 	Merge	Összevonás
 	Merge faces	Lapok összevonása
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Minden hely lapjainak összevonása, és minden cella festése hálónkénti színatlasz-textúrába a paletta helyett.
 	Merged faces in a colour atlas with baked occlusion, no budget	Összevont lapok színatlaszban, sütött árnyékolással, keret nélkül
+	Mesh	Háló
 	Metadata	Metaadatok
 	Metal	Fém
 	Metallic	Fémesség
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	A közeli felület tükrözése a burok közepe körül a túloldalhoz.
 	Mirror the picture left to right.	A kép tükrözése balról jobbra.
 	Mirror x	X tükrözése
+	Mirror: `{0}` is not a number	Tükrözés: `{0}` nem szám
 	Missing or linked model for {0}	Hiányzó vagy csatolt modell: {0}
 	Missing side	Hiányzó oldal
 	Mode	Mód
@@ -963,9 +1077,14 @@
 	No markers.	Nincsenek jelölők.
 	No matching models. Clear the search or filters.	Nincs egyező modell. Törölje a keresést vagy a szűrőket.
 	No presets file	Nincs előbeállítás-fájl
+	No recovery copy {0}	Nincs helyreállítási másolat: {0}
 	No reference	Nincs referencia
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Egyetlen eltávolítás sem hagy egy cellát ennyi cellánál vékonyabbnak (legrövidebb futása x, y vagy z mentén), hacsak már eleve nem volt az. 1 ki; 2 a lábakat és uszonyokat legalább két cellán tartja.
+	No sheet yet.	Még nincs lap.
 	No snap	Nincs tapadás
+	No such finding.	Nincs ilyen találat.
+	No such object.	Nincs ilyen objektum.
+	No visible voxel cells to insert.	Nincs beszúrható látható voxelcella.
 	Noise	Zaj
 	Noise feature size in cells	Zajjellemzők mérete cellákban
 	Noise layers	Zajrétegek
@@ -976,10 +1095,14 @@
 	None	Nincs
 	Normal	Normális
 	Normal limit	Normáliskorlát
+	Not enough free palette slots. Open a copy instead.	Nincs elég szabad palettahely. Nyisson meg inkább egy másolatot.
 	Nothing to frame: the scene is empty.	Nincs mit mutatni: a jelenet üres.
 	Nothing to frame: the selection is empty.	Nincs mit mutatni: a kijelölés üres.
+	Nothing to repair.	Nincs mit javítani.
+	Nothing to smooth.	Nincs mit simítani.
 	Number of splinters.	Szilánkok száma.
 	Object	Objektum
+	Object `{0}` has two modifier stacks in the file; the second was left out.	A(z) `{0}` objektumnak két módosítóverme van a fájlban; a második kimaradt.
 	Objects	Objektumok
 	Objects below this one move, turn, and snap with it.	Az alatta lévő objektumok vele együtt mozognak, fordulnak és illeszkednek.
 	Occlusion	Takarás
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Csak azok a cellák, amelyek z értéke ebben a sávban van, például a vízvonal. Az alga az aljától a tetejéig ritkul.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Csak az ettől az iránytól 60 fokon belül néző lapok. A +Z a Felült, a −Z az Alult kapcsolja be, az egyetlen lapokat, amelyek arra néznek.
 	Only the shape's outer edges rounded	Csak az alak külső élei lekerekítve
+	Only {0} objects with modifier stacks can be saved.	Legfeljebb {0} módosítóvermes objektum menthető.
+	Only: {0}	Csak: {0}
 	Op	Művelet
 	Open	Megnyitás
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	E variáció megnyitása mentetlen másolatként, amely megtartja a szkriptjét és paramétereit
 	Opened a copy of {0}.	Megnyílt {0} másolata.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Megnyílt {0} másolata. Csípj mindkét kézzel a mozgatáshoz, forgatáshoz vagy méretezéshez.
+	Opened a copy of {0}. {1}	Megnyílt egy másolat: {0}. {1}
 	Opened {0}.	{0} megnyitva.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Másolatot nyit az alapon. Csípj mindkét kézzel a mozgatáshoz, forgatáshoz vagy méretezéshez.
 	Open…	Megnyitás…
 	Optimize	Optimalizálás
 	Optimize to views	Optimalizálás nézetekhez
+	Optimize to views: turn on a view in Carve from views.	Optimalizálás nézetekhez: kapcsoljon be egy nézetet a Faragás nézetekből részben.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Optimalizálva, egyezés {0}; {1} hozzáadva, {2} eltávolítva, {3} átszínezve.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Opcionális: a rész egy megmaradó cellája. A mag része előbb levágódik róla a köztük lévő legvékonyabb nyaknál, így a páncélhoz érő lovas leválik. Üresen: nincs vágás.
 	Orient	Tájolás
 	Orient to views	Tájolás nézetekhez
+	Orient to views: turn on a view in Carve from views.	Tájolás nézetekhez: kapcsoljon be egy nézetet a Faragás nézetekből részben.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Tájolva: IoU {0} → {1}; x y z új iránya {2} (elfordulás {3}).
 	Origin	Origó
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	A festhető cellák x y z origója és x y z mérete. Üresen az objektum határai.
 	Orthographic	Ortografikus
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	A fából kifelé, a letörő rész felé.
 	Outline	Körvonal
 	Outline from selection	Körvonal a kijelölésből
+	Outline of {0} points from the selection.	{0} pontos körvonal a kijelölésből.
 	Outline points, one u v pair per line, in order	Körvonalpontok, soronként egy u v pár, sorrendben
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	A részek és a csontváz körvonala a lejátszófej körüli kulcsoknál: piros előtte, zöld utána
 	Outside the build area.	Az építési területen kívül.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Mindkét oldal festése egy lépésben: az eszköz újra lefut a tengelyen keresztben álló sík túloldalán, annak az oldalnak a saját felületén, tükrözött képpel. A sík az objektum középpontja, hacsak az Itt nem adja meg a koordinátáját cellákban (0.5 többszöröse; a c cella c..c+1 között van, így a 16 a 15. és 16. cellát cseréli).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Minden látható objektum együttes festése (a rig részei eltakarják egymást a nézetek elől) az aktív helyett.
 	Paint from view	Festés nézetből
+	Paint from view: choose an image.	Festés nézetből: válasszon képet.
 	Paint from views	Festés nézetekből
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Festés nézetekből: válasszon lapot, vagy kapcsoljon be nézeteket a Faragás nézetekből részben.
+	Paint from views: list the slots to quantise into.	Festés nézetekből: adja meg a helyeket, amelyekre kvantál.
 	Paint plates	Lemezek festése
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Sugárkövetett takarás és árnyékos nap festése a színatlaszba, cellalaponként egy texel, árnyékolás nélküli megjelenítéshez játékban. Színatlasz szükséges hozzá.
 	Paint voxels with random selected colors	Voxelek festése véletlen kijelölt színekkel
 	Paint voxels with selected color	Voxelek festése a kijelölt színnel
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	{0} cella festve ({1} megváltozott) a(z) {2} rácsból{3}.
+	Painted {0} linked copies	{0} csatolt másolat festve
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	{1} felületi cellából {0} festve ({2} megváltozott, {3} keverve a varratoknál); {4}, amelyet egy nézet sem lát, megtartotta a helyét.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	{0} lemez festve {1} cellán ({2} varratcella, {3} megváltozott).
 	Pairs	Párok
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Párok honnan>hová, például 3>5 4>6: a 3. hely minden cellája 5 lesz. A 0 célként töröl. A párok egyszerre érvényesek, így a 3>4 4>3 felcserél.
 	Palette	Paletta
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Palettahelyek, amelyekbe a nézetszínek kerülnek, a legközelebbi elöl, például 3 4 7. Üresen minden nézetszínhez helyet készít.
 	Palette slots; 0 leaves one out.	Palettahelyek; a 0 egyet kihagy.
 	Palettes	Paletták
+	Palettes: {0}	Paletták: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Párhuzamos vetítés a nézetablakban, a követőben és a mentett képeken.
 	Parametric	Parametrikus
 	Parent	Szülő
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Menetek: mindegyik még egyszer lekerekíti a külső éleket és sarkokat
 	Paste	Beillesztés
 	Paste color	Szín beillesztése
+	Pasted the copied color.	A másolt szín beillesztve.
 	Patch	Folt
 	Patches tried per round	Körönként kipróbált foltok
 	Path	Útvonal
@@ -1118,6 +1258,11 @@
 	Pixel art	Pixel art
 	Pixelate	Pixelesítés
 	Pixelate views	Nézetek pixelesítése
+	Pixelate views: Size needs one axis, such as 0 20 0.	Nézetek pixelesítése: a Méret egy tengelyt kér, például 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Nézetek pixelesítése: válasszon lapot, vagy kapcsoljon be nézeteket a Faragás nézetekből részben.
+	Pixelated views PNG	Pixelesített nézetek PNG
+	Pixelated {0} views into {1} colours, box {2}.	{0} nézet pixelesítve {1} színre, doboz {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	{0} nézet pixelesítve {1} színre, doboz {2}; kiírva: {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Az egyes sziluettek szélén belüli pixelek, ahonnan a színek olvasódnak, így az élsimított háttér sosem kerül a modellre.
 	Pixels kept clear inside each frame's edge	Az egyes képkockák szélén belül szabadon hagyott pixelek
 	Pixels near the key colour are background.	A kulcsszínhez közeli pixelek háttérnek számítanak.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Tedd magad elé az alapot, vagy csípj egy kiemelt asztalra.
 	Place the planned copies, as one undo step	A tervezett másolatok elhelyezése egyetlen visszavonási lépésként
 	Place {0} on the table	{0} az asztalra
+	Placed {0} joint pivots	{0} ízületi forgáspont elhelyezve
 	Placement	Elhelyezés
 	Placement turn	Elhelyezési elfordulás
 	Plane	Sík
 	Planks	Deszkák
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Deszkák: {0} deszka {1} sorban, {2} véghézag, {3} cella vágva, {4} kosszal.
 	Planned: {0}	Tervezett: {0}
 	Plant	Növény
 	Plate length range in cells along the grain.	Lemezhossz-tartomány cellákban a rostirány mentén.
 	Plate slots	Lemezhelyek
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Lemezhelyek, néhány kéregárnyalat; minden lemez egyet kap, így az árnyalat lemezről lemezre változik, nem csíkokban. Üresen az aktív hely.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Lemezszélesség-tartomány cellákban a fa körül, vagy egy lapos lemezen, például fedélzeten keresztben.
+	Plates	Lemezek
 	Plates in the band.	Lemezek a sávban.
 	Plates per ring from the centre out, such as 5 9.	Lemezek gyűrűnként a középponttól kifelé, például 5 9.
+	Plates: ring `{0}` is not a plate count	Lemezek: a(z) `{0}` gyűrű nem lemezszám
 	Play	Lejátszás
 	Play the clip in the viewport from the playhead	A klip lejátszása a nézetben a lejátszófejtől
 	Point	Pont
 	Point at selection	Pont a kijelölésnél
+	Point removed.	Pont eltávolítva.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Mutasson a mutatóujja hegyével; csippentse össze a hüvelyk- és mutatóujját az építéshez. A tekintettel tett csippentések nem számítanak.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Pont: a kijelölés felső közepe. Doboz: ütköződoboz a kijelölés fölött. Csatlakozó: összekötő vég a kijelölés középpontjában.
 	Points	Pontok
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Renderelés előkészítése…
 	Preset…	Előbeállítás…
 	Preview	Előnézet
+	Preview a repair first.	Előbb nézze meg a javítás előnézetét.
 	Preview failed	Az előnézet sikertelen
 	Preview failed.	Az előnézet sikertelen.
 	Preview light	Előnézeti fény
 	Preview the cells this changes before applying it	A módosuló cellák előnézete alkalmazás előtt
 	Preview variations before opening or inserting	Variációk előnézete megnyitás vagy beszúrás előtt
+	Preview {0} triangles (unmerged).	Előnézet: {0} háromszög (összevonás nélkül).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Előnézet: {0} háromszög (összevonás nélkül); export: {1} háromszög, {2} négyszög az Export panel beállításaival.
+	Preview {0} triangles (unmerged); export: {1}	Előnézet: {0} háromszög (összevonás nélkül); export: {1}
 	Prism	Hasáb
 	Probabilistic	Valószínűségi
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	A valószínűségi üveg Fresnel szerint tör és ver vissza; az Elnyelés színezett egyenes sugár.
 	Profile	Profil
 	Project	Vetítés
+	Project {0}: {1} outputs, {2} stale.	Projekt: {0}: {1} kimenet, {2} elavult.
 	Protect	Védelem
+	Protect: at most {0} boxes	Védelem: legfeljebb {0} doboz
+	Protect: {0}	Védelem: {0}
 	Pull the cells under the press along the drag, in the view plane	A nyomás alatti cellák húzása a húzás mentén, a nézetsíkban
 	Push the surface in (dig) along the drag	A felület benyomása (ásás) a húzás mentén
 	Push the surface out along the drag	A felület kitolása a húzás mentén
@@ -1192,6 +1349,7 @@
 	Raggedness	Szaggatottság
 	Raise columns on object	Oszlopok emelése az objektumon
 	Raise columns on selection	Oszlopok emelése a kijelölésen
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	{0} oszlop emelve a(z) {1} koronánál: {2} cella hozzáadva, {3} vágva.
 	Random	Véletlen
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Véletlen változás az egyes mélyedések mélységében és helyében, a Magból. 0 szabályosan hagyja.
 	Random change of each brick's height	Véletlen változás az egyes téglák magasságában
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Mélyedések egyenletesen a tengely körül. Egy s oldalú négyzetes oszloptörzs körül 4 (s - 1) felszíni cella van, így 2 (s - 1) kannelúra váltogatja a kannelúrát és a gerincet.
 	Recolor	Átszínezés
 	Recolor to the active palette slot	Átszínezés az aktív palettahelyre
+	Recolor: `{0}` is not a slot 0..255	Átszínezés: `{0}` nem 0..255 közötti hely
+	Recolor: `{0}` is not from>to, such as 3>5	Átszínezés: `{0}` nem from>to alakú, például 3>5
+	Recolor: give pairs from>to, such as 3>5	Átszínezés: adjon meg from>to párokat, például 3>5
+	Recolored {0} voxels.	{0} voxel átszínezve.
 	Recolour the surface instead of adding a layer on it.	A felület átszínezése réteg hozzáadása helyett.
+	Recoloured {0} of {1} matching cells{2}.	{1} egyező cellából {0} átszínezve{2}.
 	Recover	Helyreállítás
 	Recover unsaved work	Mentetlen munka helyreállítása
 	Recover unsaved work?	Visszaállítod a mentetlen munkát?
+	Recovered a copy. Save it under a new name.	Másolat helyreállítva. Mentse új néven.
 	Recovered unsaved work.	A mentetlen munka visszaállt.
+	Recovery copy failed: {0}	A helyreállítási másolat sikertelen: {0}
 	Rectangle	Téglalap
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Elvetendő téglalapok, például egy lovas: x y szélesség magasság soronként, képpixelben, mint a Kivágás (MCP erase).
 	Redo	Újra
 	Reduce palette	Paletta csökkentése
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Paletta csökkentése: adja meg a helyeket vagy #rrggbb színeket, amelyekhez illeszt.
 	Reference	Referencia
 	Reference…	Referencia…
 	Refresh	Frissítés
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Az idővonalon kijelölt kulcs törlése minden csontról
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	A söprés által fedett tömör cellák eltávolítása kitöltés helyett: ferde vágás zárt vagy ívelt körvonal mentén. A Paletták, Minta, Periódus, Mód és Mag nem érvényes.
 	Remove this marker (MCP remove_marker).	E jelölő eltávolítása (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Módosítóverem eltávolítva; a forrás visszaállt. A Visszavonás visszahozza a módosított voxeleket.
 	Render	Render
 	Render frame	Képkocka renderelése
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	A Render mód az útvonalkövetett képkockát mutatja. A voxelek módosításához váltson Szerkesztésre.
+	Repair cancelled; the model is unchanged.	Javítás megszakítva; a modell változatlan.
 	Replace	Csere
 	Replace manifest	Manifeszt cseréje
 	Replace the ground in this box, as one undo step	A talaj cseréje ebben a dobozban, egy visszavonási lépésként
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	A Csere minden cellát ír; az Üres csak üres cellákba ad; a Festés a tömör cellákat színezi át; a Metszet törli a keverésen kívüli tömör cellákat.
 	Replace, fill only empty cells, or paint solid ones	Csere, csak üres cellák kitöltése vagy a tömörek festése
+	Replaced the pending save. Saving when the frame reaches {0} samples.	A függő mentés lecserélve. Mentés, amikor a képkocka eléri a(z) {0} mintát.
 	Reset	Visszaállítás
 	Reset bone	Csont visszaállítása
 	Rest	Nyugalom
@@ -1266,12 +1436,16 @@
 	Road	Út
 	Road width	Útszélesség
 	Road width in cells	Útszélesség cellákban
+	Road {0}: at least two x y points.	Út {0}: legalább két x y pont kell.
+	Road {0}: numbers only, in x y pairs.	Út {0}: csak számok, x y párokban.
 	Roads	Utak
 	Rock	Szikla
 	Roll	Bólintás
 	Rolling hills, or an island that falls to the floor at the edge	Lankás dombok, vagy sziget, amely a szélén a padlóig ereszkedik
 	Root	Gyökér
 	Rotate 90°	Forgatás 90°-kal
+	Rotated the object 90° clockwise about {0}.	Objektum elforgatva 90°-kal az óramutató járásával megegyezően a(z) {0} körül.
+	Rotated the object 90° counterclockwise about {0}.	Objektum elforgatva 90°-kal az óramutató járásával ellentétesen a(z) {0} körül.
 	Rotation	Forgatás
 	Roughness	Érdesség
 	Round	Kerek
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Mintavételi mag: azonos mag azonos zajt ad, képkockáról képkockára
 	Sand	Homok
 	Sapwood	Szíjács
+	Sapwood: {0}	Szíjács: {0}
 	Save	Mentés
 	Save As…	Mentés másként…
 	Save Render	Render mentése
+	Save Render cancelled: {0}.	Render mentése megszakítva: {0}.
 	Save a new model	Új modell mentése
 	Save changes to {0} before closing?	Menti a(z) {0} módosításait bezárás előtt?
 	Save changes to {0}?	Menti a(z) {0} módosításait?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	E forgatás mentése a csont Nyugalmaként, hogy a rész megtartsa a szöget a fájlban és a glTF-exportban (MCP set_bone restFromPose)
 	Save to Documents	Mentés a Dokumentumokba
 	Save to My models	Mentés a Saját modellekbe
+	Saved a contact sheet of {0} tiles to {1}.	{0} csempés kontaktlap mentve ide: {1}.
+	Saved export profile {0}.	Exportprofil mentve: {0}.
+	Saved render to {0}.	Render mentve ide: {0}.
+	Saved {0} voxels in {1} objects to {2}.	{0} voxel mentve {1} objektumban ide: {2}.
+	Saved {0} voxels to {1}.	{0} voxel mentve ide: {1}.
 	Saved {0}.	{0} mentve.
+	Saved {0}. {1}	{0} mentve. {1}
 	Save…	Mentés…
+	Saving when the frame reaches {0} samples.	Mentés, amikor a képkocka eléri a(z) {0} mintát.
 	Scale	Lépték
 	Scale across the axis at the origin.	Lépték a tengelyen keresztben az origónál.
 	Scale at the end of the length.	Lépték a hossz végén.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Másolatok szórása
 	Scatter over object	Szórás az objektumra
 	Scatter over selection	Szórás a kijelölésre
+	Scattered {0} linked copies	{0} csatolt másolat szórva
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	{1} csatolt másolatból {0} szórva; a térköz nem hagy helyet többnek
+	Scattered {0} pieces; {1} found no room.	{0} darab szórva; {1} nem talált helyet.
 	Scene	Jelenet
 	Scene JSON	Jelenet JSON
 	Script	Szkript
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	A véletlen minta magja.
 	Select a bone to pose it.	Válasszon csontot a pózoláshoz.
 	Select a clip to play.	Válasszon lejátszandó klipet.
+	Select a region or add voxels first.	Előbb jelöljön ki egy területet, vagy adjon hozzá voxeleket.
+	Select a region or add voxels to scatter onto.	Jelöljön ki egy területet, vagy adjon hozzá voxeleket, amelyekre szór.
+	Select cells to add an ellipsoid over their box.	Jelöljön ki cellákat, hogy a dobozukat kitöltő ellipszoidot adjon hozzá.
+	Select cells to add the ellipsoid that fills their box.	Jelöljön ki cellákat, hogy a dobozukat kitöltő ellipszoidot adja hozzá.
+	Select cells to add their centre as a point.	Jelöljön ki cellákat, hogy a középpontjukat pontként adja hozzá.
+	Select cells to place the marker.	Jelöljön ki cellákat a jelölő elhelyezéséhez.
 	Select connected cells.	Összefüggő cellák kijelölése.
 	Select every instance of this template	A sablon összes példányának kijelölése
 	Select instances	Példányok kijelölése
+	Select the cells to keep clear, such as a ledge top.	Jelölje ki a szabadon hagyandó cellákat, például egy párkány tetejét.
 	Select the object and pick the voxels this is about	Az objektum kijelölése és az érintett voxelek kiválasztása
+	Select the outline's corner cells first.	Előbb jelölje ki a körvonal sarokcelláit.
 	Select the preview to rotate	Válassza ki a forgatandó előnézetet
 	Select voxels by color	Voxelek kijelölése szín szerint
 	Selection	Kijelölés
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Állítsa be a Letörést az Export szakaszban, hogy itt, a szerkesztőnézetben lássa.
 	Set the directions, camera, frame, and rows a kind of game uses	Egy játéktípus irányainak, kamerájának, képkockájának és sorainak beállítása
 	Set the export options and budget from a profile .json file	Exportbeállítások és keret beállítása egy .json profilfájlból
+	Set {0} Carve from views rows from the sheet.	{0} Faragás nézetekből sor beállítva a lapról.
 	Shade	Árnyék
 	Shade cavities on object	Üregek árnyékolása az objektumon
 	Shade cavities on selection	Üregek árnyékolása a kijelölésen
@@ -1374,6 +1569,10 @@
 	Shape at selection	Alak a kijelölésnél
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Alak: a többletsugarak kitisztítása és egy cella hozzáadása egy hiányzó sugárra (a testhez érve, minden más nézeten belül), csak akkor megtartva, ha a nézetek jobban egyeznek. Szín: minden felszíni cella azt a helyet kapja, amelyben az őt látó nézetek megegyeznek, aszerint súlyozva, mennyire egyenesen néz felé mindegyik, foltokká simítva. Faragás: egy élen lévő cella, amelyet két nézet eltérően fest, eltűnik, ha mindkettő továbbra is eléri mögötte a testet és jobban egyeznek.
 	Shapes	Alakzatok
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Alakzatok: `{0}` itt: `{1}` nem szám, sub, int, k=, slot= vagy rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Alakzatok: `{0}` kezdete sphere, ellipsoid, box, capsule vagy torus legyen
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Alakzatok: az ellipsoid x y z r vagy x y z rx ry rz értéket vár itt: `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Alakzatok: a(z) {0} {1}–{2} számot vár, de {3} szerepel itt: `{4}`
 	Shard	Cserép
 	Share of boards with a knot along the middle, with Dark.	Középen göccsel rendelkező deszkák aránya, a Sötét opcióval.
 	Share of boards with a nail near each end, with Dark.	Mindkét végük közelében szöggel rendelkező deszkák aránya, a Sötét opcióval.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Az oszlopok helye, általában a kő. 0 az aktív hely.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	A csomók közötti résekben látható sötét belső tér helye. 0 a paletták közül az első.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	A mélyedések közötti vonalak helye (kupola bordái, oszlop lécei), szélességük a gerezdekhez, és a cellák, amennyivel kiemelődnek. A 0. hely érintetlenül hagyja őket.
+	Slot {0} is {1}.	{0}. hely: {1}.
 	Slots	Helyek
 	Slots both passes leave alone, such as the eyes.	Helyek, amelyeket mindkét menet érintetlenül hagy, például a szemek.
 	Slots laid out by the pattern; empty is the active slot.	A minta által elrendezett helyek; üresen az aktív hely.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Figyelmen kívül hagyandó helyek, például moha, indák és kötél.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Helyek, amelyek cellái sosem távolítódnak el és nem színeződnek át, például kézzel beállított szemek 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Helyek, amelyek celláit az illesztés sosem távolítja el és nem színezi át, például kézzel beállított szemek 9 10. Továbbra is takarnak és rejtenek.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Helyek {0} → {1}; {2} cella megváltozott, {3} folttalanítva.
+	Slots: {0}	Helyek: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	A kis, jellegzetes színek (szemek, száj) saját helyet kapnak, ahelyett hogy egy nagy klaszterbe olvadnának.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	A kis, jellegzetes színek (szemek, száj) megtartják saját helyüket.
 	Smooth	Simítás
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Simítási menetek a burkon.
 	Smooth selection	Kijelölés simítása
 	Smooth weight	Simasági súly
+	Smoothed: {0} filled, {1} removed in 1 pass.	Simítva: {0} kitöltve, {1} eltávolítva 1 menetben.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Simítva: {0} kitöltve, {1} eltávolítva {2} menetben.
 	Snap	Tapadás
 	Snap to grid	Rácshoz illesztés
 	Snapshot check	Pillanatkép-ellenőrzés
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Szilánksugár a tövénél.
 	Splinters	Szilánkok
 	Split	Felosztás
+	Split into {0} ({1} cells no path reached).	Felosztva: {0} ({1} cellát nem ért el útvonal).
 	Split object	Objektum felosztása
 	Split parts	Részek felosztása
+	Split parts: add a line per part, such as `head 12 30 14`.	Részek felosztása: adjon meg részenként egy sort, például `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Részek felosztása: a(z) {0}. sor alakja név x y z [x y z ...], név bone=NAME vagy név marker=NAME
+	Split parts: line {0} needs a name	Részek felosztása: a(z) {0}. sorból hiányzik a név
+	Split parts: line {0}: `{1}` is not a number	Részek felosztása: {0}. sor: `{1}` nem szám
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Részek felosztása: {0}. sor: egy sík alakja nx ny nz ax ay az
+	Split parts: select cells first.	Részek felosztása: előbb jelöljön ki cellákat.
+	Split {0} cells into {1} (object {2}).	{0} cella leválasztva ide: {1} (objektum: {2}).
+	Split: `{0}` is not a whole number	Felosztás: `{0}` nem egész szám
+	Split: a box is 6 whole numbers, not `{0}`	Felosztás: egy doboz 6 egész szám, nem `{0}`
 	Sprite Studio	Sprite Stúdió
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Stúdió: a modell megrajzolása 4, 8 vagy 16 irányból egy sprite-lapra
 	Sprite Studio…	Sprite Stúdió…
@@ -1469,6 +1683,7 @@
 	Square	Négyzet
 	Stack on	Rakás erre
 	Stagger	Lépcsőzés
+	Staggered:	Lépcsőzés:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	A másolatok egy másik objektumra, például terepre kerülnek, nem az objektum alapjánál lévő síkra
 	Start	Kezdet
 	Start the clip over at its end instead of stopping	A klip a végén elölről kezdődik megállás helyett
@@ -1486,9 +1701,17 @@
 	Straight	Egyenes
 	Straight spans between the points instead of a smooth curve	Egyenes szakaszok a pontok között sima görbe helyett
 	Strand	Szál
+	Strand cancelled.	Szál megszakítva.
 	Strand length range in cells.	Szálhossz-tartomány cellákban.
+	Strand removed.	Szál eltávolítva.
 	Strand {0}	{0}. szál
 	Strand {0} of {1}	{0}. szál / {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	{0}/{1}. szál: húzzon egy pontot vagy a szálat, Shift-kattintás pontot szúr be, Delete töröl.
+	Strand: click the next point.	Szál: kattintson a következő pontra.
+	Strand: place at least two points.	Szál: helyezzen el legalább két pontot.
+	Strand: point inserted.	Szál: pont beszúrva.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Szál: {0} pont. Enter vagy Befejezés hozzáadja, Esc megszakítja.
+	Strand: {0}.	Szál: {0}.
 	Strands	Szálak
 	Strands: {0}, boxes: {1}	{0} szál, {1} doboz
 	Strength	Erősség
@@ -1498,6 +1721,11 @@
 	Stripes	Csíkok
 	Stripes around the tube	Csíkok a cső körül
 	Stroke	Vonás
+	Stroke: `{0}` is not a number	Vonás: `{0}` nem szám
+	Stroke: a point is x y z, not `{0}`	Vonás: egy pont alakja x y z, nem `{0}`
+	Stroke: give at least two points, one per line.	Vonás: adjon meg legalább két pontot, soronként egyet.
+	Stroke: select cells first.	Vonás: előbb jelöljön ki cellákat.
+	Stroked {0} cells ({1} changed){2}.	{0} cella vonással ({1} megváltozott){2}.
 	Style	Stílus
 	Sun	Nap
 	Sun colour	Napszín
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	A mozgással bíró palettahelyek ringása és billegése, csak a szerkesztőnézetben
 	Sweep	Söprés
 	Sweeps	Söprések
+	Swept {0} cells along {1} cells of path.	{0} cella söpörve egy {1} cellás útvonal mentén.
+	Switch to Render and wait for a sample.	Váltson Renderre, és várjon egy mintára.
 	Symmetric	Szimmetrikus
 	Symmetry	Szimmetria
 	System Language	Rendszernyelv
 	TEXCOORD_0 steps for a face-by-face twinkle shader	TEXCOORD_0 lépések lapról lapra csillogó shaderhez
 	Take	Átvétel
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Egy fény-előbeállítás napjának és környezeti fényének átvétele, például old_pond.
+	Tap a voxel to pick its color.	Koppintson egy voxelre a színe felvételéhez.
 	Tap a voxel, or tap here to cancel	Koppintson egy voxelre, vagy ide a megszakításhoz
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Koppintás: ki, Gyors, Magas (az Open Image Denoise minősége); a Gyors nagyjából fele annyi ideig tart
 	Taper	Szűkítés
 	Target	Cél
 	Template	Sablon
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	A(z) `{0}` sablon {1} voxeles; egy mentett sablon legfeljebb {2} voxelt tartalmazhat.
 	Temporal smooth	Időbeli simítás
 	Terrain	Terep
 	Texture	Textúra
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Textúra: az alapszín-textúra szorozva a tényezőjével és a csúcsszínekkel, a felület legközelebbi pontjában. Csúcs: csak csúcsszínek.
 	That name is taken. Choose another name.	Ez a név foglalt. Válasszon másik nevet.
-	The table did not open. Try again.	Az asztal nem nyílt meg. Próbálja újra.
 	The Froxel core did not start: {0}	A Froxel-mag nem indult el: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	A Mac App Store-os build homokozóban fut: az MCP eszközök csak az itt megnyitott vagy mentett fájlokat és a megadott mappákat érik el. A megadott mappa újraindítás után is elérhető marad.
 	The PNG of this view. Several views can be crops of one sheet.	E nézet PNG-je. Több nézet is lehet egyetlen lap kivágása.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	A glb-fájl legnagyobb mérete; 0 nincs korlát
 	The leaves' slot	A levelek helye
 	The length of a tooth along a step, in cells.	Egy fog hossza egy lépcső mentén, cellákban.
+	The linked instance `{0}` has no object in the file; its link was left out.	A(z) `{0}` csatolt példánynak nincs objektuma a fájlban; a csatolása kimaradt.
+	The linked instances could not be read ({0}); each object was kept independent.	A csatolt példányok nem olvashatók ({0}); minden objektum önálló maradt.
 	The map's range spans the box along the view.	A térkép tartománya a dobozt a nézet mentén fogja át.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	A jelölő neve, például ledge_top_4m; az azonos nevű jelölő lecserélődik. A glTF-csomópont ezt kapja.
+	The modifier stack of `{0}` has no object in the file; it was left out.	A(z) `{0}` módosítóvermének nincs objektuma a fájlban; kimaradt.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	A módosítóvermek nem olvashatók ({0}); kimaradtak, a voxelek megmaradtak.
+	The modifiers failed.	A módosítók futása sikertelen.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	A módosítók legalább {0} voxelt hoznának létre, ami túllépi a(z) {1} korlátot.
+	The modifiers would put voxels outside the editor's world.	A módosítók a szerkesztő világán kívülre tennének voxeleket.
 	The most the surface moves, in cells	A felület legnagyobb elmozdulása, cellákban
 	The most the surface moves, in cells.	A felület legnagyobb elmozdulása, cellákban.
 	The most triangles the glb may have; 0 is no limit	A legtöbb háromszög a glb-ben; 0 nincs korlát
 	The move was cancelled.	A mozgatás megszakadt.
 	The needles' slot	A tűlevelek helye
+	The object changed while the modifiers ran; that stack change was dropped.	Az objektum megváltozott a módosítók futása közben; a verem változása elveszett.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Az objektumhierarchia nem olvasható ({0}); minden objektum a legfelső szinten maradt.
 	The outline's plane; it is extruded along the other axis	A körvonal síkja; a másik tengely mentén húzódik ki
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	A(z) `{1}` szülője (`{0}`) nincs a fájlban; az objektum a legfelső szinten maradt.
+	The parent of `{0}` was left out: the object is not in the file.	A(z) `{0}` szülője kimaradt: az objektum nincs a fájlban.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	A felületre helyezendő kép: szem, száj, jelölés. A háttérpixelek a felületet érintetlenül hagyják.
 	The plane's cell edge on this axis	A sík cellaéle ezen a tengelyen
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	A sík koordinátája a tengely mentén cellákban; üresen az objektum határainak közepe.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Az előnézet még töltődik.
 	The preview pose as it is in the editor	Az előnézeti póz, ahogy a szerkesztőben van
 	The same seed gives the same voxels	Azonos mag azonos voxeleket ad
+	The scene changed since the check. Check again.	A jelenet változott az ellenőrzés óta. Ellenőrizze újra.
 	The scene changed since this check. Check again.	A jelenet változott az ellenőrzés óta. Ellenőrizze újra.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	A varrathely, vagy Horony a varratok Varratmélység cella mélyre vágásához.
+	The selection lies on a line in this plane; pick another plane or more cells.	A kijelölés egy egyenesen fekszik ebben a síkban; válasszon másik síkot vagy több cellát.
 	The selection's centre.	A kijelölés középpontja.
 	The shape generated inside the box	A dobozon belül generált alak
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	A kijelölés dobozába írt alak. Az aktív objektum megtartja a benne lévő celláit változatlanul, a többit elveszíti.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	A helyek, amelyekbe a színek kvantálódnak, például 3 4 7.
 	The sprite build stopped unexpectedly.	A sprite-készítés váratlanul leállt.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	A napkorong félszöge fokban; 0 éles árnyék.
+	The table did not open. Try again.	Az asztal nem nyílt meg. Próbálja újra.
 	The table has changes that are not saved.	Az asztalon mentetlen változások vannak.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	A(z) `{0}` sablonja hiányzik a fájlból; újraépült az objektum voxeleiből.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	A tűrés: egyetlen doboz sem tartalmaz ilyen széles üres blokkot egyik tengelyen sem, így a legalább ilyen széles raktér, nyílás vagy lyuk nyitva marad. Nagyobb érték kevesebb dobozt és több kitöltött üres térfogatot jelent; 1 semmit sem tölt ki.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	A deszkák felső rétege. Ki: a kijelölés vagy az objektum dobozának teteje.
 	The top of the ground	A talaj teteje
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	A nézet megváltozott. Új képkocka indul, amint megáll.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	A nézet téglalapja a koncepcióban, pixelben: x y szélesség magasság. Üresen az egész kép.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	A nézet téglalapja a képen, pixelben: x y szélesség magasság. Üresen az egész kép.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	A voxelek a módosítók futása után szerkesztve lettek. Süsse ki a vermet a megtartásukhoz, vagy távolítsa el, hogy visszatérjen a forrásához.
 	The water cells	A vízcellák
 	The way the boards run.	A deszkák futásiránya.
 	The way the cells curl, across the axis.	Az irány, amerre a cellák görbülnek, a tengelyen keresztben.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Ez a froxel a clip funkció nélkül készült (cargo build --release --features clip-metal).
 	This model has no parameters.	Ennek a modellnek nincsenek paraméterei.
 	This model has no script.	Ennek a modellnek nincs szkriptje.
+	This object already has a modifier stack.	Ennek az objektumnak már van módosítóverme.
 	This object carries a script. It runs when you regenerate.	Ez az objektum szkriptet hordoz. Újrageneráláskor fut le.
+	This object has no modifier stack.	Ennek az objektumnak nincs módosítóverme.
 	Threshold	Küszöb
 	Through the solid	A tömör testen át
 	Tiers	Szintek
@@ -1652,6 +1901,7 @@
 	Trim	Nyesés
 	Trim object	Objektum nyesése
 	Trim selection	Kijelölés nyesése
+	Trimmed {0} cells; the skin painted {1} and added {2}.	{0} cella nyesve; a bőr {1} cellát festett és {2} cellát adott hozzá.
 	Trunk	Törzs
 	Trunk thickness	Törzsvastagság
 	Tube	Cső
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	{0} voxel
 	Voxels: {0} · objects: {1}	{0} voxel · {1} objektum
 	Wait for the sheet to finish	Várja meg, amíg a lap elkészül
+	Wait for the sheet to finish.	Várja meg, amíg a lap elkészül.
 	Waiting for permission to follow your hands.	Engedélyre vár a kezek követéséhez.
 	Walk cycle	Járásciklus
 	Wall	Fal
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Párok nélkül: a sötétebb és világosabb árnyalat a hely színének tényezőiként.
 	World	Világ
 	World cells	Világcellák
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	A világpozíciók, jelölők és exportok ({0}, {1}, {2}) értékkel el vannak tolva a fájl csomópontjainak pozícióihoz képest, egy importálás középre igazítása vagy az azt megtartó mentés miatt. A fájl saját keretében írt glb vagy manifest nem fog illeszkedni; a visszatéréshez vonja ki az eltolást minden objektum pozíciójából.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Egy vonás minden cellájának újraírása egy síkon át, így egy vonás mindkét oldalt szerkeszti (MCP mirror a set_voxels és a kitöltések esetén). A sík az aktív objektum középpontja, hacsak az Itt nem adja meg.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Két háromszögszám írása az Előnézet mentése és minden kontaktlap-csempe sarkába: az előnézet által rajzolt összevonatlan háló, és amit a Fájl > Export ír az Export panel beállításaival (összevonás, színatlasz). Az állapotsor is megadja mindkettőt (MCP preview countsLabel és export)
 	Written with Vertex colors only	Csak Csúcsszínekkel íródik
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Z-sávok
+	Z bands: give whole numbers, such as 0 3 8 12	Z-sávok: egész számokat adjon meg, például 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-síkok a vízszintes vágásokhoz a Réteg helyett, növekvő sorrendben, például 0 3 8 12. Tegyen egyet minden fedélzetre és járószintre.
 	Z up	Z felfelé
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` és `{1}` egymást jelöli meg szülőként; ez a kapcsolat kimaradt.
+	`{0}` is not a palette index 1..255	`{0}` nem 1..255 közötti palettaindex
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	A(z) `{0}` már nem egyezik a(z) `{1}` sablonnal (a Froxelen kívül szerkesztették); önálló objektum maradt.
+	a pattern needs its palette slots, such as 2 3 4	a mintához palettahelyeket kell megadni, például 2 3 4
 	active slot	aktív hely
 	all slots	minden hely
 	amount	mennyiség
@@ -1777,6 +2034,7 @@
 	box	doboz
 	box {0}..{1} {2}..{3} {4}..{5}	doboz {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	híd {0}
+	bytes {0} of {1}	bájt: {0} / {1}
 	central	középső
 	centre	közép
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	kulcs
 	keys	kulcsok
 	leaf slots	levélhelyek
+	left Render mode	kilépés a Render módból
+	link	csatolás
 	make shades	árnyalatok készítése
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	módosítóverem
 	never built	még nem épült
 	no noise	nincs zaj
 	no reference	nincs referencia
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	ki
 	origin	origó
+	over budget: {0}	kereten felül: {0}
 	padding	kitöltés
 	passes	menetek
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	mag
 	seed 	mag 
 	size	méret
+	skin	bőr
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	hely sötétebb [világosabb] helyenként, pontosvesszővel elválasztva; a pár nélküli helyek maradnak. Üresen minden hely saját színének árnyalatait készíti szabad palettahelyeken.
 	square	négyzetes
+	strands	szálak
 	taper	szűkítés
 	texture	textúra
+	texture {0} of {1}	textúra: {0} / {1}
+	the manifest	a manifeszt
+	the object	az objektum
 	the output is missing	a kimenet hiányzik
 	the output was changed by hand	a kimenetet kézzel módosították
+	the picture changed before it finished	a kép megváltozott, mielőtt elkészült volna
 	the recipe changed	a recept változott
 	the source changed	a forrás változott
 	the source is missing	a forrás hiányzik
+	the view changed	a nézet megváltozott
 	to	hová
+	triangles {0} of {1}	háromszögek: {0} / {1}
 	u v pairs separated by semicolons.	u v párok pontosvesszővel elválasztva.
 	use Layer	Réteg használata
 	vertex	csúcs
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	teljes téglalap
+	within budget	kereten belül
 	x takes the values 0, 1/steps .. 1	x értékei 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z a felület közelében, az aktív objektum helyi celláiban (vagy a Világ opcióval világcellákban): a matrica a legközelebbi felszíni cellára középre igazodik.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: a kép felfelé iránya, a pontban a felületre fektetve. A 0 0 1 egy lapot függőlegesen tart.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, soronként egy doboz
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 további másolat vár a következő indításra.
+	{0} Apply to change the model, or Cancel.	{0} Az Alkalmaz módosítja a modellt, a Mégse elveti.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Kész; a Visszavonás visszaállítja. A találatok frissítéséhez ellenőrizze újra.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} {1} körülzáró voxel kijelölve; egy lapon átmenő lyuk megnyitja a zsebet.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} {1} voxel kijelölve a(z) {2} legnagyobb részén kívül. {3}
+	{0} added, {1} replaced, {2} kept	{0} hozzáadva, {1} lecserélve, {2} megtartva
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Csorbák: {0}, gödrök: {1}; feltárt lapok: {2}, átszínezett cellák: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} nem ellenőrizhető: {1}
+	{0} does not edit voxels in this preview yet.	{0}: ebben az előnézetben még nem szerkeszt voxeleket.
 	{0} enclosed pockets of {1} empty cells.	{0} zárt üreg {1} üres cellával.
 	{0} is empty.	{0} üres.
 	{0} is hidden and was not checked.	{0} rejtett, nem lett ellenőrizve.
+	{0} more warnings.	További figyelmeztetések: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	`{1}` nevű objektumok: {0}; a fájl nem adja meg, melyikükhöz tartozik ez a bejegyzés: {2}. A bejegyzés kimaradt, a voxelek megmaradtak. Nevezze át az egyik objektumot, és állítsa be újra a bejegyzést.
+	{0} objects selected.	{0} objektum kijelölve.
+	{0} parts ({1}).	{0} rész ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Mélyedések: {0}; kivágott cellák: {1}, tónusozottak: {2}, hozzáadott bordacellák: {3}; új árnyalatok: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	A(z) {0} {1}. verziója újabb, mint amit ez a Froxel olvas ({2}); kimaradt, és mentéskor elvész. A megtartásához frissítse a Froxelt.
+	{0} voxels selected.	{0} voxel kijelölve.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} képkocka · {3} px/voxel · forgáspont {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} cella hozzáadva, {2} eltávolítva; egycellás lépcsők {3} → {4}, leghosszabb egyenes szakasz {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} {1} további másolat vár a következő indításra.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · {1}. képkocka · {2} s · elfordulás {3}°
 	{0} · triangles: {1}	{0} · {1} háromszög
 	{0} · {1} d ago	{0} · {1} napja
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} cella)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, ezen: {1}{2}. Helyi hálóegységek: a (x, y, z) cella x..x+1 között terjed.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` nem szám
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` nem 1..255 közötti hely
+	{0}: `{1}` is not a whole number	{0}: `{1}` nem egész szám
+	{0}: `{1}` needs {2} to {3} numbers	{0}: a(z) `{1}` sorban {2}–{3} szám kell
+	{0}: a cell is x y z, not `{1}`	{0}: egy cella x y z, nem `{1}`
+	{0}: choose an image or a depth map.	{0}: válasszon képet vagy mélységtérképet.
 	{0}: fills {1} cells.	{0}: {1} cellát kitölt.
+	{0}: give {1} whole numbers	{0}: adjon meg {1} egész számot
 	{0}: removes {1} voxels, fills {2}.	{0}: {1} voxelt eltávolít, {2} cellát kitölt.
 	{0}: removes {1} voxels.	{0}: {1} voxelt eltávolít.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} különálló rész ({2} önálló részlet, {3} kósza csoport), voxelek a legnagyobbon kívül: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxelnek nincs tükörpárja a(z) {2} mentén, {3} tükrözött pár színe eltér.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-húzás mozgatja. A beillesztés a mutató alatti lapra kerül.

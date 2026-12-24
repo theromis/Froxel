@@ -85,7 +85,7 @@ impl Session {
             return;
         }
         if self.timeline_clip().is_none() {
-            self.status = tr!("Select a clip to play.").into();
+            self.status = tr_mark!("Select a clip to play.").into();
             return;
         }
         let length = self.timeline_length();

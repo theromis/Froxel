@@ -25,7 +25,11 @@ pub const MAX_ARRAY: u16 = 64;
 pub const MAX_MODIFIERS: usize = 256;
 
 fn too_long(count: usize) -> String {
-    format!("A modifier stack holds at most {MAX_MODIFIERS} modifiers, not {count}.")
+    tr_fmt!(
+        "A modifier stack holds at most {0} modifiers, not {1}.",
+        MAX_MODIFIERS,
+        count
+    )
 }
 
 /// The most cells a stack may give: one full 256³ model. A modifier that
@@ -34,7 +38,11 @@ fn too_long(count: usize) -> String {
 pub const MAX_STACK_CELLS: usize = 256 * 256 * 256;
 
 fn too_many(cells: usize, limit: usize) -> String {
-    format!("The modifiers would make {cells} or more voxels, over the limit of {limit}.")
+    tr_fmt!(
+        "The modifiers would make {0} or more voxels, over the limit of {1}.",
+        cells,
+        limit
+    )
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -373,7 +381,9 @@ impl Stack {
                 .zip(t)
                 .all(|(v, t)| (-1024..1024).contains(&(i64::from(*v) + i64::from(t))))
             {
-                return Err("The modifiers would put voxels outside the editor's world.".into());
+                return Err(
+                    tr_mark!("The modifiers would put voxels outside the editor's world.").into(),
+                );
             }
         }
         Ok(cells.into())
@@ -451,9 +461,9 @@ impl Session {
                 object.name
             ));
         }
-        let object = self.objects.get(index).ok_or("No such object.")?;
+        let object = self.objects.get(index).ok_or(tr_mark!("No such object."))?;
         if object.modifiers.is_some() {
-            return Err("This object already has a modifier stack.".into());
+            return Err(tr_mark!("This object already has a modifier stack.").into());
         }
         let cells = object.cells.clone();
         self.transaction(|doc| {
@@ -465,7 +475,8 @@ impl Session {
             });
             Ok(())
         })?;
-        self.status = "Added a modifier stack. Its source is a copy of the cells now.".into();
+        self.status =
+            tr_mark!("Added a modifier stack. Its source is a copy of the cells now.").into();
         Ok(())
     }
 
@@ -502,17 +513,17 @@ impl Session {
         index: usize,
         change: impl FnOnce(&mut Stack) -> Result<(), String>,
     ) -> Result<Stack, String> {
-        let object = self.objects.get(index).ok_or("No such object.")?;
+        let object = self.objects.get(index).ok_or(tr_mark!("No such object."))?;
         let mut stack = match &self.modifier_job {
             Some(job) if job.index == index && job.cells.same(&object.cells) => job.stack.clone(),
             _ => object
                 .modifiers
                 .clone()
-                .ok_or("This object has no modifier stack.")?,
+                .ok_or(tr_mark!("This object has no modifier stack."))?,
         };
         if self.modifiers_edited(index) {
             return Err(
-                "The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source."
+                tr_mark!("The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.")
                     .into(),
             );
         }
@@ -563,7 +574,7 @@ impl Session {
         let handle = std::thread::Builder::new()
             .name("modifiers".into())
             .spawn(move || work.evaluate_until(translation, MAX_STACK_CELLS, &flag))
-            .map_err(|e| format!("Could not start the modifiers: {e}"))?;
+            .map_err(|e| tr_fmt!("Could not start the modifiers: {0}", e))?;
         self.modifier_job = Some(ModifierJob {
             index,
             cells: object.cells.clone(),
@@ -587,8 +598,10 @@ impl Session {
             .is_some_and(|object| job.cells.same(&object.cells));
         if !current {
             self.cancel_modifier_job();
-            self.status =
-                "The object changed while the modifiers ran; that stack change was dropped.".into();
+            self.status = tr_mark!(
+                "The object changed while the modifiers ran; that stack change was dropped."
+            )
+            .into();
             return false;
         }
         if !job.handle.as_ref().is_some_and(|h| h.is_finished()) {
@@ -600,7 +613,7 @@ impl Session {
             .take()
             .unwrap()
             .join()
-            .unwrap_or_else(|_| Err("The modifiers failed.".into()));
+            .unwrap_or_else(|_| Err(tr_mark!("The modifiers failed.").into()));
         let stack = job.stack.clone();
         match outcome.and_then(|result| self.commit_modifiers(job.index, stack, result)) {
             Ok(()) => {}
@@ -638,15 +651,15 @@ impl Session {
 
     /// Keep the cells as they are and drop the stack. One undo step.
     pub fn bake_modifiers(&mut self, index: usize) -> Result<(), String> {
-        let object = self.objects.get(index).ok_or("No such object.")?;
+        let object = self.objects.get(index).ok_or(tr_mark!("No such object."))?;
         if object.modifiers.is_none() {
-            return Err("This object has no modifier stack.".into());
+            return Err(tr_mark!("This object has no modifier stack.").into());
         }
         self.transaction(|doc| {
             doc.objects[index].modifiers = None;
             Ok(())
         })?;
-        self.status = "Baked the modifiers into the voxels.".into();
+        self.status = tr_mark!("Baked the modifiers into the voxels.").into();
         Ok(())
     }
 
@@ -657,7 +670,7 @@ impl Session {
             .get(index)
             .and_then(|object| object.modifiers.as_ref())
             .map(|stack| stack.source.clone())
-            .ok_or("This object has no modifier stack.")?;
+            .ok_or(tr_mark!("This object has no modifier stack."))?;
         self.transaction(|doc| {
             let object = &mut doc.objects[index];
             object.cells = source;
@@ -666,9 +679,10 @@ impl Session {
         })?;
         self.clear_picked();
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
-        self.status =
+        self.status = tr_mark!(
             "Removed the modifier stack; the source is back. Undo restores the modified voxels."
-                .into();
+        )
+        .into();
         Ok(())
     }
 }

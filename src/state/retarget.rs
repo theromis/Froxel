@@ -172,7 +172,7 @@ pub fn retarget(
 /// A rig and its clips read from a `.vox`.
 pub fn read_motions(path: &Path) -> Result<(Skeleton, Vec<Clip>), String> {
     let bytes =
-        std::fs::read(path).map_err(|e| format!("Could not read {}: {e}", path.display()))?;
+        std::fs::read(path).map_err(|e| tr_fmt!("Could not read {0}: {1}", path.display(), e))?;
     let loaded = super::vox::load_vox(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
     Ok((loaded.skeleton, loaded.clips))
 }
@@ -250,7 +250,7 @@ impl Session {
             return;
         };
         self.status = match self.import_clips(&path) {
-            Ok(names) => trf!("Imported clips: {0}", names.join(", ")),
+            Ok(names) => tr_fmt!("Imported clips: {0}", names.join(", ")),
             Err(err) => err,
         };
     }

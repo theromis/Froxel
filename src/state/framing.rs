@@ -39,7 +39,7 @@ impl Session {
     /// scene is empty.
     pub fn frame_all(&mut self) -> bool {
         let Some((min, max)) = self.shown_bounds() else {
-            self.status = tr!("Nothing to frame: the scene is empty.").into();
+            self.status = tr_mark!("Nothing to frame: the scene is empty.").into();
             return false;
         };
         self.aim_box(min, max);
@@ -75,7 +75,7 @@ impl Session {
     /// nothing to show.
     pub fn frame_selection(&mut self) -> bool {
         let Some((min, max)) = self.selection_bounds() else {
-            self.status = tr!("Nothing to frame: the selection is empty.").into();
+            self.status = tr_mark!("Nothing to frame: the selection is empty.").into();
             return false;
         };
         self.aim_box(min, max);

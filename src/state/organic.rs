@@ -68,7 +68,7 @@ impl SculptBrush {
     /// MCP `brush` arguments for a stroke through `points`, with `vector`
     /// for a grab.
     pub(crate) fn args(&self, points: &[[f64; 3]], vector: [f64; 3]) -> Result<Value, String> {
-        let only = parse_slots(&self.only).map_err(|err| format!("Only: {err}"))?;
+        let only = parse_slots(&self.only).map_err(|err| tr_fmt!("Only: {0}", err))?;
         let mut args = json!({
             "op": self.op.name(),
             "points": points,
@@ -242,7 +242,8 @@ impl Default for LoftPanel {
 
 impl LoftPanel {
     fn args(&self, active: u8) -> Result<Value, String> {
-        let mut palettes = parse_slots(&self.palettes).map_err(|err| format!("Palettes: {err}"))?;
+        let mut palettes =
+            parse_slots(&self.palettes).map_err(|err| tr_fmt!("Palettes: {0}", err))?;
         if palettes.is_empty() {
             palettes.push(active.max(1));
         }
@@ -257,7 +258,7 @@ impl LoftPanel {
             "noise",
             "frequency",
         ];
-        let points: Vec<Value> = rows(&self.points, "Points", 3..=9)?
+        let points: Vec<Value> = rows(&self.points, tr_mark!("Points"), 3..=9)?
             .into_iter()
             .map(|row| {
                 Value::Object(
@@ -358,8 +359,9 @@ fn blend_line(line: &str, active: u8) -> Result<Value, String> {
     let mut words = line.split_whitespace();
     let name = words.next().unwrap_or_default().to_lowercase();
     let Some(&(_, least, most)) = BLEND_SHAPES.iter().find(|s| s.0 == name) else {
-        return Err(format!(
-            "Shapes: `{line}` must start with sphere, ellipsoid, box, capsule, or torus"
+        return Err(tr_fmt!(
+            "Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus",
+            line
         ));
     };
     let mut numbers = Vec::new();
@@ -370,7 +372,11 @@ fn blend_line(line: &str, active: u8) -> Result<Value, String> {
             continue;
         }
         let bad = || {
-            format!("Shapes: `{word}` in `{line}` is not a number, sub, int, k=, slot=, or rot=")
+            tr_fmt!(
+                "Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=",
+                word,
+                line
+            )
         };
         match word.split_once('=') {
             None if word == "sub" => shape["op"] = json!("subtract"),
@@ -392,9 +398,13 @@ fn blend_line(line: &str, active: u8) -> Result<Value, String> {
         }
     }
     if !(least..=most).contains(&numbers.len()) {
-        return Err(format!(
-            "Shapes: {name} takes {least} to {most} numbers, not {} in `{line}`",
-            numbers.len()
+        return Err(tr_fmt!(
+            "Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`",
+            name,
+            least,
+            most,
+            numbers.len(),
+            line
         ));
     }
     // A cut takes the line's slot only when it names one.
@@ -415,8 +425,9 @@ fn blend_line(line: &str, active: u8) -> Result<Value, String> {
             } else if n.len() == 4 {
                 json!(n[3])
             } else {
-                return Err(format!(
-                    "Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{line}`"
+                return Err(tr_fmt!(
+                    "Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`",
+                    line
                 ));
             };
         }
@@ -471,7 +482,7 @@ impl Default for PolygonPanel {
 
 impl PolygonPanel {
     pub(crate) fn args(&self, active: u8) -> Result<Value, String> {
-        let points: Vec<Value> = rows(&self.points, "Points", 2..=2)?
+        let points: Vec<Value> = rows(&self.points, tr_mark!("Points"), 2..=2)?
             .into_iter()
             .map(|row| json!(row))
             .collect();
@@ -519,20 +530,25 @@ impl Session {
         }
         self.status = match crate::remote::apply(self, "voxel.deform", &args) {
             Ok(reply) => {
-                let mut text = format!(
-                    "Deformed {} cells into {}: {} added, {} removed.",
-                    reply["cells"], reply["result"], reply["added"], reply["removed"]
+                let mut text = tr_fmt!(
+                    "Deformed {0} cells into {1}: {2} added, {3} removed.",
+                    reply["cells"],
+                    reply["result"],
+                    reply["added"],
+                    reply["removed"]
                 );
                 if let Some(thin) = reply.get("thin") {
-                    text.push_str(&format!(
-                        " {} cells in {} parts are thinner than {} cells{}.",
+                    text.push_str(&tr_fmt!(
+                        " {0} cells in {1} parts are thinner than {2} cells{3}.",
                         thin["cells"],
                         thin["count"],
                         thin["minFeature"],
                         match thin["parts"].get(0) {
-                            Some(p) => format!(
-                                "; the largest, {} cells, spans {} to {}",
-                                p["cells"], p["min"], p["max"]
+                            Some(p) => tr_fmt!(
+                                "; the largest, {0} cells, spans {1} to {2}",
+                                p["cells"],
+                                p["min"],
+                                p["max"]
                             ),
                             None => String::new(),
                         }
@@ -555,9 +571,10 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.loft", &args) {
-            Ok(reply) => format!(
-                "Lofted {} cells along {} cells of path.",
-                reply["cells"], reply["length"]
+            Ok(reply) => tr_fmt!(
+                "Lofted {0} cells along {1} cells of path.",
+                reply["cells"],
+                reply["length"]
             ),
             Err(err) => err,
         };
@@ -575,7 +592,7 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.polygon", &args) {
-            Ok(reply) => format!("Filled the outline: {} cells changed.", reply["changed"]),
+            Ok(reply) => tr_fmt!("Filled the outline: {0} cells changed.", reply["changed"]),
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -585,7 +602,7 @@ impl Session {
     /// of the selected cells in the panel's plane, and their depth range.
     pub fn polygon_outline_from_selection(&mut self) {
         if self.picked.is_empty() {
-            self.status = "Select the outline's corner cells first.".into();
+            self.status = tr_mark!("Select the outline's corner cells first.").into();
             return;
         }
         let panel = &mut self.organic.polygon;
@@ -596,9 +613,10 @@ impl Session {
         let flat: Vec<(i32, i32)> = self.picked.iter().map(|c| (at(*c, u), at(*c, v))).collect();
         let hull = crate::tools::convex_hull(&flat);
         if hull.len() < 3 {
-            self.status =
+            self.status = tr_mark!(
                 "The selection lies on a line in this plane; pick another plane or more cells."
-                    .into();
+            )
+            .into();
             return;
         }
         panel.points = hull
@@ -608,7 +626,7 @@ impl Session {
             .join("\n");
         panel.from = self.picked.iter().map(|c| at(*c, d)).min().unwrap_or(0);
         panel.to = self.picked.iter().map(|c| at(*c, d)).max().unwrap_or(0);
-        self.status = format!("Outline of {} points from the selection.", hull.len());
+        self.status = tr_fmt!("Outline of {0} points from the selection.", hull.len());
     }
 
     /// The Blend shapes panel's button: MCP `blend_shapes` of its shapes.
@@ -621,9 +639,11 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.blend_shapes", &args) {
-            Ok(reply) => format!(
-                "Blended {} shapes into {} cells ({} changed).",
-                reply["shapes"], reply["cells"], reply["changed"]
+            Ok(reply) => tr_fmt!(
+                "Blended {0} shapes into {1} cells ({2} changed).",
+                reply["shapes"],
+                reply["cells"],
+                reply["changed"]
             ),
             Err(err) => err,
         };
@@ -634,7 +654,7 @@ impl Session {
     /// in the active slot.
     pub fn blend_shape_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to add an ellipsoid over their box.".into();
+            self.status = tr_mark!("Select cells to add an ellipsoid over their box.").into();
             return;
         };
         let mid = |a: i32, b: i32| f64::from(a + b) / 2.0;
@@ -660,7 +680,7 @@ impl Session {
     /// radii.
     pub fn loft_point_at_selection(&mut self) {
         let Some((min, max)) = cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Select cells to add their centre as a point.".into();
+            self.status = tr_mark!("Select cells to add their centre as a point.").into();
             return;
         };
         let mid = |a: i32, b: i32| f64::from(a + b) / 2.0;

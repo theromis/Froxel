@@ -78,10 +78,14 @@ pub(super) fn owner(objects: &[LoadedObject], trn: Option<i32>, name: &str) -> O
     }
 }
 
-/// The warning for a record [`owner`] could not place.
+/// The warning for a record [`owner`] could not place; `what` is a marked
+/// word for it.
 pub(super) fn ambiguous_warning(what: &str, name: &str, count: usize) -> String {
-    format!(
-        "{count} objects are named `{name}`, and the file does not say which one owns its {what}; it was left out and the voxels kept. Rename one and set it again."
+    tr_fmt!(
+        "{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.",
+        count,
+        name,
+        crate::i18n::Name(what)
     )
 }
 

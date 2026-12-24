@@ -144,8 +144,8 @@ pub(super) fn install(
         let child = match owner(objects, Some(entry.child.0), &entry.child.1) {
             Owner::At(index) => index,
             _ => {
-                warnings.push(format!(
-                    "The parent of `{}` was left out: the object is not in the file.",
+                warnings.push(tr_fmt!(
+                    "The parent of `{0}` was left out: the object is not in the file.",
                     entry.child.1
                 ));
                 continue;
@@ -154,9 +154,10 @@ pub(super) fn install(
         let parent = match owner(objects, Some(entry.parent.0), &entry.parent.1) {
             Owner::At(index) if index != child => index,
             _ => {
-                warnings.push(format!(
-                    "The parent `{}` of `{}` is not in the file; the object was left at the top.",
-                    entry.parent.1, objects[child].name
+                warnings.push(tr_fmt!(
+                    "The parent `{0}` of `{1}` is not in the file; the object was left at the top.",
+                    entry.parent.1,
+                    objects[child].name
                 ));
                 continue;
             }
@@ -178,9 +179,10 @@ pub(super) fn install(
                 .and_then(|name| objects.iter().position(|o| o.name == name));
         }
         if cycle {
-            warnings.push(format!(
-                "`{}` and `{}` name each other as parents; that link was left out.",
-                objects[child].name, objects[parent].name
+            warnings.push(tr_fmt!(
+                "`{0}` and `{1}` name each other as parents; that link was left out.",
+                objects[child].name,
+                objects[parent].name
             ));
             continue;
         }

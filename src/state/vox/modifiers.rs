@@ -49,8 +49,9 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
         return Ok(None);
     }
     if kept.len() > MAX_OBJECTS {
-        return Err(format!(
-            "Only {MAX_OBJECTS} objects with modifier stacks can be saved."
+        return Err(tr_fmt!(
+            "Only {0} objects with modifier stacks can be saved.",
+            MAX_OBJECTS
         ));
     }
     for (object, _) in &kept {
@@ -324,21 +325,25 @@ pub(super) fn install(
         let target = match owner(objects, entry.trn, &entry.name) {
             Owner::At(index) => index,
             Owner::Missing => {
-                warnings.push(format!(
-                    "The modifier stack of `{}` has no object in the file; it was left out.",
+                warnings.push(tr_fmt!(
+                    "The modifier stack of `{0}` has no object in the file; it was left out.",
                     entry.name
                 ));
                 continue;
             }
             Owner::Ambiguous(count) => {
-                warnings.push(ambiguous_warning("modifier stack", &entry.name, count));
+                warnings.push(ambiguous_warning(
+                    tr_mark!("modifier stack"),
+                    &entry.name,
+                    count,
+                ));
                 continue;
             }
         };
         let object = &mut objects[target];
         if object.modifiers.is_some() {
-            warnings.push(format!(
-                "Object `{}` has two modifier stacks in the file; the second was left out.",
+            warnings.push(tr_fmt!(
+                "Object `{0}` has two modifier stacks in the file; the second was left out.",
                 object.name
             ));
             continue;

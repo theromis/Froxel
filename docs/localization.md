@@ -54,11 +54,20 @@ and the tests:
 
 - MCP replies, tool descriptions, and the `ui_inspect` ids;
 - `froxel --help` and `froxel run`;
-- error and status messages that come back from an operation (the status
-  line's idle hint is translated, and the Model check section shows its
-  findings and repair previews translated, while the status line and MCP
-  keep them English);
+- the status line's text as the session keeps it, which MCP `ui_inspect`
+  reports and the tests read;
+- an operation's own error messages from MCP and the file readers, such as
+  a `.vox` chunk that cannot be read;
 - file contents.
+
+The status line is translated where it is drawn, on a computer and on a
+phone or tablet, by `crate::i18n::tr_status`. `tr_fmt!` keeps what each
+English message was built from, so `tr_status` puts the same values into the
+translated template. Messages joined in one status, such as a load's warnings
+after `Loaded 5 voxels from frog.vox.`, are translated one by one. Text built
+any other way, such as an operation's own error, stays as it is.
+Sprite Studio's message, the Model Library's message, and a phone's file
+prompts go through it too.
 
 A tooltip ends with its MCP argument (`(MCP fill_box mode)`) in English.
 
@@ -78,6 +87,17 @@ Wrap a literal that is drawn in the window:
   meanings.
 - `tr_mark!("Sphere")` stays English. It marks a name that MCP or a file
   also uses. Translate it where it is drawn with `crate::i18n::tr(name)`.
+- A status line message is English in the session. Mark a plain one with
+  `tr_mark!("Nothing to smooth.")`, and build one with values with
+  `tr_fmt!("Saved render to {0}.", file)`: the English text with `{0}`,
+  `{1}`, ... filled in, its template a catalog key. An argument that is
+  itself such a message (an error, a note) is translated with it; one that
+  is no whole sentence needs `tr_fmt!` too, as in `tr_fmt!("within budget")`.
+  Any other argument is a value, such as an object's or a file's name, and
+  stays as it is. A label of the window, such as a field, a tool, or a view,
+  goes in as `Name(tr_mark!("Seed"))` and is translated. Join messages with
+  a space, a comma, or a semicolon, and do not change the text of a built
+  one.
 
 Then update the catalogs and fill in the new empty translations:
 

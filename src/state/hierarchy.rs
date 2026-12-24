@@ -32,7 +32,7 @@ impl Session {
         }
         let used = |n: &str| self.objects.iter().any(|o| o.parent.as_deref() == Some(n));
         if used(name) || (old.is_some_and(used) && self.objects.iter().any(|o| o.name == name)) {
-            return Err(format!("A parent needs a unique name: {name}"));
+            return Err(tr_fmt!("A parent needs a unique name: {0}", name));
         }
         Ok(())
     }

@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use serde_json::{json, Value};
 
 use super::Session;
+use crate::i18n::Name;
 
 /// The views a row can look from, as `carve_from_views` names them.
 pub const SIDES: [(&str, &str); 6] = [
@@ -17,6 +18,13 @@ pub const SIDES: [(&str, &str); 6] = [
     (tr_mark!("Top"), "top"),
     (tr_mark!("Bottom"), "bottom"),
 ];
+
+/// The label of the side a reply's view looks from.
+fn side_label(view: &Value) -> Name<'_> {
+    let side = view["view"].as_str().unwrap_or("?");
+    let known = SIDES.iter().find(|(_, name)| *name == side);
+    Name(known.map_or(side, |(label, _)| label))
+}
 
 /// The cameras Compare offers: the viewport's own, or a preview preset or
 /// named view.
@@ -205,7 +213,7 @@ impl PaintPanel {
     /// the colour does not come from the image.
     pub(crate) fn args(&self, active: u8) -> Result<Value, String> {
         if self.path.trim().is_empty() {
-            return Err("Paint from view: choose an image.".into());
+            return Err(tr_mark!("Paint from view: choose an image.").into());
         }
         let mut args = json!({
             "view": SIDES[self.side.min(SIDES.len() - 1)].1,
@@ -213,41 +221,28 @@ impl PaintPanel {
             "flip": self.flip,
             "depth": self.depth.max(1)
         });
-        if let Some(crop) = numbers("Crop", &self.crop, 4)? {
+        if let Some(crop) = numbers(tr_mark!("Crop"), &self.crop, 4)? {
             args["crop"] = json!(crop);
         }
         self.background.write(&mut args);
         if !self.fit {
             args["cellsPerPixel"] = json!(self.cells_per_pixel);
         }
-        if let Some(origin) = signed("Origin", &self.origin)? {
+        if let Some(origin) = signed(tr_mark!("Origin"), &self.origin)? {
             args["origin"] = json!(origin);
             if self.world {
                 args["space"] = json!("world");
             }
         }
-        if let Some(size) = numbers("Size", &self.size, 3)? {
+        if let Some(size) = numbers(tr_mark!("Size"), &self.size, 3)? {
             args["size"] = json!(size);
         }
         if self.normal_limit < 90.0 {
             args["normalLimit"] = json!(self.normal_limit.max(0.0));
         }
-        let only: Vec<&str> = self
-            .only
-            .split(|c: char| c == ',' || c.is_whitespace())
-            .filter(|part| !part.is_empty())
-            .collect();
+        let only = super::edit::slot_field(tr_mark!("Only"), &self.only)?;
         if !only.is_empty() {
-            let slots = only
-                .iter()
-                .map(|part| {
-                    part.parse::<u8>()
-                        .ok()
-                        .filter(|slot| *slot > 0)
-                        .ok_or_else(|| format!("Only: `{part}` is not a slot 1..255"))
-                })
-                .collect::<Result<Vec<_>, _>>()?;
-            args["only"] = json!(slots);
+            args["only"] = json!(only);
         }
         if !self.colour_image {
             args["palette"] = json!(active.max(1));
@@ -268,13 +263,13 @@ fn signed(what: &str, text: &str) -> Result<Option<[i64; 3]>, String> {
         return Ok(None);
     }
     if parts.len() != 3 {
-        return Err(format!("{what}: 3 whole numbers"));
+        return Err(tr_fmt!("{0}: give {1} whole numbers", Name(what), 3));
     }
     let mut out = [0i64; 3];
     for (slot, part) in out.iter_mut().zip(&parts) {
         *slot = part
             .parse()
-            .map_err(|_| format!("{what}: `{part}` is not a whole number"))?;
+            .map_err(|_| tr_fmt!("{0}: `{1}` is not a whole number", Name(what), part))?;
     }
     Ok(Some(out))
 }
@@ -364,7 +359,7 @@ impl FitPanel {
             .as_array()
             .is_none_or(|views| views.is_empty())
         {
-            return Err("Fit to views: turn on a view in Carve from views.".into());
+            return Err(tr_mark!("Fit to views: turn on a view in Carve from views.").into());
         }
         // The views that are on, in row order, with their Colour boxes.
         let painting: Vec<bool> = carve
@@ -383,26 +378,13 @@ impl FitPanel {
         }
         args["normalLimit"] = json!(self.normal_limit.clamp(0.0, 90.0));
         for (key, what, text) in [
-            ("slots", "Slots", &self.slots),
-            ("keep", "Keep", &self.keep),
+            ("slots", tr_mark!("Slots"), &self.slots),
+            ("keep", tr_mark!("Keep"), &self.keep),
         ] {
-            let parts: Vec<&str> = text
-                .split(|c: char| c == ',' || c.is_whitespace())
-                .filter(|part| !part.is_empty())
-                .collect();
-            if parts.is_empty() {
-                continue;
+            let list = super::edit::slot_field(what, text)?;
+            if !list.is_empty() {
+                args[key] = json!(list);
             }
-            let list = parts
-                .iter()
-                .map(|part| {
-                    part.parse::<u8>()
-                        .ok()
-                        .filter(|slot| *slot > 0)
-                        .ok_or_else(|| format!("{what}: `{part}` is not a slot 1..255"))
-                })
-                .collect::<Result<Vec<_>, _>>()?;
-            args[key] = json!(list);
         }
         let reference = self.reference.trim();
         if !reference.is_empty() {
@@ -492,7 +474,7 @@ impl OptimizePanel {
             .as_array()
             .is_none_or(|views| views.is_empty())
         {
-            return Err("Optimize to views: turn on a view in Carve from views.".into());
+            return Err(tr_mark!("Optimize to views: turn on a view in Carve from views.").into());
         }
         let painting: Vec<bool> = carve
             .views
@@ -524,26 +506,13 @@ impl OptimizePanel {
             });
         }
         for (key, what, text) in [
-            ("slots", "Slots", &self.slots),
-            ("keep", "Keep", &self.keep),
+            ("slots", tr_mark!("Slots"), &self.slots),
+            ("keep", tr_mark!("Keep"), &self.keep),
         ] {
-            let parts: Vec<&str> = text
-                .split(|c: char| c == ',' || c.is_whitespace())
-                .filter(|part| !part.is_empty())
-                .collect();
-            if parts.is_empty() {
-                continue;
+            let list = super::edit::slot_field(what, text)?;
+            if !list.is_empty() {
+                args[key] = json!(list);
             }
-            let list = parts
-                .iter()
-                .map(|part| {
-                    part.parse::<u8>()
-                        .ok()
-                        .filter(|slot| *slot > 0)
-                        .ok_or_else(|| format!("{what}: `{part}` is not a slot 1..255"))
-                })
-                .collect::<Result<Vec<_>, _>>()?;
-            args[key] = json!(list);
         }
         Ok(args)
     }
@@ -694,7 +663,7 @@ impl DecalPanel {
     /// does not come from the image.
     pub(crate) fn args(&self, active: u8) -> Result<Value, String> {
         if self.path.trim().is_empty() {
-            return Err("Decal: choose an image.".into());
+            return Err(tr_mark!("Decal: choose an image.").into());
         }
         let vector = |what: &str, text: &str| -> Result<Vec<f64>, String> {
             let parts: Vec<f64> = text
@@ -702,32 +671,32 @@ impl DecalPanel {
                 .filter(|part| !part.is_empty())
                 .map(|part| {
                     part.parse::<f64>()
-                        .map_err(|_| format!("Decal: {what} `{part}` is not a number"))
+                        .map_err(|_| tr_fmt!("Decal: {0} `{1}` is not a number", Name(what), part))
                 })
                 .collect::<Result<_, _>>()?;
             if parts.len() != 3 {
-                return Err(format!("Decal: {what} is x y z"));
+                return Err(tr_fmt!("Decal: {0} is x y z", Name(what)));
             }
             Ok(parts)
         };
         let mut args = json!({
             "path": self.path.trim(),
             "flip": self.flip,
-            "point": vector("Point", &self.point)?,
-            "up": vector("Up", &self.up)?,
+            "point": vector(tr_mark!("Point"), &self.point)?,
+            "up": vector(tr_mark!("Up"), &self.up)?,
             "size": self.size,
             "depth": self.depth.max(1),
             "reach": self.reach,
             "normalLimit": self.normal_limit,
         });
-        if let Some(crop) = numbers("Crop", &self.crop, 4)? {
+        if let Some(crop) = numbers(tr_mark!("Crop"), &self.crop, 4)? {
             args["crop"] = json!(crop);
         }
         self.background.write(&mut args);
         if self.world {
             args["space"] = json!("world");
         }
-        let only = super::edit::slot_field("Decal", &self.only)?;
+        let only = super::edit::slot_field(tr_mark!("Decal"), &self.only)?;
         if !only.is_empty() {
             args["only"] = json!(only);
         }
@@ -761,7 +730,7 @@ impl OrientPanel {
             .as_array()
             .is_none_or(|views| views.is_empty())
         {
-            return Err("Orient to views: turn on a view in Carve from views.".into());
+            return Err(tr_mark!("Orient to views: turn on a view in Carve from views.").into());
         }
         let mut args = json!({
             "views": carved["views"],
@@ -856,10 +825,10 @@ impl PaintViewsPanel {
                 .as_array()
                 .is_none_or(|views| views.is_empty())
             {
-                return Err(
+                return Err(tr_mark!(
                     "Paint from views: choose a sheet, or turn on views in Carve from views."
-                        .into(),
-                );
+                )
+                .into());
             }
             json!({"views": carved["views"]})
         } else {
@@ -886,15 +855,17 @@ impl PaintViewsPanel {
                 args["accents"] = json!(self.accents);
             }
             2 => {
-                let slots = super::edit::slot_field("Paint from views", &self.slots)?;
+                let slots = super::edit::slot_field(tr_mark!("Paint from views"), &self.slots)?;
                 if slots.is_empty() {
-                    return Err("Paint from views: list the slots to quantise into.".into());
+                    return Err(
+                        tr_mark!("Paint from views: list the slots to quantise into.").into(),
+                    );
                 }
                 args["slots"] = json!(slots);
             }
             _ => {}
         }
-        let only = super::edit::slot_field("Paint from views", &self.only)?;
+        let only = super::edit::slot_field(tr_mark!("Paint from views"), &self.only)?;
         if !only.is_empty() {
             args["only"] = json!(only);
         }
@@ -974,9 +945,10 @@ impl PixelatePanel {
                 .as_array()
                 .is_none_or(|views| views.is_empty())
             {
-                return Err(
-                    "Pixelate views: choose a sheet, or turn on views in Carve from views.".into(),
-                );
+                return Err(tr_mark!(
+                    "Pixelate views: choose a sheet, or turn on views in Carve from views."
+                )
+                .into());
             }
             json!({"views": carved["views"]})
         } else {
@@ -984,14 +956,16 @@ impl PixelatePanel {
             self.background.write(&mut args);
             args
         };
-        match numbers("Pixelate views size", &self.size, 3)? {
+        match numbers(tr_mark!("Size"), &self.size, 3)? {
             Some(size) if size.iter().any(|n| *n > 0) => {
                 args["size"] = json!(size
                     .iter()
                     .map(|n| if *n == 0 { Value::Null } else { json!(n) })
                     .collect::<Vec<_>>());
             }
-            _ => return Err("Pixelate views: Size needs one axis, such as 0 20 0.".into()),
+            _ => {
+                return Err(tr_mark!("Pixelate views: Size needs one axis, such as 0 20 0.").into())
+            }
         }
         args["colors"] = json!(self.colors.clamp(1, 32));
         args["features"] = json!(self.features);
@@ -1037,13 +1011,13 @@ fn numbers(what: &str, text: &str, count: usize) -> Result<Option<Vec<u64>>, Str
         return Ok(None);
     }
     if parts.len() != count {
-        return Err(format!("{what}: {count} whole numbers"));
+        return Err(tr_fmt!("{0}: give {1} whole numbers", Name(what), count));
     }
     parts
         .iter()
         .map(|part| {
             part.parse::<u64>()
-                .map_err(|_| format!("{what}: `{part}` is not a whole number"))
+                .map_err(|_| tr_fmt!("{0}: `{1}` is not a whole number", Name(what), part))
         })
         .collect::<Result<Vec<_>, _>>()
         .map(Some)
@@ -1058,9 +1032,9 @@ impl CarvePanel {
         for row in self.views.iter().filter(|row| row.on) {
             let (path, depth) = (row.path.trim(), row.depth.trim());
             if path.is_empty() && depth.is_empty() {
-                return Err(format!(
-                    "{}: choose an image or a depth map.",
-                    SIDES[row.side].0
+                return Err(tr_fmt!(
+                    "{0}: choose an image or a depth map.",
+                    Name(SIDES[row.side].0)
                 ));
             }
             let mut view = json!({
@@ -1070,7 +1044,7 @@ impl CarvePanel {
             if !path.is_empty() {
                 view["path"] = json!(path);
             }
-            if let Some(crop) = numbers("Crop", &row.crop, 4)? {
+            if let Some(crop) = numbers(tr_mark!("Crop"), &row.crop, 4)? {
                 view["crop"] = json!(crop);
             }
             self.background.write(&mut view);
@@ -1103,12 +1077,12 @@ impl CarvePanel {
         if self.world {
             args["space"] = json!("world");
         }
-        if let Some(size) = numbers("Size", &self.size, 3)? {
+        if let Some(size) = numbers(tr_mark!("Size"), &self.size, 3)? {
             args["size"] = json!(size);
         }
         if self.pixel_art {
             // An axis of 0 follows the views' proportions.
-            match numbers("Size", &self.size, 3)? {
+            match numbers(tr_mark!("Size"), &self.size, 3)? {
                 Some(size) if size.iter().any(|n| *n > 0) => {
                     args["size"] = json!(size
                         .iter()
@@ -1116,10 +1090,10 @@ impl CarvePanel {
                         .collect::<Vec<_>>());
                 }
                 _ => {
-                    return Err(
+                    return Err(tr_mark!(
                         "Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long."
-                            .into(),
                     )
+                    .into())
                 }
             }
             args["downscale"] = json!({"colors": self.pixel_colors.clamp(1, 32)});
@@ -1163,7 +1137,8 @@ impl ComparePanel {
         }
         let mut rects = Vec::new();
         for line in self.erase.lines().filter(|line| !line.trim().is_empty()) {
-            let rect = numbers("Erase", line, 4)?.ok_or("Erase: x y width height per line")?;
+            let rect = numbers(tr_mark!("Erase"), line, 4)?
+                .ok_or(tr_mark!("Erase: x y width height per line"))?;
             rects.push(rect);
         }
         if !rects.is_empty() {
@@ -1182,7 +1157,7 @@ impl ComparePanel {
     /// The Viewport camera is the window camera's angles and projection.
     pub(crate) fn args(&self, session: &Session, out: &str) -> Result<Value, String> {
         if self.path.trim().is_empty() {
-            return Err("Compare: choose a concept image.".into());
+            return Err(tr_mark!("Compare: choose a concept image.").into());
         }
         let align = ["fit", "height", "width"][self.align.min(2)];
         let mut args = json!({
@@ -1191,7 +1166,7 @@ impl ComparePanel {
             "flip": self.flip,
             "align": align
         });
-        if let Some(crop) = numbers("Crop", &self.crop, 4)? {
+        if let Some(crop) = numbers(tr_mark!("Crop"), &self.crop, 4)? {
             args["crop"] = json!(crop);
         }
         self.background.write(&mut args);
@@ -1235,9 +1210,12 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.carve_from_views", &args) {
-            Ok(reply) => format!(
-                "Carved {} cells in a {} box, bounds {} to {}.",
-                reply["cells"], reply["size"], reply["bounds"]["min"], reply["bounds"]["max"]
+            Ok(reply) => tr_fmt!(
+                "Carved {0} cells in a {1} box, bounds {2} to {3}.",
+                reply["cells"],
+                reply["size"],
+                reply["bounds"]["min"],
+                reply["bounds"]["max"]
             ),
             Err(err) => err,
         };
@@ -1256,16 +1234,16 @@ impl Session {
         };
         self.status = match crate::remote::apply(self, "voxel.project_paint", &args) {
             Ok(reply) => {
-                let mut text = format!(
-                    "Painted {} cells ({} changed) from the {} grid{}.",
+                let mut text = tr_fmt!(
+                    "Painted {0} cells ({1} changed) from the {2} grid{3}.",
                     reply["cells"],
                     reply["changed"],
                     reply["grid"],
                     super::edit::mirrored_note(&reply)
                 );
                 if reply["steep"].as_u64().unwrap_or(0) > 0 {
-                    text.push_str(&format!(
-                        " {} rays met too steep a surface.",
+                    text.push_str(&tr_fmt!(
+                        " {0} rays met too steep a surface.",
                         reply["steep"]
                     ));
                 }
@@ -1293,16 +1271,16 @@ impl Session {
                     .into_iter()
                     .flatten()
                     .map(|view| {
-                        format!(
-                            "{} IoU {} → {}",
-                            view["view"].as_str().unwrap_or("?"),
+                        tr_fmt!(
+                            "{0} IoU {1} → {2}",
+                            side_label(view),
                             view["before"]["iou"],
                             view["after"]["iou"]
                         )
                     })
                     .collect();
-                format!(
-                    "Fitted: {}; {} added, {} removed, {} recoloured.",
+                tr_fmt!(
+                    "Fitted: {0}; {1} added, {2} removed, {3} recoloured.",
                     views.join(", "),
                     reply["added"],
                     reply["removed"],
@@ -1331,16 +1309,16 @@ impl Session {
                     .into_iter()
                     .flatten()
                     .map(|view| {
-                        format!(
-                            "{} {} → {}",
-                            view["view"].as_str().unwrap_or("?"),
+                        tr_fmt!(
+                            "{0} {1} → {2}",
+                            side_label(view),
                             view["before"]["agreement"],
                             view["after"]["agreement"]
                         )
                     })
                     .collect();
-                format!(
-                    "Optimized, agreement {}; {} added, {} removed, {} recoloured.",
+                tr_fmt!(
+                    "Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.",
                     views.join(", "),
                     reply["added"],
                     reply["removed"],
@@ -1400,11 +1378,11 @@ impl Session {
             }
         };
         let number = |key: &str| reply[key].as_f64().unwrap_or(0.0);
-        self.status = format!(
-            "IoU {:.3}, missing {:.1}%, excess {:.1}%. Overlay: {}",
-            number("iou"),
-            number("missing") * 100.0,
-            number("excess") * 100.0,
+        self.status = tr_fmt!(
+            "IoU {0}, missing {1}%, excess {2}%. Overlay: {3}",
+            format!("{:.3}", number("iou")),
+            format!("{:.1}", number("missing") * 100.0),
+            format!("{:.1}", number("excess") * 100.0),
             out.display()
         );
     }
@@ -1414,7 +1392,7 @@ impl Session {
     pub fn measure_from_panel(&mut self) {
         let panel = &self.silhouette.measure;
         if panel.path.trim().is_empty() {
-            self.status = "Measure: choose a views sheet.".into();
+            self.status = tr_mark!("Measure: choose a views sheet.").into();
             return;
         }
         let mut args = json!({"path": panel.path.trim(), "parts": panel.parts});
@@ -1472,15 +1450,15 @@ impl Session {
         for note in reply["notes"].as_array().into_iter().flatten() {
             lines.push(note.as_str().unwrap_or("").to_string());
         }
-        self.status = format!(
-            "Measured {} views{}.",
+        self.status = tr_fmt!(
+            "Measured {0} views{1}.",
             views
                 .len()
                 .max(reply["views"].as_array().map_or(0, Vec::len)),
             if reply["ok"] == true {
-                ", every check ok"
+                tr_fmt!(", every check ok")
             } else {
-                ""
+                String::new()
             }
         );
         let panel = &mut self.silhouette.measure;
@@ -1518,9 +1496,9 @@ impl Session {
         }
         self.silhouette.carve.background = self.silhouette.measure.background.clone();
         self.status = if used == 0 {
-            "Measure a 2 x 2 sheet first.".into()
+            tr_mark!("Measure a 2 x 2 sheet first.").into()
         } else {
-            format!("Set {used} Carve from views rows from the sheet.")
+            tr_fmt!("Set {0} Carve from views rows from the sheet.", used)
         };
     }
 
@@ -1604,7 +1582,7 @@ impl Session {
     /// Choose where Pixelate views writes its PNG.
     pub fn pick_pixelate_png(&mut self) {
         if let Some(path) = super::dialog::pick_save(
-            Some("Pixelated views PNG"),
+            Some(tr_mark!("Pixelated views PNG")),
             "PNG",
             &["png"],
             "pixelated.png",
@@ -1638,16 +1616,21 @@ impl Session {
                         view["lines"]
                     ));
                 }
-                self.status = format!(
-                    "Pixelated {} views into {} colours, box {}{}.",
-                    lines.len(),
-                    reply["colors"],
-                    reply["size"],
-                    match reply["png"].as_str() {
-                        Some(path) => format!("; wrote {path}"),
-                        None => String::new(),
-                    }
-                );
+                self.status = match reply["png"].as_str() {
+                    Some(path) => tr_fmt!(
+                        "Pixelated {0} views into {1} colours, box {2}; wrote {3}.",
+                        lines.len(),
+                        reply["colors"],
+                        reply["size"],
+                        path
+                    ),
+                    None => tr_fmt!(
+                        "Pixelated {0} views into {1} colours, box {2}.",
+                        lines.len(),
+                        reply["colors"],
+                        reply["size"]
+                    ),
+                };
                 self.silhouette.pixelate.lines = lines;
             }
             Err(err) => self.status = err,
@@ -1683,18 +1666,10 @@ impl Session {
             }
         };
         self.status = match crate::remote::apply(self, "voxel.paint_from_views", &args) {
-            Ok(reply) => format!(
-                "Painted {} of {} surface cells ({} changed, {} blended at seams); {} seen by no view kept their slot.{}",
-                reply["painted"],
-                reply["surface"],
-                reply["changed"],
-                reply["blended"],
-                reply["unseen"],
-                match reply["newSlots"].as_array().map(Vec::len) {
-                    Some(n) if n > 0 => format!(" {n} new slots."),
+            Ok(reply) => tr_fmt!("Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}", reply["painted"], reply["surface"], reply["changed"], reply["blended"], reply["unseen"], match reply["newSlots"].as_array().map(Vec::len) {
+                    Some(n) if n > 0 => tr_fmt!(" {0} new slots.", n),
                     _ => String::new(),
-                }
-            ),
+                }),
             Err(err) => err,
         };
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
@@ -1718,16 +1693,24 @@ impl Session {
         };
         self.status = match crate::remote::apply(self, "voxel.decal", &args) {
             Ok(reply) => {
-                let mut text = format!(
-                    "Laid {} cells ({} changed) around {}{}.",
-                    reply["cells"],
-                    reply["changed"],
-                    reply["centre"],
-                    super::edit::mirrored_note(&reply)
-                );
+                let mut text = match reply.get("mirrored").and_then(Value::as_u64) {
+                    Some(mirrored) => tr_fmt!(
+                        "Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.",
+                        reply["cells"],
+                        reply["changed"],
+                        reply["centre"],
+                        mirrored
+                    ),
+                    None => tr_fmt!(
+                        "Laid {0} cells ({1} changed) around {2}.",
+                        reply["cells"],
+                        reply["changed"],
+                        reply["centre"]
+                    ),
+                };
                 if reply["missed"].as_u64().unwrap_or(0) > 0 {
-                    text.push_str(&format!(
-                        " {} picture cells ran off the surface.",
+                    text.push_str(&tr_fmt!(
+                        " {0} picture cells ran off the surface.",
                         reply["missed"]
                     ));
                 }
@@ -1741,7 +1724,7 @@ impl Session {
     /// The selection's centre as the decal's point.
     pub fn decal_point_at_selection(&mut self) {
         let Some((min, max)) = super::geom::cell_bounds(self.picked.iter().copied()) else {
-            self.status = "Decal: select cells first.".into();
+            self.status = tr_mark!("Decal: select cells first.").into();
             return;
         };
         let centre = |a: i32, b: i32| f64::from(a + b) / 2.0;
@@ -1778,15 +1761,17 @@ pub(crate) fn orient_status(reply: &Value, rotation: &Value) -> String {
         .flatten()
         .filter_map(Value::as_str)
         .collect();
-    let mut text = format!(
-        "Oriented: IoU {} → {}; x y z went to {} (yaw {}).",
+    let mut text = tr_fmt!(
+        "Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).",
         reply["before"]["score"],
         reply["after"]["score"],
         axes.join(" "),
         rotation["yaw"]
     );
     if reply["margin"].as_f64().is_some_and(|m| m < 0.01) {
-        text.push_str(" The runner-up turn scores within 0.01: check it.");
+        text.push_str(tr_mark!(
+            " The runner-up turn scores within 0.01: check it."
+        ));
     }
     text
 }

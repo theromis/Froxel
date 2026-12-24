@@ -355,7 +355,14 @@ fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
         );
     });
     if !session.status.is_empty() {
-        ui.add(egui::Label::new(RichText::new(&session.status).small().color(DIM)).truncate());
+        ui.add(
+            egui::Label::new(
+                RichText::new(crate::i18n::tr_status(&session.status))
+                    .small()
+                    .color(DIM),
+            )
+            .truncate(),
+        );
     }
 }
 
@@ -652,7 +659,7 @@ fn color_button(ui: &mut Ui, width: f32, session: &mut Session, mobile: &mut Mob
         session.sample_armed = true;
         mobile.sample_held = true;
         mobile.sheet = Sheet::None;
-        session.status = "Tap a voxel to pick its color.".into();
+        session.status = tr_mark!("Tap a voxel to pick its color.").into();
     }
     if response.clicked() && !mobile.sample_held {
         if session.sample_armed {

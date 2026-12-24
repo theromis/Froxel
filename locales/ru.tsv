@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (пропущено: {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Покрытие сохранило затронутых ячеек: {0} из {1}, для тонких частей: {2}.
+	 Neck cut: {0} cells.	 Разрез по шее, ячеек: {0}.
+	 Split {0} cells into {1}.	 Ячеек отделено: {0}, в {1}.
+	 The mesh has {0} open edges.	 Открытых рёбер у меша: {0}.
+	 The runner-up turn scores within 0.01: check it.	 Второй по качеству поворот отстаёт меньше чем на 0.01: проверьте результат.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Тайлы используют текстуру палитры: цветовому атласу нужен один меш.
+	 The tileset is {0}.	 Тайлсет: {0}.
+	 This file carries a script.	 В этом файле есть скрипт.
+	 {0} cells are not joined to the apex and were left alone.	 Ячейки не связаны с вершиной и оставлены как есть: {0}.
+	 {0} cells changed.	 Изменено ячеек: {0}.
+	 {0} cells in {1} parts are thinner than {2} cells.	 Ячеек тоньше порога {2}: {0}, частей: {1}.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 Ячеек тоньше порога {2}: {0}, частей: {1}{3}.
+	 {0} new slots.	 Новых слотов: {0}.
+	 {0} over budget.	 Сверх бюджета: {0}.
+	 {0} picture cells ran off the surface.	 Ячеек изображения, ушедших за поверхность: {0}.
+	 {0} rays met too steep a surface.	 Лучей, встретивших слишком крутую поверхность: {0}.
+	 {0} samples found no surface within reach.	 Сэмплов без поверхности в пределах досягаемости: {0}.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(форма из границ)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, все проверки пройдены
 	, from the script	, из скрипта
+	, {0} more on the mirrored side	, ещё {0} на зеркальной стороне
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 только вмятины, 0 вмятины и выпуклости, 1 только выпуклости.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 сохраняет базовый радиус до кончика; 1 сужает его до одной ячейки.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 распределяет куски по коробке равномерно; 1 собирает их в середине.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Раздувание и сдувание сдвигают до силы × радиус / 2 ячеек за мазок; захват при 1 переносит всё смещение.
+	1 object selected.	Выделен 1 объект.
 	2x2 supersampling; off keeps hard pixel edges	Суперсэмплинг 2x2; выкл. — жёсткие края пикселей
 	4-side	4 стороны
 	8-side	8 сторон
+	; the largest, {0} cells, spans {1} to {2}	; самая большая, ячеек: {0}, тянется от {1} до {2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	Файл .glb, .gltf или .obj (с его .mtl и текстурами). Читается каждый примитив сцены glTF по умолчанию с трансформациями узлов.
+	A cell to fill is already solid.	Ячейка для заполнения уже занята.
+	A cell to remove is gone.	Ячейки для удаления уже нет.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Ячейка x y z части, с которой работают Удалить, Переместить и Разделить, в локальных ячейках; привязывается к ближайшей заполненной ячейке.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Цвет, занимающий меньше этой доли пикселей видов (глаза, зрачки, ноздри), сохраняет свои ячейки, и ни одна ячейка не получает его, если вид не рисует его там.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Столбец, кончающийся ниже гребня, срезает стену над собой, и гребень становится неровным. Выкл.: столбцы только добавляют ячейки.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Кривая через точки вместо прямых отрезков
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Серая карта глубины той же обрезки: белое близко, чёрное далеко (проход глубины генератора изображений или Depth Anything V2 в оттенках серого). Ячейки перед её поверхностью вырезаются, и округлая форма выходит округлой. Без изображения вида используется силуэт карты.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	PNG-маска: остаются только пиксели концепта под её краской (прозрачный или цвет рамки — пусто, так что белое на чёрном подходит); Инвертировать, наоборот, отбрасывает их (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Стек модификаторов вмещает модификаторов не больше {0}, а не {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Новый объект в позиции активного объекта или существующий. Ячейки в любом случае сохраняют мировые позиции.
+	A parent needs a unique name: {0}	Родителю нужно уникальное имя: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Пиксель останавливается, когда шум ниже этого; меньше — чище
+	A pocket has no walls.	У полости нет стенок.
 	A point on the break plane, in local cells.	Точка на плоскости разлома, в локальных ячейках.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	JSON-файл пресетов камеры проекта: его game — это вид камеры Игра и Игра в Сравнении, поверх пользовательского camera_presets.json и встроенного (MCP preview, compare_silhouette и пресеты set_view)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	JSON-файл пресетов освещения проекта, предлагается в Свете предпросмотра рядом с пользовательским lighting_presets.json и встроенными (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Добавить в избранное
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Добавить видимые ячейки рядом с этой сценой как статические объекты. Риг, скрипты и пряди остаются в библиотеке.
 	Add, remove, or paint	Добавить, удалить или покрасить
+	Added a modifier stack. Its source is a copy of the cells now.	Добавлен стек модификаторов. Его источник теперь копия ячеек.
 	Added {0} to My models.	{0} добавлен в Мои модели.
 	After	После
 	Algae	Водоросли
@@ -141,6 +169,8 @@
 	Bake scene…	Запечь сцену…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Запечь скрипт по разу на набор параметров из JSON-файла вариантов и записать .vox и .glb с этими настройками на каждый набор, затем обновить манифест папки: эти наборы заменяют свои записи по имени, остальные сохраняются (MCP export_variants)
 	Bake with the Light section's sun direction.	Запекать с направлением солнца из раздела Свет.
+	Baked the modifiers into the voxels.	Модификаторы запечены в воксели.
+	Baked {0} instances to {1}: {2} triangles.	Экземпляров запечено: {0}, в {1}; треугольников: {2}.
 	Balanced	Сбалансировано
 	Band	Полоса
 	Band length along the tube in cells	Длина полосы вдоль трубы в ячейках
@@ -150,6 +180,7 @@
 	Bare	Голый
 	Bark	Кора
 	Bark slot	Слот коры
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Кора: пластин: {0}, вырезано ячеек: {1}, с грязью: {2}, трещин: {3}
 	Before	До
 	Bend	Изгиб
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Изгиб загибает ячейки к направлению; сужение масштабирует их поперёк оси; скручивание вращает вокруг неё; смещение выдавливает поверхность внутрь и наружу шумом, для бугров и наростов; масштаб увеличивает часть (голову, глаз, плавник) вокруг точки с плавным спадом, чтобы черты маленького существа получили нужные ячейки.
@@ -163,8 +194,10 @@
 	Blend	Смешение
 	Blend shapes	Смешать формы
 	Blend the shapes again mirrored across x about the object's centre.	Смешать формы ещё раз, отразив по x относительно центра объекта.
+	Blended {0} shapes into {1} cells ({2} changed).	Смешано форм: {0}, ячеек: {1} (изменено: {2}).
 	Blocks	Блоки
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Блоки переквантуют форму в кубы по Размер ячеек, так что каждая ступень высотой Размер (крупный кубический вид концепта). Шахматка сдвигает края одноячеечных ступеней на верхней поверхности зубцами, чтобы они не шли длинными ровными контурами.
+	Blocks:	Блоки:
 	Bloom	Свечение
 	Bloom chance	Шанс цветения
 	Bloom slots beside the strands; empty grows none.	Слоты цветов рядом с прядями; пусто — без цветов.
@@ -194,6 +227,7 @@
 	Bricks	Кирпичи
 	Bricks: {0}	Кирпичей: {0}
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Перенести клипы другого .vox на этот скелет по именам костей, со сдвигами под его размер
+	Broke off {0} cells; {1} splinters.	Отколото ячеек: {0}; щепок: {1}.
 	Broken	Сломанный
 	Browse models and add the current document	Обзор моделей и добавление текущего документа
 	Brush	Кисть
@@ -209,6 +243,9 @@
 	Build {0} stale	Собрать устаревшие: {0}
 	Building the sheet…	Сборка листа…
 	Building {0}…	Строится {0}…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Рельеф построен: ячеек земли: {0}, воды: {1}, пик {2}.
+	Built {0} outputs.	Собрано выходов: {0}.
+	Built {0} outputs; {1} failed: {2}: {3}	Собрано выходов: {0}; с ошибкой: {1}: {2}: {3}
 	Bump size in cells	Размер бугра в ячейках
 	Bump size in cells.	Размер бугра в ячейках.
 	Bytes	Байты
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Калибровать каждую область карты глубины отдельно по силуэтам.
 	Camera	Камера
 	Camera presets	Пресеты камеры
+	Camera presets: {0}.	Пресеты камеры: {0}.
 	Camera presets…	Пресеты камеры…
 	Cancel	Отмена
 	Cancelled: the last finished sheet is shown.	Отменено: показан последний готовый лист.
@@ -229,7 +267,9 @@
 	Carve	Вырезать
 	Carve from views	Вырезать по видам
 	Carve from views row	Ряд Вырезать по видам
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Вырезать по видам: Пиксель-арт требует Размер, например 0 20 0 для длины 20 ячеек.
 	Carve's views	Виды Вырезать
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Вырезано ячеек: {0} в коробке {1}, границы от {2} до {3}.
 	Catalog	Каталог
 	Cavity	Впадины
 	Cell	Клетка
@@ -271,6 +311,8 @@
 	Children: {0}	Дочерних: {0}
 	Chip	Скол
 	Chip size	Размер скола
+	Choose a .glb, .gltf, or .obj to import.	Выберите .glb, .gltf или .obj для импорта.
+	Choose a file name without a path.	Выберите имя файла без пути.
 	Choose a folder of VOX files or a generated library containing library.json	Выберите папку файлов VOX или сгенерированную библиотеку с library.json
 	Choose a mesh and import it.	Выберите меш и импортируйте его.
 	Choose a model name without a path.	Выберите имя модели без пути.
@@ -291,6 +333,7 @@
 	Clear	Очистить
 	Clear object	Очистить объект
 	Clear pose	Сбросить позу
+	Cleared {0} cells of {1}.	Очищено ячеек: {0} из {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Щёлкните или потяните, чтобы сдвинуть указатель времени; метки — ключи клипа: щелчок выбирает ключ, перетаскивание сдвигает его
 	Click points on a surface; click a strand to edit it.	Щёлкайте точки на поверхности; щёлкните прядь, чтобы править её.
 	Clips	Клипы
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Радиус витка как доля коробки
 	Collision	Коллизия
 	Collision from voxels	Коллизия из вокселей
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Коллизия: коробок: {0}, покрыто {1}% тела, заполнено пустых ячеек: {2}.
 	Color	Цвет
+	Color {0}.	Цвет {0}.
 	Color. Long-press, then tap a voxel to pick its color	Цвет. Нажмите и удерживайте, затем коснитесь вокселя, чтобы взять его цвет
 	Colors	Цвета
 	Colour	Цвет
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Столбцы: вертикальные столбцы случайной ширины с горизонтальными швами. Ряды: блоки в перевязку. Трещины: неровная сеть трещин.
 	Compare	Сравнить
 	Compare silhouette	Сравнить силуэт
+	Compare: choose a concept image.	Сравнить: выберите изображение концепта.
 	Components	Компоненты
+	Components: select cells first.	Компоненты: сначала выделите ячейки.
+	Components: set a seed cell of the part first (Seed at selection).	Компоненты: сначала задайте начальную ячейку части (Сид у выделения).
 	Concept	Концепт
 	Cone	Конус
 	Confirm delete	Подтвердить удаление
@@ -336,6 +384,8 @@
 	Connectivity	Связность
 	Connector	Соединитель
 	Constant	Константа
+	Copied palette {0}.	Скопирована палитра {0}.
+	Copied {0} voxels.	Скопировано вокселей: {0}.
 	Copies in all, the input first	Всего копий, вход первый
 	Copies that share these voxels: editing one changes them all.	Копии с общими вокселями: правка одной меняет все.
 	Copy	Копировать
@@ -347,8 +397,11 @@
 	Corner rounding.	Скругление углов.
 	Corners	Углы
 	Corners (26)	Углы (26)
+	Could not create {0}: {1}	Не удалось создать {0}: {1}
+	Could not read {0}: {1}	Не удалось прочитать {0}: {1}
 	Could not remember folder: {0}	Не удалось запомнить папку: {0}
 	Could not save favorites: {0}	Не удалось сохранить избранное: {0}
+	Could not start the modifiers: {0}	Не удалось запустить модификаторы: {0}
 	Could not write {0}: {1}	Не удалось записать {0}: {1}
 	Count	Количество
 	Count parts	Считать части
@@ -389,11 +442,18 @@
 	Cut recesses on object	Вырезать углубления на объекте
 	Cut recesses on selection	Вырезать углубления на выделении
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Обрезать трубу ровно в первой и последней точках вместо скругления, для труб, дисков, ободов и колёс
+	Cut {0} joint cells, {1} with dirt.	Вырезано ячеек швов: {0}, с грязью: {1}.
+	Cut {0} voxels.	Вырезано вокселей: {0}.
 	Cylinder	Цилиндр
 	Dab radius in cells.	Радиус мазка в ячейках.
 	Dark	Тёмный
+	Darkened {0} cells, lightened {1}; {2} new shades.	Затемнено ячеек: {0}, осветлено: {1}; новых оттенков: {2}.
 	De-terrace	Убрать террасы
 	Decal	Декаль
+	Decal: choose an image.	Декаль: выберите изображение.
+	Decal: select cells first.	Декаль: сначала выделите ячейки.
+	Decal: {0} `{1}` is not a number	Декаль: {0} `{1}` — не число
+	Decal: {0} is x y z	Декаль: {0} — это x y z
 	Decide next launch	Решить при следующем запуске
 	Deepest pit in cells.	Самая глубокая ямка в ячейках.
 	Deepest point of a recess, in cells in from the outer surface.	Самая глубокая точка углубления, в ячейках от внешней поверхности.
@@ -403,6 +463,7 @@
 	Deform	Деформация
 	Deform object	Деформировать объект
 	Deform selection	Деформировать выделение
+	Deformed {0} cells into {1}: {2} added, {3} removed.	Деформировано ячеек: {0}, в {1}: добавлено {2}, удалено {3}.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	На сколько градусов Вертикально может сдвинуть верх меша. Самая тонкая ось рыбы лежит плашмя, так что больший наклон положил бы её на бок; дальше этого верх файла сохраняется.
 	Degrees about X, then Y, then Z, after the up axis.	Градусы вокруг X, затем Y, затем Z, после оси верха.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Градусы поворота ассета вокруг вертикали там, где он стоит на уровне, как rotation_degrees.y в Godot. Их используют вид Игра, Игра в Сравнении и солнце игрового света, так что ассет выглядит как на уровне (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Эллипсоид
 	Ellipsoid at selection	Эллипсоид у выделения
 	Ellipsoids	Эллипсоиды
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Эллипсоиды: укажите хотя бы один, x y z радиус или x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Эллипсоиды: форма кроны, широкая середина и несколько долей. Из слотов: ячейки уже вылепленной кроны, перекластеризованные; не попавшие ни в один пучок удаляются.
 	Emission	Излучение
 	Emissive	Излучающий
 	Empty	Пусто
+	Empty document.	Пустой документ.
 	End	Конец
 	Ends	Концы
 	Erase	Стереть
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Стирать ячейки мазка вместо покраски активным слотом: шов глубиной Глубина ячеек.
+	Erase: x y width height per line	Стереть: x y ширина высота в каждой строке
+	Erased {0} of the {1} cells along {2} cells of path.	Стёрто ячеек: {0} из {1}, ячеек пути: {2}.
 	Euclidean	Евклидово
 	Even	Равномерно
 	Every cube rounded, grooves between them	Каждый куб скруглён, канавки между ними
@@ -497,13 +562,25 @@
 	Export mesh…	Экспорт меша…
 	Export models…	Экспорт моделей…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Параметры экспорта и бюджет для вида игры: desktop, mobile, web или сохранённый файл профиля
+	Export profile {0}.	Профиль экспорта {0}.
 	Export sprite animation	Экспорт анимации спрайта
 	Export sprite sheet	Экспорт листа спрайтов
 	Export the models to	Экспортировать модели в
 	Export the variants to	Экспортировать варианты в
+	Export tileset — a glb with a node per tile and a .tileset.json	Экспорт тайлсета — glb с узлом на тайл и .tileset.json
 	Export tileset…	Экспорт тайлсета…
 	Export variants…	Экспорт вариантов…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Экспорт вариантов… пишет новый манифест только с экспортированными наборами вместо слияния с манифестом в папке (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Варианты экспортированы в {0}: {1}.
+	Exported {0} frames of {1} to {2}.	Экспортировано кадров: {0} из {1} в {2}.
+	Exported {0} frames to {1} and {2}.	Экспортировано кадров: {0} в {1} и {2}.
+	Exported {0} frames to {1}.	Экспортировано кадров: {0} в {1}.
+	Exported {0} models to {1}.{2}	Экспортировано моделей: {0} в {1}.{2}
+	Exported {0} models; {1} failed: {2}	Экспортировано моделей: {0}; с ошибкой: {1}: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Экспортировано квадов: {0} в {1} с детализацией 1/{2} (силуэт {3} сверху, {4} спереди, {5} сбоку).
+	Exported {0} quads to {1}.	Экспортировано квадов: {0} в {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	Экспортировано тайлов: {0}, треугольников: {1}, в {2}.
+	Exported {0} triangles to {1}, {2}.	Экспортировано треугольников: {0} в {1}, {2}.
 	Exported {0}.	Экспортирован {0}.
 	Exposure	Экспозиция
 	Extra cells between neighbouring clumps; larger shows more dark core.	Доп. ячейки между соседними пучками; больше — виднее тёмное ядро.
@@ -532,6 +609,7 @@
 	Fill holes	Заполнить дыры
 	Fill pockets	Заполнить карманы
 	Fill polygon	Залить многоугольник
+	Filled the outline: {0} cells changed.	Контур заполнен: изменено ячеек: {0}.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Ширина галтели в ячейках на стыке форм: 0 — жёсткое объединение, 2–6 сплавляет их, как глину.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Заполняет ямки и убирает шипы, сохраняя цвета. Также удаляет всё толщиной в одну ячейку.
 	Filter	Фильтр
@@ -549,12 +627,15 @@
 	Fit scale	Подогнать масштаб
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Вписать растягивает изображение по коробке с точки зрения вида; выкл. ставит его по Ячеек / пикс., по центру и на дно коробки, как Вырезать по видам.
 	Fit to views	Подогнать под виды
+	Fit to views: turn on a view in Carve from views.	Подогнать под виды: включите вид в Вырезать по видам.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Подогнано: {0}; добавлено {1}, удалено {2}, перекрашено {3}.
 	Flat	Плоский
 	Flat ends	Плоские концы
 	Flat palette colours, no light, from this camera angle	Плоские цвета палитры, без света, с этого ракурса
 	Flat top	Плоский верх
 	Flatten	Сплющить
 	Flip	Отразить
+	Flipped the object across {0}.	Объект отражён по {0}.
 	Flood	Заливка
 	Flood Select	Выделение заливкой
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Заливать фон от края обрезки, шагая к соседям в пределах этого расстояния RGB, для фотоподобного или градиентного фона (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Фокусное расстояние в ячейках, при апертуре больше 0.
 	Folder	Папка
 	Foliage	Листва
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Листва: пучков: {0}, добавлено ячеек: {1}, перекрашено: {2}, удалено: {3}.
 	Follow	Следовать
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Для маленького существа (20–60 ячеек): виды Вырезать по видам, пикселизированные по коробке объекта.
 	Frame	Кадр
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Из изображения: каждый пиксель квантуется к ближайшему слоту палитры. Выкл. — красит активным слотом там, где изображение закрашено.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Из видов: каждая ячейка берёт пиксель вида, чья поверхность ближе всего, квантованный к палитре. Выкл. — заливает активным слотом.
 	From views	Из видов
+	From: name the slots of the crown to re-cluster	От: укажите слоты кроны для перекластеризации
+	From: {0}	От: {0}
 	Front	Спереди
 	Front–back	Спереди–сзади
+	Froxel can now read and write {0} and everything in it.	Теперь Froxel может читать и записывать {0} и всё его содержимое.
 	Froxel core	Ядро Froxel
 	Froxel export profile	Профиль экспорта Froxel
 	Froxel project	Проект Froxel
 	Full	Полный
 	Game	Игра
 	Game view	Вид игры
+	Game view: yaw {0}, pitch {1}, orthographic.	Вид игры: рыскание {0}, тангаж {1}, ортографический.
+	Game view: yaw {0}, pitch {1}, perspective.	Вид игры: рыскание {0}, тангаж {1}, перспективный.
 	Gap	Зазор
 	Gap depth under the surface, in cells.	Глубина зазора под поверхностью, в ячейках.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Диапазон зазоров между досками, в ячейках: пусто сквозь доски до грязи.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Сделать зацикленную ходьбу для двуногого скелета
 	Generate walk	Сделать ходьбу
 	Generator	Генератор
+	Generator: {0}.	Генератор: {0}.
 	Geodesic	Геодезическое
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Геодезическое: каждая ячейка уходит к ближайшему через тело сиду, так что челюсть не захватит щёку через рот. Выкл.: расстояние по прямой.
 	Geometry	Геометрия
@@ -605,9 +693,14 @@
 	Gores	Клинья
 	Grab	Захват
 	Gradient	Градиент
+	Gradient from {0} to {1}.	Градиент от {0} до {1}.
 	Grant Folder Access…	Дать доступ к папке…
 	Grant Froxel access to a folder	Дать Froxel доступ к папке
 	Greedy-merge coplanar faces of one palette slot.	Жадно объединять копланарные грани одного слота палитры.
+	Grew {0} cells, painted {1}.	Наращено ячеек: {0}, покрашено: {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Наращено ячеек: {0}, покрашено: {1}; завес: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Наращено ячеек: {0}, покрашено: {1}; подушек: {2}, свесов: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Наращено ячеек: {0}, покрашено: {1}; прядей: {2}, цветков: {3}.
 	Grid	Сетка
 	Groove	Канавка
 	Groove between bricks, in cells	Канавка между кирпичами, в ячейках
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Импортировать в новый объект или в активный.
 	Import mesh	Импорт меша
 	Imported clips: {0}	Импортированы клипы: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Импортировано ячеек: {0} ({1} внутри, {2} x {3} x {4}) в {5}, слотов: {6}, новых: {7}.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	В режиме объектов проведите во вьюпорте, чтобы нарисовать связанные копии вдоль штриха на расстоянии Интервала; они размещаются одним шагом отмены, когда штрих заканчивается
 	Include hidden objects.	Включать скрытые объекты.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Коробки включительно x0 y0 z0 x1 y1 z1, по одной на строку, в локальных ячейках активного объекта или, с Мир, в мировых. Берётся ячейка внутри любой из них. Пусто — только по слоту.
@@ -702,17 +796,22 @@
 	Inflate	Раздуть
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Снова закрасить, собственным цветом изображения, области фона, окружённые концептом (до десятой части его краски): белые глаза и зубы на белом листе, которые правило фона вырезает (MCP fillHoles).
 	Insert voxels	Вставить воксели
+	Inserted visible voxels from {0} as {1} static objects.	Видимые воксели из {0} вставлены как статичные объекты: {1}.
+	Insertion would exceed the editor's world bounds.	Вставка выйдет за границы мира редактора.
 	Inset	Отступ
+	Inset: one number, or z inset pairs	Отступ: одно число или пары z отступ
 	Inspector	Инспектор
 	Instances: {0}	Экземпляров: {0}
 	Intensity	Интенсивность
 	Intersect	Пересечение
+	Intersect: select the box the shape fills first.	Пересечение: сначала выделите коробку, которую заполняет форма.
 	Into	В
 	Invalid asset folder for {0}	Неверная папка ассета для {0}
 	Invert	Инвертировать
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Инвертировать берёт все ячейки, не выбранные коробками и слотами. Копировать оставляет ячейки и в активном объекте.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   нехватка {1}%   избыток {2}%
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, нехватка {1}%, избыток {2}%. Оверлей: {3}
 	Island	Остров
 	Isolate	Изолировать
 	Isometric, 8 directions	Изометрия, 8 направлений
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Оставить эти воксели и больше не следовать шаблону
 	Keep thin	Сохранять тонкое
 	Keep this variation with its script and values as a template in My models	Сохранить эту вариацию со скриптом и значениями как шаблон в Моих моделях
+	Kept the cells inside; {0} removed.	Оставлены ячейки внутри; удалено: {0}.
 	Key	Ключ
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Ключи ходьбы на месте в выбранный клип или в новый клип walk: ступни на земле, колени вперёд, бёдра покачиваются
 	Key pose	Ключевая поза
@@ -748,6 +848,8 @@
 	Knots	Сучки
 	LOD	LOD
 	LOD fill	Заполнение LOD
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	Уложено ячеек: {0} (изменено: {1}) вокруг {2}, ещё {3} на зеркальной стороне.
+	Laid {0} cells ({1} changed) around {2}.	Уложено ячеек: {0} (изменено: {1}) вокруг {2}.
 	Language	Язык
 	Largest only	Только крупнейшая
 	Last	Последний
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Наименьшее расстояние между основаниями двух копий, считая уже стоящие
 	Least weight a new live frame gets	Минимальный вес нового живого кадра
 	Leave out	Исключить
+	Leave out: {0}	Исключить: {0}
 	Leave the last key out: the first frame follows it	Исключить последний ключ: за ним следует первый кадр
 	Leave the table	Покинуть стол
 	Left	Влево
@@ -784,6 +887,7 @@
 	Light presets…	Пресеты света…
 	Lighten	Осветлить
 	Lighting presets	Пресеты освещения
+	Lighting presets: {0}.	Пресеты освещения: {0}.
 	Line	Линия
 	Linear	Линейно
 	Lines	Линии
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Связанные копии этого объекта в случайных местах вокруг него, по сиду.
 	Linked instance	Связанный экземпляр
 	List	Список
+	Loaded {0} voxels from {1}.	Загружено вокселей: {0} из {1}.
+	Loaded {0} voxels in {1} objects from {2}.	Загружено вокселей: {0}, объектов: {1}, из {2}.
 	Loading…	Загрузка…
 	Load…	Загрузить…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Доли, на которые группируются пучки, разделённые более глубокими бороздами; 0 — нет.
 	Lock	Блокировка
 	Loft	Лофт
+	Lofted {0} cells along {1} cells of path.	Лофт: ячеек: {0}, ячеек пути: {1}.
 	Long-press to redo	Долгое нажатие — повтор
 	Longest	Самая длинная
 	Loop	Цикл
@@ -869,8 +976,10 @@
 	Make gradient	Создать градиент
 	Make independent	Сделать независимым
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Сопоставлять цвета только этим индексам палитры, не меняя палитру. Пусто — квантовать в палитру.
+	Marker {0} set.	Маркер {0} установлен.
 	Markers	Маркеры
 	Markers on preview	Маркеры на предпросмотре
+	Markers were not loaded: {0}	Маркеры не загружены: {0}
 	Marquee	Рамка
 	Mask	Маска
 	Mask weight	Вес маски
@@ -881,13 +990,17 @@
 	Max boxes	Макс. коробок
 	Max tilt	Макс. наклон
 	Measure	Измерить
+	Measure a 2 x 2 sheet first.	Сначала измерьте лист 2 x 2.
 	Measure sheet	Измерить лист
+	Measure: choose a views sheet.	Измерить: выберите лист видов.
+	Measured {0} views{1}.	Измерено видов: {0}{1}.
 	Meet	Соединить
 	Melt bumps and pits under the drag	Растопить бугры и ямки под мазком
 	Merge	Слить
 	Merge faces	Слить грани
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Сливать грани всех слотов и рисовать каждую ячейку в текстуру цветового атласа на меш вместо палитры.
 	Merged faces in a colour atlas with baked occlusion, no budget	Слитые грани в цветовом атласе с запечённым затенением, без бюджета
+	Mesh	Меш
 	Metadata	Метаданные
 	Metal	Металл
 	Metallic	Металличность
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Отразить ближнюю поверхность относительно середины оболочки для дальней стороны.
 	Mirror the picture left to right.	Отразить картинку слева направо.
 	Mirror x	Отразить по x
+	Mirror: `{0}` is not a number	Зеркало: `{0}` — не число
 	Missing or linked model for {0}	Отсутствует или связанная модель для {0}
 	Missing side	Недостающая сторона
 	Mode	Режим
@@ -963,9 +1077,14 @@
 	No markers.	Нет маркеров.
 	No matching models. Clear the search or filters.	Нет подходящих моделей. Очистите поиск или фильтры.
 	No presets file	Нет файла пресетов
+	No recovery copy {0}	Нет копии для восстановления {0}
 	No reference	Без эталона
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Удаление не оставляет ячейку тоньше стольких ячеек (её кратчайший отрезок по x, y или z), если она не была такой. 1 — выкл.; 2 сохраняет ноги и плавники толщиной хотя бы две ячейки.
+	No sheet yet.	Листа пока нет.
 	No snap	Без привязки
+	No such finding.	Нет такой находки.
+	No such object.	Нет такого объекта.
+	No visible voxel cells to insert.	Нет видимых вокселей для вставки.
 	Noise	Шум
 	Noise feature size in cells	Размер деталей шума в ячейках
 	Noise layers	Слои шума
@@ -976,10 +1095,14 @@
 	None	Нет
 	Normal	Обычный
 	Normal limit	Предел нормали
+	Not enough free palette slots. Open a copy instead.	Не хватает свободных слотов палитры. Откройте копию.
 	Nothing to frame: the scene is empty.	Нечего показать: сцена пуста.
 	Nothing to frame: the selection is empty.	Нечего показать: выделение пусто.
+	Nothing to repair.	Нечего исправлять.
+	Nothing to smooth.	Нечего сглаживать.
 	Number of splinters.	Число заноз.
 	Object	Объект
+	Object `{0}` has two modifier stacks in the file; the second was left out.	У объекта `{0}` в файле два стека модификаторов; второй пропущен.
 	Objects	Объекты
 	Objects below this one move, turn, and snap with it.	Объекты под этим двигаются, поворачиваются и привязываются вместе с ним.
 	Occlusion	Затенение
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Только ячейки с z в этой полосе, например у ватерлинии. Водоросли редеют от её низа к верху.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Только грани, смотрящие в пределах 60 градусов от этого направления. +Z включает Верх, −Z включает Низ — единственные грани в этом направлении.
 	Only the shape's outer edges rounded	Скругляются только внешние рёбра формы
+	Only {0} objects with modifier stacks can be saved.	Сохранить можно объектов со стеками модификаторов не больше {0}.
+	Only: {0}	Только: {0}
 	Op	Операция
 	Open	Открыть
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Открыть эту вариацию как несохранённую копию со скриптом и параметрами
 	Opened a copy of {0}.	Открыта копия {0}.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Открыта копия {0}. Сведите пальцы обеих рук, чтобы двигать, поворачивать или масштабировать её.
+	Opened a copy of {0}. {1}	Открыта копия {0}. {1}
 	Opened {0}.	Открыт {0}.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Открывает копию на основании. Сведите пальцы обеих рук, чтобы двигать, поворачивать или масштабировать её.
 	Open…	Открыть…
 	Optimize	Оптимизировать
 	Optimize to views	Оптимизировать по видам
+	Optimize to views: turn on a view in Carve from views.	Оптимизировать по видам: включите вид в Вырезать по видам.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Оптимизировано, совпадение {0}; добавлено {1}, удалено {2}, перекрашено {3}.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Необязательно: ячейка части, которая остаётся. Часть сида сначала отрезается от неё по самой тонкой шейке между ними, так что всадник, касающийся панциря, отделяется. Пусто: без среза.
 	Orient	Ориентировать
 	Orient to views	Ориентировать по видам
+	Orient to views: turn on a view in Carve from views.	Ориентировать по видам: включите вид в Вырезать по видам.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Ориентировано: IoU {0} → {1}; x y z перешли в {2} (рыскание {3}).
 	Origin	Начало
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Начало x y z и размер x y z ячеек, которые можно красить. Пусто — границы объекта.
 	Orthographic	Ортографическая
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Из древесины, к отламывающейся части.
 	Outline	Контур
 	Outline from selection	Контур из выделения
+	Outline of {0} points from the selection.	Контур по выделению, точек: {0}.
 	Outline points, one u v pair per line, in order	Точки контура, по одной паре u v на строку, по порядку
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Контуры частей и скелета в ключах вокруг указателя времени: красные — до, зелёные — после
 	Outside the build area.	Вне области построения.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Красить обе стороны за один шаг: инструмент повторно запускается по другую сторону плоскости поперёк оси, на собственной поверхности той стороны, с отражённой картинкой. Плоскость — центр объекта, если В не задаёт её координату в ячейках (кратно 0.5; ячейка c занимает c..c+1, так что 16 меняет местами ячейки 15 и 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Красить все видимые объекты вместе (части рига скрывают друг друга от видов), а не только активный.
 	Paint from view	Покрасить с вида
+	Paint from view: choose an image.	Покрасить с вида: выберите изображение.
 	Paint from views	Покрасить по видам
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Покрасить по видам: выберите лист или включите виды в Вырезать по видам.
+	Paint from views: list the slots to quantise into.	Покрасить по видам: перечислите слоты для квантования.
 	Paint plates	Покрасить пластины
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Запечь трассированное затенение и солнце с тенями в цветовой атлас, по текселю на грань ячейки, для отрисовки без освещения в игре. Нужен Цветовой атлас.
 	Paint voxels with random selected colors	Красить воксели случайными выбранными цветами
 	Paint voxels with selected color	Красить воксели выбранным цветом
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Покрашено ячеек: {0} (изменено: {1}) по сетке {2}{3}.
+	Painted {0} linked copies	Нарисовано связанных копий: {0}
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	Покрашено ячеек поверхности: {0} из {1} (изменено: {2}, смешано на швах: {3}); не видимые ни одним видом сохранили свой слот: {4}.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Покрашено пластин: {0} по ячейкам: {1} (ячеек швов: {2}, изменено: {3}).
 	Pairs	Пары
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Пары из>в, например 3>5 4>6: каждая ячейка слота 3 становится 5. 0 как цель стирает. Пары применяются одновременно, так что 3>4 4>3 меняет местами.
 	Palette	Палитра
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Слоты палитры, в которые попадают цвета видов, ближайшие первыми, например 3 4 7. Пусто — по слоту на цвет вида.
 	Palette slots; 0 leaves one out.	Слоты палитры; 0 пропускает слой.
 	Palettes	Палитры
+	Palettes: {0}	Палитры: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Параллельная проекция во вьюпорте, трассировщике и сохраняемых изображениях.
 	Parametric	Параметрический
 	Parent	Родитель
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Проходы: каждый ещё раз скругляет внешние рёбра и углы
 	Paste	Вставить
 	Paste color	Вставить цвет
+	Pasted the copied color.	Скопированный цвет вставлен.
 	Patch	Пятно
 	Patches tried per round	Фрагментов за раунд
 	Path	Путь
@@ -1118,6 +1258,11 @@
 	Pixel art	Пиксель-арт
 	Pixelate	Пикселизировать
 	Pixelate views	Пикселизировать виды
+	Pixelate views: Size needs one axis, such as 0 20 0.	Пикселизировать виды: Размеру нужна одна ось, например 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Пикселизировать виды: выберите лист или включите виды в Вырезать по видам.
+	Pixelated views PNG	PNG пикселизированных видов
+	Pixelated {0} views into {1} colours, box {2}.	Пикселизировано видов: {0}, цветов: {1}, коробка {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Пикселизировано видов: {0}, цветов: {1}, коробка {2}; записан {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Пиксели внутри края каждого силуэта, из которых читаются цвета, чтобы сглаженный фон не попадал на модель.
 	Pixels kept clear inside each frame's edge	Пиксели, оставляемые свободными у края каждого кадра
 	Pixels near the key colour are background.	Пиксели около ключевого цвета — фон.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Поставьте основание перед собой или сведите пальцы на подсвеченном столе.
 	Place the planned copies, as one undo step	Разместить запланированные копии одним шагом отмены
 	Place {0} on the table	Поставить {0} на стол
+	Placed {0} joint pivots	Поставлено опорных точек суставов: {0}
 	Placement	Размещение
 	Placement turn	Поворот размещения
 	Plane	Плоскость
 	Planks	Доски
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Доски: досок: {0} в рядах: {1}, торцевых стыков: {2}, вырезано ячеек: {3}, с грязью: {4}.
 	Planned: {0}	Запланировано: {0}
 	Plant	Растение
 	Plate length range in cells along the grain.	Диапазон длины пластины в ячейках вдоль волокон.
 	Plate slots	Слоты пластин
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Слоты пластин, несколько тонов коры; каждая пластина берёт один, так что тон меняется от пластины к пластине, а не полосами. Пусто — активный слот.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Диапазон ширины пластины в ячейках вокруг древесины или поперёк плоской пластины, например палубы.
+	Plates	Пластины
 	Plates in the band.	Пластин в полосе.
 	Plates per ring from the centre out, such as 5 9.	Пластин на кольцо от центра наружу, например 5 9.
+	Plates: ring `{0}` is not a plate count	Пластины: кольцо `{0}` — не число пластин
 	Play	Пуск
 	Play the clip in the viewport from the playhead	Проиграть клип во вьюпорте от указателя времени
 	Point	Точка
 	Point at selection	Точка у выделения
+	Point removed.	Точка удалена.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Указывайте кончиком указательного пальца; сведите большой и указательный, чтобы строить. Сведения пальцев по взгляду не используются.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Точка: верхний центр выделения. Коробка: коробка коллизии по выделению. Соединитель: стыкующий конец в центре выделения.
 	Points	Точки
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Подготовка рендера…
 	Preset…	Пресет…
 	Preview	Предпросмотр
+	Preview a repair first.	Сначала просмотрите исправление.
 	Preview failed	Ошибка предпросмотра
 	Preview failed.	Ошибка предпросмотра.
 	Preview light	Свет предпросмотра
 	Preview the cells this changes before applying it	Предпросмотр изменяемых ячеек перед применением
 	Preview variations before opening or inserting	Предпросмотр вариаций перед открытием или вставкой
+	Preview {0} triangles (unmerged).	Предпросмотр: треугольников: {0} (без слияния).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Предпросмотр: треугольников: {0} (без слияния); экспорт: треугольников: {1}, квадов: {2} с настройками панели Экспорт.
+	Preview {0} triangles (unmerged); export: {1}	Предпросмотр: треугольников: {0} (без слияния); экспорт: {1}
 	Prism	Призма
 	Probabilistic	Вероятностное
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Вероятностное стекло преломляет и отражает по Френелю; Поглощение — тонированный прямой луч.
 	Profile	Профиль
 	Project	Проецировать
+	Project {0}: {1} outputs, {2} stale.	Проект {0}: выходов: {1}, устаревших: {2}.
 	Protect	Защита
+	Protect: at most {0} boxes	Защита: коробок не больше {0}
+	Protect: {0}	Защита: {0}
 	Pull the cells under the press along the drag, in the view plane	Тянуть ячейки под нажатием за мазком, в плоскости вида
 	Push the surface in (dig) along the drag	Вдавливать поверхность (копать) по мазку
 	Push the surface out along the drag	Выдавливать поверхность наружу по мазку
@@ -1192,6 +1349,7 @@
 	Raggedness	Рваность
 	Raise columns on object	Поднять столбцы на объекте
 	Raise columns on selection	Поднять столбцы на выделении
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Поднято столбцов: {0} у гребня {1}: добавлено ячеек: {2}, срезано: {3}.
 	Random	Случайно
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Случайное изменение глубины и места каждого углубления, из Сида. 0 — правильно.
 	Random change of each brick's height	Случайное изменение высоты каждого кирпича
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Углубления равномерно вокруг оси. У квадратного стержня со стороной s 4 (s - 1) ячеек поверхности по кругу, так что 2 (s - 1) каннелюры чередуют каннелюру и ребро.
 	Recolor	Перекраска
 	Recolor to the active palette slot	Перекрасить в активный слот палитры
+	Recolor: `{0}` is not a slot 0..255	Перекраска: `{0}` — не слот 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Перекраска: `{0}` — не from>to, например 3>5
+	Recolor: give pairs from>to, such as 3>5	Перекраска: укажите пары from>to, например 3>5
+	Recolored {0} voxels.	Перекрашено вокселей: {0}.
 	Recolour the surface instead of adding a layer on it.	Перекрашивать поверхность вместо добавления слоя на неё.
+	Recoloured {0} of {1} matching cells{2}.	Перекрашено ячеек: {0} из {1} подходящих{2}.
 	Recover	Восстановить
 	Recover unsaved work	Восстановить несохранённую работу
 	Recover unsaved work?	Восстановить несохранённую работу?
+	Recovered a copy. Save it under a new name.	Копия восстановлена. Сохраните её под новым именем.
 	Recovered unsaved work.	Несохранённая работа восстановлена.
+	Recovery copy failed: {0}	Не удалось сохранить копию для восстановления: {0}
 	Rectangle	Прямоугольник
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Прямоугольники для удаления, например всадник: x y ширина высота на строку, в пикселях изображения, как Обрезка (MCP erase).
 	Redo	Повторить
 	Reduce palette	Уменьшить палитру
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Уменьшить палитру: перечислите слоты или цвета #rrggbb для привязки.
 	Reference	Эталон
 	Reference…	Эталон…
 	Refresh	Обновить
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Удалить выбранный на таймлайне ключ у всех костей
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Удалять заполненные ячейки, покрытые протяжкой, вместо заливки: наклонный срез по замкнутому или кривому контуру. Палитры, Узор, Период, Режим и Сид не применяются.
 	Remove this marker (MCP remove_marker).	Удалить этот маркер (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Стек модификаторов удалён; источник возвращён. Отмена восстановит изменённые воксели.
 	Render	Рендер
 	Render frame	Рендер кадра
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	В режиме Рендер показан кадр трассировки путей. Переключитесь на Правка, чтобы менять воксели.
+	Repair cancelled; the model is unchanged.	Исправление отменено; модель не изменена.
 	Replace	Заменить
 	Replace manifest	Заменить манифест
 	Replace the ground in this box, as one undo step	Заменить землю в этой коробке одним шагом отмены
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Заменить пишет каждую ячейку; Пусто добавляет только в пустые ячейки; Покрасить перекрашивает заполненные; Пересечение стирает заполненные ячейки вне смешения.
 	Replace, fill only empty cells, or paint solid ones	Заменить, заполнить только пустые или покрасить заполненные
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Ожидающее сохранение заменено. Сохранение, когда кадр наберёт сэмплов: {0}.
 	Reset	Сбросить
 	Reset bone	Сбросить кость
 	Rest	Покой
@@ -1266,12 +1436,16 @@
 	Road	Дорога
 	Road width	Ширина дороги
 	Road width in cells	Ширина дороги в ячейках
+	Road {0}: at least two x y points.	Дорога {0}: нужно хотя бы две точки x y.
+	Road {0}: numbers only, in x y pairs.	Дорога {0}: только числа, парами x y.
 	Roads	Дороги
 	Rock	Скала
 	Roll	Крен
 	Rolling hills, or an island that falls to the floor at the edge	Пологие холмы или остров, спадающий к полу у края
 	Root	Корень
 	Rotate 90°	Повернуть на 90°
+	Rotated the object 90° clockwise about {0}.	Объект повёрнут на 90° по часовой стрелке вокруг {0}.
+	Rotated the object 90° counterclockwise about {0}.	Объект повёрнут на 90° против часовой стрелки вокруг {0}.
 	Rotation	Поворот
 	Roughness	Шероховатость
 	Round	Скругление
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Сид сэмплирования: тот же сид даёт тот же шум кадр за кадром
 	Sand	Песок
 	Sapwood	Заболонь
+	Sapwood: {0}	Заболонь: {0}
 	Save	Сохранить
 	Save As…	Сохранить как…
 	Save Render	Сохранить рендер
+	Save Render cancelled: {0}.	Сохранить рендер: отменено — {0}.
 	Save a new model	Сохранить новую модель
 	Save changes to {0} before closing?	Сохранить изменения в {0} перед закрытием?
 	Save changes to {0}?	Сохранить изменения в {0}?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Сохранить этот поворот как Покой кости, чтобы часть сохраняла угол в файле и экспорте glTF (MCP set_bone restFromPose)
 	Save to Documents	Сохранить в Документы
 	Save to My models	Сохранить в Мои модели
+	Saved a contact sheet of {0} tiles to {1}.	Контактный лист сохранён в {1}, тайлов: {0}.
+	Saved export profile {0}.	Профиль экспорта {0} сохранён.
+	Saved render to {0}.	Рендер сохранён в {0}.
+	Saved {0} voxels in {1} objects to {2}.	Сохранено вокселей: {0}, объектов: {1}, в {2}.
+	Saved {0} voxels to {1}.	Сохранено вокселей: {0} в {1}.
 	Saved {0}.	Сохранён {0}.
+	Saved {0}. {1}	Сохранён {0}. {1}
 	Save…	Сохранить…
+	Saving when the frame reaches {0} samples.	Сохранение, когда кадр наберёт сэмплов: {0}.
 	Scale	Масштаб
 	Scale across the axis at the origin.	Масштаб поперёк оси в начале.
 	Scale at the end of the length.	Масштаб в конце длины.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Разбросать копии
 	Scatter over object	Разбросать по объекту
 	Scatter over selection	Разбросать по выделению
+	Scattered {0} linked copies	Разбросано связанных копий: {0}
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	Разбросано связанных копий: {0} из {1}; при таком интервале места больше нет
+	Scattered {0} pieces; {1} found no room.	Разбросано кусков: {0}; не нашли места: {1}.
 	Scene	Сцена
 	Scene JSON	JSON сцены
 	Script	Скрипт
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Сид случайного узора.
 	Select a bone to pose it.	Выберите кость, чтобы задать позу.
 	Select a clip to play.	Выберите клип для проигрывания.
+	Select a region or add voxels first.	Сначала выделите область или добавьте воксели.
+	Select a region or add voxels to scatter onto.	Выделите область или добавьте воксели, по которым разбрасывать.
+	Select cells to add an ellipsoid over their box.	Выделите ячейки, чтобы добавить эллипсоид по их коробке.
+	Select cells to add the ellipsoid that fills their box.	Выделите ячейки, чтобы добавить эллипсоид, заполняющий их коробку.
+	Select cells to add their centre as a point.	Выделите ячейки, чтобы добавить их центр как точку.
+	Select cells to place the marker.	Выделите ячейки, чтобы поставить маркер.
 	Select connected cells.	Выделить связанные ячейки.
 	Select every instance of this template	Выбрать все экземпляры этого шаблона
 	Select instances	Выбрать экземпляры
+	Select the cells to keep clear, such as a ledge top.	Выделите ячейки, которые нужно оставить свободными, например верх уступа.
 	Select the object and pick the voxels this is about	Выбрать объект и выделить воксели, к которым это относится
+	Select the outline's corner cells first.	Сначала выделите угловые ячейки контура.
 	Select the preview to rotate	Выберите предпросмотр для поворота
 	Select voxels by color	Выделить воксели по цвету
 	Selection	Выделение
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Задайте Фаска в разделе Экспорт, чтобы видеть её здесь, в виде правки.
 	Set the directions, camera, frame, and rows a kind of game uses	Задать направления, камеру, кадр и строки, как в играх такого вида
 	Set the export options and budget from a profile .json file	Задать параметры экспорта и бюджет из файла профиля .json
+	Set {0} Carve from views rows from the sheet.	Из листа заданы строки Вырезать по видам: {0}.
 	Shade	Тень
 	Shade cavities on object	Затенить впадины на объекте
 	Shade cavities on selection	Затенить впадины на выделении
@@ -1374,6 +1569,10 @@
 	Shape at selection	Форма у выделения
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Форма: очистить лишние лучи и добавить ячейку на недостающий луч (касаясь тела, внутри всех других видов), сохраняя, только если виды совпадают лучше. Цвет: каждая ячейка поверхности берёт слот, о котором договорились видящие её виды, с весом по обращённости, сглаженный в пятна. Вырезать: ячейка на ребре, которое два вида красят по-разному, уходит, если оба всё ещё встречают тело за ней и совпадают лучше.
 	Shapes	Формы
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Формы: `{0}` в `{1}` — не число, sub, int, k=, slot= или rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Формы: `{0}` должна начинаться с sphere, ellipsoid, box, capsule или torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Формы: ellipsoid принимает x y z r или x y z rx ry rz в `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Формы: {0} принимает чисел от {1} до {2}, а не {3}, в `{4}`
 	Shard	Осколок
 	Share of boards with a knot along the middle, with Dark.	Доля досок с сучком посередине, с Тёмный.
 	Share of boards with a nail near each end, with Dark.	Доля досок с гвоздём у каждого конца, с Тёмный.
@@ -1419,6 +1618,7 @@
 	Slot of the columns, usually the stone. 0 is the active slot.	Слот столбцов, обычно камень. 0 — активный слот.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Слот тёмной глубины, видной в зазорах между пучками. 0 — первый из палитр.
 	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Слот линий между углублениями (рёбра купола, полочки колонны), их ширина для клиньев и на сколько ячеек их поднять. Слот 0 их не трогает.
+	Slot {0} is {1}.	Слот {0}: {1}.
 	Slots	Слоты
 	Slots both passes leave alone, such as the eyes.	Слоты, которые оба прохода не трогают, например глаза.
 	Slots laid out by the pattern; empty is the active slot.	Слоты, раскладываемые узором; пусто — активный слот.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Слоты для игнорирования, например мох, лианы и верёвки.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Слоты, чьи ячейки никогда не удаляются и не перекрашиваются, например вручную поставленные глаза 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Слоты, чьи ячейки подгонка никогда не удаляет и не перекрашивает, например вручную поставленные глаза 9 10. Они всё равно перекрывают и скрывают.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Слоты {0} → {1}; изменено ячеек: {2}, очищено от крапа: {3}.
+	Slots: {0}	Слоты: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Мелкие отличные цвета (глаза, рот) получают свой слот, а не растворяются в большом кластере.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Мелкие отличные цвета (глаза, рот) сохраняют свой слот.
 	Smooth	Сгладить
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Проходы сглаживания по оболочке.
 	Smooth selection	Сгладить выделение
 	Smooth weight	Вес гладкости
+	Smoothed: {0} filled, {1} removed in 1 pass.	Сглажено: заполнено {0}, удалено {1} за 1 проход.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Сглажено: заполнено {0}, удалено {1}, проходов: {2}.
 	Snap	Привязка
 	Snap to grid	Привязать к сетке
 	Snapshot check	Проверка снимка
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Радиус занозы у основания.
 	Splinters	Занозы
 	Split	Разделить
+	Split into {0} ({1} cells no path reached).	Разделено на {0} (ячеек, до которых не дошёл путь: {1}).
 	Split object	Разделить объект
 	Split parts	Разделить на части
+	Split parts: add a line per part, such as `head 12 30 14`.	Разделить на части: добавьте по строке на часть, например `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Разделить на части: строка {0} — это name x y z [x y z ...], name bone=NAME или name marker=NAME
+	Split parts: line {0} needs a name	Разделить на части: строке {0} нужно имя
+	Split parts: line {0}: `{1}` is not a number	Разделить на части: строка {0}: `{1}` — не число
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Разделить на части: строка {0}: плоскость — это nx ny nz ax ay az
+	Split parts: select cells first.	Разделить на части: сначала выделите ячейки.
+	Split {0} cells into {1} (object {2}).	Отделено ячеек: {0}, в {1} (объект {2}).
+	Split: `{0}` is not a whole number	Разделение: `{0}` — не целое число
+	Split: a box is 6 whole numbers, not `{0}`	Разделение: коробка — это 6 целых чисел, а не `{0}`
 	Sprite Studio	Студия спрайтов
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Студия спрайтов: рисовать модель с 4, 8 или 16 направлений в лист спрайтов
 	Sprite Studio…	Студия спрайтов…
@@ -1469,6 +1683,7 @@
 	Square	Квадрат
 	Stack on	Ставить на
 	Stagger	Шахматка
+	Staggered:	Шахматка:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Ставить копии на другой объект, например рельеф, а не на плоскость у основания этого объекта
 	Start	Начало
 	Start the clip over at its end instead of stopping	В конце начинать клип заново вместо остановки
@@ -1486,9 +1701,17 @@
 	Straight	Прямо
 	Straight spans between the points instead of a smooth curve	Прямые отрезки между точками вместо гладкой кривой
 	Strand	Прядь
+	Strand cancelled.	Прядь отменена.
 	Strand length range in cells.	Диапазон длины пряди в ячейках.
+	Strand removed.	Прядь удалена.
 	Strand {0}	Прядь {0}
 	Strand {0} of {1}	Прядь {0} из {1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Прядь {0} из {1}: тяните точку или прядь, Shift-щелчок вставляет точку, Delete удаляет.
+	Strand: click the next point.	Прядь: щёлкните следующую точку.
+	Strand: place at least two points.	Прядь: поставьте хотя бы две точки.
+	Strand: point inserted.	Прядь: точка вставлена.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Прядь: точек: {0}. Enter или Завершить добавляет её, Esc отменяет.
+	Strand: {0}.	Прядь: {0}.
 	Strands	Пряди
 	Strands: {0}, boxes: {1}	Прядей: {0}, коробок: {1}
 	Strength	Сила
@@ -1498,6 +1721,11 @@
 	Stripes	Полосы
 	Stripes around the tube	Полосы вокруг трубы
 	Stroke	Мазок
+	Stroke: `{0}` is not a number	Мазок: `{0}` — не число
+	Stroke: a point is x y z, not `{0}`	Мазок: точка — это x y z, а не `{0}`
+	Stroke: give at least two points, one per line.	Мазок: укажите хотя бы две точки, по одной в строке.
+	Stroke: select cells first.	Мазок: сначала выделите ячейки.
+	Stroked {0} cells ({1} changed){2}.	Проведено ячеек: {0} (изменено: {1}){2}.
 	Style	Стиль
 	Sun	Солнце
 	Sun colour	Цвет солнца
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Качание и покачивание слотов палитры с движением, только в виде правки
 	Sweep	Протяжка
 	Sweeps	Протяжки
+	Swept {0} cells along {1} cells of path.	Протянуто ячеек: {0}, ячеек пути: {1}.
+	Switch to Render and wait for a sample.	Переключитесь на Рендер и дождитесь сэмпла.
 	Symmetric	Симметрично
 	Symmetry	Симметрия
 	System Language	Язык системы
 	TEXCOORD_0 steps for a face-by-face twinkle shader	Шаги TEXCOORD_0 для шейдера мерцания по граням
 	Take	Взять
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Взять солнце и окружающий свет из пресета освещения, например old_pond.
+	Tap a voxel to pick its color.	Коснитесь вокселя, чтобы взять его цвет.
 	Tap a voxel, or tap here to cancel	Коснитесь вокселя или коснитесь здесь для отмены
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Касание: выкл., Быстро, Высокое (качество Open Image Denoise); Быстро занимает около половины времени
 	Taper	Сужение
 	Target	Цель
 	Template	Шаблон
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	В шаблоне `{0}` вокселей: {1}; сохранённый вмещает не больше {2}.
 	Temporal smooth	Временное сглаживание
 	Terrain	Рельеф
 	Texture	Текстура
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Текстура: базовая текстура цвета, умноженная на коэффициент и вершинные цвета, в ближайшей точке поверхности. Вершины: только вершинные цвета.
 	That name is taken. Choose another name.	Это имя занято. Выберите другое.
-	The table did not open. Try again.	Стол не открылся. Попробуйте ещё раз.
 	The Froxel core did not start: {0}	Ядро Froxel не запустилось: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Сборка Mac App Store работает в песочнице: инструменты MCP видят только файлы, открытые или сохранённые здесь, и папки, к которым вы дали доступ. Доступ к папке сохраняется после перезапуска.
 	The PNG of this view. Several views can be crops of one sheet.	PNG этого вида. Несколько видов могут быть обрезками одного листа.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	Наибольший размер файла glb; 0 — без лимита
 	The leaves' slot	Слот листьев
 	The length of a tooth along a step, in cells.	Длина зубца вдоль ступени, в ячейках.
+	The linked instance `{0}` has no object in the file; its link was left out.	Для связанного экземпляра `{0}` в файле нет объекта; его связь пропущена.
+	The linked instances could not be read ({0}); each object was kept independent.	Не удалось прочитать связанные экземпляры ({0}); каждый объект оставлен независимым.
 	The map's range spans the box along the view.	Диапазон карты растягивается по коробке вдоль вида.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Имя маркера, например ledge_top_4m; маркер с тем же именем заменяется. Узел glTF получает это имя.
+	The modifier stack of `{0}` has no object in the file; it was left out.	Стек модификаторов объекта `{0}` пропущен: этого объекта нет в файле.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Не удалось прочитать стеки модификаторов ({0}); они пропущены, воксели сохранены.
+	The modifiers failed.	Ошибка модификаторов.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Модификаторы дали бы вокселей: {0} или больше, сверх предела {1}.
+	The modifiers would put voxels outside the editor's world.	Модификаторы вынесли бы воксели за пределы мира редактора.
 	The most the surface moves, in cells	Наибольшее смещение поверхности, в ячейках
 	The most the surface moves, in cells.	Наибольшее смещение поверхности, в ячейках.
 	The most triangles the glb may have; 0 is no limit	Наибольшее число треугольников в glb; 0 — без лимита
 	The move was cancelled.	Перемещение отменено.
 	The needles' slot	Слот хвои
+	The object changed while the modifiers ran; that stack change was dropped.	Объект изменился во время работы модификаторов; это изменение стека отброшено.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Не удалось прочитать иерархию объектов ({0}); все объекты оставлены на верхнем уровне.
 	The outline's plane; it is extruded along the other axis	Плоскость контура; он выдавливается вдоль другой оси
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	Родителя `{0}` объекта `{1}` нет в файле; объект оставлен на верхнем уровне.
+	The parent of `{0}` was left out: the object is not in the file.	Родитель объекта `{0}` пропущен: этого объекта нет в файле.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Картинка для наложения на поверхность: глаз, рот, отметина. Пиксели фона не трогают поверхность.
 	The plane's cell edge on this axis	Край ячейки плоскости по этой оси
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Координата плоскости по оси в ячейках; пусто — середина границ объекта.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Предпросмотр ещё загружается.
 	The preview pose as it is in the editor	Поза предпросмотра, как в редакторе
 	The same seed gives the same voxels	Тот же сид даёт те же воксели
+	The scene changed since the check. Check again.	Сцена изменилась после проверки. Проверьте снова.
 	The scene changed since this check. Check again.	Сцена изменилась после этой проверки. Проверьте снова.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Слот шва или Канавка, чтобы вырезать швы на Глубина шва ячеек.
+	The selection lies on a line in this plane; pick another plane or more cells.	Выделение лежит на одной линии в этой плоскости; выберите другую плоскость или больше ячеек.
 	The selection's centre.	Центр выделения.
 	The shape generated inside the box	Форма, генерируемая внутри коробки
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Форма, вписанная в коробку выделения. Активный объект сохраняет ячейки внутри неё как есть и теряет остальные.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Слоты, в которые квантуются цвета, например 3 4 7.
 	The sprite build stopped unexpectedly.	Сборка спрайтов неожиданно остановилась.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Половинный угол диска солнца в градусах; 0 — резкая тень.
+	The table did not open. Try again.	Стол не открылся. Попробуйте ещё раз.
 	The table has changes that are not saved.	На столе есть несохранённые изменения.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Шаблона объекта `{0}` нет в файле; он восстановлен из вокселей этого объекта.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Допуск: ни одна коробка не содержит пустой блок такой ширины по каждой оси, так что трюм, люк или дыра хотя бы такой ширины остаются открытыми. Больше — меньше коробок и больше заполненного пустого объёма; 1 ничего не заполняет.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Верхний слой досок. Выкл.: верх коробки выделения или объекта.
 	The top of the ground	Верх земли
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Вид изменился. Новый кадр начнётся, когда он замрёт.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Прямоугольник вида в концепте, в пикселях: x y ширина высота. Пусто — всё изображение.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Прямоугольник вида в изображении, в пикселях: x y ширина высота. Пусто — всё изображение.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Воксели изменены после работы модификаторов. Запеките стек, чтобы сохранить их, или удалите его, чтобы вернуться к источнику.
 	The water cells	Ячейки воды
 	The way the boards run.	Направление укладки досок.
 	The way the cells curl, across the axis.	Направление завивания ячеек, поперёк оси.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Этот froxel собран без функции clip (cargo build --release --features clip-metal).
 	This model has no parameters.	У этой модели нет параметров.
 	This model has no script.	У этой модели нет скрипта.
+	This object already has a modifier stack.	У этого объекта уже есть стек модификаторов.
 	This object carries a script. It runs when you regenerate.	У этого объекта есть скрипт. Он запускается при пересоздании.
+	This object has no modifier stack.	У этого объекта нет стека модификаторов.
 	Threshold	Порог
 	Through the solid	Сквозь тело
 	Tiers	Ярусы
@@ -1652,6 +1901,7 @@
 	Trim	Обрезать
 	Trim object	Обрезать объект
 	Trim selection	Обрезать выделение
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Обрезано ячеек: {0}; оболочка покрасила {1} и добавила {2}.
 	Trunk	Ствол
 	Trunk thickness	Толщина ствола
 	Tube	Труба
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	Вокселей: {0}
 	Voxels: {0} · objects: {1}	Вокселей: {0} · объектов: {1}
 	Wait for the sheet to finish	Дождитесь завершения листа
+	Wait for the sheet to finish.	Дождитесь завершения листа.
 	Waiting for permission to follow your hands.	Ожидание разрешения следить за руками.
 	Walk cycle	Цикл ходьбы
 	Wall	Стена
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Без пар: более тёмный и светлый оттенки как множители цвета слота.
 	World	Мир
 	World cells	Мировые ячейки
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Мировые позиции, маркеры и экспорт сдвинуты на ({0}, {1}, {2}) относительно позиций узлов в файле — центрированием при импорте или сохранением, которое его сохранило. glb или манифест, записанные в собственной системе координат файла, не совпадут; вычтите сдвиг из позиции каждого объекта, чтобы вернуться к ней.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Записывать каждую ячейку мазка ещё раз через плоскость, чтобы один мазок правил обе стороны (MCP mirror у set_voxels и заливок). Плоскость — центр активного объекта, если В не задаёт её.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Писать два числа треугольников в углу Сохранить предпросмотр и каждой плитки контактного листа: несклеенный меш, который рисует предпросмотр, и то, что пишет Файл > Экспорт с настройками панели Экспорт (слияние, цветовой атлас). Строка состояния тоже показывает оба (MCP preview countsLabel и export)
 	Written with Vertex colors only	Пишется только с Вершинные цвета
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Полосы Z
+	Z bands: give whole numbers, such as 0 3 8 12	Полосы Z: укажите целые числа, например 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Плоскости Z для горизонтальных разрезов вместо Слой, по возрастанию, например 0 3 8 12. Поставьте по одной на каждую палубу и уровень ходьбы.
 	Z up	Z вверх
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` и `{1}` указаны родителями друг друга; эта связь пропущена.
+	`{0}` is not a palette index 1..255	`{0}` — не индекс палитры 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` больше не совпадает со своим шаблоном `{1}` (изменён вне Froxel); он оставлен независимым объектом.
+	a pattern needs its palette slots, such as 2 3 4	узору нужны свои слоты палитры, например 2 3 4
 	active slot	активный слот
 	all slots	все слоты
 	amount	величина
@@ -1777,6 +2034,7 @@
 	box	коробка
 	box {0}..{1} {2}..{3} {4}..{5}	коробка {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	мост {0}
+	bytes {0} of {1}	байты {0} из {1}
 	central	центральная
 	centre	центр
 	concept.png	concept.png
@@ -1807,9 +2065,12 @@
 	key	ключ
 	keys	ключи
 	leaf slots	слоты листвы
+	left Render mode	выход из режима Рендер
+	link	связь
 	make shades	сделать оттенки
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	стек модификаторов
 	never built	ещё не собран
 	no noise	без шума
 	no reference	без эталона
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	выкл.
 	origin	начало
+	over budget: {0}	сверх бюджета: {0}
 	padding	отступ
 	passes	проходы
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	сид
 	seed 	сид 
 	size	размер
+	skin	обшивка
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	слот темнее [светлее] на слот, через точку с запятой; слоты без пары остаются. Пусто — оттенки собственного цвета каждого слота в свободных слотах палитры.
 	square	квадрат
+	strands	пряди
 	taper	конус
 	texture	текстура
+	texture {0} of {1}	текстура {0} из {1}
+	the manifest	манифест
+	the object	объект
 	the output is missing	выходного файла нет
 	the output was changed by hand	выходной файл изменён вручную
+	the picture changed before it finished	изображение изменилось до завершения
 	the recipe changed	рецепт изменился
 	the source changed	исходник изменился
 	the source is missing	исходника нет
+	the view changed	вид изменился
 	to	в
+	triangles {0} of {1}	треугольники {0} из {1}
 	u v pairs separated by semicolons.	пары u v через точку с запятой.
 	use Layer	использовать Слой
 	vertex	вершины
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	весь прямоугольник
+	within budget	в пределах бюджета
 	x takes the values 0, 1/steps .. 1	x принимает значения 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z у поверхности, в локальных ячейках активного объекта (или мировых с Мир): декаль центрируется на ближайшей ячейке поверхности.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: верх картинки, наложенный на поверхность в точке. 0 0 1 держит лицо вертикально.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, по коробке на строку
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} Ещё 1 копия ждёт следующего запуска.
+	{0} Apply to change the model, or Cancel.	{0} Нажмите Применить, чтобы изменить модель, или Отмена.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Готово; Отменить вернёт как было. Проверьте снова, чтобы обновить находки.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Выбраны воксели, замыкающие их: {1}; дыра через грань открывает полость.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Выбраны воксели вне самой большой части {2}: {1}. {3}
+	{0} added, {1} replaced, {2} kept	добавлено {0}, заменено {1}, оставлено {2}
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Сколов: {0}, ямок: {1}; открыто граней: {2}, перекрашено ячеек: {3}.
 	{0} cm	{0} см
 	{0} could not be checked: {1}	{0}: проверить не удалось: {1}
+	{0} does not edit voxels in this preview yet.	{0} пока не редактирует воксели в этом предпросмотре.
 	{0} enclosed pockets of {1} empty cells.	Замкнутых пустот: {0}, пустых ячеек: {1}.
 	{0} is empty.	{0}: пусто.
 	{0} is hidden and was not checked.	{0}: скрыт и не проверялся.
+	{0} more warnings.	Ещё предупреждений: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Объектов с именем `{1}`: {0}; в файле не указано, какому из них принадлежит запись «{2}». Запись пропущена, воксели сохранены. Переименуйте один из объектов и задайте запись заново.
+	{0} objects selected.	Выделено объектов: {0}.
+	{0} parts ({1}).	Частей: {0} ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Углублений: {0}; вырезано ячеек: {1}, тонировано: {2}, добавлено ячеек рёбер: {3}; новых оттенков: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	Блок {0} версии {1} новее, чем читает этот Froxel ({2}); он пропущен и при сохранении пропадёт. Обновите Froxel, чтобы сохранить его.
+	{0} voxels selected.	Выделено вокселей: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} пикс. · кадров: {2} · {3} пикс./воксель · опора {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} добавлено ячеек: {1}, удалено: {2}; одноячеечных ступенек {3} → {4}, самый длинный прямой участок {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} Других копий, ждущих следующего запуска: {1}.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · кадр {1} · {2} с · поворот {3}°
 	{0} · triangles: {1}	{0} · треугольников: {1}
 	{0} · {1} d ago	{0} · {1} дн. назад
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (ячеек: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, на {1}{2}. Локальные единицы меша: ячейка (x, y, z) занимает x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` — не число
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` — не слот 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` — не целое число
+	{0}: `{1}` needs {2} to {3} numbers	{0}: в `{1}` должно быть чисел от {2} до {3}
+	{0}: a cell is x y z, not `{1}`	{0}: ячейка — это x y z, а не `{1}`
+	{0}: choose an image or a depth map.	{0}: выберите изображение или карту глубины.
 	{0}: fills {1} cells.	{0}: заполняет ячеек: {1}.
+	{0}: give {1} whole numbers	{0}: укажите целые числа (всего {1})
 	{0}: removes {1} voxels, fills {2}.	{0}: убирает вокселей: {1}, заполняет: {2}.
 	{0}: removes {1} voxels.	{0}: убирает вокселей: {1}.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: несвязных частей: {1} (отдельных деталей: {2}, мелких обрывков: {3}), вокселей вне самой большой: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: вокселей без зеркальной пары по {2}: {1}, пар другого цвета: {3}.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-перетаскивание перемещает. Вставка попадает на грань под курсором.

@@ -259,9 +259,9 @@ impl Session {
         self.choose_objects(members, primary);
         let count = self.object_selection.len();
         self.status = if count == 1 {
-            "1 object selected.".into()
+            tr_mark!("1 object selected.").into()
         } else {
-            format!("{count} objects selected.")
+            tr_fmt!("{0} objects selected.", count)
         };
     }
 

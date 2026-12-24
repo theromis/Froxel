@@ -138,7 +138,7 @@ impl Session {
         self.status = if n == 0 {
             idle().into()
         } else {
-            format!("{n} voxels selected.")
+            tr_fmt!("{0} voxels selected.", n)
         };
     }
 
@@ -290,7 +290,7 @@ impl Session {
             return false;
         }
         self.select_palette_slot(slot, false);
-        self.status = format!("Color {slot}.");
+        self.status = tr_fmt!("Color {0}.", slot);
         true
     }
 

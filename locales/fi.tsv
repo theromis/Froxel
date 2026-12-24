@@ -4,12 +4,32 @@
 # Escapes \n \t \\ inside a column. Lines starting with # are comments.
 # Drafted from the plain meaning of the English text; native review welcome.
 
+	 (skipped {0})	 (ohitettu {0})
+	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Peitto säilytti {0}/{1} kosketetusta solusta, ohuille osille {2}.
+	 Neck cut: {0} cells.	 Kaulan leikkaus, soluja: {0}.
+	 Split {0} cells into {1}.	 Siirretty soluja: {0}, kohde {1}.
+	 The mesh has {0} open edges.	 Verkon avoimia reunoja: {0}.
+	 The runner-up turn scores within 0.01: check it.	 Toiseksi paras kääntö jää alle 0.01:n päähän: tarkista tulos.
+	 The tiles use the palette texture: the colour atlas needs one mesh.	 Laatat käyttävät palettitekstuuria: väriatlas tarvitsee yhden verkon.
+	 The tileset is {0}.	 Laattasarja on {0}.
+	 This file carries a script.	 Tässä tiedostossa on skripti.
+	 {0} cells are not joined to the apex and were left alone.	 Kärkeen yhdistymättömät solut jätettiin ennalleen: {0}.
+	 {0} cells changed.	 Muuttuneita soluja: {0}.
+	 {0} cells in {1} parts are thinner than {2} cells.	 Ohuempia kuin {2} solua: {0} solua {1} osassa.
+	 {0} cells in {1} parts are thinner than {2} cells{3}.	 Ohuempia kuin {2} solua: {0} solua {1} osassa{3}.
+	 {0} new slots.	 Uusia paikkoja: {0}.
+	 {0} over budget.	 Yli budjetin: {0}.
+	 {0} picture cells ran off the surface.	 Pinnan ohi menneitä kuvasoluja: {0}.
+	 {0} rays met too steep a surface.	 Liian jyrkkään pintaan osuneita säteitä: {0}.
+	 {0} samples found no surface within reach.	 Näytteitä, jotka eivät löytäneet pintaa ulottuvilta: {0}.
 	#3a6ea5 #ffffff	#3a6ea5 #ffffff
 	(shape derives from bounds)	(muoto johdetaan rajoista)
 	+x	+x
 	+y	+y
 	+z	+z
+	, every check ok	, kaikki tarkistukset ok
 	, from the script	, skriptistä
+	, {0} more on the mirrored side	, peilatulla puolella lisäksi {0}
 	-1 only dents, 0 dents and bulges, 1 only bulges.	-1 vain painaumia, 0 painaumia ja pullistumia, 1 vain pullistumia.
 	-x	-x
 	-y	-y
@@ -18,10 +38,14 @@
 	0 keeps the base radius to the tip; 1 thins it to one cell.	0 pitää perussäteen kärkeen asti; 1 ohentaa sen yhteen soluun.
 	0 spreads pieces evenly over the box; 1 piles them in its middle.	0 levittää palat tasaisesti laatikkoon; 1 kasaa ne keskelle.
 	0..1. Inflate and deflate push up to strength × radius / 2 cells per dab; grab moves the full drag at 1.	0..1. Paisuta ja kutista työntävät enintään voimakkuus × säde / 2 solua per vedos; tartu siirtää koko vedon arvolla 1.
+	1 object selected.	1 objekti valittu.
 	2x2 supersampling; off keeps hard pixel edges	2x2-ylinäytteistys; pois pitää terävät pikselireunat
 	4-side	4-suunta
 	8-side	8-suunta
+	; the largest, {0} cells, spans {1} to {2}	; suurin, soluja {0}, ulottuu välille {1}–{2}
 	A .glb, .gltf, or .obj (with its .mtl and textures). Every primitive of the default glTF scene is read under its node transforms.	.glb, .gltf tai .obj (.mtl-tiedostoineen ja tekstuureineen). glTF-oletuskohtauksen jokainen primitiivi luetaan solmujensa muunnoksilla.
+	A cell to fill is already solid.	Täytettävä solu on jo kiinteä.
+	A cell to remove is gone.	Poistettava solu on jo poissa.
 	A cell x y z of the part Delete, Move, and Split act on, in local cells; it snaps to the nearest solid cell.	Osan solu x y z, johon Poista, Siirrä ja Jaa kohdistuvat, paikallisina soluina; se tarttuu lähimpään kiinteään soluun.
 	A colour under this share of the views' pixels (eyes, pupils, nostrils) keeps its cells, and no cell takes it unless a view paints it there.	Väri, joka kattaa alle tämän osuuden näkymien pikseleistä (silmät, pupillit, sieraimet), pitää solunsa, eikä mikään solu saa sitä, ellei näkymä maalaa sitä sinne.
 	A column ending below the crown cuts the wall above it, so the crown is uneven. Off: columns only add cells.	Kruunun alapuolelle päättyvä pylväs leikkaa seinän yläpuoleltaan, joten kruunu on epätasainen. Pois: pylväät vain lisäävät soluja.
@@ -31,8 +55,11 @@
 	A curve through the points instead of straight segments	Käyrä pisteiden kautta suorien osien sijaan
 	A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used.	Saman rajauksen harmaa syvyyskartta, valkoinen lähellä ja musta kaukana (kuvageneraattorin syvyyspassi tai Depth Anything V2 harmaasävytulosteella). Sen pinnan edessä olevat solut kaiverretaan pois, joten pyöreä muoto tulee pyöreänä. Ilman näkymäkuvaa käytetään kartan siluettia.
 	A mask PNG: only the concept's pixels under its ink stay (transparent or the border colour is empty, so white on black works); Invert drops them instead (MCP mask).	Maski-PNG: vain konseptin musteen alla olevat pikselit jäävät (läpinäkyvä tai reunan väri on tyhjä, joten valkoinen mustalla toimii); Käännä pudottaa ne sen sijaan (MCP mask).
+	A modifier stack holds at most {0} modifiers, not {1}.	Muokkainpinossa voi olla enintään {0} muokkainta, ei {1}.
 	A new object at the active object's position, or an existing one. The cells keep their world positions either way.	Uusi objekti aktiivisen objektin kohdalle tai olemassa oleva. Solut pitävät maailmasijaintinsa kummassakin tapauksessa.
+	A parent needs a unique name: {0}	Vanhempi tarvitsee yksilöllisen nimen: {0}
 	A pixel stops once its noise is under this; lower is cleaner	Pikseli pysähtyy, kun sen kohina on tätä pienempi; pienempi on puhtaampi
+	A pocket has no walls.	Taskulla ei ole seiniä.
 	A point on the break plane, in local cells.	Murtotason piste paikallisina soluina.
 	A project's camera presets JSON file: its game is the camera Game view and Compare's Game use, over the user's camera_presets.json and the built-in one (MCP preview, compare_silhouette, and set_view presets)	Projektin kameraesiasetusten JSON-tiedosto: sen game on kameran pelinäkymä ja Vertaa-toiminnon pelikäyttö, käyttäjän camera_presets.json-tiedoston ja sisäänrakennetun yli (MCP preview, compare_silhouette ja set_view presets)
 	A project's lighting presets JSON file, offered in Preview light beside the user's lighting_presets.json and the built-in ones (MCP preview lightingPresets)	Projektin valaistusesiasetusten JSON-tiedosto, tarjolla Esikatselun valossa käyttäjän lighting_presets.json-tiedoston ja sisäänrakennettujen rinnalla (MCP preview lightingPresets)
@@ -83,6 +110,7 @@
 	Add to favorites	Lisää suosikkeihin
 	Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.	Lisää näkyvät solut tämän kohtauksen viereen staattisina objekteina. Riggi, skriptit ja säikeet jäävät kirjastoon.
 	Add, remove, or paint	Lisää, poista tai maalaa
+	Added a modifier stack. Its source is a copy of the cells now.	Muokkainpino lisätty. Sen lähde on nyt kopio soluista.
 	Added {0} to My models.	{0} lisätty Omiin malleihin.
 	After	Jälkeen
 	Algae	Levä
@@ -141,6 +169,8 @@
 	Bake scene…	Paista kohtaus…
 	Bake the script once per parameter set in a variants JSON file and write a .vox and a .glb with these options per set, then update the folder's manifest: these sets replace their entries by name and the others are kept (MCP export_variants)	Paista skripti kerran kutakin varianttien JSON-tiedoston parametrijoukkoa kohti ja kirjoita .vox ja .glb näillä asetuksilla joukkoa kohti, päivitä sitten kansion manifesti: nämä joukot korvaavat merkintänsä nimen mukaan ja muut säilyvät (MCP export_variants)
 	Bake with the Light section's sun direction.	Paista Valo-osion auringon suunnalla.
+	Baked the modifiers into the voxels.	Muokkaimet paistettu vokseleihin.
+	Baked {0} instances to {1}: {2} triangles.	Ilmentymiä paistettu: {0}, kohteeseen {1}: kolmioita {2}.
 	Balanced	Tasapainoinen
 	Band	Vyöhyke
 	Band length along the tube in cells	Vyöhykkeen pituus putkea pitkin soluina
@@ -150,6 +180,7 @@
 	Bare	Paljas
 	Bark	Kaarna
 	Bark slot	Kaarnan paikka
+	Bark: {0} plates, {1} cells cut, {2} with dirt, {3} cracks	Kaarna: levyjä {0}, leikattuja soluja {1}, likaisia {2}, halkeamia {3}
 	Before	Ennen
 	Bend	Taivuta
 	Bend curls the cells toward a direction; taper scales them across the axis; twist turns them about it; displace pushes the surface in and out with noise, for lumps and burls; scale enlarges a part (a head, an eye, a fin) about a point with a smooth falloff, so a small creature's features get the cells they need.	Taivuta kiertää solut kohti suuntaa; kavennus skaalaa ne akselin poikki; kierre kääntää ne sen ympäri; siirtymä työntää pintaa sisään ja ulos kohinalla kyhmyjä ja pahkoja varten; skaalaa suurentaa osaa (pää, silmä, evä) pisteen ympäri pehmeällä vaimenemisella, jotta pienen olennon piirteet saavat tarvitsemansa solut.
@@ -163,8 +194,10 @@
 	Blend	Sekoita
 	Blend shapes	Sekoita muodot
 	Blend the shapes again mirrored across x about the object's centre.	Sekoita muodot uudelleen peilattuna x:n yli objektin keskipisteen ympäri.
+	Blended {0} shapes into {1} cells ({2} changed).	Muotoja sekoitettu: {0}, soluiksi: {1} ({2} muuttui).
 	Blocks	Lohkot
 	Blocks re-quantizes the form into cubes of Size cells, so every step is Size tall (the chunky concept-cube look). Stagger moves the edges of one-cell steps on the top surface in teeth, so they do not run in long even contours.	Lohkot kvantisoi muodon uudelleen Koko-solun kuutioiksi, joten jokainen porras on Koko korkea (kulmikas konseptikuutiotyyli). Porrasta siirtää yläpinnan yhden solun portaiden reunoja hampaiksi, jotta ne eivät kulje pitkinä tasaisina ääriviivoina.
+	Blocks:	Lohkot:
 	Bloom	Hehku
 	Bloom chance	Kukinnan todennäköisyys
 	Bloom slots beside the strands; empty grows none.	Kukintapaikat säikeiden vieressä; tyhjä ei kasvata mitään.
@@ -194,6 +227,7 @@
 	Bricks	Tiilet
 	Bricks: {0}	Tiiliä: {0}
 	Bring the clips of another .vox onto this rig, by bone name, moves grown to this rig's size	Tuo toisen .vox-tiedoston klipit tähän rigiin luiden nimillä, siirrot skaalattuina rigin kokoon
+	Broke off {0} cells; {1} splinters.	Irrotettu soluja: {0}; säleitä: {1}.
 	Broken	Rikkinäinen
 	Browse models and add the current document	Selaa malleja ja lisää nykyinen dokumentti
 	Brush	Sivellin
@@ -209,6 +243,9 @@
 	Build {0} stale	Rakenna vanhentuneet: {0}
 	Building the sheet…	Rakennetaan arkkia…
 	Building {0}…	Rakennetaan {0}…
+	Built terrain: {0} ground and {1} water cells, peak {2}.	Maasto rakennettu: maasoluja {0}, vesisoluja {1}, huippu {2}.
+	Built {0} outputs.	Tulosteita rakennettu: {0}.
+	Built {0} outputs; {1} failed: {2}: {3}	Tulosteita rakennettu: {0}; epäonnistui: {1}: {2}: {3}
 	Bump size in cells	Kuhmun koko soluina
 	Bump size in cells.	Kuhmun koko soluina.
 	Bytes	Tavut
@@ -220,6 +257,7 @@
 	Calibrate each region of the depth map on its own against the silhouettes.	Kalibroi syvyyskartan jokainen alue erikseen siluetteja vasten.
 	Camera	Kamera
 	Camera presets	Kameran esiasetukset
+	Camera presets: {0}.	Kameraesiasetukset: {0}.
 	Camera presets…	Kameran esiasetukset…
 	Cancel	Peruuta
 	Cancelled: the last finished sheet is shown.	Peruutettu: viimeisin valmis arkki näytetään.
@@ -229,7 +267,9 @@
 	Carve	Kaiverra
 	Carve from views	Kaiverra näkymistä
 	Carve from views row	Kaiverra näkymistä -rivi
+	Carve from views: Pixel art needs Size, such as 0 20 0 for 20 cells long.	Kaiverra näkymistä: Pikselitaide tarvitsee Koko-arvon, esim. 0 20 0, kun pituus on 20 solua.
 	Carve's views	Kaiverruksen näkymät
+	Carved {0} cells in a {1} box, bounds {2} to {3}.	Kaiverrettu soluja: {0}, laatikossa {1}, rajat {2}–{3}.
 	Catalog	Luettelo
 	Cavity	Kolot
 	Cell	Solu
@@ -271,6 +311,8 @@
 	Children: {0}	Lapsia: {0}
 	Chip	Lohkeama
 	Chip size	Lohkeaman koko
+	Choose a .glb, .gltf, or .obj to import.	Valitse tuotava .glb, .gltf tai .obj.
+	Choose a file name without a path.	Valitse tiedostonimi ilman polkua.
 	Choose a folder of VOX files or a generated library containing library.json	Valitse VOX-tiedostojen kansio tai generoitu kirjasto, jossa on library.json
 	Choose a mesh and import it.	Valitse verkko ja tuo se.
 	Choose a model name without a path.	Valitse mallin nimi ilman polkua.
@@ -291,6 +333,7 @@
 	Clear	Tyhjennä
 	Clear object	Tyhjennä objekti
 	Clear pose	Tyhjennä asento
+	Cleared {0} cells of {1}.	Tyhjennetty soluja: {0}, objekti {1}.
 	Click or drag to move the playhead; marks are the clip's keys: click one to pick it, drag it to move it	Napsauta tai vedä siirtääksesi toistopäätä; merkit ovat leikkeen avaimet: napsauta avainta valitaksesi sen, vedä sitä siirtääksesi
 	Click points on a surface; click a strand to edit it.	Napsauta pisteitä pinnalla; napsauta säiettä muokataksesi sitä.
 	Clips	Leikkeet
@@ -306,7 +349,9 @@
 	Coil radius as a share of the box	Kierukan säde osuutena laatikosta
 	Collision	Törmäys
 	Collision from voxels	Törmäys vokseleista
+	Collision: {0} boxes, {1}% of the solid covered, {2} empty cells filled.	Törmäys: laatikoita {0}, kiinteästä katettu {1} %, tyhjiä soluja täytetty {2}.
 	Color	Väri
+	Color {0}.	Väri {0}.
 	Color. Long-press, then tap a voxel to pick its color	Väri. Paina pitkään ja napauta sitten vokselia valitaksesi sen värin
 	Colors	Värit
 	Colour	Väri
@@ -327,7 +372,10 @@
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Pylväät: satunnaisen levyisiä pystypylväitä vaakasaumoin. Varvit: juoksevaan limitykseen ladottuja lohkoja. Halkeamat: epäsäännöllinen halkeamaverkko.
 	Compare	Vertaa
 	Compare silhouette	Vertaa siluettia
+	Compare: choose a concept image.	Vertaa: valitse konseptikuva.
 	Components	Komponentit
+	Components: select cells first.	Komponentit: valitse ensin solut.
+	Components: set a seed cell of the part first (Seed at selection).	Komponentit: aseta ensin osan siemensolu (Siemen valintaan).
 	Concept	Konsepti
 	Cone	Kartio
 	Confirm delete	Vahvista poisto
@@ -336,6 +384,8 @@
 	Connectivity	Yhtenäisyys
 	Connector	Liitin
 	Constant	Vakio
+	Copied palette {0}.	Paletti {0} kopioitu.
+	Copied {0} voxels.	Kopioitu vokseleita: {0}.
 	Copies in all, the input first	Kopioita yhteensä, syöte ensin
 	Copies that share these voxels: editing one changes them all.	Kopiot jakavat nämä vokselit: yhden muokkaus muuttaa kaikki.
 	Copy	Kopioi
@@ -347,8 +397,11 @@
 	Corner rounding.	Kulmien pyöristys.
 	Corners	Kulmat
 	Corners (26)	Kulmat (26)
+	Could not create {0}: {1}	Ei voitu luoda kohdetta {0}: {1}
+	Could not read {0}: {1}	Ei voitu lukea kohdetta {0}: {1}
 	Could not remember folder: {0}	Kansiota ei voitu muistaa: {0}
 	Could not save favorites: {0}	Suosikkeja ei voitu tallentaa: {0}
+	Could not start the modifiers: {0}	Muokkaimia ei voitu käynnistää: {0}
 	Could not write {0}: {1}	Kohdetta {0} ei voitu kirjoittaa: {1}
 	Count	Määrä
 	Count parts	Laske osat
@@ -389,11 +442,18 @@
 	Cut recesses on object	Leikkaa upotukset objektiin
 	Cut recesses on selection	Leikkaa upotukset valintaan
 	Cut the tube square at its first and last points instead of rounding them, for pipes, discs, rims, and wheels	Katkaise putki suoraksi ensimmäisestä ja viimeisestä pisteestä pyöristämisen sijaan putkia, kiekkoja, vanteita ja pyöriä varten
+	Cut {0} joint cells, {1} with dirt.	Leikattu saumasoluja: {0}, likaisia {1}.
+	Cut {0} voxels.	Leikattu vokseleita: {0}.
 	Cylinder	Sylinteri
 	Dab radius in cells.	Vedoksen säde soluina.
 	Dark	Tumma
+	Darkened {0} cells, lightened {1}; {2} new shades.	Tummennettu soluja: {0}, vaalennettu {1}; uusia sävyjä {2}.
 	De-terrace	Poista terassit
 	Decal	Tarra
+	Decal: choose an image.	Tarra: valitse kuva.
+	Decal: select cells first.	Tarra: valitse ensin solut.
+	Decal: {0} `{1}` is not a number	Tarra: {0} `{1}` ei ole luku
+	Decal: {0} is x y z	Tarra: {0} on x y z
 	Decide next launch	Päätä seuraavalla käynnistyksellä
 	Deepest pit in cells.	Syvin kuoppa soluina.
 	Deepest point of a recess, in cells in from the outer surface.	Upotuksen syvin kohta soluina ulkopinnasta sisään.
@@ -403,6 +463,7 @@
 	Deform	Muotoile
 	Deform object	Muotoile objekti
 	Deform selection	Muotoile valinta
+	Deformed {0} cells into {1}: {2} added, {3} removed.	Muotoiltu soluja: {0}, tulos {1}: lisätty {2}, poistettu {3}.
 	Degrees Upright may move the mesh's up. A fish's thinnest axis lies flat, so a larger tilt would lay it on its side; past this the file's up stays.	Asteet, joilla Pysty saa siirtää verkon ylösuuntaa. Kalan ohuin akseli makaa vaakatasossa, joten suurempi kallistus kaataisi sen kyljelleen; tämän yli tiedoston ylösuunta säilyy.
 	Degrees about X, then Y, then Z, after the up axis.	Asteet X:n, sitten Y:n, sitten Z:n ympäri ylösakselin jälkeen.
 	Degrees about up the asset is turned where it is placed in a level, as a Godot rotation_degrees.y. Game view, Compare's Game, and a game light's sun use it, so the asset looks as it does in the level (MCP placementYaw)	Asteet ylösakselin ympäri, joilla resurssi käännetään tasoon sijoitettaessa, Godotin rotation_degrees.y:n tapaan. Pelinäkymä, Vertaa-toiminnon Peli ja pelivalon aurinko käyttävät sitä, joten resurssi näyttää samalta kuin tasossa (MCP placementYaw)
@@ -472,14 +533,18 @@
 	Ellipsoid	Ellipsoidi
 	Ellipsoid at selection	Ellipsoidi valintaan
 	Ellipsoids	Ellipsoidit
+	Ellipsoids: give at least one, x y z radius or x y z rx ry rz	Ellipsoidit: anna vähintään yksi, x y z säde tai x y z rx ry rz
 	Ellipsoids: the crown's shape, a broad middle and a few lobes. From slots: the cells of a crown already sculpted, re-clustered; those no clump keeps are removed.	Ellipsoidit: latvuksen muoto, leveä keskiosa ja muutama lohko. Paikoista: jo muotoillun latvuksen solut uudelleen klusteroituina; ne, joita mikään tupsu ei pidä, poistetaan.
 	Emission	Emissio
 	Emissive	Hehkuva
 	Empty	Tyhjä
+	Empty document.	Tyhjä dokumentti.
 	End	Loppu
 	Ends	Päät
 	Erase	Pyyhi
 	Erase the stroke's cells instead of painting the active slot: a seam cut Depth cells deep.	Pyyhi vedon solut aktiivisen paikan maalaamisen sijaan: Syvyys-solun syvyinen sauma.
+	Erase: x y width height per line	Pyyhi: x y leveys korkeus riviä kohti
+	Erased {0} of the {1} cells along {2} cells of path.	Pyyhitty {0}/{1} solusta polun {2} solun matkalta.
 	Euclidean	Euklidinen
 	Even	Tasainen
 	Every cube rounded, grooves between them	Jokainen kuutio pyöristetty, urat niiden välissä
@@ -497,13 +562,25 @@
 	Export mesh…	Vie verkko…
 	Export models…	Vie mallit…
 	Export options and a budget made for a kind of game: desktop, mobile, web, or a saved profile file	Vientiasetukset ja budjetti pelityypille: desktop, mobile, web tai tallennettu profiilitiedosto
+	Export profile {0}.	Vientiprofiili {0}.
 	Export sprite animation	Vie sprite-animaatio
 	Export sprite sheet	Vie sprite-arkki
 	Export the models to	Vie mallit kohteeseen
 	Export the variants to	Vie muunnelmat kohteeseen
+	Export tileset — a glb with a node per tile and a .tileset.json	Vie laattasarja — glb, jossa solmu laattaa kohden, ja .tileset.json
 	Export tileset…	Vie laattasarja…
 	Export variants…	Vie variantit…
 	Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)	Vie variantit… kirjoittaa uuden manifestin vain viedyillä joukoilla sen sijaan, että yhdistäisi kansion olemassa olevaan (MCP export_variants replace)
+	Exported variants to {0}: {1}.	Variantit viety kohteeseen {0}: {1}.
+	Exported {0} frames of {1} to {2}.	Viety kuvia: {0}, lähde {1}, kohteeseen {2}.
+	Exported {0} frames to {1} and {2}.	Viety kuvia: {0}, kohteisiin {1} ja {2}.
+	Exported {0} frames to {1}.	Viety kuvia: {0}, kohteeseen {1}.
+	Exported {0} models to {1}.{2}	Viety malleja: {0}, kohteeseen {1}.{2}
+	Exported {0} models; {1} failed: {2}	Viety malleja: {0}; epäonnistui: {1}: {2}
+	Exported {0} quads to {1} at 1/{2} detail (silhouette {3} top, {4} front, {5} side).	Viety nelikulmioita: {0}, kohteeseen {1}, tarkkuus 1/{2} (siluetti ylhäältä {3}, edestä {4}, sivulta {5}).
+	Exported {0} quads to {1}.	Viety nelikulmioita: {0}, kohteeseen {1}.
+	Exported {0} tiles, {1} triangles, to {2}.	Viety laattoja: {0}, kolmioita {1}, kohteeseen {2}.
+	Exported {0} triangles to {1}, {2}.	Viety kolmioita: {0}, kohteeseen {1}, {2}.
 	Exported {0}.	{0} viety.
 	Exposure	Valotus
 	Extra cells between neighbouring clumps; larger shows more dark core.	Lisäsoluja vierekkäisten tupsujen välissä; suurempi näyttää enemmän tummaa ydintä.
@@ -532,6 +609,7 @@
 	Fill holes	Täytä reiät
 	Fill pockets	Täytä taskut
 	Fill polygon	Täytä monikulmio
+	Filled the outline: {0} cells changed.	Ääriviiva täytetty: soluja muuttui {0}.
 	Fillet width in cells where shapes meet: 0 is a hard union, 2 to 6 melts them together like clay.	Pyöristyksen leveys soluina muotojen kohdatessa: 0 on kova yhdiste, 2–6 sulattaa ne yhteen kuin savea.
 	Fills pits and removes spikes, keeping colours. It also removes anything one cell thick.	Täyttää kuopat ja poistaa piikit värit säilyttäen. Poistaa myös kaiken yhden solun paksuisen.
 	Filter	Suodin
@@ -549,12 +627,15 @@
 	Fit scale	Sovita skaala
 	Fit stretches the image over the box as seen from the view; off places it at Cells / px, centred and standing on the box's bottom, as Carve from views does.	Sovita venyttää kuvan laatikon yli näkymästä katsottuna; pois sijoittaa sen Solua / px -arvolla keskitettynä ja laatikon pohjalla seisten, kuten Kaiverra näkymistä tekee.
 	Fit to views	Sovita näkymiin
+	Fit to views: turn on a view in Carve from views.	Sovita näkymiin: ota näkymä käyttöön kohdassa Kaiverra näkymistä.
+	Fitted: {0}; {1} added, {2} removed, {3} recoloured.	Sovitettu: {0}; lisätty {1}, poistettu {2}, väritetty uudelleen {3}.
 	Flat	Tasainen
 	Flat ends	Litteät päät
 	Flat palette colours, no light, from this camera angle	Tasaiset paletin värit ilman valoa tästä kamerakulmasta
 	Flat top	Tasainen yläosa
 	Flatten	Litistä
 	Flip	Peilaa
+	Flipped the object across {0}.	Objekti peilattu akselin {0} yli.
 	Flood	Tulva
 	Flood Select	Tulvavalinta
 	Flood the background from the crop's border, stepping to neighbours within this RGB distance, for a photo-like or gradient background (MCP flood).	Tulvatäytä tausta rajauksen reunasta askeltaen naapureihin tämän RGB-etäisyyden sisällä valokuvamaiselle tai liukuvärjätylle taustalle (MCP flood).
@@ -565,6 +646,7 @@
 	Focus distance in cells, with an aperture above 0.	Tarkennusetäisyys soluina, kun aukko on yli 0.
 	Folder	Kansio
 	Foliage	Lehvästö
+	Foliage: {0} clumps, {1} cells added, {2} recoloured, {3} removed.	Lehvästö: tupsuja {0}, soluja lisätty {1}, väritetty uudelleen {2}, poistettu {3}.
 	Follow	Seuraa
 	For a small creature (20 to 60 cells): the views of Carve from views, pixelated at the object's box.	Pienelle olennolle (20–60 solua): Kaiverra näkymistä -toiminnon näkymät pikselöitynä objektin laatikkoon.
 	Frame	Kuva
@@ -577,14 +659,19 @@
 	From the image: each pixel quantised to the nearest palette slot. Off paints the active slot where the image is inked.	Kuvasta: jokainen pikseli kvantisoituna lähimpään paletin paikkaan. Pois maalaa aktiivisen paikan, missä kuvassa on mustetta.
 	From the views: each cell takes the pixel of the view whose surface is nearest, quantised to the palette. Off fills the active slot.	Näkymistä: jokainen solu saa pikselin siitä näkymästä, jonka pinta on lähimpänä, kvantisoituna palettiin. Pois täyttää aktiivisen paikan.
 	From views	Näkymistä
+	From: name the slots of the crown to re-cluster	Mistä: nimeä latvuksen paikat, jotka ryhmitellään uudelleen
+	From: {0}	Mistä: {0}
 	Front	Edestä
 	Front–back	Edestä–takaa
+	Froxel can now read and write {0} and everything in it.	Froxel voi nyt lukea ja kirjoittaa kohteen {0} ja kaiken sen sisällön.
 	Froxel core	Froxelin ydin
 	Froxel export profile	Froxelin vientiprofiili
 	Froxel project	Froxel-projekti
 	Full	Täysi
 	Game	Peli
 	Game view	Pelinäkymä
+	Game view: yaw {0}, pitch {1}, orthographic.	Pelinäkymä: yaw {0}, pitch {1}, ortografinen.
+	Game view: yaw {0}, pitch {1}, perspective.	Pelinäkymä: yaw {0}, pitch {1}, perspektiivi.
 	Gap	Rako
 	Gap depth under the surface, in cells.	Raon syvyys pinnan alla soluina.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Lautojen välisen raon väli soluina: tyhjää lautojen läpi multaan asti.
@@ -592,6 +679,7 @@
 	Generate a looping walk for a two-legged rig	Luo kaksijalkaiselle rigille silmukoituva kävely
 	Generate walk	Luo kävely
 	Generator	Generaattori
+	Generator: {0}.	Generaattori: {0}.
 	Geodesic	Geodeettinen
 	Geodesic: each cell goes to the seed nearest through the solid, so a jaw does not take the cheek across the mouth. Off: straight-line distance.	Geodeettinen: jokainen solu menee kiinteän läpi lähimpään siemeneen, joten leuka ei vie poskea suun yli. Pois: suoraviivainen etäisyys.
 	Geometry	Geometria
@@ -605,9 +693,14 @@
 	Gores	Kiilat
 	Grab	Tartu
 	Gradient	Liukuväri
+	Gradient from {0} to {1}.	Liukuväri: {0}–{1}.
 	Grant Folder Access…	Myönnä kansion käyttöoikeus…
 	Grant Froxel access to a folder	Anna Froxelille pääsy kansioon
 	Greedy-merge coplanar faces of one palette slot.	Yhdistä saman paletin paikan samassa tasossa olevat tahkot.
+	Grew {0} cells, painted {1}.	Kasvatettu soluja: {0}, maalattu {1}.
+	Grew {0} cells, painted {1}; curtains: {2}.	Kasvatettu soluja: {0}, maalattu {1}; verhoja: {2}.
+	Grew {0} cells, painted {1}; cushions: {2}, drapes: {3}.	Kasvatettu soluja: {0}, maalattu {1}; tyynyjä: {2}, liepeitä: {3}.
+	Grew {0} cells, painted {1}; strands: {2}, blooms: {3}.	Kasvatettu soluja: {0}, maalattu {1}; säikeitä: {2}, kukintoja: {3}.
 	Grid	Ruudukko
 	Groove	Ura
 	Groove between bricks, in cells	Ura tiilten välissä soluina
@@ -694,6 +787,7 @@
 	Import into a new object, or into the active one.	Tuo uuteen objektiin tai aktiiviseen.
 	Import mesh	Tuo verkko
 	Imported clips: {0}	Tuodut klipit: {0}
+	Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.	Tuotu soluja: {0} ({1} sisällä, {2} x {3} x {4}) kohteeseen {5}, paikkoja {6}, uusia {7}.
 	In Object mode, drag in the viewport to paint linked copies along the stroke, Spacing apart; they are placed as one undo step when the stroke ends	Objektitilassa vedä näkymässä maalataksesi linkitettyjä kopioita vedon varrelle Välin päähän toisistaan; ne sijoitetaan yhtenä kumousaskeleena, kun veto päättyy
 	Include hidden objects.	Sisällytä piilotetut objektit.
 	Inclusive boxes x0 y0 z0 x1 y1 z1, one per line, in the active object's local cells or, with World, in world cells. A cell inside any of them is taken. Empty takes by slot alone.	Sisältävät laatikot x0 y0 z0 x1 y1 z1, yksi riviä kohti, aktiivisen objektin paikallisina soluina tai Maailma-asetuksella maailman soluina. Minkä tahansa sisällä oleva solu otetaan. Tyhjä ottaa pelkän paikan mukaan.
@@ -702,17 +796,22 @@
 	Inflate	Paisuta
 	Ink again, in the image's own colour, the background regions the concept encloses (up to a tenth of its ink): white eyes and teeth on a white sheet, which the background rule keys out (MCP fillHoles).	Väritä uudelleen kuvan omalla värillä konseptin sulkemat taustan alueet (enintään kymmenesosa sen musteesta): valkoiset silmät ja hampaat valkoisella arkilla, jotka taustasääntö poistaa (MCP fillHoles).
 	Insert voxels	Lisää vokseleita
+	Inserted visible voxels from {0} as {1} static objects.	Näkyvät vokselit lisätty kohteesta {0} staattisina objekteina: {1}.
+	Insertion would exceed the editor's world bounds.	Lisäys ylittäisi editorin maailman rajat.
 	Inset	Sisennys
+	Inset: one number, or z inset pairs	Sisennys: yksi luku tai z- ja sisennysparit
 	Inspector	Tarkastin
 	Instances: {0}	Ilmentymiä: {0}
 	Intensity	Voimakkuus
 	Intersect	Leikkaus
+	Intersect: select the box the shape fills first.	Leikkaus: valitse ensin laatikko, jonka muoto täyttää.
 	Into	Kohteeseen
 	Invalid asset folder for {0}	Virheellinen resurssikansio: {0}
 	Invert	Käännä
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Käännä ottaa kaikki solut, joita laatikot ja paikat eivät valitse. Kopioi jättää solut myös aktiiviseen objektiin.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   puuttuu {1} %   ylimäärä {2} %
+	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, puuttuu {1} %, ylimäärä {2} %. Peittokuva: {3}
 	Island	Saari
 	Isolate	Eristä
 	Isometric, 8 directions	Isometrinen, 8 suuntaa
@@ -738,6 +837,7 @@
 	Keep these voxels and stop following the template	Säilytä nämä vokselit äläkä enää seuraa mallia
 	Keep thin	Säilytä ohuet
 	Keep this variation with its script and values as a template in My models	Säilytä tämä muunnelma skripteineen ja arvoineen mallipohjana Omissa malleissa
+	Kept the cells inside; {0} removed.	Sisäpuolen solut säilytetty; poistettu {0}.
 	Key	Avain
 	Key a walk in place into the selected clip, or a new clip named walk: feet on the ground, knees forward, hips bobbing	Avainna paikallaan kävely valittuun klippiin tai uuteen klippiin walk: jalat maassa, polvet eteen, keinuva lantio
 	Key pose	Avainasento
@@ -748,6 +848,8 @@
 	Knots	Oksankohdat
 	LOD	LOD
 	LOD fill	LOD-täyttö
+	Laid {0} cells ({1} changed) around {2}, {3} more on the mirrored side.	Asetettu soluja: {0} ({1} muuttui) kohteen {2} ympärille, peilatulla puolella lisäksi {3}.
+	Laid {0} cells ({1} changed) around {2}.	Asetettu soluja: {0} ({1} muuttui) kohteen {2} ympärille.
 	Language	Kieli
 	Largest only	Vain suurin
 	Last	Viimeinen
@@ -766,6 +868,7 @@
 	Least distance between two copies' bases, counting the copies already standing	Pienin etäisyys kahden kopion pohjien välillä, jo seisovat mukaan lukien
 	Least weight a new live frame gets	Pienin paino, jonka uusi elävä kuva saa
 	Leave out	Jätä pois
+	Leave out: {0}	Jätä pois: {0}
 	Leave the last key out: the first frame follows it	Jätä viimeinen avain pois: ensimmäinen kuva seuraa sitä
 	Leave the table	Poistu pöydältä
 	Left	Vasen
@@ -784,6 +887,7 @@
 	Light presets…	Valon esiasetukset…
 	Lighten	Vaalenna
 	Lighting presets	Valaistuksen esiasetukset
+	Lighting presets: {0}.	Valaistusesiasetukset: {0}.
 	Line	Viiva
 	Linear	Lineaarinen
 	Lines	Viivat
@@ -791,11 +895,14 @@
 	Linked copies of this object at random places around it, from a seed.	Linkitettyjä kopioita tästä objektista satunnaisiin paikkoihin sen ympärille, siemenestä.
 	Linked instance	Linkitetty ilmentymä
 	List	Luettelo
+	Loaded {0} voxels from {1}.	Ladattu vokseleita: {0}, tiedostosta {1}.
+	Loaded {0} voxels in {1} objects from {2}.	Ladattu vokseleita: {0}, objekteja {1}, tiedostosta {2}.
 	Loading…	Ladataan…
 	Load…	Lataa…
 	Lobes the clumps are grouped into, split by deeper grooves; 0 is none.	Lohkot, joihin tupsut ryhmitellään syvempien urien erottamina; 0 on ei yhtään.
 	Lock	Lukitse
 	Loft	Loft
+	Lofted {0} cells along {1} cells of path.	Loft-muodostettu soluja: {0}, polun {1} solun matkalta.
 	Long-press to redo	Paina pitkään tehdäksesi uudelleen
 	Longest	Pisin
 	Loop	Silmukka
@@ -869,8 +976,10 @@
 	Make gradient	Tee liukuväri
 	Make independent	Tee itsenäiseksi
 	Map colours only to these palette indices, leaving the palette alone. Empty quantizes into the palette.	Kuvaa värit vain näihin paletin indekseihin jättäen paletin ennalleen. Tyhjä kvantisoi palettiin.
+	Marker {0} set.	Merkki {0} asetettu.
 	Markers	Merkit
 	Markers on preview	Merkit esikatselussa
+	Markers were not loaded: {0}	Merkkejä ei ladattu: {0}
 	Marquee	Aluevalinta
 	Mask	Maski
 	Mask weight	Maskin paino
@@ -881,13 +990,17 @@
 	Max boxes	Laatikoita enintään
 	Max tilt	Maks. kallistus
 	Measure	Mittaa
+	Measure a 2 x 2 sheet first.	Mittaa ensin 2 x 2 -arkki.
 	Measure sheet	Mittaa arkki
+	Measure: choose a views sheet.	Mittaa: valitse näkymäarkki.
+	Measured {0} views{1}.	Mitattu näkymiä: {0}{1}.
 	Meet	Liitä
 	Melt bumps and pits under the drag	Sulata kuhmut ja kuopat vedon alla
 	Merge	Yhdistä
 	Merge faces	Yhdistä tahkot
 	Merge faces of every slot and paint each cell into a per-mesh colour atlas texture instead of the palette.	Yhdistä kaikkien paikkojen tahkot ja maalaa jokainen solu verkkokohtaiseen väriatlas-tekstuuriin paletin sijaan.
 	Merged faces in a colour atlas with baked occlusion, no budget	Yhdistetyt pinnat väriatlaksessa ja paistettu varjostus, ei budjettia
+	Mesh	Verkko
 	Metadata	Metatiedot
 	Metal	Metalli
 	Metallic	Metallisuus
@@ -905,6 +1018,7 @@
 	Mirror the near surface about the hull's middle for the far side.	Peilaa lähipinta kuoren keskikohdan ympäri kaukaiselle puolelle.
 	Mirror the picture left to right.	Peilaa kuva vasemmalta oikealle.
 	Mirror x	Peilaa x
+	Mirror: `{0}` is not a number	Peili: `{0}` ei ole luku
 	Missing or linked model for {0}	Puuttuva tai linkitetty malli: {0}
 	Missing side	Puuttuva sivu
 	Mode	Tila
@@ -963,9 +1077,14 @@
 	No markers.	Ei merkkejä.
 	No matching models. Clear the search or filters.	Ei vastaavia malleja. Tyhjennä haku tai suodattimet.
 	No presets file	Ei esiasetustiedostoa
+	No recovery copy {0}	Ei palautuskopiota {0}
 	No reference	Ei viitettä
 	No removal leaves a cell thinner than this many cells (its shortest run along x, y, or z) unless it already was. 1 is off; 2 keeps legs and fins at least two cells.	Mikään poisto ei jätä solua tätä solumäärää ohuemmaksi (sen lyhin jakso x:n, y:n tai z:n suunnassa), ellei se jo ollut. 1 on pois; 2 pitää jalat ja evät vähintään kahden solun paksuisina.
+	No sheet yet.	Ei vielä arkkia.
 	No snap	Ei kohdistusta
+	No such finding.	Löydöstä ei ole.
+	No such object.	Objektia ei ole.
+	No visible voxel cells to insert.	Ei näkyviä vokselisoluja lisättäväksi.
 	Noise	Kohina
 	Noise feature size in cells	Kohinan piirteen koko soluina
 	Noise layers	Kohinakerrokset
@@ -976,10 +1095,14 @@
 	None	Ei mitään
 	Normal	Normaali
 	Normal limit	Normaalin raja
+	Not enough free palette slots. Open a copy instead.	Paletissa ei ole tarpeeksi vapaita paikkoja. Avaa kopio sen sijaan.
 	Nothing to frame: the scene is empty.	Ei kohdistettavaa: näkymä on tyhjä.
 	Nothing to frame: the selection is empty.	Ei kohdistettavaa: valinta on tyhjä.
+	Nothing to repair.	Ei korjattavaa.
+	Nothing to smooth.	Ei tasoitettavaa.
 	Number of splinters.	Säleiden määrä.
 	Object	Objekti
+	Object `{0}` has two modifier stacks in the file; the second was left out.	Objektilla `{0}` on tiedostossa kaksi muokkainpinoa; jälkimmäinen jätettiin pois.
 	Objects	Objektit
 	Objects below this one move, turn, and snap with it.	Tämän alla olevat objektit liikkuvat, kääntyvät ja kohdistuvat sen mukana.
 	Occlusion	Peitto
@@ -1013,6 +1136,8 @@
 	Only cells with z in this band, such as the waterline. Algae thins from its bottom to its top.	Vain solut, joiden z on tällä vyöhykkeellä, kuten vesiraja. Levä harvenee alhaalta ylös.
 	Only faces pointing within 60 degrees of this direction. +Z turns on Top and −Z turns on Bottom, the only faces that point that way.	Vain tahkot, jotka osoittavat enintään 60 asteen päähän tästä suunnasta. +Z ottaa käyttöön Ylä ja −Z Ala, ainoat siihen suuntaan osoittavat tahkot.
 	Only the shape's outer edges rounded	Vain muodon ulkoreunat pyöristetty
+	Only {0} objects with modifier stacks can be saved.	Vain {0} objektia muokkainpinoineen voidaan tallentaa.
+	Only: {0}	Vain: {0}
 	Op	Op
 	Open	Avaa
 	Open Image Denoise	Open Image Denoise
@@ -1028,14 +1153,19 @@
 	Open this variation as an unsaved copy that keeps its script and parameters	Avaa tämä muunnelma tallentamattomana kopiona, joka säilyttää skriptinsä ja parametrinsa
 	Opened a copy of {0}.	Avattiin kopio mallista {0}.
 	Opened a copy of {0}. Pinch with both hands to move, turn or scale it.	Avattiin kopio mallista {0}. Nipistä molemmin käsin siirtääksesi, kääntääksesi tai skaalataksesi sitä.
+	Opened a copy of {0}. {1}	Avattu kopio tiedostosta {0}. {1}
 	Opened {0}.	{0} avattu.
 	Opens a copy on the base. Pinch with both hands to move, turn or scale it.	Avaa kopion alustalle. Nipistä molemmin käsin siirtääksesi, kääntääksesi tai skaalataksesi sitä.
 	Open…	Avaa…
 	Optimize	Optimoi
 	Optimize to views	Optimoi näkymiin
+	Optimize to views: turn on a view in Carve from views.	Optimoi näkymiin: ota näkymä käyttöön kohdassa Kaiverra näkymistä.
+	Optimized, agreement {0}; {1} added, {2} removed, {3} recoloured.	Optimoitu, yhtäpitävyys {0}; lisätty {1}, poistettu {2}, väritetty uudelleen {3}.
 	Optional: a cell of the part that stays. The seed's part is first cut from it at the thinnest neck between them, so a rider touching a shell comes off. Empty: no cut.	Valinnainen: osan solu, joka jää. Siemenen osa leikataan ensin siitä irti ohuimmasta kaulasta niiden välillä, joten kuoreen koskeva ratsastaja irtoaa. Tyhjä: ei leikkausta.
 	Orient	Suuntaa
 	Orient to views	Suuntaa näkymiin
+	Orient to views: turn on a view in Carve from views.	Suuntaa näkymiin: ota näkymä käyttöön kohdassa Kaiverra näkymistä.
+	Oriented: IoU {0} → {1}; x y z went to {2} (yaw {3}).	Suunnattu: IoU {0} → {1}; x y z → {2} (yaw {3}).
 	Origin	Origo
 	Origin x y z and size x y z of the cells that may be painted. Empty is the object's bounds.	Maalattavien solujen origo x y z ja koko x y z. Tyhjä on objektin rajat.
 	Orthographic	Ortografinen
@@ -1044,6 +1174,7 @@
 	Out of the wood, toward the part that breaks off.	Ulos puusta, kohti irtoavaa osaa.
 	Outline	Ääriviiva
 	Outline from selection	Ääriviiva valinnasta
+	Outline of {0} points from the selection.	Ääriviiva valinnasta, pisteitä: {0}.
 	Outline points, one u v pair per line, in order	Ääriviivan pisteet, yksi u v -pari riviä kohti, järjestyksessä
 	Outline the parts and skeleton at the keys around the playhead: red before it, green after	Osien ja luurangon ääriviivat toistopään ympärillä olevissa avaimissa: punainen ennen, vihreä jälkeen
 	Outside the build area.	Rakennusalueen ulkopuolella.
@@ -1052,11 +1183,18 @@
 	Paint both sides in one step: the tool runs again on the far side of a plane across the axis, on that side's own surface, with the picture mirrored. The plane is the object's centre unless At gives its coordinate in cells (a multiple of 0.5; cell c spans c..c+1, so 16 swaps cells 15 and 16).	Maalaa molemmat puolet yhdellä kertaa: työkalu ajetaan uudelleen akselin poikki kulkevan tason toisella puolella, sen puolen omalla pinnalla, kuva peilattuna. Taso on objektin keskipiste, ellei Kohdassa anna sen koordinaattia soluina (0.5:n monikerta; solu c kattaa c..c+1, joten 16 vaihtaa solut 15 ja 16).
 	Paint every visible object together (rig parts hide each other from the views), instead of the active one.	Maalaa kaikki näkyvät objektit yhdessä (riggin osat peittävät toisiaan näkymiltä) aktiivisen sijaan.
 	Paint from view	Maalaa näkymästä
+	Paint from view: choose an image.	Maalaa näkymästä: valitse kuva.
 	Paint from views	Maalaa näkymistä
+	Paint from views: choose a sheet, or turn on views in Carve from views.	Maalaa näkymistä: valitse arkki tai ota näkymiä käyttöön kohdassa Kaiverra näkymistä.
+	Paint from views: list the slots to quantise into.	Maalaa näkymistä: luettele paikat, joihin kvantisoidaan.
 	Paint plates	Maalaa levyt
 	Paint ray-traced occlusion and a sun with shadows into the colour atlas, one texel per cell face, to draw unshaded in a game. Needs Colour atlas.	Maalaa säteenseurattu peitto ja varjoja luova aurinko väriatlakseen, yksi tekseli solun tahkoa kohti, piirrettäväksi pelissä ilman varjostusta. Vaatii Väriatlaksen.
 	Paint voxels with random selected colors	Maalaa vokselit satunnaisilla valituilla väreillä
 	Paint voxels with selected color	Maalaa vokselit valitulla värillä
+	Painted {0} cells ({1} changed) from the {2} grid{3}.	Maalattu soluja: {0} ({1} muuttui) ruudukosta {2}{3}.
+	Painted {0} linked copies	Maalattu linkitettyjä kopioita: {0}
+	Painted {0} of {1} surface cells ({2} changed, {3} blended at seams); {4} seen by no view kept their slot.{5}	Maalattu {0}/{1} pintasolusta ({2} muuttui, {3} sekoitettu saumoissa); {4} solua, joita mikään näkymä ei nähnyt, säilytti paikkansa.{5}
+	Painted {0} plates over {1} cells ({2} seam cells, {3} changed).	Maalattu levyjä: {0}, soluihin {1} ({2} saumasolua, {3} muuttui).
 	Pairs	Parit
 	Pairs from>to, such as 3>5 4>6: every cell of slot 3 becomes 5. 0 as the target erases. The pairs apply at once, so 3>4 4>3 swaps.	Parit mistä>mihin, esim. 3>5 4>6: jokainen paikan 3 solu muuttuu 5:ksi. 0 kohteena poistaa. Parit pätevät kerralla, joten 3>4 4>3 vaihtaa.
 	Palette	Paletti
@@ -1080,6 +1218,7 @@
 	Palette slots the view colours land in, nearest first, such as 3 4 7. Empty makes a slot per view colour.	Paletin paikat, joihin näkymän värit osuvat, lähin ensin, esim. 3 4 7. Tyhjä tekee paikan kutakin näkymän väriä kohti.
 	Palette slots; 0 leaves one out.	Paletin paikat; 0 jättää yhden pois.
 	Palettes	Paletit
+	Palettes: {0}	Paletit: {0}
 	Parallel projection in the viewport, the tracer, and saved images.	Rinnakkaisprojektio näkymäikkunassa, jäljittimessä ja tallennetuissa kuvissa.
 	Parametric	Parametrinen
 	Parent	Vanhempi
@@ -1090,6 +1229,7 @@
 	Passes: each rounds the outside edges and corners off once more	Kierrokset: kukin pyöristää ulkoreunat ja kulmat vielä kerran
 	Paste	Liitä
 	Paste color	Liitä väri
+	Pasted the copied color.	Kopioitu väri liitetty.
 	Patch	Laikku
 	Patches tried per round	Laikkuja kierrosta kohti
 	Path	Polku
@@ -1118,6 +1258,11 @@
 	Pixel art	Pikselitaide
 	Pixelate	Pikselöi
 	Pixelate views	Pikselöi näkymät
+	Pixelate views: Size needs one axis, such as 0 20 0.	Pikselöi näkymät: Koko tarvitsee yhden akselin, esim. 0 20 0.
+	Pixelate views: choose a sheet, or turn on views in Carve from views.	Pikselöi näkymät: valitse arkki tai ota näkymiä käyttöön kohdassa Kaiverra näkymistä.
+	Pixelated views PNG	Pikselöidyt näkymät PNG
+	Pixelated {0} views into {1} colours, box {2}.	Pikselöity näkymiä: {0}, värejä {1}, laatikko {2}.
+	Pixelated {0} views into {1} colours, box {2}; wrote {3}.	Pikselöity näkymiä: {0}, värejä {1}, laatikko {2}; kirjoitettu {3}.
 	Pixels inside each silhouette's edge colours are read from, so anti-aliased background never lands on the model.	Pikselit kunkin siluetin reunan sisäpuolella, joista värit luetaan, jotta reunanpehmennetty tausta ei koskaan päädy malliin.
 	Pixels kept clear inside each frame's edge	Kunkin kuvan reunan sisäpuolelle tyhjäksi jätettävät pikselit
 	Pixels near the key colour are background.	Avainvärin lähellä olevat pikselit ovat taustaa.
@@ -1129,22 +1274,27 @@
 	Place the base in front of you, or pinch a highlighted table.	Aseta alusta eteesi tai nipistä korostettua pöytää.
 	Place the planned copies, as one undo step	Sijoita suunnitellut kopiot yhtenä kumousaskeleena
 	Place {0} on the table	Aseta {0} pöydälle
+	Placed {0} joint pivots	Nivelpisteitä asetettu: {0}
 	Placement	Sijoitus
 	Placement turn	Sijoituksen kääntö
 	Plane	Taso
 	Planks	Laudat
+	Planks: {0} boards in {1} rows, {2} end joints, {3} cells cut, {4} with dirt.	Laudat: lautoja {0}, rivejä {1}, päätysaumoja {2}, leikattuja soluja {3}, likaisia {4}.
 	Planned: {0}	Suunniteltu: {0}
 	Plant	Kasvi
 	Plate length range in cells along the grain.	Levyn pituusväli soluina syitä pitkin.
 	Plate slots	Levyjen paikat
 	Plate slots, a few bark tones; each plate takes one, so the tone changes plate by plate, not in stripes. Empty is the active slot.	Levyjen paikat, muutama kaarnan sävy; jokainen levy saa yhden, joten sävy vaihtuu levy levyltä, ei raidoittain. Tyhjä on aktiivinen paikka.
 	Plate width range in cells around the wood, or across a flat plate such as a deck.	Levyn leveysväli soluina puun ympäri tai litteän levyn, kuten kannen, poikki.
+	Plates	Levyt
 	Plates in the band.	Levyt vyöhykkeellä.
 	Plates per ring from the centre out, such as 5 9.	Levyjä rengasta kohti keskeltä ulospäin, esim. 5 9.
+	Plates: ring `{0}` is not a plate count	Levyt: rengas `{0}` ei ole levyjen määrä
 	Play	Toista
 	Play the clip in the viewport from the playhead	Toista leike näkymässä toistopäästä alkaen
 	Point	Piste
 	Point at selection	Piste valintaan
+	Point removed.	Piste poistettu.
 	Point with an index fingertip; pinch thumb and index to build. Pinches you look at are not used.	Osoita etusormen kärjellä; nipistä peukalo ja etusormi yhteen rakentaaksesi. Katseella tehtyjä nipistyksiä ei käytetä.
 	Point: the top centre of the selection. Box: a collision box over the selection. Connector: a joining end at the selection's centre.	Piste: valinnan yläkeskikohta. Laatikko: törmäyslaatikko valinnan päälle. Liitin: liitospää valinnan keskelle.
 	Points	Pisteet
@@ -1161,17 +1311,24 @@
 	Preparing Render mode…	Valmistellaan renderöintiä…
 	Preset…	Esiasetus…
 	Preview	Esikatselu
+	Preview a repair first.	Esikatsele ensin korjaus.
 	Preview failed	Esikatselu epäonnistui
 	Preview failed.	Esikatselu epäonnistui.
 	Preview light	Esikatselun valo
 	Preview the cells this changes before applying it	Esikatsele muutettavat solut ennen käyttöä
 	Preview variations before opening or inserting	Esikatsele muunnelmia ennen avaamista tai lisäämistä
+	Preview {0} triangles (unmerged).	Esikatselu: kolmioita {0} (yhdistämättä).
+	Preview {0} triangles (unmerged); export {1} triangles, {2} quads with the Export panel's options.	Esikatselu: kolmioita {0} (yhdistämättä); vienti: kolmioita {1}, nelikulmioita {2} Vienti-paneelin asetuksilla.
+	Preview {0} triangles (unmerged); export: {1}	Esikatselu: kolmioita {0} (yhdistämättä); vienti: {1}
 	Prism	Prisma
 	Probabilistic	Todennäköisyys
 	Probabilistic glass refracts and reflects by Fresnel; Absorption is a tinted straight ray.	Todennäköisyyslasi taittaa ja heijastaa Fresnelin mukaan; Absorptio on sävytetty suora säde.
 	Profile	Profiili
 	Project	Projisoi
+	Project {0}: {1} outputs, {2} stale.	Projekti {0}: tulosteita {1}, vanhentuneita {2}.
 	Protect	Suojaa
+	Protect: at most {0} boxes	Suojaa: enintään {0} laatikkoa
+	Protect: {0}	Suojaa: {0}
 	Pull the cells under the press along the drag, in the view plane	Vedä painalluksen alla olevia soluja vedon mukana näkymän tasossa
 	Push the surface in (dig) along the drag	Työnnä pintaa sisään (kaiva) vedon mukana
 	Push the surface out along the drag	Työnnä pintaa ulos vedon mukana
@@ -1192,6 +1349,7 @@
 	Raggedness	Rosoisuus
 	Raise columns on object	Nosta pylväät objektiin
 	Raise columns on selection	Nosta pylväät valintaan
+	Raised {0} columns at crown {1}: {2} cells added, {3} cut.	Nostettu pylväitä: {0}, kruunussa {1}: soluja lisätty {2}, leikattu {3}.
 	Random	Satunnainen
 	Random change in each recess's depth and place, from Seed. 0 keeps it regular.	Satunnainen muutos kunkin upotuksen syvyyteen ja paikkaan, Siemenestä. 0 pitää sen säännöllisenä.
 	Random change of each brick's height	Satunnainen muutos kunkin tiilen korkeuteen
@@ -1205,15 +1363,23 @@
 	Recesses evenly round the axis. A square shaft of side s has 4 (s - 1) surface cells round, so 2 (s - 1) flutes alternate flute and ridge.	Upotukset tasaisesti akselin ympäri. Neliömäisellä varrella, jonka sivu on s, on 4 (s - 1) pintasolua ympäri, joten 2 (s - 1) uraa vuorottelevat uraa ja harjannetta.
 	Recolor	Väritä
 	Recolor to the active palette slot	Väritä aktiivisella paletin paikalla
+	Recolor: `{0}` is not a slot 0..255	Väritä: `{0}` ei ole paikka 0..255
+	Recolor: `{0}` is not from>to, such as 3>5	Väritä: `{0}` ei ole muotoa from>to, esim. 3>5
+	Recolor: give pairs from>to, such as 3>5	Väritä: anna parit muodossa from>to, esim. 3>5
+	Recolored {0} voxels.	Väritetty uudelleen vokseleita: {0}.
 	Recolour the surface instead of adding a layer on it.	Väritä pinta uudelleen sen päälle kerroksen lisäämisen sijaan.
+	Recoloured {0} of {1} matching cells{2}.	Väritetty uudelleen {0}/{1} vastaavasta solusta{2}.
 	Recover	Palauta
 	Recover unsaved work	Palauta tallentamaton työ
 	Recover unsaved work?	Palautetaanko tallentamaton työ?
+	Recovered a copy. Save it under a new name.	Kopio palautettu. Tallenna se uudella nimellä.
 	Recovered unsaved work.	Tallentamaton työ palautettiin.
+	Recovery copy failed: {0}	Palautuskopio epäonnistui: {0}
 	Rectangle	Suorakulmio
 	Rectangles to drop, such as a rider: x y width height per line, in image pixels like Crop (MCP erase).	Pudotettavat suorakulmiot, kuten ratsastaja: x y leveys korkeus riviä kohti, kuvan pikseleinä kuten Rajaa (MCP erase).
 	Redo	Tee uudelleen
 	Reduce palette	Vähennä palettia
+	Reduce palette: list the slots or #rrggbb colours to snap to.	Vähennä palettia: luettele paikat tai #rrggbb-värit, joihin kohdistetaan.
 	Reference	Viite
 	Reference…	Viite…
 	Refresh	Päivitä
@@ -1235,8 +1401,11 @@
 	Remove the key picked on the timeline from every bone	Poista aikajanalta valittu avain kaikista luista
 	Remove the solid cells the sweep covers instead of filling: a slanted cut along a closed or curved outline. Palettes, Pattern, Period, Mode, and Seed do not apply.	Poista pyyhkäisyn kattamat kiinteät solut täyttämisen sijaan: vino leikkaus suljettua tai kaarevaa ääriviivaa pitkin. Paletit, Kuvio, Jakso, Tila ja Siemen eivät päde.
 	Remove this marker (MCP remove_marker).	Poista tämä merkki (MCP remove_marker).
+	Removed the modifier stack; the source is back. Undo restores the modified voxels.	Muokkainpino poistettu; lähde on palautettu. Kumoa palauttaa muokatut vokselit.
 	Render	Renderöi
 	Render frame	Renderöi kuva
+	Render mode shows the path-traced frame. Switch to Edit to change voxels.	Renderöi-tila näyttää säteenseurannalla lasketun kuvan. Vaihda Muokkaa-tilaan muuttaaksesi vokseleita.
+	Repair cancelled; the model is unchanged.	Korjaus peruttu; malli on ennallaan.
 	Replace	Korvaa
 	Replace manifest	Korvaa manifesti
 	Replace the ground in this box, as one undo step	Korvaa maa tässä laatikossa yhtenä kumousaskeleena
@@ -1245,6 +1414,7 @@
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells.	Korvaa kirjoittaa jokaisen solun; Tyhjä lisää vain tyhjiin soluihin; Maalaa värittää kiinteät solut.
 	Replace writes every cell; Empty adds only into empty cells; Paint recolours solid cells; Intersect erases the solid cells outside the blend.	Korvaa kirjoittaa jokaisen solun; Tyhjä lisää vain tyhjiin soluihin; Maalaa värittää kiinteät solut; Leikkaus poistaa sekoituksen ulkopuoliset kiinteät solut.
 	Replace, fill only empty cells, or paint solid ones	Korvaa, täytä vain tyhjät solut tai maalaa kiinteät
+	Replaced the pending save. Saving when the frame reaches {0} samples.	Odottava tallennus korvattu. Tallennetaan, kun kuva saavuttaa {0} näytettä.
 	Reset	Nollaa
 	Reset bone	Nollaa luu
 	Rest	Lepo
@@ -1252,7 +1422,7 @@
 	Rest pose	Lepoasento
 	Restore the script's default parameters	Palauta skriptin oletusparametrit
 	Review notes ({0})	Tarkista huomautukset ({0})
-	Ribs	Ripset
+	Ribs	Rivat
 	Right	Oikea
 	Right foot	Oikea jalka
 	Right-drag orbits, scroll zooms, left-drag edits with the active tool. Render mode path-traces the scene.	Oikealla vetäminen kiertää näkymää, rulla zoomaa, vasemmalla vetäminen muokkaa aktiivisella työkalulla. Renderöintitila jäljittää näkymän säteillä.
@@ -1266,12 +1436,16 @@
 	Road	Tie
 	Road width	Tien leveys
 	Road width in cells	Tien leveys soluina
+	Road {0}: at least two x y points.	Tie {0}: vähintään kaksi x y -pistettä.
+	Road {0}: numbers only, in x y pairs.	Tie {0}: vain lukuja, x y -pareina.
 	Roads	Tiet
 	Rock	Kallio
 	Roll	Kallistus
 	Rolling hills, or an island that falls to the floor at the edge	Loivat kukkulat tai saari, joka laskee reunalla lattiaan
 	Root	Juuri
 	Rotate 90°	Kierrä 90°
+	Rotated the object 90° clockwise about {0}.	Objektia kierretty 90° myötäpäivään akselin {0} ympäri.
+	Rotated the object 90° counterclockwise about {0}.	Objektia kierretty 90° vastapäivään akselin {0} ympäri.
 	Rotation	Kierto
 	Roughness	Karheus
 	Round	Pyöreä
@@ -1302,9 +1476,11 @@
 	Sampling seed: the same seed gives the same noise, frame after frame	Näytteistyksen siemen: sama siemen antaa saman kohinan kuva kuvalta
 	Sand	Hiekka
 	Sapwood	Pintapuu
+	Sapwood: {0}	Pintapuu: {0}
 	Save	Tallenna
 	Save As…	Tallenna nimellä…
 	Save Render	Tallenna renderöinti
+	Save Render cancelled: {0}.	Tallenna renderöinti peruttu: {0}.
 	Save a new model	Tallenna uusi malli
 	Save changes to {0} before closing?	Tallennetaanko kohteen {0} muutokset ennen sulkemista?
 	Save changes to {0}?	Tallennetaanko muutokset kohteeseen {0}?
@@ -1321,8 +1497,15 @@
 	Save this turn as the bone's Rest, so the part keeps the angle in the file and the glTF export (MCP set_bone restFromPose)	Tallenna tämä kääntö luun Levoksi, jotta osa säilyttää kulman tiedostossa ja glTF-viennissä (MCP set_bone restFromPose)
 	Save to Documents	Tallenna Dokumentteihin
 	Save to My models	Tallenna Omiin malleihin
+	Saved a contact sheet of {0} tiles to {1}.	Kontaktiarkki tallennettu, ruutuja {0}, kohteeseen {1}.
+	Saved export profile {0}.	Vientiprofiili {0} tallennettu.
+	Saved render to {0}.	Renderöinti tallennettu kohteeseen {0}.
+	Saved {0} voxels in {1} objects to {2}.	Tallennettu vokseleita: {0}, objekteja {1}, kohteeseen {2}.
+	Saved {0} voxels to {1}.	Tallennettu vokseleita: {0}, kohteeseen {1}.
 	Saved {0}.	{0} tallennettu.
+	Saved {0}. {1}	Tallennettu {0}. {1}
 	Save…	Tallenna…
+	Saving when the frame reaches {0} samples.	Tallennetaan, kun kuva saavuttaa {0} näytettä.
 	Scale	Skaala
 	Scale across the axis at the origin.	Skaala akselin poikki origossa.
 	Scale at the end of the length.	Skaala pituuden lopussa.
@@ -1330,6 +1513,9 @@
 	Scatter copies	Sirottele kopiot
 	Scatter over object	Sirottele objektiin
 	Scatter over selection	Sirottele valintaan
+	Scattered {0} linked copies	Siroteltu linkitettyjä kopioita: {0}
+	Scattered {0} of {1} linked copies; the spacing leaves no room for more	Siroteltu {0}/{1} linkitetystä kopiosta; väli ei jätä tilaa useammalle
+	Scattered {0} pieces; {1} found no room.	Siroteltu kappaleita: {0}; tilaa ei löytynyt: {1}.
 	Scene	Kohtaus
 	Scene JSON	Näkymän JSON
 	Script	Skripti
@@ -1353,10 +1539,18 @@
 	Seed of the random pattern.	Satunnaisen kuvion siemen.
 	Select a bone to pose it.	Valitse luu asettaaksesi sen asennon.
 	Select a clip to play.	Valitse toistettava leike.
+	Select a region or add voxels first.	Valitse ensin alue tai lisää vokseleita.
+	Select a region or add voxels to scatter onto.	Valitse alue tai lisää vokseleita, joille sirotellaan.
+	Select cells to add an ellipsoid over their box.	Valitse solut lisätäksesi ellipsoidin niiden laatikon päälle.
+	Select cells to add the ellipsoid that fills their box.	Valitse solut lisätäksesi niiden laatikon täyttävän ellipsoidin.
+	Select cells to add their centre as a point.	Valitse solut lisätäksesi niiden keskipisteen pisteeksi.
+	Select cells to place the marker.	Valitse solut merkin sijoittamiseksi.
 	Select connected cells.	Valitse yhtenäiset solut.
 	Select every instance of this template	Valitse tämän mallin kaikki ilmentymät
 	Select instances	Valitse ilmentymät
+	Select the cells to keep clear, such as a ledge top.	Valitse vapaina pidettävät solut, esim. ulokkeen yläpinta.
 	Select the object and pick the voxels this is about	Valitse objekti ja vokselit, joita tämä koskee
+	Select the outline's corner cells first.	Valitse ensin ääriviivan kulmasolut.
 	Select the preview to rotate	Valitse kierrettävä esikatselu
 	Select voxels by color	Valitse vokselit värin mukaan
 	Selection	Valinta
@@ -1365,6 +1559,7 @@
 	Set Bevel in the Export section to preview it here, in the edit view.	Aseta Viiste Vienti-osiossa esikatsellaksesi sitä täällä muokkausnäkymässä.
 	Set the directions, camera, frame, and rows a kind of game uses	Aseta suunnat, kamera, kehys ja rivit, joita jokin pelityyppi käyttää
 	Set the export options and budget from a profile .json file	Aseta vientiasetukset ja budjetti profiilitiedostosta .json
+	Set {0} Carve from views rows from the sheet.	Arkista asetettu Kaiverra näkymistä -rivejä: {0}.
 	Shade	Varjo
 	Shade cavities on object	Varjosta kolot objektissa
 	Shade cavities on selection	Varjosta kolot valinnassa
@@ -1374,6 +1569,10 @@
 	Shape at selection	Muoto valintaan
 	Shape: clear excess rays and add one cell on a missing ray (touching the body, inside every other view), kept only when the views agree better. Colour: every surface cell takes the slot the views that see it agree on, weighted by how squarely each faces it, smoothed into patches. Carve: a cell on an edge two views paint differently goes when both still meet the body behind it and agree better.	Muoto: tyhjennä ylimääräiset säteet ja lisää yksi solu puuttuvalle säteelle (runkoon koskettaen, kaikkien muiden näkymien sisällä), säilytettynä vain, kun näkymät vastaavat paremmin. Väri: jokainen pintasolu saa paikan, josta sen näkevät näkymät ovat yhtä mieltä, painotettuna sen mukaan, kuinka suoraan kukin osoittaa sitä kohti, tasoitettuna laikuiksi. Kaiverra: reunan solu, jonka kaksi näkymää maalaavat eri tavoin, poistuu, kun molemmat yhä kohtaavat sen takana olevan rungon ja vastaavat paremmin.
 	Shapes	Muodot
+	Shapes: `{0}` in `{1}` is not a number, sub, int, k=, slot=, or rot=	Muodot: `{0}` kohdassa `{1}` ei ole luku, sub, int, k=, slot= tai rot=
+	Shapes: `{0}` must start with sphere, ellipsoid, box, capsule, or torus	Muodot: `{0}` täytyy alkaa sanalla sphere, ellipsoid, box, capsule tai torus
+	Shapes: ellipsoid takes x y z r or x y z rx ry rz in `{0}`	Muodot: ellipsoid ottaa x y z r tai x y z rx ry rz kohdassa `{0}`
+	Shapes: {0} takes {1} to {2} numbers, not {3} in `{4}`	Muodot: {0} ottaa {1}–{2} lukua, ei {3}, kohdassa `{4}`
 	Shard	Siru
 	Share of boards with a knot along the middle, with Dark.	Osuus laudoista, joissa on oksankohta keskellä, Tumma-asetuksella.
 	Share of boards with a nail near each end, with Dark.	Osuus laudoista, joissa on naula kummankin pään lähellä, Tumma-asetuksella.
@@ -1418,7 +1617,8 @@
 	Slot just above the threshold	Paikka juuri kynnyksen yläpuolella
 	Slot of the columns, usually the stone. 0 is the active slot.	Pylväiden paikka, yleensä kivi. 0 on aktiivinen paikka.
 	Slot of the dark inside seen in the gaps between clumps. 0 is the first of the palettes.	Tupsujen väleissä näkyvän tumman sisuksen paikka. 0 on palettien ensimmäinen.
-	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Upotusten välisten viivojen paikka (kupolin ripset, pylvään listat), niiden leveys kiiloille ja solut, joilla niitä nostetaan. Paikka 0 jättää ne rauhaan.
+	Slot of the lines between recesses (a dome's ribs, a column's fillets), their width for gores, and cells to raise them by. Slot 0 leaves them alone.	Upotusten välisten viivojen paikka (kupolin rivat, pylvään listat), niiden leveys kiiloille ja solut, joilla niitä nostetaan. Paikka 0 jättää ne rauhaan.
+	Slot {0} is {1}.	Paikka {0} on {1}.
 	Slots	Paikat
 	Slots both passes leave alone, such as the eyes.	Paikat, joihin kumpikaan kierros ei koske, kuten silmät.
 	Slots laid out by the pattern; empty is the active slot.	Kuvion asettelemat paikat; tyhjä on aktiivinen paikka.
@@ -1433,6 +1633,8 @@
 	Slots to ignore, such as moss, vines, and rope.	Ohitettavat paikat, kuten sammal, köynnökset ja köysi.
 	Slots whose cells are never removed or recoloured, such as hand-set eyes 9 10.	Paikat, joiden soluja ei koskaan poisteta tai väritetä, kuten käsin asetetut silmät 9 10.
 	Slots whose cells the fit never removes or recolours, such as hand-set eyes 9 10. They still cover and hide.	Paikat, joiden soluja sovitus ei koskaan poista tai väritä, kuten käsin asetetut silmät 9 10. Ne silti peittävät ja kätkevät.
+	Slots {0} → {1}; {2} cells changed, {3} despeckled.	Paikat {0} → {1}; soluja muuttui {2}, täpliä poistettu {3}.
+	Slots: {0}	Paikat: {0}
 	Small distinct colours (eyes, a mouth) get a slot of their own instead of melting into a big cluster.	Pienet erottuvat värit (silmät, suu) saavat oman paikan sen sijaan, että sulautuisivat suureen klusteriin.
 	Small distinct colours (eyes, a mouth) keep a slot of their own.	Pienet erottuvat värit (silmät, suu) säilyttävät oman paikkansa.
 	Smooth	Tasoitus
@@ -1446,6 +1648,8 @@
 	Smooth passes over the hull.	Tasoituskierrokset kuoren yli.
 	Smooth selection	Tasoita valinta
 	Smooth weight	Tasoituksen paino
+	Smoothed: {0} filled, {1} removed in 1 pass.	Tasoitettu: täytetty {0}, poistettu {1}, 1 kierros.
+	Smoothed: {0} filled, {1} removed in {2} passes.	Tasoitettu: täytetty {0}, poistettu {1}, kierroksia {2}.
 	Snap	Kohdista
 	Snap to grid	Kohdista ruudukkoon
 	Snapshot check	Tilannevedoksen tarkistus
@@ -1460,8 +1664,18 @@
 	Splinter radius at its base.	Säleen säde tyvessä.
 	Splinters	Säleet
 	Split	Jaa
+	Split into {0} ({1} cells no path reached).	Jaettu osiin: {0} ({1} solua, joihin mikään polku ei ulottunut).
 	Split object	Jaa objekti
 	Split parts	Jaa osiin
+	Split parts: add a line per part, such as `head 12 30 14`.	Jaa osiin: lisää rivi osaa kohti, esim. `head 12 30 14`.
+	Split parts: line {0} is name x y z [x y z ...], name bone=NAME, or name marker=NAME	Jaa osiin: rivi {0} on nimi x y z [x y z ...], nimi bone=NAME tai nimi marker=NAME
+	Split parts: line {0} needs a name	Jaa osiin: rivi {0} tarvitsee nimen
+	Split parts: line {0}: `{1}` is not a number	Jaa osiin: rivi {0}: `{1}` ei ole luku
+	Split parts: line {0}: a plane is nx ny nz ax ay az	Jaa osiin: rivi {0}: taso on nx ny nz ax ay az
+	Split parts: select cells first.	Jaa osiin: valitse ensin solut.
+	Split {0} cells into {1} (object {2}).	Soluja sijoitettu: {0}, kohde {1} (objekti {2}).
+	Split: `{0}` is not a whole number	Jaa: `{0}` ei ole kokonaisluku
+	Split: a box is 6 whole numbers, not `{0}`	Jaa: laatikko on 6 kokonaislukua, ei `{0}`
 	Sprite Studio	Sprite Studio
 	Sprite Studio: draw the model from 4, 8 or 16 directions into a sprite sheet	Sprite Studio: piirrä malli 4, 8 tai 16 suunnasta sprite-arkkiin
 	Sprite Studio…	Sprite Studio…
@@ -1469,6 +1683,7 @@
 	Square	Neliö
 	Stack on	Pinoa päälle
 	Stagger	Porrasta
+	Staggered:	Porrastettu:
 	Stand the copies on top of another object, such as a terrain, instead of a plane at this object's base	Aseta kopiot toisen objektin, kuten maaston, päälle tämän objektin pohjan tason sijaan
 	Start	Alku
 	Start the clip over at its end instead of stopping	Aloita leike alusta sen lopussa pysähtymisen sijaan
@@ -1486,9 +1701,17 @@
 	Straight	Suora
 	Straight spans between the points instead of a smooth curve	Suorat välit pisteiden välillä pehmeän käyrän sijaan
 	Strand	Säie
+	Strand cancelled.	Säie peruttu.
 	Strand length range in cells.	Säikeen pituusväli soluina.
+	Strand removed.	Säie poistettu.
 	Strand {0}	Säie {0}
 	Strand {0} of {1}	Säie {0}/{1}
+	Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.	Säie {0}/{1}: vedä pistettä tai säiettä, Shift-napsautus lisää pisteen, Delete poistaa.
+	Strand: click the next point.	Säie: napsauta seuraava piste.
+	Strand: place at least two points.	Säie: aseta vähintään kaksi pistettä.
+	Strand: point inserted.	Säie: piste lisätty.
+	Strand: {0} points. Enter or Finish adds it, Esc cancels.	Säie: pisteitä {0}. Enter tai Valmis lisää sen, Esc peruuttaa.
+	Strand: {0}.	Säie: {0}.
 	Strands	Säikeet
 	Strands: {0}, boxes: {1}	Säikeitä: {0}, laatikoita: {1}
 	Strength	Voimakkuus
@@ -1498,6 +1721,11 @@
 	Stripes	Raidat
 	Stripes around the tube	Raidat putken ympäri
 	Stroke	Vedos
+	Stroke: `{0}` is not a number	Vedos: `{0}` ei ole luku
+	Stroke: a point is x y z, not `{0}`	Vedos: piste on x y z, ei `{0}`
+	Stroke: give at least two points, one per line.	Vedos: anna vähintään kaksi pistettä, yksi riviä kohti.
+	Stroke: select cells first.	Vedos: valitse ensin solut.
+	Stroked {0} cells ({1} changed){2}.	Vedetty soluja: {0} ({1} muuttui){2}.
 	Style	Tyyli
 	Sun	Aurinko
 	Sun colour	Auringon väri
@@ -1514,23 +1742,26 @@
 	Sway and bob of palette slots with motion, in the edit view only	Liikkeellisten paletin paikkojen huojunta ja keinunta, vain muokkausnäkymässä
 	Sweep	Pyyhkäisy
 	Sweeps	Pyyhkäisyt
+	Swept {0} cells along {1} cells of path.	Pyyhkäisty soluja: {0}, polun {1} solun matkalta.
+	Switch to Render and wait for a sample.	Vaihda Renderöi-tilaan ja odota näytettä.
 	Symmetric	Symmetrinen
 	Symmetry	Symmetria
 	System Language	Järjestelmän kieli
 	TEXCOORD_0 steps for a face-by-face twinkle shader	TEXCOORD_0-askeleet tahko tahkolta tuikkivaa varjostinta varten
 	Take	Ota
 	Take the sun and ambient light of a lighting preset, such as old_pond.	Ota aurinko ja ympäristövalo valaistuksen esiasetuksesta, kuten old_pond.
+	Tap a voxel to pick its color.	Napauta vokselia poimiaksesi sen värin.
 	Tap a voxel, or tap here to cancel	Napauta vokselia tai napauta tästä peruuttaaksesi
 	Tap: off, Fast, High (Open Image Denoise's quality); Fast takes about half the time	Napauta: pois, Nopea, Korkea (Open Image Denoisen laatu); Nopea vie noin puolet ajasta
 	Taper	Kavennus
 	Target	Kohde
 	Template	Malli
+	Template `{0}` has {1} voxels; a saved one holds at most {2}.	Mallissa `{0}` on vokseleita {1}; tallennettu malli voi sisältää enintään {2}.
 	Temporal smooth	Ajallinen tasoitus
 	Terrain	Maasto
 	Texture	Tekstuuri
 	Texture: the base-colour texture times its factor times vertex colours, at the nearest point of the surface. Vertex: vertex colours only.	Tekstuuri: perusvärin tekstuuri kertaa sen kerroin kertaa verteksivärit pinnan lähimmässä kohdassa. Verteksi: vain verteksivärit.
 	That name is taken. Choose another name.	Nimi on varattu. Valitse toinen nimi.
-	The table did not open. Try again.	Pöytä ei avautunut. Yritä uudelleen.
 	The Froxel core did not start: {0}	Froxelin ydin ei käynnistynyt: {0}
 	The Mac App Store build is sandboxed: MCP tools reach only files you opened or saved here and the folders you grant. A granted folder stays granted after a relaunch.	Mac App Storen versio on hiekkalaatikossa: MCP-työkalut ulottuvat vain tiedostoihin, jotka avasit tai tallensit täällä, ja kansioihin, joihin annat oikeuden. Myönnetty kansio pysyy myönnettynä uudelleenkäynnistyksen jälkeen.
 	The PNG of this view. Several views can be crops of one sheet.	Tämän näkymän PNG. Useat näkymät voivat olla saman arkin rajauksia.
@@ -1560,14 +1791,25 @@
 	The largest the glb file may be; 0 is no limit	glb-tiedoston suurin koko; 0 on ei rajaa
 	The leaves' slot	Lehtien paikka
 	The length of a tooth along a step, in cells.	Hampaan pituus askelta pitkin soluina.
+	The linked instance `{0}` has no object in the file; its link was left out.	Linkitetyllä ilmentymällä `{0}` ei ole objektia tiedostossa; sen linkki jätettiin pois.
+	The linked instances could not be read ({0}); each object was kept independent.	Linkitettyjä ilmentymiä ei voitu lukea ({0}); jokainen objekti säilytettiin itsenäisenä.
 	The map's range spans the box along the view.	Kartan alue kattaa laatikon näkymän suunnassa.
 	The marker's name, such as ledge_top_4m; a marker of the same name is replaced. The glTF node takes it.	Merkin nimi, esim. ledge_top_4m; samanniminen merkki korvataan. glTF-solmu saa sen.
+	The modifier stack of `{0}` has no object in the file; it was left out.	Objektin `{0}` muokkainpinolla ei ole objektia tiedostossa; se jätettiin pois.
+	The modifier stacks could not be read ({0}); they were left out and the voxels kept.	Muokkainpinoja ei voitu lukea ({0}); ne jätettiin pois ja vokselit säilytettiin.
+	The modifiers failed.	Muokkaimet epäonnistuivat.
+	The modifiers would make {0} or more voxels, over the limit of {1}.	Muokkaimet tekisivät vähintään {0} vokselia, yli rajan {1}.
+	The modifiers would put voxels outside the editor's world.	Muokkaimet sijoittaisivat vokseleita editorin maailman ulkopuolelle.
 	The most the surface moves, in cells	Pinnan suurin siirtymä soluina
 	The most the surface moves, in cells.	Pinnan suurin siirtymä soluina.
 	The most triangles the glb may have; 0 is no limit	Eniten kolmioita glb:ssä; 0 on ei rajaa
 	The move was cancelled.	Siirto peruttiin.
 	The needles' slot	Neulasten paikka
+	The object changed while the modifiers ran; that stack change was dropped.	Objekti muuttui muokkainten ajon aikana; pinon muutos hylättiin.
+	The object hierarchy could not be read ({0}); every object was kept at the top.	Objektihierarkiaa ei voitu lukea ({0}); jokainen objekti jätettiin ylimmälle tasolle.
 	The outline's plane; it is extruded along the other axis	Ääriviivan taso; se pursotetaan toista akselia pitkin
+	The parent `{0}` of `{1}` is not in the file; the object was left at the top.	Objektin `{1}` vanhempaa `{0}` ei ole tiedostossa; objekti jätettiin ylimmälle tasolle.
+	The parent of `{0}` was left out: the object is not in the file.	Objektin `{0}` vanhempi jätettiin pois: objektia ei ole tiedostossa.
 	The picture to lay on the surface: an eye, a mouth, a marking. Background pixels leave the surface alone.	Pinnalle asetettava kuva: silmä, suu, merkintä. Taustapikselit jättävät pinnan rauhaan.
 	The plane's cell edge on this axis	Tason solureuna tällä akselilla
 	The plane's coordinate along the axis in cells; empty is the middle of the object's bounds.	Tason koordinaatti akselia pitkin soluina; tyhjä on objektin rajojen keskikohta.
@@ -1578,8 +1820,10 @@
 	The preview is still loading.	Esikatselu latautuu vielä.
 	The preview pose as it is in the editor	Esikatseluasento sellaisena kuin se on editorissa
 	The same seed gives the same voxels	Sama siemen antaa samat vokselit
+	The scene changed since the check. Check again.	Kohtaus on muuttunut tarkistuksen jälkeen. Tarkista uudelleen.
 	The scene changed since this check. Check again.	Kohtaus on muuttunut tämän tarkistuksen jälkeen. Tarkista uudelleen.
 	The seam slot, or Groove to cut the seams Seam depth cells deep.	Sauman paikka tai Ura leikata saumat Sauman syvyys -solun syvyisiksi.
+	The selection lies on a line in this plane; pick another plane or more cells.	Valinta on tämän tason suoralla; valitse toinen taso tai useampia soluja.
 	The selection's centre.	Valinnan keskipiste.
 	The shape generated inside the box	Laatikon sisään generoitu muoto
 	The shape inscribed in the selection's box. The active object keeps its cells inside it, as they are, and loses the rest.	Valinnan laatikkoon piirretty muoto. Aktiivinen objekti säilyttää sen sisällä olevat solunsa sellaisinaan ja menettää loput.
@@ -1596,7 +1840,9 @@
 	The slots colours quantise into, such as 3 4 7.	Paikat, joihin värit kvantisoidaan, esim. 3 4 7.
 	The sprite build stopped unexpectedly.	Spritejen rakennus pysähtyi odottamatta.
 	The sun disc's half angle in degrees; 0 is a hard shadow.	Aurinkokiekon puolikulma asteina; 0 on terävä varjo.
+	The table did not open. Try again.	Pöytä ei avautunut. Yritä uudelleen.
 	The table has changes that are not saved.	Pöydällä on tallentamattomia muutoksia.
+	The template of `{0}` is missing from the file; it was rebuilt from that object's voxels.	Objektin `{0}` malli puuttuu tiedostosta; se rakennettiin uudelleen objektin vokseleista.
 	The tolerance: no box holds an empty block this wide on each axis, so a hold, a hatch, or a hole at least this wide stays open. Larger means fewer boxes and more empty volume filled; 1 fills nothing.	Toleranssi: mikään laatikko ei sisällä näin leveää tyhjää lohkoa kullakin akselilla, joten vähintään näin leveä ruuma, luukku tai reikä pysyy auki. Suurempi tarkoittaa vähemmän laatikoita ja enemmän täytettyä tyhjää tilavuutta; 1 ei täytä mitään.
 	The top layer of the boards. Off: the top of the selection's box, or of the object.	Lautojen ylin kerros. Pois: valinnan laatikon tai objektin yläpinta.
 	The top of the ground	Maan pinta
@@ -1605,6 +1851,7 @@
 	The view changed. A new frame starts once it holds still.	Näkymä muuttui. Uusi kuva alkaa, kun se pysyy paikallaan.
 	The view's rectangle in the concept, in pixels: x y width height. Empty is the whole image.	Näkymän suorakulmio konseptissa pikseleinä: x y leveys korkeus. Tyhjä on koko kuva.
 	The view's rectangle in the image, in pixels: x y width height. Empty is the whole image.	Näkymän suorakulmio kuvassa pikseleinä: x y leveys korkeus. Tyhjä on koko kuva.
+	The voxels were edited after the modifiers ran. Bake the stack to keep them, or remove it to go back to its source.	Vokseleita muokattiin muokkainten ajon jälkeen. Paista pino säilyttääksesi ne tai poista se palataksesi lähteeseen.
 	The water cells	Vesisolut
 	The way the boards run.	Lautojen suunta.
 	The way the cells curl, across the axis.	Suunta, johon solut kiertyvät akselin poikki.
@@ -1621,7 +1868,9 @@
 	This froxel is built without the clip feature (cargo build --release --features clip-metal).	Tämä froxel on käännetty ilman clip-ominaisuutta (cargo build --release --features clip-metal).
 	This model has no parameters.	Tällä mallilla ei ole parametreja.
 	This model has no script.	Tällä mallilla ei ole skriptiä.
+	This object already has a modifier stack.	Tällä objektilla on jo muokkainpino.
 	This object carries a script. It runs when you regenerate.	Tällä objektilla on skripti. Se suoritetaan, kun luot uudelleen.
+	This object has no modifier stack.	Tällä objektilla ei ole muokkainpinoa.
 	Threshold	Kynnys
 	Through the solid	Kiinteän läpi
 	Tiers	Kerrokset
@@ -1652,6 +1901,7 @@
 	Trim	Trimmaa
 	Trim object	Trimmaa objekti
 	Trim selection	Trimmaa valinta
+	Trimmed {0} cells; the skin painted {1} and added {2}.	Trimmattu soluja: {0}; pinta maalasi {1} ja lisäsi {2}.
 	Trunk	Runko
 	Trunk thickness	Rungon paksuus
 	Tube	Putki
@@ -1666,7 +1916,7 @@
 	Turn the parents of this bone so its joint reaches the target	Käännä tämän luun vanhempia, jotta sen nivel yltää kohteeseen
 	Turns	Kierrokset
 	Turns along the axis	Kierrokset akselia pitkin
-	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Kääntää kuviota asteina: urille osuus ääriviivan pituudesta, kiiloille kulma. 0 asettaa harjanteen tai ripsen kohtaan 0.
+	Turns the pattern, in degrees: for flutes a share of the outline's length, for gores an angle. 0 puts a ridge or rib at 0.	Kääntää kuviota asteina: urille osuus ääriviivan pituudesta, kiiloille kulma. 0 asettaa harjanteen tai rivan kohtaan 0.
 	Twist	Kierre
 	Two hands: the stroke was cancelled.	Kaksi kättä: veto peruttiin.
 	Type #rrggbb or #rrggbbaa and press Return: MCP set_palette color on the active slot.	Kirjoita #rrggbb tai #rrggbbaa ja paina Return: MCP set_palette color aktiiviseen paikkaan.
@@ -1707,6 +1957,7 @@
 	Voxels: {0}	Vokseleita: {0}
 	Voxels: {0} · objects: {1}	Vokseleita: {0} · objekteja: {1}
 	Wait for the sheet to finish	Odota, että arkki valmistuu
+	Wait for the sheet to finish.	Odota, että arkki valmistuu.
 	Waiting for permission to follow your hands.	Odotetaan lupaa seurata käsiäsi.
 	Walk cycle	Kävelysykli
 	Wall	Seinä
@@ -1751,6 +2002,7 @@
 	Without pairs: the darker and lighter shade as factors of the slot's colour.	Ilman pareja: tummempi ja vaaleampi sävy paikan värin kertoimina.
 	World	Maailma
 	World cells	Maailman solut
+	World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.	Maailman sijainnit, merkit ja viennit on siirretty ({0}, {1}, {2}) tiedoston solmujen sijainneista tuonnin keskityksen tai sen säilyttäneen tallennuksen takia. Tiedoston omassa koordinaatistossa kirjoitettu glb tai manifesti ei osu kohdalleen; vähennä siirto kunkin objektin sijainnista palataksesi siihen.
 	Write every cell of a stroke again across a plane, so one stroke edits both sides (MCP mirror on set_voxels and the fills). The plane is the active object's centre unless At gives it.	Kirjoita vedoksen jokainen solu uudelleen tason yli, jotta yksi vedos muokkaa molempia puolia (MCP mirror set_voxels-toiminnossa ja täytöissä). Taso on aktiivisen objektin keskipiste, ellei Kohdassa anna sitä.
 	Write two triangle counts in the corner of Save preview and each contact sheet tile: the unmerged mesh the preview draws, and what File > Export writes with the Export panel's options (merge, colour atlas). The status line gives both too (MCP preview countsLabel and export)	Kirjoita kaksi kolmiomäärää Tallenna esikatselu -kuvan ja kunkin kontaktiarkin ruudun kulmaan: esikatselun piirtämä yhdistämätön verkko ja se, minkä Tiedosto > Vie kirjoittaa Vienti-paneelin asetuksilla (yhdistäminen, väriatlas). Tilarivi kertoo myös molemmat (MCP preview countsLabel ja export)
 	Written with Vertex colors only	Kirjoitetaan vain Verteksivärit-asetuksella
@@ -1762,8 +2014,13 @@
 	Yz	Yz
 	Z	Z
 	Z bands	Z-vyöhykkeet
+	Z bands: give whole numbers, such as 0 3 8 12	Z-vyöhykkeet: anna kokonaislukuja, kuten 0 3 8 12
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-tasot vaakaleikkauksille Kerroksen sijaan nousevassa järjestyksessä, esim. 0 3 8 12. Aseta yksi jokaiselle kannelle ja kävelytasolle.
 	Z up	Z ylös
+	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` ja `{1}` nimeävät toisensa vanhemmikseen; tämä linkki jätettiin pois.
+	`{0}` is not a palette index 1..255	`{0}` ei ole paletin indeksi 1..255
+	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` ei enää vastaa malliaan `{1}` (muokattu Froxelin ulkopuolella); se säilytettiin itsenäisenä objektina.
+	a pattern needs its palette slots, such as 2 3 4	kuvio tarvitsee paletin paikat, esim. 2 3 4
 	active slot	aktiivinen paikka
 	all slots	kaikki paikat
 	amount	määrä
@@ -1777,6 +2034,7 @@
 	box	laatikko
 	box {0}..{1} {2}..{3} {4}..{5}	laatikko {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	silta {0}
+	bytes {0} of {1}	tavut {0}/{1}
 	central	keski
 	centre	keskipiste
 	concept.png	concept.png
@@ -1797,7 +2055,7 @@
 	first yaw	ensimmäinen yaw
 	flat	tasainen
 	flutes	urat
-	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	urat: pylvään, maljakon tai tynnyrin kylkeä pitkin kulkevat urat ääriviivaa pitkin jaettuina. kiilat: kupolin segmentit koveroina esiin nousevien meridiaaniripsien välissä.
+	flutes: grooves along a column, vase, or barrel side, spaced along its outline. gores: a dome's segments dished between proud meridian ribs.	urat: pylvään, maljakon tai tynnyrin kylkeä pitkin kulkevat urat ääriviivaa pitkin jaettuina. kiilat: kupolin segmentit koveroina esiin nousevien meridiaaniripojen välissä.
 	fresh	ajan tasalla
 	from	mistä
 	from the cells	soluista
@@ -1807,9 +2065,12 @@
 	key	avain
 	keys	avaimet
 	leaf slots	lehtipaikat
+	left Render mode	Renderöi-tilasta poistuttiin
+	link	linkki
 	make shades	tee sävyt
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	modifier stack	muokkainpino
 	never built	ei koskaan rakennettu
 	no noise	ei kohinaa
 	no reference	ei viitettä
@@ -1818,6 +2079,7 @@
 	object_collider	object_collider
 	off	pois
 	origin	origo
+	over budget: {0}	yli budjetin: {0}
 	padding	marginaali
 	passes	kierrokset
 	pattern.png	pattern.png
@@ -1836,16 +2098,24 @@
 	seed	siemen
 	seed 	siemen 
 	size	koko
+	skin	pinta
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	paikka tummempi [vaaleampi] paikkaa kohti puolipistein erotettuina; paikat ilman paria säilyvät. Tyhjä tekee sävyt kunkin paikan omasta väristä vapaisiin paletin paikkoihin.
 	square	suora
+	strands	säikeet
 	taper	kavennus
 	texture	tekstuuri
+	texture {0} of {1}	tekstuuri {0}/{1}
+	the manifest	manifesti
+	the object	objekti
 	the output is missing	tuloste puuttuu
 	the output was changed by hand	tulostetta muutettiin käsin
+	the picture changed before it finished	kuva muuttui ennen valmistumistaan
 	the recipe changed	resepti muuttui
 	the source changed	lähde muuttui
 	the source is missing	lähde puuttuu
+	the view changed	näkymä muuttui
 	to	mihin
+	triangles {0} of {1}	kolmiot {0}/{1}
 	u v pairs separated by semicolons.	u v -parit puolipistein erotettuina.
 	use Layer	käytä Kerrosta
 	vertex	verteksi
@@ -1853,17 +2123,37 @@
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	koko suorakulmio
+	within budget	budjetin sisällä
 	x takes the values 0, 1/steps .. 1	x saa arvot 0, 1/steps .. 1
 	x y z near the surface, in the active object's local cells (or world cells with World): the decal centres on the nearest surface cell.	x y z pinnan lähellä aktiivisen objektin paikallisina soluina (tai maailman soluina Maailma-asetuksella): tarra keskitetään lähimpään pintasoluun.
 	x y z: the picture's up, laid onto the surface at the point. 0 0 1 keeps a face upright.	x y z: kuvan ylösuunta pisteessä pintaan asetettuna. 0 0 1 pitää tahkon pystyssä.
 	x0 y0 z0 x1 y1 z1, one box per line	x0 y0 z0 x1 y1 z1, yksi laatikko riviä kohti
 	yz	yz
+	{0} 1 other copy waits for the next launch.	{0} 1 muu kopio odottaa seuraavaa käynnistystä.
+	{0} Apply to change the model, or Cancel.	{0} Käytä muuttaaksesi mallia, tai Peruuta.
+	{0} Done; Undo reverts it. Check again to update the findings.	{0} Valmis; Kumoa peruu sen. Tarkista uudelleen päivittääksesi löydökset.
+	{0} IoU {1} → {2}	{0} IoU {1} → {2}
+	{0} Picked the {1} voxels walling them in; a hole through a face opens a pocket.	{0} Valittu niitä ympäröivät vokselit ({1}); pinnan läpi menevä reikä avaa taskun.
+	{0} Picked {1} voxels outside the largest part of {2}. {3}	{0} Valittu vokseleita {1} suurimman osan ulkopuolelta kohteessa {2}. {3}
+	{0} added, {1} replaced, {2} kept	lisätty {0}, korvattu {1}, säilytetty {2}
+	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Lohkeamia: {0}, kuoppia: {1}; paljastuneita tahkoja: {2}, uudelleen väritettyjä soluja: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0}: tarkistus epäonnistui: {1}
+	{0} does not edit voxels in this preview yet.	{0} ei vielä muokkaa vokseleita tässä esikatselussa.
 	{0} enclosed pockets of {1} empty cells.	{0} suljettua onkaloa, {1} tyhjää solua.
 	{0} is empty.	{0} on tyhjä.
 	{0} is hidden and was not checked.	{0} on piilotettu eikä sitä tarkistettu.
+	{0} more warnings.	Muita varoituksia: {0}.
+	{0} objects are named `{1}`, and the file does not say which one owns its {2}; it was left out and the voxels kept. Rename one and set it again.	Objekteja nimeltä `{1}`: {0}; tiedosto ei kerro, mille niistä tämä tieto kuuluu: {2}. Tieto jätettiin pois ja vokselit säilytettiin. Nimeä yksi objekteista uudelleen ja aseta tieto uudestaan.
+	{0} objects selected.	Objekteja valittu: {0}.
+	{0} parts ({1}).	Osia {0} ({1}).
+	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Upotuksia: {0}; leikattuja soluja: {1}, sävytettyjä: {2}, lisättyjä ripasoluja: {3}; uusia sävyjä: {4}
+	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0}-lohkon versio {1} on uudempi kuin tämä Froxel osaa lukea ({2}); se jätettiin pois ja katoaa tallennettaessa. Päivitä Froxel, jotta se säilyy.
+	{0} voxels selected.	Vokseleita valittu: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · kuvia: {2} · {3} px/vokseli · nivelpiste {4}, {5}
+	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} soluja lisätty {1}, poistettu {2}; yhden solun portaat {3} → {4}, pisin suora jakso {5} → {6}.
+	{0} {1} other copies wait for the next launch.	{0} {1} muuta kopiota odottaa seuraavaa käynnistystä.
+	{0} {1} → {2}	{0} {1} → {2}
 	{0} · frame {1} · {2} s · yaw {3}°	{0} · kuva {1} · {2} s · yaw {3}°
 	{0} · triangles: {1}	{0} · kolmioita: {1}
 	{0} · {1} d ago	{0} · {1} pv sitten
@@ -1874,9 +2164,17 @@
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (soluja: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, kohteessa {1}{2}. Paikalliset verkon yksiköt: solu (x, y, z) kattaa x..x+1.
 	{0}:	{0}:
+	{0}: `{1}` is not a number	{0}: `{1}` ei ole luku
+	{0}: `{1}` is not a slot 1..255	{0}: `{1}` ei ole paikka 1..255
+	{0}: `{1}` is not a whole number	{0}: `{1}` ei ole kokonaisluku
+	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` tarvitsee {2}–{3} lukua
+	{0}: a cell is x y z, not `{1}`	{0}: solu on x y z, ei `{1}`
+	{0}: choose an image or a depth map.	{0}: valitse kuva tai syvyyskartta.
 	{0}: fills {1} cells.	{0}: täyttää {1} solua.
+	{0}: give {1} whole numbers	{0}: anna {1} kokonaislukua
 	{0}: removes {1} voxels, fills {2}.	{0}: poistaa {1} vokselia, täyttää {2}.
 	{0}: removes {1} voxels.	{0}: poistaa {1} vokselia.
+	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} erillistä osaa ({2} erillistä yksityiskohtaa, {3} irtoryhmää), vokseleita suurimman ulkopuolella: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} vokselilta puuttuu peilipari akselin {2} yli, {3} peiliparia on eriväristä.
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-veto siirtää sitä. Liittäminen osuu osoittimen alla olevaan tahkoon.

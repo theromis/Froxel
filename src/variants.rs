@@ -425,8 +425,8 @@ fn check_name(name: &str) -> Result<String, String> {
 /// "2 added, 1 replaced, 9 kept" from an export reply.
 pub fn summary(reply: &Value) -> String {
     let count = |key: &str| reply[key].as_array().map_or(0, Vec::len);
-    format!(
-        "{} added, {} replaced, {} kept",
+    tr_fmt!(
+        "{0} added, {1} replaced, {2} kept",
         count("added"),
         count("replaced"),
         count("kept")

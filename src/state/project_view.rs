@@ -25,8 +25,8 @@ impl Session {
         match Project::open(path) {
             Ok(project) => {
                 let status = project.status();
-                self.status = format!(
-                    "Project {}: {} outputs, {} stale.",
+                self.status = tr_fmt!(
+                    "Project {0}: {1} outputs, {2} stale.",
                     project.file.display(),
                     project.outputs.len(),
                     status["stale"]
@@ -57,9 +57,10 @@ impl Session {
             Ok(report) => {
                 let built = report["built"].as_array().map_or(0, Vec::len);
                 match report["failed"].as_array().and_then(|f| f.first()) {
-                    None => format!("Built {built} outputs."),
-                    Some(first) => format!(
-                        "Built {built} outputs; {} failed: {}: {}",
+                    None => tr_fmt!("Built {0} outputs.", built),
+                    Some(first) => tr_fmt!(
+                        "Built {0} outputs; {1} failed: {2}: {3}",
+                        built,
                         report["failed"].as_array().map_or(0, Vec::len),
                         first["name"].as_str().unwrap_or_default(),
                         first["error"].as_str().unwrap_or_default()

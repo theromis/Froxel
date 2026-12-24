@@ -80,7 +80,7 @@ impl Default for ImportPanel {
 impl ImportPanel {
     pub(crate) fn args(&self) -> Result<Value, String> {
         if self.path.trim().is_empty() {
-            return Err("Choose a .glb, .gltf, or .obj to import.".into());
+            return Err(tr_mark!("Choose a .glb, .gltf, or .obj to import.").into());
         }
         let anchor = ["min", "center", "bottom"][self.anchor.min(2)];
         let mode = ["replace", "empty", "paint"][self.mode.min(2)];
@@ -103,7 +103,7 @@ impl ImportPanel {
             2 => args["scale"] = json!(self.scale),
             _ => args["size"] = json!(self.size),
         }
-        let slots = super::parse_slots(&self.slots).map_err(|err| format!("Slots: {err}"))?;
+        let slots = super::parse_slots(&self.slots).map_err(|err| tr_fmt!("Slots: {0}", err))?;
         if !slots.is_empty() {
             args["slots"] = json!(slots);
         }
@@ -114,7 +114,7 @@ impl ImportPanel {
 impl Session {
     /// File > Import Mesh…: pick a mesh and import it with the panel's options.
     pub fn import_mesh_dialog(&mut self) {
-        let Some(path) = dialog::pick_open("Mesh", &["glb", "gltf", "obj"]) else {
+        let Some(path) = dialog::pick_open(tr_mark!("Mesh"), &["glb", "gltf", "obj"]) else {
             return;
         };
         self.import.path = path.display().to_string();
@@ -161,32 +161,26 @@ impl Session {
         self.status = match crate::remote::apply(self, "mesh.import", &args) {
             Ok(reply) => {
                 let size = &reply["bounds"]["size"];
-                let mut status = format!(
-                    "Imported {} cells ({} inside, {} x {} x {}) into {}, {} slots, {} new.",
-                    reply["written"],
-                    reply["interior"],
-                    size[0],
-                    size[1],
-                    size[2],
-                    reply["name"].as_str().unwrap_or("the object"),
-                    reply["slots"].as_array().map_or(0, Vec::len),
-                    reply["newSlots"].as_array().map_or(0, Vec::len),
-                );
+                let mut status = tr_fmt!("Imported {0} cells ({1} inside, {2} x {3} x {4}) into {5}, {6} slots, {7} new.", reply["written"], reply["interior"], size[0], size[1], size[2], reply["name"].as_str().map_or_else(|| tr_fmt!("the object"), str::to_owned), reply["slots"].as_array().map_or(0, Vec::len), reply["newSlots"].as_array().map_or(0, Vec::len));
                 if let Some(c) = reply.get("coverage") {
-                    status.push_str(&format!(
-                        " Coverage kept {} of {} touched cells, {} for thin parts.",
-                        c["kept"], c["touched"], c["thin"]
+                    status.push_str(&tr_fmt!(
+                        " Coverage kept {0} of {1} touched cells, {2} for thin parts.",
+                        c["kept"],
+                        c["touched"],
+                        c["thin"]
                     ));
                 }
                 if let Some(thin) = reply.get("thin") {
-                    status.push_str(&format!(
-                        " {} cells in {} parts are thinner than {} cells.",
-                        thin["cells"], thin["count"], thin["minFeature"]
+                    status.push_str(&tr_fmt!(
+                        " {0} cells in {1} parts are thinner than {2} cells.",
+                        thin["cells"],
+                        thin["count"],
+                        thin["minFeature"]
                     ));
                 }
                 let open = reply["openEdges"].as_u64().unwrap_or(0);
                 if open > 0 {
-                    status.push_str(&format!(" The mesh has {open} open edges."));
+                    status.push_str(&tr_fmt!(" The mesh has {0} open edges.", open));
                 }
                 if let Some(orientation) = reply.get("orientation") {
                     status.push(' ');

@@ -221,9 +221,12 @@ impl Session {
             self.strand_tool.placing.push(at);
             let n = self.strand_tool.placing.len();
             self.status = if n < 2 {
-                "Strand: click the next point.".into()
+                tr_mark!("Strand: click the next point.").into()
             } else {
-                format!("Strand: {n} points. Enter or Finish adds it, Esc cancels.")
+                tr_fmt!(
+                    "Strand: {0} points. Enter or Finish adds it, Esc cancels.",
+                    n
+                )
             };
             self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
         }
@@ -286,7 +289,7 @@ impl Session {
                 self.objects[object].strands = strands;
                 self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
             }
-            Err(err) => self.status = format!("Strand: {err}."),
+            Err(err) => self.status = tr_fmt!("Strand: {0}.", err),
         }
     }
 
@@ -310,11 +313,7 @@ impl Session {
                     .collect::<Vec<_>>()
                     .join(" ");
             }
-            self.status = format!(
-                "Strand {} of {}: drag a point or the strand, Shift-click inserts a point, Delete removes.",
-                index.unwrap_or(0) + 1,
-                self.active().strands.len()
-            );
+            self.status = tr_fmt!("Strand {0} of {1}: drag a point or the strand, Shift-click inserts a point, Delete removes.", index.unwrap_or(0) + 1, self.active().strands.len());
         }
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
     }
@@ -338,9 +337,9 @@ impl Session {
         match crate::remote::apply(self, "strand.edit", &args) {
             Ok(_) => {
                 self.strand_tool.point = Some(best.1);
-                self.status = "Strand: point inserted.".into();
+                self.status = tr_mark!("Strand: point inserted.").into();
             }
-            Err(err) => self.status = format!("Strand: {err}."),
+            Err(err) => self.status = tr_fmt!("Strand: {0}.", err),
         }
     }
 
@@ -368,11 +367,11 @@ impl Session {
                 s.parse::<u8>()
                     .ok()
                     .filter(|slot| *slot > 0)
-                    .ok_or_else(|| format!("`{s}` is not a palette index 1..255"))
+                    .ok_or_else(|| tr_fmt!("`{0}` is not a palette index 1..255", s))
             })
             .collect::<Result<_, _>>()?;
         if slots.is_empty() {
-            return Err("a pattern needs its palette slots, such as 2 3 4".into());
+            return Err(tr_fmt!("a pattern needs its palette slots, such as 2 3 4"));
         }
         Ok(slots)
     }
@@ -389,7 +388,7 @@ impl Session {
     /// Enter or Finish: add the strand being placed, as one undo step.
     pub fn finish_strand(&mut self) {
         if self.strand_tool.placing.len() < 2 {
-            self.status = "Strand: place at least two points.".into();
+            self.status = tr_mark!("Strand: place at least two points.").into();
             return;
         }
         let result = self
@@ -401,7 +400,7 @@ impl Session {
                 let index = reply["strand"]["index"].as_u64().map(|i| i as usize);
                 self.select_strand(index);
             }
-            Err(err) => self.status = format!("Strand: {err}."),
+            Err(err) => self.status = tr_fmt!("Strand: {0}.", err),
         }
         self.mesh_epoch = self.mesh_epoch.wrapping_add(1);
     }
@@ -410,7 +409,7 @@ impl Session {
     pub fn cancel_strand(&mut self) {
         if !self.strand_tool.placing.is_empty() {
             self.strand_tool.placing.clear();
-            self.status = "Strand cancelled.".into();
+            self.status = tr_mark!("Strand cancelled.").into();
         } else {
             self.select_strand(None);
         }
@@ -436,11 +435,12 @@ impl Session {
         let result = match self.strand_tool.point {
             Some(n) if points > 2 => {
                 let args = json!({"object": object, "index": index, "remove": n});
-                crate::remote::apply(self, "strand.edit", &args).map(|_| "Point removed.")
+                crate::remote::apply(self, "strand.edit", &args).map(|_| tr_mark!("Point removed."))
             }
             _ => {
                 let args = json!({"object": object, "index": index});
-                crate::remote::apply(self, "strand.remove", &args).map(|_| "Strand removed.")
+                crate::remote::apply(self, "strand.remove", &args)
+                    .map(|_| tr_mark!("Strand removed."))
             }
         };
         match result {
@@ -452,7 +452,7 @@ impl Session {
                     self.strand_tool.point = None;
                 }
             }
-            Err(err) => self.status = format!("Strand: {err}."),
+            Err(err) => self.status = tr_fmt!("Strand: {0}.", err),
         }
     }
 
@@ -524,7 +524,7 @@ impl Session {
         let args =
             json!({"object": self.selected, "index": index, "palette": self.active_slot.max(1)});
         if let Err(err) = crate::remote::apply(self, "strand.edit", &args) {
-            self.status = format!("Strand: {err}.");
+            self.status = tr_fmt!("Strand: {0}.", err);
         }
     }
 

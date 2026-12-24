@@ -16,7 +16,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 /// Every string a catalog must translate, by [`key`]: the literals of
-/// `tr!`, `trf!`, `trc!`, and `tr_mark!` in the sources, and the panel
+/// `tr!`, `trf!`, `tr_fmt!`, `trc!`, and `tr_mark!` in the sources, and the panel
 /// labels and hints of the registry.
 fn required() -> BTreeSet<String> {
     let mut found = BTreeSet::new();
@@ -49,12 +49,12 @@ fn rust_files(dir: &Path) -> Vec<PathBuf> {
     files
 }
 
-/// The catalog key of each `tr!(`, `trf!(`, `tr_mark!(`, and `trc!(` call
+/// The catalog key of each `tr!(`, `trf!(`, `tr_fmt!(`, `tr_mark!(`, and `trc!(` call
 /// in `text`: the literal right after it, or for `trc!` its context and
 /// text.
 fn literals(text: &str) -> Vec<String> {
     let mut found = Vec::new();
-    for marker in ["tr!(", "trf!(", "tr_mark!(", "trc!("] {
+    for marker in ["tr!(", "trf!(", "tr_fmt!(", "tr_mark!(", "trc!("] {
         let mut rest = text;
         while let Some(at) = rest.find(marker) {
             // Skip a longer name ending in the marker, such as `xtr!(`.
@@ -172,6 +172,196 @@ fn literals_read_escapes_and_continuations() {
 fn fill_puts_arguments_where_the_template_says() {
     assert_eq!(fill("{1} of {0}", &[&3, &"cells"]), "cells of 3");
     assert_eq!(fill("{x} {0} {", &[&1]), "{x} 1 {");
+}
+
+/// `text`, a status in English, as the window shows it in `code`.
+fn shown_in(code: &str, text: &str) -> String {
+    set_for_this_thread(code);
+    let shown = tr_status(text);
+    set_for_this_thread("en");
+    shown
+}
+
+/// `template`'s translation in `code`, filled with `args`.
+fn filled_in(code: &str, template: &str, args: &[&dyn Arg]) -> String {
+    fill(&tr_in_language(code, template), args)
+}
+
+/// Every language but English.
+fn codes() -> impl Iterator<Item = &'static str> {
+    LANGUAGES[1..].iter().map(|language| language.code)
+}
+
+#[test]
+fn status_messages_are_translated_where_drawn() {
+    for code in codes() {
+        // A plain message and one with a value, which stay English for MCP
+        // and `ui_inspect`.
+        let plain = "Nothing to smooth.";
+        assert_eq!(shown_in(code, plain), tr_in_language(code, plain));
+        let saved = tr_fmt!("Saved render to {0}.", "frog.png");
+        assert_eq!(saved, "Saved render to frog.png.");
+        assert_eq!(tr_status(&saved), saved);
+        assert_eq!(
+            shown_in(code, &saved),
+            filled_in(code, "Saved render to {0}.", &[&"frog.png"])
+        );
+        // A message in a message.
+        let mirrored = tr_fmt!(", {0} more on the mirrored side", 2);
+        let text = tr_fmt!("Recoloured {0} of {1} matching cells{2}.", 3, 40, mirrored);
+        let shown = filled_in(code, ", {0} more on the mirrored side", &[&2]);
+        assert_eq!(
+            shown_in(code, &text),
+            filled_in(
+                code,
+                "Recoloured {0} of {1} matching cells{2}.",
+                &[&3, &40, &shown]
+            )
+        );
+    }
+}
+
+#[test]
+fn joined_messages_are_translated_one_by_one() {
+    let script = " This file carries a script.";
+    let shift = "World positions, markers, and exports are shifted by ({0}, {1}, {2}) from the node positions in the file, by an import's centring or a save that kept it. A glb or manifest written in the file's own frame will not line up; subtract the shift from each object's position to return to it.";
+    let waits = "{0} {1} other copies wait for the next launch.";
+    let loaded = "Loaded {0} voxels in {1} objects from {2}.";
+    for code in codes() {
+        let text = format!(
+            "{} A warning no catalog knows: see the file.{script} {}",
+            message(loaded, &[&5, &2, &"a. b, c.vox"]),
+            message(shift, &[&1, &-2, &3])
+        );
+        let text = message(waits, &[&text, &3]);
+        let shown = format!(
+            "{} A warning no catalog knows: see the file. {} {}",
+            filled_in(code, loaded, &[&5, &2, &"a. b, c.vox"]),
+            tr_in_language(code, script).trim(),
+            filled_in(code, shift, &[&1, &-2, &3])
+        );
+        assert_eq!(
+            shown_in(code, &text),
+            filled_in(code, waits, &[&shown, &3]),
+            "{code}"
+        );
+        // Joined by a comma, and by a space before a parenthesis.
+        let budget = [
+            message("triangles {0} of {1}", &[&9, &4]),
+            message("bytes {0} of {1}", &[&70, &60]),
+        ];
+        assert_eq!(
+            shown_in(code, &message("over budget: {0}", &[&budget.join(", ")])),
+            filled_in(
+                code,
+                "over budget: {0}",
+                &[&format!(
+                    "{}, {}",
+                    filled_in(code, "triangles {0} of {1}", &[&9, &4]),
+                    filled_in(code, "bytes {0} of {1}", &[&70, &60])
+                )]
+            )
+        );
+        assert_eq!(
+            shown_in(
+                code,
+                &[
+                    message("Placed {0} joint pivots", &[&6]),
+                    message(" (skipped {0})", &[&"Arm, Leg"])
+                ]
+                .concat()
+            ),
+            format!(
+                "{} {}",
+                filled_in(code, "Placed {0} joint pivots", &[&6]),
+                filled_in(code, " (skipped {0})", &[&"Arm, Leg"]).trim()
+            )
+        );
+    }
+}
+
+/// A value is never translated, whatever it reads like; a label is, when it
+/// is a [`Name`].
+#[test]
+fn only_messages_and_names_are_translated_in_a_message() {
+    let read = "Could not read {0}: {1}";
+    let number = "{0}: `{1}` is not a number";
+    for code in codes() {
+        for value in [
+            "Body",
+            "Rounded box",
+            "Rounded box, Top",
+            "/Volumes/My models. Old, new and best/frog v1.2 (3).vox",
+            "Nothing to smooth.vox",
+            "edge filter",
+            "Arm; the object",
+        ] {
+            assert_eq!(
+                shown_in(code, &message(read, &[&value, &value])),
+                filled_in(code, read, &[&value, &value]),
+                "{code}"
+            );
+        }
+        assert_eq!(
+            shown_in(code, &message(number, &[&Name("Seed"), &"Seed"])),
+            filled_in(code, number, &[&tr_in_language(code, "Seed"), &"Seed"])
+        );
+        // Text that `tr_fmt!` did not build is not guessed at.
+        for text in [
+            "frog.vox: unexpected end of file",
+            "Loaded 500 voxels from bridge 2.vox by hand.",
+            "Rounded box has no cells",
+            "point 3 needs a finite twist. Seed is a number",
+        ] {
+            assert_eq!(shown_in(code, text), text, "{code}");
+        }
+    }
+}
+
+#[test]
+fn the_oldest_messages_are_forgotten() {
+    let mut built = Built::default();
+    for n in 0..MAX_BUILT + 2 {
+        let args = vec![(n.to_string(), false)];
+        let template = "{0} voxels selected.";
+        built.add(&format!("{n} voxels selected."), Parts { template, args });
+        // The same message again takes no room.
+        let args = vec![("7".to_owned(), false)];
+        built.add("7 voxels selected.", Parts { template, args });
+    }
+    assert_eq!(built.messages.len(), MAX_BUILT);
+    assert_eq!(built.order.len(), MAX_BUILT);
+    assert!(!built.messages.contains_key("0 voxels selected."));
+    let last = format!("{} voxels selected.", MAX_BUILT + 1);
+    assert_eq!(
+        built.messages[&*last].args[0].0,
+        (MAX_BUILT + 1).to_string()
+    );
+}
+
+/// The message inside another one is built right before it, and may be one
+/// that was built long ago already.
+#[test]
+fn a_message_built_again_is_not_forgotten_for_the_next_one() {
+    let mut built = Built::default();
+    let mut add = |text: &str| {
+        let args = Vec::new();
+        built.add(text, Parts { template: "", args });
+        built.messages.contains_key("inner")
+    };
+    add("inner");
+    for n in 1..MAX_BUILT {
+        add(&format!("{n} voxels selected."));
+    }
+    add("inner");
+    assert!(add("outer: inner"));
+    assert_eq!(built.order.len(), MAX_BUILT);
+}
+
+/// `text`'s translation in `code`, for a test to compare against.
+fn tr_in_language(code: &str, text: &str) -> String {
+    let index = LANGUAGES.iter().position(|l| l.code == code).unwrap();
+    catalog(index).get(text).copied().unwrap_or(text).to_owned()
 }
 
 #[test]

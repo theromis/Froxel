@@ -273,9 +273,16 @@ pub fn summary(report: &Value) -> Option<String> {
     let parts: Vec<String> = over
         .iter()
         .filter_map(Value::as_str)
-        .map(|key| format!("{key} {} of {}", report[key]["used"], report[key]["limit"]))
+        .map(|key| {
+            let (used, limit) = (&report[key]["used"], &report[key]["limit"]);
+            match key {
+                "triangles" => tr_fmt!("triangles {0} of {1}", used, limit),
+                "bytes" => tr_fmt!("bytes {0} of {1}", used, limit),
+                _ => tr_fmt!("texture {0} of {1}", used, limit),
+            }
+        })
         .collect();
-    Some(format!("over budget: {}", parts.join(", ")))
+    Some(tr_fmt!("over budget: {0}", parts.join(", ")))
 }
 
 /// The largest side of the glb's embedded PNG textures, 0 without any.

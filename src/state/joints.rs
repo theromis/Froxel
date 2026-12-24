@@ -438,10 +438,10 @@ impl Session {
         };
         self.status = match self.place_joints(None, options) {
             Ok((placed, skipped)) => {
-                let mut text = format!("Placed {} joint pivots", placed.len());
+                let mut text = tr_fmt!("Placed {0} joint pivots", placed.len());
                 if !skipped.is_empty() {
                     let names: Vec<&str> = skipped.iter().map(|(n, _)| n.as_str()).collect();
-                    text.push_str(&format!(" (skipped {})", names.join(", ")));
+                    text.push_str(&tr_fmt!(" (skipped {0})", names.join(", ")));
                 }
                 text
             }

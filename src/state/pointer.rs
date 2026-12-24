@@ -214,11 +214,12 @@ impl Session {
 
     pub(super) fn blocked_reason(&self) -> String {
         if self.render_mode == RenderMode::Render {
-            "Render mode shows the path-traced frame. Switch to Edit to change voxels.".into()
+            tr_mark!("Render mode shows the path-traced frame. Switch to Edit to change voxels.")
+                .into()
         } else {
-            format!(
-                "{} does not edit voxels in this preview yet.",
-                self.tool.name()
+            tr_fmt!(
+                "{0} does not edit voxels in this preview yet.",
+                crate::i18n::Name(self.tool.name())
             )
         }
     }
@@ -410,7 +411,7 @@ impl Session {
             {
                 Ok(filled) => filled,
                 Err(error) => {
-                    self.status = format!("Generator: {error}.");
+                    self.status = tr_fmt!("Generator: {0}.", error);
                     Vec::new()
                 }
             }

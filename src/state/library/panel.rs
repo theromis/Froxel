@@ -527,7 +527,7 @@ impl Library {
                     if crate::icons::button(ui, crate::icons::glyph::CLOSE, tr!("Dismiss")).clicked() {
                         self.message.clear();
                     }
-                    ui.label(&self.message);
+                    ui.label(crate::i18n::tr_status(&self.message));
                 });
             }
             if self.variation.is_some() {

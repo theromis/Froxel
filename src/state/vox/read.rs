@@ -180,9 +180,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             match super::modifiers::decode(body) {
                 Ok(stored) => stacks = Some(stored),
                 Err(error) => {
-                    warnings.push(format!(
-                        "The modifier stacks could not be read ({error}); they were left out and the voxels kept."
-                    ));
+                    warnings.push(tr_fmt!("The modifier stacks could not be read ({0}); they were left out and the voxels kept.", error));
                     stacks = Some(Vec::new());
                 }
             }
@@ -192,9 +190,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             }
             match super::hierarchy::decode(body) {
                 Ok(stored) => parents = Some(stored),
-                Err(error) => warnings.push(format!(
-                    "The object hierarchy could not be read ({error}); every object was kept at the top."
-                )),
+                Err(error) => warnings.push(tr_fmt!("The object hierarchy could not be read ({0}); every object was kept at the top.", error)),
             }
         } else if &id == b"MVLK" {
             if links.is_some() {
@@ -204,9 +200,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
             // independent object: the voxels are each placement's.
             match super::links::decode(body) {
                 Ok(stored) => links = Some(stored),
-                Err(error) => warnings.push(format!(
-                    "The linked instances could not be read ({error}); each object was kept independent."
-                )),
+                Err(error) => warnings.push(tr_fmt!("The linked instances could not be read ({0}); each object was kept independent.", error)),
             }
         } else if &id == b"MVSK" {
             if skins.is_some() {
@@ -273,7 +267,7 @@ pub(crate) fn load_vox(bytes: &[u8]) -> Result<Loaded, String> {
                 super::Owner::At(index) => Some(index),
                 super::Owner::Missing => None,
                 super::Owner::Ambiguous(count) => {
-                    warnings.push(super::ambiguous_warning("script", &name, count));
+                    warnings.push(super::ambiguous_warning(tr_mark!("script"), &name, count));
                     continue;
                 }
             };
@@ -404,9 +398,11 @@ fn newer_chunk(id: &[u8; 4], body: &[u8]) -> Option<String> {
     let (_, newest) = CHUNK_VERSIONS.iter().find(|(known, _)| *known == id)?;
     let version = u32::from_le_bytes(body.get(..4)?.try_into().ok()?);
     (version > *newest).then(|| {
-        format!(
-            "{} version {version} is newer than this Froxel reads ({newest}); it was left out, and saving will drop it. Update Froxel to keep it.",
-            String::from_utf8_lossy(id)
+        tr_fmt!(
+            "{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.",
+            String::from_utf8_lossy(id),
+            version,
+            newest
         )
     })
 }
