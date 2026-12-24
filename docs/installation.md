@@ -21,6 +21,7 @@ they land, use a repository below or the files from the release.
 - [FreeBSD](#freebsd)
 - [Android](#android)
 - [iOS](#ios)
+- [Browser](#browser)
 - [Godot and Blender add-ons](#godot-and-blender-add-ons)
 - [From source](#from-source)
 
@@ -223,6 +224,20 @@ iOS 16 or newer. The App Store release is in review.
 
 `froxel-<version>-ios-simulator.zip` is the simulator build for developers:
 unzip it and drag `Froxel.app` onto a booted simulator.
+
+## Browser
+
+The browser version has no public address yet. Build it with Python 3.12 or
+newer (the `python3` that comes with macOS is older) and open it on your own
+machine, or put the folder on a site of yours ([web.md](web.md)):
+
+```sh
+rustup target add wasm32-unknown-unknown
+python3 tools/build_web.py --serve 8080     # http://localhost:8080
+```
+
+It keeps your files in the browser's storage; **File > Download** makes them
+files. It has no MCP server, bridges, or command line.
 
 ## Godot and Blender add-ons
 

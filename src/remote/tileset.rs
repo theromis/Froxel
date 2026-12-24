@@ -231,16 +231,19 @@ pub(super) fn export_tileset(session: &Session, given: &Value) -> Result<Value, 
         if let Some(args) = &collision {
             let mut args = args.clone();
             args["object"] = json!(index);
+            if let Some(args) = args.as_object() {
+                crate::ops::check_tool_ranges("collision_from_voxels", args)?;
+            }
             super::collision::collision_from_voxels(&mut tiles, &args)?;
         }
         entries.push((index, size, at));
     }
 
     // Export, then move each tile's node to its origin and its boxes under it.
-    let staged = format!("{path}.tiles-{}.glb", std::process::id());
+    let staged = format!("{path}.tiles-{}.glb", crate::fs::run_id());
     let written = write_mesh(&tiles, &staged, &options, 1, 0.0);
-    let bytes = std::fs::read(&staged);
-    let _ = std::fs::remove_file(&staged);
+    let bytes = crate::fs::read(&staged);
+    let _ = crate::fs::remove_file(&staged);
     let written = written?;
     let bytes = bytes.map_err(|err| format!("Could not read {staged}: {err}"))?;
     let mut root = crate::export::gltf_json(&bytes)?;

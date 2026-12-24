@@ -65,8 +65,10 @@ pub fn surface_stroke(cells: &HashMap<Cell, u8>, spec: &StrokeSpec) -> Result<St
     if !(2..=MAX_STROKE_POINTS).contains(&spec.points.len()) {
         return Err(format!("points must hold 2..={MAX_STROKE_POINTS} points"));
     }
-    if spec.points.iter().flatten().any(|v| !v.is_finite()) {
-        return Err("points must be finite".into());
+    // The walk from one to the next takes memory for its whole length.
+    let mut numbers = spec.points.iter().flatten();
+    if numbers.any(|v| !(-4096.0..=4096.0).contains(v)) {
+        return Err("points must be finite, within -4096..=4096".into());
     }
     if !(0.5..=MAX_STROKE_WIDTH).contains(&spec.width) {
         return Err(format!("width must be 0.5..={MAX_STROKE_WIDTH}"));

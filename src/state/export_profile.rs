@@ -6,6 +6,7 @@ use serde_json::Value;
 
 use super::{dialog, Session};
 use crate::export::profile::{Budget, Profile};
+use crate::paths::shown;
 
 impl Session {
     /// Set the Export section from `profile`: its options over the defaults,
@@ -72,24 +73,24 @@ impl Session {
         self.status = match super::storage::replace(&path, format!("{text}\n").as_bytes()) {
             Ok(()) => {
                 self.export_profile = Some(stem);
-                tr_fmt!("Saved export profile {0}.", path.display())
+                tr_fmt!("Saved export profile {0}.", shown(&path))
             }
-            Err(e) => tr_fmt!("Could not write {0}: {1}", path.display(), e),
+            Err(e) => tr_fmt!("Could not write {0}: {1}", shown(&path), e),
         };
     }
 
     pub fn load_export_profile_dialog(&mut self) {
-        let Some(path) = dialog::pick_open(tr_mark!("Froxel export profile"), &["json"]) else {
-            return;
-        };
-        let loaded = path
-            .to_str()
-            .ok_or_else(|| "the path is not UTF-8".to_string())
-            .and_then(Profile::named)
-            .and_then(|profile| self.apply_export_profile(&profile));
-        if let Err(e) = loaded {
-            self.status = e;
-        }
+        let filter = tr_mark!("Froxel export profile");
+        dialog::pick_open(self, filter, &["json"], |session, path| {
+            let loaded = path
+                .to_str()
+                .ok_or_else(|| "the path is not UTF-8".to_string())
+                .and_then(Profile::named)
+                .and_then(|profile| session.apply_export_profile(&profile));
+            if let Err(e) = loaded {
+                session.status = e;
+            }
+        });
     }
 
     /// Turn the budget on with the mobile profile's limits, or off.
@@ -152,7 +153,7 @@ impl Session {
             "Exported {0} tiles, {1} triangles, to {2}.",
             tiles,
             reply["triangles"],
-            path.display()
+            shown(path)
         );
         if atlas {
             message.push_str(tr_mark!(

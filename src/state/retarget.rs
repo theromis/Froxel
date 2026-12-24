@@ -13,6 +13,7 @@ use std::path::Path;
 use glam::{Quat, Vec3};
 
 use super::Session;
+use crate::paths::shown;
 use crate::rig::{BoneTrack, Clip, ClipKey, Skeleton};
 
 /// What a retarget did.
@@ -172,8 +173,8 @@ pub fn retarget(
 /// A rig and its clips read from a `.vox`.
 pub fn read_motions(path: &Path) -> Result<(Skeleton, Vec<Clip>), String> {
     let bytes =
-        std::fs::read(path).map_err(|e| tr_fmt!("Could not read {0}: {1}", path.display(), e))?;
-    let loaded = super::vox::load_vox(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+        crate::fs::read(path).map_err(|e| tr_fmt!("Could not read {0}: {1}", shown(path), e))?;
+    let loaded = super::vox::load_vox(&bytes).map_err(|e| format!("{}: {e}", shown(path)))?;
     Ok((loaded.skeleton, loaded.clips))
 }
 
@@ -216,7 +217,7 @@ impl Session {
     pub fn import_clips(&mut self, path: &Path) -> Result<Vec<String>, String> {
         let (source, clips) = read_motions(path)?;
         if clips.is_empty() {
-            return Err(format!("{} has no clips", path.display()));
+            return Err(format!("{} has no clips", shown(path)));
         }
         let mut made = Vec::new();
         let none = HashMap::new();
@@ -236,7 +237,7 @@ impl Session {
         if made.is_empty() {
             return Err(format!(
                 "no clip of {} has a bone with a name this rig has",
-                path.display()
+                shown(path)
             ));
         }
         self.transaction(|doc| doc.add_clips(&made))?;
@@ -246,13 +247,12 @@ impl Session {
     /// Import clips… in the Clips section: pick a `.vox` and import its
     /// clips, saying in the status bar what came in.
     pub fn import_clips_dialog(&mut self) {
-        let Some(path) = super::dialog::pick_open("MagicaVoxel", &["vox"]) else {
-            return;
-        };
-        self.status = match self.import_clips(&path) {
-            Ok(names) => tr_fmt!("Imported clips: {0}", names.join(", ")),
-            Err(err) => err,
-        };
+        super::dialog::pick_open(self, "MagicaVoxel", &["vox"], |session, path| {
+            session.status = match session.import_clips(&path) {
+                Ok(names) => tr_fmt!("Imported clips: {0}", names.join(", ")),
+                Err(err) => err,
+            };
+        });
     }
 
     /// Add `clips` through `add_clip` and `set_clip_keys`, so names and keys

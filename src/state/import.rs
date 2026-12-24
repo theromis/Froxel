@@ -114,11 +114,13 @@ impl ImportPanel {
 impl Session {
     /// File > Import Mesh…: pick a mesh and import it with the panel's options.
     pub fn import_mesh_dialog(&mut self) {
-        let Some(path) = dialog::pick_open(tr_mark!("Mesh"), &["glb", "gltf", "obj"]) else {
-            return;
-        };
-        self.import.path = path.display().to_string();
-        self.import_from_panel();
+        let kinds = ["glb", "gltf", "obj"];
+        // What a .gltf or an .obj names beside itself.
+        let parts = ["bin", "mtl", "png", "jpg", "jpeg", "webp"];
+        dialog::pick_open_with(self, tr_mark!("Mesh"), &kinds, &parts, |session, path| {
+            session.import.path = path.display().to_string();
+            session.import_from_panel();
+        });
     }
 
     /// The Import mesh panel's button: MCP `import_mesh`.

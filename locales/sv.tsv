@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (hoppade över {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Täckning behöll {0} av {1} berörda celler, {2} för tunna delar.
+	 It is kept in this browser. Download makes it a file.	 Den finns i den här webbläsaren. Ladda ner gör den till en fil.
 	 Neck cut: {0} cells.	 Halssnitt: {0} celler.
 	 Split {0} cells into {1}.	 Flyttade {0} celler till {1}.
 	 The mesh has {0} open edges.	 Meshen har öppna kanter: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Flisstorlek
 	Choose a .glb, .gltf, or .obj to import.	Välj en .glb, .gltf eller .obj att importera.
 	Choose a file name without a path.	Välj ett filnamn utan sökväg.
+	Choose a file of this kind: {0}.	Välj en fil av den här typen: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Välj en mapp med VOX-filer eller ett genererat bibliotek som innehåller library.json
 	Choose a mesh and import it.	Välj ett mesh och importera det.
 	Choose a model name without a path.	Välj ett modellnamn utan sökväg.
@@ -398,10 +400,14 @@
 	Corners	Hörn
 	Corners (26)	Hörn (26)
 	Could not create {0}: {1}	Kunde inte skapa {0}: {1}
+	Could not delete {0}: {1}	Kunde inte ta bort {0}: {1}
+	Could not read the file: {0}	Kunde inte läsa filen: {0}
+	Could not read this browser's storage: {0}	Kunde inte läsa den här webbläsarens lagring: {0}
 	Could not read {0}: {1}	Kunde inte läsa {0}: {1}
 	Could not remember folder: {0}	Kunde inte komma ihåg mappen: {0}
 	Could not save favorites: {0}	Kunde inte spara favoriter: {0}
 	Could not start the modifiers: {0}	Kunde inte starta modifierarna: {0}
+	Could not store files in this browser: {0}	Kunde inte spara filer i den här webbläsaren: {0}
 	Could not write {0}: {1}	Kunde inte skriva {0}: {1}
 	Count	Antal
 	Count parts	Räkna delar
@@ -481,6 +487,7 @@
 	Delete copy	Ta bort kopia
 	Delete key	Ta bort nyckel
 	Delete the selected point, or the strand (Delete)	Ta bort den valda punkten, eller strängen (Delete)
+	Deleted {0}.	Tog bort {0}.
 	Denoise	Brusreducering
 	Denoise\n{0}	Brusreducering\n{0}
 	Density	Täthet
@@ -505,6 +512,8 @@
 	Don't Save	Spara inte
 	Don't save	Spara inte
 	Down	Ner
+	Download	Ladda ner
+	Downloaded {0}.	Laddade ner {0}.
 	Downscale	Skala ner
 	Drag a box.	Dra en låda.
 	Drag a rectangle.	Dra en rektangel.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Invertera tar varje cell som lådorna och platserna inte väljer. Kopiera lämnar också cellerna i det aktiva objektet.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   saknas {1}%   överskott {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, saknas {1}%, överskott {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, saknas {1}%, överskott {2}%. Överlägg: {3}
 	Island	Ö
 	Isolate	Isolera
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Axeln som fördjupningarna upprepas runt.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Lådan x y z i celler; 0 följer vyernas proportioner, så 0 20 0 är en varelse 20 celler lång.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Lådan x y z i celler; varje vy sträcks till den. Tomt tar vyerna vid Celler / px.
+	The browser has stored the files now.	Webbläsaren har nu sparat filerna.
 	The brush's shape	Penselns form
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Mitten av delen att skala, i lokala celler. Med en markering används dess mitt.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Den slutna planritningens kontur i lokala celler, en punkt per rad: x y. Varje fast cell utanför ytan försvinner, som ett skrovs sidor som smalnar mot kölen.

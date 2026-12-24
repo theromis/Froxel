@@ -179,6 +179,9 @@ pub fn preload() {
 /// Whether the library loaded, without waiting: `None` while [`preload`]
 /// is still loading it, or before anything asked.
 pub fn loaded() -> Option<bool> {
+    if cfg!(target_arch = "wasm32") {
+        return Some(false);
+    }
     OIDN.get().map(Result::is_ok)
 }
 
@@ -292,6 +295,7 @@ pub struct Oidn {
     pub version: String,
     /// `cpu`, `metal`, `cuda`, `hip`, or `sycl`.
     pub device: &'static str,
+    #[cfg(not(target_arch = "wasm32"))]
     _library: libloading::Library,
 }
 
@@ -365,6 +369,9 @@ pub fn candidates() -> Vec<PathBuf> {
 }
 
 fn open() -> Result<Oidn, String> {
+    if cfg!(target_arch = "wasm32") {
+        return Err("a browser loads no libraries".into());
+    }
     if std::env::var_os("FROXEL_NO_OIDN").is_some() {
         return Err("FROXEL_NO_OIDN is set".into());
     }
@@ -382,6 +389,12 @@ fn open() -> Result<Oidn, String> {
     Err(last)
 }
 
+#[cfg(target_arch = "wasm32")]
+fn open_at(_: &Path) -> Result<Oidn, String> {
+    Err(format!("{FILE} not found"))
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 fn open_at(path: &Path) -> Result<Oidn, String> {
     // SAFETY: loading runs the library's initialisers; OIDN's are plain.
     let library = unsafe { libloading::Library::new(path) }

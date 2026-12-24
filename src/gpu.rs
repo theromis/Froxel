@@ -38,6 +38,15 @@ struct GpuMesh {
     index_count: u32,
 }
 
+/// A browser frees a dropped buffer only when it collects its garbage.
+#[cfg(target_arch = "wasm32")]
+impl Drop for GpuMesh {
+    fn drop(&mut self) {
+        self.vertices.destroy();
+        self.indices.destroy();
+    }
+}
+
 // Unposed copies share local geometry. Posed chunks retain their baked
 // transform and use a zero instance offset, just like the overlays.
 #[derive(Hash, PartialEq, Eq)]
@@ -62,6 +71,8 @@ fn instance_buffer(device: &wgpu::Device, offsets: &[[f32; 3]]) -> wgpu::Buffer 
 }
 
 pub struct SceneGpu {
+    /// The shader encodes sRGB, not the target ([`Self::with_target`]).
+    encoded: bool,
     size: [u32; 2],
     color: wgpu::Texture,
     color_view: wgpu::TextureView,
@@ -94,7 +105,14 @@ pub struct SceneGpu {
 }
 
 impl SceneGpu {
-    pub fn new(device: &wgpu::Device) -> Self {
+    pub fn new(device: &wgpu::Device, adapter: &wgpu::Adapter) -> Self {
+        // Not `device.adapter_info`: Chrome before 132 has none.
+        Self::with_target(device, adapter.get_info().backend == wgpu::Backend::Gl)
+    }
+
+    /// `encoded` draws into a plain `Rgba8Unorm` texture: OpenGL and WebGL 2
+    /// have no views of an sRGB texture in another format ([`egui_view`]).
+    fn with_target(device: &wgpu::Device, encoded: bool) -> Self {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("voxels"),
             source: wgpu::ShaderSource::Wgsl(SHADER.into()),
@@ -132,20 +150,16 @@ impl SceneGpu {
             immediate_size: 0,
         });
         let less = wgpu::CompareFunction::Less;
-        let pipeline = make_pipeline(device, &pipeline_layout, &shader, 0, 0.0, less);
-        let highlight_pipeline = make_pipeline(device, &pipeline_layout, &shader, -2, -1.0, less);
+        let layout = &pipeline_layout;
+        let pipeline = make_pipeline(device, layout, &shader, encoded, 0, 0.0, less);
+        let highlight_pipeline = make_pipeline(device, layout, &shader, encoded, -2, -1.0, less);
         // The Strand tool's handles show through what is in front of them:
         // a strand's points lie inside its cubes.
-        let overlay_pipeline = make_pipeline(
-            device,
-            &pipeline_layout,
-            &shader,
-            0,
-            0.0,
-            wgpu::CompareFunction::Always,
-        );
-        let (color, color_view, depth, depth_view) = targets(device, 1, 1);
+        let always = wgpu::CompareFunction::Always;
+        let overlay_pipeline = make_pipeline(device, layout, &shader, encoded, 0, 0.0, always);
+        let (color, color_view, depth, depth_view) = targets(device, 1, 1, encoded);
         Self {
+            encoded,
             size: [1, 1],
             color,
             color_view,
@@ -187,7 +201,11 @@ impl SceneGpu {
         if self.size == [width, height] {
             return false;
         }
-        let (color, color_view, depth, depth_view) = targets(device, width, height);
+        // A browser frees what is only dropped when it collects its garbage,
+        // and a window being resized drops these every frame.
+        self.color.destroy();
+        self.depth.destroy();
+        let (color, color_view, depth, depth_view) = targets(device, width, height, self.encoded);
         self.color = color;
         self.color_view = color_view;
         self.depth = depth;
@@ -366,6 +384,7 @@ impl SceneGpu {
             offsets.extend_from_slice(&batch.offsets);
             batch.instances = start..offsets.len() as u32;
         }
+        self.instances.destroy();
         self.instances = instance_buffer(device, &offsets);
         self.index.retain(session.objects.len());
     }
@@ -529,7 +548,7 @@ impl SceneGpu {
                 depth_slice: None,
                 resolve_target: None,
                 ops: wgpu::Operations {
-                    load: wgpu::LoadOp::Clear(CLEAR),
+                    load: wgpu::LoadOp::Clear(if self.encoded { CLEAR_ENCODED } else { CLEAR }),
                     store: wgpu::StoreOp::Store,
                 },
             })],
@@ -1155,10 +1174,19 @@ fn upload(device: &wgpu::Device, mesh: &Mesh, occupancy: u64) -> Option<GpuMesh>
     })
 }
 
+fn target_format(encoded: bool) -> wgpu::TextureFormat {
+    if encoded {
+        wgpu::TextureFormat::Rgba8Unorm
+    } else {
+        wgpu::TextureFormat::Rgba8UnormSrgb
+    }
+}
+
 fn targets(
     device: &wgpu::Device,
     width: u32,
     height: u32,
+    encoded: bool,
 ) -> (
     wgpu::Texture,
     wgpu::TextureView,
@@ -1175,7 +1203,7 @@ fn targets(
         mip_level_count: 1,
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
-        format: wgpu::TextureFormat::Rgba8UnormSrgb,
+        format: target_format(encoded),
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT
             | wgpu::TextureUsages::TEXTURE_BINDING
             | if cfg!(test) {
@@ -1183,7 +1211,11 @@ fn targets(
             } else {
                 wgpu::TextureUsages::empty()
             },
-        view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
+        view_formats: if encoded {
+            &[]
+        } else {
+            &[wgpu::TextureFormat::Rgba8Unorm]
+        },
     });
     let color_view = color.create_view(&wgpu::TextureViewDescriptor::default());
     let depth = device.create_texture(&wgpu::TextureDescriptor {
@@ -1206,7 +1238,7 @@ fn targets(
 
 /// egui samples user textures as gamma-encoded `Rgba8Unorm`. The sRGB render
 /// targets list that format as a view format, so egui reads the encoded bytes
-/// instead of decoding them to linear.
+/// instead of decoding them to linear. An encoded target has that format.
 pub fn egui_view(texture: &wgpu::Texture) -> wgpu::TextureView {
     texture.create_view(&wgpu::TextureViewDescriptor {
         format: Some(wgpu::TextureFormat::Rgba8Unorm),
@@ -1218,6 +1250,7 @@ fn make_pipeline(
     device: &wgpu::Device,
     layout: &wgpu::PipelineLayout,
     shader: &wgpu::ShaderModule,
+    encoded: bool,
     depth_bias: i32,
     depth_bias_slope_scale: f32,
     depth_compare: wgpu::CompareFunction,
@@ -1287,10 +1320,10 @@ fn make_pipeline(
         multisample: wgpu::MultisampleState::default(),
         fragment: Some(wgpu::FragmentState {
             module: shader,
-            entry_point: Some("fs_main"),
+            entry_point: Some(if encoded { "fs_encoded" } else { "fs_main" }),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
-                format: wgpu::TextureFormat::Rgba8UnormSrgb,
+                format: target_format(encoded),
                 blend: None,
                 write_mask: wgpu::ColorWrites::ALL,
             })],
@@ -1305,6 +1338,12 @@ const CLEAR: wgpu::Color = wgpu::Color {
     r: 0.0078,
     g: 0.0091,
     b: 0.0120,
+    a: 1.0,
+};
+const CLEAR_ENCODED: wgpu::Color = wgpu::Color {
+    r: 22.0 / 255.0,
+    g: 24.0 / 255.0,
+    b: 28.0 / 255.0,
     a: 1.0,
 };
 
@@ -1349,12 +1388,25 @@ fn vs_main(i: In) -> Out {
     return o;
 }
 
-@fragment
-fn fs_main(i: Out) -> @location(0) vec4<f32> {
+fn lit(i: Out) -> vec3<f32> {
     let n = normalize(i.normal);
     let ndl = max(dot(n, u.sun.xyz), 0.0);
     let shade = clamp(0.30 + u.sun.w * ndl + 0.08 * n.z, 0.12, 1.35);
-    return vec4<f32>(to_linear(i.color) * shade, 1.0);
+    return to_linear(i.color) * shade;
+}
+
+@fragment
+fn fs_main(i: Out) -> @location(0) vec4<f32> {
+    return vec4<f32>(lit(i), 1.0);
+}
+
+// For a target that does not encode sRGB.
+@fragment
+fn fs_encoded(i: Out) -> @location(0) vec4<f32> {
+    let c = clamp(lit(i), vec3<f32>(0.0), vec3<f32>(1.0));
+    let lo = c * 12.92;
+    let hi = 1.055 * pow(c, vec3<f32>(1.0 / 2.4)) - 0.055;
+    return vec4<f32>(select(hi, lo, c <= vec3<f32>(0.0031308)), 1.0);
 }
 "#;
 

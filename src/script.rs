@@ -12,11 +12,13 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{mpsc, Arc};
-use std::time::{Duration, Instant};
+use std::sync::Arc;
+use std::time::Duration;
 
 use rhai::{Array, Dynamic, Engine, EvalAltResult, OptimizationLevel, Position, INT};
 
+use crate::clock::Instant;
+use crate::job::Job;
 use crate::state::{Cell, Motion, Session, Volume};
 
 mod bind;
@@ -44,8 +46,20 @@ const MAX_MAP: usize = 256;
 const MAX_OBJECTS: usize = 32;
 const MAX_SOURCE: usize = 65_536;
 const COORD_LIMIT: i32 = 512;
-/// Deadline for a blocking run (MCP, bridge, parameter discovery).
-pub const SCRIPT_TIMEOUT: Duration = Duration::from_secs(300);
+/// Deadline for a blocking run (MCP, bridge, parameter discovery). In the
+/// browser the page stands still meanwhile, so there it is short.
+pub const SCRIPT_TIMEOUT: Duration = Duration::from_secs(if cfg!(target_arch = "wasm32") {
+    20
+} else {
+    300
+});
+/// Deadline for a run from the window: none, since Cancel ends it. In the
+/// browser nothing can be clicked while a script runs.
+const WINDOW_TIMEOUT: Option<Duration> = if cfg!(target_arch = "wasm32") {
+    Some(SCRIPT_TIMEOUT)
+} else {
+    None
+};
 
 /// Ends a running script: cancel it, or let its deadline pass.
 #[derive(Clone, Default)]
@@ -56,10 +70,14 @@ pub struct Stop {
 
 impl Stop {
     pub fn after(timeout: Option<Duration>) -> Self {
-        Self {
-            cancel: Arc::new(AtomicBool::new(false)),
-            deadline: timeout.map(|timeout| (Instant::now() + timeout, timeout)),
-        }
+        Self::default().within(timeout)
+    }
+
+    /// The same stop with its deadline counted from now.
+    fn within(mut self, timeout: Option<Duration>) -> Self {
+        // A time that the clock cannot reach is no limit.
+        self.deadline = timeout.and_then(|t| Some((Instant::now().checked_add(t)?, t)));
+        self
     }
 
     pub fn cancel(&self) {
@@ -201,7 +219,7 @@ pub struct ScriptJob {
     source: String,
     started: Instant,
     stop: Stop,
-    done: mpsc::Receiver<Result<Outcome, String>>,
+    run: Job<Result<Outcome, String>>,
 }
 
 #[derive(Clone)]
@@ -1244,24 +1262,22 @@ impl Session {
         self.cancel_script();
         let view = DocView::of(self);
         let stored = self.objects[index].script.params.clone();
-        let stop = Stop::after(None);
-        let (send, done) = mpsc::channel();
+        let stop = Stop::default();
         let worker = stop.clone();
-        let run = source.clone();
-        std::thread::Builder::new()
-            .name("froxel-script".into())
-            .stack_size(16 << 20)
-            .spawn(move || {
-                let _ = send.send(execute(&run, &stored, index, &view, &worker));
-            })
-            .map_err(|err| format!("cannot start the script: {err}"))?;
+        let text = source.clone();
+        let run = crate::job::spawn("froxel-script", Some(16 << 20), move || {
+            // The deadline starts with the run, which waits in the browser.
+            let stop = worker.within(WINDOW_TIMEOUT);
+            execute(&text, &stored, index, &view, &stop)
+        })
+        .map_err(|err| format!("cannot start the script: {err}"))?;
         self.script_job = Some(ScriptJob {
             index,
             declare,
             source,
             started: Instant::now(),
             stop,
-            done,
+            run,
         });
         Ok(())
     }
@@ -1280,18 +1296,21 @@ impl Session {
             .map(|job| (job.index, job.started.elapsed().as_secs_f64()))
     }
 
+    /// The run in flight only looks for the script's parameters.
+    pub fn script_checking(&self) -> bool {
+        self.script_job.as_ref().is_some_and(|job| job.declare)
+    }
+
     /// Apply a finished worker run. Returns true when one finished this call.
     /// A run whose object was removed or whose source changed is dropped.
     pub fn poll_script(&mut self) -> bool {
-        let Some(job) = &self.script_job else {
+        let Some(job) = self.script_job.take_if(|job| job.run.is_finished()) else {
             return false;
         };
-        let result = match job.done.try_recv() {
-            Ok(result) => result,
-            Err(mpsc::TryRecvError::Empty) => return false,
-            Err(mpsc::TryRecvError::Disconnected) => Err("the script thread stopped".into()),
-        };
-        let job = self.script_job.take().expect("checked");
+        let result = job
+            .run
+            .join()
+            .unwrap_or_else(|_| Err("the script thread stopped".into()));
         let current = self
             .objects
             .get(job.index)

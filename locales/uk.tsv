@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (пропущено: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Покриття зберегло зачеплених комірок: {0} із {1}, для тонких частин: {2}.
+	 It is kept in this browser. Download makes it a file.	 Він зберігається в цьому браузері. Команда «Завантажити» зробить із нього файл.
 	 Neck cut: {0} cells.	 Розріз по шиї, комірок: {0}.
 	 Split {0} cells into {1}.	 Комірок відокремлено: {0}, у {1}.
 	 The mesh has {0} open edges.	 Відкритих ребер у меша: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Розмір сколу
 	Choose a .glb, .gltf, or .obj to import.	Виберіть .glb, .gltf або .obj для імпорту.
 	Choose a file name without a path.	Виберіть ім'я файлу без шляху.
+	Choose a file of this kind: {0}.	Виберіть файл такого виду: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Виберіть теку файлів VOX або згенеровану бібліотеку з library.json
 	Choose a mesh and import it.	Виберіть меш та імпортуйте його.
 	Choose a model name without a path.	Виберіть ім'я моделі без шляху.
@@ -398,10 +400,14 @@
 	Corners	Кути
 	Corners (26)	Кути (26)
 	Could not create {0}: {1}	Не вдалося створити {0}: {1}
+	Could not delete {0}: {1}	Не вдалося видалити {0}: {1}
+	Could not read the file: {0}	Не вдалося прочитати файл: {0}
+	Could not read this browser's storage: {0}	Не вдалося прочитати сховище цього браузера: {0}
 	Could not read {0}: {1}	Не вдалося прочитати {0}: {1}
 	Could not remember folder: {0}	Не вдалося запам'ятати теку: {0}
 	Could not save favorites: {0}	Не вдалося зберегти обране: {0}
 	Could not start the modifiers: {0}	Не вдалося запустити модифікатори: {0}
+	Could not store files in this browser: {0}	Не вдалося зберегти файли в цьому браузері: {0}
 	Could not write {0}: {1}	Не вдалося записати {0}: {1}
 	Count	Кількість
 	Count parts	Рахувати частини
@@ -481,6 +487,7 @@
 	Delete copy	Видалити копію
 	Delete key	Видалити ключ
 	Delete the selected point, or the strand (Delete)	Видалити вибрану точку або пасмо (Delete)
+	Deleted {0}.	Видалено: {0}.
 	Denoise	Знешумлення
 	Denoise\n{0}	Знешумлення\n{0}
 	Density	Щільність
@@ -505,6 +512,8 @@
 	Don't Save	Не зберігати
 	Don't save	Не зберігати
 	Down	Униз
+	Download	Завантажити
+	Downloaded {0}.	Завантажено файл: {0}.
 	Downscale	Зменшення
 	Drag a box.	Протягніть коробку.
 	Drag a rectangle.	Протягніть прямокутник.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Інвертувати бере всі комірки, не вибрані коробками й слотами. Копіювати лишає комірки і в активному об'єкті.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   нестача {1}%   надлишок {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, нестача {1}%, надлишок {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, нестача {1}%, надлишок {2}%. Оверлей: {3}
 	Island	Острів
 	Isolate	Ізолювати
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Вісь, навколо якої повторюються заглиблення.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Коробка x y z у комірках; 0 іде за пропорціями видів, тож 0 20 0 — істота завдовжки 20 комірок.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Коробка x y z у комірках; кожен вид розтягується за нею. Порожньо — види за Комірок / пікс.
+	The browser has stored the files now.	Тепер браузер зберіг файли.
 	The brush's shape	Форма пензля
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Центр частини, що масштабується, у локальних комірках. За виділення використовується його центр.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Замкнений контур плану в локальних комірках, точка на рядок: x y. Кожна заповнена комірка поза поверхнею видаляється, наприклад борти корпусу, що звужуються до кіля.

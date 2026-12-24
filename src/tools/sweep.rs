@@ -217,8 +217,11 @@ pub fn sweep(
     type SlabSample = (f64, Option<(f64, f64, f64)>);
     let mut found: HashMap<Cell, SlabSample> = HashMap::new();
     for (slab, (min, max)) in slabs.iter().zip(&boxes) {
-        for z in min[2]..=max[2] {
+        'rows: for z in min[2]..=max[2] {
             for y in min[1]..=max[1] {
+                if found.len() > MAX_SWEEP_CELLS {
+                    break 'rows;
+                }
                 for x in min[0]..=max[0] {
                     if found.contains_key(&(x, y, z)) {
                         continue;

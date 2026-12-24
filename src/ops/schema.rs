@@ -1376,7 +1376,7 @@ fn build() -> Vec<Value> {
             "gpu": {"type": "boolean", "description": "Trace with wgpu on the GPU instead of the CPU; an error with no adapter. Default false."},
             "albedoPath": str_prop("Also write the first-hit albedo of the main view as a PNG here."),
             "normalPath": str_prop("Also write the first-hit normal of the main view as a PNG here."),
-            "aperture": num_prop("Lens aperture."),
+            "aperture": hard(num_prop("Lens aperture; 0 keeps everything in focus."), 0.0, 10000.0),
             "focus": num_prop("Focus distance."),
             "nee": ui(bool_prop("Power-weighted next-event estimation of emissive faces, with stochasticGi."), "Power-weighted NEE", "Pick emissive faces by power for direct light"),
             "ris": soft(ui(hard(int_prop("Candidates per light sample (resampled importance sampling), with stochasticGi, 1..32."), 1.0, 32.0), "RIS samples", "Candidates per light sample"), 1.0, 32.0, 0),

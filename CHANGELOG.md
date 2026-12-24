@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Froxel runs in a web browser, on the device and without a server: the
+  editor, scripts, the model library, Sprite Studio, mesh import, glTF
+  export, and Render mode, on the GPU where the browser has WebGPU. Files are
+  kept in the browser's storage, and **File > Download** hands them out.
+  `python3 tools/build_web.py --serve 8080` builds the page and opens it on
+  this machine ([docs/web.md](docs/web.md)).
+
 ### Fixed
 
 - The status line is translated: its messages after an operation, its
@@ -22,6 +31,17 @@
 - Open Recent lists the models that were opened. **Export Models…**, a contact
   sheet of files, renders of files, a project's build, a scene bake, and
   `froxel run` put theirs there too.
+- The Inspector's rows and the Model Library's cards fit with the bundled
+  font too, which Windows, Linux, and the phones use. Some were wider than
+  their panel, more of them in languages with long words.
+- The Edit and Render switch stays inside the view in every language, and a
+  press on the end of a long word in the switches no longer draws under it.
+- **Regenerate** right after typing in the Script field runs the script. The
+  first press only checked it.
+- MCP, scripts, and `froxel run` refuse a cell or a size beyond 1,000,000 with
+  a message. Such numbers wrapped, could slip past a tool's own limits, and
+  ended in an internal error. A render that failed inside no longer leaves its
+  settings on the document.
 - On a phone or tablet, a language in the upper part of the Language list
   (English among them) can be chosen again: a tap on it closed the menu
   without picking it, so the interface stayed in the language chosen before.

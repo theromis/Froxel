@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+use crate::paths::shown;
 use crate::preview::Preview;
 use crate::state::Session;
 
@@ -69,14 +70,14 @@ fn user_file() -> Option<PathBuf> {
 /// under `presets`. One file can hold a project's camera and lighting presets
 /// (`presets` and `lighting`), so `lighting` is never a camera preset.
 fn read_file(path: &Path) -> Result<Map<String, Value>, String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|err| format!("Could not read {}: {err}", path.display()))?;
-    let found: Value = serde_json::from_str(&text)
-        .map_err(|err| format!("{} is not JSON: {err}", path.display()))?;
+    let text = crate::fs::read_to_string(path)
+        .map_err(|err| format!("Could not read {}: {err}", shown(path)))?;
+    let found: Value =
+        serde_json::from_str(&text).map_err(|err| format!("{} is not JSON: {err}", shown(path)))?;
     let Value::Object(mut map) = found else {
         return Err(format!(
             "{} must be an object of name: {{yaw, pitch, ...}}",
-            path.display()
+            shown(path)
         ));
     };
     if let Some(Value::Object(inner)) = map.get("presets") {
@@ -91,7 +92,7 @@ fn read_file(path: &Path) -> Result<Map<String, Value>, String> {
 /// missing user file is no presets; a broken one is an error.
 fn layers(custom: Option<&Value>) -> Result<Vec<Map<String, Value>>, String> {
     let mut layers = Vec::new();
-    if let Some(path) = user_file().filter(|path| path.is_file()) {
+    if let Some(path) = user_file().filter(|path| crate::fs::is_file(path)) {
         layers.push(read_file(&path)?);
     }
     match custom {
@@ -330,7 +331,7 @@ pub fn contact_sheet(
     object: Option<&str>,
     path: &Path,
 ) -> Result<Value, String> {
-    let started = std::time::Instant::now();
+    let started = crate::clock::Instant::now();
     let sources = sources(params)?;
     let reference = match params.get("reference") {
         None | Some(Value::Null) => None,
@@ -627,27 +628,27 @@ pub fn fit(image: &Image, width: u32, height: u32, background: [u8; 4]) -> Image
 
 /// A PNG of any colour type as 8-bit RGBA.
 pub fn read_png(path: &Path) -> Result<Image, String> {
-    let file = std::fs::File::open(path)
-        .map_err(|err| format!("Could not open {}: {err}", path.display()))?;
+    let file = crate::fs::File::open(path)
+        .map_err(|err| format!("Could not open {}: {err}", shown(path)))?;
     let mut decoder = png::Decoder::new(std::io::BufReader::new(file));
     decoder.set_transformations(png::Transformations::normalize_to_color8());
     let mut reader = decoder
         .read_info()
-        .map_err(|err| format!("{} is not a PNG: {err}", path.display()))?;
+        .map_err(|err| format!("{} is not a PNG: {err}", shown(path)))?;
     let (width, height) = reader.info().size();
     if width == 0 || height == 0 || width > MAX_REFERENCE || height > MAX_REFERENCE {
         return Err(format!(
             "{} is {width}x{height}; a reference is at most {MAX_REFERENCE} pixels a side",
-            path.display()
+            shown(path)
         ));
     }
     let size = reader
         .output_buffer_size()
-        .ok_or_else(|| format!("{} is too large", path.display()))?;
+        .ok_or_else(|| format!("{} is too large", shown(path)))?;
     let mut buf = vec![0; size];
     let info = reader
         .next_frame(&mut buf)
-        .map_err(|err| format!("Could not read {}: {err}", path.display()))?;
+        .map_err(|err| format!("Could not read {}: {err}", shown(path)))?;
     let pixels = (info.width * info.height) as usize;
     let mut rgba = Vec::with_capacity(pixels * 4);
     let stride = info.line_size;
@@ -667,10 +668,7 @@ pub fn read_png(path: &Path) -> Result<Image, String> {
                 }
                 png::ColorType::Grayscale => [line[x], line[x], line[x], 255],
                 png::ColorType::Indexed => {
-                    return Err(format!(
-                        "{} kept its palette; save it as RGB",
-                        path.display()
-                    ))
+                    return Err(format!("{} kept its palette; save it as RGB", shown(path)))
                 }
             };
             rgba.extend(px);

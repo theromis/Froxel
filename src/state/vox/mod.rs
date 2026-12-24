@@ -222,6 +222,7 @@ pub(super) fn rot_to_byte(matrix: [[i32; 3]; 3]) -> u8 {
 }
 
 /// Every canonical `_r` byte whose decode is a signed permutation must encode back to itself.
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn rotation_codec_errors() -> Vec<String> {
     let mut errors = Vec::new();
     let mut checked = 0u32;
@@ -352,7 +353,7 @@ pub(super) fn load_recent() -> Vec<PathBuf> {
     let Some(file) = recent_store_path() else {
         return Vec::new();
     };
-    let Ok(text) = std::fs::read_to_string(file) else {
+    let Ok(text) = crate::fs::read_to_string(file) else {
         return Vec::new();
     };
     parse_recent(&text)
@@ -375,7 +376,7 @@ pub(super) fn store_recent(paths: &[PathBuf]) {
         return;
     };
     if let Some(parent) = file.parent() {
-        let _ = std::fs::create_dir_all(parent);
+        let _ = crate::fs::create_dir_all(parent);
     }
     if let Ok(bytes) = serde_json::to_vec(paths) {
         let _ = super::storage::replace(&file, &bytes);

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The browser version's page (docs/web.md). tools/build_web.py copies this
+     folder and fills in the names between at signs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <!-- The page loads its own files and nothing else (PRIVACY.md). -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Froxel</title>
+    <meta name="description" content="Froxel is a voxel editor: draw, rig, animate, and render voxel models in the browser, and save them as .vox or glTF.">
+    <meta name="theme-color" content="#242a34">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="icon-opaque-512.png">
+    <link rel="manifest" href="froxel.webmanifest">
+    <link rel="license" href="licenses.txt">
+    <link rel="stylesheet" href="froxel.css?@VERSION@">
+    <script defer src="start.js?@VERSION@"></script>
+  </head>
+  <body>
+    <canvas id="froxel"></canvas>
+    <main id="notice">
+      <img src="icon-192.png" alt="" width="96" height="96">
+      <h1>Froxel</h1>
+      <progress id="progress" aria-label="Loading"></progress>
+      <div id="stopped" role="alert">
+        <p>Froxel cannot go on here. Reload the page to try again.<br>Your saved files are still in this browser.</p>
+        <button id="reload" type="button">Reload</button>
+        <pre id="reason"></pre>
+      </div>
+      <noscript><p>Froxel needs JavaScript.</p></noscript>
+      <p id="about">Version @VERSION@ · <a href="licenses.txt">Licenses</a></p>
+    </main>
+  </body>
+</html>

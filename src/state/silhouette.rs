@@ -2,7 +2,7 @@
 //! `project_paint`, `fit_to_views`, and `compare_silhouette`, and the comparison overlay the viewport shows.
 //! Each button builds the MCP arguments and runs the MCP handler.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use serde_json::{json, Value};
 
@@ -1358,7 +1358,7 @@ impl Session {
             let _ = getrandom::fill(&mut tag);
             u64::from_le_bytes(tag)
         });
-        let out = std::env::temp_dir().join(format!("froxel-compare-silhouette-{tag:016x}.png"));
+        let out = crate::fs::temp_dir().join(format!("froxel-compare-silhouette-{tag:016x}.png"));
         let args = match self
             .silhouette
             .compare
@@ -1378,13 +1378,21 @@ impl Session {
             }
         };
         let number = |key: &str| reply[key].as_f64().unwrap_or(0.0);
-        self.status = tr_fmt!(
-            "IoU {0}, missing {1}%, excess {2}%. Overlay: {3}",
-            format!("{:.3}", number("iou")),
-            format!("{:.1}", number("missing") * 100.0),
-            format!("{:.1}", number("excess") * 100.0),
-            out.display()
-        );
+        let iou = format!("{:.3}", number("iou"));
+        let missing = format!("{:.1}", number("missing") * 100.0);
+        let excess = format!("{:.1}", number("excess") * 100.0);
+        self.status = if cfg!(target_arch = "wasm32") {
+            // A page's temporary folder is out of the person's reach.
+            tr_fmt!("IoU {0}, missing {1}%, excess {2}%.", iou, missing, excess)
+        } else {
+            tr_fmt!(
+                "IoU {0}, missing {1}%, excess {2}%. Overlay: {3}",
+                iou,
+                missing,
+                excess,
+                out.display()
+            )
+        };
     }
 
     /// The Measure sheet button: MCP `measure_sheet`, its views, checks,
@@ -1504,9 +1512,9 @@ impl Session {
 
     /// Choose the sheet of Measure sheet.
     pub fn pick_measure_sheet(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.measure.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.measure.path = path.display().to_string();
+        });
     }
 
     /// Keep a comparison's overlay for the viewport. MCP
@@ -1542,41 +1550,41 @@ impl Session {
 impl Session {
     /// Choose the PNG of Carve from views row `row`.
     pub fn pick_carve_view(&mut self, row: usize) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            if let Some(view) = self.silhouette.carve.views.get_mut(row) {
+        super::dialog::pick_open(self, "PNG", &["png"], move |session, path| {
+            if let Some(view) = session.silhouette.carve.views.get_mut(row) {
                 view.path = path.display().to_string();
             }
-        }
+        });
     }
 
     /// Choose the depth map of Carve from views row `row`.
     pub fn pick_carve_depth(&mut self, row: usize) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            if let Some(view) = self.silhouette.carve.views.get_mut(row) {
+        super::dialog::pick_open(self, "PNG", &["png"], move |session, path| {
+            if let Some(view) = session.silhouette.carve.views.get_mut(row) {
                 view.depth = path.display().to_string();
             }
-        }
+        });
     }
 
     /// Choose the detail depth sheet of Carve from views.
     pub fn pick_carve_detail(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.carve.depth_detail = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.carve.depth_detail = path.display().to_string();
+        });
     }
 
     /// Choose the image of Paint from view.
     pub fn pick_paint_image(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.paint.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.paint.path = path.display().to_string();
+        });
     }
 
     /// Choose the sheet of Pixelate views.
     pub fn pick_pixelate_sheet(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.pixelate.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.pixelate.path = path.display().to_string();
+        });
     }
 
     /// Choose where Pixelate views writes its PNG.
@@ -1594,13 +1602,22 @@ impl Session {
     /// The Pixelate views button: MCP `pixelate_views`, its PNG written,
     /// one line per view kept for the panel.
     pub fn pixelate_from_panel(&mut self) {
-        let args = match self.silhouette.pixelate.args(&self.silhouette.carve) {
+        let mut args = match self.silhouette.pixelate.args(&self.silhouette.carve) {
             Ok(args) => args,
             Err(err) => {
                 self.status = err;
                 return;
             }
         };
+        // In a browser the field holds a name, and the picture is downloaded.
+        if cfg!(target_arch = "wasm32") {
+            let png = args["png"].as_str().map(str::to_owned);
+            if let Some(path) =
+                png.and_then(|name| super::dialog::pick_save(None, "PNG", &["png"], &name))
+            {
+                args["png"] = json!(path.display().to_string());
+            }
+        }
         match crate::remote::apply(self, "image.pixelate_views", &args) {
             Ok(reply) => {
                 let mut lines = Vec::new();
@@ -1622,7 +1639,7 @@ impl Session {
                         lines.len(),
                         reply["colors"],
                         reply["size"],
-                        path
+                        crate::paths::shown(Path::new(path))
                     ),
                     None => tr_fmt!(
                         "Pixelated {0} views into {1} colours, box {2}.",
@@ -1639,9 +1656,9 @@ impl Session {
 
     /// Choose the sheet of Paint from views.
     pub fn pick_paint_views_sheet(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.paint_views.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.paint_views.path = path.display().to_string();
+        });
     }
 
     /// The Paint from views button: MCP `paint_from_views` over the
@@ -1677,9 +1694,9 @@ impl Session {
 
     /// Choose the PNG of Decal.
     pub fn pick_decal_image(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.decal.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.decal.path = path.display().to_string();
+        });
     }
 
     /// The Decal button: MCP `decal` on the active object.
@@ -1739,16 +1756,16 @@ impl Session {
 
     /// Choose the concept PNG of Compare.
     pub fn pick_compare_concept(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.compare.path = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.compare.path = path.display().to_string();
+        });
     }
 
     /// Choose the mask PNG of Compare.
     pub fn pick_compare_mask(&mut self) {
-        if let Some(path) = super::dialog::pick_open("PNG", &["png"]) {
-            self.silhouette.compare.mask = path.display().to_string();
-        }
+        super::dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.silhouette.compare.mask = path.display().to_string();
+        });
     }
 }
 

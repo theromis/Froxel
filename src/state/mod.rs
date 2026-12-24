@@ -1494,6 +1494,9 @@ pub struct Session {
     /// Document as last opened, saved, or created. Compared only when the
     /// window asks to close, so edits are not hashed every frame.
     clean: Option<Box<history::Clean>>,
+    /// The browser has refused the file of the last save: it is only in this
+    /// page, so the document counts as unsaved.
+    pub(crate) unstored: bool,
     saved_epoch: u64,
     /// Saves of the document since this session began, for the bridge's
     /// `status`: a client refreshes when the count changes.
@@ -1515,6 +1518,11 @@ pub struct Session {
     /// [`Session::take_tab`] took a press for the next `take_keys`.
     tab_pressed: bool,
     recent: Vec<PathBuf>,
+    /// The window asks about unsaved changes and a new file's name itself
+    /// (`mobile/files.rs`): a browser has no dialogs for it.
+    pub(crate) asks_in_window: bool,
+    /// What it is to ask in the next frame.
+    pub(crate) file_request: Option<FileRequest>,
 }
 
 const IDLE_DESKTOP: &str = tr_mark!(
@@ -1524,9 +1532,9 @@ const IDLE_TOUCH: &str =
     tr_mark!("One finger edits with the active tool, two orbit and pinch to zoom, three pan.");
 
 /// The status line's hint when nothing is going on, for the mouse or for
-/// touch, as the window is laid out.
+/// touch.
 pub(super) fn idle() -> &'static str {
-    if crate::mobile::active() {
+    if crate::mobile::touch_only() {
         IDLE_TOUCH
     } else {
         IDLE_DESKTOP
@@ -1534,6 +1542,7 @@ pub(super) fn idle() -> &'static str {
 }
 
 pub use edit::{EditPanels, MirrorField, SplitInto, SplitSpec, INTERSECT_SHAPES};
+pub(crate) use files::{FileRequest, NextDocument};
 pub use foliage::{FoliagePanel, FOLIAGE_SOURCES};
 pub use geom::camera_up;
 pub use geom::palette_slot_at;
@@ -1553,6 +1562,7 @@ pub use stone::{
     Plant, StonePanels, BARK_ALONG, DIRECTIONS, FACINGS, RADIAL_AXES, RADIAL_ENDS, RADIAL_KINDS,
     RADIAL_PROFILES, RELIEF_FACINGS,
 };
+#[cfg(not(target_arch = "wasm32"))]
 pub(crate) use vox::rotation_codec_errors;
 
 /// Create the folder a file is about to be written into, with every missing
@@ -1562,8 +1572,13 @@ pub fn create_parent(path: &std::path::Path) -> Result<(), String> {
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
     {
-        Some(parent) => std::fs::create_dir_all(parent)
-            .map_err(|err| tr_fmt!("Could not create {0}: {1}", parent.display(), err)),
+        Some(parent) => crate::fs::create_dir_all(parent).map_err(|err| {
+            tr_fmt!(
+                "Could not create {0}: {1}",
+                crate::paths::shown(parent),
+                err
+            )
+        }),
         None => Ok(()),
     }
 }

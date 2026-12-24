@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+use crate::paths::shown;
 use crate::state::Session;
 
 /// Most parameter sets in one call.
@@ -100,9 +101,9 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
     } else {
         read_manifest(&manifest_path)?
     };
-    std::fs::create_dir_all(&dir)
+    crate::fs::create_dir_all(&dir)
         .map_err(|err| format!("Could not create {}: {err}", dir.display()))?;
-    let staging = tempfile::tempdir_in(&dir).map_err(|err| err.to_string())?;
+    let staging = crate::fs::tempdir_in(&dir).map_err(|err| err.to_string())?;
     let mut outputs = Vec::new();
     let mut variants = Vec::with_capacity(sets.len());
     for (name, values) in &sets {
@@ -120,7 +121,7 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
             if entry.get(ext).is_some() {
                 let filename = format!("{name}.{ext}");
                 let dest = dir.join(&filename);
-                entry[ext] = json!(dest.display().to_string());
+                entry[ext] = json!(crate::paths::shown(&dest));
                 outputs.push((staging.path().join(filename), dest));
             }
         }
@@ -136,7 +137,7 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
     } else {
         compact_reply(&manifest, &changes)
     };
-    reply["manifest"] = json!(manifest_path.display().to_string());
+    reply["manifest"] = json!(crate::paths::shown(&manifest_path));
     reply["added"] = json!(changes.added);
     reply["replaced"] = json!(changes.replaced);
     reply["kept"] = json!(changes.kept);
@@ -146,28 +147,27 @@ pub fn export_variants(session: &mut Session, params: &Value) -> Result<Value, S
 /// Keep stable asset names for existing consumers. Back up every destination
 /// before committing any changes and publish the manifest last.
 fn publish(
-    staging: tempfile::TempDir,
+    staging: crate::fs::TempDir,
     outputs: Vec<(PathBuf, PathBuf)>,
     manifest: &Path,
     bytes: &[u8],
 ) -> Result<(), String> {
-    use std::fs;
+    use crate::fs;
     let mut backups = Vec::new();
     for (index, (_, dest)) in outputs.iter().enumerate() {
-        if dest == manifest || same_file::is_same_file(dest, manifest).unwrap_or(false) {
+        if dest == manifest || crate::fs::same_file(dest, manifest).unwrap_or(false) {
             return Err(format!("Manifest conflicts with {}", dest.display()));
         }
         let backup = staging.path().join(format!("{index}.backup"));
-        if dest.is_symlink() {
+        if fs::is_symlink(dest) {
             return Err(format!(
                 "Refusing to replace linked asset {}",
                 dest.display()
             ));
         }
-        if dest.try_exists().map_err(|e| e.to_string())? {
-            if !dest.is_file()
-                || dest
-                    .metadata()
+        if fs::exists(dest).map_err(|e| e.to_string())? {
+            if !fs::is_file(dest)
+                || fs::metadata(dest)
                     .map_err(|e| e.to_string())?
                     .permissions()
                     .readonly()
@@ -266,21 +266,21 @@ pub struct ManifestChanges {
 /// The manifest at `path` when there is one. A file that is not a manifest
 /// is an error rather than something to overwrite.
 fn read_manifest(path: &Path) -> Result<Option<Value>, String> {
-    let text = match std::fs::read_to_string(path) {
+    let text = match crate::fs::read_to_string(path) {
         Ok(text) => text,
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(err) => return Err(format!("Could not read {}: {err}", path.display())),
+        Err(err) => return Err(format!("Could not read {}: {err}", shown(path))),
     };
     let value: Value = serde_json::from_str(&text).map_err(|err| {
         format!(
             "{} is not JSON ({err}); pass replace: true to write a fresh manifest",
-            path.display()
+            shown(path)
         )
     })?;
     if !value.get("variants").is_some_and(Value::is_array) {
         return Err(format!(
             "{} has no variants list; pass replace: true to write a fresh manifest",
-            path.display()
+            shown(path)
         ));
     }
     Ok(Some(value))
@@ -372,7 +372,7 @@ fn bake(
     if write_vox {
         let vox = dir.join(format!("{name}.vox"));
         let bytes = session.export_bytes()?;
-        std::fs::write(&vox, bytes)
+        crate::fs::write(&vox, bytes)
             .map_err(|err| format!("Could not write {}: {err}", vox.display()))?;
         entry["vox"] = json!(vox.display().to_string());
     }
@@ -435,19 +435,19 @@ pub fn summary(reply: &Value) -> String {
 
 /// A variants file: a list of sets, or an object with one under `variants`.
 pub fn read_sets(path: &Path) -> Result<Value, String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|err| format!("Could not read {}: {err}", path.display()))?;
-    let value: Value = serde_json::from_str(&text)
-        .map_err(|err| format!("{} is not JSON: {err}", path.display()))?;
+    let text = crate::fs::read_to_string(path)
+        .map_err(|err| format!("Could not read {}: {err}", shown(path)))?;
+    let value: Value =
+        serde_json::from_str(&text).map_err(|err| format!("{} is not JSON: {err}", shown(path)))?;
     match value {
         Value::Array(_) => Ok(value),
         Value::Object(mut map) => map
             .remove("variants")
             .filter(Value::is_array)
-            .ok_or_else(|| format!("{} has no variants list", path.display())),
+            .ok_or_else(|| format!("{} has no variants list", shown(path))),
         _ => Err(format!(
             "{} must hold a list of parameter sets",
-            path.display()
+            shown(path)
         )),
     }
 }

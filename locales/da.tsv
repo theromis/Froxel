@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (sprunget over: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Dækning beholdt {0} af {1} berørte celler, {2} til tynde dele.
+	 It is kept in this browser. Download makes it a file.	 Den ligger i denne browser. Hent gør den til en fil.
 	 Neck cut: {0} cells.	 Halssnit, celler: {0}.
 	 Split {0} cells into {1}.	 Celler udskilt til {1}: {0}.
 	 The mesh has {0} open edges.	 Åbne kanter i mesh: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Flisstørrelse
 	Choose a .glb, .gltf, or .obj to import.	Vælg en .glb, .gltf eller .obj at importere.
 	Choose a file name without a path.	Vælg et filnavn uden sti.
+	Choose a file of this kind: {0}.	Vælg en fil af denne type: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Vælg en mappe med VOX-filer eller et genereret bibliotek med library.json
 	Choose a mesh and import it.	Vælg et mesh, og importér det.
 	Choose a model name without a path.	Vælg et modelnavn uden sti.
@@ -398,10 +400,14 @@
 	Corners	Hjørner
 	Corners (26)	Hjørner (26)
 	Could not create {0}: {1}	Kunne ikke oprette {0}: {1}
+	Could not delete {0}: {1}	Kunne ikke slette {0}: {1}
+	Could not read the file: {0}	Kunne ikke læse filen: {0}
+	Could not read this browser's storage: {0}	Kunne ikke læse denne browsers lager: {0}
 	Could not read {0}: {1}	Kunne ikke læse {0}: {1}
 	Could not remember folder: {0}	Kunne ikke huske mappen: {0}
 	Could not save favorites: {0}	Kunne ikke gemme favoritter: {0}
 	Could not start the modifiers: {0}	Kunne ikke starte modifikatorerne: {0}
+	Could not store files in this browser: {0}	Kunne ikke gemme filer i denne browser: {0}
 	Could not write {0}: {1}	Kunne ikke skrive {0}: {1}
 	Count	Antal
 	Count parts	Tæl dele
@@ -481,6 +487,7 @@
 	Delete copy	Slet kopi
 	Delete key	Slet nøgle
 	Delete the selected point, or the strand (Delete)	Slet det valgte punkt eller strengen (Delete)
+	Deleted {0}.	{0} er slettet.
 	Denoise	Støjreduktion
 	Denoise\n{0}	Støjreduktion\n{0}
 	Density	Tæthed
@@ -505,6 +512,8 @@
 	Don't Save	Gem ikke
 	Don't save	Gem ikke
 	Down	Ned
+	Download	Hent
+	Downloaded {0}.	{0} er hentet.
 	Downscale	Nedskalér
 	Drag a box.	Træk en boks.
 	Drag a rectangle.	Træk et rektangel.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Invertér tager hver celle, som boksene og pladserne ikke vælger. Kopiér efterlader også cellerne i det aktive objekt.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mangler {1}%   overskud {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, mangler {1} %, overskud {2} %.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, mangler {1} %, overskud {2} %. Overlay: {3}
 	Island	Ø
 	Isolate	Isolér
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Aksen, fordybningerne gentages rundt om.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Boksen x y z i celler; 0 følger visningernes proportioner, så 0 20 0 er et væsen 20 celler langt.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Boksen x y z i celler; hver visning strækkes til den. Tom tager visningerne ved Celler / px.
+	The browser has stored the files now.	Browseren har nu gemt filerne.
 	The brush's shape	Penslens form
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Midten af den del, der skal skaleres, i lokale celler. Med en markering bruges dens midte.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Det lukkede planomrids i lokale celler, ét punkt pr. linje: x y. Hver fast celle uden for overfladen forsvinder, som et skrogs sider, der indsnævres mod kølen.

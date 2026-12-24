@@ -117,9 +117,11 @@ impl Profile {
                 names.join(", ")
             ));
         }
-        let text = std::fs::read_to_string(name).map_err(|e| format!("{name}: {e}"))?;
+        let path = Path::new(name);
+        let name = crate::paths::shown(path);
+        let text = crate::fs::read_to_string(path).map_err(|e| format!("{name}: {e}"))?;
         let value: Value = serde_json::from_str(&text).map_err(|e| format!("{name}: {e}"))?;
-        let stem = Path::new(name)
+        let stem = path
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_default();

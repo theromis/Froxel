@@ -9,7 +9,7 @@
 use egui::{RichText, Ui};
 use serde_json::json;
 
-use super::{choice_label, prop_check, prop_drag, prop_label, prop_slider};
+use super::{choice_label, grid_check, prop_check, prop_drag, prop_label, prop_slider};
 use super::{row, section, DIM};
 use crate::state::{EditorMode, Session, Tool, INTERSECT_SHAPES};
 
@@ -430,7 +430,7 @@ pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "curve");
-                ui.checkbox(&mut panel.smooth, tr!("Smooth"));
+                grid_check(ui, &mut panel.smooth, tr!("Smooth"));
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "width");
                 ui.add(egui::DragValue::new(&mut panel.width).range(0.5..=crate::tools::MAX_STROKE_WIDTH as f32).speed(0.1));
@@ -449,7 +449,7 @@ pub(super) fn stroke(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 prop_label(ui, "surface_stroke", "palette");
-                ui.checkbox(&mut panel.groove, tr!("Groove"));
+                grid_check(ui, &mut panel.groove, tr!("Groove"));
                 ui.end_row();
                 mirror_row(ui, "surface_stroke", "stroke-mirror", &mut panel.mirror);
             });
@@ -781,13 +781,13 @@ pub(super) fn parts(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "split_parts", "metric");
-                ui.checkbox(&mut panel.geodesic, tr!("Through the solid"));
+                grid_check(ui, &mut panel.geodesic, tr!("Through the solid"));
                 ui.end_row();
                 prop_label(ui, "split_parts", "removeSource");
-                ui.checkbox(&mut panel.remove_source, tr!("Remove"));
+                grid_check(ui, &mut panel.remove_source, tr!("Remove"));
                 ui.end_row();
                 prop_label(ui, "split_parts", "bind");
-                ui.checkbox(&mut panel.bind, tr!("To bones"));
+                grid_check(ui, &mut panel.bind, tr!("To bones"));
                 ui.end_row();
             });
         if ui

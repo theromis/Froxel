@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (đã bỏ qua {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Độ phủ giữ {0} trên {1} ô được chạm tới, {2} cho các phần mỏng.
+	 It is kept in this browser. Download makes it a file.	 Mô hình được giữ trong trình duyệt này. Tải xuống để có tệp.
 	 Neck cut: {0} cells.	 Cắt tại cổ: {0} ô.
 	 Split {0} cells into {1}.	 Đã tách {0} ô thành {1}.
 	 The mesh has {0} open edges.	 Lưới có {0} cạnh hở.
@@ -313,6 +314,7 @@
 	Chip size	Kích thước sứt
 	Choose a .glb, .gltf, or .obj to import.	Chọn tệp .glb, .gltf hoặc .obj để nhập.
 	Choose a file name without a path.	Chọn tên tệp không kèm đường dẫn.
+	Choose a file of this kind: {0}.	Hãy chọn tệp loại này: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Chọn thư mục tệp VOX hoặc thư viện đã tạo có chứa library.json
 	Choose a mesh and import it.	Chọn một lưới và nhập nó.
 	Choose a model name without a path.	Chọn tên mô hình không kèm đường dẫn.
@@ -398,10 +400,14 @@
 	Corners	Góc
 	Corners (26)	Góc (26)
 	Could not create {0}: {1}	Không thể tạo {0}: {1}
+	Could not delete {0}: {1}	Không thể xóa {0}: {1}
+	Could not read the file: {0}	Không thể đọc tệp: {0}
+	Could not read this browser's storage: {0}	Không thể đọc bộ nhớ của trình duyệt này: {0}
 	Could not read {0}: {1}	Không thể đọc {0}: {1}
 	Could not remember folder: {0}	Không thể ghi nhớ thư mục: {0}
 	Could not save favorites: {0}	Không thể lưu yêu thích: {0}
 	Could not start the modifiers: {0}	Không thể khởi chạy bộ điều chỉnh: {0}
+	Could not store files in this browser: {0}	Không thể lưu tệp trong trình duyệt này: {0}
 	Could not write {0}: {1}	Không thể ghi {0}: {1}
 	Count	Số lượng
 	Count parts	Đếm phần
@@ -481,6 +487,7 @@
 	Delete copy	Xóa bản sao
 	Delete key	Xóa khóa
 	Delete the selected point, or the strand (Delete)	Xóa điểm đã chọn, hoặc sợi (Delete)
+	Deleted {0}.	Đã xóa {0}.
 	Denoise	Khử nhiễu
 	Denoise\n{0}	Khử nhiễu\n{0}
 	Density	Mật độ
@@ -505,6 +512,8 @@
 	Don't Save	Không lưu
 	Don't save	Không lưu
 	Down	Xuống
+	Download	Tải xuống
+	Downloaded {0}.	Đã tải xuống {0}.
 	Downscale	Thu nhỏ
 	Drag a box.	Kéo một hộp.
 	Drag a rectangle.	Kéo một hình chữ nhật.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Đảo ngược lấy mọi ô mà hộp và ô màu không chọn. Sao chép thì vẫn để các ô trong đối tượng hoạt động.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   thiếu {1}%   thừa {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, thiếu {1}%, thừa {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, thiếu {1}%, thừa {2}%. Lớp phủ: {3}
 	Island	Đảo
 	Isolate	Cô lập
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Trục mà các hốc lặp lại quanh nó.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Hộp x y z tính bằng ô; 0 theo tỉ lệ góc nhìn, nên 0 20 0 là sinh vật dài 20 ô.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Hộp x y z tính bằng ô; mỗi góc nhìn được kéo giãn theo nó. Để trống thì lấy góc nhìn theo Ô / px.
+	The browser has stored the files now.	Trình duyệt đã lưu các tệp.
 	The brush's shape	Hình dạng cọ
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Tâm của phần cần co giãn, theo ô cục bộ. Có vùng chọn thì dùng tâm của nó.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Đường viền mặt bằng khép kín theo ô cục bộ, mỗi dòng một điểm: x y. Mọi ô đặc ngoài bề mặt bị bỏ, như hai bên thân tàu thu hẹp về phía sống tàu.

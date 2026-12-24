@@ -41,8 +41,10 @@ pub fn downsample(
             .iter()
             .any(|(dx, dy, dz)| !cells.contains_key(&(c.0 + dx, c.1 + dy, c.2 + dz)))
     };
-    // Per coarse cell: counts of exposed slots, then of all slots.
-    let mut blocks: HashMap<Cell, ([u32; 256], [u32; 256])> = HashMap::new();
+    // Per coarse cell, each slot in it with its exposed cells and all of
+    // them. A block has few slots; a count for all 256 in every block of a
+    // large model is more than a browser's program can address.
+    let mut blocks: HashMap<Cell, Vec<(u8, u32, u32)>> = HashMap::new();
     for (cell, &slot) in cells {
         let world = (cell.0 + offset.0, cell.1 + offset.1, cell.2 + offset.2);
         let coarse = (
@@ -50,25 +52,30 @@ pub fn downsample(
             world.1.div_euclid(factor),
             world.2.div_euclid(factor),
         );
-        let entry = blocks.entry(coarse).or_insert(([0; 256], [0; 256]));
-        if exposed(cell) {
-            entry.0[slot as usize] += 1;
-        }
-        entry.1[slot as usize] += 1;
+        let slots = blocks.entry(coarse).or_default();
+        let at = match slots.iter().position(|(known, ..)| *known == slot) {
+            Some(at) => at,
+            None => {
+                slots.push((slot, 0, 0));
+                slots.len() - 1
+            }
+        };
+        slots[at].1 += u32::from(exposed(cell));
+        slots[at].2 += 1;
     }
     blocks
         .into_iter()
-        .filter(|(_, (_, all))| all.iter().sum::<u32>() >= need)
-        .map(|(coarse, (outside, all))| {
-            let counts = if outside.iter().any(|&n| n > 0) {
-                outside
-            } else {
-                all
-            };
+        .filter(|(_, slots)| slots.iter().map(|(_, _, all)| all).sum::<u32>() >= need)
+        .map(|(coarse, slots)| {
+            let any_outside = slots.iter().any(|(_, outside, _)| *outside > 0);
             // The most common slot; the lowest index on a tie.
-            let slot = (1..256)
-                .max_by_key(|&s| (counts[s], std::cmp::Reverse(s)))
-                .unwrap_or(1) as u8;
+            let slot = slots
+                .iter()
+                .max_by_key(|(slot, outside, all)| {
+                    let count = if any_outside { *outside } else { *all };
+                    (count, std::cmp::Reverse(*slot))
+                })
+                .map_or(1, |(slot, ..)| *slot);
             (coarse, slot)
         })
         .collect()
@@ -241,7 +248,7 @@ pub fn export_level(
     let k = factor as i32;
     let coarse = coarse_document(session, k, fill)?;
     let quads = export_with(&coarse, path, options)?;
-    let bytes = std::fs::read(path).map_err(|err| err.to_string())?;
+    let bytes = crate::fs::read(path).map_err(|err| err.to_string())?;
     let scaled = scale_roots(&bytes, f64::from(factor))?;
     crate::state::storage::replace(path, &scaled)
         .map_err(|err| format!("Could not write {}: {err}", path.display()))?;

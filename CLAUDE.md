@@ -29,7 +29,11 @@ chunk, the `MVSK` skin chunk, and the `MVMD` modifier chunk), `modifiers`
 (an object's non-destructive modifier stack, `docs/modifiers.md`; MCP
 `set_modifiers`, `remote/modifiers.rs`), and `check` (the model check).
 `viewport.rs` is orbit and pointer input. `background.rs` builds a slow value off the window's
-thread (Render mode's tracer, so a phone's shader compiler does not freeze it). `panels/` is the side
+thread (Render mode's tracer, so a phone's shader compiler does not freeze it).
+`web.rs`, `web/`, and the page in `web/` at the root are the browser version
+(`docs/web.md`). Code that also runs there uses `crate::fs`, `crate::clock`,
+and `crate::job` in place of `std::fs`, `std::time`, and `std::thread`:
+`tests/web.rs` fails otherwise. `panels/` is the side
 UI. `tools/` is brush shapes, generators (`generate.rs`: MCP `generate`,
 the Generator tool), and the MCP sculpt shapes
 (`sculpt.rs`: `fill_tube`, `carve`, `smooth`; `loft.rs`, `deform.rs`, and
@@ -228,6 +232,18 @@ The tests named `ping_round_trips_*` (`tests/control.rs`) need a socket the
 sandbox does not allow; a new socket test takes that prefix.
 Do not filter on the substring `ping`: `save_round_trips` matches it too.
 The package is a binary, so `--lib` does not apply.
+
+A change to the window's code has to compile for the browser too, with
+rustup's Cargo (Homebrew's has no such target):
+
+```sh
+cargo check --offline --bin froxel --target wasm32-unknown-unknown
+python3 tests/build_web.py
+```
+
+`python3 tests/web_page.py` (after `python3 tools/build_web.py`, with
+`CHROME_PATH`; it skips without it) draws, saves, exports, and reloads in a
+Chrome without a window, with WebGPU, WebGL 2, and a phone's screen.
 
 The bridge clients have their own checks:
 

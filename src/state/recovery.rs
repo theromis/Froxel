@@ -6,14 +6,14 @@
 //! document's name: `recovery-<nanoseconds>-<id>-<name>.vox`. A launch offers
 //! the newest intact copy of each document, within [`MAX_DOCUMENTS`] and
 //! [`MAX_BYTES`].
-use super::{vox, Session};
+use super::{history, vox, Session};
+use crate::clock::{Instant, SystemTime};
+use crate::fs::{self, File, NamedTempFile};
+use crate::job::Job;
 use std::collections::HashSet;
-use std::fs::{self, File};
 use std::io::{self, Read, Seek, Write};
 use std::path::{Path, PathBuf};
-use std::thread::JoinHandle;
-use std::time::{Duration, Instant, SystemTime};
-use tempfile::NamedTempFile;
+use std::time::Duration;
 
 const INTERVAL: Duration = Duration::from_secs(45);
 /// A copy starts once the user has not pressed or typed for this long, or
@@ -40,10 +40,16 @@ fn fnv(bytes: &[u8]) -> u64 {
 
 /// The identity of the session's document: its path once it has one, and
 /// otherwise a new random number, so two untitled documents never share
-/// their copies.
+/// their copies. In a browser one file may be open in several tabs, each
+/// with changes of its own, so there it is the path in this page.
 fn identity(session: &Session) -> u64 {
     if let Some(path) = &session.path {
-        return fnv(path.to_string_lossy().as_bytes());
+        let id = fnv(path.to_string_lossy().as_bytes());
+        return if cfg!(target_arch = "wasm32") {
+            id ^ u64::from(fs::run_id())
+        } else {
+            id
+        };
     }
     let mut bytes = [0u8; 8];
     if getrandom::fill(&mut bytes).is_err() {
@@ -51,7 +57,7 @@ fn identity(session: &Session) -> u64 {
             .duration_since(SystemTime::UNIX_EPOCH)
             .unwrap_or_default()
             .as_nanos() as u64;
-        bytes = (time ^ u64::from(std::process::id()).rotate_left(32)).to_le_bytes();
+        bytes = (time ^ u64::from(crate::fs::run_id()).rotate_left(32)).to_le_bytes();
     }
     u64::from_le_bytes(bytes)
 }
@@ -71,6 +77,25 @@ fn parse_name(name: &str) -> Option<(u128, u64, String)> {
         Some((id, label)) => (time, id, label.to_owned()),
         None => (time, fnv(name.as_bytes()), rest.to_owned()),
     })
+}
+
+/// Whether `new` is a later copy of the document that `old` is a copy of.
+#[cfg(any(target_arch = "wasm32", test))]
+pub(crate) fn replaces(new: &Path, old: &Path) -> bool {
+    let read = |path: &Path| parse_name(&path.file_name()?.to_string_lossy());
+    let (Some((new, document, _)), Some((old, other, _))) = (read(new), read(old)) else {
+        return false;
+    };
+    document == other && new > old
+}
+
+/// Whether the copy at `path` was written more than `age` ago.
+#[cfg(any(target_arch = "wasm32", test))]
+pub(crate) fn older(path: &Path, age: Duration) -> bool {
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let now = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH);
+    parse_name(&name)
+        .is_some_and(|(written, ..)| written + age.as_nanos() < now.unwrap_or_default().as_nanos())
 }
 
 struct CopyFile {
@@ -228,6 +253,12 @@ fn age_label(time: String, age: Duration) -> String {
     }
 }
 
+#[cfg(target_arch = "wasm32")]
+fn clock(nanos: u128) -> String {
+    crate::web::local_time((nanos / 1_000_000_000) as i64)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
 fn clock(nanos: u128) -> String {
     let secs = (nanos / 1_000_000_000) as i64;
     #[cfg(unix)]
@@ -329,7 +360,7 @@ pub(crate) struct Recovery {
     due: Instant,
     /// The last press or key, for [`QUIET`].
     touched: Option<Instant>,
-    writer: Option<JoinHandle<Result<Option<NamedTempFile>, String>>>,
+    writer: Option<Job<Result<Option<NamedTempFile>, String>>>,
     error: Option<String>,
     confirm_delete: Option<usize>,
 }
@@ -395,30 +426,26 @@ impl Recovery {
         let mut snap = session.snapshot();
         let markers = session.encode_markers();
         self.writer = Some(
-            std::thread::Builder::new()
-                .name("recovery".into())
-                .spawn(move || {
-                    // Copy the maps and let go of the shared ones before
-                    // writing: an edit meanwhile then writes in place. The
-                    // copy takes about a tenth of the write.
-                    for object in &mut snap.objects {
-                        object.cells = (*object.cells).clone().into();
-                    }
-                    let bytes = vox::save_document(
-                        &snap.objects,
-                        &snap.palette,
-                        &snap.materials,
-                        snap.graph.as_ref(),
-                        (&snap.skeleton, &snap.clips),
-                        markers,
-                        snap.face_uv,
-                    )?;
-                    if previous.is_some_and(|file| matches_last(file, &bytes).unwrap_or(false)) {
-                        return Ok(None);
-                    }
-                    stage(&root, &bytes).map(Some).map_err(|e| e.to_string())
-                })
-                .map_err(|e| e.to_string())?,
+            crate::job::spawn("recovery", None, move || {
+                // Copy the maps and let go of the shared ones before
+                // writing: an edit meanwhile then writes in place. The
+                // copy takes about a tenth of the write.
+                history::unshare(&mut snap.objects);
+                let bytes = vox::save_document(
+                    &snap.objects,
+                    &snap.palette,
+                    &snap.materials,
+                    snap.graph.as_ref(),
+                    (&snap.skeleton, &snap.clips),
+                    markers,
+                    snap.face_uv,
+                )?;
+                if previous.is_some_and(|file| matches_last(file, &bytes).unwrap_or(false)) {
+                    return Ok(None);
+                }
+                stage(&root, &bytes).map(Some).map_err(|e| e.to_string())
+            })
+            .map_err(|e| e.to_string())?,
         );
         Ok(())
     }
@@ -632,8 +659,11 @@ impl Recovery {
         true
     }
 
-    /// Keep every offered copy for the next launch.
+    /// Keep every offered copy for the next launch, or for another window
+    /// that opens before.
     fn defer(&mut self) {
+        #[cfg(target_arch = "wasm32")]
+        crate::web::release(self.pending.iter().map(|copy| copy.path.as_path()));
         self.pending.clear();
     }
 
@@ -664,7 +694,7 @@ impl Recovery {
                 )
             };
         }
-        self.pending.clear();
+        self.defer();
         Ok(())
     }
 }
@@ -1223,23 +1253,21 @@ mod tests {
     /// text cut off.
     #[test]
     fn every_language_fits_the_recovery_list() {
-        let dir = tempfile::tempdir().unwrap();
         let mut session = Session::new();
         session.objects[0].cells.insert((0, 1, 0), 9);
         let bytes = session.vox_bytes().unwrap();
-        for (stamp, label) in [
-            ("01781600000000000000", "Untitled"),
-            ("01781600000000000001", "A long model name of a castle"),
-        ] {
-            fs::write(
-                dir.path().join(format!("recovery-{stamp}-{label}.vox")),
-                &bytes,
-            )
-            .unwrap();
-        }
-        let mut problems = Vec::new();
-        for language in crate::i18n::LANGUAGES {
-            crate::i18n::set_for_this_thread(language.code);
+        crate::panels::in_every_language(|problems| {
+            let dir = tempfile::tempdir().unwrap();
+            for (stamp, label) in [
+                ("01781600000000000000", "Untitled"),
+                ("01781600000000000001", "A long model name of a castle"),
+            ] {
+                fs::write(
+                    dir.path().join(format!("recovery-{stamp}-{label}.vox")),
+                    &bytes,
+                )
+                .unwrap();
+            }
             for (w, h) in [(320.0, 640.0), (1024.0, 700.0)] {
                 let mut recovery = Recovery::at(&Session::new(), Some(dir.path().into()));
                 assert!(recovery.asking());
@@ -1262,12 +1290,10 @@ mod tests {
                     output = Some(out);
                 }
                 for cut in crate::panels::cut_texts(&output.unwrap(), w) {
-                    problems.push(format!("{} at {w}: {cut}", language.code));
+                    problems.push(format!("at {w}: {cut}"));
                 }
             }
-        }
-        crate::i18n::set_for_this_thread("en");
-        assert!(problems.is_empty(), "{}", problems.join("\n"));
+        });
     }
 
     #[test]
@@ -1294,6 +1320,19 @@ mod tests {
         );
         assert_eq!(parse_name("recovery-x-y.vox"), None);
         assert_eq!(parse_name(".tmpAbc"), None);
+        let copy =
+            |time: u32, id: u32| PathBuf::from(format!("/r/recovery-{time:020}-{id:016x}-a.vox"));
+        assert!(replaces(&copy(10, 1), &copy(9, 1)));
+        assert!(!replaces(&copy(9, 1), &copy(10, 1)));
+        assert!(!replaces(&copy(9, 1), &copy(9, 1)));
+        assert!(!replaces(&copy(10, 1), &copy(9, 2)), "another document");
+        assert!(!replaces(Path::new("/r/a.vox"), &copy(9, 1)));
+        let day = Duration::from_secs(24 * 60 * 60);
+        assert!(older(&copy(9, 1), day));
+        let now = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH);
+        let fresh = format!("recovery-{:020}-a.vox", now.unwrap().as_nanos());
+        assert!(!older(Path::new(&fresh), day));
+        assert!(!older(Path::new("a.vox"), day));
         let untitled = Session::new();
         assert_ne!(identity(&untitled), identity(&untitled));
         let mut saved = Session::new();

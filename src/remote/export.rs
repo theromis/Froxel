@@ -101,33 +101,33 @@ pub(crate) fn write_budgeted(
     let Some(budget) = budget.filter(|budget| !budget.is_empty()) else {
         return write_mesh(session, path, options, lod, fill);
     };
-    let staged = format!("{path}.budget-{}.glb", std::process::id());
+    let staged = format!("{path}.budget-{}.glb", crate::fs::run_id());
     let mut written = match write_mesh(session, &staged, options, lod, fill) {
         Ok(written) => written,
         Err(err) => {
-            let _ = std::fs::remove_file(&staged);
+            let _ = crate::fs::remove_file(&staged);
             return Err(err);
         }
     };
-    let checked = std::fs::read(&staged)
+    let checked = crate::fs::read(&staged)
         .map_err(|err| format!("Could not read {staged}: {err}"))
         .and_then(|bytes| budget.check(&bytes));
     let report = match checked {
         Ok(report) => report,
         Err(err) => {
-            let _ = std::fs::remove_file(&staged);
+            let _ = crate::fs::remove_file(&staged);
             return Err(err);
         }
     };
     if budget.strict && report["ok"] == false {
-        let _ = std::fs::remove_file(&staged);
+        let _ = crate::fs::remove_file(&staged);
         let over = crate::export::profile::summary(&report).unwrap_or_default();
         return Err(format!(
             "{path}: {over}; the budget is strict, so nothing was written"
         ));
     }
-    std::fs::rename(&staged, path).map_err(|err| {
-        let _ = std::fs::remove_file(&staged);
+    crate::fs::rename(&staged, path).map_err(|err| {
+        let _ = crate::fs::remove_file(&staged);
         format!("Could not write {path}: {err}")
     })?;
     written["budget"] = report;
@@ -148,7 +148,7 @@ pub(crate) fn bake_scene(params: &Value) -> Result<Value, String> {
     let path = req_str(params, "path")?;
     let (scene, dir) = match params.get("scene") {
         Some(Value::String(file)) => {
-            let text = std::fs::read_to_string(file)
+            let text = crate::fs::read_to_string(file)
                 .map_err(|err| format!("Could not read {file}: {err}"))?;
             let scene =
                 serde_json::from_str(&text).map_err(|err| format!("{file} is not JSON: {err}"))?;
@@ -182,9 +182,9 @@ pub(super) fn export_batch(session: &Session, params: &Value) -> Result<Value, S
         {
             let key = export_destination_key(Path::new(path))?;
             let mut aliases_existing = false;
-            if Path::new(path).is_file() {
+            if crate::fs::is_file(path) {
                 for previous in &existing {
-                    aliases_existing |= same_file::is_same_file(path, previous)
+                    aliases_existing |= crate::fs::same_file(path, previous)
                         .map_err(|error| format!("Cannot compare output files: {error}"))?;
                 }
                 existing.push(PathBuf::from(path));
@@ -214,7 +214,7 @@ pub(super) fn export_batch(session: &Session, params: &Value) -> Result<Value, S
 }
 
 pub(super) fn export_destination_key(path: &Path) -> Result<String, String> {
-    let absolute = if path.is_absolute() {
+    let absolute = if crate::fs::is_absolute(path) {
         path.to_path_buf()
     } else {
         std::env::current_dir()
@@ -223,9 +223,9 @@ pub(super) fn export_destination_key(path: &Path) -> Result<String, String> {
     };
     let ancestor = absolute
         .ancestors()
-        .find(|part| std::fs::symlink_metadata(part).is_ok())
+        .find(|part| crate::fs::symlink_metadata(part).is_ok())
         .ok_or("No existing output ancestor.")?;
-    let mut resolved = ancestor.canonicalize().map_err(|error| error.to_string())?;
+    let mut resolved = crate::fs::canonicalize(ancestor).map_err(|error| error.to_string())?;
     resolved.push(
         absolute
             .strip_prefix(ancestor)
@@ -340,7 +340,7 @@ pub(super) fn write_mesh(
     let file = Path::new(path);
     crate::state::create_parent(file)?;
     let (quads, level) = crate::export::lod::export_level(session, file, options, lod, fill)?;
-    let bytes = std::fs::read(file).map_err(|err| format!("Could not read {path}: {err}"))?;
+    let bytes = crate::fs::read(file).map_err(|err| format!("Could not read {path}: {err}"))?;
     let structure = crate::export::gltf_structure(&bytes)?;
     let triangles = crate::export::glb_triangles(&bytes)?;
     Ok(

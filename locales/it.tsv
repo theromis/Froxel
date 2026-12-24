@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (saltati: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 La copertura ha tenuto {0} delle {1} celle toccate, {2} per le parti sottili.
+	 It is kept in this browser. Download makes it a file.	 È conservato in questo browser. Scarica ne fa un file.
 	 Neck cut: {0} cells.	 Taglio del collo: {0} celle.
 	 Split {0} cells into {1}.	 {0} celle divise in {1}.
 	 The mesh has {0} open edges.	 La mesh ha {0} spigoli aperti.
@@ -313,6 +314,7 @@
 	Chip size	Dimensione schegge
 	Choose a .glb, .gltf, or .obj to import.	Scegli un file .glb, .gltf o .obj da importare.
 	Choose a file name without a path.	Scegli un nome di file senza percorso.
+	Choose a file of this kind: {0}.	Scegli un file di questo tipo: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Scegli una cartella di file VOX o una libreria generata contenente library.json
 	Choose a mesh and import it.	Scegli una mesh e importala.
 	Choose a model name without a path.	Scegli un nome di modello senza percorso.
@@ -398,10 +400,14 @@
 	Corners	Angoli
 	Corners (26)	Angoli (26)
 	Could not create {0}: {1}	Impossibile creare {0}: {1}
+	Could not delete {0}: {1}	Impossibile eliminare {0}: {1}
+	Could not read the file: {0}	Impossibile leggere il file: {0}
+	Could not read this browser's storage: {0}	Impossibile leggere l'archivio di questo browser: {0}
 	Could not read {0}: {1}	Impossibile leggere {0}: {1}
 	Could not remember folder: {0}	Impossibile ricordare la cartella: {0}
 	Could not save favorites: {0}	Impossibile salvare i preferiti: {0}
 	Could not start the modifiers: {0}	Impossibile avviare i modificatori: {0}
+	Could not store files in this browser: {0}	Impossibile salvare i file in questo browser: {0}
 	Could not write {0}: {1}	Impossibile scrivere {0}: {1}
 	Count	Numero
 	Count parts	Conta parti
@@ -481,6 +487,7 @@
 	Delete copy	Elimina copia
 	Delete key	Elimina chiave
 	Delete the selected point, or the strand (Delete)	Elimina il punto selezionato, o il filamento (Canc)
+	Deleted {0}.	{0} eliminato.
 	Denoise	Denoise
 	Denoise\n{0}	Denoise\n{0}
 	Density	Densità
@@ -505,6 +512,8 @@
 	Don't Save	Non salvare
 	Don't save	Non salvare
 	Down	Giù
+	Download	Scarica
+	Downloaded {0}.	{0} scaricato.
 	Downscale	Riduci risoluzione
 	Drag a box.	Trascina un box.
 	Drag a rectangle.	Trascina un rettangolo.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverti prende ogni cella che box e slot non selezionano. Copia lascia le celle anche nell'oggetto attivo.
 	IoR	IdR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   mancante {1}%   in eccesso {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, mancante {1}%, in eccesso {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, mancante {1}%, in eccesso {2}%. Sovrapposizione: {3}
 	Island	Isola
 	Isolate	Isola
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	L'asse attorno a cui si ripetono gli incavi.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Il box x y z in celle; 0 segue le proporzioni delle viste, quindi 0 20 0 è una creatura lunga 20 celle.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Il box x y z in celle; ogni vista vi viene stirata. Vuoto prende le viste a Celle / px.
+	The browser has stored the files now.	Ora il browser ha salvato i file.
 	The brush's shape	La forma del pennello
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Il centro della parte da scalare, in celle locali. Con una selezione, si usa il suo centro.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Il contorno chiuso della pianta in celle locali, un punto per riga: x y. Ogni cella piena fuori dalla superficie sparisce, come i fianchi di uno scafo che si restringono verso la chiglia.

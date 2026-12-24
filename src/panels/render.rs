@@ -4,6 +4,10 @@ use egui::{RichText, Ui};
 
 use super::*;
 
+/// The browser version: no folders to read a scene from, no dynamic library
+/// for a denoiser.
+const WEB: bool = cfg!(target_arch = "wasm32");
+
 pub(super) fn document(ui: &mut Ui, session: &Session) {
     section(ui, tr!("Document"));
     let label = session.document_label();
@@ -296,10 +300,13 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
         {
             session.export_models_dialog();
         }
-        if ui
-            .button(tr!("Bake scene…"))
-            .on_hover_text(tr!("Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)"))
-            .clicked()
+        // The scene names files beside it, and a browser opens only what is
+        // picked.
+        if !WEB
+            && ui
+                .button(tr!("Bake scene…"))
+                .on_hover_text(tr!("Bake a placement of many .vox files together from a scene JSON file (translation, yaw, scale, lean, and sway per instance), each shaded by its neighbours and by ground, into one .glb with one atlas. Bake light's values replace the file's when it is on (MCP bake_scene)"))
+                .clicked()
         {
             session.bake_scene_dialog();
         }
@@ -337,8 +344,62 @@ pub(super) fn export(ui: &mut Ui, session: &mut Session) {
             session.export_tileset_dialog();
         }
     });
-    ui.checkbox(&mut session.variants_replace, tr!("Replace manifest"))
-        .on_hover_text(tr!("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)"));
+    // A download is a folder of its own, with nothing to merge into.
+    if !WEB {
+        ui.checkbox(&mut session.variants_replace, tr!("Replace manifest"))
+            .on_hover_text(tr!("Export variants… writes a fresh manifest with only the exported sets instead of merging into the one in the folder (MCP export_variants replace)"));
+    }
+}
+
+/// Denoise, the denoiser, its quality, and the one that runs. A browser has
+/// the edge filter alone.
+fn denoiser(ui: &mut Ui, session: &mut Session) {
+    if WEB {
+        ui.checkbox(&mut session.denoise, tr!("Denoise"));
+        return;
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.checkbox(&mut session.denoise, tr!("Denoise"))
+            .on_hover_text(crate::denoise::hover());
+        row(ui, |ui| {
+            ui.add_enabled_ui(session.denoise, |ui| {
+                egui::ComboBox::from_id_salt("render-denoiser")
+                    .selected_text(session.denoiser.label())
+                    .show_ui(ui, |ui| {
+                        for choice in crate::denoise::Denoiser::ALL {
+                            ui.selectable_value(&mut session.denoiser, choice, choice.label());
+                        }
+                    })
+                    .response
+                    .on_hover_text(tr!("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)"));
+            });
+        });
+    });
+    ui.add_enabled_ui(crate::denoise::uses_oidn(session), |ui| {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr!("Quality"));
+            egui::ComboBox::from_id_salt("render-denoise-quality")
+                .selected_text(session.denoise_quality.label())
+                .show_ui(ui, |ui| {
+                    for choice in crate::denoise::Quality::ALL {
+                        ui.selectable_value(&mut session.denoise_quality, choice, choice.label());
+                    }
+                })
+                .response
+                .on_hover_text(tr!("Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)"));
+        });
+    });
+    let running = match crate::denoise::runs_oidn(session.denoise, session.denoiser) {
+        None => tr!("off").to_string(),
+        // `name` is the library and its version, or "edge filter" without it.
+        Some(true) => crate::i18n::tr(&crate::denoise::name()).to_string(),
+        Some(false) if session.denoiser == crate::denoise::Denoiser::Oidn => {
+            tr!("edge filter: Open Image Denoise was not found").to_string()
+        }
+        Some(false) => tr!("edge filter").to_string(),
+    };
+    ui.label(egui::RichText::new(running).small().color(DIM))
+        .on_hover_text(crate::denoise::hover());
 }
 
 /// MCP `set_face_uv`: the document's per-face UVs, on or off, with their
@@ -556,46 +617,7 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         );
     });
     prop_check(ui, "render", "aces", &mut session.aces);
-    ui.horizontal_wrapped(|ui| {
-        ui.checkbox(&mut session.denoise, tr!("Denoise"))
-            .on_hover_text(crate::denoise::hover());
-        ui.add_enabled_ui(session.denoise, |ui| {
-            egui::ComboBox::from_id_salt("render-denoiser")
-                .selected_text(session.denoiser.label())
-                .show_ui(ui, |ui| {
-                    for choice in crate::denoise::Denoiser::ALL {
-                        ui.selectable_value(&mut session.denoiser, choice, choice.label());
-                    }
-                })
-                .response
-                .on_hover_text(tr!("Auto: Open Image Denoise when its library loads, else the edge filter (MCP render denoiser)"));
-        });
-    });
-    ui.add_enabled_ui(crate::denoise::uses_oidn(session), |ui| {
-        ui.horizontal_wrapped(|ui| {
-            ui.label(tr!("Quality"));
-            egui::ComboBox::from_id_salt("render-denoise-quality")
-                .selected_text(session.denoise_quality.label())
-                .show_ui(ui, |ui| {
-                    for choice in crate::denoise::Quality::ALL {
-                        ui.selectable_value(&mut session.denoise_quality, choice, choice.label());
-                    }
-                })
-                .response
-                .on_hover_text(tr!("Open Image Denoise's quality: Fast takes about half the time of High with a little less detail, for a slow CPU such as a phone's (MCP render denoiseQuality)"));
-        });
-    });
-    let running = match crate::denoise::runs_oidn(session.denoise, session.denoiser) {
-        None => tr!("off").to_string(),
-        // `name` is the library and its version, or "edge filter" without it.
-        Some(true) => crate::i18n::tr(&crate::denoise::name()).to_string(),
-        Some(false) if session.denoiser == crate::denoise::Denoiser::Oidn => {
-            tr!("edge filter: Open Image Denoise was not found").to_string()
-        }
-        Some(false) => tr!("edge filter").to_string(),
-    };
-    ui.label(egui::RichText::new(running).small().color(DIM))
-        .on_hover_text(crate::denoise::hover());
+    denoiser(ui, session);
     op_slider(ui, session, SliderTarget::Aperture);
     ui.add_enabled_ui(session.aperture > 0.0, |ui| {
         op_slider(ui, session, SliderTarget::FocusDistance);

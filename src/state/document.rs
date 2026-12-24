@@ -12,10 +12,19 @@ use super::*;
 /// frame at a few seconds a sample (an Adreno 506: about 7 s), so phones and
 /// tablets start at 16, the strip's lowest step, and leave the rest to the
 /// denoiser; the desktop keeps 1024.
-#[cfg(any(target_os = "android", target_os = "ios"))]
-const DEFAULT_SAMPLES: i32 = 16;
-#[cfg(not(any(target_os = "android", target_os = "ios")))]
-const DEFAULT_SAMPLES: i32 = 1024;
+fn default_samples() -> i32 {
+    let phone = match () {
+        #[cfg(target_arch = "wasm32")]
+        () => crate::mobile::touch_only(),
+        #[cfg(not(target_arch = "wasm32"))]
+        () => cfg!(any(target_os = "android", target_os = "ios")),
+    };
+    if phone {
+        16
+    } else {
+        1024
+    }
+}
 
 /// A new document's light: a sun over a sky at half strength, so a render
 /// shows each cube's lit and shaded faces and a shadow. A sky alone lights
@@ -123,7 +132,7 @@ impl Session {
             render_mode: RenderMode::Edit,
             stochastic_gi: true,
             glass_mode: GlassMode::Probabilistic,
-            max_samples: DEFAULT_SAMPLES,
+            max_samples: default_samples(),
             adaptive_sampling: crate::ops::default_bool("render", "adaptive"),
             noise_threshold: crate::ops::default_f32("render", "noiseThreshold"),
             adaptive_min_samples: crate::ops::default_i32("render", "minSamples"),
@@ -209,6 +218,7 @@ impl Session {
             pending: None,
             pending_deferred: Vec::new(),
             clean: None,
+            unstored: false,
             saved_epoch: 0,
             saves: 0,
             gesture: false,
@@ -220,6 +230,8 @@ impl Session {
             ui_regions: Vec::new(),
             tab_pressed: false,
             recent: load_recent(),
+            asks_in_window: cfg!(target_arch = "wasm32"),
+            file_request: None,
         };
         session.objects.push(Volume {
             name: "Tree".into(),
@@ -327,7 +339,7 @@ impl Session {
 
     pub fn document_label(&self) -> String {
         match &self.path {
-            Some(p) => p.display().to_string(),
+            Some(p) => crate::paths::shown(p),
             None => self.name_hint.clone().unwrap_or_else(|| "Untitled".into()),
         }
     }

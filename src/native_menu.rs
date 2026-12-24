@@ -60,7 +60,7 @@ fn accel(action: Action) -> Option<Accelerator> {
     if action.window_key() {
         return None;
     }
-    let shortcut = action.shortcut();
+    let shortcut = action.shortcut()?;
     let mut text = String::new();
     if shortcut.modifiers.command {
         text.push_str("CMD+");
@@ -75,14 +75,13 @@ fn accel(action: Action) -> Option<Accelerator> {
 fn item(action: Action) -> MenuItem {
     // A modifier-free key is the window's (`Action::window_key`); the
     // label names it.
-    let label = if action.window_key() {
-        format!(
+    let label = match action.shortcut() {
+        Some(shortcut) if action.window_key() => format!(
             "{} ({})",
             action.shown_label(),
-            action.shortcut().logical_key.symbol_or_name()
-        )
-    } else {
-        action.shown_label().to_owned()
+            shortcut.logical_key.symbol_or_name()
+        ),
+        _ => action.shown_label().to_owned(),
     };
     MenuItem::with_id(format!("mv-{}", action.id()), label, true, accel(action))
 }
@@ -135,6 +134,7 @@ impl NativeMenu {
             let submenu = Submenu::new(crate::i18n::tr(spec.title), true);
             for entry in spec.entries {
                 match entry {
+                    Entry::Item(action) if !action.offered() => {}
                     Entry::Item(action) => {
                         let entry = item(*action);
                         let _ = submenu.append(&entry);

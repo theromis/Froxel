@@ -4,7 +4,7 @@
 
 <p align="center">
 A voxel editor with a path tracer and an MCP server, written in Rust.<br>
-macOS, Windows, Linux, FreeBSD, Android, and iOS.
+macOS, Windows, Linux, FreeBSD, Android, iOS, and the browser.
 </p>
 
 <p align="center">
@@ -38,8 +38,8 @@ animation clips. An AI agent can drive all of it through the built-in
 - **Characters.** Bones, rigid binding of objects to bones, poses, and animation
   clips, saved in the `.vox` file and exported to glTF.
 - **Render mode.** A path tracer with sky, sun, metal, glass, and emission. It
-  accumulates on the GPU through wgpu (Metal, Vulkan, DX12) and falls back to the
-  CPU. Denoising is built in. With One frame on (the default) an orbit or edit shows the
+  accumulates on the GPU through wgpu (Metal, Vulkan, DX12, WebGPU) and falls
+  back to the CPU. Denoising is built in. With One frame on (the default) an orbit or edit shows the
   edit view and a new frame starts once the view holds still; off, it renders
   live and starts over on every step of an orbit and edit.
 - **glTF export.** `.glb` with merged coplanar faces, no T-junctions, and a palette
@@ -123,6 +123,20 @@ On a tablet 700 points wide or more, the desktop tools and palette sit on the
 left instead of the strip.
 
 <br clear="right">
+
+## In a browser
+
+The same editor compiles to WebAssembly and runs in a page, with the files
+kept in the browser's storage. Build it and open it on this machine, with
+Python 3.12 or newer (the `python3` that comes with macOS is older):
+
+```sh
+rustup target add wasm32-unknown-unknown
+python3 tools/build_web.py --serve 8080     # http://localhost:8080
+```
+
+It has no MCP server, bridges, or command line. [docs/web.md](docs/web.md)
+says what differs, and how to put the page on a site.
 
 ## Apple Vision Pro prototype
 

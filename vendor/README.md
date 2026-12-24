@@ -18,6 +18,32 @@ sends no `Suspended`. Upstream tells the app only through
 `App::save`, and only with the `persistence` feature, which Froxel leaves
 off.
 
+A third set of eframe changes is for the browser version (`docs/web.md`), in
+`eframe/src/web/events.rs`, each marked `Froxel:`. Upstream (0.37) misses
+presses and saves that a voxel editor needs:
+
+- `App::save` runs when the page may end: `beforeunload` (upstream listens
+  for "onbeforeunload", which is no event), `pagehide`, and a tab that gets
+  hidden. The page can stay open after each, so none calls `on_exit`.
+- The mouse is read from `mousedown` and `mouseup`. `pointerdown` and
+  `pointerup` come only for the first button pressed and the last one let
+  go, so a click with the left button while the right one is held was lost,
+  and they come for a touch too, which then pressed twice.
+- Only the finger that pressed presses, moves, and releases the pointer. A
+  second finger was another press, and a finger lifted outside the canvas or
+  cancelled by the system never let go.
+- The app logic runs inside the event of a shortcut and of a lifted finger,
+  as it already does for a mouse button: a browser opens a file picker or
+  starts a download only there.
+- Froxel's shortcuts, and Alt with a letter, keep the browser's own action
+  from running. Those that Froxel has with Shift only (E, I, L, M) stay the
+  browser's without it.
+- The middle button pastes nothing in Firefox on Linux: its `auxclick` is
+  prevented.
+- A wheel's notch in Chrome is 40 points, as in a native window, not the 100
+  or 120 pixels of the event, at every zoom of the page; a trackpad's pixels
+  stay as they are.
+
 `winit` 0.30.13 from crates.io, with the UIScene lifecycle added. iOS 27
 stops an app built with the iOS 26 SDK or later at launch unless it adopts
 UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
@@ -36,6 +62,7 @@ UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
   (guideline 2.5.1).
 
 `Cargo.toml` points at these copies through `[patch.crates-io]`. Drop the
-eframe and egui-wgpu copies once upstream sizes the surface the same way
-and gives the app a suspend hook, and the winit copy once eframe moves to a winit with UIScene support and
-without the private blur call.
+eframe and egui-wgpu copies once upstream sizes the surface the same way,
+gives the app a suspend hook, and handles a page's events as above, and the
+winit copy once eframe moves to a winit with UIScene support and without the
+private blur call.

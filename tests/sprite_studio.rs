@@ -188,9 +188,7 @@ fn a_preset_sets_the_studio_for_every_clip() {
 
 #[test]
 fn every_language_fits_the_studio() {
-    let mut problems = Vec::new();
-    for language in crate::i18n::LANGUAGES {
-        crate::i18n::set_for_this_thread(language.code);
+    crate::panels::in_every_language(|problems| {
         let mut doc = Session::new();
         doc.sprites_open = true;
         let mut studio = SpriteStudio::default();
@@ -202,10 +200,39 @@ fn every_language_fits_the_studio() {
                 output = h.frame(&mut studio, &mut doc, w);
             }
             for cut in crate::panels::cut_texts(&output, w) {
-                problems.push(format!("{} at {w}: {cut}", language.code));
+                problems.push(format!("at {w}: {cut}"));
             }
         }
-    }
-    crate::i18n::set_for_this_thread("en");
-    assert!(problems.is_empty(), "{}", problems.join("\n"));
+    });
+}
+
+/// A GPU with small textures still shows a large sheet.
+#[test]
+fn a_sheet_larger_than_the_gpu_allows_is_thinned_for_the_panel() {
+    let (width, height) = (7, 5);
+    let sheet = Sheet {
+        rgba: (0..width * height)
+            .flat_map(|at| [(at % width) as u8, (at / width) as u8, 0, 255])
+            .collect(),
+        width,
+        height,
+        cell: [7, 5],
+        directions: 1,
+        pixels_per_voxel: 1.0,
+        pivot: [0.0; 2],
+        pivot_world: [0.0; 3],
+        frames: Vec::new(),
+    };
+    let shown = |largest| {
+        let image = preview(&sheet, largest);
+        let at: Vec<_> = image.pixels.iter().map(|p| (p.r(), p.g())).collect();
+        assert_eq!(at.len(), image.size[0] * image.size[1]);
+        (image.size, at)
+    };
+    let (size, whole) = shown(7);
+    assert_eq!((size, whole[7]), ([7, 5], (0, 1)));
+    let (size, thinned) = shown(4);
+    assert_eq!(size, [4, 3]);
+    assert_eq!(thinned[..5], [(0, 0), (2, 0), (4, 0), (6, 0), (0, 2)]);
+    assert_eq!(shown(3).0, [3, 2]);
 }

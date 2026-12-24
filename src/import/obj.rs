@@ -9,14 +9,15 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use super::{image, to_linear, Material, Mesh};
+use crate::paths::shown;
 
 fn linear(value: f64) -> f64 {
     to_linear((value.clamp(0.0, 1.0) * 255.0).round() as u8)
 }
 
 pub(super) fn load(path: &Path) -> Result<Mesh, String> {
-    let bytes =
-        std::fs::read(path).map_err(|err| format!("Could not read {}: {err}", path.display()))?;
+    let file = shown(path);
+    let bytes = crate::fs::read(path).map_err(|err| format!("Could not read {file}: {err}"))?;
     let text = String::from_utf8_lossy(&bytes);
     let dir = path.parent().unwrap_or(Path::new("."));
     let mut mesh = Mesh::default();
@@ -38,7 +39,7 @@ pub(super) fn load(path: &Path) -> Result<Mesh, String> {
             continue;
         };
         let rest = line[keyword.len()..].trim();
-        let bad = |what: &str| format!("{} line {}: {what}", path.display(), number + 1);
+        let bad = |what: &str| format!("{file} line {}: {what}", number + 1);
         let floats = |text: &str| -> Result<Vec<f64>, String> {
             text.split_whitespace()
                 .map(|n| {
@@ -109,7 +110,7 @@ pub(super) fn load(path: &Path) -> Result<Mesh, String> {
                 }
             }
             "mtllib" => match super::beside(dir, rest) {
-                Ok(file) => match std::fs::read(&file) {
+                Ok(file) => match super::read_part(&file) {
                     Ok(body) => {
                         let mtl_dir = file.parent().unwrap_or(dir).to_path_buf();
                         materials(
@@ -120,9 +121,7 @@ pub(super) fn load(path: &Path) -> Result<Mesh, String> {
                             &mut textures,
                         );
                     }
-                    Err(err) => mesh
-                        .warnings
-                        .push(format!("Could not read {}: {err}", file.display())),
+                    Err(err) => mesh.warnings.push(err),
                 },
                 Err(err) => mesh.warnings.push(err),
             },
@@ -196,9 +195,8 @@ fn materials(
                 let slot = match textures.get(&file) {
                     Some(slot) => *slot,
                     None => {
-                        let decoded = std::fs::read(&file)
-                            .map_err(|err| format!("Could not read {}: {err}", file.display()))
-                            .and_then(|bytes| image::decode(&bytes, &file.display().to_string()));
+                        let decoded = super::read_part(&file)
+                            .and_then(|bytes| image::decode(&bytes, &shown(&file)));
                         let slot = match decoded {
                             Ok(texture) => {
                                 mesh.textures.push(texture);

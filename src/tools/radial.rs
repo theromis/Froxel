@@ -323,8 +323,9 @@ pub fn radial_relief(cells: &HashMap<Cell, u8>, spec: &RadialSpec) -> Result<Rad
         f64::from(min[pa] + max[pa]) / 2.0,
         f64::from(min[pb] + max[pb]) / 2.0,
     ]);
-    if center.iter().any(|v| !v.is_finite()) {
-        return Err("center must be two finite numbers".into());
+    // The arcs round it are walked cell by cell.
+    if center.iter().any(|v| !(-4096.0..=4096.0).contains(v)) {
+        return Err("center must be two finite numbers within -4096..=4096".into());
     }
     let region = Region::new(
         (min[0], min[1], min[2]),

@@ -24,6 +24,16 @@ The desktop app opens network connections only when you ask for them: the
 `froxel mcp --connect` connects to the address you pass it. Nothing is sent
 anywhere else.
 
+## Browser
+
+The browser version runs on your device. The page loads its own files from
+the site that hosts it and makes no other connection: nothing you open, draw,
+or save is uploaded. Documents, settings, and recovery copies stay in this
+browser's storage for that site. Clearing the site's data or closing a
+private window deletes them, and a browser may delete them itself (Safari
+after seven days of browsing without using the site), so download the files
+you want to keep. There are no cookies and no trackers.
+
 ## Contact
 
 Questions about this policy:

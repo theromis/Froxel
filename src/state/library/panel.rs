@@ -1,7 +1,7 @@
 use super::*;
+use crate::state::NextDocument;
 use egui::{vec2, Color32, RichText, TextureHandle, Ui};
 use std::collections::HashMap;
-use std::thread::JoinHandle;
 use std::time::Duration;
 
 const INSERT_TIP: &str = tr_mark!("Add visible cells beside this scene as static objects. Rig, scripts and strands stay in the library.");
@@ -46,7 +46,7 @@ pub(super) fn render_thumbnail(doc: &Session, yaw: f32) -> Result<Thumbnail, Str
 struct Job {
     index: usize,
     generation: u64,
-    worker: JoinHandle<Result<Thumbnail, String>>,
+    worker: crate::job::Job<Result<Thumbnail, String>>,
 }
 
 #[derive(Default)]
@@ -91,7 +91,7 @@ impl Library {
         self.assets.clear();
         self.message.clear();
         if let Some(root) = home() {
-            if root.is_dir() {
+            if fs::is_dir(&root) {
                 match files(&root, tr_mark!("My models"), true) {
                     Ok(assets) => self.assets.extend(assets),
                     Err(e) => self.message = e,
@@ -162,10 +162,7 @@ impl Library {
         if self.job.is_none() && !self.images.contains_key(&i) {
             let source = asset.source.clone();
             let yaw = -60. + 90. * f32::from(*self.angles.get(&i).unwrap_or(&0));
-            match std::thread::Builder::new()
-                .name("model-preview".into())
-                .spawn(move || thumbnail(source, yaw))
-            {
+            match crate::job::spawn("model-preview", None, move || thumbnail(source, yaw)) {
                 Ok(worker) => {
                     self.job = Some(Job {
                         index: i,
@@ -256,7 +253,7 @@ impl Library {
                 {
                     self.message = asset.findings.join(" · ");
                 }
-                ui.horizontal(|ui| {
+                ui.horizontal_wrapped(|ui| {
                     if ui
                         .button(tr!("Open copy"))
                         .on_hover_text(crate::i18n::tr(OPEN_TIP))
@@ -327,7 +324,9 @@ impl Library {
     }
 
     /// Open `bytes` as an unsaved copy, or insert their visible cells, and
-    /// close the library. Nothing changes when the user keeps the document.
+    /// close the library. Nothing changes when the user keeps the document;
+    /// a window that asks about it itself does so once the library is closed,
+    /// so there the variation stays for the next visit.
     fn deliver(
         &mut self,
         session: &mut Session,
@@ -336,16 +335,19 @@ impl Library {
         bytes: Vec<u8>,
         open: bool,
     ) -> Result<(), String> {
+        let asks = open && session.asks_in_window && session.has_unsaved_changes();
         if !open {
             session.insert_voxels(&name, &bytes, None)?;
         } else if crate::mobile::active() {
             mobile.open_library_copy(session, name, bytes);
-        } else if session.confirm_close() {
-            session.open_library_copy(&name, &bytes)?;
-        } else {
+        } else if !session.request_document(NextDocument::Library(name, bytes))? {
             return Ok(());
         }
-        self.close(session);
+        if asks {
+            session.library_open = false;
+        } else {
+            self.close(session);
+        }
         Ok(())
     }
 
@@ -408,7 +410,9 @@ impl Library {
             self.variation = None;
         } else if ctx.input(|i| i.key_pressed(egui::Key::Escape))
             || (!crate::menu::native()
-                && ctx.input_mut(|i| i.consume_shortcut(&crate::menu::Action::Library.shortcut())))
+                && crate::menu::Action::Library
+                    .shortcut()
+                    .is_some_and(|keys| ctx.input_mut(|i| i.consume_shortcut(&keys))))
         {
             self.close(session);
             return;
@@ -441,7 +445,11 @@ impl Library {
                     self.save_name =
                         Some(session.document_name().trim_end_matches(".vox").to_string());
                 }
-                if !cfg!(any(target_os = "ios", target_os = "android"))
+                if !cfg!(any(
+                    target_os = "ios",
+                    target_os = "android",
+                    target_arch = "wasm32"
+                ))
                     && crate::icons::button(
                         ui,
                         crate::icons::glyph::FOLDER_OPEN,
@@ -450,7 +458,7 @@ impl Library {
                     .on_hover_text(crate::i18n::tr(PICK_TIP))
                         .clicked()
                 {
-                    if let Some(path) = dialog::pick_folder(tr!("Model library")) {
+                    if let Some(path) = dialog::pick_folder(tr!("Model library"), "") {
                         self.set_folder(Some(path));
                     }
                 }
@@ -529,6 +537,12 @@ impl Library {
                     }
                     ui.label(crate::i18n::tr_status(&self.message));
                 });
+            }
+            // The status line is not on this page, and a model that the
+            // browser refuses is only here.
+            #[cfg(target_arch = "wasm32")]
+            if let Some(refusal) = crate::web::refusal() {
+                ui.label(crate::i18n::tr_status(&refusal));
             }
             if self.variation.is_some() {
                 ui.separator();
@@ -712,13 +726,42 @@ mod tests {
         assert!(doc.snapshot() == before && doc.selected == selected && !doc.can_undo());
     }
 
+    /// A browser's window asks about unsaved changes once the library is
+    /// closed, and Cancel there must not cost the chosen parameters.
+    #[test]
+    fn a_variation_stays_while_the_window_asks_about_the_open_document() {
+        let mut library = Library {
+            assets: starters(),
+            ..Library::default()
+        };
+        let lily = library.find("Lily Pad");
+        let bytes = library.assets[lily].source.bytes().unwrap();
+        let mut mobile = crate::mobile::MobileUi::default();
+        for unsaved in [true, false] {
+            let mut doc = Session::new();
+            doc.asks_in_window = true;
+            doc.library_open = true;
+            if unsaved {
+                doc.mark_unsaved();
+            }
+            library
+                .act(Action::Customize(lily), &mut doc, &mut mobile)
+                .unwrap();
+            let name = "Lily Pad".to_string();
+            library
+                .deliver(&mut doc, &mut mobile, name, bytes.clone(), true)
+                .unwrap();
+            assert!(doc.file_request.is_some());
+            assert!(!doc.library_open);
+            assert_eq!(library.variation.is_some(), unsaved);
+        }
+    }
+
     /// The library in every interface language, on a phone and a desktop:
     /// no text cut off by the window or its row.
     #[test]
     fn every_language_fits_the_library() {
-        let mut problems = Vec::new();
-        for language in crate::i18n::LANGUAGES {
-            crate::i18n::set_for_this_thread(language.code);
+        crate::panels::in_every_language(|problems| {
             let mut library = Library {
                 assets: starters(),
                 ..Library::default()
@@ -741,12 +784,10 @@ mod tests {
                     output = Some(out);
                 }
                 for cut in crate::panels::cut_texts(&output.unwrap(), w) {
-                    problems.push(format!("{} at {w}: {cut}", language.code));
+                    problems.push(format!("at {w}: {cut}"));
                 }
             }
-        }
-        crate::i18n::set_for_this_thread("en");
-        assert!(problems.is_empty(), "{}", problems.join("\n"));
+        });
     }
 
     /// The cards reach the window's right edge at every width, with no empty

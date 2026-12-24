@@ -1,8 +1,9 @@
 //! The editor's local model library. Only the bundled recipes run. External
 //! catalogs contribute VOX data and display metadata, never commands.
 use super::{dialog, storage, Session};
+use crate::fs;
+use crate::paths::shown;
 use serde_json::Value;
-use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 mod panel;
@@ -28,7 +29,7 @@ impl Source {
     fn bytes_with_limit(&self, limit: std::time::Duration) -> Result<Vec<u8>, String> {
         match self {
             Self::Frog => Ok(include_bytes!("../../../examples/frog.vox").to_vec()),
-            Self::File(path) => fs::read(path).map_err(|e| format!("{}: {e}", path.display())),
+            Self::File(path) => fs::read(path).map_err(|e| format!("{}: {e}", shown(path))),
             Self::Script(name, text) => {
                 let mut doc = Session::new();
                 doc.replace_empty();
@@ -481,10 +482,10 @@ fn files(root: &Path, category: &str, scripts: bool) -> Result<Vec<Asset>, Strin
 
 fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
     let manifest = root.join("library.json");
-    if !manifest.exists() {
+    if !fs::exists(&manifest).unwrap_or(false) {
         return files(root, tr_mark!("Folder"), false);
     }
-    if manifest.is_symlink() {
+    if fs::is_symlink(&manifest) {
         return Err(tr!("Choose the original catalog folder.").into());
     }
     let data: Value = serde_json::from_slice(&fs::read(manifest).map_err(|e| e.to_string())?)
@@ -499,7 +500,7 @@ fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
         }
         let dir = root.join(folder);
         let path = dir.join("model.vox");
-        if dir.is_symlink() || path.is_symlink() || !path.is_file() {
+        if fs::is_symlink(&dir) || fs::is_symlink(&path) || !fs::is_file(&path) {
             return Err(trf!("Missing or linked model for {0}", name));
         }
         let mut asset = Asset::new(
@@ -516,7 +517,7 @@ fn catalog(root: &Path) -> Result<Vec<Asset>, String> {
             .map(String::from)
             .collect();
         let report = dir.join("report.json");
-        if !report.is_symlink() && report.is_file() {
+        if !fs::is_symlink(&report) && fs::is_file(&report) {
             if let Some(report) = fs::read(report)
                 .ok()
                 .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
@@ -579,7 +580,9 @@ fn model_path(root: &Path, name: &str) -> Result<PathBuf, String> {
                 .file_stem()
                 .is_some_and(|stem| stem.to_string_lossy().eq_ignore_ascii_case(name))
     };
-    if path.exists() || fs::read_dir(root).is_ok_and(|list| list.flatten().any(taken)) {
+    if fs::exists(&path).unwrap_or(false)
+        || fs::read_dir(root).is_ok_and(|list| list.flatten().any(taken))
+    {
         return Err(tr!("That name is taken. Choose another name.").into());
     }
     Ok(path)
@@ -592,7 +595,7 @@ fn save_copy(doc: &Session, root: &Path, name: &str) -> Result<(), String> {
 fn save_bytes(root: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
     let path = model_path(root, name)?;
     fs::create_dir_all(root).map_err(|e| e.to_string())?;
-    storage::snapshot(&path, bytes).map_err(|e| trf!("Could not write {0}: {1}", path.display(), e))
+    storage::snapshot(&path, bytes).map_err(|e| trf!("Could not write {0}: {1}", shown(&path), e))
 }
 
 fn load_favorites(root: &Path) -> std::collections::BTreeSet<String> {

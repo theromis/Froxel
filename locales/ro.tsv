@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (omise: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Acoperirea a păstrat {0} din {1} celule atinse, {2} pentru părțile subțiri.
+	 It is kept in this browser. Download makes it a file.	 Este păstrat în acest browser. Descărcare îl face un fișier.
 	 Neck cut: {0} cells.	 Tăietură la gât, celule: {0}.
 	 Split {0} cells into {1}.	 Celule divizate: {0}, în {1}.
 	 The mesh has {0} open edges.	 Muchii deschise ale mesh-ului: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Mărime așchie
 	Choose a .glb, .gltf, or .obj to import.	Alege un .glb, .gltf sau .obj de importat.
 	Choose a file name without a path.	Alege un nume de fișier fără cale.
+	Choose a file of this kind: {0}.	Alegeți un fișier de acest tip: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Alegeți un folder cu fișiere VOX sau o bibliotecă generată care conține library.json
 	Choose a mesh and import it.	Alegeți un mesh și importați-l.
 	Choose a model name without a path.	Alegeți un nume de model fără cale.
@@ -398,10 +400,14 @@
 	Corners	Colțuri
 	Corners (26)	Colțuri (26)
 	Could not create {0}: {1}	Nu s-a putut crea {0}: {1}
+	Could not delete {0}: {1}	Nu s-a putut șterge {0}: {1}
+	Could not read the file: {0}	Nu s-a putut citi fișierul: {0}
+	Could not read this browser's storage: {0}	Nu s-a putut citi spațiul de stocare al acestui browser: {0}
 	Could not read {0}: {1}	Nu s-a putut citi {0}: {1}
 	Could not remember folder: {0}	Folderul nu a putut fi reținut: {0}
 	Could not save favorites: {0}	Favoritele nu au putut fi salvate: {0}
 	Could not start the modifiers: {0}	Modificatorii nu au putut porni: {0}
+	Could not store files in this browser: {0}	Fișierele nu au putut fi păstrate în acest browser: {0}
 	Could not write {0}: {1}	Nu s-a putut scrie {0}: {1}
 	Count	Număr
 	Count parts	Numără părțile
@@ -481,6 +487,7 @@
 	Delete copy	Șterge copia
 	Delete key	Șterge cheia
 	Delete the selected point, or the strand (Delete)	Șterge punctul selectat sau firul (Delete)
+	Deleted {0}.	S-a șters {0}.
 	Denoise	Eliminare zgomot
 	Denoise\n{0}	Eliminare zgomot\n{0}
 	Density	Densitate
@@ -505,6 +512,8 @@
 	Don't Save	Nu salva
 	Don't save	Nu salva
 	Down	Jos
+	Download	Descărcare
+	Downloaded {0}.	S-a descărcat {0}.
 	Downscale	Reducere rezoluție
 	Drag a box.	Trageți o cutie.
 	Drag a rectangle.	Trageți un dreptunghi.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inversare preia fiecare celulă pe care cutiile și sloturile nu o selectează. Copiere lasă celulele și în obiectul activ.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   lipsă {1}%   exces {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, lipsă {1}%, exces {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, lipsă {1}%, exces {2}%. Suprapunere: {3}
 	Island	Insulă
 	Isolate	Izolare
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Axa în jurul căreia se repetă adânciturile.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Cutia x y z în celule; 0 urmează proporțiile vederilor, deci 0 20 0 este o creatură lungă de 20 de celule.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Cutia x y z în celule; fiecare vedere este întinsă la ea. Gol preia vederile la Celule / px.
+	The browser has stored the files now.	Browserul a păstrat acum fișierele.
 	The brush's shape	Forma pensulei
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Centrul părții de scalat, în celule locale. Cu o selecție, se folosește centrul ei.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Conturul închis în plan, în celule locale, câte un punct pe linie: x y. Fiecare celulă solidă din afara suprafeței dispare, de exemplu laturile unei coce care se îngustează spre chilă.

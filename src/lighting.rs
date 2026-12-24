@@ -16,6 +16,8 @@ use std::sync::Arc;
 use glam::Vec3;
 use serde_json::{json, Map, Value};
 
+use crate::paths::shown;
+
 /// The fields a lighting object takes.
 const KEYS: [&str; 11] = [
     "preset",
@@ -157,7 +159,7 @@ impl Lut {
     pub fn read(path: &Path) -> Result<Lut, String> {
         let image = crate::sheet::read_png(path)?;
         Lut::from_rgba(image.width, image.height, &image.rgba)
-            .map_err(|err| format!("{}: {err}", path.display()))
+            .map_err(|err| format!("{}: {err}", shown(path)))
     }
 
     pub fn from_rgba(width: u32, height: u32, rgba: &[u8]) -> Result<Lut, String> {
@@ -258,12 +260,12 @@ fn presets_of(found: Value, what: &str) -> Result<Map<String, Value>, String> {
 }
 
 fn read_file(path: &Path) -> Result<Source, String> {
-    let text = std::fs::read_to_string(path)
-        .map_err(|err| format!("Could not read {}: {err}", path.display()))?;
-    let found: Value = serde_json::from_str(&text)
-        .map_err(|err| format!("{} is not JSON: {err}", path.display()))?;
+    let text = crate::fs::read_to_string(path)
+        .map_err(|err| format!("Could not read {}: {err}", shown(path)))?;
+    let found: Value =
+        serde_json::from_str(&text).map_err(|err| format!("{} is not JSON: {err}", shown(path)))?;
     Ok(Source {
-        presets: presets_of(found, &path.display().to_string())?,
+        presets: presets_of(found, &shown(path))?,
         dir: path.parent().map(Path::to_path_buf).unwrap_or_default(),
     })
 }
@@ -287,7 +289,7 @@ impl Presets {
                 )
             }
         }
-        if let Some(path) = user_file().filter(|path| path.is_file()) {
+        if let Some(path) = user_file().filter(|path| crate::fs::is_file(path)) {
             sources.push(read_file(&path)?);
         }
         let builtin: Value = serde_json::from_str(BUILTIN).expect("built-in presets");
@@ -416,7 +418,7 @@ impl Presets {
             }
             let value = match (key.as_str(), value) {
                 ("lut", Value::String(path)) if Path::new(path).is_relative() => {
-                    json!(dir.join(path).display().to_string())
+                    json!(crate::paths::beside(dir, path).display().to_string())
                 }
                 _ => value.clone(),
             };

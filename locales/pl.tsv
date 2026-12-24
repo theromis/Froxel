@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (pominięto: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Pokrycie zachowało {0} z {1} dotkniętych komórek, dla cienkich części: {2}.
+	 It is kept in this browser. Download makes it a file.	 Jest przechowywany w tej przeglądarce. Pobierz tworzy z niego plik.
 	 Neck cut: {0} cells.	 Cięcie szyi, komórki: {0}.
 	 Split {0} cells into {1}.	 Wydzielone komórki: {0}, do {1}.
 	 The mesh has {0} open edges.	 Otwarte krawędzie siatki: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Rozmiar odprysku
 	Choose a .glb, .gltf, or .obj to import.	Wybierz plik .glb, .gltf lub .obj do importu.
 	Choose a file name without a path.	Wybierz nazwę pliku bez ścieżki.
+	Choose a file of this kind: {0}.	Wybierz plik tego typu: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Wybierz folder plików VOX lub wygenerowaną bibliotekę zawierającą library.json
 	Choose a mesh and import it.	Wybierz siatkę i zaimportuj ją.
 	Choose a model name without a path.	Wybierz nazwę modelu bez ścieżki.
@@ -398,10 +400,14 @@
 	Corners	Narożniki
 	Corners (26)	Narożniki (26)
 	Could not create {0}: {1}	Nie udało się utworzyć {0}: {1}
+	Could not delete {0}: {1}	Nie udało się usunąć {0}: {1}
+	Could not read the file: {0}	Nie udało się odczytać pliku: {0}
+	Could not read this browser's storage: {0}	Nie udało się odczytać pamięci tej przeglądarki: {0}
 	Could not read {0}: {1}	Nie udało się odczytać {0}: {1}
 	Could not remember folder: {0}	Nie udało się zapamiętać folderu: {0}
 	Could not save favorites: {0}	Nie udało się zapisać ulubionych: {0}
 	Could not start the modifiers: {0}	Nie udało się uruchomić modyfikatorów: {0}
+	Could not store files in this browser: {0}	Nie udało się zapisać plików w tej przeglądarce: {0}
 	Could not write {0}: {1}	Nie udało się zapisać {0}: {1}
 	Count	Liczba
 	Count parts	Licz części
@@ -481,6 +487,7 @@
 	Delete copy	Usuń kopię
 	Delete key	Usuń klucz
 	Delete the selected point, or the strand (Delete)	Usuń zaznaczony punkt lub pasmo (Delete)
+	Deleted {0}.	Usunięto {0}.
 	Denoise	Odszumianie
 	Denoise\n{0}	Odszumianie\n{0}
 	Density	Gęstość
@@ -505,6 +512,8 @@
 	Don't Save	Nie zapisuj
 	Don't save	Nie zapisuj
 	Down	W dół
+	Download	Pobierz
+	Downloaded {0}.	Pobrano {0}.
 	Downscale	Zmniejszenie
 	Drag a box.	Przeciągnij pudełko.
 	Drag a rectangle.	Przeciągnij prostokąt.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Odwróć bierze każdą komórkę, której pudełka i sloty nie zaznaczają. Kopiuj zostawia komórki także w aktywnym obiekcie.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   brak {1}%   nadmiar {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, brakuje {1}%, nadmiar {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, brakuje {1}%, nadmiar {2}%. Nakładka: {3}
 	Island	Wyspa
 	Isolate	Izoluj
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Oś, wokół której powtarzają się wgłębienia.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Pudełko x y z w komórkach; 0 podąża za proporcjami widoków, więc 0 20 0 to stworzenie długie na 20 komórek.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Pudełko x y z w komórkach; każdy widok jest do niego rozciągany. Puste bierze widoki wg Komórki / px.
+	The browser has stored the files now.	Przeglądarka zapisała już pliki.
 	The brush's shape	Kształt pędzla
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Środek części do skalowania, w komórkach lokalnych. Przy zaznaczeniu używany jest jego środek.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Zamknięty kontur rzutu w komórkach lokalnych, jeden punkt na wiersz: x y. Każda pełna komórka poza powierzchnią znika, np. boki kadłuba zwężające się ku stępce.

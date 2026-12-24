@@ -331,12 +331,16 @@ pub(super) fn render_still(
         albedo: albedo_path.as_deref(),
         normal: normal_path.as_deref(),
     };
-    let started = std::time::Instant::now();
-    let written = render_views_to(session, &job, &path, &views, cache);
+    let started = crate::clock::Instant::now();
+    // Even a panic leaves the document's own settings behind.
+    let written = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        render_views_to(session, &job, &path, &views, cache)
+    }));
     let seconds = started.elapsed().as_secs_f64();
     session.pose = saved_pose;
     session.show_bones = saved_bones;
     crate::still::finish(session, saved);
+    let written = written.unwrap_or_else(|panic| std::panic::resume_unwind(panic));
     let mut reply = json!({
         "path": path,
         "width": width,

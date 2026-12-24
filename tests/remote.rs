@@ -205,6 +205,86 @@ fn a_panic_in_a_method_is_an_error_and_the_document_is_put_back() {
     assert_eq!(got["palette"], 0);
 }
 
+/// A script's options may hold null. A panic would end the editor in a
+/// browser, which cannot catch it.
+#[test]
+fn bark_takes_null_for_an_axis_or_points_left_out() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let mut args = json!({"x0": 0, "y0": 0, "z0": 0, "x1": 15, "y1": 7, "z1": 7, "palette": 2});
+    apply(&mut session, "voxel.fill", &args).unwrap();
+    args.as_object_mut().unwrap().remove("palette");
+    args["palettes"] = json!([3, 4]);
+    args["axis"] = json!(null);
+    let err = apply(&mut session, "voxel.bark", &args).unwrap_err();
+    assert!(err.contains("axis or points is required"), "{err}");
+    args["points"] = json!([[0, 4, 4], [15, 4, 4]]);
+    let reply = apply(&mut session, "voxel.bark", &args).unwrap();
+    assert!(reply["plates"].as_i64().unwrap() > 0, "{reply}");
+}
+
+/// A script may give any number. A walk over a billion cells or a time no
+/// clock has would end the editor in a browser.
+#[test]
+fn numbers_too_large_to_walk_or_wait_do_no_harm() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let block = json!({"x0": 0, "y0": 0, "z0": 0, "x1": 7, "y1": 7, "z1": 7, "palette": 2});
+    apply(&mut session, "voxel.fill", &block).unwrap();
+    let far = json!({"palette": 7, "points": [[1e9, 4, 8], [4, 4, 8]]});
+    let err = apply(&mut session, "voxel.surface_stroke", &far).unwrap_err();
+    assert!(err.contains("points has 1000000000"), "{err}");
+    let stack = |z: i64| {
+        json!({"modifiers": [
+            {"type": "noise", "amplitude": 1, "scale": 4, "seed": u32::MAX},
+            {"type": "array", "count": 2, "offset": [8, 0, z]},
+        ]})
+    };
+    let err = apply(&mut session, "modifiers.set", &stack(i64::MIN)).unwrap_err();
+    assert!(err.contains("offset has -9223372036854775808"), "{err}");
+    apply(&mut session, "modifiers.set", &stack(0)).unwrap();
+    apply(&mut session, "modifiers.set", &json!({"modifiers": []})).unwrap();
+    let mesh = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/mesh/parts.glb");
+    let err = apply(
+        &mut session,
+        "mesh.import",
+        &json!({"path": mesh, "voxelSize": 1e-9}),
+    )
+    .unwrap_err();
+    assert!(err.contains("at most 256 per axis"), "{err}");
+    let tiles = std::env::temp_dir().join("froxel-hole-size.glb");
+    let err = apply(
+        &mut session,
+        "mesh.export_tileset",
+        &json!({"path": tiles, "tileSize": [8, 8, 8], "collision": {"holeSize": 0}}),
+    )
+    .unwrap_err();
+    assert!(err.contains("holeSize must be"), "{err}");
+    let far = json!({"palette": 7, "points": [[9e5, 4, 8], [4, 4, 8]]});
+    let err = apply(&mut session, "voxel.surface_stroke", &far).unwrap_err();
+    assert!(err.contains("points must be"), "{err}");
+    // The sides of this box wrap to a small one.
+    let mut far = block.clone();
+    far["x0"] = json!(i32::MIN);
+    for space in ["local", "world"] {
+        far["space"] = json!(space);
+        let err = apply(&mut session, "voxel.fill", &far).unwrap_err();
+        assert!(err.contains("x0 has -2147483648"), "{err}");
+    }
+    let lens = json!({"path": "lens.png", "aperture": 1e38});
+    let err = apply(&mut session, "render", &lens).unwrap_err();
+    assert!(err.contains("aperture must be"), "{err}");
+    let far = json!({"kind": "flutes", "count": 10, "from": 2, "to": 7, "center": [9e5, 0]});
+    let err = apply(&mut session, "voxel.radial_relief", &far).unwrap_err();
+    assert!(err.contains("center must be"), "{err}");
+    session.objects[0].script.source = "let a = 1;".into();
+    for seconds in [1e18, 1e300] {
+        let wait = json!({"timeoutSeconds": seconds});
+        let got = format!("{:?}", apply(&mut session, "script.regenerate", &wait));
+        assert!(!got.contains("internal error"), "{got}");
+    }
+}
+
 #[test]
 fn renamed_options_take_the_new_and_the_old_name_but_not_both() {
     let mut session = Session::new();

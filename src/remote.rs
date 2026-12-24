@@ -279,9 +279,11 @@ impl RenderCache {
 
     /// Encode and write the GPU frames' PNGs on another thread, so the next
     /// frame traces while the last one is compressed. [`Self::finish`]
-    /// waits for them.
+    /// waits for them. The browser has no such thread.
     fn write_in_background(&mut self) {
-        self.writer.get_or_insert_with(PngWriter::new);
+        if !cfg!(target_arch = "wasm32") {
+            self.writer.get_or_insert_with(PngWriter::new);
+        }
     }
 
     /// Wait for the PNGs written in the background; the first error.
@@ -375,6 +377,9 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
     // A box given as min and max becomes the corners every tool reads,
     // before the world-space hand-off moves them.
     let mut params = params;
+    if let Some(args) = params.as_object() {
+        crate::ops::check_far(method, args)?;
+    }
     crate::ops::bounds::normalize_method(method, &mut params)?;
     // split_parts reads its own space: its points are in the source's frame;
     // set_marker shifts by its marker object, which need not be the active one.
@@ -965,7 +970,9 @@ fn apply_unguarded(session: &mut Session, method: &str, params: &Value) -> Resul
                         .as_f64()
                         .filter(|seconds| seconds.is_finite() && *seconds >= 0.0)
                         .ok_or("timeoutSeconds must be a number >= 0")?;
-                    (seconds > 0.0).then(|| std::time::Duration::from_secs_f64(seconds))
+                    std::time::Duration::try_from_secs_f64(seconds)
+                        .ok()
+                        .filter(|_| seconds > 0.0)
                 }
             };
             session.regenerate_script_within(index, timeout)?;

@@ -133,7 +133,7 @@ pub(super) fn apply_batch(session: &mut Session, params: &Value) -> Result<Value
         Ok(results) => results,
         Err(err) => {
             for path in &written {
-                let _ = std::fs::remove_file(path);
+                let _ = crate::fs::remove_file(path);
             }
             return Err(err);
         }

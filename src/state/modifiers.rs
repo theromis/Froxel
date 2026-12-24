@@ -5,10 +5,11 @@
 //! exists the object's `cells` are its result: an edit by hand is not lost,
 //! but the stack refuses to run over it until it is baked or removed.
 use super::{Cell, Cells, Session};
+use crate::clock::Instant;
+use crate::job::Job;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::Instant;
 
 /// The error of an evaluation stopped by its cancel flag.
 pub const CANCELLED: &str = "The modifiers were cancelled.";
@@ -441,7 +442,7 @@ pub(crate) struct ModifierJob {
     cells: Cells,
     stack: Stack,
     cancel: Arc<AtomicBool>,
-    handle: Option<std::thread::JoinHandle<Result<Cells, String>>>,
+    handle: Option<Job<Result<Cells, String>>>,
     started: Instant,
 }
 
@@ -571,9 +572,8 @@ impl Session {
         let work = stack.clone();
         let translation = object.translation;
         let flag = cancel.clone();
-        let handle = std::thread::Builder::new()
-            .name("modifiers".into())
-            .spawn(move || work.evaluate_until(translation, MAX_STACK_CELLS, &flag))
+        let run = move || work.evaluate_until(translation, MAX_STACK_CELLS, &flag);
+        let handle = crate::job::spawn("modifiers", None, run)
             .map_err(|e| tr_fmt!("Could not start the modifiers: {0}", e))?;
         self.modifier_job = Some(ModifierJob {
             index,

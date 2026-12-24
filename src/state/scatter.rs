@@ -122,6 +122,12 @@ impl ScatterSpec {
     }
 }
 
+/// The voxels of a plan's copies of `cells` voxels, together.
+fn plan_cells(cells: usize, plan: &[Placement]) -> u64 {
+    let blocks: u64 = plan.iter().map(|p| (p.scale as u64).pow(3)).sum();
+    cells as u64 * blocks
+}
+
 /// Palette indices 1..=255 from text apart by spaces or commas; anything
 /// else is left out.
 pub fn parse_slots(text: &str) -> Vec<u8> {
@@ -386,7 +392,18 @@ impl Session {
                 scale,
             });
         }
+        self.check_copies(index, &out)?;
         Ok(out)
+    }
+
+    /// [`Session::check_room`] for a plan's copies of `index`.
+    fn check_copies(&self, index: usize, plan: &[Placement]) -> Result<(), String> {
+        let object = &self.objects[index];
+        let cells = match &object.link {
+            Some(link) => link.template.cells.len(),
+            None => object.cells.len(),
+        };
+        self.check_room(plan_cells(cells, plan))
     }
 
     /// Scatter linked copies of `index` (made a template when it is not
@@ -417,6 +434,7 @@ impl Session {
         if plan.len() > MAX_PLACEMENTS {
             return Err(format!("a scatter places at most {MAX_PLACEMENTS} copies"));
         }
+        self.check_copies(index, plan)?;
         self.commit();
         self.checkpoint();
         self.ensure_template(index);
@@ -738,6 +756,12 @@ impl Session {
         );
         let placement = Placement { base, turns, scale };
         let source = stroke.source;
+        let mut plan = stroke.placements.clone();
+        plan.push(placement);
+        if let Err(err) = self.check_copies(source, &plan) {
+            self.status = err;
+            return;
+        }
         let boxes = self.planned_boxes(source, &[placement]);
         let stroke = self.instance_scatter.stroke.as_mut().expect("checked");
         stroke.kept.push(base);

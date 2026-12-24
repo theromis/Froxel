@@ -4,7 +4,7 @@
 
 use egui::{RichText, Ui};
 
-use super::{prop_drag, prop_label};
+use super::{grid_check, prop_drag, prop_label};
 use super::{section, DIM};
 use crate::state::{EditorMode, Session, DEFORM_OPS, DIRECTIONS, POLYGON_PLANES};
 
@@ -355,7 +355,7 @@ pub(super) fn blend(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "blend_shapes", "mirror");
-                ui.checkbox(&mut panel.mirror, tr!("Mirror x"));
+                grid_check(ui, &mut panel.mirror, tr!("Mirror x"));
                 ui.end_row();
             });
         ui.horizontal_wrapped(|ui| {

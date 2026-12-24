@@ -1,12 +1,22 @@
 # Progress and hand-off
 
-State of the work as of 2026-12-19, for a contributor who
+State of the work as of 2026-12-24, for a contributor who
 picks it up. Read [CLAUDE.md](../CLAUDE.md) first: its layout, test, parity,
 formatting, release and Git rules apply to every agent. Update this file
 when the state below changes.
 
 ## Where things stand
 
+- The browser version ([web.md](web.md)) is new on `main` and in no release.
+  It is tested on this Mac: the native suite, Clippy for
+  `wasm32-unknown-unknown`, `tests/build_web.py`, and the built page in Chrome,
+  by `tests/web_page.py` with WebGPU and WebGL 2 and by hand. Build it with
+  `lockf -k "$HOME/.cache/one-build.lock" python3 tools/build_web.py`. Not
+  tried yet: Firefox, Safari, a real touch screen, a trackpad, and Save Render
+  with Bloom.
+  Its public address is not chosen; it cannot change afterwards without
+  people losing sight of their files
+  ([web.md](web.md#put-it-on-a-site)).
 - 0.8.2 (store build 80299) is prepared; only Froxel Space is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist.
 - 0.8.1 (store build 80199) was published on GitHub and to the package
@@ -30,7 +40,7 @@ when the state below changes.
   generates rectangular cells locally and runs on every checkout.
 
 - The viewport now instances repeated chunk geometry. Run
-  `cargo test --offline --bin froxel viewport_instances_on_device -- --ignored --nocapture`
+  `cargo test --offline --bin froxel on_device -- --ignored --nocapture`
   with a GPU for pixel readback and island draw counts. The CPU scene
   benchmark retains the previous per-object reference for comparison.
 - The [Godot bridge](bridges.md) supports static triangle collisions. Set
@@ -68,7 +78,7 @@ when the state below changes.
   three interface fixes came of it); the iPhone was not attached, so it
   stays open. The plan entry lists what is left.
 - Recovery in 0.7.0 keeps one copy, since 0.8.0 one per document.
-- `cargo test --offline --bin froxel` passes 1229 tests (8 ignored).
+- `cargo test --offline --bin froxel` passes 1291 tests (9 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 runs a release build of `9e7b3d5` (2026-12-16); the iPhone

@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (ignorés : {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 La couverture a gardé {0} des {1} cellules touchées, {2} pour les parties fines.
+	 It is kept in this browser. Download makes it a file.	 Il est conservé dans ce navigateur. Télécharger en fait un fichier.
 	 Neck cut: {0} cells.	 Coupe du cou : {0} cellules.
 	 Split {0} cells into {1}.	 {0} cellules scindées en {1}.
 	 The mesh has {0} open edges.	 Le maillage a {0} arêtes ouvertes.
@@ -313,6 +314,7 @@
 	Chip size	Taille des éclats
 	Choose a .glb, .gltf, or .obj to import.	Choisissez un fichier .glb, .gltf ou .obj à importer.
 	Choose a file name without a path.	Choisissez un nom de fichier sans chemin.
+	Choose a file of this kind: {0}.	Choisissez un fichier de ce type : {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Choisissez un dossier de fichiers VOX ou une bibliothèque générée contenant library.json
 	Choose a mesh and import it.	Choisissez un maillage et importez-le.
 	Choose a model name without a path.	Choisissez un nom de modèle sans chemin.
@@ -398,10 +400,14 @@
 	Corners	Coins
 	Corners (26)	Coins (26)
 	Could not create {0}: {1}	Impossible de créer {0} : {1}
+	Could not delete {0}: {1}	Impossible de supprimer {0} : {1}
+	Could not read the file: {0}	Impossible de lire le fichier : {0}
+	Could not read this browser's storage: {0}	Impossible de lire le stockage de ce navigateur : {0}
 	Could not read {0}: {1}	Impossible de lire {0} : {1}
 	Could not remember folder: {0}	Impossible de mémoriser le dossier : {0}
 	Could not save favorites: {0}	Impossible d'enregistrer les favoris : {0}
 	Could not start the modifiers: {0}	Impossible de lancer les modificateurs : {0}
+	Could not store files in this browser: {0}	Impossible d'enregistrer des fichiers dans ce navigateur : {0}
 	Could not write {0}: {1}	Impossible d'écrire {0} : {1}
 	Count	Nombre
 	Count parts	Compter les parties
@@ -481,6 +487,7 @@
 	Delete copy	Supprimer la copie
 	Delete key	Supprimer la clé
 	Delete the selected point, or the strand (Delete)	Supprime le point sélectionné, ou le brin (Suppr)
+	Deleted {0}.	{0} supprimé.
 	Denoise	Débruiter
 	Denoise\n{0}	Débruiter\n{0}
 	Density	Densité
@@ -505,6 +512,8 @@
 	Don't Save	Ne pas enregistrer
 	Don't save	Ne pas enregistrer
 	Down	Bas
+	Download	Télécharger
+	Downloaded {0}.	{0} téléchargé.
 	Downscale	Réduire
 	Drag a box.	Tracez une boîte.
 	Drag a rectangle.	Tracez un rectangle.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverser prend chaque cellule que les boîtes et emplacements ne sélectionnent pas. Copier laisse aussi les cellules dans l'objet actif.
 	IoR	IdR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   manquant {1}%   excédent {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, manquant {1} %, excédent {2} %.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, manquant {1} %, excédent {2} %. Superposition : {3}
 	Island	Île
 	Isolate	Isoler
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	L'axe autour duquel les renfoncements se répètent.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	La boîte x y z en cellules ; 0 suit les proportions des vues, donc 0 20 0 est une créature de 20 cellules de long.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	La boîte x y z en cellules ; chaque vue y est étirée. Vide prend les vues à Cellules / px.
+	The browser has stored the files now.	Le navigateur a maintenant enregistré les fichiers.
 	The brush's shape	La forme du pinceau
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Le centre de la partie à mettre à l'échelle, en cellules locales. Avec une sélection, son centre est utilisé.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Le contour fermé du plan en cellules locales, un point par ligne : x y. Toute cellule pleine hors de la surface disparaît, comme les flancs d'une coque se resserrant vers sa quille.

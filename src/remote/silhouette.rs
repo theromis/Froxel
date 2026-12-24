@@ -2609,7 +2609,7 @@ pub(crate) fn optimize_writes(
     }
     let dims: [u32; 3] = std::array::from_fn(|a| (hi[a] - lo[a] + 1) as u32);
     let (spec, downscaled) = optimize_spec(params, files, dims, palette)?;
-    let started = std::time::Instant::now();
+    let started = crate::clock::Instant::now();
     #[allow(unused_mut)]
     let mut load_ms: Option<u64> = None;
     let done = match semantic_arg(params)? {

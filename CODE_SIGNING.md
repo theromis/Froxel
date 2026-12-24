@@ -15,7 +15,8 @@ unsigned MSIX and the Store signs it with Microsoft's certificate when it
 publishes it. winget, Scoop, and Chocolatey install the same unsigned zip as
 the release, checked against its SHA-256.
 
-Linux and FreeBSD builds are not signed; check them against `SHA256SUMS.txt`.
+Linux, FreeBSD, and browser builds are not signed; check them against
+`SHA256SUMS.txt`.
 
 ## What gets signed
 
@@ -38,6 +39,8 @@ only after an approver checks the draft.
 Froxel sends no telemetry and no personal data. It opens network connections
 only when you ask for them: the `--control` and `--bridge` ports listen on
 `127.0.0.1`, and `froxel mcp --connect` connects to the address you pass it.
+The browser version loads its own files from the site that hosts it and
+nothing else.
 The Mac App Store build additionally runs in the App Sandbox: it reads and
 writes only its container, files you open or save, and folders you grant with
 File > Grant Folder Access….

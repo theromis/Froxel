@@ -7,7 +7,7 @@
 
 use egui::{RichText, Ui};
 
-use super::{choice_label, prop_check, prop_drag, prop_label};
+use super::{choice_label, file_field, grid_check, prop_check, prop_drag, prop_label};
 use super::{section, DIM};
 use crate::state::{EditorMode, Session, CAMERAS, SIDES};
 
@@ -49,16 +49,14 @@ pub(super) fn measure(ui: &mut Ui, session: &mut Session) {
         .show(ui, |ui| {
             prop_label(ui, "measure_sheet", "path");
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut panel.path)
-                        .hint_text(tr!("views.png"))
-                        .desired_width(150.0),
-                );
-                if ui
-                    .button("…")
-                    .on_hover_text(tr!("Choose the sheet PNG."))
-                    .clicked()
-                {
+                if file_field(
+                    ui,
+                    &mut panel.path,
+                    tr!("views.png"),
+                    150.0,
+                    "",
+                    tr!("Choose the sheet PNG."),
+                ) {
                     pick = true;
                 }
             });
@@ -107,16 +105,14 @@ pub(super) fn pixelate(ui: &mut Ui, session: &mut Session) {
         .show(ui, |ui| {
             prop_label(ui, "pixelate_views", "path");
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut panel.path)
-                        .hint_text(tr!("Carve's views"))
-                        .desired_width(150.0),
-                );
-                if ui
-                    .button("…")
-                    .on_hover_text(tr!("Choose the sheet PNG."))
-                    .clicked()
-                {
+                if file_field(
+                    ui,
+                    &mut panel.path,
+                    tr!("Carve's views"),
+                    150.0,
+                    "",
+                    tr!("Choose the sheet PNG."),
+                ) {
                     pick = true;
                 }
             });
@@ -163,10 +159,12 @@ pub(super) fn pixelate(ui: &mut Ui, session: &mut Session) {
                         .hint_text(tr!("pixelated.png"))
                         .desired_width(150.0),
                 );
-                if ui
-                    .button("…")
-                    .on_hover_text(tr!("Choose where to write the PNG."))
-                    .clicked()
+                // A browser downloads the picture under the name typed here.
+                if !cfg!(target_arch = "wasm32")
+                    && ui
+                        .button("…")
+                        .on_hover_text(tr!("Choose where to write the PNG."))
+                        .clicked()
                 {
                     pick_png = true;
                 }
@@ -218,13 +216,7 @@ pub(super) fn carve(ui: &mut Ui, session: &mut Session) {
                     .on_hover_text(tr!("Mirror the image left to right."));
             });
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut view.path)
-                        .hint_text(tr!("view.png"))
-                        .desired_width(150.0),
-                )
-                .on_hover_text(tr!("The PNG of this view. Several views can be crops of one sheet."));
-                if ui.button("…").on_hover_text(tr!("Choose the PNG.")).clicked() {
+                if file_field(ui, &mut view.path, tr!("view.png"), 150.0, tr!("The PNG of this view. Several views can be crops of one sheet."), tr!("Choose the PNG.")) {
                     pick = Some(row);
                 }
                 ui.add(
@@ -235,13 +227,7 @@ pub(super) fn carve(ui: &mut Ui, session: &mut Session) {
                 .on_hover_text(tr!("The view's rectangle in the image, in pixels: x y width height. Empty is the whole image."));
             });
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut view.depth)
-                        .hint_text(tr!("depth.png (optional)"))
-                        .desired_width(150.0),
-                )
-                .on_hover_text(tr!("A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used."));
-                if ui.button("…").on_hover_text(tr!("Choose the depth PNG.")).clicked() {
+                if file_field(ui, &mut view.depth, tr!("depth.png (optional)"), 150.0, tr!("A grey depth map of the same crop, white near and black far (an image generator's depth pass, or Depth Anything V2 with grayscale output). Cells in front of its surface are carved away, so a round form comes out round. With no view image the map's silhouette is used."), tr!("Choose the depth PNG.")) {
                     pick_depth = Some(row);
                 }
             });
@@ -273,7 +259,7 @@ pub(super) fn carve(ui: &mut Ui, session: &mut Session) {
                 background(ui, "carve-background", &mut panel.background);
                 ui.end_row();
                 choice_label(ui, "carve_from_views", "colour");
-                ui.checkbox(&mut panel.colour_views, tr!("From views"));
+                grid_check(ui, &mut panel.colour_views, tr!("From views"));
                 ui.end_row();
                 prop_label(ui, "carve_from_views", "shell");
                 ui.add(egui::DragValue::new(&mut panel.shell).range(0..=crate::tools::MAX_CARVE_PASSES as i32));
@@ -320,12 +306,7 @@ pub(super) fn carve(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 choice_label(ui, "carve_from_views", "depthDetail");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut panel.depth_detail)
-                            .hint_text(tr!("detail.png (optional)"))
-                            .desired_width(150.0),
-                    );
-                    if ui.button("…").on_hover_text(tr!("Choose the detail depth PNG.")).clicked() {
+                    if file_field(ui, &mut panel.depth_detail, tr!("detail.png (optional)"), 150.0, "", tr!("Choose the detail depth PNG.")) {
                         pick_detail = true;
                     }
                 });
@@ -341,7 +322,7 @@ pub(super) fn carve(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "carve_from_views", "mode");
-                ui.checkbox(&mut panel.intersect, tr!("Keep inside only"));
+                grid_check(ui, &mut panel.intersect, tr!("Keep inside only"));
                 ui.end_row();
             });
         if ui
@@ -389,12 +370,7 @@ pub(super) fn paint(ui: &mut Ui, session: &mut Session) {
                 ui.end_row();
                 prop_label(ui, "project_paint", "path");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut panel.path)
-                            .hint_text(tr!("pattern.png"))
-                            .desired_width(150.0),
-                    );
-                    if ui.button("…").on_hover_text(tr!("Choose the PNG.")).clicked() {
+                    if file_field(ui, &mut panel.path, tr!("pattern.png"), 150.0, "", tr!("Choose the PNG.")) {
                         pick = true;
                     }
                 });
@@ -456,7 +432,7 @@ pub(super) fn paint(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 choice_label(ui, "project_paint", "colour");
-                ui.checkbox(&mut panel.colour_image, tr!("From image"));
+                grid_check(ui, &mut panel.colour_image, tr!("From image"));
                 ui.end_row();
                 super::edit::mirror_row(ui, "project_paint", "paint-mirror", &mut panel.mirror);
             });
@@ -486,12 +462,7 @@ pub(super) fn decal(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "decal", "path");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut panel.path)
-                            .hint_text(tr!("eye.png"))
-                            .desired_width(150.0),
-                    );
-                    if ui.button("…").on_hover_text(tr!("Choose the PNG.")).clicked() {
+                    if file_field(ui, &mut panel.path, tr!("eye.png"), 150.0, "", tr!("Choose the PNG.")) {
                         pick = true;
                     }
                     prop_check(ui, "decal", "flip", &mut panel.flip);
@@ -552,7 +523,7 @@ pub(super) fn decal(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 choice_label(ui, "decal", "colour");
-                ui.checkbox(&mut panel.colour_image, tr!("From image"));
+                grid_check(ui, &mut panel.colour_image, tr!("From image"));
                 ui.end_row();
                 super::edit::mirror_row(ui, "decal", "decal-mirror", &mut panel.mirror);
             });
@@ -661,7 +632,7 @@ pub(super) fn fit(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 prop_label(ui, "fit_to_views", "isolate");
-                ui.checkbox(&mut panel.isolate, tr!("Active object only"));
+                grid_check(ui, &mut panel.isolate, tr!("Active object only"));
                 ui.end_row();
                 prop_label(ui, "fit_to_views", "maskWeight");
                 ui.horizontal_wrapped(|ui| {
@@ -759,20 +730,22 @@ pub(super) fn optimize(ui: &mut Ui, session: &mut Session) {
                         .desired_width(90.0),
                 );
                 ui.end_row();
-                let clip = cfg!(feature = "clip");
-                prop_label(ui, "optimize_to_views", "semantic");
-                ui.add_enabled_ui(clip, |ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        ui.checkbox(&mut panel.semantic, tr!("CLIP")).on_disabled_hover_text(tr!(
-                            "This froxel is built without the clip feature (cargo build --release --features clip-metal)."
-                        ));
-                        ui.add_enabled(panel.semantic, egui::DragValue::new(&mut panel.semantic_rounds).range(0..=8))
-                            .on_hover_text(tr!("Rounds"));
-                        ui.add_enabled(panel.semantic, egui::DragValue::new(&mut panel.semantic_patches).range(0..=64))
-                            .on_hover_text(tr!("Patches tried per round"));
+                if !cfg!(target_arch = "wasm32") {
+                    let clip = cfg!(feature = "clip");
+                    prop_label(ui, "optimize_to_views", "semantic");
+                    ui.add_enabled_ui(clip, |ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            ui.checkbox(&mut panel.semantic, tr!("CLIP")).on_disabled_hover_text(tr!(
+                                "This froxel is built without the clip feature (cargo build --release --features clip-metal)."
+                            ));
+                            ui.add_enabled(panel.semantic, egui::DragValue::new(&mut panel.semantic_rounds).range(0..=8))
+                                .on_hover_text(tr!("Rounds"));
+                            ui.add_enabled(panel.semantic, egui::DragValue::new(&mut panel.semantic_patches).range(0..=64))
+                                .on_hover_text(tr!("Patches tried per round"));
+                        });
                     });
-                });
-                ui.end_row();
+                    ui.end_row();
+                }
             });
         if ui
             .button(tr!("Optimize"))
@@ -847,16 +820,14 @@ pub(super) fn compare(ui: &mut Ui, session: &mut Session) {
         .show(ui, |ui| {
             prop_label(ui, "compare_silhouette", "concept");
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut panel.path)
-                        .hint_text(tr!("concept.png"))
-                        .desired_width(150.0),
-                );
-                if ui
-                    .button("…")
-                    .on_hover_text(tr!("Choose the concept PNG."))
-                    .clicked()
-                {
+                if file_field(
+                    ui,
+                    &mut panel.path,
+                    tr!("concept.png"),
+                    150.0,
+                    "",
+                    tr!("Choose the concept PNG."),
+                ) {
                     pick = true;
                 }
             });
@@ -895,16 +866,14 @@ pub(super) fn compare(ui: &mut Ui, session: &mut Session) {
             ui.end_row();
             prop_label(ui, "compare_silhouette", "mask");
             ui.horizontal_wrapped(|ui| {
-                ui.add(
-                    egui::TextEdit::singleline(&mut panel.mask)
-                        .hint_text(tr!("mask.png"))
-                        .desired_width(110.0),
-                );
-                if ui
-                    .button("…")
-                    .on_hover_text(tr!("Choose the mask PNG."))
-                    .clicked()
-                {
+                if file_field(
+                    ui,
+                    &mut panel.mask,
+                    tr!("mask.png"),
+                    110.0,
+                    "",
+                    tr!("Choose the mask PNG."),
+                ) {
                     pick_mask = true;
                 }
                 ui.checkbox(&mut panel.invert_mask, tr!("Invert"));
@@ -995,12 +964,7 @@ pub(super) fn paint_views(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "paint_from_views", "path");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut panel.path)
-                            .hint_text(tr!("Carve's views"))
-                            .desired_width(150.0),
-                    );
-                    if ui.button("…").on_hover_text(tr!("Choose the sheet PNG.")).clicked() {
+                    if file_field(ui, &mut panel.path, tr!("Carve's views"), 150.0, "", tr!("Choose the sheet PNG.")) {
                         pick = true;
                     }
                 });
@@ -1022,7 +986,7 @@ pub(super) fn paint_views(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "paint_from_views", "mirror");
-                ui.checkbox(&mut panel.mirror, tr!("Missing side"));
+                grid_check(ui, &mut panel.mirror, tr!("Missing side"));
                 ui.end_row();
                 choice_label(ui, "paint_from_views", "colours");
                 ui.horizontal_wrapped(|ui| {
@@ -1063,7 +1027,7 @@ pub(super) fn paint_views(ui: &mut Ui, session: &mut Session) {
                 ui.add(egui::TextEdit::singleline(&mut panel.only).hint_text(tr!("all slots")).desired_width(90.0));
                 ui.end_row();
                 prop_label(ui, "paint_from_views", "objects");
-                ui.checkbox(&mut panel.all_objects, tr!("All visible"));
+                grid_check(ui, &mut panel.all_objects, tr!("All visible"));
                 ui.end_row();
             });
         if ui

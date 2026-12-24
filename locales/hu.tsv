@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (kihagyva: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 A Fedettség {1} érintett cellából {0} cellát tartott meg, ebből {2} cellát a vékony részekért.
+	 It is kept in this browser. Download makes it a file.	 Ebben a böngészőben van tárolva. A Letöltés fájlt készít belőle.
 	 Neck cut: {0} cells.	 Nyaknál levágott cellák: {0}.
 	 Split {0} cells into {1}.	 {0} cella leválasztva ide: {1}.
 	 The mesh has {0} open edges.	 A háló nyitott élei: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Csorbaméret
 	Choose a .glb, .gltf, or .obj to import.	Válasszon .glb, .gltf vagy .obj fájlt az importáláshoz.
 	Choose a file name without a path.	Válasszon fájlnevet útvonal nélkül.
+	Choose a file of this kind: {0}.	Válasszon ilyen típusú fájlt: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Válasszon VOX fájlokat tartalmazó mappát vagy library.json-t tartalmazó generált könyvtárat
 	Choose a mesh and import it.	Válasszon hálót, és importálja.
 	Choose a model name without a path.	Válasszon modellnevet útvonal nélkül.
@@ -398,10 +400,14 @@
 	Corners	Sarkok
 	Corners (26)	Sarkok (26)
 	Could not create {0}: {1}	Nem sikerült létrehozni: {0}: {1}
+	Could not delete {0}: {1}	{0} törlése sikertelen: {1}
+	Could not read the file: {0}	A fájl beolvasása sikertelen: {0}
+	Could not read this browser's storage: {0}	A böngésző tárhelyének beolvasása sikertelen: {0}
 	Could not read {0}: {1}	Nem sikerült beolvasni: {0}: {1}
 	Could not remember folder: {0}	A mappa megjegyzése sikertelen: {0}
 	Could not save favorites: {0}	A kedvencek mentése sikertelen: {0}
 	Could not start the modifiers: {0}	A módosítók nem indíthatók: {0}
+	Could not store files in this browser: {0}	A fájlok tárolása ebben a böngészőben sikertelen: {0}
 	Could not write {0}: {1}	{0} írása sikertelen: {1}
 	Count	Darabszám
 	Count parts	Részek számlálása
@@ -481,6 +487,7 @@
 	Delete copy	Másolat törlése
 	Delete key	Kulcs törlése
 	Delete the selected point, or the strand (Delete)	A kijelölt pont vagy a szál törlése (Delete)
+	Deleted {0}.	Törölve: {0}.
 	Denoise	Zajszűrés
 	Denoise\n{0}	Zajszűrés\n{0}
 	Density	Sűrűség
@@ -505,6 +512,8 @@
 	Don't Save	Ne mentse
 	Don't save	Ne mentse
 	Down	Le
+	Download	Letöltés
+	Downloaded {0}.	Letöltve: {0}.
 	Downscale	Lekicsinyítés
 	Drag a box.	Húzzon egy dobozt.
 	Drag a rectangle.	Húzzon egy téglalapot.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Az Invertálás minden cellát kiválaszt, amelyet a dobozok és helyek nem. A Másolás a cellákat az aktív objektumban is meghagyja.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   hiányzik {1}%   többlet {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, hiányzik {1}%, többlet {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, hiányzik {1}%, többlet {2}%. Átfedés: {3}
 	Island	Sziget
 	Isolate	Izolálás
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	A tengely, amely körül a mélyedések ismétlődnek.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	A doboz x y z cellákban; a 0 a nézetek arányait követi, így a 0 20 0 egy 20 cella hosszú lény.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	A doboz x y z cellákban; minden nézet erre nyúlik. Üresen a nézeteket Cella / px szerint veszi.
+	The browser has stored the files now.	A böngésző most már tárolta a fájlokat.
 	The brush's shape	Az ecset alakja
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	A méretezendő rész középpontja, helyi cellákban. Kijelöléssel annak középpontja használatos.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	A zárt alaprajzi körvonal helyi cellákban, soronként egy pont: x y. Minden felületen kívüli tömör cella eltűnik, például a gerinc felé keskenyedő hajótest oldalai.

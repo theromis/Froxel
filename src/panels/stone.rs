@@ -5,8 +5,8 @@
 
 use egui::{RichText, Ui};
 
-use super::{choice_label, prop_drag, prop_label, prop_slider};
-use super::{section, DIM};
+use super::{choice_label, grid_check, prop_drag, prop_label, prop_slider};
+use super::{row, section, DIM};
 use crate::state::{
     EditorMode, MarkerKind, Plant, Session, BARK_ALONG, DIRECTIONS, FACINGS, RADIAL_AXES,
     RADIAL_ENDS, RADIAL_KINDS, RADIAL_PROFILES, RELIEF_FACINGS,
@@ -572,10 +572,12 @@ pub(super) fn cavity(ui: &mut Ui, session: &mut Session) {
                 prop_label(ui, "cavity_tint", "lighten");
                 ui.horizontal_wrapped(|ui| {
                     ui.checkbox(&mut panel.lighten, "");
-                    ui.add_enabled(
-                        panel.lighten,
-                        egui::Slider::new(&mut panel.light, 0.0..=1.0).max_decimals(2),
-                    );
+                    row(ui, |ui| {
+                        ui.add_enabled(
+                            panel.lighten,
+                            egui::Slider::new(&mut panel.light, 0.0..=1.0).max_decimals(2),
+                        );
+                    });
                 });
                 ui.end_row();
                 prop_label(ui, "cavity_tint", "pairs");
@@ -763,7 +765,7 @@ pub(super) fn sweep(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 prop_label(ui, "sweep", "curve");
-                ui.checkbox(&mut panel.smooth, tr!("Smooth"));
+                grid_check(ui, &mut panel.smooth, tr!("Smooth"));
                 ui.end_row();
                 choice_label(ui, "sweep", "profile");
                 ui.horizontal_wrapped(|ui| {
@@ -795,7 +797,7 @@ pub(super) fn sweep(ui: &mut Ui, session: &mut Session) {
                     ui.end_row();
                 }
                 choice_label(ui, "sweep", "erase");
-                ui.checkbox(&mut panel.erase, tr!("Erase"));
+                grid_check(ui, &mut panel.erase, tr!("Erase"));
                 ui.end_row();
                 prop_label(ui, "sweep", "palettes");
                 slots_field(ui, &mut panel.palettes, tr!("active slot"));
@@ -872,7 +874,7 @@ pub(super) fn trim(ui: &mut Ui, session: &mut Session) {
                 );
                 ui.end_row();
                 prop_label(ui, "trim_outline", "curve");
-                ui.checkbox(&mut panel.smooth, tr!("Smooth"));
+                grid_check(ui, &mut panel.smooth, tr!("Smooth"));
                 ui.end_row();
                 prop_label(ui, "trim_outline", "inset");
                 ui.add(
@@ -885,7 +887,7 @@ pub(super) fn trim(ui: &mut Ui, session: &mut Session) {
                 slots_field(ui, &mut panel.only, tr!("every slot"));
                 ui.end_row();
                 prop_label(ui, "trim_outline", "skin");
-                ui.checkbox(&mut panel.skin, tr!("New skin"));
+                grid_check(ui, &mut panel.skin, tr!("New skin"));
                 ui.end_row();
                 if panel.skin {
                     choice_label(ui, "trim_outline", "skinSlot");

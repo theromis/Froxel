@@ -614,7 +614,7 @@ pub fn init() {
 /// The language the Language menu saved, or `auto` for the system's.
 pub fn saved() -> Option<String> {
     let path = settings_file()?;
-    let text = std::fs::read_to_string(path).ok()?;
+    let text = crate::fs::read_to_string(path).ok()?;
     let value: serde_json::Value = serde_json::from_str(&text).ok()?;
     value["language"].as_str().map(str::to_owned)
 }
@@ -629,14 +629,14 @@ pub fn choose(code: &str) {
     let Some(path) = settings_file() else {
         return;
     };
-    let mut value = std::fs::read_to_string(&path)
+    let mut value = crate::fs::read_to_string(&path)
         .ok()
         .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
         .filter(serde_json::Value::is_object)
         .unwrap_or_else(|| serde_json::json!({}));
     value["language"] = code.into();
     if let Some(dir) = path.parent() {
-        let _ = std::fs::create_dir_all(dir);
+        let _ = crate::fs::create_dir_all(dir);
     }
     if let Ok(bytes) = serde_json::to_vec_pretty(&value) {
         let _ = crate::state::storage::replace(&path, &bytes);
@@ -672,6 +672,8 @@ fn system_locales() -> Vec<String> {
     if let Some(tag) = android_locale() {
         found.push(tag);
     }
+    #[cfg(target_arch = "wasm32")]
+    found.extend(crate::web::languages());
     // LANGUAGE is a colon-separated preference list (GNU gettext).
     if let Ok(list) = std::env::var("LANGUAGE") {
         found.extend(list.split(':').map(str::to_owned));

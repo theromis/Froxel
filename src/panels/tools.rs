@@ -82,7 +82,7 @@ pub(crate) fn mode_button(
 
 /// A name with its key, where the window has a keyboard.
 fn with_key(name: &str, key: egui::Key) -> String {
-    if crate::mobile::active() {
+    if crate::mobile::touch_only() {
         name.to_owned()
     } else {
         format!("{name} ({})", key.name())

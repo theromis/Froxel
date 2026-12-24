@@ -12,7 +12,7 @@
 //! The rebuilt map goes into the journal's [`Slot`], where the checkpoint
 //! finds it ([`Deferred`]).
 use super::{Cell, Cells, Session, Snapshot};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, Weak};
 
 type Map = HashMap<Cell, u8>;
@@ -440,6 +440,56 @@ pub(super) struct Step {
     patches: Vec<(usize, Changes)>,
 }
 
+/// Give the objects of a snapshot voxels that nothing else holds. Linked
+/// copies that share theirs go on sharing.
+pub(super) fn unshare(objects: &mut [super::Volume]) {
+    // Every map is there until its last object is through, so an address
+    // names one of them.
+    let mut copies: HashMap<*const Map, Cells> = HashMap::new();
+    for object in objects {
+        let copy = copies
+            .entry(Arc::as_ptr(&object.cells.0))
+            .or_insert_with(|| (*object.cells).clone().into());
+        object.cells = copy.clone();
+    }
+}
+
+/// The memory that undo may take where addresses have 32 bits, as in a
+/// browser: a step may hold a whole map of each object it changed.
+pub(super) const UNDO_BYTES: usize = 1 << 30;
+
+impl Session {
+    /// Let go of the oldest undo steps while the maps that only undo holds
+    /// take more than `bytes`. The last step stays.
+    pub(super) fn trim_undo(&mut self, bytes: usize) {
+        let maps = |objects: &[super::Volume]| -> Vec<_> {
+            let map = |object: &super::Volume| {
+                // For every place a cell with its slot and a byte of hash.
+                let places = object.cells.0.capacity() / 7 * 8;
+                let size = places * (std::mem::size_of::<(Cell, u8)>() + 1);
+                (Arc::as_ptr(&object.cells.0), size)
+            };
+            objects.iter().map(map).collect()
+        };
+        let mut seen: HashSet<_> = maps(&self.objects)
+            .into_iter()
+            .map(|(map, _)| map)
+            .collect();
+        let mut used = 0_usize;
+        let last = self.undo.len().saturating_sub(1);
+        let too_much = |step: &Step| {
+            for (map, size) in maps(&step.snapshot.objects) {
+                if seen.insert(map) {
+                    used = used.saturating_add(size);
+                }
+            }
+            used > bytes
+        };
+        let oldest = self.undo.iter().rposition(too_much);
+        self.undo.drain(..oldest.map_or(0, |at| (at + 1).min(last)));
+    }
+}
+
 impl Step {
     pub(super) fn capture(mut snapshot: Snapshot, session: &mut Session) -> Self {
         let mut patches = Vec::new();
@@ -541,6 +591,58 @@ mod tests {
             s.redo();
             assert!(s.snapshot() == after);
         }
+    }
+
+    #[test]
+    fn a_small_memory_keeps_the_last_undo_steps() {
+        let mut s = large();
+        // These steps share the document's map.
+        for slot in 1..4 {
+            s.checkpoint();
+            s.palette[slot] = [9; 4];
+            s.commit();
+        }
+        s.trim_undo(0);
+        assert_eq!(s.undo.len(), 3);
+        // Each of these holds one of its own, and the first the others' too.
+        let map = 8192 * 17;
+        for slot in 2..6 {
+            s.checkpoint();
+            s.objects[0].cells.retain(|_, value| {
+                *value = slot;
+                true
+            });
+            s.commit();
+        }
+        s.trim_undo(4 * map);
+        assert_eq!(s.undo.len(), 7);
+        s.trim_undo(4 * map - 1);
+        assert_eq!(s.undo.len(), 3);
+        s.trim_undo(2 * map);
+        assert_eq!(s.undo.len(), 2);
+        s.undo();
+        s.undo();
+        assert_eq!(s.objects[0].cells[&(0, 0, 0)], 3);
+        assert!(!s.can_undo());
+        s.redo();
+        s.trim_undo(0);
+        assert_eq!(s.undo.len(), 1, "the last step stays");
+    }
+
+    #[test]
+    fn a_copy_for_the_disk_shares_nothing_with_the_document() {
+        let mut s = two_large();
+        s.instance_object(0, &[(0, 0, 9), (0, 0, 19)], false)
+            .unwrap();
+        let mut copy = s.snapshot().objects;
+        unshare(&mut copy);
+        assert!(copy == s.objects);
+        let at = |objects: &[super::super::Volume], i: usize| Arc::as_ptr(&objects[i].cells.0);
+        for i in 0..4 {
+            assert_ne!(at(&copy, i), at(&s.objects, i));
+        }
+        assert_eq!(at(&copy, 0), at(&copy, 3));
+        assert_ne!(at(&copy, 0), at(&copy, 1));
     }
 
     #[test]

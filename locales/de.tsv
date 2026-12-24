@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (übersprungen: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Deckung behielt {0} von {1} berührten Zellen, {2} für dünne Teile.
+	 It is kept in this browser. Download makes it a file.	 Es liegt in diesem Browser. Herunterladen macht daraus eine Datei.
 	 Neck cut: {0} cells.	 Halsschnitt, Zellen: {0}.
 	 Split {0} cells into {1}.	 {0} Zellen in {1} abgetrennt.
 	 The mesh has {0} open edges.	 Offene Kanten im Mesh: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Splittergröße
 	Choose a .glb, .gltf, or .obj to import.	Wähle eine .glb, .gltf oder .obj zum Importieren.
 	Choose a file name without a path.	Wähle einen Dateinamen ohne Pfad.
+	Choose a file of this kind: {0}.	Wähle eine Datei dieser Art: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Einen Ordner mit VOX-Dateien oder eine erzeugte Bibliothek mit library.json wählen
 	Choose a mesh and import it.	Ein Mesh wählen und importieren.
 	Choose a model name without a path.	Einen Modellnamen ohne Pfad wählen.
@@ -398,10 +400,14 @@
 	Corners	Ecken
 	Corners (26)	Ecken (26)
 	Could not create {0}: {1}	{0} konnte nicht erstellt werden: {1}
+	Could not delete {0}: {1}	{0} konnte nicht gelöscht werden: {1}
+	Could not read the file: {0}	Die Datei konnte nicht gelesen werden: {0}
+	Could not read this browser's storage: {0}	Der Speicher dieses Browsers konnte nicht gelesen werden: {0}
 	Could not read {0}: {1}	{0} konnte nicht gelesen werden: {1}
 	Could not remember folder: {0}	Ordner konnte nicht gemerkt werden: {0}
 	Could not save favorites: {0}	Favoriten konnten nicht gespeichert werden: {0}
 	Could not start the modifiers: {0}	Die Modifikatoren konnten nicht gestartet werden: {0}
+	Could not store files in this browser: {0}	Dateien konnten in diesem Browser nicht gespeichert werden: {0}
 	Could not write {0}: {1}	{0} konnte nicht geschrieben werden: {1}
 	Count	Anzahl
 	Count parts	Teile zählen
@@ -481,6 +487,7 @@
 	Delete copy	Kopie löschen
 	Delete key	Schlüssel löschen
 	Delete the selected point, or the strand (Delete)	Den gewählten Punkt oder den Strang löschen (Entf)
+	Deleted {0}.	{0} gelöscht.
 	Denoise	Entrauschen
 	Denoise\n{0}	Entrauschen\n{0}
 	Density	Dichte
@@ -505,6 +512,8 @@
 	Don't Save	Nicht speichern
 	Don't save	Nicht speichern
 	Down	Abwärts
+	Download	Herunterladen
+	Downloaded {0}.	{0} heruntergeladen.
 	Downscale	Verkleinern
 	Drag a box.	Eine Box ziehen.
 	Drag a rectangle.	Ein Rechteck ziehen.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Invertieren nimmt jede Zelle, die Boxen und Slots nicht auswählen. Kopieren lässt die Zellen auch im aktiven Objekt.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   fehlend {1}%   Überschuss {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, fehlend {1} %, überschüssig {2} %.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, fehlend {1} %, überschüssig {2} %. Overlay: {3}
 	Island	Insel
 	Isolate	Isolieren
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Die Achse, um die sich die Vertiefungen wiederholen.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Die Box x y z in Zellen; 0 folgt den Proportionen der Ansichten, also ist 0 20 0 eine Kreatur von 20 Zellen Länge.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Die Box x y z in Zellen; jede Ansicht wird darauf gestreckt. Leer nimmt die Ansichten bei Zellen / px.
+	The browser has stored the files now.	Der Browser hat die Dateien jetzt gespeichert.
 	The brush's shape	Die Form des Pinsels
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Die Mitte des zu skalierenden Teils, in lokalen Zellen. Mit einer Auswahl wird ihre Mitte verwendet.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Der geschlossene Grundrissumriss in lokalen Zellen, ein Punkt pro Zeile: x y. Jede feste Zelle außerhalb der Fläche fällt weg, etwa die Seiten eines Rumpfs, die zum Kiel hin schmaler werden.

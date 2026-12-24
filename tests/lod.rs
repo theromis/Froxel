@@ -9,6 +9,65 @@ use serde_json::json;
 use super::{downsample, silhouette, DEFAULT_FILL};
 use crate::state::{Cell, Session};
 
+/// The rule in the module's words, one block at a time: the most common slot
+/// of the block's exposed cells, or of all of them, and the lowest on a tie.
+#[test]
+fn a_block_takes_the_most_common_slot_of_its_exposed_cells() {
+    let mut state = 1u32;
+    let mut roll = |sides: u32| {
+        state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (state >> 16) % sides
+    };
+    let mut cells: HashMap<Cell, u8> = HashMap::new();
+    for x in -9..9 {
+        for y in -5..7 {
+            for z in 0..8 {
+                // A full half, so some blocks have no exposed cell.
+                if x < 0 || roll(3) > 0 {
+                    cells.insert((x, y, z), [1, 2, 3, 255][roll(4) as usize]);
+                }
+            }
+        }
+    }
+    for (factor, fill) in [(2, 0.0), (2, 0.6), (4, DEFAULT_FILL), (4, 0.7)] {
+        let mut wanted = HashMap::new();
+        let block = |cell: &Cell| {
+            let world = [cell.0 + 1, cell.1 - 2, cell.2];
+            let [x, y, z] = world.map(|v| v.div_euclid(factor));
+            (x, y, z)
+        };
+        let blocks: HashSet<Cell> = cells.keys().map(block).collect();
+        for coarse in blocks {
+            let inside: Vec<_> = cells.iter().filter(|(c, _)| block(c) == coarse).collect();
+            if (inside.len() as f64) < fill * f64::from(factor.pow(3)) {
+                continue;
+            }
+            let open = |c: &Cell| {
+                crate::mesh::OFFSETS
+                    .iter()
+                    .any(|d| !cells.contains_key(&(c.0 + d.0, c.1 + d.1, c.2 + d.2)))
+            };
+            let any_open = inside.iter().any(|(c, _)| open(c));
+            let count = |slot: u8| {
+                let counted = inside
+                    .iter()
+                    .filter(|(c, s)| **s == slot && (!any_open || open(c)));
+                counted.count()
+            };
+            let best = [1, 2, 3, 255]
+                .into_iter()
+                .rev()
+                .max_by_key(|slot| count(*slot));
+            wanted.insert(coarse, best.unwrap());
+        }
+        assert_eq!(
+            downsample(&cells, (1, -2, 0), factor, fill),
+            wanted,
+            "1/{factor}, {fill}"
+        );
+    }
+}
+
 /// A 16-cell cube of slot 1 with a one-cell trunk of slot 2 under it and a
 /// slot 3 inside that never shows.
 fn tree() -> HashMap<Cell, u8> {

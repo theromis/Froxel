@@ -112,3 +112,73 @@ fn gpu_adaptive_sampling_stops_the_backdrop_and_off_is_unchanged() {
     // The backdrop corner shows the background exactly either way.
     assert_eq!(&adaptive.rgba[..4], &fixed.rgba[..4]);
 }
+
+#[test]
+fn a_gpu_without_compute_shaders_or_with_small_buffers_does_not_trace() {
+    let limits = wgpu::Limits::default();
+    assert!(supported(&limits));
+    // OpenGL ES 3.0 and WebGL 2.
+    assert!(!supported(&wgpu::Limits::downlevel_webgl2_defaults()));
+    let few = wgpu::Limits {
+        max_storage_buffers_per_shader_stage: 4,
+        ..limits.clone()
+    };
+    assert!(!supported(&few));
+
+    let scene = trace::GpuScene {
+        origin: [0; 4],
+        dims: [0; 4],
+        cells: vec![0; 1024],
+        lights: Vec::new(),
+        strands: vec![[0.0; 4]; 512],
+        nodes: 0,
+        box_base: 0,
+    };
+    assert!(scene_fits(&scene, &limits));
+    let small = |bytes| wgpu::Limits {
+        max_storage_buffer_binding_size: bytes,
+        ..limits.clone()
+    };
+    assert!(scene_fits(&scene, &small(8192)));
+    assert!(!scene_fits(&scene, &small(8191)));
+}
+
+#[test]
+fn save_render_writes_the_frame_on_screen_with_its_bones() {
+    let size = [40, 24];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let mut session = adaptive_session(false, 8);
+    session.max_samples = 4;
+    let frame = gpu.render(&session, size, 1, false).expect("frame").rgba;
+    let dir = tempfile::tempdir().unwrap();
+    let mut save = |session: &Session, name: &str| {
+        let path = dir.path().join("folder").join(name);
+        let woken = Arc::new(AtomicU64::new(0));
+        let (tracer, wakes) = (&mut gpu.tracer, Arc::clone(&woken));
+        assert!(tracer.saved(&gpu.device).is_none() && !tracer.is_saving());
+        tracer.save_png(&gpu.device, &gpu.queue, path.clone(), session, move || {
+            wakes.fetch_add(1, Ordering::Relaxed);
+        });
+        assert!(tracer.is_saving());
+        let (saved, written) = tracer.saved(&gpu.device).expect("the frame is read");
+        assert_eq!((saved, written), (path.clone(), Ok(())));
+        assert_eq!(woken.load(Ordering::Relaxed), 1);
+        assert!(!tracer.is_saving());
+        let image = crate::sheet::read_png(&path).unwrap();
+        assert_eq!([image.width, image.height], size);
+        image.rgba
+    };
+    // 40 pixels are 160 bytes, so the rows come out of the GPU padded.
+    assert!(save(&session, "plain.png") == frame);
+
+    session.show_bones = true;
+    session
+        .add_bone("root", None, [1.5, 1.5, 2.0], None)
+        .unwrap();
+    let mut expected = frame.clone();
+    trace::draw_bone_overlay(&mut expected, size[0], size[1], &session);
+    assert!(expected != frame, "the joint is in the picture");
+    assert!(save(&session, "bones.png") == expected);
+}

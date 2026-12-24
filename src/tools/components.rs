@@ -140,7 +140,7 @@ impl Grid {
             (max.1 - min.1 + 1) as usize,
             (max.2 - min.2 + 1) as usize,
         ];
-        let volume = size[0] * size[1] * size[2];
+        let volume = size[0].saturating_mul(size[1]).saturating_mul(size[2]);
         if volume > MAX_COMPONENT_BOX {
             return Err(format!(
                 "the object's box is {}x{}x{}; components takes at most {MAX_COMPONENT_BOX} cells in it",

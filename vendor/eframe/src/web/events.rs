@@ -92,6 +92,13 @@ pub(crate) fn install_event_handlers(runner_ref: &WebRunner) -> Result<(), JsVal
     install_mousemove(runner_ref, &document)?;
     install_pointerup(runner_ref, &document)?;
     install_pointerdown(runner_ref, &canvas)?;
+    // Froxel: Firefox on Linux pastes the text marked anywhere when the
+    // middle button goes up, after a drag too, unless its click is prevented.
+    runner_ref.add_event_listener(&canvas, "auxclick", |event: web_sys::MouseEvent, _| {
+        if event.button() == 1 {
+            event.prevent_default();
+        }
+    })?;
     install_mouseleave(runner_ref, &canvas)?;
 
     install_touchstart(runner_ref, &canvas)?;
@@ -119,6 +126,15 @@ fn install_blur_focus(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
                 runner.update_focus();
 
                 if event_name == "visibilitychange" {
+                    // Froxel: a phone may end the page of a hidden tab
+                    // without any other event.
+                    if web_sys::window()
+                        .and_then(|window| window.document())
+                        .is_some_and(|document| document.hidden())
+                    {
+                        runner.save();
+                    }
+
                     // The tab was hidden or shown. An in-flight `requestAnimationFrame` is paused
                     // while hidden, so reschedule the paint loop using the scheduling mechanism
                     // (`setTimeout` vs `requestAnimationFrame`) appropriate for the new state.
@@ -213,6 +229,12 @@ pub(crate) fn on_keydown(event: web_sys::KeyboardEvent, runner: &mut AppRunner) 
 
         let prevent_default = should_prevent_default_for_key(runner, &modifiers, active_key);
 
+        // Froxel: a browser opens a file picker only during the event of the
+        // user's own action, so the shortcut has to run here and now.
+        if modifiers.command || modifiers.alt {
+            runner.logic();
+        }
+
         if false {
             log::debug!(
                 "On keydown {:?} {active_key:?}, has_focus: {has_focus}, egui_wants_keyboard: {}, prevent_default: {prevent_default}",
@@ -250,11 +272,27 @@ fn should_prevent_default_for_key(
         egui::Key::O,     // open
         egui::Key::P,     // print (cmd-P is common for command palette)
         egui::Key::S,     // save
+        // Froxel: select all, and its own shortcuts (`src/menu.rs`).
+        egui::Key::A,
+        egui::Key::D,
+        egui::Key::Z,
     ];
-    for key in keys {
-        if egui_key == key && (modifiers.ctrl || modifiers.command || modifiers.mac_cmd) {
-            return true;
-        }
+    let ours = match egui_key {
+        // Froxel has these with Shift only. Without it they are the
+        // browser's: the address bar, or the window's button on a Mac.
+        egui::Key::E | egui::Key::I | egui::Key::L | egui::Key::M => modifiers.shift,
+        // Redo in a text field, and the history on a Mac.
+        egui::Key::Y => runner.text_agent.has_focus(),
+        key => keys.contains(&key),
+    };
+    if ours && (modifiers.ctrl || modifiers.command || modifiers.mac_cmd) {
+        return true;
+    }
+
+    // Froxel: Alt opens a Windows browser's menu bar, and Alt with a letter
+    // types a character on a Mac.
+    if modifiers.alt && !modifiers.ctrl && !runner.text_agent.has_focus() {
+        return true;
     }
 
     if egui_key == egui::Key::Space && !runner.text_agent.has_focus() {
@@ -420,8 +458,9 @@ fn install_copy_cut_paste(runner_ref: &WebRunner, target: &EventTarget) -> Resul
 
 fn install_window_events(runner_ref: &WebRunner, window: &EventTarget) -> Result<(), JsValue> {
     // Save-on-close
-    runner_ref.add_event_listener(window, "onbeforeunload", |_: web_sys::Event, runner| {
-        runner.egui_ctx().on_exit();
+    // Froxel: the event's name, which was "onbeforeunload". The page may stay
+    // open after it, so this is no exit.
+    runner_ref.add_event_listener(window, "beforeunload", |_: web_sys::Event, runner| {
         runner.save();
     })?;
 
@@ -435,6 +474,9 @@ fn install_window_events(runner_ref: &WebRunner, window: &EventTarget) -> Result
         runner_ref.add_event_listener(window, event_name, move |_: web_sys::Event, runner| {
             if DEBUG_RESIZE {
                 log::debug!("{event_name:?}");
+            }
+            if *event_name == "pagehide" {
+                runner.save(); // Froxel: Safari on a phone sends no "beforeunload".
             }
             runner.needs_repaint.repaint_asap();
         })?;
@@ -531,11 +573,14 @@ fn prevent_default_and_stop_propagation(
     Ok(())
 }
 
+// Froxel: "mousedown" and "mouseup" instead of "pointerdown" and "pointerup",
+// which a browser sends only for the first button pressed and the last one
+// let go, and for a touch besides its "touchstart".
 fn install_pointerdown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
     runner_ref.add_event_listener(
         target,
-        "pointerdown",
-        |event: web_sys::PointerEvent, runner: &mut AppRunner| {
+        "mousedown",
+        |event: web_sys::MouseEvent, runner: &mut AppRunner| {
             let modifiers = modifiers_from_mouse_event(&event);
             runner.input.set_modifiers(modifiers);
             let mut should_stop_propagation = true;
@@ -571,8 +616,8 @@ fn install_pointerdown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(
 fn install_pointerup(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
     runner_ref.add_event_listener(
         target,
-        "pointerup",
-        |event: web_sys::PointerEvent, runner| {
+        "mouseup",
+        |event: web_sys::MouseEvent, runner| {
             let modifiers = modifiers_from_mouse_event(&event);
             runner.input.set_modifiers(modifiers);
 
@@ -702,7 +747,10 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
         |event: web_sys::TouchEvent, runner| {
             let mut should_stop_propagation = true;
             let mut should_prevent_default = true;
-            if let Some((pos, _)) = primary_touch_pos(runner, &event) {
+            // Froxel: a second finger is no new press.
+            if let Some((pos, touch)) = primary_touch_pos(runner, &event)
+                && is_changed_touch(&event, &touch)
+            {
                 let egui_event = egui::Event::PointerButton {
                     pos,
                     button: egui::PointerButton::Primary,
@@ -731,6 +779,9 @@ fn install_touchstart(runner_ref: &WebRunner, target: &EventTarget) -> Result<()
 
 fn install_touchmove(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
     runner_ref.add_event_listener(target, "touchmove", |event: web_sys::TouchEvent, runner| {
+        if !is_canvas_touch(runner, &event) {
+            return;
+        }
         if let Some((pos, touch)) = primary_touch_pos(runner, &event)
             && is_interested_in_pointer_event(
                 runner,
@@ -757,52 +808,40 @@ fn install_touchmove(runner_ref: &WebRunner, target: &EventTarget) -> Result<(),
     })
 }
 
+// Froxel: only the finger that pressed releases, wherever it is lifted, and a
+// cancelled one releases too. Every lifted finger is reported as a touch.
 fn install_touchend(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
     runner_ref.add_event_listener(target, "touchend", |event: web_sys::TouchEvent, runner| {
-        if let Some((pos, touch)) = primary_touch_pos(runner, &event)
-            && is_interested_in_pointer_event(
-                runner,
-                egui::pos2(touch.client_x() as f32, touch.client_y() as f32),
-            )
-        {
-            // First release mouse to click:
-            let mut should_stop_propagation = true;
-            let mut should_prevent_default = true;
-            let egui_event = egui::Event::PointerButton {
-                pos,
-                button: egui::PointerButton::Primary,
-                pressed: false,
-                modifiers: runner.input.modifiers,
-            };
-            should_stop_propagation &= (runner.web_options.should_stop_propagation)(&egui_event);
-            should_prevent_default &= (runner.web_options.should_prevent_default)(&egui_event);
-            runner.input.raw.events.push(egui_event);
-            // Then remove hover effect:
-            should_stop_propagation &=
-                (runner.web_options.should_stop_propagation)(&egui::Event::PointerGone);
-            should_prevent_default &=
-                (runner.web_options.should_prevent_default)(&egui::Event::PointerGone);
-            runner.input.raw.events.push(egui::Event::PointerGone);
+        if !is_canvas_touch(runner, &event) {
+            return;
+        }
+        let primary = release_primary_touch(runner, &event);
+        push_touches(runner, egui::TouchPhase::End, &event);
 
-            push_touches(runner, egui::TouchPhase::End, &event);
-
-            runner.needs_repaint.repaint_asap();
-
-            // Use web options to tell if the web event should be propagated to parent elements based on the egui event.
-            if should_stop_propagation {
-                event.stop_propagation();
+        if primary {
+            // "mouseup" does this for a mouse. The browser does not focus the
+            // canvas for a touch, and the on-screen keyboard needs it.
+            if !runner.text_agent.has_focus() {
+                super::focus_without_scroll(runner.canvas()).ok();
             }
 
-            if should_prevent_default {
-                event.prevent_default();
-            }
+            // A browser opens a file picker, starts a download, or plays a
+            // sound only during the event of the user's own action.
+            // So we need to run the app logic here and now:
+            runner.logic();
+        }
 
-            // Fix virtual keyboard IOS
-            // Need call focus at the same time of event
-            if runner.text_agent.has_focus() {
-                runner.text_agent.set_focus(false);
-                runner.text_agent.set_focus(true);
-            }
+        runner.needs_repaint.repaint_asap();
+        event.stop_propagation();
+        if event.cancelable() {
+            event.prevent_default();
+        }
+
+        // Fix virtual keyboard IOS
+        // Need call focus at the same time of event
+        if runner.text_agent.has_focus() {
+            runner.text_agent.set_focus(false);
+            runner.text_agent.set_focus(true);
         }
     })
 }
@@ -812,13 +851,90 @@ fn install_touchcancel(runner_ref: &WebRunner, target: &EventTarget) -> Result<(
         target,
         "touchcancel",
         |event: web_sys::TouchEvent, runner| {
+            release_primary_touch(runner, &event);
             push_touches(runner, egui::TouchPhase::Cancel, &event);
+            runner.needs_repaint.repaint_asap();
             event.stop_propagation();
             event.prevent_default();
         },
     )?;
 
     Ok(())
+}
+
+/// Lets go of the pointer when the finger that pressed is among the lifted
+/// ones, and returns whether it was.
+fn release_primary_touch(runner: &mut AppRunner, event: &web_sys::TouchEvent) -> bool {
+    let Some((pos, touch)) = primary_touch_pos(runner, event) else {
+        return false;
+    };
+    if !is_changed_touch(event, &touch) {
+        return false;
+    }
+    runner.input.primary_touch = None;
+    // First release mouse to click:
+    runner.input.raw.events.push(egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: runner.input.modifiers,
+    });
+    // Then remove hover effect:
+    runner.input.raw.events.push(egui::Event::PointerGone);
+    true
+}
+
+/// A touch belongs to the element it started on, and these listeners are the
+/// document's.
+fn is_canvas_touch(runner: &AppRunner, event: &web_sys::TouchEvent) -> bool {
+    let canvas: &EventTarget = runner.canvas().as_ref();
+    event.target().as_ref() == Some(canvas)
+}
+
+fn is_changed_touch(event: &web_sys::TouchEvent, touch: &web_sys::Touch) -> bool {
+    let changed = event.changed_touches();
+    (0..changed.length())
+        .filter_map(|i| changed.get(i))
+        .any(|other| other.identifier() == touch.identifier())
+}
+
+/// Froxel: the points of a wheel event that counts pixels. A mouse wheel's
+/// notch is 100 or more of them in Chrome and 40 points in a native app.
+/// `wheelDelta`, which the event keeps from before the standard, tells a wheel
+/// from a trackpad: a notch is 120 in it, over the page's zoom, and a
+/// trackpad's pixel is 3 on a Mac, 120 / 53 on ChromeOS, and 1 elsewhere.
+fn wheel_points(event: &web_sys::WheelEvent) -> egui::Vec2 {
+    let scale = f64::from(super::native_pixels_per_point());
+    let points = |name: &str, pixels: f64| {
+        let old = Reflect::get(event, &JsValue::from_str(name))
+            .ok()
+            .and_then(|value| value.as_f64())
+            .unwrap_or(0.0);
+        // On Linux a wheel has a trackpad's ratio, and only the whole
+        // notches show it. The browser cuts the number to an integer, and
+        // `scale` is the page's zoom times the display's own scale.
+        let whole = |delta: f64, slack: f64| {
+            let notches = (delta / 120.0).round();
+            notches != 0.0 && (delta - notches * 120.0).abs() <= slack
+        };
+        let notches = whole(old, 0.0)
+            || [1.0, 1.25, 1.5, 1.75].iter().any(|display| {
+                let zoom = scale / display;
+                whole(old * zoom, zoom)
+            });
+        let trackpad = [1.0, 120.0 / 53.0, 3.0]
+            .iter()
+            .any(|pixel| (old + pixel * pixels).abs() < 1.01);
+        if old != 0.0 && (notches || !trackpad) {
+            (old / 3.0) as f32
+        } else {
+            -pixels as f32
+        }
+    };
+    egui::vec2(
+        points("wheelDeltaX", event.delta_x()),
+        points("wheelDeltaY", event.delta_y()),
+    )
 }
 
 fn install_wheel(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsValue> {
@@ -830,7 +946,11 @@ fn install_wheel(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), JsV
             _ => return,
         };
 
-        let delta = -egui::vec2(event.delta_x() as f32, event.delta_y() as f32);
+        let delta = if unit == egui::MouseWheelUnit::Point {
+            wheel_points(&event)
+        } else {
+            -egui::vec2(event.delta_x() as f32, event.delta_y() as f32)
+        };
 
         let modifiers = modifiers_from_wheel_event(&event);
 

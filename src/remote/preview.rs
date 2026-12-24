@@ -82,7 +82,7 @@ pub(super) fn preview(session: &mut Session, params: &Value) -> Result<Value, St
     if let Some(pose) = pose {
         session.pose = pose;
     }
-    let started = std::time::Instant::now();
+    let started = crate::clock::Instant::now();
     let written = crate::preview::write(session, &preview, Path::new(&path));
     session.pose = saved_pose;
     let frame = written?;
@@ -142,7 +142,7 @@ fn preview_glb(
     {
         preview.background = background(params)?;
     }
-    let started = std::time::Instant::now();
+    let started = crate::clock::Instant::now();
     let frame = crate::preview::write_glb(Path::new(glb), &preview, Path::new(path))?;
     Ok(json!({
         "path": path,

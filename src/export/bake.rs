@@ -552,6 +552,13 @@ impl Rays {
 pub(super) fn parallel_map(count: usize, work: impl Fn(usize) -> [f32; 3] + Sync) -> Vec<[f32; 3]> {
     let mut out = vec![[0.0f32; 3]; count];
     let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
+    if threads <= 1 {
+        // The browser cannot start a thread at all.
+        for (i, slot) in out.iter_mut().enumerate() {
+            *slot = work(i);
+        }
+        return out;
+    }
     let chunks = std::sync::Mutex::new(out.chunks_mut(256).enumerate());
     std::thread::scope(|scope| {
         for _ in 0..threads {

@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (atlandı: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Kaplama, dokunulan {1} hücrenin {0} tanesini tuttu, {2} tanesi ince parçalar için.
+	 It is kept in this browser. Download makes it a file.	 Bu tarayıcıda tutuluyor. İndir onu dosya yapar.
 	 Neck cut: {0} cells.	 Boyun kesimi: {0} hücre.
 	 Split {0} cells into {1}.	 {0} hücre {1} nesnesine ayrıldı.
 	 The mesh has {0} open edges.	 Mesh'te {0} açık kenar var.
@@ -313,6 +314,7 @@
 	Chip size	Yonga boyutu
 	Choose a .glb, .gltf, or .obj to import.	İçe aktarmak için bir .glb, .gltf veya .obj seçin.
 	Choose a file name without a path.	Klasör yolu içermeyen bir dosya adı seçin.
+	Choose a file of this kind: {0}.	Bu türden bir dosya seçin: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Bir VOX dosyaları klasörü veya library.json içeren oluşturulmuş bir kütüphane seçin
 	Choose a mesh and import it.	Bir mesh seçin ve içe aktarın.
 	Choose a model name without a path.	Yol içermeyen bir model adı seçin.
@@ -398,10 +400,14 @@
 	Corners	Köşeler
 	Corners (26)	Köşeler (26)
 	Could not create {0}: {1}	Oluşturulamadı: {0}: {1}
+	Could not delete {0}: {1}	{0} silinemedi: {1}
+	Could not read the file: {0}	Dosya okunamadı: {0}
+	Could not read this browser's storage: {0}	Bu tarayıcının depolama alanı okunamadı: {0}
 	Could not read {0}: {1}	Okunamadı: {0}: {1}
 	Could not remember folder: {0}	Klasör hatırlanamadı: {0}
 	Could not save favorites: {0}	Favoriler kaydedilemedi: {0}
 	Could not start the modifiers: {0}	Değiştiriciler başlatılamadı: {0}
+	Could not store files in this browser: {0}	Dosyalar bu tarayıcıda saklanamadı: {0}
 	Could not write {0}: {1}	{0} yazılamadı: {1}
 	Count	Sayı
 	Count parts	Parçaları say
@@ -481,6 +487,7 @@
 	Delete copy	Kopyayı sil
 	Delete key	Anahtarı sil
 	Delete the selected point, or the strand (Delete)	Seçili noktayı veya teli siler (Delete)
+	Deleted {0}.	{0} silindi.
 	Denoise	Gürültü giderme
 	Denoise\n{0}	Gürültü giderme\n{0}
 	Density	Yoğunluk
@@ -505,6 +512,8 @@
 	Don't Save	Kaydetme
 	Don't save	Kaydetme
 	Down	Aşağı
+	Download	İndir
+	Downloaded {0}.	{0} indirildi.
 	Downscale	Küçült
 	Drag a box.	Bir kutu sürükleyin.
 	Drag a rectangle.	Bir dikdörtgen sürükleyin.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Ters çevir, kutuların ve yuvaların seçmediği her hücreyi alır. Kopyala, hücreleri etkin nesnede de bırakır.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   eksik %{1}   fazla %{2}
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, eksik %{1}, fazla %{2}.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, eksik %{1}, fazla %{2}. Kaplama: {3}
 	Island	Ada
 	Isolate	Yalıt
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Girintilerin çevresinde tekrarlandığı eksen.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Hücre cinsinden x y z kutusu; 0 görünümlerin oranlarını izler, yani 0 20 0, 20 hücre uzunluğunda bir yaratıktır.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Hücre cinsinden x y z kutusu; her görünüm ona gerilir. Boş ise görünümleri Hücre / px ile alır.
+	The browser has stored the files now.	Tarayıcı artık dosyaları sakladı.
 	The brush's shape	Fırçanın şekli
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Ölçeklenecek parçanın merkezi, yerel hücrelerde. Seçim varsa onun merkezi kullanılır.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Yerel hücrelerde kapalı plan dış hattı, satır başına bir nokta: x y. Yüzeyin dışındaki her dolu hücre kaldırılır, örneğin omurgasına doğru daralan bir teknenin yanları.

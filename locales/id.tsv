@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (dilewati {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Cakupan mempertahankan {0} dari {1} sel yang tersentuh, {2} untuk bagian tipis.
+	 It is kept in this browser. Download makes it a file.	 Model ini disimpan di browser ini. Unduh menjadikannya file.
 	 Neck cut: {0} cells.	 Potongan leher: {0} sel.
 	 Split {0} cells into {1}.	 {0} sel dipisah menjadi {1}.
 	 The mesh has {0} open edges.	 Mesh memiliki {0} tepi terbuka.
@@ -313,6 +314,7 @@
 	Chip size	Ukuran serpih
 	Choose a .glb, .gltf, or .obj to import.	Pilih .glb, .gltf, atau .obj untuk diimpor.
 	Choose a file name without a path.	Pilih nama file tanpa jalur.
+	Choose a file of this kind: {0}.	Pilih file jenis ini: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Pilih folder file VOX atau pustaka hasil generate yang berisi library.json
 	Choose a mesh and import it.	Pilih mesh lalu impor.
 	Choose a model name without a path.	Pilih nama model tanpa path.
@@ -398,10 +400,14 @@
 	Corners	Sudut
 	Corners (26)	Sudut (26)
 	Could not create {0}: {1}	Tidak dapat membuat {0}: {1}
+	Could not delete {0}: {1}	Tidak dapat menghapus {0}: {1}
+	Could not read the file: {0}	Tidak dapat membaca file: {0}
+	Could not read this browser's storage: {0}	Tidak dapat membaca penyimpanan browser ini: {0}
 	Could not read {0}: {1}	Tidak dapat membaca {0}: {1}
 	Could not remember folder: {0}	Tidak dapat mengingat folder: {0}
 	Could not save favorites: {0}	Tidak dapat menyimpan favorit: {0}
 	Could not start the modifiers: {0}	Tidak dapat memulai modifier: {0}
+	Could not store files in this browser: {0}	Tidak dapat menyimpan file di browser ini: {0}
 	Could not write {0}: {1}	Tidak dapat menulis {0}: {1}
 	Count	Jumlah
 	Count parts	Hitung bagian
@@ -481,6 +487,7 @@
 	Delete copy	Hapus salinan
 	Delete key	Hapus kunci
 	Delete the selected point, or the strand (Delete)	Hapus titik terpilih, atau untai (Delete)
+	Deleted {0}.	{0} dihapus.
 	Denoise	Hilangkan derau
 	Denoise\n{0}	Hilangkan derau\n{0}
 	Density	Kepadatan
@@ -505,6 +512,8 @@
 	Don't Save	Jangan Simpan
 	Don't save	Jangan simpan
 	Down	Bawah
+	Download	Unduh
+	Downloaded {0}.	{0} diunduh.
 	Downscale	Perkecil
 	Drag a box.	Seret sebuah kotak.
 	Drag a rectangle.	Seret sebuah persegi panjang.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Balik mengambil setiap sel yang tidak dipilih kotak dan slot. Salin juga membiarkan sel di objek aktif.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   kurang {1}%   lebih {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, kurang {1}%, lebih {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, kurang {1}%, lebih {2}%. Overlay: {3}
 	Island	Pulau
 	Isolate	Isolasi
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Sumbu tempat ceruk berulang mengelilinginya.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Kotak x y z dalam sel; 0 mengikuti proporsi tampilan, jadi 0 20 0 adalah makhluk sepanjang 20 sel.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Kotak x y z dalam sel; setiap tampilan direntangkan ke sana. Kosong mengambil tampilan pada Sel / px.
+	The browser has stored the files now.	Browser kini telah menyimpan file.
 	The brush's shape	Bentuk kuas
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Pusat bagian yang diskalakan, dalam sel lokal. Dengan seleksi, pusatnya yang dipakai.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Garis luar denah tertutup dalam sel lokal, satu titik per baris: x y. Setiap sel padat di luar permukaan dibuang, seperti sisi lambung yang menyempit ke lunasnya.

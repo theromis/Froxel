@@ -50,10 +50,16 @@ enum Sheet {
 }
 
 mod files;
-use files::{FilePrompt, NextDocument};
+#[cfg(any(target_arch = "wasm32", test))]
+pub(crate) mod fit;
+use files::FilePrompt;
+
+use crate::state::NextDocument;
 
 pub struct MobileUi {
     prompt: Option<FilePrompt>,
+    /// The file of the browser whose deletion the next tap confirms.
+    deleting: Option<PathBuf>,
     sheet: Sheet,
     /// Object-mode axis buttons flip instead of rotating.
     flip: bool,
@@ -74,6 +80,7 @@ impl Default for MobileUi {
     fn default() -> Self {
         Self {
             prompt: None,
+            deleting: None,
             sheet: Sheet::None,
             flip: false,
             redo_held: false,
@@ -86,6 +93,17 @@ impl Default for MobileUi {
 }
 
 impl MobileUi {
+    /// Draw the open question about files, over either layout.
+    pub(crate) fn show_prompt(&mut self, ctx: &egui::Context, session: &mut Session) {
+        files::take_request(session, self);
+        files::show(ctx, session, self);
+    }
+
+    /// A question is open: keys belong to it.
+    pub(crate) fn asking(&self) -> bool {
+        self.prompt.is_some()
+    }
+
     pub(crate) fn open_library_copy(
         &mut self,
         session: &mut Session,
@@ -165,9 +183,23 @@ impl MobileUi {
     }
 }
 
+/// This layout is drawn, not the desktop's. In a browser it follows the
+/// window and what points at it.
 pub fn active() -> bool {
-    cfg!(any(target_os = "ios", target_os = "android"))
-        || std::env::var_os("FROXEL_MOBILE_UI").is_some()
+    #[cfg(target_arch = "wasm32")]
+    return fit::phone();
+    #[cfg(not(target_arch = "wasm32"))]
+    return cfg!(any(target_os = "ios", target_os = "android"))
+        || std::env::var_os("FROXEL_MOBILE_UI").is_some();
+}
+
+/// Only fingers point at the window, and it has no keyboard. A narrow
+/// browser window on a computer has the phone's layout and both.
+pub fn touch_only() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    return !crate::web::fine_pointer();
+    #[cfg(not(target_arch = "wasm32"))]
+    active()
 }
 
 /// Draws the whole frame and returns the viewport's rectangle.
@@ -251,7 +283,6 @@ pub fn show(
                 paint_chips(ui, session, chips);
             }
         });
-    files::show(&ctx, session, mobile);
     mobile.viewport = rect;
     rect
 }
@@ -861,8 +892,18 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         if icons::sized(ui, icons::glyph::FILE_PLUS, tr!("New"), false, TOUCH).clicked() {
             files::request(session, mobile, NextDocument::New);
         }
+        if session.asks_in_window
+            && icons::sized(ui, icons::glyph::FOLDER_OPEN, tr!("Open…"), false, TOUCH).clicked()
+        {
+            session.open_dialog();
+        }
         if icons::sized(ui, icons::glyph::SAVE, tr!("Save"), false, TOUCH).clicked() {
             files::save(session, mobile, None);
+        }
+        if session.asks_in_window
+            && icons::sized(ui, icons::glyph::DOWNLOAD, tr!("Download"), false, TOUCH).clicked()
+        {
+            session.download();
         }
         if icons::sized(ui, icons::glyph::LIBRARY, tr!("Library"), false, TOUCH).clicked() {
             session.library_open = true;
@@ -874,7 +915,7 @@ fn scene_sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, _max_h
         if !saved.is_empty() {
             caption(ui, tr!("Your files"));
             for path in saved {
-                if file_row(ui, &path) {
+                if files::file_row(ui, session, &path, &mut mobile.deleting) {
                     files::request(session, mobile, NextDocument::Open(path));
                 }
             }
@@ -952,15 +993,6 @@ fn object_row(ui: &mut Ui, session: &mut Session, index: usize) {
             session.select_object(index);
         }
     });
-}
-
-fn file_row(ui: &mut Ui, path: &Path) -> bool {
-    let name = path
-        .file_stem()
-        .map(|stem| stem.to_string_lossy().into_owned())
-        .unwrap_or_default();
-    ui.add_sized([ui.available_width(), TOUCH], egui::Button::new(name))
-        .clicked()
 }
 
 fn chip_rects(viewport: egui::Rect) -> [egui::Rect; 2] {
@@ -1137,7 +1169,7 @@ fn remember_slot(recent: &mut Vec<u8>, slot: u8) {
 }
 
 fn vox_files(dir: &Path) -> Vec<PathBuf> {
-    let mut files: Vec<PathBuf> = std::fs::read_dir(dir)
+    let mut files: Vec<PathBuf> = crate::fs::read_dir(dir)
         .into_iter()
         .flatten()
         .flatten()
@@ -1153,13 +1185,13 @@ fn vox_files(dir: &Path) -> Vec<PathBuf> {
 
 /// The app's own folder for saved files.
 fn documents() -> PathBuf {
-    #[cfg(any(target_os = "ios", target_os = "android"))]
+    #[cfg(any(target_os = "ios", target_os = "android", target_arch = "wasm32"))]
     {
         crate::paths::documents_dir()
     }
-    #[cfg(not(any(target_os = "ios", target_os = "android")))]
+    #[cfg(not(any(target_os = "ios", target_os = "android", target_arch = "wasm32")))]
     {
-        std::env::temp_dir().join("froxel-mobile")
+        crate::fs::temp_dir().join("froxel-mobile")
     }
 }
 
@@ -1346,9 +1378,7 @@ mod tests {
     /// narrowest supported phone and a common one: no text cut off.
     #[test]
     fn every_language_fits_the_phone() {
-        let mut problems = Vec::new();
-        for language in crate::i18n::LANGUAGES {
-            crate::i18n::set_for_this_thread(language.code);
+        crate::panels::in_every_language(|problems| {
             let mut screens = vec![
                 ("main", Sheet::None, Tool::Brush, EditorMode::Model),
                 ("object mode", Sheet::None, Tool::Brush, EditorMode::Object),
@@ -1392,18 +1422,11 @@ mod tests {
                         output = Some(out);
                     }
                     for cut in crate::panels::cut_texts(&output.unwrap(), w) {
-                        problems.push(format!(
-                            "{} {name} {} at {w}: {cut}",
-                            language.code,
-                            tool.name()
-                        ));
+                        problems.push(format!("{name} {} at {w}: {cut}", tool.name()));
                     }
                 }
             }
-        }
-        crate::i18n::set_for_this_thread("en");
-        problems.dedup();
-        assert!(problems.is_empty(), "{}", problems.join("\n"));
+        });
     }
 
     #[test]

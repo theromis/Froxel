@@ -43,6 +43,7 @@ def build(args):
         output = target / triple / profile / "libfroxel.a"
     else:
         suffix = ".exe" if "windows" in triple or (not triple and os.name == "nt") else ""
+        suffix = ".wasm" if triple.startswith("wasm32") else suffix
         output = target / triple / profile / ("froxel" + suffix)
     for name, data, binary in privacy.programs([output]):
         labels = list(privacy.findings(data, name, binary))

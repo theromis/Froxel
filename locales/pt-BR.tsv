@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (ignorados: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 A cobertura manteve {0} de {1} células tocadas, {2} para partes finas.
+	 It is kept in this browser. Download makes it a file.	 Ele fica guardado neste navegador. Baixar o transforma em um arquivo.
 	 Neck cut: {0} cells.	 Corte do pescoço: {0} células.
 	 Split {0} cells into {1}.	 {0} células divididas em {1}.
 	 The mesh has {0} open edges.	 A malha tem {0} arestas abertas.
@@ -313,6 +314,7 @@
 	Chip size	Tamanho da lasca
 	Choose a .glb, .gltf, or .obj to import.	Escolha um .glb, .gltf ou .obj para importar.
 	Choose a file name without a path.	Escolha um nome de arquivo sem caminho.
+	Choose a file of this kind: {0}.	Escolha um arquivo deste tipo: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Escolha uma pasta de arquivos VOX ou uma biblioteca gerada que contenha library.json
 	Choose a mesh and import it.	Escolha uma malha e importe-a.
 	Choose a model name without a path.	Escolha um nome de modelo sem caminho.
@@ -398,10 +400,14 @@
 	Corners	Cantos
 	Corners (26)	Cantos (26)
 	Could not create {0}: {1}	Não foi possível criar {0}: {1}
+	Could not delete {0}: {1}	Não foi possível excluir {0}: {1}
+	Could not read the file: {0}	Não foi possível ler o arquivo: {0}
+	Could not read this browser's storage: {0}	Não foi possível ler o armazenamento deste navegador: {0}
 	Could not read {0}: {1}	Não foi possível ler {0}: {1}
 	Could not remember folder: {0}	Não foi possível lembrar a pasta: {0}
 	Could not save favorites: {0}	Não foi possível salvar os favoritos: {0}
 	Could not start the modifiers: {0}	Não foi possível iniciar os modificadores: {0}
+	Could not store files in this browser: {0}	Não foi possível guardar arquivos neste navegador: {0}
 	Could not write {0}: {1}	Não foi possível gravar {0}: {1}
 	Count	Quantidade
 	Count parts	Contar partes
@@ -481,6 +487,7 @@
 	Delete copy	Excluir cópia
 	Delete key	Excluir chave
 	Delete the selected point, or the strand (Delete)	Excluir o ponto selecionado, ou o fio (Delete)
+	Deleted {0}.	{0} excluído.
 	Denoise	Remover ruído
 	Denoise\n{0}	Remover ruído\n{0}
 	Density	Densidade
@@ -505,6 +512,8 @@
 	Don't Save	Não salvar
 	Don't save	Não salvar
 	Down	Para baixo
+	Download	Baixar
+	Downloaded {0}.	{0} baixado.
 	Downscale	Reduzir escala
 	Drag a box.	Arraste uma caixa.
 	Drag a rectangle.	Arraste um retângulo.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Inverter pega cada célula que as caixas e os slots não selecionam. Copiar deixa as células também no objeto ativo.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   faltando {1}%   sobrando {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, faltando {1}%, excesso {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, faltando {1}%, excesso {2}%. Sobreposição: {3}
 	Island	Ilha
 	Isolate	Isolar
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	O eixo em torno do qual as reentrâncias se repetem.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	A caixa x y z em células; 0 segue as proporções das vistas, então 0 20 0 é uma criatura de 20 células de comprimento.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	A caixa x y z em células; cada vista é esticada até ela. Vazio usa as vistas em Células / px.
+	The browser has stored the files now.	O navegador já guardou os arquivos.
 	The brush's shape	A forma do pincel
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	O centro da parte a escalar, em células locais. Com uma seleção, usa-se o centro dela.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	O contorno fechado da planta em células locais, um ponto por linha: x y. Cada célula sólida fora da superfície sai, como os lados de um casco se estreitando em direção à quilha.

@@ -1,8 +1,8 @@
 //! Complete a write beside the destination before changing its directory entry.
-use std::fs;
+use crate::fs;
+use crate::fs::NamedTempFile;
 use std::io::{self, Write};
 use std::path::Path;
-use tempfile::NamedTempFile;
 
 pub(crate) fn replace(path: &Path, bytes: &[u8]) -> io::Result<()> {
     write_with(path, |file| file.write_all(bytes))
@@ -10,8 +10,8 @@ pub(crate) fn replace(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 fn write_with(path: &Path, write: impl FnOnce(&mut fs::File) -> io::Result<()>) -> io::Result<()> {
     let resolved;
-    let path = if path.is_symlink() {
-        resolved = path.canonicalize()?;
+    let path = if fs::is_symlink(path) {
+        resolved = fs::canonicalize(path)?;
         &resolved
     } else {
         path

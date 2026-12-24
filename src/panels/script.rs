@@ -96,7 +96,24 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
         param_row(ui, session, index, param);
     }
 
-    if let Some((running, seconds)) = session.script_running() {
+    // Leaving the field checks the script. A press on Regenerate does that
+    // too, so the button has to stay for the release.
+    let checking = session.script_checking();
+    if checking || session.script_running().is_none() {
+        let pressed = ui.push_id("regenerate", |ui| {
+            ui.button(tr!("Regenerate"))
+                .on_hover_text(tr!("Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails."))
+                .clicked()
+        });
+        if pressed.inner {
+            session.script_due = None;
+            if let Err(err) = session.start_script(index, false) {
+                session.script_error = err;
+            }
+        }
+    }
+    let running = session.script_running();
+    if let Some((running, seconds)) = running.filter(|run| !checking || run.1 > 0.5) {
         ui.horizontal(|ui| {
             ui.spinner();
             let what = session
@@ -104,20 +121,13 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
                 .get(running)
                 .map(|object| object.name.as_str())
                 .unwrap_or(tr!("script"));
-            ui.label(RichText::new(trf!("Running {0}… {1} s", what, format!("{seconds:.1}"))).small());
+            ui.label(
+                RichText::new(trf!("Running {0}… {1} s", what, format!("{seconds:.1}"))).small(),
+            );
             if ui.button(tr!("Cancel")).clicked() {
                 session.cancel_script();
             }
         });
-    } else if ui
-        .button(tr!("Regenerate"))
-        .on_hover_text(tr!("Run the script. Everything it writes is one undo step, as MCP batch is, and the document stays as it was if the script fails."))
-        .clicked()
-    {
-        session.script_due = None;
-        if let Err(err) = session.start_script(index, false) {
-            session.script_error = err;
-        }
     }
     if !session.script_error.is_empty() {
         ui.label(
@@ -159,6 +169,7 @@ pub(crate) fn param_row(ui: &mut Ui, session: &mut Session, index: usize, param:
                     [96.0, 16.0],
                     egui::Label::new(RichText::new(&param.name).small().color(DIM)),
                 );
+                leave_room(ui, true, [min, max].map(|v| format!("{v:.2}")));
                 let resp = ui.add(Slider::new(&mut shown, min..=max).show_value(false));
                 if resp.changed() {
                     session.begin_edit();
@@ -178,6 +189,7 @@ pub(crate) fn param_row(ui: &mut Ui, session: &mut Session, index: usize, param:
                     [96.0, 16.0],
                     egui::Label::new(RichText::new(&param.name).small().color(DIM)),
                 );
+                leave_room(ui, true, [min, max].map(|v| v.to_string()));
                 let resp = ui.add(Slider::new(&mut shown, min..=max).show_value(false));
                 if resp.changed() {
                     session.begin_edit();

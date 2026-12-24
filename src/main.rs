@@ -27,16 +27,24 @@ mod i18n;
 
 mod background;
 mod bevel;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 mod bridge;
+#[cfg(not(target_arch = "wasm32"))]
 mod cli;
+mod clock;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 mod control;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 mod denoise;
 mod export;
 mod frame_stats;
+mod fs;
 mod gpu;
 mod icons;
 mod import;
+mod job;
 mod lighting;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 mod mcp;
 mod menu;
 mod menu_bar;
@@ -51,6 +59,7 @@ mod preview;
 mod project;
 mod remote;
 mod rig;
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 mod sandbox;
 mod script;
 mod sheet;
@@ -67,8 +76,11 @@ mod trace;
 mod trace_gpu;
 mod variants;
 mod viewport;
+#[cfg(target_arch = "wasm32")]
+mod web;
 
 use std::collections::VecDeque;
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Mutex};
@@ -106,7 +118,7 @@ use viewport::ViewCache;
 pub(crate) fn append_log(line: &str) {
     use std::io::Write;
     let path = paths::documents_dir().join("froxel.log");
-    if let Ok(mut file) = std::fs::OpenOptions::new()
+    if let Ok(mut file) = crate::fs::OpenOptions::new()
         .create(true)
         .append(true)
         .open(path)
@@ -270,7 +282,12 @@ fn maintain_system_bars(ctx: &egui::Context) {
     }
 }
 
-#[cfg(not(target_os = "visionos"))]
+#[cfg(target_arch = "wasm32")]
+fn main() {
+    web::main();
+}
+
+#[cfg(not(any(target_os = "visionos", target_arch = "wasm32")))]
 fn main(
     #[cfg(target_os = "android")] app: winit::platform::android::activity::AndroidApp,
 ) -> eframe::Result {
@@ -379,30 +396,7 @@ fn main(
     let result = eframe::run_native(
         "Froxel",
         options,
-        Box::new(move |cc| {
-            // Only the window is translated; MCP and the commands stay English.
-            i18n::init();
-            apply_theme(&cc.egui_ctx);
-            Ok(Box::new(Shell {
-                frame_stats: frame_stats::FrameStats::new(),
-                title: String::new(),
-                recovery: state::recovery::Recovery::new(&session),
-                library: Default::default(),
-                sprites: Default::default(),
-                session,
-                cache: ViewCache::new(),
-                control,
-                bridge,
-                shots: VecDeque::new(),
-                inflight: None,
-                viewport_rect: egui::Rect::NOTHING,
-                mobile: mobile::MobileUi::default(),
-                pointer_clicks: VecDeque::new(),
-                close_popups: false,
-                #[cfg(target_os = "macos")]
-                native_menu: None,
-            }))
-        }),
+        Box::new(move |cc| Ok(Box::new(Shell::new(cc, session, control, bridge)))),
     );
     #[cfg(any(target_os = "ios", target_os = "android"))]
     if let Err(err) = &result {
@@ -431,7 +425,7 @@ fn mobile_options(options: &mut eframe::NativeOptions) {
 }
 
 /// The voxel frog of `packaging/icons`. macOS gets the padded tile its Dock expects.
-#[cfg(not(target_os = "visionos"))]
+#[cfg(not(any(target_os = "visionos", target_arch = "wasm32")))]
 fn window_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
     let png = include_bytes!("../packaging/icons/froxel-macos-256.png");
@@ -493,6 +487,8 @@ impl eframe::App for Shell {
     /// Feed a queued `ui_click` pointer click: the press in one frame, the
     /// release in the next, so egui sees a click on whatever is there.
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        #[cfg(target_arch = "wasm32")]
+        mobile::fit::follow(ctx, raw_input);
         if self.takes_keys() && !ctx.egui_wants_keyboard_input() {
             self.session.take_tab(&mut raw_input.events);
         }
@@ -521,7 +517,11 @@ impl eframe::App for Shell {
         if started.is_some() {
             self.frame_stats.note(&ui.ctx().repaint_causes());
         }
+        #[cfg(target_arch = "wasm32")]
+        web::begin_frame(&mut self.session);
         self.draw(ui, frame);
+        #[cfg(target_arch = "wasm32")]
+        web::end_frame(&mut self.session);
         self.frame_stats.end(started);
     }
 
@@ -533,12 +533,66 @@ impl eframe::App for Shell {
             eprintln!("{}", self.session.status);
         }
     }
+
+    /// The browser hid the page, took the keyboard from it, or is about to
+    /// close it: write the recovery copy, and say whether to ask first.
+    #[cfg(target_arch = "wasm32")]
+    fn save(&mut self, _storage: &mut dyn eframe::Storage) {
+        self.suspended();
+        web::end_frame(&mut self.session);
+        web::guard(self.session.has_unsaved_changes());
+    }
+
+    /// Never by the clock, which could split a brush stroke in two undo
+    /// steps: the recovery copies have their own.
+    fn auto_save_interval(&self) -> std::time::Duration {
+        std::time::Duration::MAX
+    }
 }
 
 impl Shell {
-    /// The editor itself has the keys, not a page over it.
+    #[cfg(not(target_os = "visionos"))]
+    fn new(
+        cc: &eframe::CreationContext<'_>,
+        session: Session,
+        control: Option<ControlServer>,
+        bridge: Option<bridge::BridgeServer>,
+    ) -> Self {
+        // Only the window is translated; MCP and the commands stay English.
+        i18n::init();
+        apply_theme(&cc.egui_ctx);
+        Self {
+            frame_stats: frame_stats::FrameStats::new(),
+            title: String::new(),
+            recovery: state::recovery::Recovery::new(&session),
+            library: Default::default(),
+            sprites: Default::default(),
+            session,
+            cache: ViewCache::new(),
+            control,
+            bridge,
+            shots: VecDeque::new(),
+            inflight: None,
+            viewport_rect: egui::Rect::NOTHING,
+            mobile: mobile::MobileUi::default(),
+            pointer_clicks: VecDeque::new(),
+            close_popups: false,
+            #[cfg(target_os = "macos")]
+            native_menu: None,
+        }
+    }
+
+    /// Prompts are drawn in the window: no system dialog asks.
+    fn asks(&self) -> bool {
+        mobile::active() || self.session.asks_in_window
+    }
+
+    /// The editor itself has the keys, not a page or a prompt over it.
     fn takes_keys(&self) -> bool {
-        !(self.recovery.asking() || self.session.library_open || self.session.sprites_open)
+        !(self.recovery.asking()
+            || self.session.library_open
+            || self.session.sprites_open
+            || self.asks() && self.mobile.asking())
     }
 
     /// One frame of the window.
@@ -614,14 +668,20 @@ impl Shell {
         // frame, so sending the title each frame kept an idle window drawing.
         let title = format!("Froxel — {}", self.session.document_label());
         if title != self.title {
+            #[cfg(target_arch = "wasm32")]
+            web::title(&title);
+            #[cfg(not(target_arch = "wasm32"))]
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
             self.title = title;
         }
-        if !self.session.library_open && !self.session.sprites_open {
-            self.session.take_drops(ctx);
-        }
         if self.takes_keys() {
             self.session.take_keys(ctx);
+        }
+        if !self.session.library_open && !self.session.sprites_open {
+            self.session.take_drops(ctx);
+            if self.asks() {
+                self.mobile.show_prompt(ctx, &mut self.session);
+            }
         }
         if self.session.sprites_open {
             self.sprites.show(ui, &mut self.session);
@@ -866,6 +926,7 @@ fn pixel_rect(
     (x, y, right - x, bottom - y)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 struct GuiArgs {
     /// `--version` or `-V`: print the version and exit.
     version: bool,
@@ -874,6 +935,7 @@ struct GuiArgs {
     file: Option<PathBuf>,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn parse_gui(args: &[String]) -> Result<GuiArgs, String> {
     let mut control = std::env::var("FROXEL_CONTROL_PORT")
         .ok()
@@ -954,6 +1016,7 @@ prints it and exits with status 1 instead of opening an empty scene."
 }
 
 /// What `froxel --version` prints.
+#[cfg(not(target_arch = "wasm32"))]
 fn version_line() -> String {
     format!("froxel {}", env!("CARGO_PKG_VERSION"))
 }
@@ -961,10 +1024,12 @@ fn version_line() -> String {
 /// Open the file named on the command line. Unlike File > Open, a file that
 /// cannot be read is an error for the caller to report, not a status line
 /// over the default scene.
+#[cfg(not(target_arch = "wasm32"))]
 fn open_start_file(session: &mut Session, path: &std::path::Path) -> Result<(), String> {
     session.open_vox(path)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn parse_port(text: &str) -> Result<u16, String> {
     text.parse::<u16>()
         .map_err(|_| format!("port `{text}` is not a number"))
@@ -1013,7 +1078,29 @@ fn bundled_fonts() -> egui::FontDefinitions {
     fonts
 }
 
+#[cfg(test)]
+thread_local! {
+    /// Set by [`with_each_font`] on a test's own thread.
+    static BUNDLED_FACES_ONLY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Runs a layout test with the UI face of this machine and once more with the
+/// bundled faces alone, which are wider and larger. Windows, Linux, the
+/// phones, and the browser have no other.
+#[cfg(test)]
+pub(crate) fn with_each_font(run: impl Fn(&str)) {
+    for (faces, bundled) in [("the system's font", false), ("the bundled font", true)] {
+        BUNDLED_FACES_ONLY.with(|only| only.set(bundled));
+        run(faces);
+    }
+    BUNDLED_FACES_ONLY.with(|only| only.set(false));
+}
+
 fn load_system_ui(fonts: &mut egui::FontDefinitions) -> bool {
+    #[cfg(test)]
+    if BUNDLED_FACES_ONLY.with(std::cell::Cell::get) {
+        return false;
+    }
     const CANDIDATES: &[&str] = &[
         "/System/Library/Fonts/SFNS.ttf",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
@@ -1021,7 +1108,7 @@ fn load_system_ui(fonts: &mut egui::FontDefinitions) -> bool {
         "/System/Library/Fonts/Supplemental/Verdana.ttf",
     ];
     for path in CANDIDATES {
-        let Ok(bytes) = std::fs::read(path) else {
+        let Ok(bytes) = crate::fs::read(path) else {
             continue;
         };
         // TrueType outlines. egui panics on a face it cannot parse.

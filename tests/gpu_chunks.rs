@@ -416,30 +416,8 @@ fn motion_follows_the_cell_even_when_colours_match() {
     assert_ne!(before, chunk_hashes(&s, 0).1);
 }
 
-#[test]
-#[ignore = "requires a GPU adapter"]
-fn viewport_instances_on_device() {
-    use crate::trace_gpu::block_on;
-    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
-    let adapter = block_on(instance.request_adapter(&Default::default())).unwrap();
-    let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
-    let mut gpu = SceneGpu::new(&device);
-    gpu.resize(&device, 256, 256);
-    // Read the image back: two cubes must land in different columns,
-    // leaving the centre empty even though their geometry is shared.
-    let mut cubes = session();
-    cubes.objects[0].cells = HashMap::from([((0, 0, 0), 1u8)]).into();
-    let mut right = cubes.objects[0].clone();
-    right.translation = (4, 0, 0);
-    cubes.objects.push(right);
-    let view = Mat4::orthographic_rh(-1.5, 6.5, -3., 5., -10., 10.);
-    let uniforms = Uniforms {
-        view_proj: view.to_cols_array_2d(),
-        sun: [0., 0., 1., 1.],
-        anim: [0.; 4],
-    };
-    queue.write_buffer(&gpu.uniforms, 0, bytemuck::bytes_of(&uniforms));
-    gpu.sync_chunks(&device, &cubes);
+/// The 256 by 256 pixels of the view `gpu` has drawn.
+fn drawn(gpu: &SceneGpu, device: &wgpu::Device, queue: &wgpu::Queue) -> Vec<u8> {
     let buffer = device.create_buffer(&wgpu::BufferDescriptor {
         label: None,
         size: 256 * 256 * 4,
@@ -465,7 +443,75 @@ fn viewport_instances_on_device() {
         .slice(..)
         .map_async(wgpu::MapMode::Read, |result| result.unwrap());
     device.poll(wgpu::PollType::wait_indefinitely()).unwrap();
-    let pixels = buffer.slice(..).get_mapped_range().unwrap();
+    let pixels = buffer.slice(..).get_mapped_range().unwrap().to_vec();
+    buffer.unmap();
+    pixels
+}
+
+/// OpenGL and WebGL 2 draw into a target that does not encode sRGB, and the
+/// shader does it.
+#[test]
+fn a_target_without_srgb_shows_the_same_picture() {
+    use crate::trace_gpu::block_on;
+    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+    let Ok(adapter) = block_on(instance.request_adapter(&Default::default())) else {
+        return;
+    };
+    let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
+    let mut cubes = session();
+    for (slot, rgb) in [[255, 255, 255], [200, 60, 20], [20, 90, 160], [6, 4, 9]]
+        .into_iter()
+        .enumerate()
+    {
+        cubes.palette[slot + 1] = [rgb[0], rgb[1], rgb[2], 255];
+    }
+    cubes.objects[0].cells = (0..4).map(|x| ((x, 0, x % 2), x as u8 + 1)).collect();
+    let view = Mat4::orthographic_rh(-1.5, 5.5, -3., 5., -10., 10.)
+        * Mat4::from_rotation_x(0.6)
+        * Mat4::from_rotation_y(0.4);
+    let uniforms = Uniforms {
+        view_proj: view.to_cols_array_2d(),
+        sun: [0.3, 0.5, 0.8, 0.9],
+        anim: [0.; 4],
+    };
+    let [srgb, plain] = [false, true].map(|encoded| {
+        let mut gpu = SceneGpu::with_target(&device, encoded);
+        gpu.resize(&device, 256, 256);
+        queue.write_buffer(&gpu.uniforms, 0, bytemuck::bytes_of(&uniforms));
+        gpu.sync_chunks(&device, &cubes);
+        drawn(&gpu, &device, &queue)
+    });
+    let colours: std::collections::HashSet<_> = srgb.as_chunks::<4>().0.iter().collect();
+    assert!(colours.len() > 8, "the cubes are in the picture");
+    let off = |(a, b): (&u8, &u8)| a.abs_diff(*b);
+    assert!(srgb.iter().zip(&plain).map(off).max() <= Some(1));
+}
+
+#[test]
+#[ignore = "requires a GPU adapter"]
+fn viewport_instances_on_device() {
+    use crate::trace_gpu::block_on;
+    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+    let adapter = block_on(instance.request_adapter(&Default::default())).unwrap();
+    let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
+    let mut gpu = SceneGpu::new(&device, &adapter);
+    gpu.resize(&device, 256, 256);
+    // Read the image back: two cubes must land in different columns,
+    // leaving the centre empty even though their geometry is shared.
+    let mut cubes = session();
+    cubes.objects[0].cells = HashMap::from([((0, 0, 0), 1u8)]).into();
+    let mut right = cubes.objects[0].clone();
+    right.translation = (4, 0, 0);
+    cubes.objects.push(right);
+    let view = Mat4::orthographic_rh(-1.5, 6.5, -3., 5., -10., 10.);
+    let uniforms = Uniforms {
+        view_proj: view.to_cols_array_2d(),
+        sun: [0., 0., 1., 1.],
+        anim: [0.; 4],
+    };
+    queue.write_buffer(&gpu.uniforms, 0, bytemuck::bytes_of(&uniforms));
+    gpu.sync_chunks(&device, &cubes);
+    let pixels = drawn(&gpu, &device, &queue);
     let mut columns = [0; 3];
     for (i, pixel) in pixels.as_chunks::<4>().0.iter().enumerate() {
         if pixel[..] != pixels[..4] {
@@ -473,8 +519,6 @@ fn viewport_instances_on_device() {
         }
     }
     assert_eq!(columns, [1024, 0, 1024]);
-    drop(pixels);
-    buffer.unmap();
 
     let mut s = session();
     for x in 1..1024 {

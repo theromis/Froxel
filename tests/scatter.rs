@@ -6,7 +6,7 @@ use std::collections::HashMap;
 
 use serde_json::json;
 
-use super::{Placement, ScatterSpec};
+use super::{plan_cells, Placement, ScatterSpec};
 use crate::remote::apply;
 use crate::state::{Cell, Session};
 
@@ -44,6 +44,46 @@ fn spec() -> ScatterSpec {
         rotation: (0, 270),
         seed: 7,
         ..ScatterSpec::default()
+    }
+}
+
+#[test]
+fn a_plan_counts_the_voxels_of_every_copy() {
+    let copy = |turns, scale| Placement {
+        base: (0, 0, 0),
+        turns,
+        scale,
+    };
+    assert_eq!(plan_cells(10, &[]), 0);
+    assert_eq!(plan_cells(10, &[copy(0, 2), copy(0, 2)]), 160);
+    assert_eq!(plan_cells(10, &[copy(0, 2), copy(1, 2), copy(0, 1)]), 170);
+    // More than 32 bits hold.
+    assert_eq!(plan_cells(1 << 24, &[copy(0, 8)]), 1 << 33);
+}
+
+/// Copies share their voxels, so a computer takes far more than fit into a
+/// browser's 4 GiB when they are saved or drawn.
+#[test]
+fn a_browser_refuses_copies_it_has_no_memory_for() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let block = json!({"x0": 0, "y0": 0, "z0": 0, "x1": 19, "y1": 19, "z1": 19, "palette": 1});
+    apply(&mut session, "voxel.fill", &block).unwrap();
+    // 8,000 voxels a copy: 16 million in the first 2,000, the limit is 16.8.
+    let places: Vec<Cell> = (0..2_000).map(|n| (n % 1000, 100, n / 1000)).collect();
+    session.instance_object(0, &places, false).unwrap();
+    let more = session.instance_object(0, &places[..200], false);
+    let mut spec = spec();
+    (spec.count, spec.scale) = (30, (2, 2));
+    let scattered = session.scatter_plan(0, &spec);
+    if cfg!(target_pointer_width = "32") {
+        let refused = more.unwrap_err();
+        assert!(refused.contains("fewer copies"), "{refused}");
+        assert!(scattered.unwrap_err().contains("fewer copies"));
+        assert_eq!(session.objects.len(), 2_001);
+    } else {
+        assert_eq!(more.unwrap().len(), 200);
+        assert!(!scattered.unwrap().is_empty());
     }
 }
 

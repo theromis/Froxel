@@ -6,7 +6,7 @@
 
 use egui::{RichText, Slider, Ui};
 
-use super::{note_slider, row, slider_value, wrapped_row, DIM};
+use super::{leave_room, note_slider, row, slider_value, wrapped_row, DIM};
 use crate::ops::{prop_ui, title_case, PropUi};
 use crate::state::{Session, SliderTarget, UiAction};
 
@@ -188,6 +188,7 @@ fn slider(ui: &mut Ui, session: &mut Session, label: &str, prop: &PropUi, target
             ui.add(egui::Label::new(text))
         };
         name.on_hover_text(prop.tooltip());
+        leave_room(ui, column, [min, max].map(|v| format!("{v:.digits$}")));
         let mut slider = Slider::new(&mut value, min..=max).show_value(false);
         if prop.integer {
             slider = slider.integer();
@@ -220,6 +221,56 @@ pub(super) fn grid_label(ui: &mut Ui, text: RichText) -> egui::Response {
         ui.add(egui::Label::new(text).truncate())
     })
     .inner
+}
+
+/// A checkbox alone in a grid row, whose label wraps when it is too long: a
+/// grid gives a widget all the width its text takes.
+pub(super) fn grid_check(ui: &mut Ui, value: &mut bool, label: &str) -> egui::Response {
+    ui.horizontal_wrapped(|ui| ui.checkbox(value, label)).inner
+}
+
+/// The path of a file to read, and the "…" that picks one: true when it is
+/// pressed. `help` is the field's hover text, `pick` the button's.
+pub(super) fn file_field(
+    ui: &mut Ui,
+    path: &mut String,
+    hint: &str,
+    width: f32,
+    help: &str,
+    pick: &str,
+) -> bool {
+    if cfg!(target_arch = "wasm32") {
+        return picked_file(ui, path, hint, width, help, pick);
+    }
+    let field = egui::TextEdit::singleline(path);
+    let field = ui.add(field.hint_text(hint).desired_width(width));
+    if !help.is_empty() {
+        field.on_hover_text(help);
+    }
+    ui.button("…").on_hover_text(pick).clicked()
+}
+
+/// [`file_field`] in a browser. A page reads only what was picked, so there
+/// is nothing to type: the field has the file's name, and a button that
+/// takes it out.
+pub(super) fn picked_file(
+    ui: &mut Ui,
+    path: &mut String,
+    hint: &str,
+    width: f32,
+    help: &str,
+    pick: &str,
+) -> bool {
+    let mut name = crate::paths::shown(std::path::Path::new(path.as_str()));
+    let field = egui::TextEdit::singleline(&mut name);
+    ui.add_enabled(false, field.hint_text(hint).desired_width(width))
+        .on_disabled_hover_text(if help.is_empty() { pick } else { help });
+    let pressed = ui.button("…").on_hover_text(pick).clicked();
+    let clear = crate::icons::glyph::CLOSE;
+    if !path.is_empty() && crate::icons::button(ui, clear, tr!("Clear")).clicked() {
+        path.clear();
+    }
+    pressed
 }
 
 /// A slider over the argument's soft range, with its decimals.

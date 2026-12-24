@@ -237,8 +237,11 @@ pub fn deform(cells: &HashMap<Cell, u8>, spec: &DeformSpec) -> Result<Deformed, 
         ));
     }
     let mut out: HashMap<Cell, u8> = HashMap::new();
-    for z in min.2..=max.2 {
+    'rows: for z in min.2..=max.2 {
         for y in min.1..=max.1 {
+            if out.len() as i64 > MAX_SCULPT_CELLS {
+                break 'rows;
+            }
             for x in min.0..=max.0 {
                 for p in map.inverse(centre((x, y, z))).into_iter().flatten() {
                     let from = (
@@ -253,11 +256,11 @@ pub fn deform(cells: &HashMap<Cell, u8>, spec: &DeformSpec) -> Result<Deformed, 
                 }
             }
         }
-        if out.len() as i64 > MAX_SCULPT_CELLS {
-            return Err(format!(
-                "the deform leaves more than {MAX_SCULPT_CELLS} cells; deform a smaller region"
-            ));
-        }
+    }
+    if out.len() as i64 > MAX_SCULPT_CELLS {
+        return Err(format!(
+            "the deform leaves more than {MAX_SCULPT_CELLS} cells; deform a smaller region"
+        ));
     }
     Ok(diff(cells, &source, out))
 }
@@ -529,8 +532,11 @@ fn magnify(
         .filter(|(c, _)| !inside(**c))
         .map(|(&c, &s)| (c, s))
         .collect();
-    for z in lo[2]..=hi[2] {
+    'rows: for z in lo[2]..=hi[2] {
         for y in lo[1]..=hi[1] {
+            if out.len() as i64 > MAX_SCULPT_CELLS {
+                break 'rows;
+            }
             for x in lo[0]..=hi[0] {
                 let q = m.inverse(centre((x, y, z)));
                 let from = (

@@ -11,8 +11,8 @@
 //! window drawing. Intervals over [`IDLE`] are the window waiting for input
 //! and are left out.
 
+use crate::clock::Instant;
 use std::collections::HashMap;
-use std::time::Instant;
 
 /// Frames in one report.
 const REPORT: usize = 240;

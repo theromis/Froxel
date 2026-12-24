@@ -10,7 +10,6 @@ use super::Session;
 use crate::script::ScriptParam;
 use egui::{vec2, Color32, RichText, TextureHandle, Ui};
 use std::sync::Arc;
-use std::thread::JoinHandle;
 use std::time::Duration;
 
 /// Seconds a parameter must stay unchanged before the preview reruns.
@@ -95,7 +94,7 @@ pub(super) fn random_seed(param: &ScriptParam) -> Option<i32> {
 struct Job {
     /// `None` for the first run, which declares the defaults.
     params: Option<Vec<ScriptParam>>,
-    worker: JoinHandle<Result<Generated, String>>,
+    worker: crate::job::Job<Result<Generated, String>>,
 }
 
 struct Shown {
@@ -164,11 +163,9 @@ impl Variation {
 
     fn start(&mut self, params: Option<Vec<ScriptParam>>) {
         let (name, template, run) = (self.name.clone(), self.template.clone(), params.clone());
-        match std::thread::Builder::new()
-            .name("variation-preview".into())
-            .stack_size(16 << 20)
-            .spawn(move || generate(&name, &template, run))
-        {
+        match crate::job::spawn("variation-preview", Some(16 << 20), move || {
+            generate(&name, &template, run)
+        }) {
             Ok(worker) => self.job = Some(Job { params, worker }),
             Err(e) => self.error = e.to_string(),
         }

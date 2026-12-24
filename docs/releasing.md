@@ -72,7 +72,8 @@ gh workflow run release.yml -f upload-stores=true   # also App Store Connect and
 It builds macOS universal (`.dmg`, `.zip`), Windows x64, x86 and arm64
 (`.zip`), Linux x86_64, aarch64 and riscv64 (`.tar.gz`, `.deb`, `.rpm`) and FreeBSD
 x86_64 (`.tar.gz`), Android (`.apk`, arm64 and armv7) and iOS (`.ipa` for devices, a
-zipped `Froxel.app` for the simulator), then creates or updates the draft release `v<version>`
+zipped `Froxel.app` for the simulator), and the browser version (`web.zip`,
+[web.md](web.md)), then creates or updates the draft release `v<version>`
 with a `SHA256SUMS.txt`. It also zips the Godot plugin (`godot-addon.zip`,
 and `godot-assetlib.zip` for the Asset Library) and builds the Blender
 extension (`blender-addon.zip`) with Blender 4.2 LTS.
@@ -194,7 +195,8 @@ architecture), and, inside the sandbox, the ad-hoc Mac App Store app.
 Froxel loads the library at run time (`src/denoise.rs`), so the builds OIDN
 does not support (Linux riscv64, Windows x86, FreeBSD) and the apps that
 leave it out (Android and iOS without `mobile-oidn`, and F-Droid) still
-start and use the edge filter, or a system OIDN when one is installed. To
+start and use the edge filter, or a system OIDN when one is installed. The
+browser version always uses the edge filter. To
 move to a new OIDN, change `VERSION` and the digests in `tools/fetch_oidn.py`
 (the release page lists them) and the `oidn` module of
 `packaging/flatpak/com.lonje.Froxel.yml`, and `VERSION`, the source digest,
@@ -207,8 +209,8 @@ version).
 The macOS app (`com.lonje.froxel`) and its dmg are signed with Developer ID,
 notarized, and stapled when these repository secrets are set. Without them the
 app has an ad-hoc signature and Gatekeeper blocks the first launch. Android and
-iOS have their own secrets, below. Windows, Linux, and FreeBSD builds are not
-signed; see
+iOS have their own secrets, below. Windows, Linux, FreeBSD, and browser builds
+are not signed; see
 [CODE_SIGNING.md](../CODE_SIGNING.md).
 
 | Secret | Value |
@@ -1008,6 +1010,20 @@ bump. Then, by hand:
 
 The first listings, the web forms, and what each registry needs are in
 [registries.md](registries.md).
+
+## Browser version
+
+The `web` job of `release.yml` runs `tools/build_web.py` and puts
+`froxel-<version>-web.zip` into the draft, a folder for any web server with
+`index.html` at its top. `web.yml` builds the same page on every push that
+changes what is in it. After a change of wasm-bindgen in `Cargo.lock`, add
+the new version's digests to `tools/build_web.py`.
+
+It is not on a site yet. The address has to be settled first and then kept,
+since a browser ties the files people save to it
+([web.md](web.md#put-it-on-a-site)). `https://theromis.github.io/Froxel/` is
+the apt repository, which each publish replaces as a whole: a page there has
+to be put into the same site by the `apt` job of `linux-repos.yml`.
 
 ## Linux channels
 

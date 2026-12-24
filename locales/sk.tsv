@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (preskočené: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Pokrytie ponechalo {0} z {1} dotknutých buniek, {2} pre tenké časti.
+	 It is kept in this browser. Download makes it a file.	 Je uložený v tomto prehliadači. Stiahnuť z neho urobí súbor.
 	 Neck cut: {0} cells.	 Rez v krku, bunky: {0}.
 	 Split {0} cells into {1}.	 Oddelené bunky: {0}, do {1}.
 	 The mesh has {0} open edges.	 Počet otvorených hrán siete: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Veľkosť úlomku
 	Choose a .glb, .gltf, or .obj to import.	Vyberte .glb, .gltf alebo .obj na import.
 	Choose a file name without a path.	Vyberte názov súboru bez cesty.
+	Choose a file of this kind: {0}.	Zvoľte súbor tohto druhu: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Vyberte priečinok súborov VOX alebo vygenerovanú knižnicu obsahujúcu library.json
 	Choose a mesh and import it.	Vyberte sieť a importujte ju.
 	Choose a model name without a path.	Vyberte názov modelu bez cesty.
@@ -398,10 +400,14 @@
 	Corners	Rohy
 	Corners (26)	Rohy (26)
 	Could not create {0}: {1}	Nepodarilo sa vytvoriť {0}: {1}
+	Could not delete {0}: {1}	Nepodarilo sa odstrániť {0}: {1}
+	Could not read the file: {0}	Nepodarilo sa prečítať súbor: {0}
+	Could not read this browser's storage: {0}	Nepodarilo sa prečítať úložisko tohto prehliadača: {0}
 	Could not read {0}: {1}	Nepodarilo sa prečítať {0}: {1}
 	Could not remember folder: {0}	Priečinok sa nepodarilo zapamätať: {0}
 	Could not save favorites: {0}	Obľúbené sa nepodarilo uložiť: {0}
 	Could not start the modifiers: {0}	Nepodarilo sa spustiť modifikátory: {0}
+	Could not store files in this browser: {0}	Nepodarilo sa uložiť súbory v tomto prehliadači: {0}
 	Could not write {0}: {1}	Nepodarilo sa zapísať {0}: {1}
 	Count	Počet
 	Count parts	Spočítať časti
@@ -481,6 +487,7 @@
 	Delete copy	Odstrániť kópiu
 	Delete key	Odstrániť kľúč
 	Delete the selected point, or the strand (Delete)	Odstrániť vybraný bod alebo prameň (Delete)
+	Deleted {0}.	Odstránené: {0}.
 	Denoise	Odšumenie
 	Denoise\n{0}	Odšumenie\n{0}
 	Density	Hustota
@@ -505,6 +512,8 @@
 	Don't Save	Neukladať
 	Don't save	Neukladať
 	Down	Dole
+	Download	Stiahnuť
+	Downloaded {0}.	Stiahnuté: {0}.
 	Downscale	Zmenšenie
 	Drag a box.	Ťahajte kváder.
 	Drag a rectangle.	Ťahajte obdĺžnik.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Invertovať vezme každú bunku, ktorú kvádre a sloty nevyberú. Kopírovať ponechá bunky aj v aktívnom objekte.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   chýba {1}%   navyše {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, chýba {1}%, navyše {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, chýba {1}%, navyše {2}%. Prekrytie: {3}
 	Island	Ostrov
 	Isolate	Izolovať
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Os, okolo ktorej sa výklenky opakujú.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Kváder x y z v bunkách; 0 nasleduje proporcie pohľadov, takže 0 20 0 je stvorenie dlhé 20 buniek.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Kváder x y z v bunkách; každý pohľad sa naň roztiahne. Prázdne berie pohľady podľa Bunky / px.
+	The browser has stored the files now.	Prehliadač už súbory uložil.
 	The brush's shape	Tvar štetca
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Stred časti na škálovanie, v lokálnych bunkách. Pri výbere sa použije jeho stred.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Uzavretý obrys pôdorysu v lokálnych bunkách, jeden bod na riadok: x y. Každá plná bunka mimo povrchu zmizne, napríklad boky trupu zužujúce sa ku kýlu.

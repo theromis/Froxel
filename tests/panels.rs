@@ -82,32 +82,40 @@ fn frame(ctx: &egui::Context, width: f32, height: f32, run: impl FnMut(&mut egui
     ctx.run_ui(input(width, height), run).textures_delta.clear();
 }
 
+/// How the Inspector's rows fit a panel `width` points wide.
+fn inspector_fit(width: f32, session: &mut Session) -> InspectorFit {
+    let ctx = themed();
+    let mut fit = InspectorFit::default();
+    for _ in 0..FRAMES {
+        frame(&ctx, 1280.0, 800.0, |ui| {
+            let style = ui.style().clone();
+            fit = inspector_panel(&style)
+                .exact_size(width)
+                .show(ui, |ui| right(ui, session))
+                .inner;
+        });
+    }
+    fit
+}
+
 #[test]
 fn every_inspector_row_fits_every_panel_width() {
     let start = *INSPECTOR_WIDTH.start();
     let end = *INSPECTOR_WIDTH.end();
-    for (name, mut session) in sessions() {
-        for width in [start, 300.0, end] {
-            let ctx = themed();
-            let mut fit = InspectorFit::default();
-            for _ in 0..FRAMES {
-                frame(&ctx, 1280.0, 800.0, |ui| {
-                    let style = ui.style().clone();
-                    fit = inspector_panel(&style)
-                        .exact_size(width)
-                        .show(ui, |ui| right(ui, &mut session))
-                        .inner;
-                });
+    crate::with_each_font(|faces| {
+        for (name, mut session) in sessions() {
+            for width in [start, 300.0, end] {
+                let fit = inspector_fit(width, &mut session);
+                assert!(
+                    fit.overflow < 0.5,
+                    "{name}, {faces}: Inspector section {} is {:.1} points wider than a \
+                     {width}-point panel; wrap its rows (horizontal_wrapped) or narrow them",
+                    fit.section,
+                    fit.overflow
+                );
             }
-            assert!(
-                fit.overflow < 0.5,
-                "{name}: Inspector section {} is {:.1} points wider than a {width}-point panel; \
-                 wrap its rows (horizontal_wrapped) or narrow them",
-                fit.section,
-                fit.overflow
-            );
         }
-    }
+    });
 }
 
 /// A section with nothing to show, such as Bone in a model without bones,
@@ -204,26 +212,28 @@ const SMALL: (f32, f32) = (1024.0, 700.0);
 
 #[test]
 fn docks_tile_the_window() {
-    for (width, height) in [SMALL, (1280.0, 800.0), (1920.0, 1080.0)] {
-        for (name, mut session) in sessions() {
-            check_docks(
-                &format!("{name} at {width}x{height}"),
-                width,
-                height,
-                &mut session,
-            );
+    crate::with_each_font(|faces| {
+        for (width, height) in [SMALL, (1280.0, 800.0), (1920.0, 1080.0)] {
+            for (name, mut session) in sessions() {
+                check_docks(
+                    &format!("{name} at {width}x{height}, {faces}"),
+                    width,
+                    height,
+                    &mut session,
+                );
+            }
         }
-    }
+    });
 }
 
-#[test]
-fn every_tool_option_row_fits_a_small_window() {
+/// Every tool's options at the smallest window.
+fn check_tool_options(at: &str) {
+    let (width, height) = SMALL;
     for tool in Tool::ALL {
         let mut session = Session::new();
         session.tool = tool;
-        let (width, height) = SMALL;
         check_docks(
-            &format!("{} tool at {width}x{height}", tool.name()),
+            &format!("{} tool at {width}x{height}, {at}", tool.name()),
             width,
             height,
             &mut session,
@@ -231,56 +241,37 @@ fn every_tool_option_row_fits_a_small_window() {
     }
 }
 
-/// The layout checks in every interface language: a translated label is
-/// often longer than the English one. Each language runs on this thread
-/// only (`i18n::set_for_this_thread`).
 #[test]
-fn every_language_fits_the_inspector_and_a_small_window() {
-    let mut problems = Vec::new();
-    for language in &crate::i18n::LANGUAGES[1..] {
-        crate::i18n::set_for_this_thread(language.code);
+fn every_tool_option_row_fits_a_small_window() {
+    crate::with_each_font(check_tool_options);
+}
+
+/// A translated label is often longer than the English one.
+#[test]
+fn every_language_fits_the_inspector() {
+    in_every_language(|problems| {
         let start = *INSPECTOR_WIDTH.start();
         for (name, mut session) in sessions() {
-            let ctx = themed();
-            let mut fit = InspectorFit::default();
-            for _ in 0..FRAMES {
-                frame(&ctx, 1280.0, 800.0, |ui| {
-                    let style = ui.style().clone();
-                    fit = inspector_panel(&style)
-                        .exact_size(start)
-                        .show(ui, |ui| right(ui, &mut session))
-                        .inner;
-                });
-            }
-            if fit.overflow >= 0.5 {
+            let fit = inspector_fit(start, &mut session);
+            for (section, past) in &fit.wide {
                 problems.push(format!(
-                    "{}: {name}: Inspector section {} is {:.1} points wider than a {start}-point \
-                     panel; shorten the translation or wrap the row",
-                    language.code, fit.section, fit.overflow
+                    "{name}: Inspector section {section} is {past:.1} points wider than a \
+                     {start}-point panel; shorten the translation or wrap the row"
+                ));
+            }
+            if fit.wide.is_empty() && fit.overflow >= 0.5 {
+                problems.push(format!(
+                    "{name}: the Inspector is {:.1} points wider than a {start}-point panel",
+                    fit.overflow
                 ));
             }
         }
-        if !problems.is_empty() {
-            continue;
-        }
-        for tool in Tool::ALL {
-            let mut session = Session::new();
-            session.tool = tool;
-            let (width, height) = SMALL;
-            check_docks(
-                &format!(
-                    "{}: {} tool at {width}x{height}",
-                    language.code,
-                    tool.name()
-                ),
-                width,
-                height,
-                &mut session,
-            );
-        }
-    }
-    crate::i18n::set_for_this_thread("en");
-    assert!(problems.is_empty(), "{}", problems.join("\n"));
+    });
+}
+
+#[test]
+fn every_language_fits_a_small_window() {
+    in_every_language(|_| check_tool_options(crate::i18n::current().code));
 }
 
 #[test]
@@ -341,6 +332,56 @@ fn row_point(session: &Session, index: usize) -> egui::Pos2 {
         .find(|region| region.id == id)
         .unwrap_or_else(|| panic!("no row for object {index}"));
     egui::pos2(check.x + check.w + 30.0, check.y + check.h / 2.0)
+}
+
+/// A page in a browser reads only what was picked, so there is nothing to
+/// type, and a button takes the file out again.
+#[test]
+fn a_picked_file_is_shown_and_can_be_taken_out() {
+    use egui::accesskit::Role;
+    let ctx = themed();
+    ctx.enable_accesskit();
+    let mut path = String::from("/Picked/3/eye.png");
+    let mut draw = |events| {
+        let mut raw = input(400.0, 100.0);
+        raw.events = events;
+        let mut output = ctx.run_ui(raw, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                props::picked_file(ui, &mut path, "eye.png", 150.0, "", "Choose the PNG.");
+            });
+        });
+        output.textures_delta.clear();
+        let nodes = output.platform_output.accesskit_update.unwrap().nodes;
+        let find = |role: Role, label: Option<&str>| {
+            let mut nodes = nodes.iter().map(|(_, node)| node);
+            nodes
+                .find(|node| node.role() == role && (label.is_none() || node.label() == label))
+                .cloned()
+        };
+        let field = find(Role::TextInput, None).expect("the field");
+        assert!(field.is_disabled());
+        (find(Role::Button, Some("Clear")), path.clone())
+    };
+    let (clear, _) = draw(vec![]);
+    let bounds = clear
+        .expect("a button that takes the file out")
+        .bounds()
+        .unwrap();
+    let pos = egui::pos2(
+        ((bounds.x0 + bounds.x1) / 2.0) as f32,
+        ((bounds.y0 + bounds.y1) / 2.0) as f32,
+    );
+    let button = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    draw(vec![egui::Event::PointerMoved(pos)]);
+    draw(vec![button(true)]);
+    let (_, path) = draw(vec![button(false)]);
+    assert_eq!(path, "");
+    assert!(draw(vec![]).0.is_none(), "nothing to take out");
 }
 
 /// Press at `from`, move to `to` over several frames, and release there, as
@@ -439,6 +480,53 @@ fn settle_tall(ctx: &egui::Context, session: &mut Session) {
     for _ in 0..FRAMES {
         window_frame(ctx, session, TALL, vec![]);
     }
+}
+
+/// The press on Regenerate leaves the script's field, which starts a check.
+#[test]
+fn regenerate_right_after_typing_runs_the_script() {
+    let mut session = Session::new();
+    session.replace_empty();
+    let ctx = themed();
+    ctx.enable_accesskit();
+    settle_tall(&ctx, &mut session);
+    let nodes = window_frame(&ctx, &mut session, TALL, vec![]);
+    // The nearest field above the button.
+    let button = nodes
+        .iter()
+        .find(|(_, node)| node.label() == Some("Regenerate"))
+        .and_then(|(_, node)| node.bounds())
+        .unwrap();
+    let field = nodes
+        .iter()
+        .filter(|(_, node)| node.role() == egui::accesskit::Role::MultilineTextInput)
+        .filter_map(|(_, node)| node.bounds())
+        .filter(|bounds| bounds.y1 <= button.y0)
+        .max_by(|a, b| a.y1.total_cmp(&b.y1))
+        .unwrap();
+    let at = egui::pos2(field.x0 as f32 + 20.0, field.y0 as f32 + 20.0);
+    for pressed in [None, Some(true), Some(false)] {
+        let event = pressed.map_or(egui::Event::PointerMoved(at), |pressed| {
+            egui::Event::PointerButton {
+                pos: at,
+                button: egui::PointerButton::Primary,
+                pressed,
+                modifiers: egui::Modifiers::NONE,
+            }
+        });
+        window_frame(&ctx, &mut session, TALL, vec![event]);
+    }
+    let text = "fill_box(0, 0, 0, 1, 1, 1, 4);".to_owned();
+    window_frame(&ctx, &mut session, TALL, vec![egui::Event::Text(text)]);
+    assert!(!session.active().script.source.is_empty());
+    click_button(&ctx, &mut session, "Regenerate");
+    let started = std::time::Instant::now();
+    while session.script_running().is_some() && started.elapsed().as_secs() < 20 {
+        session.poll_script();
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert_eq!(session.script_error, "");
+    assert_eq!(session.active().cells.len(), 8);
 }
 
 #[test]

@@ -28,6 +28,9 @@ pub struct ViewCache {
     touch_gesture: bool,
     /// The Compare silhouette overlay, uploaded once per comparison.
     silhouette: Option<(u64, egui::TextureHandle)>,
+    /// How large the switches over the view were drawn (the modes, Motion,
+    /// Bevel, Edit and Render): their words differ by language.
+    chips: [egui::Vec2; 4],
 }
 
 impl ViewCache {
@@ -42,6 +45,7 @@ impl ViewCache {
             trace_shown: false,
             touch_gesture: false,
             silhouette: None,
+            chips: [egui::vec2(168.0, 32.0); 4],
         }
     }
 
@@ -49,7 +53,7 @@ impl ViewCache {
         if self.gpu.is_some() {
             return;
         }
-        let scene = SceneGpu::new(&rs.device);
+        let scene = SceneGpu::new(&rs.device, &rs.adapter);
         let view = gpu::egui_view(scene.color_texture());
         let id = rs.renderer.write().register_native_texture(
             &rs.device,
@@ -68,12 +72,20 @@ impl ViewCache {
     /// Start building the path tracer, or take it once it is built. True
     /// while it builds; a build that failed leaves the CPU tracer.
     fn prepare_trace(&mut self, ctx: &egui::Context, rs: &crate::egui_wgpu::RenderState) -> bool {
+        if !crate::trace_gpu::supported(&rs.device.limits()) {
+            self.trace = Background::Failed;
+        }
         let device = rs.device.clone();
         let ctx = ctx.clone();
-        self.trace.poll(
-            move || crate::trace_gpu::Tracer::new(&device),
-            move || ctx.request_repaint(),
-        );
+        #[cfg(not(target_arch = "wasm32"))]
+        let build = move || crate::trace_gpu::Tracer::new(&device);
+        #[cfg(target_arch = "wasm32")]
+        let build = async move {
+            // The shaders hold the browser up: let it say so first.
+            crate::web::painted().await;
+            crate::trace_gpu::Tracer::checked(device).await
+        };
+        self.trace.poll(build, move || ctx.request_repaint());
         self.trace.is_building()
     }
 }
@@ -113,15 +125,17 @@ pub fn show(
     }
     session.note_ui("viewport", "Viewport", rect, UiAction::Viewport);
 
-    let left =
-        egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 10.0), egui::vec2(168.0, 32.0));
-    let motion_chip =
-        egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 48.0), egui::vec2(118.0, 28.0));
-    let bevel_chip =
-        egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 82.0), egui::vec2(118.0, 28.0));
+    let chips = cache.chips;
+    let left = egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 10.0), chips[0]);
+    let motion_chip = egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 48.0), chips[1]);
+    let bevel_chip = egui::Rect::from_min_size(rect.min + egui::vec2(10.0, 82.0), chips[2]);
+    // Long words start farther left.
     let right = egui::Rect::from_min_size(
-        egui::pos2(rect.right() - 178.0, rect.top() + 10.0),
-        egui::vec2(168.0, 32.0),
+        egui::pos2(
+            rect.right() - 10.0 - chips[3].x.max(168.0),
+            rect.top() + 10.0,
+        ),
+        chips[3],
     );
     let pointer = ctx.input(|i| i.pointer.clone());
     let pointed = pointer.hover_pos().or(pointer.interact_pos());
@@ -207,6 +221,10 @@ pub fn show(
         session.cancel_pending_render(tr_mark!("the view changed"));
         // Wake up to start the new frame once the view holds still.
         ctx.request_repaint_after(std::time::Duration::from_millis(100));
+    }
+    if let (Some(rs), Some(tracer)) = (render_state, cache.trace.ready()) {
+        // A browser hands the frame over later, whatever is shown by then.
+        report_save(rs, session, tracer);
     }
     // The edit view stays, and the window answers, until the tracer is built.
     let preparing = traced && render_state.is_some_and(|rs| cache.prepare_trace(ctx, rs));
@@ -323,8 +341,9 @@ pub fn show(
     if !hud {
         return rect;
     }
+    let mut drawn = chips;
     ui.scope_builder(egui::UiBuilder::new().max_rect(motion_chip), |ui| {
-        hud_frame(ui, |ui| {
+        drawn[1] = hud_frame(ui, |ui| {
             let edit = session.render_mode == RenderMode::Edit;
             ui.add_enabled(
                 edit,
@@ -339,7 +358,7 @@ pub fn show(
         });
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(bevel_chip), |ui| {
-        hud_frame(ui, |ui| {
+        drawn[2] = hud_frame(ui, |ui| {
             let can = session.render_mode == RenderMode::Edit && session.export.bevel.is_some();
             let before = session.bevel_preview;
             let response = ui
@@ -361,7 +380,7 @@ pub fn show(
         });
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(left), |ui| {
-        hud_frame(ui, |ui| {
+        drawn[0] = hud_frame(ui, |ui| {
             for mode in EditorMode::ALL {
                 let shown = crate::i18n::tr(mode.name());
                 let rect = ui
@@ -373,7 +392,7 @@ pub fn show(
         });
     });
     ui.scope_builder(egui::UiBuilder::new().max_rect(right), |ui| {
-        hud_frame(ui, |ui| {
+        drawn[3] = hud_frame(ui, |ui| {
             for mode in RenderMode::ALL {
                 let shown = crate::i18n::tr(mode.name());
                 let rect = ui
@@ -384,11 +403,16 @@ pub fn show(
             }
         });
     });
+    if drawn != chips {
+        cache.chips = drawn;
+        ctx.request_repaint();
+    }
 
     rect
 }
 
-fn hud_frame(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui)) {
+/// Draws one switch over the view; returns its size.
+fn hud_frame(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui)) -> egui::Vec2 {
     let chip = egui::Color32::from_rgb(70, 80, 96);
     let label = egui::Color32::from_rgb(244, 246, 250);
     let accent = egui::Color32::from_rgb(69, 145, 251);
@@ -415,7 +439,10 @@ fn hud_frame(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui)) {
             visuals.widgets.active.bg_fill = accent;
             ui.spacing_mut().item_spacing.x = 2.0;
             ui.horizontal(|ui| body(ui));
-        });
+        })
+        .response
+        .rect
+        .size()
 }
 
 /// The edit view's mesh. A window without wgpu gets a plain backdrop.
@@ -476,7 +503,7 @@ fn paint_gpu(
         return false;
     };
     let viewport = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
-    let size = preview_pixels(viewport, true);
+    let size = preview_pixels(viewport, Some(&rs.device.limits()));
     let Some(tracer) = cache.trace.ready() else {
         return false;
     };
@@ -513,21 +540,20 @@ fn paint_gpu(
     if frame.repaint {
         ctx.request_repaint();
     }
-    if crate::denoise::uses_oidn(session) || session.bloom {
-        if let Err(err) = tracer.finish_post(&rs.device, &rs.queue, session) {
+    let wake = || {
+        let ctx = ctx.clone();
+        move || ctx.request_repaint()
+    };
+    let finished = tracer
+        .finish_post(&rs.device, &rs.queue, session, wake())
+        .unwrap_or_else(|err| {
             session.status = err;
-        }
-    }
-    if let Some(path) = session.take_finished_render(frame.samples) {
-        match tracer.save_png(&rs.device, &rs.queue, &path, session) {
-            Ok(()) => {
-                let file = path
-                    .file_name()
-                    .map(|name| name.to_string_lossy().into_owned())
-                    .unwrap_or_else(|| path.display().to_string());
-                session.status = tr_fmt!("Saved render to {0}.", file);
-            }
-            Err(err) => session.status = err,
+            true
+        });
+    if finished && !tracer.is_saving() {
+        if let Some(path) = session.take_finished_render(frame.samples) {
+            tracer.save_png(&rs.device, &rs.queue, path, session, wake());
+            report_save(rs, session, tracer);
         }
     }
     match cache.trace_texture {
@@ -558,15 +584,35 @@ fn paint_gpu(
     true
 }
 
+/// Say how the last Save Render went, once its frame has left the GPU.
+fn report_save(
+    rs: &crate::egui_wgpu::RenderState,
+    session: &mut Session,
+    tracer: &mut crate::trace_gpu::Tracer,
+) {
+    if let Some((path, written)) = tracer.saved(&rs.device) {
+        session.note_saved_render(&path, written);
+    }
+}
+
 /// The on-screen render uses the panel's own pixels, so the model is the same
 /// size as in the edit view. A fixed 960×800 stretched into the panel is not.
-fn preview_pixels(viewport: [u32; 2], gpu: bool) -> [u32; 2] {
-    crate::trace::view_size(viewport, if gpu { 1280 } else { 192 })
+/// With `limits` it is the GPU's: as many pixels as those allow, up to 1280
+/// on the long side.
+fn preview_pixels(viewport: [u32; 2], limits: Option<&crate::wgpu::Limits>) -> [u32; 2] {
+    let Some(limits) = limits else {
+        return crate::trace::view_size(viewport, 192);
+    };
+    (4..=20)
+        .rev()
+        .map(|step| crate::trace::view_size(viewport, step * 64))
+        .find(|size| crate::trace_gpu::frame_fits(*size, limits).is_ok())
+        .unwrap_or_else(|| crate::trace::view_size(viewport, 1280))
 }
 
 fn advance_trace(ctx: &egui::Context, session: &mut Session, rect: egui::Rect) {
     let viewport = pixel_size(rect, ctx.pixels_per_point()).unwrap_or([1, 1]);
-    let size = preview_pixels(viewport, false);
+    let size = preview_pixels(viewport, None);
     let key = crate::trace::frame_key(session, size);
     let size_mismatch = session
         .render_preview

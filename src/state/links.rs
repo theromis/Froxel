@@ -17,6 +17,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use super::geom::beside;
+use super::modifiers::MAX_STACK_CELLS;
 use super::vox::{rot_apply, rot_mul, rot_transpose, ROT_IDENTITY};
 use super::*;
 
@@ -199,8 +200,8 @@ pub fn normalize_recolor(pairs: &[(u8, u8)]) -> Result<Vec<(u8, u8)>, String> {
 pub fn fresh_template_id() -> String {
     let mut bytes = [0u8; 8];
     if getrandom::fill(&mut bytes).is_err() {
-        let nanos = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
+        let nanos = crate::clock::SystemTime::now()
+            .duration_since(crate::clock::SystemTime::UNIX_EPOCH)
             .map(|d| d.as_nanos() as u64)
             .unwrap_or(0);
         bytes = nanos.to_le_bytes();
@@ -261,6 +262,22 @@ impl Session {
         out
     }
 
+    /// Refuse `more` voxels that a program with 32-bit addresses, such as a
+    /// browser's, has no memory for: it would end. Copies share their voxels,
+    /// but the recovery copy, Save, the edit view, and Render mode go through
+    /// those of every copy.
+    pub(super) fn check_room(&self, more: u64) -> Result<(), String> {
+        let there: u64 = self.objects.iter().map(|o| o.cells.len() as u64).sum();
+        let total = there + more;
+        if cfg!(target_pointer_width = "32") && total > MAX_STACK_CELLS as u64 {
+            return Err(format!(
+                "the document would have {total} voxels, over the limit of {MAX_STACK_CELLS} \
+                 here; use fewer copies or a smaller scale"
+            ));
+        }
+        Ok(())
+    }
+
     /// Make `index` a template (when it is not linked yet) and add one linked
     /// copy at each world position. One undo step; the copies keep the
     /// source's pose and recolor. Returns the new objects' indices.
@@ -281,6 +298,8 @@ impl Session {
                 }
             }
         }
+        let cells = self.objects[index].cells.len();
+        self.check_room(cells as u64 * positions.len() as u64)?;
         self.commit();
         self.checkpoint();
         self.ensure_template(index);

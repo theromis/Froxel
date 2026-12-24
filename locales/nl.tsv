@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (overgeslagen: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Dekking hield {0} van {1} geraakte cellen, {2} voor dunne delen.
+	 It is kept in this browser. Download makes it a file.	 Het staat in deze browser. Downloaden maakt er een bestand van.
 	 Neck cut: {0} cells.	 Halssnede, cellen: {0}.
 	 Split {0} cells into {1}.	 {0} cellen afgesplitst naar {1}.
 	 The mesh has {0} open edges.	 Open randen in de mesh: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Schilfergrootte
 	Choose a .glb, .gltf, or .obj to import.	Kies een .glb, .gltf of .obj om te importeren.
 	Choose a file name without a path.	Kies een bestandsnaam zonder pad.
+	Choose a file of this kind: {0}.	Kies een bestand van dit type: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Een map met VOX-bestanden kiezen of een gegenereerde bibliotheek met library.json
 	Choose a mesh and import it.	Een mesh kiezen en importeren.
 	Choose a model name without a path.	Een modelnaam kiezen zonder pad.
@@ -398,10 +400,14 @@
 	Corners	Hoeken
 	Corners (26)	Hoeken (26)
 	Could not create {0}: {1}	Kon {0} niet maken: {1}
+	Could not delete {0}: {1}	{0} kon niet worden verwijderd: {1}
+	Could not read the file: {0}	Het bestand kon niet worden gelezen: {0}
+	Could not read this browser's storage: {0}	De opslag van deze browser kon niet worden gelezen: {0}
 	Could not read {0}: {1}	Kon {0} niet lezen: {1}
 	Could not remember folder: {0}	Map kon niet worden onthouden: {0}
 	Could not save favorites: {0}	Favorieten konden niet worden opgeslagen: {0}
 	Could not start the modifiers: {0}	Kon de modifiers niet starten: {0}
+	Could not store files in this browser: {0}	Bestanden konden niet in deze browser worden opgeslagen: {0}
 	Could not write {0}: {1}	{0} kon niet worden geschreven: {1}
 	Count	Aantal
 	Count parts	Delen tellen
@@ -481,6 +487,7 @@
 	Delete copy	Kopie verwijderen
 	Delete key	Sleutel verwijderen
 	Delete the selected point, or the strand (Delete)	Het geselecteerde punt of de streng verwijderen (Delete)
+	Deleted {0}.	{0} verwijderd.
 	Denoise	Ruisonderdrukking
 	Denoise\n{0}	Ruisonderdrukking\n{0}
 	Density	Dichtheid
@@ -505,6 +512,8 @@
 	Don't Save	Niet opslaan
 	Don't save	Niet opslaan
 	Down	Omlaag
+	Download	Downloaden
+	Downloaded {0}.	{0} gedownload.
 	Downscale	Verkleinen
 	Drag a box.	Sleep een box.
 	Drag a rectangle.	Sleep een rechthoek.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Omkeren neemt elke cel die de boxen en slots niet selecteren. Kopiëren laat de cellen ook in het actieve object.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   ontbrekend {1}%   overschot {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, ontbrekend {1}%, overschot {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, ontbrekend {1}%, overschot {2}%. Overlay: {3}
 	Island	Eiland
 	Isolate	Isoleren
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	De as waarrond de uitsparingen zich herhalen.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	De box x y z in cellen; 0 volgt de verhoudingen van de aanzichten, dus 0 20 0 is een wezen van 20 cellen lang.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	De box x y z in cellen; elk aanzicht wordt erop uitgerekt. Leeg neemt de aanzichten op Cellen / px.
+	The browser has stored the files now.	De browser heeft de bestanden nu opgeslagen.
 	The brush's shape	De vorm van het penseel
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Het midden van het te schalen deel, in lokale cellen. Met een selectie wordt het midden daarvan gebruikt.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	De gesloten plattegrondomtrek in lokale cellen, één punt per regel: x y. Elke volle cel buiten het oppervlak verdwijnt, zoals de zijden van een romp die naar de kiel smaller worden.

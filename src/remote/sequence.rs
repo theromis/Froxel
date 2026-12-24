@@ -236,7 +236,7 @@ pub(super) fn render_cells(session: &mut Session, params: &Value) -> Result<Valu
 
 /// `render` with `frames` or `turntable`: every frame in one call.
 pub(super) fn render_sequence(session: &mut Session, params: &Value) -> Result<Value, String> {
-    let started = std::time::Instant::now();
+    let started = crate::clock::Instant::now();
     if params.get("views").is_some_and(|views| !views.is_null()) {
         return Err("views and frames do not go together; give each frame its own angle".into());
     }

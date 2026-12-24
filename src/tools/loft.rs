@@ -150,8 +150,11 @@ pub fn loft(
         let (min, max) = segment_box(a, b);
         let d = sub(b.at, a.at);
         let len2 = dot(d, d);
-        for z in min[2]..=max[2] {
+        'rows: for z in min[2]..=max[2] {
             for y in min[1]..=max[1] {
+                if nearest.len() as i64 > 4 * MAX_SCULPT_CELLS {
+                    break 'rows;
+                }
                 for x in min[0]..=max[0] {
                     let c = [f64::from(x), f64::from(y), f64::from(z)];
                     let t = if len2 > 0.0 {

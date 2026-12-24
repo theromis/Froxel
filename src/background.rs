@@ -1,5 +1,6 @@
 //! A value built once on its own thread, for work too long for the window's:
-//! a phone's driver takes seconds to compile the path tracer's shaders.
+//! a phone's driver takes seconds to compile the path tracer's shaders. A
+//! browser has no thread for it and builds the value between two frames.
 
 use std::sync::mpsc::{channel, Receiver, TryRecvError};
 
@@ -9,10 +10,12 @@ pub(crate) enum Background<T> {
     Idle,
     Building(Receiver<T>),
     Ready(T),
-    /// The build panicked or its thread did not start. It is not retried.
+    /// The build panicked, came to nothing, or did not start. It is not
+    /// retried.
     Failed,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl<T: Send + 'static> Background<T> {
     /// Start `build` on the first call, then take its value once it is done.
     /// `wake` runs on that thread after the build, also after a panic, so an
@@ -41,12 +44,45 @@ impl<T: Send + 'static> Background<T> {
                     Err(_) => Self::Failed,
                 };
             }
-            Self::Building(receive) => match receive.try_recv() {
+            _ => self.receive(),
+        }
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+impl<T: 'static> Background<T> {
+    /// Start `build` on the first call, then take its value once it is done.
+    /// `None` from it is a failure. `wake` runs after it.
+    pub(crate) fn poll(
+        &mut self,
+        build: impl std::future::Future<Output = Option<T>> + 'static,
+        wake: impl FnOnce() + 'static,
+    ) {
+        if !matches!(self, Self::Idle) {
+            return self.receive();
+        }
+        let (send, receive) = channel();
+        wasm_bindgen_futures::spawn_local(async move {
+            // Dropped last to first, as on a thread.
+            let _wake = Wake(Some(wake));
+            let send = send;
+            if let Some(value) = build.await {
+                let _ = send.send(value);
+            }
+        });
+        *self = Self::Building(receive);
+    }
+}
+
+impl<T> Background<T> {
+    /// Take the value if the build has ended.
+    fn receive(&mut self) {
+        if let Self::Building(receive) = self {
+            match receive.try_recv() {
                 Ok(value) => *self = Self::Ready(value),
                 Err(TryRecvError::Empty) => {}
                 Err(TryRecvError::Disconnected) => *self = Self::Failed,
-            },
-            Self::Ready(_) | Self::Failed => {}
+            }
         }
     }
 

@@ -8,6 +8,25 @@ use super::vox::*;
 use super::*;
 
 use super::dialog::{self, CloseAnswer};
+use crate::paths::shown;
+
+/// The document that replaces the open one.
+pub enum NextDocument {
+    New,
+    Open(PathBuf),
+    /// An unsaved copy of a library model: its name and `.vox` bytes.
+    Library(String, Vec<u8>),
+}
+
+/// What the window is to ask, where no system dialog can
+/// ([`Session::asks_in_window`]).
+pub enum FileRequest {
+    /// Go to another document, after its unsaved changes.
+    Document(NextDocument),
+    SaveAs,
+    /// Show the files kept in the browser.
+    Files,
+}
 
 /// With One frame on, how long a changed view holds still before a new
 /// frame starts from it.
@@ -64,23 +83,46 @@ impl Session {
     }
 
     pub fn open_dialog(&mut self) {
-        let Some(path) = dialog::pick_open("MagicaVoxel", &["vox"]) else {
-            return;
-        };
-        self.request_open(&path);
+        dialog::pick_open(self, "MagicaVoxel", &["vox"], |session, path| {
+            session.request_open(&path);
+        });
     }
 
     pub fn request_open(&mut self, path: &Path) {
-        if self.confirm_close() {
-            self.load_path(path);
+        if let Err(e) = self.request_document(NextDocument::Open(path.to_path_buf())) {
+            self.status = e;
         }
     }
 
-    pub fn load_path(&mut self, path: &Path) {
-        if let Err(e) = self.open_vox(path) {
-            self.status = e;
-            self.recent.retain(|stored| stored != path);
-            store_recent(&self.recent);
+    /// Go to another document once the open one's unsaved changes are saved
+    /// or given up. False when the user keeps the open one.
+    pub fn request_document(&mut self, next: NextDocument) -> Result<bool, String> {
+        if self.asks_in_window {
+            self.file_request = Some(FileRequest::Document(next));
+            return Ok(true);
+        }
+        if !self.confirm_close() {
+            return Ok(false);
+        }
+        self.switch_document(next).map(|()| true)
+    }
+
+    /// Go to another document without asking.
+    pub(crate) fn switch_document(&mut self, next: NextDocument) -> Result<(), String> {
+        match next {
+            NextDocument::New => {
+                self.new_document();
+                Ok(())
+            }
+            NextDocument::Library(name, bytes) => self.open_library_copy(&name, &bytes),
+            NextDocument::Open(path) => {
+                let opened = self.open_vox(&path);
+                if opened.is_err() {
+                    self.recent.retain(|stored| *stored != path);
+                    store_recent(&self.recent);
+                }
+                opened
+            }
         }
     }
 
@@ -89,12 +131,17 @@ impl Session {
     }
 
     /// [`Session::open_vox`], or with `own` off a file that a session of its
-    /// own only reads, for an export or a picture. That one does not go to
-    /// Open Recent.
+    /// own only reads: for an export or a picture, a project's build, a
+    /// command, or the bridge. That one does not go to Open Recent, nor to
+    /// the files a browser keeps.
     pub(crate) fn read_vox(&mut self, path: &Path, own: bool) -> Result<(), String> {
-        let bytes = std::fs::read(path)
-            .map_err(|e| tr_fmt!("Could not read {0}: {1}", path.display(), e))?;
-        let loaded = load_vox(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+        let bytes = crate::fs::read(path)
+            .map_err(|e| tr_fmt!("Could not read {0}: {1}", shown(path), e))?;
+        let loaded = load_vox(&bytes).map_err(|e| format!("{}: {e}", shown(path)))?;
+        #[cfg(target_arch = "wasm32")]
+        let kept = own.then(|| crate::web::keep(path, &bytes));
+        #[cfg(target_arch = "wasm32")]
+        let path = kept.as_deref().unwrap_or(path);
         self.commit();
         let n: usize = loaded.objects.iter().map(|object| object.cells.len()).sum();
         let models = loaded.objects.len();
@@ -287,6 +334,7 @@ impl Session {
     }
 
     /// Differences a second load of a save should not have.
+    #[cfg(not(target_arch = "wasm32"))]
     pub(crate) fn round_trip_differences(&self, other: &Self) -> Vec<String> {
         let mut out = Vec::new();
         if self.objects.len() != other.objects.len() {
@@ -711,16 +759,17 @@ impl Session {
         true
     }
 
-    /// Remember the current document as saved. The preview pose is not saved
-    /// in the file, so it does not count as a change.
     /// Count the document as edited since its last save, as a reloaded MCP
     /// server's document that had unsaved changes is.
     pub(crate) fn mark_unsaved(&mut self) {
         self.clean = None;
     }
 
+    /// Remember the current document as saved. The preview pose is not saved
+    /// in the file, so it does not count as a change.
     pub(super) fn mark_clean(&mut self) {
         self.saved_epoch = self.saved_epoch.wrapping_add(1);
+        self.unstored = false;
         let mut snapshot = self.snapshot();
         snapshot.pose.clear();
         self.clean = Some(Box::new(history::Clean::new(snapshot, &mut self.objects)));
@@ -729,7 +778,7 @@ impl Session {
     /// Edits since the document was opened, saved, or created.
     pub fn has_unsaved_changes(&mut self) -> bool {
         self.commit();
-        let Some(clean) = self.clean.as_deref() else {
+        let Some(clean) = self.clean.as_deref().filter(|_| !self.unstored) else {
             return true;
         };
         let objects = clean.objects_differ(&mut self.objects);
@@ -774,14 +823,69 @@ impl Session {
         }
     }
 
-    pub fn save_as(&mut self) {
-        let name = match self.path.as_ref().and_then(|p| p.file_name()) {
+    /// The file name a save dialog starts with.
+    fn suggested_file(&self) -> String {
+        match self.path.as_ref().and_then(|p| p.file_name()) {
             Some(name) => name.to_string_lossy().into_owned(),
-            None => match &self.name_hint {
-                Some(hint) => format!("{hint}.vox"),
-                None => format!("{}.vox", self.active().name),
-            },
+            None => format!("{}.vox", self.suggested_name()),
+        }
+    }
+
+    /// The name of a document that has no file yet.
+    pub(crate) fn suggested_name(&self) -> &str {
+        self.name_hint.as_deref().unwrap_or(&self.active().name)
+    }
+
+    /// File > Download in a browser: the document as a file, with the file
+    /// kept in the browser left as it is.
+    pub fn download(&mut self) {
+        let name = self.suggested_file();
+        let Some(path) = dialog::pick_save(None, "MagicaVoxel", &["vox"], &name) else {
+            return;
         };
+        self.status = match self.write_vox_copy(&path) {
+            Ok(()) => tr_fmt!("Downloaded {0}.", name),
+            Err(e) => e,
+        };
+    }
+
+    /// Hand the person a copy of one of the files kept in the browser.
+    pub(crate) fn download_file(&mut self, path: &Path) {
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        let Some(copy) = dialog::pick_save(None, "MagicaVoxel", &["vox"], &name) else {
+            return;
+        };
+        self.status = match crate::fs::copy(path, &copy) {
+            Ok(_) => tr_fmt!("Downloaded {0}.", name),
+            Err(e) => tr_fmt!("Could not read {0}: {1}", name, e),
+        };
+    }
+
+    /// Delete one of the files kept in the browser. The open document stays
+    /// open, and is then one that was never saved.
+    pub(crate) fn delete_file(&mut self, path: &Path) {
+        let name = crate::paths::shown(path);
+        if let Err(e) = crate::fs::remove_file(path) {
+            self.status = tr_fmt!("Could not delete {0}: {1}", name, e);
+            return;
+        }
+        self.recent.retain(|stored| stored != path);
+        store_recent(&self.recent);
+        if self.path.as_deref() == Some(path) {
+            let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+            self.name_hint = Some(stem.into_owned());
+            self.path = None;
+            self.mark_unsaved();
+        }
+        self.status = tr_fmt!("Deleted {0}.", name);
+    }
+
+    pub fn save_as(&mut self) {
+        if self.asks_in_window {
+            self.file_request = Some(FileRequest::SaveAs);
+            return;
+        }
+        let name = self.suggested_file();
         let Some(path) = dialog::pick_save(None, "MagicaVoxel", &["vox"], &name) else {
             return;
         };
@@ -815,7 +919,7 @@ impl Session {
         let bytes = self.vox_bytes()?;
         super::create_parent(path)?;
         super::storage::snapshot(path, &bytes)
-            .map_err(|e| tr_fmt!("Could not write {0}: {1}", path.display(), e))
+            .map_err(|e| tr_fmt!("Could not write {0}: {1}", shown(path), e))
     }
 
     pub(crate) fn write_vox(&mut self, path: &Path) -> Result<(), String> {
@@ -846,7 +950,7 @@ impl Session {
             } else {
                 super::storage::replace(path, &bytes)
             }
-            .map_err(|e| tr_fmt!("Could not write {0}: {1}", path.display(), e))
+            .map_err(|e| tr_fmt!("Could not write {0}: {1}", shown(path), e))
         }) {
             self.status = e.clone();
             return Err(e);
@@ -869,6 +973,11 @@ impl Session {
         } else {
             tr_fmt!("Saved {0} voxels to {1}.", count, file)
         };
+        if cfg!(target_arch = "wasm32") {
+            self.status.push_str(tr_mark!(
+                " It is kept in this browser. Download makes it a file."
+            ));
+        }
         self.remember_path(path);
         Ok(())
     }
@@ -1050,7 +1159,13 @@ impl Session {
     }
 
     pub(crate) fn write_saved_render(&mut self, path: &Path, image: &crate::trace::Image) {
-        match crate::trace::write_png(path, image, self) {
+        let written = crate::trace::write_png(path, image, self);
+        self.note_saved_render(path, written);
+    }
+
+    /// Say how writing the finished render to `path` went.
+    pub(crate) fn note_saved_render(&mut self, path: &Path, written: Result<(), String>) {
+        match written {
             Ok(()) => {
                 let file = path
                     .file_name()
@@ -1126,9 +1241,9 @@ impl Session {
         }
         self.status = match crate::remote::apply(self, method, &params) {
             Ok(reply) if method == "render.preview" => {
-                tr_fmt!("Saved {0}. {1}", path.display(), counts_status(&reply))
+                tr_fmt!("Saved {0}. {1}", shown(&path), counts_status(&reply))
             }
-            Ok(_) => tr_fmt!("Saved {0}.", path.display()),
+            Ok(_) => tr_fmt!("Saved {0}.", shown(&path)),
             Err(err) => err,
         };
     }
@@ -1138,32 +1253,33 @@ impl Session {
     /// document), with the Reference PNG when one is set, from the window's
     /// camera angles and projection.
     pub fn save_sheet(&mut self, variants: bool) {
+        if variants {
+            let filter = tr_mark!("Variants JSON");
+            dialog::pick_open(self, filter, &["json"], |session, sets| {
+                match crate::variants::read_sets(&sets) {
+                    Ok(list) => session.write_sheet("variants", list),
+                    Err(err) => session.status = err,
+                }
+            });
+        } else {
+            dialog::pick_open_many(self, "MagicaVoxel", &["vox"], |session, files| {
+                let files = files
+                    .iter()
+                    .map(|path| serde_json::json!(path.to_string_lossy()))
+                    .collect();
+                session.write_sheet("inputs", files);
+            });
+        }
+    }
+
+    /// The contact sheet of `value`, the preview argument `key`.
+    fn write_sheet(&mut self, key: &str, value: serde_json::Value) {
         let mut params = serde_json::json!({
             "yaw": self.yaw.to_degrees(),
             "pitch": self.pitch.to_degrees(),
             "orthographic": self.orthographic,
         });
-        if variants {
-            let Some(sets) = dialog::pick_open(tr_mark!("Variants JSON"), &["json"]) else {
-                return;
-            };
-            match crate::variants::read_sets(&sets) {
-                Ok(list) => params["variants"] = list,
-                Err(err) => {
-                    self.status = err;
-                    return;
-                }
-            }
-        } else {
-            let files = dialog::pick_open_many("MagicaVoxel", &["vox"]);
-            if files.is_empty() {
-                return;
-            }
-            params["inputs"] = files
-                .iter()
-                .map(|path| serde_json::json!(path.to_string_lossy()))
-                .collect();
-        }
+        params[key] = value;
         if self.preview_overlay {
             params["overlay"] = serde_json::json!(true);
         }
@@ -1181,7 +1297,7 @@ impl Session {
             Ok(reply) => tr_fmt!(
                 "Saved a contact sheet of {0} tiles to {1}.",
                 reply["tiles"].as_array().map_or(0, Vec::len),
-                path.display()
+                shown(&path)
             ),
             Err(err) => err,
         };
@@ -1214,26 +1330,28 @@ impl Session {
         Ok(crate::lighting::Presets::load(file.as_ref())?.names())
     }
 
-    /// Light presets…: a project's lighting presets JSON file.
+    /// Light presets…: a project's lighting presets JSON file, which may
+    /// name LUT images.
     pub fn pick_preview_lighting_file(&mut self) {
-        if let Some(path) = dialog::pick_open(tr_mark!("Lighting presets"), &["json"]) {
+        let filter = tr_mark!("Lighting presets");
+        dialog::pick_open_with(self, filter, &["json"], &["png"], |session, path| {
             let file = serde_json::json!(path.to_string_lossy());
-            self.status = match crate::lighting::Presets::load(Some(&file)) {
+            session.status = match crate::lighting::Presets::load(Some(&file)) {
                 Ok(presets) => {
-                    self.preview_lighting_file = Some(path.clone());
+                    session.preview_lighting_file = Some(path);
                     tr_fmt!("Lighting presets: {0}.", presets.names().join(", "))
                 }
                 Err(err) => err,
             };
-        }
+        });
     }
 
     /// The contact sheet's Reference… button: a concept PNG for the first
     /// tile.
     pub fn pick_sheet_reference(&mut self) {
-        if let Some(path) = dialog::pick_open("PNG", &["png"]) {
-            self.sheet_reference = Some(path);
-        }
+        dialog::pick_open(self, "PNG", &["png"], |session, path| {
+            session.sheet_reference = Some(path);
+        });
     }
 
     /// The Camera section's Game view: MCP `set_view` with preset `game`, the
@@ -1269,7 +1387,8 @@ impl Session {
     /// Camera presets…: a project's camera presets JSON file. Every preset
     /// in it is checked so a typo shows now.
     pub fn pick_camera_presets_file(&mut self) {
-        if let Some(path) = dialog::pick_open(tr_mark!("Camera presets"), &["json"]) {
+        let filter = tr_mark!("Camera presets");
+        dialog::pick_open(self, filter, &["json"], |session, path| {
             let file = serde_json::json!(path.to_string_lossy());
             let names = crate::sheet::preset_names(Some(&file)).and_then(|names| {
                 for name in &names {
@@ -1277,14 +1396,14 @@ impl Session {
                 }
                 Ok(names)
             });
-            self.status = match names {
+            session.status = match names {
                 Ok(names) => {
-                    self.camera_presets_file = Some(path.clone());
+                    session.camera_presets_file = Some(path);
                     tr_fmt!("Camera presets: {0}.", names.join(", "))
                 }
                 Err(err) => err,
             };
-        }
+        });
     }
 
     /// File > Export Models: MCP `export_models` for .vox files on disk, each
@@ -1294,17 +1413,21 @@ impl Session {
     /// file and the Export panel's mesh settings, into a folder. The folder's
     /// manifest is updated by variant name unless Replace manifest is on.
     pub fn export_variants_dialog(&mut self) {
-        let Some(sets) = dialog::pick_open(tr_mark!("Variants JSON"), &["json"]) else {
-            return;
-        };
-        let variants = match crate::variants::read_sets(&sets) {
-            Ok(variants) => variants,
-            Err(err) => {
-                self.status = err;
-                return;
-            }
-        };
-        let Some(folder) = dialog::pick_folder(tr_mark!("Export the variants to")) else {
+        let filter = tr_mark!("Variants JSON");
+        dialog::pick_open(
+            self,
+            filter,
+            &["json"],
+            |session, sets| match crate::variants::read_sets(&sets) {
+                Ok(variants) => session.export_variants_of(variants),
+                Err(err) => session.status = err,
+            },
+        );
+    }
+
+    fn export_variants_of(&mut self, variants: serde_json::Value) {
+        let title = tr_mark!("Export the variants to");
+        let Some(folder) = dialog::pick_folder(title, "variants") else {
             return;
         };
         let mut params = crate::remote::mesh_params(&self.export);
@@ -1324,9 +1447,13 @@ impl Session {
     }
 
     pub fn bake_scene_dialog(&mut self) {
-        let Some(scene) = dialog::pick_open(tr_mark!("Scene JSON"), &["json"]) else {
-            return;
-        };
+        let filter = tr_mark!("Scene JSON");
+        dialog::pick_open(self, filter, &["json"], |session, scene| {
+            session.bake_scene_of(&scene);
+        });
+    }
+
+    fn bake_scene_of(&mut self, scene: &Path) {
         let name = scene
             .file_stem()
             .map(|stem| stem.to_string_lossy().into_owned())
@@ -1350,7 +1477,7 @@ impl Session {
             Ok(reply) => tr_fmt!(
                 "Baked {0} instances to {1}: {2} triangles.",
                 reply["instances"],
-                path.display(),
+                shown(&path),
                 reply["triangles"]
             ),
             Err(err) => err,
@@ -1358,11 +1485,14 @@ impl Session {
     }
 
     pub fn export_models_dialog(&mut self) {
-        let sources = dialog::pick_open_many("MagicaVoxel", &["vox"]);
-        if sources.is_empty() {
-            return;
-        }
-        let Some(folder) = dialog::pick_folder(tr_mark!("Export the models to")) else {
+        dialog::pick_open_many(self, "MagicaVoxel", &["vox"], |session, sources| {
+            session.export_models_of(&sources);
+        });
+    }
+
+    fn export_models_of(&mut self, sources: &[PathBuf]) {
+        let title = tr_mark!("Export the models to");
+        let Some(folder) = dialog::pick_folder(title, "models") else {
             return;
         };
         let options = self.export_params();
@@ -1415,7 +1545,7 @@ impl Session {
             None => tr_fmt!(
                 "Exported {0} models to {1}.{2}",
                 written,
-                folder.display(),
+                shown(&folder),
                 over
             ),
             Some(first) => tr_fmt!(
@@ -1444,7 +1574,8 @@ impl Session {
     /// File > Grant Folder Access… in the App Sandbox: pick a folder that MCP
     /// tools may read and write from now on (`sandbox.rs`).
     pub fn grant_folder_dialog(&mut self) {
-        let Some(folder) = dialog::pick_folder(tr_mark!("Grant Froxel access to a folder")) else {
+        let title = tr_mark!("Grant Froxel access to a folder");
+        let Some(folder) = dialog::pick_folder(title, "") else {
             return;
         };
         self.status = match crate::sandbox::grant_folder(&folder) {
@@ -1463,19 +1594,20 @@ impl Session {
     }
 
     pub fn take_drops(&mut self, ctx: &egui::Context) {
-        let dropped: Vec<PathBuf> = ctx.input(|i| {
-            i.raw
-                .dropped_files
-                .iter()
-                .map(|f| f.path().to_path_buf())
-                .collect()
-        });
-        if let Some(path) = dropped.into_iter().next() {
-            self.request_open(&path);
+        let dropped = ctx.input(|i| i.raw.dropped_files.clone());
+        if dropped.is_empty() {
+            return;
         }
+        #[cfg(target_arch = "wasm32")]
+        crate::web::take_drops(dropped, &["vox"], |session, files| {
+            session.request_open(&files[0]);
+        });
+        #[cfg(not(target_arch = "wasm32"))]
+        self.request_open(dropped[0].path());
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn graph_differences(left: Option<&VoxGraph>, right: Option<&VoxGraph>) -> Vec<String> {
     let (Some(left), Some(right)) = (left, right) else {
         return if left.is_none() && right.is_none() {
@@ -1573,4 +1705,11 @@ fn replacement_requires_discard_or_successful_save() {
     session.path = Some(dir.path().join("saved.vox"));
     assert!(session.resolve_close(CloseAnswer::Save));
     assert!(!session.has_unsaved_changes());
+    // A browser may refuse the file later, and take it at another try.
+    session.unstored = true;
+    assert!(session.has_unsaved_changes());
+    session.unstored = false;
+    assert!(!session.has_unsaved_changes());
+    session.unstored = true;
+    assert!(session.resolve_close(CloseAnswer::Save), "a new save");
 }

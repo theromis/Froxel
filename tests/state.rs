@@ -1072,7 +1072,7 @@ fn unsaved_changes_follow_the_last_save() {
 
     session.new_document();
     assert!(!session.has_unsaved_changes());
-    session.load_path(&path);
+    session.open_vox(&path).unwrap();
     assert!(!session.has_unsaved_changes());
     let _ = std::fs::remove_file(path);
 }
@@ -1108,13 +1108,13 @@ fn name_hint_titles_an_unsaved_example_until_it_has_a_path() {
     let mut session = Session::new();
     session.write_vox(&path).unwrap();
 
-    session.load_path(&path);
+    session.open_vox(&path).unwrap();
     session.path = None;
     session.name_hint = Some("frog".into());
     assert_eq!(session.document_label(), "frog");
     assert_eq!(session.document_name(), "frog");
 
-    session.load_path(&path);
+    session.open_vox(&path).unwrap();
     assert_eq!(session.name_hint, None);
     assert_eq!(
         session.document_name(),

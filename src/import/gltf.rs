@@ -15,6 +15,7 @@ use glam::{DMat4, DQuat, DVec3};
 use serde_json::Value;
 
 use super::{image, Material, Mesh, Texture, Wrap};
+use crate::paths::shown;
 
 const GLB_JSON: u32 = 0x4E4F_534A;
 const GLB_BIN: u32 = 0x004E_4942;
@@ -25,9 +26,8 @@ const UNSUPPORTED: &[&str] = &[
 ];
 
 pub(super) fn load(path: &Path) -> Result<Mesh, String> {
-    let bytes =
-        std::fs::read(path).map_err(|err| format!("Could not read {}: {err}", path.display()))?;
-    let name = path.display().to_string();
+    let name = shown(path);
+    let bytes = crate::fs::read(path).map_err(|err| format!("Could not read {name}: {err}"))?;
     let (doc, bin) = if bytes.starts_with(b"glTF") {
         glb(&bytes, &name)?
     } else {
@@ -105,8 +105,7 @@ fn uri_bytes(uri: &str, dir: &Path) -> Result<Vec<u8>, String> {
         }
         return image::base64(data);
     }
-    let file = super::beside(dir, &image::percent_decode(uri))?;
-    std::fs::read(&file).map_err(|err| format!("Could not read {}: {err}", file.display()))
+    super::read_part(&super::beside(dir, &image::percent_decode(uri))?)
 }
 
 struct Doc<'a> {

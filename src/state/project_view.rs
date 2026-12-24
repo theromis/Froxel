@@ -15,10 +15,14 @@ pub struct ProjectView {
 
 impl Session {
     pub fn open_project_dialog(&mut self) {
-        let Some(path) = dialog::pick_open(tr_mark!("Froxel project"), &["json"]) else {
-            return;
-        };
-        self.open_project(&path);
+        dialog::pick_open(
+            self,
+            tr_mark!("Froxel project"),
+            &["json"],
+            |session, path| {
+                session.open_project(&path);
+            },
+        );
     }
 
     pub fn open_project(&mut self, path: &std::path::Path) {

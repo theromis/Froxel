@@ -1,15 +1,17 @@
-use super::{documents, touch, MobileUi, Path, PathBuf, Session, Sheet};
+//! The window's own questions about files: unsaved changes, a new file's
+//! name, and an error. Phones and tablets have no dialogs for them, and a
+//! browser neither, in both layouts; there it also lists the kept files.
 
-pub(super) enum NextDocument {
-    New,
-    Open(PathBuf),
-    Library(String, Vec<u8>),
-}
+use super::{documents, touch, MobileUi, Path, PathBuf, Session, Sheet};
+use crate::icons::{self, glyph};
+use crate::state::{FileRequest, NextDocument};
 
 pub(super) enum FilePrompt {
     Unsaved(NextDocument),
     Name(String, Option<NextDocument>, String),
     Error(String),
+    /// The browser's files, and the one to delete once that is confirmed.
+    Files(Option<PathBuf>),
 }
 
 pub(super) fn request(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
@@ -20,23 +22,26 @@ pub(super) fn request(session: &mut Session, mobile: &mut MobileUi, next: NextDo
     }
 }
 
-fn switch(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
-    match &next {
-        NextDocument::New => session.new_document(),
-        NextDocument::Library(name, bytes) => {
-            if let Err(error) = session.open_library_copy(name, bytes) {
-                mobile.prompt = Some(FilePrompt::Error(error));
-                return;
-            }
-        }
-        NextDocument::Open(path) => {
-            if let Err(error) = session.open_vox(path) {
-                mobile.prompt = Some(FilePrompt::Error(error));
-                return;
-            }
-        }
+/// Ask what the session wants asked ([`Session::asks_in_window`]).
+pub(super) fn take_request(session: &mut Session, mobile: &mut MobileUi) {
+    match session.file_request.take() {
+        Some(FileRequest::Document(next)) => request(session, mobile, next),
+        Some(FileRequest::SaveAs) => ask_name(session, mobile, None),
+        Some(FileRequest::Files) => mobile.prompt = Some(FilePrompt::Files(None)),
+        None => {}
     }
-    mobile.sheet = Sheet::None;
+}
+
+fn switch(session: &mut Session, mobile: &mut MobileUi, next: NextDocument) {
+    match session.switch_document(next) {
+        Ok(()) => {
+            mobile.sheet = Sheet::None;
+            // A question about the document before it: a file can be dropped
+            // on the window while one is open.
+            mobile.prompt = None;
+        }
+        Err(error) => mobile.prompt = Some(FilePrompt::Error(error)),
+    }
 }
 
 fn stem(name: &str) -> Option<&str> {
@@ -57,11 +62,7 @@ fn suggested(dir: &Path, hint: &str) -> String {
     let base = stem(hint).unwrap_or("Model");
     let mut name = base.to_owned();
     for i in 2.. {
-        if !dir
-            .join(format!("{name}.vox"))
-            .try_exists()
-            .unwrap_or(false)
-        {
+        if !crate::fs::exists(dir.join(format!("{name}.vox"))).unwrap_or(false) {
             break;
         }
         name = format!("{base} {i}");
@@ -77,16 +78,17 @@ pub(super) fn save(session: &mut Session, mobile: &mut MobileUi, next: Option<Ne
             switch(session, mobile, next);
         }
     } else {
-        let hint = session
-            .name_hint
-            .as_deref()
-            .unwrap_or(&session.active().name);
-        mobile.prompt = Some(FilePrompt::Name(
-            suggested(&documents(), hint),
-            next,
-            String::new(),
-        ));
+        ask_name(session, mobile, next);
     }
+}
+
+fn ask_name(session: &mut Session, mobile: &mut MobileUi, next: Option<NextDocument>) {
+    let hint = match &session.path {
+        Some(path) => path.file_name().unwrap_or_default().to_string_lossy(),
+        None => session.suggested_name().into(),
+    };
+    let name = suggested(&documents(), &hint);
+    mobile.prompt = Some(FilePrompt::Name(name, next, String::new()));
 }
 
 pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut MobileUi) {
@@ -96,7 +98,8 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
     let mut accept = false;
     let mut discard = false;
     let mut cancel = false;
-    egui::Modal::new(egui::Id::unique("mobile_files")).show(ctx, |ui| {
+    let mut open = None;
+    let modal = egui::Modal::new(egui::Id::unique("mobile_files")).show(ctx, |ui| {
         ui.set_max_width(260.0);
         match &mut prompt {
             FilePrompt::Unsaved(_) => {
@@ -106,22 +109,33 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
             }
             FilePrompt::Name(name, _, error) => {
                 ui.label(tr!("Save a new model"));
-                ui.text_edit_singleline(name);
+                let field = ui.text_edit_singleline(name);
                 if !error.is_empty() {
                     ui.label(crate::i18n::tr_status(error));
                 }
-                accept = ui
-                    .add_enabled(stem(name).is_some(), touch(tr!("Save"), false))
-                    .clicked();
+                let fits = stem(name).is_some();
+                accept = ui.add_enabled(fits, touch(tr!("Save"), false)).clicked()
+                    || fits
+                        && field.lost_focus()
+                        && ui.input(|input| input.key_pressed(egui::Key::Enter));
             }
             FilePrompt::Error(message) => {
                 ui.label(crate::i18n::tr_status(message));
             }
+            FilePrompt::Files(delete) => open = files(ui, session, delete),
         }
-        cancel = ui.add(touch(tr!("Cancel"), false)).clicked();
+        let label = match prompt {
+            FilePrompt::Files(_) => tr!("Close"),
+            _ => tr!("Cancel"),
+        };
+        cancel = ui.add(touch(label, false)).clicked();
     });
-    if cancel {
+    // Not the press beside it: a finger slips, and a typed name is gone.
+    if cancel || modal.is_top_modal && ctx.input(|input| input.key_pressed(egui::Key::Escape)) {
         return;
+    }
+    if let Some(path) = open {
+        return request(session, mobile, NextDocument::Open(path));
     }
     match prompt {
         FilePrompt::Unsaved(next) if discard => switch(session, mobile, next),
@@ -129,7 +143,7 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
         FilePrompt::Name(name, next, _) if accept => {
             let path = documents().join(format!("{}.vox", stem(&name).unwrap()));
             if let Err(error) = session.save_document_to(&path, true) {
-                let message = if path.exists() {
+                let message = if crate::fs::exists(&path).unwrap_or(false) {
                     tr!("Name already in use. Choose another name.").into()
                 } else {
                     error
@@ -143,12 +157,74 @@ pub(super) fn show(ctx: &egui::Context, session: &mut Session, mobile: &mut Mobi
     }
 }
 
+/// The files kept in the browser, each with its download and its deletion,
+/// which asks once more. Returns the one to open.
+fn files(
+    ui: &mut egui::Ui,
+    session: &mut Session,
+    delete: &mut Option<PathBuf>,
+) -> Option<PathBuf> {
+    let mut open = None;
+    ui.label(tr!("Your files"));
+    let height = (ui.ctx().content_rect().height() * 0.6).max(super::TOUCH);
+    egui::ScrollArea::vertical()
+        .max_height(height)
+        .show(ui, |ui| {
+            for path in super::vox_files(&documents()) {
+                if file_row(ui, session, &path, delete) {
+                    open = Some(path);
+                }
+            }
+        });
+    open
+}
+
+/// One file: its name, which opens it, and in a browser its download and its
+/// deletion. True when it is to be opened.
+pub(super) fn file_row(
+    ui: &mut egui::Ui,
+    session: &mut Session,
+    path: &Path,
+    delete: &mut Option<PathBuf>,
+) -> bool {
+    let name = path.file_stem().unwrap_or_default().to_string_lossy();
+    let button = egui::Button::new(name.as_ref()).truncate();
+    if !session.asks_in_window {
+        return ui
+            .add_sized([ui.available_width(), super::TOUCH], button)
+            .clicked();
+    }
+    let mut open = false;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = super::GAP;
+        if delete.as_deref() == Some(path) {
+            if ui.add(touch(tr!("Confirm delete"), true)).clicked() {
+                session.delete_file(path);
+                *delete = None;
+            }
+            if ui.add(touch(tr!("Cancel"), false)).clicked() {
+                *delete = None;
+            }
+            return;
+        }
+        let width = ui.available_width() - 2.0 * (super::TOUCH + super::GAP);
+        open = ui.add_sized([width, super::TOUCH], button).clicked();
+        if icons::sized(ui, glyph::DOWNLOAD, tr!("Download"), false, super::TOUCH).clicked() {
+            session.download_file(path);
+        }
+        if icons::sized(ui, glyph::TRASH, tr!("Delete"), false, super::TOUCH).clicked() {
+            *delete = Some(path.to_path_buf());
+        }
+    });
+    open
+}
+
 #[cfg(test)]
 #[test]
 fn mobile_save_preserves_existing_files_and_dirty_state() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("Tree.vox");
-    std::fs::write(&path, b"original").unwrap();
+    crate::fs::write(&path, b"original").unwrap();
     assert_eq!(suggested(dir.path(), "Tree.VOX"), "Tree 2");
     for bad in ["../other", "/tmp/name", ".", " .vox", "a\\b"] {
         assert_eq!(stem(bad), None);
@@ -156,7 +232,7 @@ fn mobile_save_preserves_existing_files_and_dirty_state() {
     let mut session = Session::new();
     session.mark_unsaved();
     assert!(session.save_document_to(&path, true).is_err());
-    assert_eq!(std::fs::read(path).unwrap(), b"original");
+    assert_eq!(crate::fs::read(path).unwrap(), b"original");
     assert!(session.path.is_none());
     assert!(session.has_unsaved_changes());
     let mut mobile = MobileUi::default();
@@ -193,9 +269,7 @@ fn failed_open_keeps_the_current_save_target() {
 #[cfg(test)]
 #[test]
 fn every_language_fits_the_file_prompts() {
-    let mut problems = Vec::new();
-    for language in crate::i18n::LANGUAGES {
-        crate::i18n::set_for_this_thread(language.code);
+    crate::panels::in_every_language(|problems| {
         let prompts = [
             ("unsaved", FilePrompt::Unsaved(NextDocument::New)),
             (
@@ -232,12 +306,14 @@ fn every_language_fits_the_file_prompts() {
                 out.textures_delta.clear();
                 output = Some(out);
             }
-            assert!(mobile.prompt.is_some(), "{} {name} closed", language.code);
+            assert!(mobile.prompt.is_some(), "{name} closed");
             for cut in crate::panels::cut_texts(&output.unwrap(), 320.0) {
-                problems.push(format!("{} {name}: {cut}", language.code));
+                problems.push(format!("{name}: {cut}"));
             }
         }
-    }
-    crate::i18n::set_for_this_thread("en");
-    assert!(problems.is_empty(), "{}", problems.join("\n"));
+    });
 }
+
+#[cfg(test)]
+#[path = "../../tests/window_files.rs"]
+mod tests;

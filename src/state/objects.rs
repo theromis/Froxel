@@ -1253,6 +1253,9 @@ impl Session {
                 if self.undo.len() > 40 {
                     self.undo.remove(0);
                 }
+                if cfg!(target_pointer_width = "32") {
+                    self.trim_undo(history::UNDO_BYTES);
+                }
             }
         }
     }

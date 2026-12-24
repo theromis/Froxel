@@ -232,6 +232,14 @@ fn unit(seed: u32, a: i64, b: i64, salt: u32) -> f32 {
     (h >> 8) as f32 / (1u32 << 24) as f32
 }
 
+/// The most cells a [`Field`]'s box may have. It takes two floats a cell, and
+/// a browser's page has 4 GiB for everything.
+const MAX_FIELD_BOX: f64 = if cfg!(target_arch = "wasm32") {
+    (1u64 << 26) as f64
+} else {
+    f64::INFINITY
+};
+
 /// The density field: occupancy blurred by a separable Gaussian.
 struct Field {
     min: [i32; 3],
@@ -240,7 +248,8 @@ struct Field {
 }
 
 impl Field {
-    fn new(cells: &HashMap<Cell, u8>, sigma: f32) -> Field {
+    /// `None` when the cells lie too far apart ([`MAX_FIELD_BOX`]).
+    fn new(cells: &HashMap<Cell, u8>, sigma: f32) -> Option<Field> {
         let radius = (sigma * 2.5).ceil().max(1.0) as i32;
         let pad = radius + 2;
         let (mut lo, mut hi) = ([i32::MAX; 3], [i32::MIN; 3]);
@@ -252,6 +261,9 @@ impl Field {
         }
         let min = lo.map(|v| v - pad);
         let dims = [0, 1, 2].map(|k| (hi[k] - lo[k] + 1 + 2 * pad) as usize);
+        if dims.iter().map(|side| *side as f64).product::<f64>() > MAX_FIELD_BOX {
+            return None;
+        }
         let mut values = vec![0.0f32; dims[0] * dims[1] * dims[2]];
         let index = |x: usize, y: usize, z: usize| (z * dims[1] + y) * dims[0] + x;
         for c in cells.keys() {
@@ -281,7 +293,7 @@ impl Field {
             }
             std::mem::swap(&mut values, &mut scratch);
         }
-        Field { min, dims, values }
+        Some(Field { min, dims, values })
     }
 
     /// Trilinear value at a geometric point (cell centres at `+0.5`).
@@ -364,7 +376,9 @@ pub fn skin_boxes(cells: &HashMap<Cell, u8>, skin: &Skin, origin: Cell) -> Vec<S
     if solid.is_empty() || solid.len() > MAX_SKIN_CELLS {
         return Vec::new();
     }
-    let field = Field::new(&solid, skin.smooth.max(0.5));
+    let Some(field) = Field::new(&solid, skin.smooth.max(0.5)) else {
+        return Vec::new();
+    };
     let mut order: Vec<Cell> = solid.keys().copied().collect();
     order.sort_unstable();
     let mut samples = Vec::new();

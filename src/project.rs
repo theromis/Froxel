@@ -64,7 +64,7 @@ fn hash(bytes: &[u8]) -> String {
 /// A relative path that stays inside the project, with `/` separators.
 fn relative(text: &str, what: &str) -> Result<PathBuf, String> {
     let path = Path::new(text);
-    if text.is_empty() || path.is_absolute() || text.contains('\\') {
+    if text.is_empty() || crate::fs::is_absolute(path) || text.contains('\\') {
         return Err(format!(
             "{what} `{text}` must be a path relative to the project file, with / between folders"
         ));
@@ -84,13 +84,13 @@ impl Project {
     /// The project file at `path`, or the `froxel-project.json` in the
     /// folder `path`.
     pub fn open(path: &Path) -> Result<Project, String> {
-        let file = if path.is_dir() {
+        let file = if crate::fs::is_dir(path) {
             path.join(FILE_NAME)
         } else {
             path.to_path_buf()
         };
         let text =
-            std::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
+            crate::fs::read_to_string(&file).map_err(|e| format!("{}: {e}", file.display()))?;
         let value: Value =
             serde_json::from_str(&text).map_err(|e| format!("{}: {e}", file.display()))?;
         Project::from_json(&file, &value).map_err(|e| format!("{}: {e}", file.display()))
@@ -179,7 +179,7 @@ impl Project {
     }
 
     fn state(&self) -> Map<String, Value> {
-        std::fs::read_to_string(self.state_file())
+        crate::fs::read_to_string(self.state_file())
             .ok()
             .and_then(|text| serde_json::from_str::<Value>(&text).ok())
             .and_then(|v| v.get("outputs").and_then(Value::as_object).cloned())
@@ -204,7 +204,7 @@ impl Project {
     /// source path, arguments, and a profile file's text), and its file.
     fn hashes(&self, output: &Output) -> BTreeMap<&'static str, Option<String>> {
         let root = self.root();
-        let read = |rel: &str| std::fs::read(root.join(rel)).ok();
+        let read = |rel: &str| crate::fs::read(root.join(rel)).ok();
         let mut recipe = format!(
             "{}\n{}\n{}",
             output.tool,

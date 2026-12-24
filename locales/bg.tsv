@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (пропуснати: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Покритието запази {0} от {1} засегнати клетки, за тънките части: {2}.
+	 It is kept in this browser. Download makes it a file.	 Пази се в този браузър. „Изтегляне“ го прави файл.
 	 Neck cut: {0} cells.	 Срез при шията, клетки: {0}.
 	 Split {0} cells into {1}.	 Отделени клетки: {0}, в {1}.
 	 The mesh has {0} open edges.	 Отворени ръбове на мрежата: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Размер на отломката
 	Choose a .glb, .gltf, or .obj to import.	Изберете .glb, .gltf или .obj за импорт.
 	Choose a file name without a path.	Изберете име на файл без път.
+	Choose a file of this kind: {0}.	Изберете файл от този вид: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Изберете папка с VOX файлове или генерирана библиотека с library.json
 	Choose a mesh and import it.	Изберете мрежа и я внесете.
 	Choose a model name without a path.	Изберете име на модела без път.
@@ -398,10 +400,14 @@
 	Corners	Ъгли
 	Corners (26)	Ъгли (26)
 	Could not create {0}: {1}	{0} не може да бъде създаден: {1}
+	Could not delete {0}: {1}	{0} не може да бъде изтрит: {1}
+	Could not read the file: {0}	Файлът не може да бъде прочетен: {0}
+	Could not read this browser's storage: {0}	Хранилището на този браузър не може да бъде прочетено: {0}
 	Could not read {0}: {1}	{0} не може да бъде прочетен: {1}
 	Could not remember folder: {0}	Папката не може да бъде запомнена: {0}
 	Could not save favorites: {0}	Любимите не могат да бъдат записани: {0}
 	Could not start the modifiers: {0}	Модификаторите не можаха да стартират: {0}
+	Could not store files in this browser: {0}	Файловете не могат да бъдат запазени в този браузър: {0}
 	Could not write {0}: {1}	{0} не може да бъде записан: {1}
 	Count	Брой
 	Count parts	Преброяване на части
@@ -481,6 +487,7 @@
 	Delete copy	Изтрий копието
 	Delete key	Изтрий ключа
 	Delete the selected point, or the strand (Delete)	Изтрива избраната точка или нишката (Delete)
+	Deleted {0}.	{0} е изтрит.
 	Denoise	Обезшумяване
 	Denoise\n{0}	Обезшумяване\n{0}
 	Density	Плътност
@@ -505,6 +512,8 @@
 	Don't Save	Без запис
 	Don't save	Без запис
 	Down	Надолу
+	Download	Изтегляне
+	Downloaded {0}.	{0} е изтеглен.
 	Downscale	Смаляване
 	Drag a box.	Плъзнете кутия.
 	Drag a rectangle.	Плъзнете правоъгълник.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Обръщане взема всяка клетка, която кутиите и слотовете не избират. Копие оставя клетките и в активния обект.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   липсват {1}%   излишък {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, липсват {1}%, излишък {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, липсват {1}%, излишък {2}%. Наслагване: {3}
 	Island	Остров
 	Isolate	Изолиране
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Оста, около която се повтарят вдлъбнатините.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Кутията x y z в клетки; 0 следва пропорциите на изгледите, така че 0 20 0 е същество с дължина 20 клетки.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Кутията x y z в клетки; всеки изглед се разпъва до нея. Празно взема изгледите при Клетки / px.
+	The browser has stored the files now.	Браузърът вече запази файловете.
 	The brush's shape	Формата на четката
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Центърът на частта за мащабиране, в локални клетки. При селекция се използва нейният център.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Затвореният контур в план в локални клетки, по една точка на ред: x y. Всяка плътна клетка извън повърхността изчезва, например страните на корпус, стесняващи се към кила.

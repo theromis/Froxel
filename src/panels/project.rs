@@ -6,6 +6,10 @@ use egui::{RichText, Ui};
 use super::*;
 
 pub(super) fn project(ui: &mut Ui, session: &mut Session) {
+    // A project names files beside it, and a browser opens only what is picked.
+    if cfg!(target_arch = "wasm32") {
+        return;
+    }
     section(ui, tr!("Project"));
     let Some(view) = session.project.as_ref() else {
         if ui

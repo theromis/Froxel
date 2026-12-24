@@ -374,11 +374,56 @@ fn check_ranges(method: &str, args: &serde_json::Map<String, Value>) -> Result<(
     })
 }
 
-/// [`check_ranges`] for the arguments of `tool` (a Rhai call's).
+/// No model reaches this far. The volume of a box between two such corners
+/// still fits an `i64`.
+const FAR: f64 = 1_000_000.0;
+
+/// Refuse a cell or a size beyond [`FAR`], anywhere in the arguments. The
+/// arithmetic on one would wrap, slip past a tool's own limits, and fill
+/// the memory. A seed may be any number.
+pub(crate) fn check_far(method: &str, args: &serde_json::Map<String, Value>) -> Result<(), String> {
+    fn walk(key: &str, value: &Value) -> Result<(), String> {
+        match value {
+            Value::Number(n) if n.as_f64().is_none_or(|n| n.abs() > FAR) => Err(format!(
+                "{key} has {n}, but every number there must be within -{FAR}..={FAR}"
+            )),
+            Value::Array(items) => items.iter().try_for_each(|item| walk(key, item)),
+            Value::Object(map) => walk_map(map),
+            _ => Ok(()),
+        }
+    }
+    fn walk_map(map: &serde_json::Map<String, Value>) -> Result<(), String> {
+        map.iter()
+            .filter(|(key, value)| !(value.is_number() && key.to_lowercase().ends_with("seed")))
+            .try_for_each(|(key, value)| walk(key, value))
+    }
+    let cells = [
+        "voxel.",
+        "marker.",
+        "modifiers.",
+        "object.",
+        "strand.",
+        "rig.",
+        "image.",
+    ];
+    let here = cells.iter().any(|group| method.starts_with(group))
+        || matches!(method, "mesh.import" | "render.compare_silhouette");
+    // The calls of a batch are checked one by one.
+    if !here || method == "voxel.batch" {
+        return Ok(());
+    }
+    walk_map(args)
+}
+
+/// [`check_ranges`] and [`check_far`] for the arguments of `tool` (a Rhai
+/// call's).
 pub(crate) fn check_tool_ranges(
     tool: &str,
     args: &serde_json::Map<String, Value>,
 ) -> Result<(), String> {
+    if let Some(op) = by_tool(tool) {
+        check_far(op.method, args)?;
+    }
     ranges_of(args, |key| schema::properties(tool)?.get(key))
 }
 

@@ -36,8 +36,8 @@ The window starts in the first of these that names a listed language:
    as `language` in `settings.json` in Froxel's support folder, or in the
    file `FROXEL_SETTINGS` names.
 3. The system language: the language list of macOS or iOS, Android's
-   `Locale.getDefault()`, then `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, and
-   `LANG`.
+   `Locale.getDefault()`, the browser's `navigator.languages`, then
+   `LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, and `LANG`.
 
 Otherwise the window is English. System Language in the menu clears the
 saved pick. A pick takes effect at once.

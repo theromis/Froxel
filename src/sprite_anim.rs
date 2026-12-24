@@ -134,14 +134,14 @@ pub fn write(animation: &Animation, path: &Path, background: [u8; 3]) -> Result<
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or(Path::new("."));
-    std::fs::create_dir_all(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
+    crate::fs::create_dir_all(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
     let bytes = match format {
         Format::Gif => gif_bytes(animation)?,
         Format::WebP => webp_bytes(animation)?,
         Format::Apng => apng_bytes(animation)?,
         Format::Mp4 | Format::WebM => video_bytes(animation, format, background)?,
     };
-    let mut staged = tempfile::NamedTempFile::new_in(folder)
+    let mut staged = crate::fs::NamedTempFile::new_in(folder)
         .map_err(|e| format!("{}: {e}", folder.display()))?;
     staged.write_all(&bytes).map_err(|e| e.to_string())?;
     staged
@@ -256,8 +256,14 @@ fn webp_bytes(animation: &Animation) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
+#[cfg(target_arch = "wasm32")]
+fn video_bytes(_: &Animation, _: Format, _: [u8; 3]) -> Result<Vec<u8>, String> {
+    Err("a browser makes no video; use .gif, .webp, or .png".into())
+}
+
 /// A video through `ffmpeg` on the PATH: the frames over `background`,
 /// at the first frame's rate, padded to even sides for yuv420p.
+#[cfg(not(target_arch = "wasm32"))]
 fn video_bytes(
     animation: &Animation,
     format: Format,
@@ -318,7 +324,7 @@ fn video_bytes(
         let text = String::from_utf8_lossy(&output.stderr);
         return Err(format!("ffmpeg failed: {}", text.trim()));
     }
-    std::fs::read(staged.path()).map_err(|e| e.to_string())
+    crate::fs::read(staged.path()).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]

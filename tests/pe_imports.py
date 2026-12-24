@@ -49,7 +49,7 @@ class ImportTests(unittest.TestCase):
 
     def test_only_windows_builds_link_the_runtime(self):
         self.assertTrue(public_build.target_flags("i686-pc-windows-msvc"))
-        for triple in ("", "aarch64-linux-android", "x86_64-unknown-linux-gnu", "universal-apple-darwin"):
+        for triple in ("", "aarch64-linux-android", "wasm32-unknown-unknown", "x86_64-unknown-linux-gnu", "universal-apple-darwin"):
             self.assertEqual(public_build.target_flags(triple), [])
 
 

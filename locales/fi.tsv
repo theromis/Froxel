@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (ohitettu {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Peitto säilytti {0}/{1} kosketetusta solusta, ohuille osille {2}.
+	 It is kept in this browser. Download makes it a file.	 Se on tallessa tässä selaimessa. Lataa tekee siitä tiedoston.
 	 Neck cut: {0} cells.	 Kaulan leikkaus, soluja: {0}.
 	 Split {0} cells into {1}.	 Siirretty soluja: {0}, kohde {1}.
 	 The mesh has {0} open edges.	 Verkon avoimia reunoja: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Lohkeaman koko
 	Choose a .glb, .gltf, or .obj to import.	Valitse tuotava .glb, .gltf tai .obj.
 	Choose a file name without a path.	Valitse tiedostonimi ilman polkua.
+	Choose a file of this kind: {0}.	Valitse tämän tyyppinen tiedosto: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Valitse VOX-tiedostojen kansio tai generoitu kirjasto, jossa on library.json
 	Choose a mesh and import it.	Valitse verkko ja tuo se.
 	Choose a model name without a path.	Valitse mallin nimi ilman polkua.
@@ -398,10 +400,14 @@
 	Corners	Kulmat
 	Corners (26)	Kulmat (26)
 	Could not create {0}: {1}	Ei voitu luoda kohdetta {0}: {1}
+	Could not delete {0}: {1}	Kohdetta {0} ei voitu poistaa: {1}
+	Could not read the file: {0}	Tiedostoa ei voitu lukea: {0}
+	Could not read this browser's storage: {0}	Tämän selaimen tallennustilaa ei voitu lukea: {0}
 	Could not read {0}: {1}	Ei voitu lukea kohdetta {0}: {1}
 	Could not remember folder: {0}	Kansiota ei voitu muistaa: {0}
 	Could not save favorites: {0}	Suosikkeja ei voitu tallentaa: {0}
 	Could not start the modifiers: {0}	Muokkaimia ei voitu käynnistää: {0}
+	Could not store files in this browser: {0}	Tiedostoja ei voitu tallentaa tähän selaimeen: {0}
 	Could not write {0}: {1}	Kohdetta {0} ei voitu kirjoittaa: {1}
 	Count	Määrä
 	Count parts	Laske osat
@@ -481,6 +487,7 @@
 	Delete copy	Poista kopio
 	Delete key	Poista avain
 	Delete the selected point, or the strand (Delete)	Poista valittu piste tai säie (Delete)
+	Deleted {0}.	Poistettu: {0}.
 	Denoise	Kohinanpoisto
 	Denoise\n{0}	Kohinanpoisto\n{0}
 	Density	Tiheys
@@ -505,6 +512,8 @@
 	Don't Save	Älä tallenna
 	Don't save	Älä tallenna
 	Down	Alas
+	Download	Lataa
+	Downloaded {0}.	Ladattu: {0}.
 	Downscale	Pienennä
 	Drag a box.	Vedä laatikko.
 	Drag a rectangle.	Vedä suorakulmio.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Käännä ottaa kaikki solut, joita laatikot ja paikat eivät valitse. Kopioi jättää solut myös aktiiviseen objektiin.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   puuttuu {1} %   ylimäärä {2} %
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, puuttuu {1} %, ylimäärä {2} %.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, puuttuu {1} %, ylimäärä {2} %. Peittokuva: {3}
 	Island	Saari
 	Isolate	Eristä
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Akseli, jonka ympäri upotukset toistuvat.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Laatikko x y z soluina; 0 seuraa näkymien mittasuhteita, joten 0 20 0 on 20 solun pituinen olento.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Laatikko x y z soluina; kukin näkymä venytetään siihen. Tyhjä ottaa näkymät Solua / px -arvolla.
+	The browser has stored the files now.	Selain on nyt tallentanut tiedostot.
 	The brush's shape	Siveltimen muoto
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Skaalattavan osan keskipiste paikallisina soluina. Valinnan kanssa käytetään sen keskipistettä.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Suljettu pohjaääriviiva paikallisina soluina, yksi piste riviä kohti: x y. Jokainen pinnan ulkopuolinen kiinteä solu poistuu, kuten köliä kohti kapenevat rungon kyljet.

@@ -11,12 +11,13 @@
 //! long enough for a slow mobile GPU's driver to reset the device.
 
 type GuideBuffers = (Vec<[f32; 3]>, Vec<[f32; 3]>);
+use crate::clock::Instant;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{mpsc, Arc};
-use std::time::{Duration, Instant};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 use crate::wgpu;
-use crate::wgpu::util::DeviceExt;
 
 use crate::state::{GlassMode, MaterialType, Session};
 use crate::trace::{self, GpuLight};
@@ -28,9 +29,11 @@ const ADAPT_STRIDE: u64 = 32;
 /// The adaptive buffer's counters ahead of its pixels.
 const ADAPT_STATS: u64 = 16;
 /// A band's GPU time above which the next band is halved, and below which it
-/// is doubled.
+/// is doubled. A browser says that a band is done only between two frames of
+/// the page, so there no band takes less than a frame.
 const BAND_SLOW: Duration = Duration::from_millis(40);
-const BAND_FAST: Duration = Duration::from_millis(12);
+const BAND_FAST: Duration =
+    Duration::from_millis(if cfg!(target_arch = "wasm32") { 20 } else { 12 });
 /// The first band and the smallest: one row of workgroups and four.
 const BAND_MIN_ROWS: u32 = 8;
 const BAND_FIRST_ROWS: u32 = 32;
@@ -156,7 +159,7 @@ pub struct Tracer {
     bind: wgpu::BindGroup,
     blit_bind: wgpu::BindGroup,
     size: [u32; 2],
-    samples: u32,
+    pub(crate) samples: u32,
     origin: [i32; 4],
     dims: [u32; 4],
     light_count: u32,
@@ -167,6 +170,9 @@ pub struct Tracer {
     /// Mixed into the sampler. The viewport leaves this at zero.
     seed: u32,
     oidn_done: bool,
+    /// The finished sums on their way to [`Self::finish_post`].
+    post: Option<Readback>,
+    saving: Option<Saving>,
     /// Headless: only the batch that reaches the cap runs the display and
     /// blit passes, since nobody looks at the frames in between. The sums
     /// are the same either way, so the finished frame is too.
@@ -345,9 +351,29 @@ impl Tracer {
             epoch: 1,
             seed: 0,
             oidn_done: false,
+            post: None,
+            saving: None,
             final_only: false,
             bands: Some(Bands::new()),
         }
+    }
+
+    /// Build the tracer on a page's device, which says later what went
+    /// wrong: `None` when anything did.
+    #[cfg(target_arch = "wasm32")]
+    pub async fn checked(device: wgpu::Device) -> Option<Self> {
+        use wgpu::ErrorFilter::{Internal, OutOfMemory, Validation};
+        let [first, second, third] =
+            [Internal, OutOfMemory, Validation].map(|filter| device.push_error_scope(filter));
+        let tracer = Self::new(&device);
+        // Last in, first out.
+        for error in [third.pop(), second.pop(), first.pop()] {
+            if let Some(error) = error.await {
+                log::error!("Render mode uses the CPU: {error}");
+                return None;
+            }
+        }
+        Some(tracer)
     }
 
     pub fn color_texture(&self) -> &wgpu::Texture {
@@ -366,7 +392,9 @@ impl Tracer {
     ) -> Frame {
         let scene_key = trace::scene_key(session);
         if self.scene_key != Some(scene_key) {
-            let Some(scene) = trace::gpu_scene(session) else {
+            let limits = device.limits();
+            let fits = |scene: &trace::GpuScene| scene_fits(scene, &limits);
+            let Some(scene) = trace::gpu_scene(session).filter(fits) else {
                 self.scene_key = Some(scene_key);
                 self.packed = false;
                 return self.frame(false);
@@ -375,6 +403,11 @@ impl Tracer {
             self.scene_key = Some(scene_key);
             self.packed = true;
             self.frame_key = 0;
+        }
+        #[cfg(target_arch = "wasm32")]
+        if crate::web::take_gpu_error() {
+            // Most likely the memory: the CPU traces this scene.
+            self.packed = false;
         }
         if !self.packed || frame_fits(size, &device.limits()).is_err() {
             return self.frame(false);
@@ -390,6 +423,7 @@ impl Tracer {
                 bands.next_row = 0;
             }
             self.oidn_done = false;
+            self.post = None;
             self.frame_key = key;
             self.adaptive = trace::Adaptive::from_session(session);
             let wanted = if self.adaptive.is_some() {
@@ -398,6 +432,7 @@ impl Tracer {
                 1
             };
             if self.adapt_pixels != wanted {
+                self.adapt.destroy();
                 self.adapt = adapt_buffer(device, wanted);
                 self.adapt_pixels = wanted;
                 self.rebind(device);
@@ -454,72 +489,99 @@ impl Tracer {
         frame
     }
 
+    /// Save the finished frame as a PNG at `path`; [`Self::saved`] says how
+    /// that went. `wake` runs once the frame has left the GPU.
     pub fn save_png(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        path: PathBuf,
+        session: &Session,
+        wake: impl FnOnce() + Send + 'static,
+    ) {
+        let [width, height] = self.size;
+        let bones = session.show_bones.then(|| {
+            let mut rgba = vec![0; width as usize * height as usize * 4];
+            trace::draw_bone_overlay(&mut rgba, width, height, session);
+            rgba
+        });
+        self.saving = Some(Saving {
+            path,
+            size: self.size,
+            bones,
+            frame: self.copy_color(device, queue, wake),
+        });
+    }
+
+    /// The file the last [`Self::save_png`] wrote, or why it did not. `None`
+    /// without one, and while a browser still waits for the frame.
+    pub fn saved(&mut self, device: &wgpu::Device) -> Option<(PathBuf, Result<(), String>)> {
+        let saving = self.saving.take()?;
+        let [width, height] = saving.size;
+        let Some(frame) = saving.frame.take(device, |bytes| rows(bytes, saving.size)) else {
+            self.saving = Some(saving);
+            return None;
+        };
+        let written = frame.and_then(|mut rgba| {
+            if let Some(bones) = &saving.bones {
+                let pixels = rgba.chunks_exact_mut(4).zip(bones.chunks_exact(4));
+                for (pixel, bone) in pixels.filter(|(_, bone)| bone[3] != 0) {
+                    pixel.copy_from_slice(bone);
+                }
+            }
+            trace::write_rgba_png(&saving.path, width, height, &rgba)
+        });
+        Some((saving.path, written))
+    }
+
+    /// A save still waits for its frame.
+    pub fn is_saving(&self) -> bool {
+        self.saving.is_some()
+    }
+
+    /// Copy the display texture out, its rows padded ([`rows`]).
+    fn copy_color(
         &self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
-        path: &std::path::Path,
-        session: &crate::state::Session,
-    ) -> Result<(), String> {
-        let mut rgba = self.read_color(device, queue)?;
-        if session.show_bones {
-            crate::trace::draw_bone_overlay(&mut rgba, self.size[0], self.size[1], session);
-        }
-        crate::trace::write_rgba_png(path, self.size[0], self.size[1], &rgba)
+        wake: impl FnOnce() + Send + 'static,
+    ) -> Readback {
+        let [width, height] = self.size;
+        let row = padded_row(width);
+        let bytes = u64::from(row) * u64::from(height);
+        let copy = |encoder: &mut wgpu::CommandEncoder, buffer: &wgpu::Buffer| {
+            encoder.copy_texture_to_buffer(
+                self.color.as_image_copy(),
+                wgpu::TexelCopyBufferInfo {
+                    buffer,
+                    layout: wgpu::TexelCopyBufferLayout {
+                        offset: 0,
+                        bytes_per_row: Some(row),
+                        rows_per_image: Some(height),
+                    },
+                },
+                wgpu::Extent3d {
+                    width,
+                    height,
+                    depth_or_array_layers: 1,
+                },
+            );
+        };
+        Readback::new(device, queue, bytes, copy, wake)
     }
 
-    fn read_color(&self, device: &wgpu::Device, queue: &wgpu::Queue) -> Result<Vec<u8>, String> {
-        let width = self.size[0];
-        let height = self.size[1];
-        let padded = padded_row(width);
-        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("path-trace-readback"),
-            size: (padded as u64) * (height as u64),
-            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
-            mapped_at_creation: false,
-        });
-        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-            label: Some("path-trace-readback"),
-        });
-        encoder.copy_texture_to_buffer(
-            self.color.as_image_copy(),
-            wgpu::TexelCopyBufferInfo {
-                buffer: &buffer,
-                layout: wgpu::TexelCopyBufferLayout {
-                    offset: 0,
-                    bytes_per_row: Some(padded),
-                    rows_per_image: Some(height),
-                },
-            },
-            wgpu::Extent3d {
-                width,
-                height,
-                depth_or_array_layers: 1,
-            },
-        );
-        queue.submit(Some(encoder.finish()));
-        let slice = buffer.slice(..);
-        let (tx, rx) = mpsc::channel();
-        slice.map_async(wgpu::MapMode::Read, move |result| {
-            let _ = tx.send(result);
-        });
-        device
-            .poll(wgpu::PollType::wait_indefinitely())
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        rx.recv()
-            .map_err(|_| "Render readback was dropped.".to_string())?
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let mapped = slice
-            .get_mapped_range()
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let mut rgba = Vec::with_capacity((width * height * 4) as usize);
-        for row in 0..height as usize {
-            let start = row * padded as usize;
-            rgba.extend_from_slice(&mapped[start..start + (width * 4) as usize]);
-        }
-        drop(mapped);
-        buffer.unmap();
-        Ok(rgba)
+    /// Copy the sums of every pixel out ([`GpuPixel`]).
+    fn copy_pixels(
+        &self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        wake: impl FnOnce() + Send + 'static,
+    ) -> Readback {
+        let bytes = u64::from(self.size[0]) * u64::from(self.size[1]) * PIXEL_STRIDE;
+        let copy = |encoder: &mut wgpu::CommandEncoder, buffer: &wgpu::Buffer| {
+            encoder.copy_buffer_to_buffer(&self.pixels, 0, buffer, 0, bytes);
+        };
+        Readback::new(device, queue, bytes, copy, wake)
     }
 
     pub fn set_seed(&mut self, seed: u32) {
@@ -533,67 +595,42 @@ impl Tracer {
     /// Finish the accumulation into the display texture on the CPU, when
     /// the frame needs more than the display shader does: Open Image
     /// Denoise, or bloom. Otherwise this leaves the shader's frame (and its
-    /// edge filter) in place.
+    /// edge filter) in place. False while a browser still waits for the
+    /// GPU's sums: `wake` asks for the frame that calls this again.
     pub fn finish_post(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         session: &Session,
-    ) -> Result<(), String> {
+        wake: impl FnOnce() + Send + 'static,
+    ) -> Result<bool, String> {
         let oidn = crate::denoise::uses_oidn(session);
         let bloom = trace::Bloom::of(session);
-        if !(oidn || bloom.is_some()) || self.oidn_done || self.samples == 0 {
-            return Ok(());
+        let due = oidn || bloom.is_some();
+        if !due || self.oidn_done || self.samples < session.render_sample_cap() {
+            self.post = None;
+            return Ok(true);
         }
-        let cap = session.render_sample_cap();
-        if self.samples < cap {
-            return Ok(());
-        }
-        let guides = self.read_pixels(device, queue)?;
-        let count = (self.size[0] * self.size[1]) as usize;
-        let mut color = Vec::with_capacity(count);
-        let mut first_albedo = Vec::with_capacity(count);
-        let mut albedo = Vec::with_capacity(count);
-        let mut normal = Vec::with_capacity(count);
-        let mut coverage = Vec::with_capacity(count);
+        let sums = match self.post.take() {
+            Some(sums) => sums,
+            None => self.copy_pixels(device, queue, wake),
+        };
         let backdrop = session.render_background;
-        for pixel in guides.iter().take(count) {
-            // albedo.w is the samples this pixel took: fewer than the cap
-            // where adaptive sampling stopped it.
-            let n = pixel.albedo[3].max(1.0);
-            // With a background, sum.w counts the samples that hit a cell
-            // and the rim's colour is the mean of those.
-            let hits = if backdrop.is_some() { pixel.sum[3] } else { n };
-            if oidn {
-                let mean = if hits > 0.0 { hits } else { 1.0 };
-                color.push([
-                    pixel.sum[0] / mean,
-                    pixel.sum[1] / mean,
-                    pixel.sum[2] / mean,
-                ]);
-            } else if backdrop.is_some() && pixel.shown[3] < 1.0 {
-                // `covered` in trace.wgsl: the hit mean on the rim.
-                let mean = hits.max(1.0);
-                color.push([
-                    pixel.sum[0] / mean,
-                    pixel.sum[1] / mean,
-                    pixel.sum[2] / mean,
-                ]);
-            } else {
-                color.push([pixel.shown[0], pixel.shown[1], pixel.shown[2]]);
-            }
-            // The guides average the samples that hit, like the colour.
-            let guide = if pixel.sum[3] > 0.0 {
-                1.0 / pixel.sum[3]
-            } else {
-                0.0
-            };
-            let mean_of = |sum: [f32; 4]| [sum[0] * guide, sum[1] * guide, sum[2] * guide];
-            albedo.push(mean_of(pixel.aux_albedo));
-            normal.push(mean_of(pixel.aux_normal));
-            first_albedo.push([pixel.albedo[0], pixel.albedo[1], pixel.albedo[2]]);
-            coverage.push(hits / n);
-        }
+        let read = |bytes: &[u8]| Means::of(bytes, oidn, backdrop.is_some());
+        let Some(means) = sums.take(device, read) else {
+            self.post = Some(sums);
+            return Ok(false);
+        };
+        // Also when it fails: the shader's frame stays, and the next paint
+        // does not fail again.
+        self.oidn_done = true;
+        let Means {
+            mut color,
+            first_albedo,
+            albedo,
+            normal,
+            coverage,
+        } = means?;
         if oidn {
             crate::denoise::denoise_buffers(
                 &mut color,
@@ -646,8 +683,7 @@ impl Tracer {
                 depth_or_array_layers: 1,
             },
         );
-        self.oidn_done = true;
-        Ok(())
+        Ok(true)
     }
 
     pub fn read_guides(
@@ -655,53 +691,18 @@ impl Tracer {
         device: &wgpu::Device,
         queue: &wgpu::Queue,
     ) -> Result<GuideBuffers, String> {
-        let pixels = self.read_pixels(device, queue)?;
-        let count = (self.size[0] * self.size[1]) as usize;
-        let mut albedo = Vec::with_capacity(count);
-        let mut normal = Vec::with_capacity(count);
-        for pixel in pixels.iter().take(count) {
-            albedo.push([pixel.albedo[0], pixel.albedo[1], pixel.albedo[2]]);
-            normal.push([pixel.normal[0], pixel.normal[1], pixel.normal[2]]);
-        }
-        Ok((albedo, normal))
-    }
-
-    fn read_pixels(
-        &self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-    ) -> Result<Vec<GpuPixel>, String> {
-        let count = (self.size[0] as u64) * (self.size[1] as u64);
-        let bytes = count * PIXEL_STRIDE;
-        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("path-trace-pixel-readback"),
-            size: bytes.max(4),
-            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
-            mapped_at_creation: false,
-        });
-        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-            label: Some("path-trace-pixel-readback"),
-        });
-        encoder.copy_buffer_to_buffer(&self.pixels, 0, &buffer, 0, bytes);
-        queue.submit(Some(encoder.finish()));
-        let slice = buffer.slice(..);
-        let (tx, rx) = mpsc::channel();
-        slice.map_async(wgpu::MapMode::Read, move |result| {
-            let _ = tx.send(result);
-        });
-        device
-            .poll(wgpu::PollType::wait_indefinitely())
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        rx.recv()
-            .map_err(|_| "Render readback was dropped.".to_string())?
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let mapped = slice
-            .get_mapped_range()
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let pixels = bytemuck::cast_slice(&mapped[..bytes as usize]).to_vec();
-        drop(mapped);
-        buffer.unmap();
-        Ok(pixels)
+        self.copy_pixels(device, queue, || {})
+            .wait(device, |bytes| {
+                pixels(bytes)
+                    .map(|pixel| {
+                        let [albedo, normal] = [pixel.albedo, pixel.normal];
+                        (
+                            [albedo[0], albedo[1], albedo[2]],
+                            [normal[0], normal[1], normal[2]],
+                        )
+                    })
+                    .unzip()
+            })
     }
 
     /// Samples traced per pixel, on average: the cap unless adaptive
@@ -710,34 +711,11 @@ impl Tracer {
         if self.adaptive.is_none() || self.samples == 0 {
             return Ok(f64::from(self.samples));
         }
-        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("path-trace-adapt-readback"),
-            size: ADAPT_STATS,
-            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
-            mapped_at_creation: false,
-        });
-        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-            label: Some("path-trace-adapt-readback"),
-        });
-        encoder.copy_buffer_to_buffer(&self.adapt, 0, &buffer, 0, ADAPT_STATS);
-        queue.submit(Some(encoder.finish()));
-        let slice = buffer.slice(..);
-        let (tx, rx) = mpsc::channel();
-        slice.map_async(wgpu::MapMode::Read, move |result| {
-            let _ = tx.send(result);
-        });
-        device
-            .poll(wgpu::PollType::wait_indefinitely())
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        rx.recv()
-            .map_err(|_| "Render readback was dropped.".to_string())?
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let mapped = slice
-            .get_mapped_range()
-            .map_err(|err| format!("Could not read the render: {err}"))?;
-        let words: [u32; 4] = bytemuck::pod_read_unaligned(&mapped[..ADAPT_STATS as usize]);
-        drop(mapped);
-        buffer.unmap();
+        let copy = |encoder: &mut wgpu::CommandEncoder, buffer: &wgpu::Buffer| {
+            encoder.copy_buffer_to_buffer(&self.adapt, 0, buffer, 0, ADAPT_STATS);
+        };
+        let words: [u32; 4] = Readback::new(device, queue, ADAPT_STATS, copy, || {})
+            .wait(device, bytemuck::pod_read_unaligned)?;
         let pixels = (self.size[0] as u64) * (self.size[1] as u64);
         let stopped = u64::from(words[0]).min(pixels);
         let stopped_sum = u64::from(words[1]) + (u64::from(words[2]) << 32);
@@ -791,40 +769,12 @@ impl Tracer {
             .collect();
         queue.write_buffer(&self.materials, 0, bytemuck::cast_slice(&mats));
         queue.write_buffer(&self.palette, 0, bytemuck::cast_slice(&palette));
-        let cells = if scene.cells.is_empty() {
-            vec![0u32]
-        } else {
-            scene.cells.clone()
-        };
-        self.voxels = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("path-trace-voxels"),
-            contents: bytemuck::cast_slice(&cells),
-            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
-        });
-        let lights = if scene.lights.is_empty() {
-            vec![GpuLight {
-                point: [0.0; 4],
-                normal: [0.0, 0.0, 1.0, 0.0],
-                radiance: [0.0; 4],
-            }]
-        } else {
-            scene.lights.clone()
-        };
-        self.lights = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("path-trace-lights"),
-            contents: bytemuck::cast_slice(&lights),
-            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
-        });
-        let strands = if scene.strands.is_empty() {
-            vec![[0.0f32; 4]]
-        } else {
-            scene.strands.clone()
-        };
-        self.strands = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-            label: Some("path-trace-strands"),
-            contents: bytemuck::cast_slice(&strands),
-            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
-        });
+        for old in [&self.voxels, &self.lights, &self.strands] {
+            old.destroy();
+        }
+        self.voxels = storage(device, queue, "path-trace-voxels", &scene.cells);
+        self.lights = storage(device, queue, "path-trace-lights", &scene.lights);
+        self.strands = storage(device, queue, "path-trace-strands", &scene.strands);
         self.origin = scene.origin;
         self.dims = scene.dims;
         // The free fourth lanes carry the strand layout: where the boxes
@@ -837,6 +787,11 @@ impl Tracer {
 
     fn resize(&mut self, device: &wgpu::Device, size: [u32; 2]) {
         let pixels = (size[0] as u64) * (size[1] as u64) * PIXEL_STRIDE;
+        // About 100 MB, and a window being resized comes here every frame. A
+        // browser frees what is only dropped when it collects its garbage.
+        self.pixels.destroy();
+        self.linear.destroy();
+        self.color.destroy();
         self.pixels = pixel_buffer(device, pixels.max(PIXEL_STRIDE) as usize);
         let (linear, linear_view) = linear_target(device, size[0], size[1]);
         let (color, color_view) = color_target(device, size[0], size[1]);
@@ -1058,6 +1013,25 @@ fn sun_direction(session: &Session) -> [f32; 4] {
     [dir.x, dir.y, dir.z, 0.0]
 }
 
+/// A storage buffer of `data`, or of one zero when there is none: a binding
+/// is never empty.
+fn storage<T: bytemuck::Pod>(
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    label: &str,
+    data: &[T],
+) -> wgpu::Buffer {
+    let buffer = zeros(
+        device,
+        label,
+        std::mem::size_of_val(data).max(size_of::<T>()),
+    );
+    if !data.is_empty() {
+        queue.write_buffer(&buffer, 0, bytemuck::cast_slice(data));
+    }
+    buffer
+}
+
 fn zeros(device: &wgpu::Device, label: &str, size: usize) -> wgpu::Buffer {
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
@@ -1116,8 +1090,198 @@ pub(crate) fn frame_fits(size: [u32; 2], limits: &wgpu::Limits) -> Result<(), St
     Ok(())
 }
 
+/// Whether the tracer's shaders fit `limits`: seven storage buffers, a
+/// storage texture, and groups of 8 by 8. OpenGL ES 3.0 and WebGL 2 have no
+/// compute shaders at all.
+pub(crate) fn supported(limits: &wgpu::Limits) -> bool {
+    limits.max_storage_buffers_per_shader_stage >= 7
+        && limits.max_storage_textures_per_shader_stage >= 1
+        && limits.max_compute_invocations_per_workgroup >= 64
+        && limits.max_compute_workgroup_size_x >= 8
+        && limits.max_compute_workgroup_size_y >= 8
+}
+
+/// Whether the scene's buffers fit `limits`, each bound whole.
+fn scene_fits(scene: &trace::GpuScene, limits: &wgpu::Limits) -> bool {
+    let cap = limits
+        .max_buffer_size
+        .min(limits.max_storage_buffer_binding_size);
+    [
+        size_of_val(&scene.cells[..]),
+        size_of_val(&scene.lights[..]),
+        size_of_val(&scene.strands[..]),
+    ]
+    .iter()
+    .all(|bytes| *bytes as u64 <= cap)
+}
+
 fn padded_row(width: u32) -> u32 {
     width.saturating_mul(4).div_ceil(256) * 256
+}
+
+/// The RGBA rows of a copied texture, without their padding.
+fn rows(bytes: &[u8], size: [u32; 2]) -> Vec<u8> {
+    let width = size[0] as usize * 4;
+    let mut rgba = Vec::with_capacity(width * size[1] as usize);
+    for row in bytes.chunks_exact(padded_row(size[0]) as usize) {
+        rgba.extend_from_slice(&row[..width]);
+    }
+    rgba
+}
+
+/// GPU memory on its way to the CPU.
+struct Readback {
+    buffer: wgpu::Buffer,
+    /// How the mapping went, once the GPU has done the copy.
+    mapped: Arc<Mutex<Option<Result<(), wgpu::BufferAsyncError>>>>,
+}
+
+impl Readback {
+    /// `copy` records the copy of `bytes` bytes into the buffer it gets;
+    /// `wake` runs once they can be read.
+    fn new(
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        bytes: u64,
+        copy: impl FnOnce(&mut wgpu::CommandEncoder, &wgpu::Buffer),
+        wake: impl FnOnce() + Send + 'static,
+    ) -> Self {
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("path-trace-readback"),
+            size: bytes.max(4),
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+            mapped_at_creation: false,
+        });
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("path-trace-readback"),
+        });
+        copy(&mut encoder, &buffer);
+        queue.submit(Some(encoder.finish()));
+        let mapped = Arc::new(Mutex::new(None));
+        let answer = Arc::clone(&mapped);
+        buffer.map_async(wgpu::MapMode::Read, .., move |result| {
+            *answer.lock().expect("render readback") = Some(result);
+            wake();
+        });
+        Self { buffer, mapped }
+    }
+
+    /// What `read` makes of the bytes. A browser's page may not wait for the
+    /// GPU and gets `None` until it has answered.
+    fn take<T>(
+        &self,
+        device: &wgpu::Device,
+        read: impl FnOnce(&[u8]) -> T,
+    ) -> Option<Result<T, String>> {
+        let failed = |err: &dyn std::fmt::Display| format!("Could not read the render: {err}");
+        if !cfg!(target_arch = "wasm32") {
+            if let Err(err) = device.poll(wgpu::PollType::wait_indefinitely()) {
+                return Some(Err(failed(&err)));
+            }
+        }
+        if let Err(err) = self.mapped.lock().expect("render readback").take()? {
+            return Some(Err(failed(&err)));
+        }
+        let value = match self.buffer.get_mapped_range(..) {
+            Ok(bytes) => Ok(read(&bytes)),
+            Err(err) => Err(failed(&err)),
+        };
+        self.buffer.unmap();
+        Some(value)
+    }
+
+    /// The same for a caller with no frames to wait in, so not in a browser.
+    fn wait<T>(&self, device: &wgpu::Device, read: impl FnOnce(&[u8]) -> T) -> Result<T, String> {
+        self.take(device, read)
+            .unwrap_or_else(|| Err("Render readback was dropped.".into()))
+    }
+}
+
+/// The sums of a large frame are 100 MB, also when a new frame makes them
+/// useless before they arrive.
+impl Drop for Readback {
+    fn drop(&mut self) {
+        self.buffer.destroy();
+    }
+}
+
+/// A finished frame on its way into a PNG.
+struct Saving {
+    path: PathBuf,
+    size: [u32; 2],
+    /// The skeleton to lay over it, drawn when the save began: the view may
+    /// have turned since.
+    bones: Option<Vec<u8>>,
+    frame: Readback,
+}
+
+/// The copied sums ([`Tracer::copy_pixels`]), pixel by pixel.
+fn pixels(bytes: &[u8]) -> impl Iterator<Item = GpuPixel> + '_ {
+    bytes
+        .chunks_exact(size_of::<GpuPixel>())
+        .map(bytemuck::pod_read_unaligned)
+}
+
+/// Every pixel's sums as the averages [`Tracer::finish_post`] works on.
+struct Means {
+    color: Vec<[f32; 3]>,
+    first_albedo: Vec<[f32; 3]>,
+    albedo: Vec<[f32; 3]>,
+    normal: Vec<[f32; 3]>,
+    coverage: Vec<f32>,
+}
+
+impl Means {
+    fn of(bytes: &[u8], oidn: bool, backdrop: bool) -> Self {
+        let count = bytes.len() / size_of::<GpuPixel>();
+        let mut means = Self {
+            color: Vec::with_capacity(count),
+            first_albedo: Vec::with_capacity(count),
+            albedo: Vec::with_capacity(count),
+            normal: Vec::with_capacity(count),
+            coverage: Vec::with_capacity(count),
+        };
+        for pixel in pixels(bytes) {
+            // albedo.w is the samples this pixel took: fewer than the cap
+            // where adaptive sampling stopped it.
+            let n = pixel.albedo[3].max(1.0);
+            // With a background, sum.w counts the samples that hit a cell
+            // and the rim's colour is the mean of those.
+            let hits = if backdrop { pixel.sum[3] } else { n };
+            if oidn {
+                let mean = if hits > 0.0 { hits } else { 1.0 };
+                means.color.push([
+                    pixel.sum[0] / mean,
+                    pixel.sum[1] / mean,
+                    pixel.sum[2] / mean,
+                ]);
+            } else if backdrop && pixel.shown[3] < 1.0 {
+                // `covered` in trace.wgsl: the hit mean on the rim.
+                let mean = hits.max(1.0);
+                means.color.push([
+                    pixel.sum[0] / mean,
+                    pixel.sum[1] / mean,
+                    pixel.sum[2] / mean,
+                ]);
+            } else {
+                let shown = pixel.shown;
+                means.color.push([shown[0], shown[1], shown[2]]);
+            }
+            // The guides average the samples that hit, like the colour.
+            let guide = if pixel.sum[3] > 0.0 {
+                1.0 / pixel.sum[3]
+            } else {
+                0.0
+            };
+            let mean_of = |sum: [f32; 4]| [sum[0] * guide, sum[1] * guide, sum[2] * guide];
+            means.albedo.push(mean_of(pixel.aux_albedo));
+            means.normal.push(mean_of(pixel.aux_normal));
+            let first = pixel.albedo;
+            means.first_albedo.push([first[0], first[1], first[2]]);
+            means.coverage.push(hits / n);
+        }
+        means
+    }
 }
 
 #[repr(C)]
@@ -1153,8 +1317,12 @@ pub struct Headless {
 }
 
 impl Headless {
-    /// Open the device, checking that a `size` frame fits its limits.
+    /// Open the device, checking that a `size` frame fits its limits. Not in
+    /// a browser: this waits for the GPU.
     pub fn new(size: [u32; 2]) -> Result<Self, String> {
+        if cfg!(target_arch = "wasm32") {
+            return Err("no GPU without a window; omit --gpu to use the CPU tracer".into());
+        }
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default()))
             .map_err(|err| format!("no GPU adapter: {err}"))?;
@@ -1207,8 +1375,14 @@ impl Headless {
                 break;
             }
         }
-        tracer.finish_post(device, queue, session)?;
-        let rgba = tracer.read_color(device, queue)?;
+        if let Err(err) = tracer.finish_post(device, queue, session, || {}) {
+            // The frame is not finished: another call traces it again.
+            tracer.frame_key = 0;
+            return Err(err);
+        }
+        let rgba = tracer
+            .copy_color(device, queue, || {})
+            .wait(device, |bytes| rows(bytes, size))?;
         let mean_samples = tracer.mean_samples(device, queue)?;
         let (albedo, normal) = if guides {
             tracer.read_guides(device, queue)?

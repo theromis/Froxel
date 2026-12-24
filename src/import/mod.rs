@@ -24,6 +24,7 @@ use std::collections::{HashMap, VecDeque};
 
 use glam::{DMat3, DVec3};
 
+use crate::paths::shown;
 use crate::state::Cell;
 
 /// A file a mesh names beside itself: a relative path under `dir`. An
@@ -42,7 +43,19 @@ pub(crate) fn beside(dir: &std::path::Path, name: &str) -> Result<std::path::Pat
     if name.starts_with('/') || drive || scheme || std::path::Path::new(&name).is_absolute() {
         return Err(format!("`{name}` is not a path relative to the mesh"));
     }
-    Ok(dir.join(name))
+    Ok(crate::paths::beside(dir, &name))
+}
+
+/// Read a file that a mesh names beside itself.
+fn read_part(file: &std::path::Path) -> Result<Vec<u8>, String> {
+    crate::fs::read(file).map_err(|err| {
+        let name = shown(file);
+        if cfg!(target_arch = "wasm32") {
+            format!("Could not read {name}: choose it together with the mesh")
+        } else {
+            format!("Could not read {name}: {err}")
+        }
+    })
 }
 
 mod gltf;
@@ -272,12 +285,12 @@ pub(crate) fn load(path: &std::path::Path) -> Result<Mesh, String> {
         _ => {
             return Err(format!(
                 "{} is not a .glb, .gltf, or .obj mesh",
-                path.display()
+                shown(path)
             ))
         }
     };
     if mesh.triangles.is_empty() {
-        return Err(format!("{} has no triangles", path.display()));
+        return Err(format!("{} has no triangles", shown(path)));
     }
     Ok(mesh)
 }
@@ -677,6 +690,13 @@ fn voxelize_within(
     };
     let scale = nominal;
     let span = extent * scale;
+    // Before the cells are whole numbers, which would wrap.
+    if span.max_element() > max_side as f64 + 1.0 {
+        let [x, y, z] = span.to_array().map(|side| side.ceil().max(1.0));
+        return Err(format!(
+            "the mesh would be {x}x{y}x{z} cells; an object is at most {MAX_SIDE} per axis, so lower size or scale"
+        ));
+    }
     let position = DVec3::from(options.position);
     // A flat axis sits a little above the cell boundary at its anchor.
     let flat = DVec3::select(

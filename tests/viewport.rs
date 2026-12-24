@@ -168,3 +168,356 @@ fn a_press_on_a_menu_over_the_view_does_not_edit_the_model() {
     };
     assert_eq!(added_by_a_click(&ctx, open), 0);
 }
+
+/// The viewport as the window draws it: egui's renderer on a GPU.
+struct OnDevice {
+    rs: crate::egui_wgpu::RenderState,
+    ctx: egui::Context,
+    errors: Arc<Mutex<Vec<String>>>,
+}
+
+impl OnDevice {
+    fn new() -> Self {
+        use crate::trace_gpu::block_on;
+        use crate::wgpu;
+        let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+        let adapter = block_on(instance.request_adapter(&Default::default())).unwrap();
+        let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
+        let errors: Arc<Mutex<Vec<String>>> = Arc::default();
+        let log = Arc::clone(&errors);
+        device.on_uncaptured_error(Arc::new(move |error| {
+            log.lock().unwrap().push(error.to_string());
+        }));
+        let target_format = wgpu::TextureFormat::Bgra8Unorm;
+        let renderer = crate::egui_wgpu::Renderer::new(&device, target_format, Default::default());
+        let rs = crate::egui_wgpu::RenderState {
+            adapter,
+            available_adapters: Vec::new(),
+            instance,
+            device,
+            queue,
+            target_format,
+            renderer: Arc::new(egui::mutex::RwLock::new(renderer)),
+        };
+        Self {
+            rs,
+            ctx: egui::Context::default(),
+            errors,
+        }
+    }
+
+    /// Draw one frame of a window of `size`, and fail on what the GPU refuses.
+    fn frame(&self, session: &mut Session, cache: &mut ViewCache, size: [u32; 2]) {
+        use crate::wgpu;
+        let (device, queue) = (&self.rs.device, &self.rs.queue);
+        let input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(size[0] as f32, size[1] as f32),
+            )),
+            ..Default::default()
+        };
+        let mut output = self.ctx.run_ui(input, |ui| {
+            let ctx = &ui.ctx().clone();
+            show(ctx, ui, Some(&self.rs), session, cache, true, &[]);
+        });
+        let screen = crate::egui_wgpu::ScreenDescriptor {
+            size_in_pixels: size,
+            pixels_per_point: output.pixels_per_point,
+        };
+        let jobs = self.ctx.tessellate(output.shapes, output.pixels_per_point);
+        let window = device.create_texture(&wgpu::TextureDescriptor {
+            label: Some("window"),
+            size: wgpu::Extent3d {
+                width: size[0],
+                height: size[1],
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: wgpu::TextureDimension::D2,
+            format: self.rs.target_format,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+            view_formats: &[],
+        });
+        let view = window.create_view(&Default::default());
+        let mut encoder = device.create_command_encoder(&Default::default());
+        let mut renderer = self.rs.renderer.write();
+        for (id, deltas) in &output.textures_delta.set {
+            for delta in deltas {
+                renderer.update_texture(device, queue, *id, delta);
+            }
+        }
+        let mut commands = renderer.update_buffers(device, queue, &mut encoder, &jobs, &screen);
+        let pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+            color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                view: &view,
+                depth_slice: None,
+                resolve_target: None,
+                ops: Default::default(),
+            })],
+            ..Default::default()
+        });
+        renderer.render(&mut pass.forget_lifetime(), &jobs, &screen);
+        commands.push(encoder.finish());
+        queue.submit(commands);
+        for id in &output.textures_delta.free {
+            renderer.free_texture(id);
+        }
+        output.textures_delta.clear();
+        device.poll(wgpu::PollType::Poll).unwrap();
+        let errors = self.errors.lock().unwrap();
+        assert!(errors.is_empty(), "{size:?}: {errors:?}");
+    }
+}
+
+/// What a new size, scene, or setting replaces is destroyed at once: nothing
+/// drawn later may still use it.
+#[test]
+#[ignore = "requires a GPU adapter"]
+fn the_view_replaces_what_it_draws_with_on_device() {
+    let window = OnDevice::new();
+    let mut session = Session::new();
+    let mut cache = ViewCache::new();
+    let sizes = [[800, 600], [640, 480], [801, 599], [320, 700]];
+    for size in sizes {
+        window.frame(&mut session, &mut cache, size);
+    }
+    for x in 20..24 {
+        session.objects[0].cells.insert((x, 0, 0), 1);
+        session.mesh_epoch = session.mesh_epoch.wrapping_add(1);
+        window.frame(&mut session, &mut cache, sizes[0]);
+    }
+
+    session.render_mode = RenderMode::Render;
+    // Trace every change at once, not after the view has held still.
+    session.render_one_frame = false;
+    session.max_samples = 6;
+    // Until the frame is finished, whatever it takes to build the tracer.
+    let finish = |session: &mut Session, cache: &mut ViewCache, size: [u32; 2]| {
+        for _ in 0..5000 {
+            window.frame(session, cache, size);
+            let done = cache.trace.ready().map(|tracer| tracer.samples);
+            if cache.trace_shown && done == Some(session.render_sample_cap()) {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
+        panic!("no finished frame at {size:?}: {}", session.status);
+    };
+    finish(&mut session, &mut cache, sizes[0]);
+    assert!(session.trace_on_gpu, "the GPU traces it");
+    // A window being resized: every frame drops the one before it.
+    for size in sizes.into_iter().cycle().take(12) {
+        window.frame(&mut session, &mut cache, size);
+    }
+    for adaptive in [true, false, true] {
+        session.adaptive_sampling = adaptive;
+        for bloom in [false, true] {
+            session.bloom = bloom;
+            finish(&mut session, &mut cache, sizes[1]);
+        }
+    }
+    for x in 24..28 {
+        session.objects[0].cells.insert((x, 0, 0), 1);
+        session.mesh_epoch = session.mesh_epoch.wrapping_add(1);
+        window.frame(&mut session, &mut cache, sizes[1]);
+    }
+
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("view.png");
+    session.render_save_path = Some(path.clone());
+    finish(&mut session, &mut cache, sizes[1]);
+    let file = std::fs::File::open(&path).expect(&session.status);
+    let png = png::Decoder::new(std::io::BufReader::new(file));
+    assert_eq!(png.read_info().unwrap().info().size(), (640, 480));
+
+    // The edit view again at another size, and back to a frame of that size.
+    session.render_mode = RenderMode::Edit;
+    window.frame(&mut session, &mut cache, sizes[2]);
+    session.render_mode = RenderMode::Render;
+    finish(&mut session, &mut cache, sizes[2]);
+}
+
+#[test]
+fn a_render_preview_is_as_large_as_the_gpu_allows() {
+    let roomy = crate::wgpu::Limits {
+        max_buffer_size: 1 << 30,
+        max_storage_buffer_binding_size: 1 << 30,
+        ..Default::default()
+    };
+    assert_eq!(preview_pixels([2560, 1280], Some(&roomy)), [1280, 640]);
+    // 128 MiB in one binding, WebGPU's least, are 2 million pixels.
+    let least = crate::wgpu::Limits::default();
+    assert_eq!(preview_pixels([2560, 1280], Some(&least)), [1280, 640]);
+    let square = preview_pixels([2000, 2000], Some(&least));
+    assert!(square[0] >= 1024 && square[0] == square[1], "{square:?}");
+    let small = crate::wgpu::Limits {
+        max_storage_buffer_binding_size: 16 << 20,
+        ..least
+    };
+    let size = preview_pixels([2560, 1280], Some(&small));
+    assert!((512..1280).contains(&size[0]), "{size:?}");
+    assert!(crate::trace_gpu::frame_fits(size, &small).is_ok());
+    // The CPU tracer's.
+    assert_eq!(preview_pixels([2560, 1280], None), [192, 96]);
+}
+
+/// `tests/web_page.py` uses the editor in a browser, where it cannot ask for
+/// a button by its name: it presses these places of a 1280x800 window.
+#[test]
+fn the_browser_test_presses_what_it_means_to() {
+    let source = include_str!("web_page.py");
+    let numbers = |name: &str| -> Vec<f32> {
+        let start = format!("    {name} = (");
+        let line = source.lines().find_map(|line| line.strip_prefix(&start));
+        let line = line.unwrap().trim_end_matches(')').split(", ");
+        line.map(|number| number.parse().unwrap()).collect()
+    };
+    let mut session = Session::new();
+    let mut cache = ViewCache::new();
+    let mut view = egui::Rect::NOTHING;
+    let ctx = egui::Context::default();
+    crate::apply_theme(&ctx);
+    let mut frame = |session: &mut Session, events: Vec<egui::Event>| {
+        session.clear_ui();
+        let input = egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                egui::Pos2::ZERO,
+                egui::vec2(1280.0, 800.0),
+            )),
+            events,
+            ..Default::default()
+        };
+        let mut output = ctx.run_ui(input, |ui| {
+            crate::menu_bar::strip(ui, session);
+            egui::Panel::bottom("status").show(ui, |ui| ui.button("Library"));
+            crate::panels::desktop(ui, session, |ui, session| {
+                let ctx = &ui.ctx().clone();
+                view = show(ctx, ui, None, session, &mut cache, true, &[]);
+            });
+        });
+        output.textures_delta.clear();
+        view
+    };
+    for _ in 0..4 {
+        frame(&mut session, vec![]);
+    }
+    let view = frame(&mut session, vec![]);
+    let render = session.ui_regions.iter().find(|r| r.id == "render.render");
+    let render = render.unwrap();
+    let button = egui::Rect::from_min_size(
+        egui::pos2(render.x, render.y),
+        egui::vec2(render.w, render.h),
+    );
+    let at = numbers("RENDER");
+    let place = egui::pos2(at[0], at[1]);
+    assert!(button.shrink(4.0).contains(place), "RENDER: {button:?}");
+    let at = numbers("VIEW");
+    let place = egui::Rect::from_min_size(egui::pos2(at[0], at[1]), egui::vec2(at[2], at[3]));
+    assert!(view.shrink(40.0).contains_rect(place), "VIEW: {view:?}");
+    let at = numbers("MODEL");
+    let at = egui::pos2(at[0], at[1]);
+    assert_eq!(at, place.center());
+    // How many voxels a press there adds.
+    let count = |session: &Session| -> usize {
+        let cells = session.objects.iter().map(|object| object.cells.len());
+        cells.sum()
+    };
+    let mut press = |session: &mut Session| {
+        let before = count(session);
+        let button = |pressed| egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        for events in [
+            vec![egui::Event::PointerMoved(at)],
+            vec![button(true)],
+            vec![button(false)],
+            vec![],
+        ] {
+            frame(session, events);
+        }
+        count(session) - before
+    };
+    assert_eq!(press(&mut session), 1, "the new document");
+    let frog = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/frog.vox");
+    session.open_vox(std::path::Path::new(frog)).unwrap();
+    assert_eq!(press(&mut session), 0, "only another part is active");
+    assert_ne!(session.selected, 0);
+    assert_eq!(press(&mut session), 1, "{}", session.status);
+}
+
+/// Every language's switches over the view stay on it, and a press on one
+/// draws nothing beneath.
+#[test]
+fn the_switches_over_the_view_fit_their_words() {
+    crate::panels::in_every_language(|found| {
+        let mut session = Session::new();
+        let mut cache = ViewCache::new();
+        let ctx = egui::Context::default();
+        crate::apply_theme(&ctx);
+        let mut frame = |session: &mut Session, events: Vec<egui::Event>| {
+            session.clear_ui();
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(560.0, 440.0),
+                )),
+                events,
+                ..Default::default()
+            };
+            let mut view = egui::Rect::NOTHING;
+            let mut output = ctx.run_ui(input, |ui| {
+                let ctx = &ui.ctx().clone();
+                view = show(ctx, ui, None, session, &mut cache, true, &[]);
+            });
+            output.textures_delta.clear();
+            view
+        };
+        for _ in 0..3 {
+            frame(&mut session, vec![]);
+        }
+        let view = frame(&mut session, vec![]);
+        let place = |id: &str| {
+            let region = session.ui_regions.iter().find(|r| r.id == id).unwrap();
+            egui::Rect::from_min_size(
+                egui::pos2(region.x, region.y),
+                egui::vec2(region.w, region.h),
+            )
+        };
+        let object = place("editor.object");
+        let edit = place("render.edit");
+        let render = place("render.render");
+        if !view.shrink(8.0).contains_rect(render) {
+            found.push(format!("Render at {render:?} leaves the view {view:?}"));
+        }
+        if object.right() + 8.0 > edit.left() {
+            found.push(format!("Object at {object:?} meets Edit at {edit:?}"));
+        }
+        // Look at the far end of the model's switch with the model behind it.
+        session.distance = 6.0;
+        let at = egui::pos2(object.right() - 3.0, object.center().y);
+        let before = session.active().cells.len();
+        for pressed in [None, Some(true), Some(false)] {
+            let event = pressed.map_or(egui::Event::PointerMoved(at), |pressed| {
+                egui::Event::PointerButton {
+                    pos: at,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: egui::Modifiers::NONE,
+                }
+            });
+            frame(&mut session, vec![event]);
+        }
+        if session.active().cells.len() != before {
+            found.push(format!("a press on Object at {at:?} drew"));
+        }
+        // The press went to the switch.
+        if session.editor_mode != EditorMode::Object {
+            found.push(format!("a press at {at:?} did not switch"));
+        }
+    });
+}

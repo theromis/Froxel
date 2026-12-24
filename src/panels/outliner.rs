@@ -145,7 +145,7 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
 }
 
 fn object_list(ui: &mut Ui, session: &mut Session) {
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         action_button(ui, session, "object.new", tr!("New"), UiAction::NewObject);
         action_button(
             ui,
@@ -154,14 +154,16 @@ fn object_list(ui: &mut Ui, session: &mut Session) {
             tr!("Duplicate"),
             UiAction::Duplicate,
         );
-        ui.add_enabled_ui(session.objects.len() > 1, |ui| {
-            action_button(
-                ui,
-                session,
-                "object.delete",
-                tr!("Delete"),
-                UiAction::DeleteObject,
-            );
+        row(ui, |ui| {
+            ui.add_enabled_ui(session.objects.len() > 1, |ui| {
+                action_button(
+                    ui,
+                    session,
+                    "object.delete",
+                    tr!("Delete"),
+                    UiAction::DeleteObject,
+                );
+            });
         });
     });
     let mut select = None;
@@ -325,14 +327,17 @@ pub(super) fn object(ui: &mut Ui, session: &mut Session) {
 
         ui.label("");
         let bones = session.mirror_bones;
-        action_checkbox(
-            ui,
-            session,
-            "object.mirror-bones",
-            tr!("Mirror bones too"),
-            bones,
-            UiAction::MirrorBones,
-        );
+        // Wrapped, so that a long translation takes a second line.
+        ui.horizontal_wrapped(|ui| {
+            action_checkbox(
+                ui,
+                session,
+                "object.mirror-bones",
+                tr!("Mirror bones too"),
+                bones,
+                UiAction::MirrorBones,
+            );
+        });
         ui.end_row();
 
         prop_label(ui, tr!("Bone"));

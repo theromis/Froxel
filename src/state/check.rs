@@ -5,8 +5,8 @@
 //! checked objects makes the findings stale until the next check.
 use super::{Cell, Cells, EditorMode, Session, Volume};
 use crate::i18n::{Arg, Name};
+use crate::job::Job;
 use std::collections::HashMap;
-use std::thread::JoinHandle;
 
 /// How the check decides what is one part.
 pub const CONTACT: &str =
@@ -17,8 +17,13 @@ pub const CONTACT: &str =
 pub const DETAIL_CELLS: usize = 8;
 
 /// The largest padded box, in cells, scanned for cavities: two bits a cell,
-/// 32 MiB. A sparser object is reported as too large instead.
-pub const MAX_CAVITY_BOX: u64 = 1 << 27;
+/// 32 MiB. A sparser object is reported as too large instead. A browser's
+/// page stands still for the scan, so there it is a quarter of that.
+pub const MAX_CAVITY_BOX: u64 = if cfg!(target_arch = "wasm32") {
+    1 << 25
+} else {
+    1 << 27
+};
 
 /// The axis names, for `symmetry`.
 pub const AXES: [&str; 3] = ["X", "Y", "Z"];
@@ -533,7 +538,7 @@ struct Seen {
 /// The check in flight and the last findings.
 #[derive(Default)]
 pub struct ModelCheck {
-    job: Option<JoinHandle<Vec<Finding>>>,
+    job: Option<Job<Vec<Finding>>>,
     seen: Vec<Seen>,
     /// `None` until a check finishes.
     pub findings: Option<Vec<Finding>>,
@@ -580,9 +585,7 @@ impl Session {
             .map(|(i, s)| (i, s.name.clone(), s.hidden, s.cells.clone()))
             .collect();
         let options = self.model_check.options;
-        let job = std::thread::Builder::new()
-            .name("model-check".into())
-            .spawn(move || check(input, options))
+        let job = crate::job::spawn("model-check", None, move || check(input, options))
             .map_err(|e| e.to_string())?;
         self.model_check = ModelCheck {
             job: Some(job),

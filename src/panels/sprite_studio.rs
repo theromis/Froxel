@@ -7,10 +7,10 @@
 
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
-use std::thread::JoinHandle;
 
 use egui::{vec2, Color32, DragValue, RichText, TextureHandle, Ui};
 
+use crate::paths::shown;
 use crate::sprites::{MetadataFormat, Row, Sheet, Spec, CANCELLED, DIRECTION_CHOICES};
 use crate::state::Session;
 
@@ -132,7 +132,7 @@ struct Job {
     cancel: Arc<AtomicBool>,
     done: Arc<AtomicUsize>,
     total: usize,
-    worker: JoinHandle<Result<Sheet, String>>,
+    worker: crate::job::Job<Result<Sheet, String>>,
 }
 
 struct Built {
@@ -219,16 +219,13 @@ impl SpriteStudio {
         let cancel = Arc::new(AtomicBool::new(false));
         let done = Arc::new(AtomicUsize::new(0));
         let (flag, count) = (cancel.clone(), done.clone());
-        let worker = std::thread::Builder::new()
-            .name("sprite-sheet".into())
-            .stack_size(16 << 20)
-            .spawn(move || {
-                let mut doc = Session::new();
-                doc.import_bytes(&bytes)?;
-                doc.pose = pose;
-                (doc.sun_elevation, doc.sun_azimuth, doc.sun_intensity) = sun;
-                crate::sprites::build(&mut doc, &spec, &mut (&*flag, &*count))
-            });
+        let worker = crate::job::spawn("sprite-sheet", Some(16 << 20), move || {
+            let mut doc = Session::new();
+            doc.import_bytes(&bytes)?;
+            doc.pose = pose;
+            (doc.sun_elevation, doc.sun_azimuth, doc.sun_intensity) = sun;
+            crate::sprites::build(&mut doc, &spec, &mut (&*flag, &*count))
+        });
         match worker {
             Ok(worker) => {
                 self.job = Some(Job {
@@ -267,10 +264,7 @@ impl SpriteStudio {
             let job = self.job.take().unwrap();
             match job.worker.join() {
                 Ok(Ok(sheet)) => {
-                    let image = egui::ColorImage::from_rgba_unmultiplied(
-                        [sheet.width as usize, sheet.height as usize],
-                        &sheet.rgba,
-                    );
+                    let image = preview(&sheet, ctx.input(|i| i.max_texture_side));
                     let texture =
                         ctx.load_texture("sprite-sheet", image, egui::TextureOptions::NEAREST);
                     self.built = Some(Built { sheet, texture });
@@ -326,7 +320,18 @@ impl SpriteStudio {
                 {
                     self.export_dialog(session);
                 }
-                if ui
+                if cfg!(target_arch = "wasm32") {
+                    // No save dialog to choose the format in, and no ffmpeg.
+                    ui.add_enabled_ui(ready, |ui| {
+                        ui.menu_button(tr!("Export animation…"), |ui| {
+                            for format in ["GIF", "WebP", "PNG"] {
+                                if ui.button(format).clicked() {
+                                    self.animation_dialog(session, &format.to_lowercase());
+                                }
+                            }
+                        });
+                    });
+                } else if ui
                     .add_enabled(ready, egui::Button::new(tr!("Export animation…")))
                     .on_hover_text(format!(
                         "{} (MCP export_sprite_animation)",
@@ -336,7 +341,7 @@ impl SpriteStudio {
                     .on_disabled_hover_text(tr!("Wait for the sheet to finish"))
                     .clicked()
                 {
-                    self.animation_dialog(session);
+                    self.animation_dialog(session, "gif");
                 }
                 if let Some(job) = &self.job {
                     let done = job.done.load(Ordering::Relaxed);
@@ -679,8 +684,9 @@ impl SpriteStudio {
             .map(|name| name.to_string())
     }
 
-    fn animation_dialog(&mut self, session: &mut Session) {
-        let name = format!("{}-sprite.gif", session.active().name);
+    /// Ask for the animation's file; `extension` is the format to begin with.
+    fn animation_dialog(&mut self, session: &mut Session, extension: &str) {
+        let name = format!("{}-sprite.{extension}", session.active().name);
         let Some(path) = crate::state::dialog::pick_save(
             Some(tr!("Export sprite animation")),
             "GIF, WebP, PNG, MP4",
@@ -714,7 +720,7 @@ impl SpriteStudio {
             "Exported {0} frames of {1} to {2}.",
             animation.frames.len(),
             source,
-            path.display()
+            shown(path)
         ))
     }
 
@@ -729,12 +735,31 @@ impl SpriteStudio {
             Some(metadata) => tr_fmt!(
                 "Exported {0} frames to {1} and {2}.",
                 frames,
-                path.display(),
-                metadata.display()
+                shown(path),
+                shown(&metadata)
             ),
-            None => tr_fmt!("Exported {0} frames to {1}.", frames, path.display()),
+            None => tr_fmt!("Exported {0} frames to {1}.", frames, shown(path)),
         })
     }
+}
+
+/// The sheet as the texture the panel draws. A sheet with a side over
+/// `largest`, the GPU's limit, is thinned to every second pixel, or third,
+/// and so on.
+fn preview(sheet: &Sheet, largest: usize) -> egui::ColorImage {
+    let (width, height) = (sheet.width as usize, sheet.height as usize);
+    let step = width.max(height).div_ceil(largest.max(1)).max(1);
+    let size = [width.div_ceil(step), height.div_ceil(step)];
+    if step == 1 {
+        return egui::ColorImage::from_rgba_unmultiplied(size, &sheet.rgba);
+    }
+    let mut thinned = Vec::with_capacity(size[0] * size[1] * 4);
+    for row in sheet.rgba.chunks_exact(width * 4).step_by(step) {
+        for pixel in row.chunks_exact(4).step_by(step) {
+            thinned.extend_from_slice(pixel);
+        }
+    }
+    egui::ColorImage::from_rgba_unmultiplied(size, &thinned)
 }
 
 #[cfg(test)]

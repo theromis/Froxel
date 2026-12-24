@@ -3,7 +3,7 @@
 use egui::Ui;
 
 use super::section;
-use super::{choice_label, prop_drag, prop_label};
+use super::{choice_label, file_field, grid_check, prop_drag, prop_label};
 use crate::state::{EditorMode, Session};
 
 /// MCP `import_mesh`: a .glb, .gltf, or .obj voxelized with these options.
@@ -19,12 +19,8 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
             .show(ui, |ui| {
                 prop_label(ui, "import_mesh", "path");
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut panel.path)
-                            .hint_text(tr!("mesh.glb"))
-                            .desired_width(110.0),
-                    );
-                    browse = ui.button("…").on_hover_text(tr!("Choose a mesh and import it.")).clicked();
+                    let pick = tr!("Choose a mesh and import it.");
+                    browse = file_field(ui, &mut panel.path, tr!("mesh.glb"), 110.0, "", pick);
                 });
                 ui.end_row();
                 choice_label(ui, "import_mesh", "fit");
@@ -50,7 +46,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 }
                 ui.end_row();
                 prop_label(ui, "import_mesh", "upAxis");
-                ui.checkbox(&mut panel.z_up, tr!("File is Z-up"));
+                grid_check(ui, &mut panel.z_up, tr!("File is Z-up"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "rotation");
                 ui.horizontal_wrapped(|ui| {
@@ -107,7 +103,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                 });
                 ui.end_row();
                 prop_label(ui, "import_mesh", "newObject");
-                ui.checkbox(&mut panel.new_object, tr!("New object"));
+                grid_check(ui, &mut panel.new_object, tr!("New object"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "orient");
                 ui.horizontal_wrapped(|ui| {
@@ -122,7 +118,7 @@ pub(super) fn import(ui: &mut Ui, session: &mut Session) {
                     ui.end_row();
                 }
                 prop_label(ui, "import_mesh", "clean");
-                ui.checkbox(&mut panel.clean, tr!("Reduce palette"));
+                grid_check(ui, &mut panel.clean, tr!("Reduce palette"));
                 ui.end_row();
                 prop_label(ui, "import_mesh", "coverage");
                 ui.horizontal_wrapped(|ui| {

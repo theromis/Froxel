@@ -6,6 +6,7 @@
 
 	 (skipped {0})	 (παραλείφθηκαν: {0})
 	 Coverage kept {0} of {1} touched cells, {2} for thin parts.	 Η κάλυψη κράτησε {0} από {1} αγγιγμένα κελιά, {2} για λεπτά τμήματα.
+	 It is kept in this browser. Download makes it a file.	 Φυλάσσεται σε αυτό το πρόγραμμα περιήγησης. Η Λήψη το κάνει αρχείο.
 	 Neck cut: {0} cells.	 Τομή λαιμού, κελιά: {0}.
 	 Split {0} cells into {1}.	 Διαχωρίστηκαν κελιά: {0}, σε {1}.
 	 The mesh has {0} open edges.	 Ανοιχτές ακμές του πλέγματος: {0}.
@@ -313,6 +314,7 @@
 	Chip size	Μέγεθος θραύσματος
 	Choose a .glb, .gltf, or .obj to import.	Επιλέξτε .glb, .gltf ή .obj για εισαγωγή.
 	Choose a file name without a path.	Επιλέξτε όνομα αρχείου χωρίς διαδρομή.
+	Choose a file of this kind: {0}.	Επιλέξτε αρχείο αυτού του τύπου: {0}.
 	Choose a folder of VOX files or a generated library containing library.json	Επιλέξτε φάκελο με αρχεία VOX ή μια παραγμένη βιβλιοθήκη που περιέχει library.json
 	Choose a mesh and import it.	Επιλέξτε ένα πλέγμα και εισαγάγετέ το.
 	Choose a model name without a path.	Επιλέξτε όνομα μοντέλου χωρίς διαδρομή.
@@ -398,10 +400,14 @@
 	Corners	Γωνίες
 	Corners (26)	Γωνίες (26)
 	Could not create {0}: {1}	Δεν ήταν δυνατή η δημιουργία του {0}: {1}
+	Could not delete {0}: {1}	Δεν ήταν δυνατή η διαγραφή του {0}: {1}
+	Could not read the file: {0}	Δεν ήταν δυνατή η ανάγνωση του αρχείου: {0}
+	Could not read this browser's storage: {0}	Δεν ήταν δυνατή η ανάγνωση του χώρου αποθήκευσης αυτού του προγράμματος περιήγησης: {0}
 	Could not read {0}: {1}	Δεν ήταν δυνατή η ανάγνωση του {0}: {1}
 	Could not remember folder: {0}	Δεν ήταν δυνατή η απομνημόνευση του φακέλου: {0}
 	Could not save favorites: {0}	Δεν ήταν δυνατή η αποθήκευση των αγαπημένων: {0}
 	Could not start the modifiers: {0}	Δεν ήταν δυνατή η εκκίνηση των τροποποιητών: {0}
+	Could not store files in this browser: {0}	Δεν ήταν δυνατή η αποθήκευση αρχείων σε αυτό το πρόγραμμα περιήγησης: {0}
 	Could not write {0}: {1}	Δεν ήταν δυνατή η εγγραφή του {0}: {1}
 	Count	Πλήθος
 	Count parts	Καταμέτρηση τμημάτων
@@ -481,6 +487,7 @@
 	Delete copy	Διαγραφή αντιγράφου
 	Delete key	Διαγραφή κλειδιού
 	Delete the selected point, or the strand (Delete)	Διαγράφει το επιλεγμένο σημείο ή το νήμα (Delete)
+	Deleted {0}.	Διαγράφηκε: {0}.
 	Denoise	Αποθορυβοποίηση
 	Denoise\n{0}	Αποθορυβοποίηση\n{0}
 	Density	Πυκνότητα
@@ -505,6 +512,8 @@
 	Don't Save	Χωρίς αποθήκευση
 	Don't save	Χωρίς αποθήκευση
 	Down	Κάτω
+	Download	Λήψη
+	Downloaded {0}.	Έγινε λήψη: {0}.
 	Downscale	Υποκλιμάκωση
 	Drag a box.	Σύρετε ένα κουτί.
 	Drag a rectangle.	Σύρετε ένα ορθογώνιο.
@@ -811,6 +820,7 @@
 	Invert takes every cell the boxes and slots do not select. Copy leaves the cells in the active object too.	Η Αντιστροφή παίρνει κάθε κελί που δεν επιλέγουν τα κουτιά και οι θέσεις. Το Αντίγραφο αφήνει τα κελιά και στο ενεργό αντικείμενο.
 	IoR	IoR
 	IoU {0}   missing {1}%   excess {2}%	IoU {0}   λείπουν {1}%   πλεόνασμα {2}%
+	IoU {0}, missing {1}%, excess {2}%.	IoU {0}, λείπει {1}%, περίσσεια {2}%.
 	IoU {0}, missing {1}%, excess {2}%. Overlay: {3}	IoU {0}, λείπει {1}%, περίσσεια {2}%. Επικάλυψη: {3}
 	Island	Νησί
 	Isolate	Απομόνωση
@@ -1772,6 +1782,7 @@
 	The axis the recesses repeat round.	Ο άξονας γύρω από τον οποίο επαναλαμβάνονται οι εσοχές.
 	The box x y z in cells; 0 follows the views' proportions, so 0 20 0 is a creature 20 cells long.	Το κουτί x y z σε κελιά· το 0 ακολουθεί τις αναλογίες των όψεων, οπότε το 0 20 0 είναι πλάσμα μήκους 20 κελιών.
 	The box x y z in cells; each view is stretched to it. Empty takes the views at Cells / px.	Το κουτί x y z σε κελιά· κάθε όψη τεντώνεται σε αυτό. Κενό παίρνει τις όψεις στα Κελιά / px.
+	The browser has stored the files now.	Το πρόγραμμα περιήγησης αποθήκευσε τώρα τα αρχεία.
 	The brush's shape	Το σχήμα του πινέλου
 	The centre of the part to scale, in local cells. With a selection, its centre is used.	Το κέντρο του τμήματος προς κλιμάκωση, σε τοπικά κελιά. Με επιλογή, χρησιμοποιείται το κέντρο της.
 	The closed plan outline in local cells, one point per line: x y. Every solid cell outside the surface goes, such as a hull's sides narrowing toward its keel.	Το κλειστό περίγραμμα κάτοψης σε τοπικά κελιά, ένα σημείο ανά γραμμή: x y. Κάθε συμπαγές κελί έξω από την επιφάνεια φεύγει, όπως οι πλευρές ενός κύτους που στενεύουν προς την καρίνα.

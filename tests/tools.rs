@@ -4,6 +4,27 @@ use crate::state::{Axis, GeneratorKind};
 
 use super::*;
 
+/// The same seed paints a tube the same on every machine, also on one with
+/// 32-bit numbers, such as a browser.
+#[test]
+fn the_random_pattern_has_fixed_colours() {
+    for (count, wanted) in [
+        (3, [0, 1, 2, 1, 1, 2, 2, 2, 0, 0, 1, 2]),
+        (5, [0, 1, 1, 2, 0, 2, 2, 1, 4, 0, 0, 4]),
+        (7, [0, 2, 4, 2, 4, 0, 2, 1, 6, 4, 0, 6]),
+    ] {
+        let picked: [usize; 12] = std::array::from_fn(|x| {
+            let cell = TubeCell {
+                cell: (x as i32, -(x as i32), 2),
+                along: 0.0,
+                around: 0.0,
+            };
+            TubePattern::Random { seed: 7 }.pick(&cell, count)
+        });
+        assert_eq!(picked, wanted, "{count} colours");
+    }
+}
+
 #[test]
 fn line_includes_both_ends() {
     let cells = bresenham((0, 0, 0), (3, 0, 0));

@@ -4,18 +4,23 @@
 
 use egui::{Key, KeyboardShortcut, Modifiers};
 
-use crate::state::Session;
+use crate::state::{FileRequest, NextDocument, Session};
 
 const CMD: Modifiers = Modifiers::COMMAND;
 const CMD_SHIFT: Modifiers = Modifiers::COMMAND.plus(Modifiers::SHIFT);
+const ALT_SHIFT: Modifiers = Modifiers::ALT.plus(Modifiers::SHIFT);
+const WEB: bool = cfg!(target_arch = "wasm32");
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
     New,
     Open,
+    /// The files kept in the browser.
+    Files,
     Library,
     Save,
     SaveAs,
+    Download,
     ImportMesh,
     ExportMesh,
     ExportModels,
@@ -67,11 +72,13 @@ pub const MENUS: &[Menu] = &[
             Entry::Item(Action::New),
             Entry::Item(Action::Open),
             Entry::OpenRecent,
+            Entry::Item(Action::Files),
             Entry::Item(Action::Library),
             Entry::GrantFolder,
             Entry::Separator,
             Entry::Item(Action::Save),
             Entry::Item(Action::SaveAs),
+            Entry::Item(Action::Download),
             Entry::Separator,
             Entry::Item(Action::ImportMesh),
             Entry::Item(Action::ExportMesh),
@@ -105,12 +112,14 @@ pub const MENUS: &[Menu] = &[
     },
 ];
 
-const ALL: [Action; 22] = [
+const ALL: [Action; 24] = [
     Action::New,
     Action::Open,
+    Action::Files,
     Action::Library,
     Action::Save,
     Action::SaveAs,
+    Action::Download,
     Action::ImportMesh,
     Action::ExportMesh,
     Action::ExportModels,
@@ -143,9 +152,11 @@ impl Action {
         match self {
             Action::New => "new",
             Action::Open => "open",
+            Action::Files => "files",
             Action::Library => "library",
             Action::Save => "save",
             Action::SaveAs => "save-as",
+            Action::Download => "download",
             Action::ImportMesh => "import-mesh",
             Action::ExportMesh => "export",
             Action::ExportModels => "export-models",
@@ -176,9 +187,11 @@ impl Action {
         match self {
             Action::New => tr_mark!("New"),
             Action::Open => tr_mark!("Open…"),
+            Action::Files => tr_mark!("Your files"),
             Action::Library => tr_mark!("Model Library…"),
             Action::Save => tr_mark!("Save"),
             Action::SaveAs => tr_mark!("Save As…"),
+            Action::Download => tr_mark!("Download"),
             Action::ImportMesh => tr_mark!("Import Mesh…"),
             Action::ExportMesh => tr_mark!("Export Mesh…"),
             Action::ExportModels => tr_mark!("Export Models…"),
@@ -199,12 +212,23 @@ impl Action {
         }
     }
 
+    /// The menus of this build have it. A browser closes its page itself,
+    /// and keeps files that only the page can list and hand out.
+    pub fn offered(self) -> bool {
+        match self {
+            Action::Close | Action::Quit => !WEB,
+            Action::Files | Action::Download => WEB,
+            _ => true,
+        }
+    }
+
     /// A key with no modifier, which the window takes only while no text
     /// field has the keyboard (`Session::take_keys`). The macOS menu shows
     /// it in the label instead of as a key equivalent, since AppKit would
     /// take it from a field being typed in.
     pub fn window_key(self) -> bool {
-        self.shortcut().modifiers.is_none()
+        self.shortcut()
+            .is_some_and(|shortcut| shortcut.modifiers.is_none())
     }
 
     /// The label in the interface language.
@@ -212,10 +236,15 @@ impl Action {
         crate::i18n::tr(self.label())
     }
 
-    pub fn shortcut(self) -> KeyboardShortcut {
+    pub fn shortcut(self) -> Option<KeyboardShortcut> {
         let (modifiers, key) = match self {
+            // The browser's own: a new window and a private one.
+            Action::New if WEB => (Modifiers::ALT, Key::N),
+            Action::NewObject if WEB => (ALT_SHIFT, Key::N),
+            Action::SpriteStudio if WEB => (Modifiers::ALT, Key::P),
             Action::New => (CMD, Key::N),
             Action::Open => (CMD, Key::O),
+            Action::Files | Action::Download => return None,
             Action::Library => (CMD_SHIFT, Key::L),
             Action::Save => (CMD, Key::S),
             Action::SaveAs => (CMD_SHIFT, Key::S),
@@ -238,20 +267,22 @@ impl Action {
             Action::FrameSelected => (Modifiers::NONE, Key::Period),
             Action::FrameAll => (Modifiers::NONE, Key::Home),
         };
-        KeyboardShortcut::new(modifiers, key)
+        Some(KeyboardShortcut::new(modifiers, key))
     }
 
     pub fn run(self, session: &mut Session, ctx: &egui::Context) {
         match self {
             Action::New => {
-                if session.confirm_close() {
-                    session.new_document();
+                if let Err(e) = session.request_document(NextDocument::New) {
+                    session.status = e;
                 }
             }
             Action::Open => session.open_dialog(),
+            Action::Files => session.file_request = Some(FileRequest::Files),
             Action::Library => session.library_open = !session.library_open,
             Action::Save => session.save(),
             Action::SaveAs => session.save_as(),
+            Action::Download => session.download(),
             Action::ImportMesh => session.import_mesh_dialog(),
             Action::ExportMesh => session.export_mesh_dialog(),
             Action::ExportModels => session.export_models_dialog(),
@@ -316,13 +347,22 @@ pub fn language_items() -> Vec<(&'static str, String, bool)> {
     items
 }
 
+/// Every offered action that has a key, with it.
+fn shortcuts() -> impl Iterator<Item = (Action, KeyboardShortcut)> {
+    ALL.into_iter()
+        .filter(|action| action.offered())
+        .filter_map(|action| Some((action, action.shortcut()?)))
+}
+
 /// Consumes the first menu shortcut pressed this frame. Shortcuts with
 /// more modifiers go first, because egui matches Cmd+Z on Cmd+Shift+Z.
 /// `picked` says that voxels are: without them Cut and Copy are for the text
 /// marked in a label.
 pub fn consume_shortcut(input: &mut egui::InputState, picked: bool) -> Option<Action> {
-    // egui gives the window these three as events, not as keys.
+    // A native window gives these three as events of their own, not as keys.
+    // A browser gives the key, and the event later.
     let clipboard = |event: &egui::Event| match event {
+        _ if WEB => None,
         egui::Event::Cut if picked => Some(Action::Cut),
         egui::Event::Copy if picked => Some(Action::Copy),
         egui::Event::Paste(_) => Some(Action::Paste),
@@ -332,17 +372,19 @@ pub fn consume_shortcut(input: &mut egui::InputState, picked: bool) -> Option<Ac
         input.events.retain(|event| clipboard(event).is_none());
         return Some(action);
     }
-    let mut actions = ALL;
-    actions.sort_by_key(|action| std::cmp::Reverse(action.shortcut().modifiers.shift));
+    let mut actions: Vec<_> = shortcuts().collect();
+    actions.sort_by_key(|(_, shortcut)| std::cmp::Reverse(shortcut.modifiers.shift));
     actions
         .into_iter()
-        .find(|action| input.consume_shortcut(&action.shortcut()))
+        .find(|(_, shortcut)| input.consume_shortcut(shortcut))
+        .map(|(action, _)| action)
 }
 
 /// Consumes the first modifier-free menu key ([`Action::window_key`])
 /// pressed this frame, for the macOS menu, which does not own them.
 pub fn consume_window_key(input: &mut egui::InputState) -> Option<Action> {
-    ALL.into_iter()
-        .filter(|action| action.window_key())
-        .find(|action| input.consume_shortcut(&action.shortcut()))
+    shortcuts()
+        .filter(|(action, _)| action.window_key())
+        .find(|(_, shortcut)| input.consume_shortcut(shortcut))
+        .map(|(action, _)| action)
 }

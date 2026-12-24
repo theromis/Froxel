@@ -324,7 +324,8 @@ fn path_points(list: &[Value]) -> Result<Vec<[f64; 3]>, String> {
 /// MCP `bark` arguments as a spec.
 pub(crate) fn bark_spec(params: &Value) -> Result<crate::tools::BarkSpec, String> {
     use crate::tools::BarkDirection;
-    let direction = match (params.get("axis"), params.get("points")) {
+    let given = |key: &str| params.get(key).filter(|value| !value.is_null());
+    let direction = match (given("axis"), given("points")) {
         (Some(_), Some(_)) => return Err("pass axis or points, not both".into()),
         (Some(Value::String(name)), None) => BarkDirection::Axis(match name.as_str() {
             "x" | "+x" | "-x" => [1.0, 0.0, 0.0],

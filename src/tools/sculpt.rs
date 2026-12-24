@@ -96,7 +96,8 @@ impl TubePattern {
                     h = h.wrapping_mul(0xbf58_476d_1ce4_e5b9);
                     h ^= h >> 31;
                 }
-                h as usize
+                // Before the cast, which halves it on a 32-bit machine.
+                (h % count.max(1) as u64) as usize
             }
         };
         index % count.max(1)
@@ -271,9 +272,14 @@ pub fn tube_capped(
         };
         let d = sub(segment.b, segment.a);
         let reach = dot(d, d).sqrt() / 2.0 + segment.ra.max(segment.rb) * corner + 1.0e-6;
-        for z in min[2]..=max[2] {
+        'rows: for z in min[2]..=max[2] {
             let dz = f64::from(z) - middle[2];
             for y in min[1]..=max[1] {
+                // One wide segment alone can hold tens of millions, which is
+                // more memory than a browser gives.
+                if best.len() as i64 > MAX_SCULPT_CELLS {
+                    break 'rows;
+                }
                 let dy = f64::from(y) - middle[1];
                 let rest = reach * reach - dy * dy - dz * dz;
                 if rest < 0.0 {

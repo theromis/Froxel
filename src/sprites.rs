@@ -657,7 +657,7 @@ impl Sheet {
             MetadataFormat::Off => None,
         };
         for path in std::iter::once(png).chain(sidecar.as_deref()) {
-            match path.symlink_metadata() {
+            match crate::fs::symlink_metadata(path) {
                 Ok(m) if m.is_file() => {}
                 Ok(_) => return Err(format!("{} is not a regular file", path.display())),
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
@@ -683,8 +683,8 @@ impl Sheet {
                 .map_err(|e| e.to_string())?;
         }
 
-        let stage = |data: &[u8]| -> Result<tempfile::NamedTempFile, String> {
-            let mut file = tempfile::NamedTempFile::new_in(folder)
+        let stage = |data: &[u8]| -> Result<crate::fs::NamedTempFile, String> {
+            let mut file = crate::fs::NamedTempFile::new_in(folder)
                 .map_err(|e| format!("{}: {e}", folder.display()))?;
             std::io::Write::write_all(&mut file, data).map_err(|e| e.to_string())?;
             Ok(file)
@@ -719,12 +719,12 @@ pub enum MetadataFormat {
 // made crash-atomic on a general filesystem.
 fn publish_pair(
     path: &Path,
-    staged: tempfile::NamedTempFile,
+    staged: crate::fs::NamedTempFile,
     publish_png: impl FnOnce() -> Result<(), String>,
 ) -> Result<(), String> {
-    let backup = match std::fs::File::open(path) {
+    let backup = match crate::fs::File::open(path) {
         Ok(mut old) => {
-            let mut copy = tempfile::NamedTempFile::new_in(staged.path().parent().unwrap())
+            let mut copy = crate::fs::NamedTempFile::new_in(staged.path().parent().unwrap())
                 .map_err(|e| e.to_string())?;
             std::io::copy(&mut old, &mut copy).map_err(|e| e.to_string())?;
             Some(copy)
@@ -748,7 +748,7 @@ fn publish_pair(
                 ));
             }
         } else {
-            std::fs::remove_file(path)
+            crate::fs::remove_file(path)
                 .map_err(|e| format!("{error}. Could not remove {}: {e}", path.display()))?;
         }
         return Err(error);

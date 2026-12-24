@@ -183,12 +183,14 @@ pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
                         if drawn.height() > 0.0 && index + 1 < INSPECTOR_SECTIONS.len() {
                             ui.separator();
                         }
-                        let used = drawn.width();
-                        if used - width > fit.overflow {
-                            fit = InspectorFit {
-                                overflow: used - width,
-                                section: name,
-                            };
+                        let past = drawn.width() - width;
+                        if past > fit.overflow {
+                            fit.overflow = past;
+                            fit.section = name;
+                        }
+                        #[cfg(test)]
+                        if past >= 0.5 {
+                            fit.wide.push((name, past));
                         }
                     }
                 });
@@ -208,11 +210,14 @@ pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
 
 /// How far the Inspector's widest section reaches past the panel, and its
 /// name; 0 when every row fits.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Debug, Default)]
 #[cfg_attr(not(test), allow(dead_code))]
 pub struct InspectorFit {
     pub overflow: f32,
     pub section: &'static str,
+    /// Every section past the panel, for the layout test's report.
+    #[cfg(test)]
+    pub wide: Vec<(&'static str, f32)>,
 }
 
 /// The Inspector's sections, top to bottom, with separators between them.
@@ -512,6 +517,7 @@ pub(super) fn slider_i32(
     let column = !ui.layout().is_horizontal();
     row(ui, |ui| {
         slider_label(ui, label, column);
+        leave_room(ui, column, [range.start(), range.end()].map(i32::to_string));
         let resp = ui.add(Slider::new(&mut value, range.clone()).show_value(false));
         note_slider(
             session,
@@ -526,6 +532,22 @@ pub(super) fn slider_i32(
         }
         ui.monospace(format!("{value}"));
     });
+}
+
+/// Narrows the next slider of an Inspector row (`column`) so that the longest
+/// of `values`, which the row writes after it, still fits. The bundled font
+/// takes more of the row than a system's.
+fn leave_room(ui: &mut Ui, column: bool, values: [String; 2]) {
+    if !column {
+        return;
+    }
+    let digits = values.iter().map(|value| value.chars().count()).max();
+    let font = egui::TextStyle::Monospace.resolve(ui.style());
+    let digit = ui.ctx().fonts_mut(|fonts| fonts.glyph_width(&font, '0'));
+    let value = digits.unwrap_or(0) as f32 * digit;
+    let room = ui.available_width() - ui.spacing().item_spacing.x - value;
+    let spacing = ui.spacing_mut();
+    spacing.slider_width = spacing.slider_width.min(room.max(40.0));
 }
 
 /// A slider's name: a fixed column in the Inspector, its own width in the
@@ -683,6 +705,7 @@ pub(super) fn material_slider(ui: &mut Ui, session: &mut Session, target: Slider
             ui.add(egui::Label::new(text))
         };
         name.on_hover_text(prop.tooltip());
+        leave_room(ui, column, [min, max].map(|v| format!("{v:.digits$}")));
         let mut slider = Slider::new(&mut shown, min..=max).show_value(false);
         if prop.integer {
             slider = slider.integer();
@@ -717,6 +740,41 @@ mod script;
 mod silhouette;
 mod sprite_studio;
 
+/// Runs a layout check in every interface language, with this machine's UI
+/// font and with the bundled one ([`crate::with_each_font`]), and fails with
+/// every problem `check` adds. The languages share the machine's cores.
+#[cfg(test)]
+pub(crate) fn in_every_language(check: impl Fn(&mut Vec<String>) + Sync) {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    let next = AtomicUsize::new(0);
+    let problems = std::sync::Mutex::new(Vec::new());
+    let cores = std::thread::available_parallelism().map_or(1, usize::from);
+    std::thread::scope(|scope| {
+        for _ in 0..cores.min(crate::i18n::LANGUAGES.len()) {
+            scope.spawn(|| {
+                while let Some(language) =
+                    crate::i18n::LANGUAGES.get(next.fetch_add(1, Ordering::Relaxed))
+                {
+                    crate::i18n::set_for_this_thread(language.code);
+                    crate::with_each_font(|faces| {
+                        let mut found = Vec::new();
+                        check(&mut found);
+                        problems.lock().unwrap().extend(
+                            found
+                                .into_iter()
+                                .map(|problem| format!("{}, {faces}: {problem}", language.code)),
+                        );
+                    });
+                }
+            });
+        }
+    });
+    let mut problems = problems.into_inner().unwrap();
+    problems.sort();
+    problems.dedup();
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
 #[cfg(test)]
 /// Texts a frame cuts off: past the window's right edge, or past the clip
 /// rectangle they are drawn in (a row wider than its panel).
@@ -745,8 +803,8 @@ mod tools;
 pub(crate) use model_check::findings as model_check_findings;
 pub(crate) use palette::active_color;
 use props::{
-    choice_label, op_choice, op_combo, op_slider, op_slider_as, op_toggle, prop_action_checkbox,
-    prop_check, prop_drag, prop_label, prop_slider,
+    choice_label, file_field, grid_check, op_choice, op_combo, op_slider, op_slider_as, op_toggle,
+    prop_action_checkbox, prop_check, prop_drag, prop_label, prop_slider,
 };
 pub(crate) use render::phone_light;
 pub(crate) use script::param_row as script_param_row;
