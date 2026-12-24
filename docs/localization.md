@@ -66,8 +66,9 @@ English message was built from, so `tr_status` puts the same values into the
 translated template. Messages joined in one status, such as a load's warnings
 after `Loaded 5 voxels from frog.vox.`, are translated one by one. Text built
 any other way, such as an operation's own error, stays as it is.
-Sprite Studio's message, the Model Library's message, and a phone's file
-prompts go through it too.
+Sprite Studio's message, the Model Library's message, a phone's file
+prompts, and the report lines under Measure sheet and Pixelate views go
+through it too.
 
 A tooltip ends with its MCP argument (`(MCP fill_box mode)`) in English.
 

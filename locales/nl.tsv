@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Verspreide stukken: {0}; zonder plaats: {1}.
 	Scene	Scène
 	Scene JSON	Scène-JSON
+	Scene could not be checked: the check stopped	De scène kon niet worden gecontroleerd: de controle is gestopt
 	Script	Script
 	Sculpt	Boetseren
 	Seam	Naad
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-vlakken voor de horizontale sneden in plaats van Laag, oplopend, zoals 0 3 8 12. Leg er één op elk dek en loopniveau.
 	Z up	Z omhoog
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` en `{1}` noemen elkaar als ouder; die koppeling is weggelaten.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` heeft een modifierbron van {1} voxels; een opgeslagen bron bevat hoogstens {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` heeft een modifierstapel maar geen model in het bestand; het opslaan is gestopt zodat de stapel niet verloren gaat.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` heeft {1} modifiers; een opgeslagen stapel bevat hoogstens {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` is een gekoppelde instantie maar heeft geen model in het bestand; het opslaan is gestopt zodat de koppeling niet verloren gaat.
 	`{0}` is not a palette index 1..255	`{0}` is geen paletindex 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` komt niet meer overeen met het sjabloon `{1}` (buiten Froxel bewerkt); het is als zelfstandig object behouden.
 	a pattern needs its palette slots, such as 2 3 4	een patroon heeft zijn paletslots nodig, zoals 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	en nog {0}
 	at	bij
 	auto	auto
+	back	achter
 	band	band
 	bone	bot
 	bones	botten
 	both	beide
+	bottom	onder
 	box	box
 	box {0}..{1} {2}..{3} {4}..{5}	box {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
 	bytes {0} of {1}	bytes {0} van {1}
+	cannot save an empty grid	een leeg raster kan niet worden opgeslagen
 	central	centraal
 	centre	midden
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	connector {0} {1} {2} → {3} {4} {5}
 	count	aantal
 	crop x y w h	uitsnede x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	de kubussen zijn niet vierkant in: {0} (de steek in X en Y verschilt meer dan 10%): het blad is mogelijk uitgerekt, dus vergelijk maten in kubussen langs dezelfde as
 	depth.png (optional)	depth.png (optioneel)
 	detail.png (optional)	detail.png (optioneel)
 	direction	richting
@@ -2070,17 +2079,23 @@
 	fresh	actueel
 	from	van
 	from the cells	uit de cellen
+	front	voor
+	front height = side height	hoogte voor = hoogte zijkant
+	front width = top width	breedte voor = breedte boven
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: de exponent waarvan de kalibratie de silhouetcontour het best raakt.
 	gores	segmenten
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	de box van {0} cellen is te groot om op holtes te doorzoeken
 	key	key
 	keys	keys
 	leaf slots	bladslots
+	left	links
 	left Render mode	rendermodus verlaten
 	link	koppeling
 	make shades	tinten maken
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxels van het model vallen buiten de lokale .vox-box van 256 per as
 	modifier stack	modifierstapel
 	never built	nooit gebouwd
 	no noise	geen ruis
@@ -2089,6 +2104,8 @@
 	object's slots	slots van object
 	object_collider	object_collider
 	off	uit
+	off {0}: {1}% ({2}% in cubes)	wijkt af {0}: {1}% ({2}% in kubussen)
+	ok {0}: {1}% ({2}% in cubes)	ok {0}: {1}% ({2}% in kubussen)
 	origin	oorsprong
 	over budget: {0}	boven budget: {0}
 	padding	marge
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	punt {0} {1} {2}
 	quantize	kwantiseren
 	remove at	verwijderen bij
+	right	rechts
 	rim	rand
 	ring: active	ring: actief
 	round	rond
 	sRGB distance under which a colour reuses an existing slot.	sRGB-afstand waaronder een kleur een bestaande slot hergebruikt.
 	scale	schaal
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	de scène overschrijdt de .vox-limiet van 256 per as voor één model (afmetingen {0}x{1}x{2})
 	script	script
 	seed	seed
 	seed 	seed 
+	side	zijkant
+	side length = top length	lengte zijkant = lengte boven
 	size	grootte
 	skin	huid
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot donkerder [lichter] per slot, gescheiden door puntkomma's; slots zonder paar blijven. Leeg maakt tinten van de eigen kleur van elke slot in vrije paletslots.
@@ -2126,11 +2147,13 @@
 	the source is missing	de bron ontbreekt
 	the view changed	de weergave is veranderd
 	to	naar
+	top	boven
 	triangles {0} of {1}	driehoeken {0} van {1}
 	u v pairs separated by semicolons.	u-v-paren gescheiden door puntkomma's.
 	use Layer	Laag gebruiken
 	vertex	vertex
 	view colours	aanzichtkleuren
+	view {0}	aanzicht {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	hele rechthoek
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Schilfers: {0}, putten: {1}; blootgelegde vlakken: {2}, herkleurde cellen: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kon niet worden gecontroleerd: {1}
+	{0} does not apply here.	{0}: hier niet van toepassing.
 	{0} does not edit voxels in this preview yet.	{0} bewerkt in dit voorbeeld nog geen voxels.
 	{0} enclosed pockets of {1} empty cells.	{0} ingesloten holtes van {1} lege cellen.
 	{0} is empty.	{0} is leeg.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Delen: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Uitsparingen: {0}; uitgesneden cellen: {1}, getinte: {2}, toegevoegde ribcellen: {3}; nieuwe tinten: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} versie {1} is nieuwer dan deze Froxel leest ({2}); die is weggelaten en gaat bij opslaan verloren. Werk Froxel bij om die te behouden.
+	{0} view, parts: {1} ({2})	{0}, delen: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	de aanzichten ({0}) vormen geen 2 x 2-indeling: geen namen en geen controles
 	{0} voxels selected.	Geselecteerde voxels: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · frames: {2} · {3} px/voxel · draaipunt {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} cellen toegevoegd: {1}, verwijderd: {2}; eencellige treden {3} → {4}, langste rechte stuk {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (cellen: {1}, op vlakvlak)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (cellen: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, op {1}{2}. Lokale mesh-eenheden: cel (x, y, z) loopt van x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` is geen getal
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` is geen slot 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` heeft {2} tot {3} getallen nodig
 	{0}: a cell is x y z, not `{1}`	{0}: een cel is x y z, niet `{1}`
 	{0}: choose an image or a depth map.	{0}: kies een beeld of een dieptekaart.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: uitsnede {1}, steek {2} x {3} px, kubussen: {4}
 	{0}: fills {1} cells.	{0}: vult {1} cellen.
 	{0}: give {1} whole numbers	{0}: geef {1} gehele getallen op
 	{0}: removes {1} voxels, fills {2}.	{0}: verwijdert {1} voxels, vult {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} losse delen ({2} aparte details, {3} losse groepjes), voxels buiten het grootste: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels zonder spiegelbeeld over {2}, {3} gespiegelde paren met andere kleur.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} cellen, gevuld: {3}, dun: {4}, behouden kenmerken: {5}, lijncellen: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-slepen verplaatst het. Plakken landt op het vlak onder de aanwijzer.

@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Đã rải {0} mảnh; {1} không tìm được chỗ.
 	Scene	Cảnh
 	Scene JSON	JSON cảnh
+	Scene could not be checked: the check stopped	Không thể kiểm tra cảnh: việc kiểm tra đã dừng
 	Script	Script
 	Sculpt	Điêu khắc
 	Seam	Đường nối
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Mặt phẳng Z cho các vết cắt ngang thay cho Lớp, tăng dần, như 0 3 8 12. Đặt một cái ở mỗi sàn và mặt đi lại.
 	Z up	Z hướng lên
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` và `{1}` chỉ định lẫn nhau làm đối tượng cha; liên kết đó bị bỏ ra.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` có nguồn bộ điều chỉnh gồm {1} voxel; một nguồn đã lưu chứa tối đa {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` có chồng bộ điều chỉnh nhưng không có mô hình trong tệp; việc lưu đã dừng để không mất chồng.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` có {1} bộ điều chỉnh; một chồng đã lưu chứa tối đa {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` là bản thể liên kết nhưng không có mô hình trong tệp; việc lưu đã dừng để không mất liên kết.
 	`{0}` is not a palette index 1..255	`{0}` không phải chỉ số bảng màu 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` không còn khớp với mẫu `{1}` của nó (đã sửa ngoài Froxel); nó được giữ làm đối tượng độc lập.
 	a pattern needs its palette slots, such as 2 3 4	họa tiết cần các ô màu của nó, ví dụ 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	và {0} mục khác
 	at	tại
 	auto	tự động
+	back	sau
 	band	dải
 	bone	xương
 	bones	xương
 	both	cả hai
+	bottom	dưới
 	box	hộp
 	box {0}..{1} {2}..{3} {4}..{5}	hộp {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	cầu nối {0}
 	bytes {0} of {1}	byte {0} trên {1}
+	cannot save an empty grid	không thể lưu lưới trống
 	central	trung tâm
 	centre	tâm
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	đầu nối {0} {1} {2} → {3} {4} {5}
 	count	số lượng
 	crop x y w h	cắt x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	các khối không vuông ở: {0} (bước X và Y chênh nhau hơn 10%): tấm ảnh có thể bị kéo giãn, vì vậy hãy so sánh kích thước theo khối dọc cùng một trục
 	depth.png (optional)	depth.png (tùy chọn)
 	detail.png (optional)	detail.png (tùy chọn)
 	direction	hướng
@@ -2070,17 +2079,23 @@
 	fresh	mới nhất
 	from	từ
 	from the cells	từ các ô
+	front	trước
+	front height = side height	chiều cao trước = chiều cao cạnh
+	front width = top width	chiều rộng trước = chiều rộng trên
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma tự động: số mũ có hiệu chỉnh khớp viền hình bóng nhất.
 	gores	múi
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	hộp gồm {0} ô của nó quá lớn để quét tìm khoang rỗng
 	key	khóa
 	keys	khóa
 	leaf slots	ô màu lá
+	left	trái
 	left Render mode	đã rời chế độ Render
 	link	liên kết
 	make shades	tạo sắc độ
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxel của mô hình nằm ngoài hộp cục bộ .vox 256 mỗi trục
 	modifier stack	chồng bộ điều chỉnh
 	never built	chưa từng dựng
 	no noise	không nhiễu
@@ -2089,6 +2104,8 @@
 	object's slots	ô màu của đối tượng
 	object_collider	object_collider
 	off	tắt
+	off {0}: {1}% ({2}% in cubes)	lệch {0}: {1}% ({2}% theo khối)
+	ok {0}: {1}% ({2}% in cubes)	khớp {0}: {1}% ({2}% theo khối)
 	origin	gốc
 	over budget: {0}	vượt ngân sách: {0}
 	padding	đệm
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	điểm {0} {1} {2}
 	quantize	lượng tử hóa
 	remove at	xóa tại
+	right	phải
 	rim	vành
 	ring: active	vòng: đang dùng
 	round	tròn
 	sRGB distance under which a colour reuses an existing slot.	Khoảng cách sRGB mà dưới nó một màu dùng lại ô màu có sẵn.
 	scale	tỉ lệ
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	cảnh vượt quá giới hạn .vox 256 mỗi trục cho một mô hình (kích thước {0}x{1}x{2})
 	script	script
 	seed	seed
 	seed 	seed 
+	side	cạnh
+	side length = top length	chiều dài cạnh = chiều dài trên
 	size	kích thước
 	skin	da
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	ô_màu tối [sáng] cho mỗi ô màu, cách nhau bằng dấu chấm phẩy; ô màu không có cặp giữ nguyên. Để trống thì tạo sắc độ của màu riêng mỗi ô màu vào ô màu trống.
@@ -2126,11 +2147,13 @@
 	the source is missing	thiếu nguồn
 	the view changed	khung nhìn đã thay đổi
 	to	đến
+	top	trên
 	triangles {0} of {1}	tam giác {0} trên {1}
 	u v pairs separated by semicolons.	Các cặp u v cách nhau bằng dấu chấm phẩy.
 	use Layer	dùng Lớp
 	vertex	đỉnh
 	view colours	màu góc nhìn
+	view {0}	góc nhìn {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	toàn bộ hình chữ nhật
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Vết sứt: {0}, hố: {1}; mặt lộ ra: {2}, ô được tô lại màu: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	Không thể kiểm tra {0}: {1}
+	{0} does not apply here.	{0}: không áp dụng được ở đây.
 	{0} does not edit voxels in this preview yet.	{0} chưa chỉnh sửa voxel trong bản xem trước này.
 	{0} enclosed pockets of {1} empty cells.	{0} hốc kín gồm {1} ô trống.
 	{0} is empty.	{0} trống.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} phần ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Hốc: {0}; ô bị khắc: {1}, được nhuộm: {2}, ô gân được thêm: {3}; sắc độ mới: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} phiên bản {1} mới hơn phiên bản mà Froxel này đọc được ({2}); phần này bị bỏ ra và sẽ mất khi lưu. Hãy cập nhật Froxel để giữ lại.
+	{0} view, parts: {1} ({2})	{0}, bộ phận: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	{0} góc nhìn không tạo thành bố cục 2 x 2: không có tên và không có kiểm tra
 	{0} voxels selected.	Đã chọn {0} voxel.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} khung hình · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} thêm {1} ô, xóa {2}; bậc một ô {3} → {4}, đoạn thẳng dài nhất {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} ô, trên mặt phẳng mặt)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} ô)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, trên {1}{2}. Đơn vị lưới cục bộ: ô (x, y, z) trải từ x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` không phải là số
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` không phải ô màu 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` cần {2} đến {3} số
 	{0}: a cell is x y z, not `{1}`	{0}: một ô là x y z, không phải `{1}`
 	{0}: choose an image or a depth map.	{0}: chọn một ảnh hoặc một bản đồ độ sâu.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: khung cắt {1}, bước {2} x {3} px, khối: {4}
 	{0}: fills {1} cells.	{0}: lấp {1} ô.
 	{0}: give {1} whole numbers	{0}: nhập {1} số nguyên
 	{0}: removes {1} voxels, fills {2}.	{0}: xóa {1} voxel, lấp {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} phần rời ({2} chi tiết riêng, {3} nhóm lạc), voxel ngoài phần lớn nhất: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel không có ảnh gương qua {2}, {3} cặp gương khác màu.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} ô, đã tô: {3}, mỏng: {4}, chi tiết được giữ: {5}, ô đường nét: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	Kéo với ⌘ để di chuyển. Dán sẽ đặt lên mặt đang trỏ chuột.

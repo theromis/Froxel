@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Rozptýlené kusy: {0}; bez miesta: {1}.
 	Scene	Scéna
 	Scene JSON	JSON scény
+	Scene could not be checked: the check stopped	Scénu sa nepodarilo skontrolovať: kontrola sa zastavila
 	Script	Skript
 	Sculpt	Tvarovanie
 	Seam	Šev
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Roviny Z pre vodorovné rezy namiesto Vrstva, vzostupne, napríklad 0 3 8 12. Dajte jednu na každú palubu a pochôdznu úroveň.
 	Z up	Z hore
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` a `{1}` sa navzájom uvádzajú ako rodičia; toto prepojenie bolo vynechané.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	Zdroj modifikátorov objektu `{0}` má voxely: {1}; uložený pojme najviac {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` má zásobník modifikátorov, ale nemá v súbore model; ukladanie bolo zastavené, aby sa zásobník nestratil.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` má modifikátory: {1}; uložený zásobník pojme najviac {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` je prepojená inštancia, ale nemá v súbore model; ukladanie bolo zastavené, aby sa prepojenie nestratilo.
 	`{0}` is not a palette index 1..255	`{0}` nie je index palety 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` už nezodpovedá svojej šablóne `{1}` (upravené mimo Froxelu); zostal ako samostatný objekt.
 	a pattern needs its palette slots, such as 2 3 4	vzor potrebuje svoje sloty palety, napríklad 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	a ďalších {0}
 	at	pri
 	auto	auto
+	back	zozadu
 	band	pás
 	bone	kosť
 	bones	kosti
 	both	oboje
+	bottom	zospodu
 	box	kváder
 	box {0}..{1} {2}..{3} {4}..{5}	kváder {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	most {0}
 	bytes {0} of {1}	bajty {0} z {1}
+	cannot save an empty grid	prázdnu mriežku nemožno uložiť
 	central	stredový
 	centre	stred
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	spojka {0} {1} {2} → {3} {4} {5}
 	count	počet
 	crop x y w h	výrez x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	kocky nie sú štvorcové v pohľadoch: {0} (rozstupy X a Y sa líšia o viac ako 10%): hárok môže byť roztiahnutý, preto porovnávajte veľkosti v kockách pozdĺž tej istej osi
 	depth.png (optional)	depth.png (voliteľné)
 	detail.png (optional)	detail.png (voliteľné)
 	direction	smer
@@ -2070,17 +2079,23 @@
 	fresh	aktuálny
 	from	od
 	from the cells	z buniek
+	front	spredu
+	front height = side height	výška spredu = výška zboku
+	front width = top width	šírka spredu = šírka zhora
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gama auto: exponent, ktorého kalibrácia najlepšie zodpovedá obrysu siluety.
 	gores	kliny
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	jeho kváder je príliš veľký na hľadanie dutín, buniek: {0}
 	key	kľúč
 	keys	kľúče
 	leaf slots	sloty listov
+	left	zľava
 	left Render mode	režim Render bol opustený
 	link	prepojenie
 	make shades	vytvoriť odtiene
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxely modelu presahujú miestny kváder .vox s 256 na os
 	modifier stack	zásobník modifikátorov
 	never built	ešte nezostavený
 	no noise	bez šumu
@@ -2089,6 +2104,8 @@
 	object's slots	sloty objektu
 	object_collider	object_collider
 	off	vypnuté
+	off {0}: {1}% ({2}% in cubes)	nesúhlasí {0}: {1}% ({2}% v kockách)
+	ok {0}: {1}% ({2}% in cubes)	súhlasí {0}: {1}% ({2}% v kockách)
 	origin	počiatok
 	over budget: {0}	nad rozpočet: {0}
 	padding	vnútorný okraj
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	bod {0} {1} {2}
 	quantize	kvantovať
 	remove at	odobrať pri
+	right	sprava
 	rim	okraj
 	ring: active	prstenec: aktívny
 	round	zaoblené
 	sRGB distance under which a colour reuses an existing slot.	Vzdialenosť sRGB, pod ktorou farba znova použije existujúci slot.
 	scale	mierka
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	scéna prekračuje limit .vox 256 na os pre jeden model (rozmery {0}x{1}x{2})
 	script	skript
 	seed	semienko
 	seed 	semienko 
+	side	zboku
+	side length = top length	dĺžka zboku = dĺžka zhora
 	size	veľkosť
 	skin	koža
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot tmavší [svetlejší] pre každý slot, oddelené bodkočiarkami; sloty bez páru zostanú. Prázdne vytvorí odtiene vlastnej farby každého slotu vo voľných slotoch palety.
@@ -2126,11 +2147,13 @@
 	the source is missing	zdroj chýba
 	the view changed	pohľad sa zmenil
 	to	do
+	top	zhora
 	triangles {0} of {1}	trojuholníky {0} z {1}
 	u v pairs separated by semicolons.	páry u v oddelené bodkočiarkami.
 	use Layer	použiť Vrstvu
 	vertex	vrchol
 	view colours	farby pohľadov
+	view {0}	pohľad {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	celý obdĺžnik
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Úlomky: {0}, jamky: {1}; odkryté steny: {2}, prefarbené bunky: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0}: kontrola zlyhala: {1}
+	{0} does not apply here.	{0}: tu sa nedá použiť.
 	{0} does not edit voxels in this preview yet.	{0} v tomto náhľade zatiaľ neupravuje voxely.
 	{0} enclosed pockets of {1} empty cells.	Uzavreté dutiny: {0}, prázdnych buniek: {1}.
 	{0} is empty.	{0}: prázdne.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Časti: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Výklenky: {0}; vyrezané bunky: {1}, tónované: {2}, pridané bunky rebier: {3}; nové odtiene: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} verzia {1} je novšia, než akú tento Froxel číta ({2}); bola vynechaná a uložením sa stratí. Aktualizujte Froxel, aby ste ju zachovali.
+	{0} view, parts: {1} ({2})	{0}, časti: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	pohľady ({0}) netvoria rozloženie 2 x 2: bez názvov a bez kontrol
 	{0} voxels selected.	Vybrané voxely: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · snímky: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} pridané bunky {1}, odstránené {2}; jednobunkové schody {3} → {4}, najdlhší rovný úsek {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (bunky: {1}, v rovine steny)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (bunky: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, na {1}{2}. Lokálne jednotky siete: bunka (x, y, z) siaha x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` nie je číslo
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` nie je slot 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: počet čísel v `{1}` musí byť {2} až {3}
 	{0}: a cell is x y z, not `{1}`	{0}: bunka je x y z, nie `{1}`
 	{0}: choose an image or a depth map.	{0}: vyberte obrázok alebo hĺbkovú mapu.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: orez {1}, rozstup {2} x {3} px, kocky: {4}
 	{0}: fills {1} cells.	{0}: vyplní buniek: {1}.
 	{0}: give {1} whole numbers	{0}: zadajte celé čísla (počet: {1})
 	{0}: removes {1} voxels, fills {2}.	{0}: odstráni voxelov: {1}, vyplní: {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: nespojených častí: {1} (samostatných detailov: {2}, drobných skupín: {3}), voxelov mimo najväčšej: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: voxelov bez zrkadlového náprotivku v osi {2}: {1}, párov inej farby: {3}.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} buniek, vyplnené: {3}, tenké: {4}, zachované prvky: {5}, bunky čiar: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-ťahanie ho presúva. Vloženie dopadne na stenu pod kurzorom.

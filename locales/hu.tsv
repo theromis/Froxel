@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	{0} darab szórva; {1} nem talált helyet.
 	Scene	Jelenet
 	Scene JSON	Jelenet JSON
+	Scene could not be checked: the check stopped	A jelenet nem ellenőrizhető: az ellenőrzés leállt
 	Script	Szkript
 	Sculpt	Szobrászat
 	Seam	Varrat
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-síkok a vízszintes vágásokhoz a Réteg helyett, növekvő sorrendben, például 0 3 8 12. Tegyen egyet minden fedélzetre és járószintre.
 	Z up	Z felfelé
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` és `{1}` egymást jelöli meg szülőként; ez a kapcsolat kimaradt.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	A(z) `{0}` módosítóforrása {1} voxeles; egy mentett forrás legfeljebb {2} voxelt tartalmazhat.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	A(z) `{0}` rendelkezik módosítóveremmel, de nincs modellje a fájlban; a mentés leállt, hogy a verem ne vesszen el.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	A(z) `{0}` {1} módosítóval rendelkezik; egy mentett verem legfeljebb {2} módosítót tartalmazhat.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	A(z) `{0}` csatolt példány, de nincs modellje a fájlban; a mentés leállt, hogy a csatolás ne vesszen el.
 	`{0}` is not a palette index 1..255	`{0}` nem 1..255 közötti palettaindex
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	A(z) `{0}` már nem egyezik a(z) `{1}` sablonnal (a Froxelen kívül szerkesztették); önálló objektum maradt.
 	a pattern needs its palette slots, such as 2 3 4	a mintához palettahelyeket kell megadni, például 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	és még {0}
 	at	itt
 	auto	auto
+	back	hátul
 	band	sáv
 	bone	csont
 	bones	csontok
 	both	mindkettő
+	bottom	alul
 	box	doboz
 	box {0}..{1} {2}..{3} {4}..{5}	doboz {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	híd {0}
 	bytes {0} of {1}	bájt: {0} / {1}
+	cannot save an empty grid	üres rács nem menthető
 	central	középső
 	centre	közép
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	csatlakozó {0} {1} {2} → {3} {4} {5}
 	count	darabszám
 	crop x y w h	kivágás x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	a kockák nem négyzetesek itt: {0} (az X és Y osztás több mint 10%-kal eltér): a lap torzított lehet, ezért a méreteket kockákban, azonos tengely mentén hasonlítsd össze
 	depth.png (optional)	depth.png (opcionális)
 	detail.png (optional)	detail.png (opcionális)
 	direction	irány
@@ -2070,17 +2079,23 @@
 	fresh	naprakész
 	from	honnan
 	from the cells	a cellákból
+	front	elöl
+	front height = side height	elölnézet magassága = oldalnézet magassága
+	front width = top width	elölnézet szélessége = felülnézet szélessége
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: az a kitevő, amelynek kalibrációja a legjobban illeszkedik a sziluett körvonalához.
 	gores	gerezdek
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	a {0} cellás doboza túl nagy az üregek kereséséhez
 	key	kulcs
 	keys	kulcsok
 	leaf slots	levélhelyek
+	left	bal
 	left Render mode	kilépés a Render módból
 	link	csatolás
 	make shades	árnyalatok készítése
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	a modell voxelei kilógnak a .vox tengelyenként 256-os helyi dobozából
 	modifier stack	módosítóverem
 	never built	még nem épült
 	no noise	nincs zaj
@@ -2089,6 +2104,8 @@
 	object's slots	az objektum helyei
 	object_collider	object_collider
 	off	ki
+	off {0}: {1}% ({2}% in cubes)	eltér {0}: {1}% (kockákban {2}%)
+	ok {0}: {1}% ({2}% in cubes)	egyezik {0}: {1}% (kockákban {2}%)
 	origin	origó
 	over budget: {0}	kereten felül: {0}
 	padding	kitöltés
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	pont {0} {1} {2}
 	quantize	kvantálás
 	remove at	eltávolítás ennél
+	right	jobb
 	rim	perem
 	ring: active	gyűrű: aktív
 	round	kerek
 	sRGB distance under which a colour reuses an existing slot.	sRGB-távolság, amely alatt egy szín egy meglévő helyet használ újra.
 	scale	lépték
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	a jelenet túllépi a .vox egy modellre vonatkozó, tengelyenkénti 256-os korlátját (méret {0}x{1}x{2})
 	script	szkript
 	seed	mag
 	seed 	mag 
+	side	oldal
+	side length = top length	oldalnézet hossza = felülnézet hossza
 	size	méret
 	skin	bőr
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	hely sötétebb [világosabb] helyenként, pontosvesszővel elválasztva; a pár nélküli helyek maradnak. Üresen minden hely saját színének árnyalatait készíti szabad palettahelyeken.
@@ -2126,11 +2147,13 @@
 	the source is missing	a forrás hiányzik
 	the view changed	a nézet megváltozott
 	to	hová
+	top	felül
 	triangles {0} of {1}	háromszögek: {0} / {1}
 	u v pairs separated by semicolons.	u v párok pontosvesszővel elválasztva.
 	use Layer	Réteg használata
 	vertex	csúcs
 	view colours	nézetszínek
+	view {0}	{0}. nézet
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	teljes téglalap
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Csorbák: {0}, gödrök: {1}; feltárt lapok: {2}, átszínezett cellák: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} nem ellenőrizhető: {1}
+	{0} does not apply here.	{0}: itt nem alkalmazható.
 	{0} does not edit voxels in this preview yet.	{0}: ebben az előnézetben még nem szerkeszt voxeleket.
 	{0} enclosed pockets of {1} empty cells.	{0} zárt üreg {1} üres cellával.
 	{0} is empty.	{0} üres.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} rész ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Mélyedések: {0}; kivágott cellák: {1}, tónusozottak: {2}, hozzáadott bordacellák: {3}; új árnyalatok: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	A(z) {0} {1}. verziója újabb, mint amit ez a Froxel olvas ({2}); kimaradt, és mentéskor elvész. A megtartásához frissítse a Froxelt.
+	{0} view, parts: {1} ({2})	{0}, részek: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	a nézetek ({0}) nem 2 x 2-es elrendezésűek: nincsenek nevek és ellenőrzések
 	{0} voxels selected.	{0} voxel kijelölve.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} képkocka · {3} px/voxel · forgáspont {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} cella hozzáadva, {2} eltávolítva; egycellás lépcsők {3} → {4}, leghosszabb egyenes szakasz {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} cella, a lap síkján)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} cella)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, ezen: {1}{2}. Helyi hálóegységek: a (x, y, z) cella x..x+1 között terjed.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` nem szám
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` nem 1..255 közötti hely
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: a(z) `{1}` sorban {2}–{3} szám kell
 	{0}: a cell is x y z, not `{1}`	{0}: egy cella x y z, nem `{1}`
 	{0}: choose an image or a depth map.	{0}: válasszon képet vagy mélységtérképet.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: kivágás {1}, osztás {2} x {3} px, kockák: {4}
 	{0}: fills {1} cells.	{0}: {1} cellát kitölt.
 	{0}: give {1} whole numbers	{0}: adjon meg {1} egész számot
 	{0}: removes {1} voxels, fills {2}.	{0}: {1} voxelt eltávolít, {2} cellát kitölt.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} különálló rész ({2} önálló részlet, {3} kósza csoport), voxelek a legnagyobbon kívül: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxelnek nincs tükörpárja a(z) {2} mentén, {3} tükrözött pár színe eltér.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} cella, kitöltött: {3}, vékony: {4}, megtartott jellemzők: {5}, vonalcellák: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-húzás mozgatja. A beillesztés a mutató alatti lapra kerül.

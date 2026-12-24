@@ -2,6 +2,16 @@ use std::collections::HashSet;
 
 use super::*;
 
+/// The error for a model of `dims` cells, more than a `.vox` model holds.
+fn too_big(dims: [i32; 3]) -> String {
+    tr_fmt!(
+        "scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})",
+        dims[0],
+        dims[1],
+        dims[2]
+    )
+}
+
 /// Graphless single-model writer. The editor saves a scene; these tests
 /// check palette and material bytes without a node graph.
 #[cfg(test)]
@@ -16,7 +26,7 @@ pub(crate) fn save_vox(
         .map(|(cell, index)| (cell.0, cell.1, cell.2, *index))
         .collect();
     if voxels.is_empty() {
-        return Err("cannot save an empty grid".into());
+        return Err(tr_fmt!("cannot save an empty grid"));
     }
     let mut min = (voxels[0].0, voxels[0].1, voxels[0].2);
     let mut max = min;
@@ -32,9 +42,7 @@ pub(crate) fn save_vox(
     let sy = max.1 - min.1 + 1;
     let sz = max.2 - min.2 + 1;
     if sx > 256 || sy > 256 || sz > 256 {
-        return Err(format!(
-            "scene exceeds .vox single-model limit of 256 per axis (bounds {sx}x{sy}x{sz})"
-        ));
+        return Err(too_big([sx, sy, sz]));
     }
     for voxel in &mut voxels {
         voxel.0 -= min.0;
@@ -250,7 +258,7 @@ pub(crate) fn save_graph(
         .filter_map(|(model, slot)| slot.map(|_| model))
         .collect();
     if models.is_empty() {
-        return Err("cannot save an empty grid".into());
+        return Err(tr_fmt!("cannot save an empty grid"));
     }
     let mut children = Vec::new();
     for model in &models {
@@ -429,10 +437,7 @@ pub(crate) fn pack_model(
         return Ok(None);
     };
     if dims[0] > 256 || dims[1] > 256 || dims[2] > 256 {
-        return Err(format!(
-            "scene exceeds .vox single-model limit of 256 per axis (bounds {}x{}x{})",
-            dims[0], dims[1], dims[2]
-        ));
+        return Err(too_big(dims));
     }
     let mut voxels: Vec<(i32, i32, i32, u8)> = object
         .cells
@@ -660,10 +665,7 @@ pub(crate) fn push_model(out: &mut Vec<u8>, model: &StoredModel) -> Result<(), S
         model.dims[2].max(1),
     ];
     if dims[0] > 256 || dims[1] > 256 || dims[2] > 256 {
-        return Err(format!(
-            "scene exceeds .vox single-model limit of 256 per axis (bounds {}x{}x{})",
-            dims[0], dims[1], dims[2]
-        ));
+        return Err(too_big(dims));
     }
     let mut size = Vec::new();
     for dim in dims {
@@ -674,7 +676,9 @@ pub(crate) fn push_model(out: &mut Vec<u8>, model: &StoredModel) -> Result<(), S
     xyzi.extend_from_slice(&(model.voxels.len() as u32).to_le_bytes());
     for (x, y, z, slot) in &model.voxels {
         if !(0..256).contains(x) || !(0..256).contains(y) || !(0..256).contains(z) {
-            return Err("model voxels escape the .vox 256-per-axis local box".into());
+            return Err(tr_fmt!(
+                "model voxels escape the .vox 256-per-axis local box"
+            ));
         }
         xyzi.extend_from_slice(&[*x as u8, *y as u8, *z as u8, *slot]);
     }
@@ -804,10 +808,7 @@ pub(crate) fn save_scene(
             continue;
         };
         if dims[0] > 256 || dims[1] > 256 || dims[2] > 256 {
-            return Err(format!(
-                "scene exceeds .vox single-model limit of 256 per axis (bounds {}x{}x{})",
-                dims[0], dims[1], dims[2]
-            ));
+            return Err(too_big(dims));
         }
         for voxel in &mut voxels {
             voxel.0 -= min.0;
@@ -833,7 +834,7 @@ pub(crate) fn save_scene(
         });
     }
     if packed.is_empty() {
-        return Err("cannot save an empty grid".into());
+        return Err(tr_fmt!("cannot save an empty grid"));
     }
 
     let mut children = Vec::new();

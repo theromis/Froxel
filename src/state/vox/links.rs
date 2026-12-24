@@ -42,8 +42,8 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
             continue;
         };
         let Some(trn) = trns.get(index).copied().flatten() else {
-            return Err(format!(
-                "`{}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.",
+            return Err(tr_fmt!(
+                "`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.",
                 object.name
             ));
         };

@@ -89,7 +89,11 @@ pub(super) fn measure(ui: &mut Ui, session: &mut Session) {
         }
     });
     for line in &session.silhouette.measure.lines {
-        ui.label(RichText::new(line).small().color(DIM));
+        ui.label(
+            RichText::new(crate::i18n::tr_status(line))
+                .small()
+                .color(DIM),
+        );
     }
 }
 
@@ -185,7 +189,11 @@ pub(super) fn pixelate(ui: &mut Ui, session: &mut Session) {
         session.pixelate_from_panel();
     }
     for line in &session.silhouette.pixelate.lines {
-        ui.label(RichText::new(line).small().color(DIM));
+        ui.label(
+            RichText::new(crate::i18n::tr_status(line))
+                .small()
+                .color(DIM),
+        );
     }
 }
 

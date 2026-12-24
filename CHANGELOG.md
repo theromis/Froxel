@@ -19,6 +19,9 @@
   the Model Library's messages, a phone's file prompts, and two file dialog
   titles are translated too. MCP `ui_inspect` still reports the status in
   English.
+- The reports under Measure sheet and Pixelate views, the reasons a save is
+  refused, and the reasons the model check gives are translated too. MCP
+  replies stay in English.
 - A press on a menu, a list, or a window that lies over the model no longer
   draws on the model under it, and a press beside an open menu only closes
   the menu.

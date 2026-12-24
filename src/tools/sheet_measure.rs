@@ -50,7 +50,13 @@ impl Default for SheetSpec {
         Self {
             gap: 12,
             min_share: 0.02,
-            layout: ["front", "side", "top", "back"].map(str::to_string),
+            layout: [
+                tr_mark!("front"),
+                tr_mark!("side"),
+                tr_mark!("top"),
+                tr_mark!("back"),
+            ]
+            .map(str::to_string),
             pitch_range: [4, 96],
             parts: None,
             tolerance: 3.0,
@@ -518,9 +524,15 @@ fn checks(views: &[SheetView]) -> Vec<Check> {
     let find = |name: &str| views.iter().find(|v| v.name.as_deref() == Some(name));
     let mut out = Vec::new();
     let pairs: [(&'static str, &str, usize, &str, usize); 3] = [
-        ("front height = side height", "front", 3, "side", 3),
-        ("front width = top width", "front", 2, "top", 2),
-        ("side length = top length", "side", 2, "top", 3),
+        (
+            tr_mark!("front height = side height"),
+            "front",
+            3,
+            "side",
+            3,
+        ),
+        (tr_mark!("front width = top width"), "front", 2, "top", 2),
+        (tr_mark!("side length = top length"), "side", 2, "top", 3),
     ];
     for (name, a, ai, b, bi) in pairs {
         let (Some(va), Some(vb)) = (find(a), find(b)) else {

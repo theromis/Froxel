@@ -58,6 +58,8 @@ pub enum Kind {
         recolored: usize,
     },
     Failed(String),
+    /// The check itself failed, so nothing was checked.
+    Stopped,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -78,6 +80,13 @@ impl Finding {
 
     /// The finding in the interface language, as the panel shows it.
     pub fn shown_text(&self) -> String {
+        if let Kind::Failed(error) = &self.kind {
+            return trf!(
+                "{0} could not be checked: {1}",
+                self.name,
+                crate::i18n::tr_status(error)
+            );
+        }
         self.describe(|template, args| crate::i18n::fill(crate::i18n::tr(template), args))
     }
 
@@ -134,6 +143,10 @@ impl Finding {
                 &[name, &unmatched.len(), &AXES[*axis], recolored],
             ),
             Kind::Failed(error) => fill(tr_mark!("{0} could not be checked: {1}"), &[name, error]),
+            Kind::Stopped => fill(
+                tr_mark!("Scene could not be checked: the check stopped"),
+                &[],
+            ),
         }
     }
 
@@ -279,7 +292,7 @@ impl Finding {
     ) -> Result<RepairPlan, String> {
         use crate::tools::{components, ComponentOp, ComponentSpec};
         if !self.repairs().contains(&repair) {
-            return Err(format!("{} does not apply here.", repair.label()));
+            return Err(tr_fmt!("{0} does not apply here.", Name(repair.label())));
         }
         match (&self.kind, repair) {
             (Kind::Disconnected { stray, .. }, Repair::KeepLargest) => {
@@ -354,8 +367,9 @@ pub fn cavities(cells: &HashMap<Cell, u8>) -> Result<(Vec<Vec<Cell>>, usize, usi
     ];
     let volume = dims[0] * dims[1] * dims[2];
     if volume > MAX_CAVITY_BOX {
-        return Err(format!(
-            "its box of {volume} cells is too large to scan for cavities"
+        return Err(tr_fmt!(
+            "its box of {0} cells is too large to scan for cavities",
+            volume
         ));
     }
     let n = volume as usize;
@@ -608,7 +622,7 @@ impl Session {
             vec![Finding {
                 object: 0,
                 name: "Scene".into(),
-                kind: Kind::Failed("the check stopped".into()),
+                kind: Kind::Stopped,
             }]
         }));
         true

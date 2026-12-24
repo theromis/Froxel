@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Spred {0} delar; {1} fick inte plats.
 	Scene	Scen
 	Scene JSON	Scen-JSON
+	Scene could not be checked: the check stopped	Scenen kunde inte kontrolleras: kontrollen avbröts
 	Script	Skript
 	Sculpt	Skulptera
 	Seam	Söm
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-plan för de vågräta snitten i stället för Lager, stigande, som 0 3 8 12. Lägg ett på varje däck och gångnivå.
 	Z up	Z upp
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` och `{1}` anger varandra som förälder; den kopplingen utelämnades.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` har en modifierarkälla på {1} voxlar; en sparad rymmer högst {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` har en modifierarstack men ingen modell i filen; sparandet stoppades så att stacken inte går förlorad.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` har {1} modifierare; en sparad stack rymmer högst {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` är en länkad instans men har ingen modell i filen; sparandet stoppades så att länken inte går förlorad.
 	`{0}` is not a palette index 1..255	`{0}` är inte ett palettindex 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` stämmer inte längre med sin mall `{1}` (redigerat utanför Froxel); det behölls som ett fristående objekt.
 	a pattern needs its palette slots, such as 2 3 4	ett mönster behöver sina palettplatser, till exempel 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	och {0} till
 	at	vid
 	auto	auto
+	back	bakifrån
 	band	band
 	bone	ben
 	bones	ben
 	both	båda
+	bottom	botten
 	box	låda
 	box {0}..{1} {2}..{3} {4}..{5}	låda {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	brygga {0}
 	bytes {0} of {1}	byte {0} av {1}
+	cannot save an empty grid	ett tomt rutnät kan inte sparas
 	central	mitt
 	centre	mitt
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	kopplare {0} {1} {2} → {3} {4} {5}
 	count	antal
 	crop x y w h	utsnitt x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	kuberna är inte kvadratiska i {0} (delningen i X och Y skiljer mer än 10%): arket kan vara utsträckt, så jämför storlekar i kuber längs samma axel
 	depth.png (optional)	depth.png (valfritt)
 	detail.png (optional)	detail.png (valfritt)
 	direction	riktning
@@ -2070,17 +2079,23 @@
 	fresh	aktuell
 	from	från
 	from the cells	från cellerna
+	front	framifrån
+	front height = side height	höjd framifrån = höjd från sidan
+	front width = top width	bredd framifrån = bredd uppifrån
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponenten vars kalibrering bäst möter siluettens kontur.
 	gores	kilar
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	dess låda på {0} celler är för stor för att söka efter hålrum
 	key	nyckel
 	keys	nycklar
 	leaf slots	lövplatser
+	left	vänster
 	left Render mode	läget Rendera lämnades
 	link	länk
 	make shades	skapa nyanser
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	modellens voxlar hamnar utanför den lokala .vox-lådan på 256 per axel
 	modifier stack	modifierarstack
 	never built	aldrig byggd
 	no noise	inget brus
@@ -2089,6 +2104,8 @@
 	object's slots	objektets platser
 	object_collider	object_collider
 	off	av
+	off {0}: {1}% ({2}% in cubes)	avviker {0}: {1}% ({2}% i kuber)
+	ok {0}: {1}% ({2}% in cubes)	ok {0}: {1}% ({2}% i kuber)
 	origin	origo
 	over budget: {0}	över budget: {0}
 	padding	utfyllnad
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	punkt {0} {1} {2}
 	quantize	kvantisera
 	remove at	ta bort vid
+	right	höger
 	rim	kant
 	ring: active	ring: aktiv
 	round	rund
 	sRGB distance under which a colour reuses an existing slot.	sRGB-avstånd under vilket en färg återanvänder en befintlig plats.
 	scale	skala
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	scenen överskrider .vox-gränsen på 256 per axel för en enskild modell (mått {0}x{1}x{2})
 	script	skript
 	seed	frö
 	seed 	frö 
+	side	sida
+	side length = top length	längd från sidan = längd uppifrån
 	size	storlek
 	skin	skinn
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	plats mörkare [ljusare] per plats, åtskilda med semikolon; platser utan par stannar. Tomt skapar nyanser av varje plats egen färg i lediga palettplatser.
@@ -2126,11 +2147,13 @@
 	the source is missing	källan saknas
 	the view changed	vyn ändrades
 	to	till
+	top	topp
 	triangles {0} of {1}	trianglar {0} av {1}
 	u v pairs separated by semicolons.	u v-par åtskilda med semikolon.
 	use Layer	använd Lager
 	vertex	vertex
 	view colours	vyfärger
+	view {0}	vy {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	hela rektangeln
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Flisor: {0}, gropar: {1}; blottade ytor: {2}, omfärgade celler: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kunde inte kontrolleras: {1}
+	{0} does not apply here.	{0}: går inte att använda här.
 	{0} does not edit voxels in this preview yet.	{0} redigerar inte voxlar i den här förhandsvisningen än.
 	{0} enclosed pockets of {1} empty cells.	{0} slutna fickor med {1} tomma celler.
 	{0} is empty.	{0} är tom.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} delar ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Fördjupningar: {0}; utskurna celler: {1}, tonade: {2}, tillagda ribbceller: {3}; nya nyanser: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} version {1} är nyare än vad denna Froxel läser ({2}); den utelämnades och försvinner när du sparar. Uppdatera Froxel för att behålla den.
+	{0} view, parts: {1} ({2})	{0}, delar: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	vyerna ({0}) bildar inte en 2 x 2-layout: inga namn och inga kontroller
 	{0} voxels selected.	Markerade voxlar: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · bildrutor: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} celler tillagda, {2} borttagna; encellssteg {3} → {4}, längsta raka sträcka {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celler: {1}, på ytplanet)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celler: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokala mesh-enheter: cell (x, y, z) spänner x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` är inte ett tal
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` är inte en plats 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` behöver {2} till {3} tal
 	{0}: a cell is x y z, not `{1}`	{0}: en cell är x y z, inte `{1}`
 	{0}: choose an image or a depth map.	{0}: välj en bild eller en djupkarta.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: beskärning {1}, delning {2} x {3} px, kuber: {4}
 	{0}: fills {1} cells.	{0}: fyller {1} celler.
 	{0}: give {1} whole numbers	{0}: ange {1} heltal
 	{0}: removes {1} voxels, fills {2}.	{0}: tar bort {1} voxlar, fyller {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} separata delar ({2} fristående detaljer, {3} lösa grupper), voxlar utanför den största: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxlar saknar spegelbild över {2}, {3} speglade par har annan färg.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} celler, fyllda: {3}, tunna: {4}, bevarade detaljer: {5}, linjeceller: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-dra flyttar den. Klistra in hamnar på ytan under pekaren.

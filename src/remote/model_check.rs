@@ -82,6 +82,10 @@ pub(crate) fn finding_json(finding: &Finding) -> Value {
             out["kind"] = json!("failed");
             out["error"] = json!(error);
         }
+        Kind::Stopped => {
+            out["kind"] = json!("failed");
+            out["error"] = json!("the check stopped");
+        }
     }
     out
 }

@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	{0} potongan disebar; {1} tidak mendapat tempat.
 	Scene	Adegan
 	Scene JSON	JSON adegan
+	Scene could not be checked: the check stopped	Adegan tidak dapat diperiksa: pemeriksaan terhenti
 	Script	Skrip
 	Sculpt	Pahat
 	Seam	Kampuh
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Bidang Z untuk potongan horizontal alih-alih Lapisan, menaik, misalnya 0 3 8 12. Taruh satu di setiap dek dan lantai jalan.
 	Z up	Z atas
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` dan `{1}` saling menyebut sebagai induk; tautan itu ditinggalkan.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` memiliki sumber modifier berisi {1} voxel; sumber tersimpan memuat paling banyak {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` memiliki tumpukan modifier tetapi tidak memiliki model di file; penyimpanan dihentikan agar tumpukannya tidak hilang.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` memiliki {1} modifier; tumpukan tersimpan memuat paling banyak {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` adalah instans tertaut tetapi tidak memiliki model di file; penyimpanan dihentikan agar tautannya tidak hilang.
 	`{0}` is not a palette index 1..255	`{0}` bukan indeks palet 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` tidak lagi cocok dengan templatnya `{1}` (disunting di luar Froxel); objek itu dibiarkan mandiri.
 	a pattern needs its palette slots, such as 2 3 4	pola memerlukan slot paletnya, misalnya 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	dan {0} lainnya
 	at	di
 	auto	otomatis
+	back	belakang
 	band	pita
 	bone	tulang
 	bones	tulang
 	both	keduanya
+	bottom	bawah
 	box	kotak
 	box {0}..{1} {2}..{3} {4}..{5}	kotak {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	jembatan {0}
 	bytes {0} of {1}	byte {0} dari {1}
+	cannot save an empty grid	kisi kosong tidak dapat disimpan
 	central	tengah
 	centre	pusat
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	konektor {0} {1} {2} → {3} {4} {5}
 	count	jumlah
 	crop x y w h	potong x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	kubus tidak persegi di: {0} (jarak X dan Y berbeda lebih dari 10%): lembar mungkin tertarik, jadi bandingkan ukuran dalam kubus sepanjang sumbu yang sama
 	depth.png (optional)	depth.png (opsional)
 	detail.png (optional)	detail.png (opsional)
 	direction	arah
@@ -2070,17 +2079,23 @@
 	fresh	terkini
 	from	dari
 	from the cells	dari sel
+	front	depan
+	front height = side height	tinggi depan = tinggi samping
+	front width = top width	lebar depan = lebar atas
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma otomatis: eksponen yang kalibrasinya paling cocok dengan kontur siluet.
 	gores	gore
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	kotaknya yang berisi {0} sel terlalu besar untuk dipindai mencari rongga
 	key	kunci
 	keys	kunci
 	leaf slots	slot daun
+	left	kiri
 	left Render mode	keluar dari mode Render
 	link	tautan
 	make shades	buat nuansa
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxel model keluar dari kotak lokal .vox 256 per sumbu
 	modifier stack	tumpukan modifier
 	never built	belum pernah dibangun
 	no noise	tanpa derau
@@ -2089,6 +2104,8 @@
 	object's slots	slot objek
 	object_collider	object_collider
 	off	mati
+	off {0}: {1}% ({2}% in cubes)	tidak cocok {0}: {1}% ({2}% dalam kubus)
+	ok {0}: {1}% ({2}% in cubes)	cocok {0}: {1}% ({2}% dalam kubus)
 	origin	titik asal
 	over budget: {0}	melebihi anggaran: {0}
 	padding	padding
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	titik {0} {1} {2}
 	quantize	kuantisasi
 	remove at	hapus di
+	right	kanan
 	rim	tepian
 	ring: active	cincin: aktif
 	round	bulat
 	sRGB distance under which a colour reuses an existing slot.	Jarak sRGB yang di bawahnya suatu warna memakai ulang slot yang ada.
 	scale	skala
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	adegan melebihi batas .vox 256 per sumbu untuk satu model (ukuran {0}x{1}x{2})
 	script	skrip
 	seed	seed
 	seed 	seed 
+	side	samping
+	side length = top length	panjang samping = panjang atas
 	size	ukuran
 	skin	kulit
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot gelap [terang] per slot, dipisahkan titik koma; slot tanpa pasangan tetap. Kosong membuat nuansa dari warna tiap slot sendiri di slot palet bebas.
@@ -2126,11 +2147,13 @@
 	the source is missing	sumber hilang
 	the view changed	tampilan berubah
 	to	ke
+	top	atas
 	triangles {0} of {1}	segitiga {0} dari {1}
 	u v pairs separated by semicolons.	Pasangan u v dipisahkan titik koma.
 	use Layer	pakai Lapisan
 	vertex	verteks
 	view colours	warna tampilan
+	view {0}	tampilan {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	seluruh persegi panjang
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Serpihan: {0}, lubang: {1}; sisi yang terbuka: {2}, sel diwarnai ulang: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} tidak dapat diperiksa: {1}
+	{0} does not apply here.	{0}: tidak berlaku di sini.
 	{0} does not edit voxels in this preview yet.	{0} belum menyunting voxel di pratinjau ini.
 	{0} enclosed pockets of {1} empty cells.	{0} kantong tertutup berisi {1} sel kosong.
 	{0} is empty.	{0} kosong.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} bagian ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Ceruk: {0}; sel diukir: {1}, diwarnai: {2}, sel rusuk ditambahkan: {3}; nuansa baru: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} versi {1} lebih baru daripada yang dibaca Froxel ini ({2}); bagian itu ditinggalkan dan akan hilang saat disimpan. Perbarui Froxel untuk mempertahankannya.
+	{0} view, parts: {1} ({2})	{0}, bagian: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	{0} tampilan tidak membentuk tata letak 2 x 2: tanpa nama dan tanpa pemeriksaan
 	{0} voxels selected.	{0} voxel dipilih.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} bingkai · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} sel ditambahkan, {2} dihapus; anak tangga satu sel {3} → {4}, bentang lurus terpanjang {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} sel, pada bidang sisi)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} sel)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pada {1}{2}. Unit mesh lokal: sel (x, y, z) merentang x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` bukan angka
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` bukan slot 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` memerlukan {2} sampai {3} angka
 	{0}: a cell is x y z, not `{1}`	{0}: sel berupa x y z, bukan `{1}`
 	{0}: choose an image or a depth map.	{0}: pilih gambar atau peta kedalaman.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: pangkasan {1}, jarak {2} x {3} px, kubus: {4}
 	{0}: fills {1} cells.	{0}: mengisi {1} sel.
 	{0}: give {1} whole numbers	{0}: isi {1} bilangan bulat
 	{0}: removes {1} voxels, fills {2}.	{0}: menghapus {1} voksel, mengisi {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} bagian terpisah ({2} detail tersendiri, {3} kelompok lepas), voksel di luar yang terbesar: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voksel tanpa cermin pada {2}, {3} pasangan cermin berbeda warna.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} sel, terisi: {3}, tipis: {4}, fitur dipertahankan: {5}, sel garis: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-seret memindahkannya. Tempel mendarat di sisi yang ditunjuk.

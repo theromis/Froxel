@@ -16,6 +16,7 @@ use serde_json::{json, Map, Value};
 
 use super::stone::Writes;
 use super::{fill_mode, intersect_writes, opt_bool, opt_f64, opt_str, FillMode};
+use crate::i18n::{message, Arg, Name};
 use crate::state::{Cell, Session};
 use crate::tools::{Background, CarveSpec, Colour, Crop, Ink, Mask, Scale, Side, View};
 
@@ -1209,15 +1210,28 @@ pub(super) fn measure_sheet(params: &Value) -> Result<Value, String> {
         .filter(|(_, v)| square(v) == Some(false))
         .map(|(i, v)| v.name.clone().unwrap_or(i.to_string()))
         .collect();
-    if !stretched.is_empty() {
-        notes.push(format!(
-            "cubes are not square in {} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis",
-            stretched.join(", ")
+    // The names go in as `Name`s, so the panel shows the note translated.
+    let mut not_square = |names: &dyn Arg| {
+        notes.push(message(
+            tr_mark!("cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis"),
+            &[names],
         ));
+    };
+    match stretched.as_slice() {
+        [] => {}
+        [name] => not_square(&Name(name)),
+        [first, second, rest @ ..] => {
+            let pair = tr_fmt!("{0}, {1}", Name(first), Name(second));
+            not_square(
+                &rest
+                    .iter()
+                    .fold(pair, |list, name| tr_fmt!("{0}, {1}", list, Name(name))),
+            );
+        }
     }
     if !sheet.layout {
-        notes.push(format!(
-            "{} views are not a 2 x 2 layout: no names and no checks",
+        notes.push(tr_fmt!(
+            "{0} views are not a 2 x 2 layout: no names and no checks",
             sheet.views.len()
         ));
     }

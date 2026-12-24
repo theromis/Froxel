@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Siroteltu kappaleita: {0}; tilaa ei löytynyt: {1}.
 	Scene	Kohtaus
 	Scene JSON	Näkymän JSON
+	Scene could not be checked: the check stopped	Kohtausta ei voitu tarkistaa: tarkistus keskeytyi
 	Script	Skripti
 	Sculpt	Muotoilu
 	Seam	Sauma
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-tasot vaakaleikkauksille Kerroksen sijaan nousevassa järjestyksessä, esim. 0 3 8 12. Aseta yksi jokaiselle kannelle ja kävelytasolle.
 	Z up	Z ylös
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` ja `{1}` nimeävät toisensa vanhemmikseen; tämä linkki jätettiin pois.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	Objektin `{0}` muokkainlähteessä on vokseleita {1}; tallennetussa voi olla enintään {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	Objektilla `{0}` on muokkainpino mutta ei mallia tiedostossa; tallennus keskeytettiin, jotta pino ei katoa.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	Objektilla `{0}` on muokkaimia {1}; tallennetussa pinossa voi olla enintään {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` on linkitetty ilmentymä, mutta sillä ei ole mallia tiedostossa; tallennus keskeytettiin, jotta linkki ei katoa.
 	`{0}` is not a palette index 1..255	`{0}` ei ole paletin indeksi 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` ei enää vastaa malliaan `{1}` (muokattu Froxelin ulkopuolella); se säilytettiin itsenäisenä objektina.
 	a pattern needs its palette slots, such as 2 3 4	kuvio tarvitsee paletin paikat, esim. 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	ja {0} muuta
 	at	kohdassa
 	auto	auto
+	back	takaa
 	band	vyöhyke
 	bone	luu
 	bones	luut
 	both	molemmat
+	bottom	alhaalta
 	box	laatikko
 	box {0}..{1} {2}..{3} {4}..{5}	laatikko {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	silta {0}
 	bytes {0} of {1}	tavut {0}/{1}
+	cannot save an empty grid	tyhjää ruudukkoa ei voi tallentaa
 	central	keski
 	centre	keskipiste
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	liitin {0} {1} {2} → {3} {4} {5}
 	count	määrä
 	crop x y w h	rajaus x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	kuutiot eivät ole neliöitä näkymissä: {0} (X- ja Y-jako eroavat yli 10%): arkki voi olla venytetty, joten vertaa kokoja kuutioina saman akselin suunnassa
 	depth.png (optional)	depth.png (valinnainen)
 	detail.png (optional)	detail.png (valinnainen)
 	direction	suunta
@@ -2070,17 +2079,23 @@
 	fresh	ajan tasalla
 	from	mistä
 	from the cells	soluista
+	front	edestä
+	front height = side height	korkeus edestä = korkeus sivulta
+	front width = top width	leveys edestä = leveys ylhäältä
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: eksponentti, jonka kalibrointi vastaa parhaiten siluetin ääriviivaa.
 	gores	kiilat
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	sen laatikko on liian suuri onteloiden etsintään, soluja: {0}
 	key	avain
 	keys	avaimet
 	leaf slots	lehtipaikat
+	left	vasemmalta
 	left Render mode	Renderöi-tilasta poistuttiin
 	link	linkki
 	make shades	tee sävyt
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	mallin vokseleita on .vox-muodon paikallisen laatikon (256 akselia kohti) ulkopuolella
 	modifier stack	muokkainpino
 	never built	ei koskaan rakennettu
 	no noise	ei kohinaa
@@ -2089,6 +2104,8 @@
 	object's slots	objektin paikat
 	object_collider	object_collider
 	off	pois
+	off {0}: {1}% ({2}% in cubes)	ei täsmää {0}: {1}% ({2}% kuutioina)
+	ok {0}: {1}% ({2}% in cubes)	täsmää {0}: {1}% ({2}% kuutioina)
 	origin	origo
 	over budget: {0}	yli budjetin: {0}
 	padding	marginaali
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	piste {0} {1} {2}
 	quantize	kvantisoi
 	remove at	poista kohdasta
+	right	oikealta
 	rim	reunus
 	ring: active	rengas: aktiivinen
 	round	pyöreä
 	sRGB distance under which a colour reuses an existing slot.	sRGB-etäisyys, jonka alittava väri käyttää olemassa olevaa paikkaa.
 	scale	skaala
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	kohtaus ylittää .vox-muodon yhden mallin rajan 256 akselia kohti (mitat {0}x{1}x{2})
 	script	skripti
 	seed	siemen
 	seed 	siemen 
+	side	sivulta
+	side length = top length	pituus sivulta = pituus ylhäältä
 	size	koko
 	skin	pinta
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	paikka tummempi [vaaleampi] paikkaa kohti puolipistein erotettuina; paikat ilman paria säilyvät. Tyhjä tekee sävyt kunkin paikan omasta väristä vapaisiin paletin paikkoihin.
@@ -2126,11 +2147,13 @@
 	the source is missing	lähde puuttuu
 	the view changed	näkymä muuttui
 	to	mihin
+	top	ylhäältä
 	triangles {0} of {1}	kolmiot {0}/{1}
 	u v pairs separated by semicolons.	u v -parit puolipistein erotettuina.
 	use Layer	käytä Kerrosta
 	vertex	verteksi
 	view colours	näkymän värit
+	view {0}	näkymä {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	koko suorakulmio
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Lohkeamia: {0}, kuoppia: {1}; paljastuneita tahkoja: {2}, uudelleen väritettyjä soluja: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0}: tarkistus epäonnistui: {1}
+	{0} does not apply here.	{0}: ei käytettävissä tässä.
 	{0} does not edit voxels in this preview yet.	{0} ei vielä muokkaa vokseleita tässä esikatselussa.
 	{0} enclosed pockets of {1} empty cells.	{0} suljettua onkaloa, {1} tyhjää solua.
 	{0} is empty.	{0} on tyhjä.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Osia {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Upotuksia: {0}; leikattuja soluja: {1}, sävytettyjä: {2}, lisättyjä ripasoluja: {3}; uusia sävyjä: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0}-lohkon versio {1} on uudempi kuin tämä Froxel osaa lukea ({2}); se jätettiin pois ja katoaa tallennettaessa. Päivitä Froxel, jotta se säilyy.
+	{0} view, parts: {1} ({2})	{0}, osia: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	näkymät ({0}) eivät muodosta 2 x 2 -asettelua: ei nimiä eikä tarkistuksia
 	{0} voxels selected.	Vokseleita valittu: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · kuvia: {2} · {3} px/vokseli · nivelpiste {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} soluja lisätty {1}, poistettu {2}; yhden solun portaat {3} → {4}, pisin suora jakso {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (soluja: {1}, tahkon tasossa)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (soluja: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, kohteessa {1}{2}. Paikalliset verkon yksiköt: solu (x, y, z) kattaa x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` ei ole luku
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` ei ole paikka 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` tarvitsee {2}–{3} lukua
 	{0}: a cell is x y z, not `{1}`	{0}: solu on x y z, ei `{1}`
 	{0}: choose an image or a depth map.	{0}: valitse kuva tai syvyyskartta.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: rajaus {1}, jako {2} x {3} px, kuutioita: {4}
 	{0}: fills {1} cells.	{0}: täyttää {1} solua.
 	{0}: give {1} whole numbers	{0}: anna {1} kokonaislukua
 	{0}: removes {1} voxels, fills {2}.	{0}: poistaa {1} vokselia, täyttää {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} erillistä osaa ({2} erillistä yksityiskohtaa, {3} irtoryhmää), vokseleita suurimman ulkopuolella: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} vokselilta puuttuu peilipari akselin {2} yli, {3} peiliparia on eriväristä.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} solua, täytettyjä: {3}, ohuita: {4}, säilytettyjä piirteitä: {5}, viivasoluja: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-veto siirtää sitä. Liittäminen osuu osoittimen alla olevaan tahkoon.

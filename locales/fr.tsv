@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	{0} pièces dispersées ; {1} n'ont pas trouvé de place.
 	Scene	Scène
 	Scene JSON	JSON de scène
+	Scene could not be checked: the check stopped	La scène n'a pas pu être vérifiée : la vérification s'est arrêtée
 	Script	Script
 	Sculpt	Sculpter
 	Seam	Jointure
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Plans Z des coupes horizontales au lieu de Calque, croissants, par exemple 0 3 8 12. Placez-en un à chaque pont et niveau praticable.
 	Z up	Z vers le haut
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` et `{1}` se désignent mutuellement comme parent ; ce lien a été écarté.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` a une source de modificateurs de {1} voxels ; une source enregistrée en contient au plus {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` a une pile de modificateurs mais pas de modèle dans le fichier ; l'enregistrement a été arrêté pour ne pas perdre la pile.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` a {1} modificateurs ; une pile enregistrée en contient au plus {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` est une instance liée mais n'a pas de modèle dans le fichier ; l'enregistrement a été arrêté pour ne pas perdre le lien.
 	`{0}` is not a palette index 1..255	`{0}` n'est pas un indice de palette 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` ne correspond plus à son modèle `{1}` (modifié hors de Froxel) ; il a été gardé comme objet indépendant.
 	a pattern needs its palette slots, such as 2 3 4	un motif a besoin de ses emplacements de palette, par exemple 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	et {0} de plus
 	at	à
 	auto	auto
+	back	dos
 	band	bande
 	bone	os
 	bones	os
 	both	les deux
+	bottom	dessous
 	box	boîte
 	box {0}..{1} {2}..{3} {4}..{5}	boîte {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
 	bytes {0} of {1}	octets {0} sur {1}
+	cannot save an empty grid	impossible d'enregistrer une grille vide
 	central	central
 	centre	centre
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	connecteur {0} {1} {2} → {3} {4} {5}
 	count	nombre
 	crop x y w h	cadrage x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	les cubes ne sont pas carrés dans : {0} (les pas en X et Y diffèrent de plus de 10%) : la planche est peut-être étirée, comparez donc les tailles en cubes le long du même axe
 	depth.png (optional)	depth.png (optionnel)
 	detail.png (optional)	detail.png (optionnel)
 	direction	direction
@@ -2070,17 +2079,23 @@
 	fresh	à jour
 	from	depuis
 	from the cells	depuis les cellules
+	front	face
+	front height = side height	hauteur de face = hauteur de côté
+	front width = top width	largeur de face = largeur de dessus
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto : l'exposant dont la calibration correspond le mieux au contour de la silhouette.
 	gores	fuseaux
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	sa boîte de {0} cellules est trop grande pour y chercher des cavités
 	key	clé
 	keys	clés
 	leaf slots	emplacements des feuilles
+	left	gauche
 	left Render mode	sortie du mode Rendu
 	link	lien
 	make shades	créer des teintes
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	des voxels du modèle sortent de la boîte locale .vox de 256 par axe
 	modifier stack	pile de modificateurs
 	never built	jamais construit
 	no noise	sans bruit
@@ -2089,6 +2104,8 @@
 	object's slots	emplacements de l'objet
 	object_collider	object_collider
 	off	désactivé
+	off {0}: {1}% ({2}% in cubes)	écart {0} : {1}% ({2}% en cubes)
+	ok {0}: {1}% ({2}% in cubes)	ok {0} : {1}% ({2}% en cubes)
 	origin	origine
 	over budget: {0}	hors budget : {0}
 	padding	marge
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	point {0} {1} {2}
 	quantize	quantifier
 	remove at	retirer à
+	right	droite
 	rim	bord
 	ring: active	anneau : actif
 	round	rond
 	sRGB distance under which a colour reuses an existing slot.	Distance sRGB sous laquelle une couleur réutilise un emplacement existant.
 	scale	échelle
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	la scène dépasse la limite .vox de 256 par axe pour un seul modèle (dimensions {0}x{1}x{2})
 	script	script
 	seed	graine
 	seed 	graine 
+	side	côté
+	side length = top length	longueur de côté = longueur de dessus
 	size	taille
 	skin	peau
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	emplacement plus sombre [plus clair] par emplacement, séparés par des points-virgules ; les emplacements sans paire restent. Vide crée des teintes de la couleur propre de chaque emplacement dans des emplacements de palette libres.
@@ -2126,11 +2147,13 @@
 	the source is missing	la source manque
 	the view changed	la vue a changé
 	to	vers
+	top	dessus
 	triangles {0} of {1}	triangles {0} sur {1}
 	u v pairs separated by semicolons.	paires u v séparées par des points-virgules.
 	use Layer	utiliser Calque
 	vertex	sommet
 	view colours	couleurs des vues
+	view {0}	vue {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	rectangle entier
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Éclats : {0}, trous : {1} ; faces découvertes : {2}, cellules recolorées : {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} n'a pas pu être vérifié : {1}
+	{0} does not apply here.	{0} : ne s'applique pas ici.
 	{0} does not edit voxels in this preview yet.	{0} ne modifie pas encore les voxels dans cet aperçu.
 	{0} enclosed pockets of {1} empty cells.	{0} poches fermées de {1} cellules vides.
 	{0} is empty.	{0} est vide.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} parties ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Renfoncements : {0} ; cellules creusées : {1}, teintées : {2}, cellules de nervure ajoutées : {3} ; nouvelles teintes : {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} version {1} est plus récent que ce que lit ce Froxel ({2}) ; il a été écarté et sera perdu à l'enregistrement. Mettez Froxel à jour pour le garder.
+	{0} view, parts: {1} ({2})	{0}, parties : {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	les vues ({0}) ne forment pas une disposition 2 x 2 : ni noms ni vérifications
 	{0} voxels selected.	{0} voxels sélectionnés.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · images : {2} · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} cellules ajoutées, {2} retirées ; marches d'une cellule {3} → {4}, plus longue ligne droite {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (cellules : {1}, sur le plan de la face)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (cellules : {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, sur {1}{2}. Unités locales du maillage : la cellule (x, y, z) couvre x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0} :
 	{0}: `{1}` is not a number	{0} : `{1}` n'est pas un nombre
 	{0}: `{1}` is not a slot 1..255	{0} : `{1}` n'est pas un emplacement 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0} : `{1}` doit avoir de {2} à {3} nombres
 	{0}: a cell is x y z, not `{1}`	{0} : une cellule est x y z, pas `{1}`
 	{0}: choose an image or a depth map.	{0} : choisissez une image ou une carte de profondeur.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0} : cadrage {1}, pas {2} x {3} px, cubes : {4}
 	{0}: fills {1} cells.	{0} : remplit {1} cellules.
 	{0}: give {1} whole numbers	{0} : donnez {1} nombres entiers
 	{0}: removes {1} voxels, fills {2}.	{0} : retire {1} voxels, remplit {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0} : {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0} : {1} parties séparées ({2} détails distincts, {3} groupes isolés), voxels hors de la plus grande : {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0} : {1} voxels sans symétrique selon {2}, {3} paires symétriques de couleur différente.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0} : {1} x {2} cellules, remplies : {3}, fines : {4}, détails gardés : {5}, cellules de ligne : {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-glisser le déplace. Coller dépose sur la face survolée.

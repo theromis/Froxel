@@ -7,16 +7,16 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Value};
 
 use super::Session;
-use crate::i18n::Name;
+use crate::i18n::{message, Arg, Name};
 
 /// The views a row can look from, as `carve_from_views` names them.
 pub const SIDES: [(&str, &str); 6] = [
-    (tr_mark!("Front"), "front"),
-    (tr_mark!("Back"), "back"),
-    (tr_mark!("Left (side)"), "left"),
-    (tr_mark!("Right"), "right"),
-    (tr_mark!("Top"), "top"),
-    (tr_mark!("Bottom"), "bottom"),
+    (tr_mark!("Front"), tr_mark!("front")),
+    (tr_mark!("Back"), tr_mark!("back")),
+    (tr_mark!("Left (side)"), tr_mark!("left")),
+    (tr_mark!("Right"), tr_mark!("right")),
+    (tr_mark!("Top"), tr_mark!("top")),
+    (tr_mark!("Bottom"), tr_mark!("bottom")),
 ];
 
 /// The label of the side a reply's view looks from.
@@ -1415,30 +1415,45 @@ impl Session {
         let mut lines = Vec::new();
         let mut views = Vec::new();
         for (index, view) in reply["views"].as_array().into_iter().flatten().enumerate() {
-            let name = view["view"]
-                .as_str()
-                .map_or(format!("view {index}"), str::to_string);
+            let unnamed = tr_fmt!("view {0}", index);
+            let named = view["view"].as_str().map(Name);
+            let name: &dyn Arg = match &named {
+                Some(name) => name,
+                None => &unnamed,
+            };
             let crop: Vec<u64> = view["crop"]
                 .as_array()
                 .into_iter()
                 .flatten()
                 .filter_map(Value::as_u64)
                 .collect();
-            lines.push(format!(
-                "{name}: crop {crop:?}, pitch {} x {} px, {} cubes",
-                view["pitchX"], view["pitchY"], view["cubes"]
+            lines.push(message(
+                tr_mark!("{0}: crop {1}, pitch {2} x {3} px, cubes: {4}"),
+                &[
+                    name,
+                    &format!("{crop:?}"),
+                    &view["pitchX"],
+                    &view["pitchY"],
+                    &view["cubes"],
+                ],
             ));
             if let (Some(name), Ok(crop)) = (view["view"].as_str(), <[u64; 4]>::try_from(crop)) {
                 views.push((name.to_string(), crop));
             }
         }
         for check in reply["checks"].as_array().into_iter().flatten() {
-            lines.push(format!(
-                "{} {}: {}% ({}% in cubes)",
-                if check["ok"] == true { "ok" } else { "off" },
-                check["check"].as_str().unwrap_or(""),
-                check["percent"],
-                check["percentCubes"]
+            let template = if check["ok"] == true {
+                tr_mark!("ok {0}: {1}% ({2}% in cubes)")
+            } else {
+                tr_mark!("off {0}: {1}% ({2}% in cubes)")
+            };
+            lines.push(message(
+                template,
+                &[
+                    &Name(check["check"].as_str().unwrap_or("")),
+                    &check["percent"],
+                    &check["percentCubes"],
+                ],
             ));
         }
         if let Some(parts) = reply.get("parts") {
@@ -1448,9 +1463,9 @@ impl Session {
                 .flatten()
                 .filter_map(|p| p["direction"].as_str())
                 .collect();
-            lines.push(format!(
-                "{} view: {} parts ({})",
-                parts["view"].as_str().unwrap_or(""),
+            lines.push(tr_fmt!(
+                "{0} view, parts: {1} ({2})",
+                Name(parts["view"].as_str().unwrap_or("")),
                 parts["count"],
                 dirs.join(" ")
             ));
@@ -1622,9 +1637,9 @@ impl Session {
             Ok(reply) => {
                 let mut lines = Vec::new();
                 for view in reply["views"].as_array().into_iter().flatten() {
-                    lines.push(format!(
-                        "{}: {} x {} cells, {} inked, {} thin, {} features kept, {} line cells",
-                        view["view"].as_str().unwrap_or("?"),
+                    lines.push(tr_fmt!(
+                        "{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}",
+                        Name(view["view"].as_str().unwrap_or("?")),
                         view["grid"][0],
                         view["grid"][1],
                         view["inked"],

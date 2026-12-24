@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	{0} parça saçıldı; {1} tanesi yer bulamadı.
 	Scene	Sahne
 	Scene JSON	Sahne JSON’u
+	Scene could not be checked: the check stopped	Sahne denetlenemedi: denetim durdu
 	Script	Betik
 	Sculpt	Şekillendir
 	Seam	Derz
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Yatay kesimler için Katman yerine artan sırada Z düzlemleri, örneğin 0 3 8 12. Her güverteye ve yürüme seviyesine bir tane koyun.
 	Z up	Z yukarı
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` ve `{1}` birbirini üst öğe olarak gösteriyor; bu bağlantı dışarıda bırakıldı.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` nesnesinin değiştirici kaynağında {1} voksel var; kaydedilen bir kaynak en fazla {2} tutar.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` nesnesinin değiştirici yığını var ama dosyada modeli yok; yığın kaybolmasın diye kaydetme durduruldu.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` nesnesinde {1} değiştirici var; kaydedilen bir yığın en fazla {2} tutar.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` bağlı bir örnek ama dosyada modeli yok; bağlantı kaybolmasın diye kaydetme durduruldu.
 	`{0}` is not a palette index 1..255	`{0}` 1..255 aralığında bir palet dizini değil
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}`, şablonu `{1}` ile artık eşleşmiyor (Froxel dışında düzenlenmiş); bağımsız nesne olarak tutuldu.
 	a pattern needs its palette slots, such as 2 3 4	bir desen palet yuvalarını gerektirir, örneğin 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	ve {0} tane daha
 	at	konum
 	auto	otomatik
+	back	arka
 	band	bant
 	bone	kemik
 	bones	kemikler
 	both	her ikisi
+	bottom	alt
 	box	kutu
 	box {0}..{1} {2}..{3} {4}..{5}	kutu {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
 	bytes {0} of {1}	bayt {0} / {1}
+	cannot save an empty grid	boş bir ızgara kaydedilemez
 	central	merkezi
 	centre	merkez
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	bağlayıcı {0} {1} {2} → {3} {4} {5}
 	count	sayı
 	crop x y w h	kırp x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	küpler şu görünümlerde kare değil: {0} (X ve Y aralıkları %10'dan fazla farklı): sayfa gerilmiş olabilir, bu yüzden boyutları aynı eksen boyunca küp olarak karşılaştırın
 	depth.png (optional)	depth.png (isteğe bağlı)
 	detail.png (optional)	detail.png (isteğe bağlı)
 	direction	yön
@@ -2070,17 +2079,23 @@
 	fresh	güncel
 	from	kaynak
 	from the cells	hücrelerden
+	front	ön
+	front height = side height	ön yükseklik = yan yükseklik
+	front width = top width	ön genişlik = üst genişlik
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	otomatik gama: kalibrasyonu siluet konturuyla en iyi eşleşen üs.
 	gores	dilimler
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	{0} hücrelik kutusu, boşluk aramak için çok büyük
 	key	anahtar
 	keys	anahtarlar
 	leaf slots	yaprak yuvaları
+	left	sol
 	left Render mode	Render kipinden çıkıldı
 	link	bağlantı
 	make shades	tonlar oluştur
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	modelin vokselleri, eksen başına 256 olan yerel .vox kutusunun dışına çıkıyor
 	modifier stack	değiştirici yığını
 	never built	hiç derlenmedi
 	no noise	gürültü yok
@@ -2089,6 +2104,8 @@
 	object's slots	nesnenin yuvaları
 	object_collider	object_collider
 	off	kapalı
+	off {0}: {1}% ({2}% in cubes)	uymuyor {0}: %{1} (küp olarak %{2})
+	ok {0}: {1}% ({2}% in cubes)	uyuyor {0}: %{1} (küp olarak %{2})
 	origin	orijin
 	over budget: {0}	bütçe aşıldı: {0}
 	padding	kenar boşluğu
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	nokta {0} {1} {2}
 	quantize	nicemle
 	remove at	kaldırma konumu
+	right	sağ
 	rim	kenarlık
 	ring: active	halka: etkin
 	round	yuvarlak
 	sRGB distance under which a colour reuses an existing slot.	Bir rengin mevcut bir yuvayı yeniden kullandığı sRGB mesafesi eşiği.
 	scale	ölçek
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	sahne, .vox biçiminin tek model için eksen başına 256 sınırını aşıyor (boyutlar {0}x{1}x{2})
 	script	betik
 	seed	tohum
 	seed 	tohum 
+	side	yan
+	side length = top length	yan uzunluk = üst uzunluk
 	size	boyut
 	skin	deri
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	yuva başına yuva daha_koyu [daha_açık], noktalı virgülle ayrılmış; çifti olmayan yuvalar kalır. Boş ise her yuvanın kendi renginin tonlarını boş palet yuvalarında oluşturur.
@@ -2126,11 +2147,13 @@
 	the source is missing	kaynak yok
 	the view changed	görünüm değişti
 	to	hedef
+	top	üst
 	triangles {0} of {1}	üçgenler {0} / {1}
 	u v pairs separated by semicolons.	noktalı virgülle ayrılmış u v çiftleri.
 	use Layer	Katman'ı kullan
 	vertex	köşe
 	view colours	görünüm renkleri
+	view {0}	görünüm {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	tüm dikdörtgen
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Yonga: {0}, çukur: {1}; açığa çıkan yüz: {2}, yeniden renklendirilen hücre: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} denetlenemedi: {1}
+	{0} does not apply here.	{0}: burada uygulanamaz.
 	{0} does not edit voxels in this preview yet.	{0} bu önizlemede henüz voksel düzenlemiyor.
 	{0} enclosed pockets of {1} empty cells.	{1} boş hücrelik {0} kapalı cep.
 	{0} is empty.	{0} boş.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	{0} parça ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Girinti: {0}; kesilen hücre: {1}, tonlanan: {2}, eklenen kaburga hücresi: {3}; yeni ton: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} sürüm {1}, bu Froxel'in okuduğundan ({2}) daha yeni; dışarıda bırakıldı ve kaydederken kaybolacak. Korumak için Froxel'i güncelleyin.
+	{0} view, parts: {1} ({2})	{0}, parça: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	{0} görünüm 2 x 2 düzeninde değil: ad ve denetim yok
 	{0} voxels selected.	{0} voksel seçildi.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · {2} kare · {3} px/voksel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} {1} hücre eklendi, {2} kaldırıldı; tek hücrelik basamaklar {3} → {4}, en uzun düz bölüm {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  ({1} hücre, yüz düzleminde)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  ({1} hücre)
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, {1}{2} üzerinde. Yerel mesh birimleri: (x, y, z) hücresi x..x+1 aralığını kaplar.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` bir sayı değil
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` 1..255 aralığında bir yuva değil
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` en az {2}, en çok {3} sayı gerektirir
 	{0}: a cell is x y z, not `{1}`	{0}: bir hücre x y z biçimindedir, `{1}` değil
 	{0}: choose an image or a depth map.	{0}: bir görsel veya derinlik haritası seçin.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: kırpma {1}, aralık {2} x {3} px, küp: {4}
 	{0}: fills {1} cells.	{0}: {1} hücreyi doldurur.
 	{0}: give {1} whole numbers	{0}: {1} tam sayı girin
 	{0}: removes {1} voxels, fills {2}.	{0}: {1} vokseli kaldırır, {2} hücreyi doldurur.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ayrık parça ({2} ayrı ayrıntı, {3} başıboş grup), en büyüğün dışındaki voksel: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {2} ekseninde {1} vokselin aynası yok, {3} ayna çiftinin rengi farklı.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} hücre, dolu: {3}, ince: {4}, korunan özellik: {5}, çizgi hücresi: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-sürükleme onu taşır. Yapıştırma imlecin altındaki yüze yapılır.

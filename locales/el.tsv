@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Διασκορπίστηκαν κομμάτια: {0}· δεν βρήκαν χώρο: {1}.
 	Scene	Σκηνή
 	Scene JSON	JSON σκηνής
+	Scene could not be checked: the check stopped	Η σκηνή δεν ελέγχθηκε: ο έλεγχος σταμάτησε
 	Script	Σενάριο
 	Sculpt	Γλυπτική
 	Seam	Ραφή
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Επίπεδα Z για τις οριζόντιες τομές αντί για τη Στρώση, σε αύξουσα σειρά, όπως 0 3 8 12. Βάλτε ένα σε κάθε κατάστρωμα και επίπεδο βάδισης.
 	Z up	Z πάνω
 	`{0}` and `{1}` name each other as parents; that link was left out.	Τα `{0}` και `{1}` ορίζουν το ένα το άλλο ως γονέα· αυτός ο σύνδεσμος παραλείφθηκε.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	Το `{0}` έχει πηγή τροποποιητών με {1} voxel· μια αποθηκευμένη χωράει έως {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	Το `{0}` έχει στοίβα τροποποιητών αλλά δεν έχει μοντέλο στο αρχείο· η αποθήκευση σταμάτησε για να μη χαθεί η στοίβα.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	Το `{0}` έχει {1} τροποποιητές· μια αποθηκευμένη στοίβα χωράει έως {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	Το `{0}` είναι συνδεδεμένο αντίγραφο αλλά δεν έχει μοντέλο στο αρχείο· η αποθήκευση σταμάτησε για να μη χαθεί ο σύνδεσμος.
 	`{0}` is not a palette index 1..255	`{0}` δεν είναι δείκτης παλέτας 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	Το `{0}` δεν ταιριάζει πια με το πρότυπό του `{1}` (επεξεργασία εκτός Froxel)· έμεινε ως ανεξάρτητο αντικείμενο.
 	a pattern needs its palette slots, such as 2 3 4	ένα μοτίβο χρειάζεται τις θέσεις παλέτας του, όπως 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	και {0} ακόμα
 	at	στο
 	auto	αυτόματο
+	back	πίσω
 	band	ζώνη
 	bone	οστό
 	bones	οστά
 	both	και τα δύο
+	bottom	κάτω
 	box	κουτί
 	box {0}..{1} {2}..{3} {4}..{5}	κουτί {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	γέφυρα {0}
 	bytes {0} of {1}	byte {0} από {1}
+	cannot save an empty grid	ένα κενό πλέγμα δεν μπορεί να αποθηκευτεί
 	central	κεντρική
 	centre	κέντρο
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	σύνδεσμος {0} {1} {2} → {3} {4} {5}
 	count	πλήθος
 	crop x y w h	περικοπή x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	οι κύβοι δεν είναι τετράγωνοι στις όψεις: {0} (τα βήματα X και Y διαφέρουν πάνω από 10%): το φύλλο ίσως είναι παραμορφωμένο, γι' αυτό συγκρίνετε μεγέθη σε κύβους στον ίδιο άξονα
 	depth.png (optional)	depth.png (προαιρετικό)
 	detail.png (optional)	detail.png (προαιρετικό)
 	direction	κατεύθυνση
@@ -2070,17 +2079,23 @@
 	fresh	ενημερωμένο
 	from	από
 	from the cells	από τα κελιά
+	front	μπροστά
+	front height = side height	ύψος μπροστά = ύψος στο πλάι
+	front width = top width	πλάτος μπροστά = πλάτος πάνω
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	γάμμα αυτόματο: ο εκθέτης του οποίου η βαθμονόμηση ταιριάζει καλύτερα με το περίγραμμα της σιλουέτας.
 	gores	άτρακτοι
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	το κουτί του με {0} κελιά είναι πολύ μεγάλο για αναζήτηση κοιλοτήτων
 	key	κλειδί
 	keys	κλειδιά
 	leaf slots	θέσεις φύλλων
+	left	αριστερά
 	left Render mode	έξοδος από τη λειτουργία Απόδοση
 	link	σύνδεσμος
 	make shades	δημιουργία αποχρώσεων
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxel του μοντέλου βγαίνουν από το τοπικό κουτί .vox των 256 ανά άξονα
 	modifier stack	στοίβα τροποποιητών
 	never built	δεν δημιουργήθηκε ποτέ
 	no noise	χωρίς θόρυβο
@@ -2089,6 +2104,8 @@
 	object's slots	θέσεις του αντικειμένου
 	object_collider	object_collider
 	off	ανενεργό
+	off {0}: {1}% ({2}% in cubes)	εκτός {0}: {1}% ({2}% σε κύβους)
+	ok {0}: {1}% ({2}% in cubes)	εντάξει {0}: {1}% ({2}% σε κύβους)
 	origin	αρχή
 	over budget: {0}	πάνω από τον προϋπολογισμό: {0}
 	padding	περιθώριο
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	σημείο {0} {1} {2}
 	quantize	κβάντιση
 	remove at	αφαίρεση στο
+	right	δεξιά
 	rim	χείλος
 	ring: active	δακτύλιος: ενεργή
 	round	στρογγυλό
 	sRGB distance under which a colour reuses an existing slot.	Απόσταση sRGB κάτω από την οποία ένα χρώμα επαναχρησιμοποιεί υπάρχουσα θέση.
 	scale	κλίμακα
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	η σκηνή ξεπερνά το όριο .vox των 256 ανά άξονα για ένα μοντέλο (διαστάσεις {0}x{1}x{2})
 	script	σενάριο
 	seed	σπόρος
 	seed 	σπόρος 
+	side	πλάι
+	side length = top length	μήκος στο πλάι = μήκος πάνω
 	size	μέγεθος
 	skin	επένδυση
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot darker [lighter] ανά θέση, χωρισμένα με ερωτηματικό· οι θέσεις χωρίς ζεύγος μένουν. Κενό φτιάχνει αποχρώσεις του χρώματος κάθε θέσης σε ελεύθερες θέσεις παλέτας.
@@ -2126,11 +2147,13 @@
 	the source is missing	η πηγή λείπει
 	the view changed	η όψη άλλαξε
 	to	σε
+	top	πάνω
 	triangles {0} of {1}	τρίγωνα {0} από {1}
 	u v pairs separated by semicolons.	ζεύγη u v χωρισμένα με ερωτηματικό.
 	use Layer	χρήση Στρώσης
 	vertex	κορυφή
 	view colours	χρώματα όψεων
+	view {0}	όψη {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	όλο το ορθογώνιο
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Θραύσματα: {0}, λάκκοι: {1}· έδρες που αποκαλύφθηκαν: {2}, κελιά που επαναχρωματίστηκαν: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	Το {0} δεν ελέγχθηκε: {1}
+	{0} does not apply here.	{0}: δεν εφαρμόζεται εδώ.
 	{0} does not edit voxels in this preview yet.	Το {0} δεν επεξεργάζεται ακόμη voxel σε αυτή την προεπισκόπηση.
 	{0} enclosed pockets of {1} empty cells.	{0} κλειστοί θύλακες {1} κενών κελιών.
 	{0} is empty.	Το {0} είναι κενό.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Τμήματα: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Εσοχές: {0}· κομμένα κελιά: {1}, χρωματισμένα: {2}, πρόσθετα κελιά νευρώσεων: {3}· νέες αποχρώσεις: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	Η έκδοση {1} του {0} είναι νεότερη από αυτήν που διαβάζει αυτό το Froxel ({2})· παραλείφθηκε και θα χαθεί με την αποθήκευση. Ενημερώστε το Froxel για να τη διατηρήσετε.
+	{0} view, parts: {1} ({2})	{0}, μέρη: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	οι όψεις ({0}) δεν σχηματίζουν διάταξη 2 x 2: χωρίς ονόματα και ελέγχους
 	{0} voxels selected.	Επιλεγμένα voxel: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · καρέ: {2} · {3} px/voxel · άξονας {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} προστέθηκαν κελιά {1}, αφαιρέθηκαν {2}· σκαλιά ενός κελιού {3} → {4}, μεγαλύτερη ευθεία σειρά {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (κελιά: {1}, στο επίπεδο της έδρας)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (κελιά: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, στο {1}{2}. Τοπικές μονάδες πλέγματος: το κελί (x, y, z) εκτείνεται x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` δεν είναι αριθμός
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` δεν είναι θέση 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: το `{1}` χρειάζεται {2} έως {3} αριθμούς
 	{0}: a cell is x y z, not `{1}`	{0}: ένα κελί είναι x y z, όχι `{1}`
 	{0}: choose an image or a depth map.	{0}: επιλέξτε εικόνα ή χάρτη βάθους.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: περικοπή {1}, βήμα {2} x {3} px, κύβοι: {4}
 	{0}: fills {1} cells.	{0}: γεμίζει {1} κελιά.
 	{0}: give {1} whole numbers	{0}: δώστε {1} ακέραιους αριθμούς
 	{0}: removes {1} voxels, fills {2}.	{0}: αφαιρεί {1} voxel, γεμίζει {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} ασύνδετα μέρη ({2} ξεχωριστές λεπτομέρειες, {3} σκόρπιες ομάδες), voxel έξω από το μεγαλύτερο: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxel χωρίς κατοπτρικό ως προς {2}, {3} κατοπτρικά ζεύγη με άλλο χρώμα.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} κελιά, γεμάτα: {3}, λεπτά: {4}, χαρακτηριστικά που κρατήθηκαν: {5}, κελιά γραμμών: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	Το ⌘-σύρσιμο το μετακινεί. Η επικόλληση πέφτει στην έδρα κάτω από τον δείκτη.

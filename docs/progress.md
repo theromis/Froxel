@@ -78,7 +78,7 @@ when the state below changes.
   three interface fixes came of it); the iPhone was not attached, so it
   stays open. The plan entry lists what is left.
 - Recovery in 0.7.0 keeps one copy, since 0.8.0 one per document.
-- `cargo test --offline --bin froxel` passes 1291 tests (9 ignored).
+- `cargo test --offline --bin froxel` passes 1292 tests (9 ignored).
   `cargo clippy --offline --all-targets` is clean with Homebrew's clippy and
   with rustup's (`PATH=$HOME/.cargo/bin:$PATH`, the Android toolchain's).
 - The moto g6 runs a release build of `9e7b3d5` (2026-12-16); the iPhone

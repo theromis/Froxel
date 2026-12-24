@@ -259,7 +259,7 @@ fn the_panel_measures_and_fills_the_carve_rows() {
         session.status
     );
     let lines = &session.silhouette.measure.lines;
-    assert!(lines.iter().any(|l| l.contains("6 parts")), "{lines:?}");
+    assert!(lines.iter().any(|l| l.contains("parts: 6")), "{lines:?}");
     session.use_measured_crops();
     let rows = &session.silhouette.carve.views;
     let crops: Vec<(&str, &str)> = rows

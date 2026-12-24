@@ -318,6 +318,78 @@ fn only_messages_and_names_are_translated_in_a_message() {
     }
 }
 
+/// The reports under a panel's button and the reasons of a refused save or
+/// check are English in the session and translated where drawn.
+#[test]
+fn reports_and_reasons_are_translated_where_drawn() {
+    use crate::state::{check, Session};
+    let too_large = "its box of {0} cells is too large to scan for cavities";
+    let far = [((0, 0, 0), 1u8), ((600, 600, 600), 1)]
+        .into_iter()
+        .collect();
+    let reason = check::cavities(&far).unwrap_err();
+    let failed = check::Finding {
+        object: 0,
+        name: "Body".into(),
+        kind: check::Kind::Failed(reason.clone()),
+    };
+    let mut wide = Session::new();
+    wide.replace_empty();
+    wide.objects[0].cells = [((0, 0, 0), 1u8), ((300, 0, 0), 1)].into_iter().collect();
+    let save = wide.vox_bytes().unwrap_err();
+    assert_eq!(
+        save,
+        "scene exceeds .vox single-model limit of 256 per axis (bounds 301x1x1)"
+    );
+    let names = tr_fmt!("{0}, {1}", Name("front"), Name("side"));
+    let line = message(
+        "{0}: crop {1}, pitch {2} x {3} px, cubes: {4}",
+        &[&Name("front"), &"[1, 2, 3, 4]", &8.5, &9, &"[2.0,3.0]"],
+    );
+    assert_eq!(
+        line,
+        "front: crop [1, 2, 3, 4], pitch 8.5 x 9 px, cubes: [2.0,3.0]"
+    );
+    for code in codes() {
+        let volume = 603u64.pow(3);
+        let shown_reason = filled_in(code, too_large, &[&volume]);
+        assert_eq!(shown_in(code, &reason), shown_reason);
+        set_for_this_thread(code);
+        let shown = failed.shown_text();
+        set_for_this_thread("en");
+        assert_eq!(
+            shown,
+            filled_in(
+                code,
+                "{0} could not be checked: {1}",
+                &[&"Body", &shown_reason]
+            )
+        );
+        assert_eq!(shown_in(code, &failed.text()), shown);
+        assert_eq!(
+            shown_in(code, &save),
+            filled_in(
+                code,
+                "scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})",
+                &[&301, &1, &1]
+            )
+        );
+        let front = tr_in_language(code, "front");
+        assert_eq!(
+            shown_in(code, &names),
+            filled_in(code, "{0}, {1}", &[&front, &tr_in_language(code, "side")])
+        );
+        assert_eq!(
+            shown_in(code, &line),
+            filled_in(
+                code,
+                "{0}: crop {1}, pitch {2} x {3} px, cubes: {4}",
+                &[&front, &"[1, 2, 3, 4]", &8.5, &9, &"[2.0,3.0]"]
+            )
+        );
+    }
+}
+
 #[test]
 fn the_oldest_messages_are_forgotten() {
     let mut built = Built::default();

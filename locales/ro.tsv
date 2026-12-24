@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Piese împrăștiate: {0}; fără loc: {1}.
 	Scene	Scenă
 	Scene JSON	JSON scenă
+	Scene could not be checked: the check stopped	Scena nu a putut fi verificată: verificarea s-a oprit
 	Script	Script
 	Sculpt	Sculptare
 	Seam	Îmbinare
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Plane Z pentru tăieturile orizontale în loc de Strat, în ordine crescătoare, de exemplu 0 3 8 12. Puneți câte unul pe fiecare punte și nivel de mers.
 	Z up	Z sus
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` și `{1}` se indică reciproc ca părinte; această legătură a fost omisă.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	Sursa modificatorilor pentru `{0}` are voxeli: {1}; una salvată poate avea cel mult {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` are o stivă de modificatori, dar nu are model în fișier; salvarea a fost oprită ca să nu se piardă stiva.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` are modificatori: {1}; o stivă salvată poate avea cel mult {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` este o instanță legată, dar nu are model în fișier; salvarea a fost oprită ca să nu se piardă legătura.
 	`{0}` is not a palette index 1..255	`{0}` nu este un indice de paletă 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` nu mai corespunde șablonului său `{1}` (editat în afara Froxel); a rămas obiect independent.
 	a pattern needs its palette slots, such as 2 3 4	un model are nevoie de sloturile sale din paletă, de exemplu 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	și încă {0}
 	at	la
 	auto	auto
+	back	spate
 	band	bandă
 	bone	os
 	bones	oase
 	both	ambele
+	bottom	jos
 	box	cutie
 	box {0}..{1} {2}..{3} {4}..{5}	cutie {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bridge {0}
 	bytes {0} of {1}	octeți {0} din {1}
+	cannot save an empty grid	o grilă goală nu poate fi salvată
 	central	central
 	centre	centru
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	conector {0} {1} {2} → {3} {4} {5}
 	count	număr
 	crop x y w h	decupare x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	cuburile nu sunt pătrate în: {0} (pașii pe X și Y diferă cu peste 10%): planșa poate fi deformată, deci compară dimensiunile în cuburi de-a lungul aceleiași axe
 	depth.png (optional)	depth.png (opțional)
 	detail.png (optional)	detail.png (opțional)
 	direction	direcție
@@ -2070,17 +2079,23 @@
 	fresh	la zi
 	from	de la
 	from the cells	din celule
+	front	față
+	front height = side height	înălțime din față = înălțime din lateral
+	front width = top width	lățime din față = lățime de sus
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: exponentul a cărui calibrare se potrivește cel mai bine cu conturul siluetei.
 	gores	felii
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	cutia lui este prea mare pentru căutarea cavităților, celule: {0}
 	key	cheie
 	keys	chei
 	leaf slots	sloturi frunze
+	left	stânga
 	left Render mode	ieșire din modul Randare
 	link	legătură
 	make shades	creează nuanțe
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	voxelii modelului ies din cutia locală .vox de 256 pe axă
 	modifier stack	stivă de modificatori
 	never built	niciodată construit
 	no noise	fără zgomot
@@ -2089,6 +2104,8 @@
 	object's slots	sloturile obiectului
 	object_collider	object_collider
 	off	oprit
+	off {0}: {1}% ({2}% in cubes)	nu corespunde {0}: {1}% ({2}% în cuburi)
+	ok {0}: {1}% ({2}% in cubes)	corespunde {0}: {1}% ({2}% în cuburi)
 	origin	origine
 	over budget: {0}	peste buget: {0}
 	padding	margine
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	punct {0} {1} {2}
 	quantize	cuantizare
 	remove at	elimină la
+	right	dreapta
 	rim	bordură
 	ring: active	inel: activ
 	round	rotund
 	sRGB distance under which a colour reuses an existing slot.	Distanța sRGB sub care o culoare refolosește un slot existent.
 	scale	scară
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	scena depășește limita .vox de 256 pe axă pentru un singur model (dimensiuni {0}x{1}x{2})
 	script	script
 	seed	sămânță
 	seed 	sămânță 
+	side	lateral
+	side length = top length	lungime din lateral = lungime de sus
 	size	mărime
 	skin	piele
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot mai_închis [mai_deschis] per slot, separate prin punct și virgulă; sloturile fără pereche rămân. Gol creează nuanțe ale culorii proprii a fiecărui slot în sloturi libere ale paletei.
@@ -2126,11 +2147,13 @@
 	the source is missing	sursa lipsește
 	the view changed	vederea s-a schimbat
 	to	la
+	top	sus
 	triangles {0} of {1}	triunghiuri {0} din {1}
 	u v pairs separated by semicolons.	perechi u v separate prin punct și virgulă.
 	use Layer	folosește Strat
 	vertex	vârf
 	view colours	culorile vederii
+	view {0}	vederea {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	tot dreptunghiul
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Așchii: {0}, gropi: {1}; fețe descoperite: {2}, celule recolorate: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} nu a putut fi verificat: {1}
+	{0} does not apply here.	{0}: nu se aplică aici.
 	{0} does not edit voxels in this preview yet.	{0} nu editează încă voxeli în această previzualizare.
 	{0} enclosed pockets of {1} empty cells.	Buzunare închise: {0}; celule goale: {1}.
 	{0} is empty.	{0} este gol.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Părți: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Adâncituri: {0}; celule tăiate: {1}, nuanțate: {2}, celule de nervură adăugate: {3}; nuanțe noi: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} versiunea {1} este mai nouă decât cea citită de acest Froxel ({2}); a fost omisă și se va pierde la salvare. Actualizează Froxel ca s-o păstrezi.
+	{0} view, parts: {1} ({2})	{0}, părți: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	vederile ({0}) nu formează o dispunere 2 x 2: fără nume și fără verificări
 	{0} voxels selected.	Voxeli selectați: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · cadre: {2} · {3} px/voxel · pivot {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} celule adăugate {1}, eliminate {2}; trepte de o celulă {3} → {4}, cea mai lungă porțiune dreaptă {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celule: {1}, pe planul feței)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celule: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, pe {1}{2}. Unități locale ale mesh-ului: celula (x, y, z) acoperă x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` nu este un număr
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` nu este un slot 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` are nevoie de {2} până la {3} numere
 	{0}: a cell is x y z, not `{1}`	{0}: o celulă este x y z, nu `{1}`
 	{0}: choose an image or a depth map.	{0}: alege o imagine sau o hartă de adâncime.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: decupaj {1}, pas {2} x {3} px, cuburi: {4}
 	{0}: fills {1} cells.	{0}: umple {1} celule.
 	{0}: give {1} whole numbers	{0}: introdu {1} numere întregi
 	{0}: removes {1} voxels, fills {2}.	{0}: elimină {1} voxeli, umple {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} părți separate ({2} detalii distincte, {3} grupuri răzlețe), voxeli în afara celei mai mari: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxeli fără pereche în oglindă pe {2}, {3} perechi în oglindă cu altă culoare.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} celule, umplute: {3}, subțiri: {4}, trăsături păstrate: {5}, celule de linie: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-tragere îl mută. Lipirea ajunge pe fața de sub cursor.

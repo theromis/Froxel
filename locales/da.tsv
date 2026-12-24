@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Spredte stykker: {0}; uden plads: {1}.
 	Scene	Scene
 	Scene JSON	Scene-JSON
+	Scene could not be checked: the check stopped	Scenen kunne ikke kontrolleres: kontrollen stoppede
 	Script	Script
 	Sculpt	Skulptér
 	Seam	Søm
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Z-planer til de vandrette snit i stedet for Lag, stigende, f.eks. 0 3 8 12. Læg ét på hvert dæk og gangniveau.
 	Z up	Z op
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` og `{1}` angiver hinanden som forælder; den forbindelse blev udeladt.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	`{0}` har en modifikatorkilde på {1} voxels; en gemt kilde rummer højst {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` har en modifikatorstak, men ingen model i filen; lagringen blev stoppet, så stakken ikke går tabt.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` har {1} modifikatorer; en gemt stak rummer højst {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` er en sammenkædet instans, men har ingen model i filen; lagringen blev stoppet, så sammenkædningen ikke går tabt.
 	`{0}` is not a palette index 1..255	`{0}` er ikke et paletindeks 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` svarer ikke længere til sin skabelon `{1}` (redigeret uden for Froxel); det blev beholdt som et selvstændigt objekt.
 	a pattern needs its palette slots, such as 2 3 4	et mønster kræver sine paletpladser, f.eks. 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	og {0} mere
 	at	ved
 	auto	auto
+	back	bagfra
 	band	bånd
 	bone	knogle
 	bones	knogler
 	both	begge
+	bottom	bund
 	box	boks
 	box {0}..{1} {2}..{3} {4}..{5}	boks {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	bro {0}
 	bytes {0} of {1}	bytes {0} af {1}
+	cannot save an empty grid	et tomt gitter kan ikke gemmes
 	central	midte
 	centre	midte
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	forbinder {0} {1} {2} → {3} {4} {5}
 	count	antal
 	crop x y w h	udsnit x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	terningerne er ikke kvadratiske i {0} (afstanden i X og Y afviger mere end 10%): arket kan være strakt, så sammenlign størrelser i terninger langs samme akse
 	depth.png (optional)	depth.png (valgfri)
 	detail.png (optional)	detail.png (valgfri)
 	direction	retning
@@ -2070,17 +2079,23 @@
 	fresh	opdateret
 	from	fra
 	from the cells	fra cellerne
+	front	forfra
+	front height = side height	højde forfra = højde fra siden
+	front width = top width	bredde forfra = bredde fra toppen
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	gamma auto: den eksponent, hvis kalibrering bedst møder silhuettens kontur.
 	gores	kiler
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	dets boks på {0} celler er for stor til at søge efter hulrum
 	key	nøgle
 	keys	nøgler
 	leaf slots	bladpladser
+	left	venstre
 	left Render mode	Rendertilstand blev forladt
 	link	sammenkædning
 	make shades	lav nuancer
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	modellens voxels går ud over den lokale .vox-boks på 256 pr. akse
 	modifier stack	modifikatorstak
 	never built	aldrig bygget
 	no noise	ingen støj
@@ -2089,6 +2104,8 @@
 	object's slots	objektets pladser
 	object_collider	object_collider
 	off	fra
+	off {0}: {1}% ({2}% in cubes)	afviger {0}: {1}% ({2}% i terninger)
+	ok {0}: {1}% ({2}% in cubes)	ok {0}: {1}% ({2}% i terninger)
 	origin	origo
 	over budget: {0}	over budget: {0}
 	padding	udfyldning
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	punkt {0} {1} {2}
 	quantize	kvantisér
 	remove at	fjern ved
+	right	højre
 	rim	kant
 	ring: active	ring: aktiv
 	round	rund
 	sRGB distance under which a colour reuses an existing slot.	sRGB-afstand, under hvilken en farve genbruger en eksisterende plads.
 	scale	skala
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	scenen overskrider .vox-grænsen på 256 pr. akse for én model (mål {0}x{1}x{2})
 	script	script
 	seed	frø
 	seed 	frø 
+	side	side
+	side length = top length	længde fra siden = længde fra toppen
 	size	størrelse
 	skin	hud
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	plads mørkere [lysere] pr. plads, adskilt med semikolon; pladser uden par bliver. Tom laver nuancer af hver plads' egen farve i ledige paletpladser.
@@ -2126,11 +2147,13 @@
 	the source is missing	kilden mangler
 	the view changed	visningen blev ændret
 	to	til
+	top	top
 	triangles {0} of {1}	trekanter {0} af {1}
 	u v pairs separated by semicolons.	u v-par adskilt med semikolon.
 	use Layer	brug Lag
 	vertex	vertex
 	view colours	visningsfarver
+	view {0}	visning {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	hele rektanglet
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Flis: {0}, huller: {1}; blottede flader: {2}, omfarvede celler: {3}.
 	{0} cm	{0} cm
 	{0} could not be checked: {1}	{0} kunne ikke kontrolleres: {1}
+	{0} does not apply here.	{0}: kan ikke bruges her.
 	{0} does not edit voxels in this preview yet.	{0} redigerer endnu ikke voxels i denne forhåndsvisning.
 	{0} enclosed pockets of {1} empty cells.	{0} lukkede lommer med {1} tomme celler.
 	{0} is empty.	{0} er tom.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Dele: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Fordybninger: {0}; udskårne celler: {1}, tonede: {2}, tilføjede ribbeceller: {3}; nye nuancer: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} version {1} er nyere, end denne Froxel kan læse ({2}); den blev udeladt og går tabt, når du gemmer. Opdatér Froxel for at beholde den.
+	{0} view, parts: {1} ({2})	{0}, dele: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	visningerne ({0}) danner ikke et 2 x 2-layout: ingen navne og ingen tjek
 	{0} voxels selected.	Markerede voxels: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · billeder: {2} · {3} px/voxel · pivotpunkt {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} celler tilføjet: {1}, fjernet: {2}; étcelle-trin {3} → {4}, længste lige stræk {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (celler: {1}, på fladeplanet)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (celler: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, på {1}{2}. Lokale mesh-enheder: celle (x, y, z) spænder x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` er ikke et tal
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` er ikke en plads 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` skal have {2} til {3} tal
 	{0}: a cell is x y z, not `{1}`	{0}: en celle er x y z, ikke `{1}`
 	{0}: choose an image or a depth map.	{0}: vælg et billede eller et dybdekort.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: beskæring {1}, afstand {2} x {3} px, terninger: {4}
 	{0}: fills {1} cells.	{0}: udfylder {1} celler.
 	{0}: give {1} whole numbers	{0}: angiv {1} heltal
 	{0}: removes {1} voxels, fills {2}.	{0}: fjerner {1} voxels, udfylder {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: {1} adskilte dele ({2} separate detaljer, {3} løse grupper), voxels uden for den største: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: {1} voxels uden spejlbillede over {2}, {3} spejlede par med anden farve.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} celler, udfyldte: {3}, tynde: {4}, bevarede detaljer: {5}, linjeceller: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-træk flytter den. Indsæt lander på fladen under markøren.

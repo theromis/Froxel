@@ -1528,6 +1528,7 @@
 	Scattered {0} pieces; {1} found no room.	Разпръснати парчета: {0}; без място: {1}.
 	Scene	Сцена
 	Scene JSON	JSON на сцена
+	Scene could not be checked: the check stopped	Сцената не бе проверена: проверката прекъсна
 	Script	Скрипт
 	Sculpt	Скулптиране
 	Seam	Шев
@@ -2029,6 +2030,10 @@
 	Z planes for the horizontal cuts instead of Layer, ascending, such as 0 3 8 12. Put one on each deck and walking level.	Равнини по Z за хоризонталните разрези вместо Слой, във възходящ ред, например 0 3 8 12. Сложете по една на всяка палуба и ниво за ходене.
 	Z up	Z нагоре
 	`{0}` and `{1}` name each other as parents; that link was left out.	`{0}` и `{1}` се посочват взаимно като родители; тази връзка е пропусната.
+	`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.	Източникът на модификаторите на `{0}` има воксели: {1}; запазеният побира най-много {2}.
+	`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.	`{0}` има стек модификатори, но няма модел във файла; записът бе спрян, за да не се загуби стекът.
+	`{0}` has {1} modifiers; a saved stack holds at most {2}.	`{0}` има модификатори: {1}; запазеният стек побира най-много {2}.
+	`{0}` is a linked instance but has no model in the file; the save was stopped so the link is not lost.	`{0}` е свързан екземпляр, но няма модел във файла; записът бе спрян, за да не се загуби връзката.
 	`{0}` is not a palette index 1..255	`{0}` не е индекс от палитрата 1..255
 	`{0}` no longer matches its template `{1}` (edited outside Froxel); it was kept as an independent object.	`{0}` вече не съвпада с шаблона си `{1}` (редактиран извън Froxel); оставен е като независим обект.
 	a pattern needs its palette slots, such as 2 3 4	шарката изисква своите слотове от палитрата, например 2 3 4
@@ -2038,14 +2043,17 @@
 	and {0} more	и още {0}
 	at	при
 	auto	авто
+	back	отзад
 	band	ивица
 	bone	кост
 	bones	кости
 	both	и двете
+	bottom	отдолу
 	box	кутия
 	box {0}..{1} {2}..{3} {4}..{5}	кутия {0}..{1} {2}..{3} {4}..{5}
 	bridge {0}	мост {0}
 	bytes {0} of {1}	байтове {0} от {1}
+	cannot save an empty grid	празна решетка не може да се запази
 	central	централна
 	centre	център
 	concept.png	concept.png
@@ -2053,6 +2061,7 @@
 	connector {0} {1} {2} → {3} {4} {5}	съединител {0} {1} {2} → {3} {4} {5}
 	count	брой
 	crop x y w h	изрязване x y w h
+	cubes are not square in {0} (pitchX and pitchY differ by more than 10%): the sheet may be stretched, so compare sizes in cubes along the same axis	кубчетата не са квадратни в изгледите: {0} (стъпките по X и Y се различават с над 10%): листът може да е разтегнат, затова сравнявайте размерите в кубчета по една и съща ос
 	depth.png (optional)	depth.png (незадължително)
 	detail.png (optional)	detail.png (незадължително)
 	direction	посока
@@ -2070,17 +2079,23 @@
 	fresh	актуален
 	from	от
 	from the cells	от клетките
+	front	отпред
+	front height = side height	височина отпред = височина отстрани
+	front width = top width	ширина отпред = ширина отгоре
 	gamma auto: the exponent whose calibration meets the silhouette contour best.	гама авто: степента, чиято калибровка най-добре съвпада с контура на силуета.
 	gores	сегменти
 	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6	head 12 30 14\nbody bone=body\ntail 12 2 6 | 0 -1 0 12 6 6
+	its box of {0} cells is too large to scan for cavities	кутията му е твърде голяма за търсене на кухини, клетки: {0}
 	key	ключ
 	keys	ключове
 	leaf slots	слотове за листа
+	left	отляво
 	left Render mode	изход от режим Рендер
 	link	връзка
 	make shades	създай нюанси
 	mask.png	mask.png
 	mesh.glb	mesh.glb
+	model voxels escape the .vox 256-per-axis local box	вокселите на модела излизат извън локалната кутия на .vox от 256 по ос
 	modifier stack	стек модификатори
 	never built	още не е изграден
 	no noise	без шум
@@ -2089,6 +2104,8 @@
 	object's slots	слотовете на обекта
 	object_collider	object_collider
 	off	изкл.
+	off {0}: {1}% ({2}% in cubes)	не съвпада {0}: {1}% ({2}% в кубчета)
+	ok {0}: {1}% ({2}% in cubes)	съвпада {0}: {1}% ({2}% в кубчета)
 	origin	начало
 	over budget: {0}	над бюджета: {0}
 	padding	отстъп
@@ -2100,14 +2117,18 @@
 	point {0} {1} {2}	точка {0} {1} {2}
 	quantize	квантуване
 	remove at	премахване при
+	right	отдясно
 	rim	ръб
 	ring: active	пръстен: активен
 	round	заоблено
 	sRGB distance under which a colour reuses an existing slot.	sRGB разстояние, под което цветът преизползва съществуващ слот.
 	scale	мащаб
+	scene exceeds .vox single-model limit of 256 per axis (bounds {0}x{1}x{2})	сцената надхвърля ограничението на .vox от 256 по ос за един модел (размери {0}x{1}x{2})
 	script	скрипт
 	seed	семе
 	seed 	семе 
+	side	отстрани
+	side length = top length	дължина отстрани = дължина отгоре
 	size	размер
 	skin	обвивка
 	slot darker [lighter] per slot, separated by semicolons; slots without a pair stay. Empty makes shades of each slot's own colour in free palette slots.	slot darker [lighter] за всеки слот, разделени с точка и запетая; слотовете без двойка остават. Празно създава нюанси на собствения цвят на всеки слот в свободни слотове на палитрата.
@@ -2126,11 +2147,13 @@
 	the source is missing	източникът липсва
 	the view changed	изгледът се промени
 	to	до
+	top	отгоре
 	triangles {0} of {1}	триъгълници {0} от {1}
 	u v pairs separated by semicolons.	двойки u v, разделени с точка и запетая.
 	use Layer	използвай Слой
 	vertex	върхове
 	view colours	цветове на изгледите
+	view {0}	изглед {0}
 	view.png	view.png
 	views.png	views.png
 	whole rectangle	целият правоъгълник
@@ -2150,6 +2173,7 @@
 	{0} chips and {1} pits; {2} faces broken, {3} cells recoloured.	Отломки: {0}, ями: {1}; открити стени: {2}, преоцветени клетки: {3}.
 	{0} cm	{0} см
 	{0} could not be checked: {1}	{0}: проверката не бе възможна: {1}
+	{0} does not apply here.	{0}: тук не е приложимо.
 	{0} does not edit voxels in this preview yet.	{0} все още не редактира воксели в този преглед.
 	{0} enclosed pockets of {1} empty cells.	Затворени празнини: {0}, празни клетки: {1}.
 	{0} is empty.	{0}: празно.
@@ -2160,6 +2184,8 @@
 	{0} parts ({1}).	Части: {0} ({1}).
 	{0} recesses: {1} cells cut, {2} toned, {3} rib cells added; {4} new shades	Вдлъбнатини: {0}; изрязани клетки: {1}, оцветени: {2}, добавени клетки на ребрата: {3}; нови нюанси: {4}
 	{0} version {1} is newer than this Froxel reads ({2}); it was left out, and saving will drop it. Update Froxel to keep it.	{0} версия {1} е по-нова от тази, която този Froxel чете ({2}); пропусната е и ще се загуби при запис. Обновете Froxel, за да я запазите.
+	{0} view, parts: {1} ({2})	{0}, части: {1} ({2})
+	{0} views are not a 2 x 2 layout: no names and no checks	изгледите ({0}) не са подредени 2 x 2: няма имена и проверки
 	{0} voxels selected.	Избрани воксели: {0}.
 	{0} x {1} px · frames: {2} · {3} px/voxel · pivot {4}, {5}	{0} x {1} px · кадри: {2} · {3} px/воксел · опорна точка {4}, {5}
 	{0} {1} cells added, {2} removed; one-cell steps {3} → {4}, longest straight run {5} → {6}.	{0} добавени клетки: {1}, премахнати: {2}; стъпала от една клетка {3} → {4}, най-дълъг прав участък {5} → {6}.
@@ -2174,6 +2200,7 @@
 	{0} × {0}  (cells: {1}, on face plane)	{0} × {0}  (клетки: {1}, в равнината на стената)
 	{0} × {0} × {0}  (cells: {1})	{0} × {0} × {0}  (клетки: {1})
 	{0}, on {1}{2}. Local mesh units: cell (x, y, z) spans x..x+1.	{0}, върху {1}{2}. Локални единици на мрежата: клетка (x, y, z) обхваща x..x+1.
+	{0}, {1}	{0}, {1}
 	{0}:	{0}:
 	{0}: `{1}` is not a number	{0}: `{1}` не е число
 	{0}: `{1}` is not a slot 1..255	{0}: `{1}` не е слот 1..255
@@ -2181,6 +2208,7 @@
 	{0}: `{1}` needs {2} to {3} numbers	{0}: `{1}` изисква брой числа от {2} до {3}
 	{0}: a cell is x y z, not `{1}`	{0}: клетката е x y z, не `{1}`
 	{0}: choose an image or a depth map.	{0}: изберете изображение или карта на дълбочината.
+	{0}: crop {1}, pitch {2} x {3} px, cubes: {4}	{0}: кадър {1}, стъпка {2} x {3} px, кубчета: {4}
 	{0}: fills {1} cells.	{0}: запълва клетки: {1}.
 	{0}: give {1} whole numbers	{0}: въведете цели числа (брой: {1})
 	{0}: removes {1} voxels, fills {2}.	{0}: премахва воксели: {1}, запълва: {2}.
@@ -2188,4 +2216,5 @@
 	{0}: {1}	{0}: {1}
 	{0}: {1} disconnected parts ({2} separate details, {3} stray groups), voxels outside the largest: {4}.	{0}: несвързани части: {1} (отделни детайли: {2}, дребни групи: {3}), воксели извън най-голямата: {4}.
 	{0}: {1} voxels have no mirror across {2}, {3} mirrored pairs differ in colour.	{0}: воксели без огледална двойка по {2}: {1}, двойки в различен цвят: {3}.
+	{0}: {1} x {2} cells, inked: {3}, thin: {4}, features kept: {5}, line cells: {6}	{0}: {1} x {2} клетки, запълнени: {3}, тънки: {4}, запазени черти: {5}, клетки от линии: {6}
 	⌘-drag moves it. Paste lands on the hovered face.	⌘-влачене я мести. Поставянето попада върху стената под курсора.

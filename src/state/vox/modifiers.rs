@@ -38,8 +38,8 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
             continue;
         }
         let Some(trn) = trns.get(index).copied().flatten() else {
-            return Err(format!(
-                "`{}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.",
+            return Err(tr_fmt!(
+                "`{0}` has a modifier stack but no model in the file; the save was stopped so the stack is not lost.",
                 object.name
             ));
         };
@@ -57,17 +57,19 @@ pub(crate) fn encode(objects: &[Volume], trns: &[Option<i32>]) -> Result<Option<
     for (object, _) in &kept {
         let stack = object.modifiers.as_ref().expect("kept");
         if stack.modifiers.len() > MAX_MODIFIERS {
-            return Err(format!(
-                "`{}` has {} modifiers; a saved stack holds at most {MAX_MODIFIERS}.",
+            return Err(tr_fmt!(
+                "`{0}` has {1} modifiers; a saved stack holds at most {2}.",
                 object.name,
-                stack.modifiers.len()
+                stack.modifiers.len(),
+                MAX_MODIFIERS
             ));
         }
         if stack.source.len() > MAX_SOURCE {
-            return Err(format!(
-                "`{}` has a modifier source of {} voxels; a saved one holds at most {MAX_SOURCE}.",
+            return Err(tr_fmt!(
+                "`{0}` has a modifier source of {1} voxels; a saved one holds at most {2}.",
                 object.name,
-                stack.source.len()
+                stack.source.len(),
+                MAX_SOURCE
             ));
         }
     }
