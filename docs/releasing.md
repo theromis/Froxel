@@ -924,8 +924,8 @@ without the Visual C++ runtime does not start them, and winget's validation
 fails by the machine it gets (`Validation-Executable-Error` for 0.4.1, 0.5.0,
 0.6.0, 0.8.0, and 0.8.1; 0.7.0 passed). Since then `tools/public_build.py`
 links the runtime into `froxel.exe` (`+crt-static`) and stops a build that
-imports it again (`tools/pe_imports.py`). Not built on Windows yet: check the
-first trial run, with Open Image Denoise, before a release relies on it. The
+imports it again (`tools/pe_imports.py`). 0.9.0 is the first release built
+this way; its three executables import no Visual C++ runtime. The
 manifests keep the dependency, which Open Image Denoise's DLLs may still need.
 
 For the older versions, declare

@@ -18,25 +18,24 @@ when the state below changes.
   2026-12-24; it must stay, or people lose sight of their files. The `apt` job
   of `linux-repos.yml` publishes it
   ([releasing.md](releasing.md#browser-version)).
-- 0.9.0 (store build 90099) is being released from 2026-12-24;
-  [release-0.9.0.md](release-0.9.0.md) has its checklist and says what each
-  store took.
+- 0.9.0 (store build 90099) was published on GitHub and to the package
+  catalogs on 2026-12-24 and sent to Google Play's production track and to App
+  Store review (iPhone and iPad); [release-0.9.0.md](release-0.9.0.md) has its
+  checklist. Still to send: the Mac build, which is in App Store Connect, once
+  0.7.0 is reviewed; the Microsoft Store once its 0.6.0 is out; Froxel Space
+  once 0.8.2 is reviewed.
 - 0.8.2 (store build 80299) went only to Froxel Space, which is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist. Froxel Space goes to
   the current version when Apple has answered.
-- 0.8.1 (store build 80199) was published on GitHub and to the package
-  catalogs on 2026-12-19; [release-0.8.1.md](release-0.8.1.md) lists what was
-  checked. The iPhone and iPad version is in App Store review and Google
-  Play's production release was sent, both on 2026-12-19. The Mac build waits
-  in App Store Connect until 0.7.0 is reviewed. Microsoft Store takes no new
-  submission until its 0.6.0 is out. Apple rejected Froxel Space 0.8.0 on
-  2026-12-22 (2.1(a): "Save first" and "Discard changes" seemed to do nothing,
-  a second library model did not show). Fixed on `main`, checked by taps in the
-  simulator and the self-test, not on a device. Froxel Space 0.8.2 went back
-  to App Store review the same day.
-  New Mac App Store screenshots wait in the infrastructure repository. The next step is
-  a run on a real iPhone through TestFlight, then the Mac version's review (the
-  owner's go-ahead).
+- 0.8.1 (store build 80199) is out on GitHub, the App Store (iPhone and iPad),
+  and Google Play; [release-0.8.1.md](release-0.8.1.md) lists what was checked.
+- Apple rejected Froxel Space 0.8.0 on 2026-12-22 (2.1(a): "Save first" and
+  "Discard changes" seemed to do nothing, a second library model did not show).
+  Fixed in 0.8.2, checked by taps in the simulator and the self-test, not on a
+  device.
+- New Mac App Store screenshots wait in the infrastructure repository. The next
+  step is a run on a real iPhone, then the Mac version's review (the owner's
+  go-ahead).
 
 - The [privacy checks](releasing.md#source-and-binary-privacy) cover tracked
   content and Rust distribution builds. The scanner preserves NUL boundaries,
