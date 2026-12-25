@@ -140,6 +140,32 @@ fn the_pointer_finds_the_cell_under_it_from_any_distance() {
     }
 }
 
+/// `set_view` takes the camera to 100 times the framing distance, and the view
+/// can be panned from the middle of the scene to its ends. An orthographic view
+/// shows what is behind the eye too, and there the pointer's rays start.
+#[test]
+fn a_wide_scene_is_between_the_clip_planes_from_any_distance() {
+    let ends = [(-1024, -1024, 0), (1023, 1023, 0)];
+    let [near, far] = [-1024.0, 1024.0].map(|at| Vec3::new(at, at, 0.0));
+    for orthographic in [false, true] {
+        for distance in [0.2, 1.0, 3.0, 100.0] {
+            let mut session = Session::new();
+            session.objects[0].cells = ends.map(|cell| (cell, 1)).into_iter().collect();
+            let view = serde_json::json!({
+                "yaw": -135, "pitch": 20, "distance": distance, "orthographic": orthographic,
+            });
+            crate::remote::apply(&mut session, "view.set", &view).unwrap();
+            for target in [session.target, near, far] {
+                session.target = target;
+                let clip = projection(&session, 1.5) * view_matrix(&session);
+                let [near, far] = [near, far].map(|end| clip * end.extend(1.0));
+                assert!(far.z < far.w, "{distance}, {orthographic}: {far}");
+                assert!(near.z > 0.0 || !orthographic, "{distance}: {near}");
+            }
+        }
+    }
+}
+
 /// Save Render writes a finished frame of the processor at once. After a change
 /// that frame shows the picture from before, and the file waits for the new one.
 #[test]

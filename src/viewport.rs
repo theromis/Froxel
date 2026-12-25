@@ -698,16 +698,22 @@ fn advance_trace(ctx: &egui::Context, session: &mut Session, rect: egui::Rect) {
 /// view, like the tracer, and keeps cells behind the eye.
 fn projection(session: &Session, aspect: f32) -> Mat4 {
     let aspect = aspect.max(0.05);
+    // More than the longest model, 2048 cells a side from corner to corner. The
+    // far plane is behind it from as far as MCP `set_view` takes the camera, and
+    // when the view is panned to its near end.
+    const REACH: f32 = 4000.0;
+    let far = session.distance + REACH;
     if session.orthographic {
         let half_h = session.distance * (25_f32.to_radians()).tan();
         let half_w = half_h * aspect;
-        Mat4::orthographic_rh(-half_w, half_w, -half_h, half_h, -2000.0, 4000.0)
+        // The pointer's rays start at the near plane.
+        Mat4::orthographic_rh(-half_w, half_w, -half_h, half_h, -REACH, far)
     } else {
         // The farther the near plane, the finer the depth of a far cell and
         // the ray of the pointer. A fixed one let far walls show through
         // others, and the pointer missed by pixels.
         let near = (session.distance * 0.002).max(0.08);
-        Mat4::perspective_rh(50_f32.to_radians(), aspect, near, 4000.0)
+        Mat4::perspective_rh(50_f32.to_radians(), aspect, near, far)
     }
 }
 

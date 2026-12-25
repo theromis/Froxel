@@ -29,6 +29,8 @@
 - Frame All, and opening a file, show the whole of a wide scene. The camera
   went back 800 voxels at most, too near for a scene wider than about 500. It
   goes back 2,000 now, as far as the mouse wheel takes it.
+- The window shows what is more than 4,000 voxels from the camera. After MCP
+  `set_view` with a large `distance` a wide scene was not there.
 - The window's view from far away, as of a scene 400 voxels wide, is exact: a
   wall hides what stands a few voxels behind it, and the pointer takes the voxel
   it is over.
