@@ -121,6 +121,25 @@ fn view_frame(
     .clear();
 }
 
+/// The pointer meets the cell it is over from far away too, and in an
+/// orthographic view, whose rays start far behind the eye.
+#[test]
+fn the_pointer_finds_the_cell_under_it_from_any_distance() {
+    let middle = egui::Event::PointerMoved(egui::pos2(400.0, 300.0));
+    for (orthographic, distance) in [(false, 28.0), (true, 28.0), (false, 1500.0), (true, 1500.0)] {
+        let mut session = Session::new();
+        session.objects[0].cells = [((3, -2, 5), 1), ((-40, 60, 9), 1)].into_iter().collect();
+        session.target = Vec3::new(3.5, -1.5, 5.5);
+        (session.orthographic, session.distance) = (orthographic, distance);
+        let (ctx, mut cache) = (egui::Context::default(), ViewCache::new());
+        for events in [vec![], vec![middle.clone()], vec![]] {
+            view_frame(&ctx, &mut session, &mut cache, events, |_| {});
+        }
+        let cell = session.hover.map(|hit| hit.cell);
+        assert_eq!(cell, Some((3, -2, 5)), "{orthographic}, {distance}");
+    }
+}
+
 /// The voxels a click in the middle of the view adds, with `over` over it.
 fn added_by_a_click(ctx: &egui::Context, over: impl Fn(&egui::Context)) -> usize {
     let mut session = Session::new();

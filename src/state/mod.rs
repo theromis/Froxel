@@ -582,6 +582,7 @@ impl std::ops::DerefMut for Cells {
     fn deref_mut(&mut self) -> &mut Self::Target {
         self.settle();
         self.2.digest = None;
+        self.2.reach.take();
         // Changes through the map itself are not logged.
         self.2.restart();
         std::sync::Arc::make_mut(&mut self.0)

@@ -98,7 +98,10 @@ impl Session {
             if t <= 0.0 {
                 return;
             }
-            let reach = (t * 0.015).max(0.45);
+            // The same size on the screen from any distance. Parallel rays
+            // start far behind the eye, and nothing gets smaller along them.
+            let away = if self.orthographic { self.distance } else { t };
+            let reach = (away * 0.015).max(0.45);
             if (o + d * t).distance(p) <= reach && best.is_none_or(|(so_far, _)| t < so_far) {
                 best = Some((t, what));
             }

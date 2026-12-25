@@ -30,6 +30,10 @@
 - The window's view from far away, as of a scene 400 voxels wide, is exact: a
   wall hides what stands a few voxels behind it, and the pointer takes the voxel
   it is over.
+- In an orthographic view of the window, and from more than 400 voxels away,
+  the tools and the mouse reach the model again. The pointer missed every
+  voxel, so the Brush drew on the ground and a click picked nothing. A click of
+  the Strand tool took a point up to 30 voxels away.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

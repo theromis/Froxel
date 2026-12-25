@@ -540,11 +540,25 @@ pub(super) fn footprint(size: i32, shape: BrushShape, three_d: bool) -> Vec<Cell
     out
 }
 
-pub fn raycast(cells: &HashMap<Cell, u8>, origin: Vec3, dir: Vec3) -> Option<Hit> {
+/// The first cell a ray meets, however far away it starts: a parallel ray of
+/// the window starts thousands of cells behind the eye.
+pub fn raycast(cells: &Cells, origin: Vec3, dir: Vec3) -> Option<Hit> {
     let dir = dir.normalize_or_zero();
     if dir.length_squared() < 1e-8 {
         return None;
     }
+    // Look only between the near and the far corner of the box of the cells,
+    // from one cell before it.
+    let (min, max) = cells.reach()?;
+    let low = Vec3::new(min.0 as f32, min.1 as f32, min.2 as f32);
+    let high = Vec3::new(max.0 as f32, max.1 as f32, max.2 as f32) + 1.0;
+    let ahead = dir.cmpgt(Vec3::ZERO);
+    let near = (Vec3::select(ahead, low, high) - origin).dot(dir) - 1.0;
+    let far = (Vec3::select(ahead, high, low) - origin).dot(dir);
+    let start = near.max(0.0);
+    let origin = origin + dir * start;
+    // It crosses fewer cell faces than this between them.
+    let most = 2 * (max.0 - min.0 + max.1 - min.1 + max.2 - min.2) + 11;
     let mut x = origin.x.floor() as i32;
     let mut y = origin.y.floor() as i32;
     let mut z = origin.z.floor() as i32;
@@ -582,9 +596,9 @@ pub fn raycast(cells: &HashMap<Cell, u8>, origin: Vec3, dir: Vec3) -> Option<Hit
         });
     }
 
-    for _ in 0..768 {
+    for _ in 0..most {
         let travel = t_max_x.min(t_max_y).min(t_max_z);
-        if travel > 400.0 {
+        if travel > far - start {
             break;
         }
         let normal = if t_max_x <= t_max_y && t_max_x <= t_max_z {

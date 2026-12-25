@@ -101,6 +101,22 @@ fn dragging_a_handle_moves_one_point() {
     assert!(session.active().strands.is_empty());
 }
 
+/// A ray of an orthographic view starts far behind the eye, and a handle is no
+/// larger for that: a click a few cells away places a point.
+#[test]
+fn a_handle_is_as_large_in_an_orthographic_view() {
+    let mut session = floor();
+    session.orthographic = true;
+    session.distance = 30.0;
+    let far = |x: f32| Some((Vec3::new(x, 2.5, 2030.0), Vec3::new(0.0, 0.0, -1.0)));
+    session.strand_press(far(0.5), false);
+    session.strand_press(far(3.5), false);
+    let placing = &session.strand_tool.placing;
+    assert_eq!(*placing, vec![[0.0, 2.0, 0.5], [3.0, 2.0, 0.5]]);
+    // And one on the handle takes it.
+    assert!(session.strand_press(far(3.7), false));
+}
+
 #[test]
 fn the_panel_changes_the_selected_strand_once_the_slider_is_let_go() {
     let mut session = floor();

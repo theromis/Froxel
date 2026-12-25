@@ -1,6 +1,6 @@
 //! Pointer, camera orbit, and tool strokes.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 
 use glam::Vec3;
 
@@ -639,11 +639,7 @@ impl Session {
         }
     }
 
-    pub(super) fn project_line(
-        &self,
-        base: &HashMap<Cell, u8>,
-        rays: &[(Vec3, Vec3)],
-    ) -> Vec<Cell> {
+    pub(super) fn project_line(&self, base: &Cells, rays: &[(Vec3, Vec3)]) -> Vec<Cell> {
         let mut seen = HashSet::new();
         let mut out = Vec::new();
         for (origin, dir) in rays {

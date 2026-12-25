@@ -13,7 +13,7 @@
 //! finds it ([`Deferred`]).
 use super::{Cell, Cells, Session, Snapshot};
 use std::collections::{HashMap, HashSet};
-use std::sync::{Arc, Mutex, Weak};
+use std::sync::{Arc, Mutex, OnceLock, Weak};
 
 type Map = HashMap<Cell, u8>;
 type Changes = HashMap<Cell, Option<u8>>;
@@ -55,6 +55,7 @@ impl Clone for Cells {
     fn clone(&self) -> Self {
         let trace = Trace {
             digest: self.2.digest,
+            reach: self.2.reach.clone(),
             ..Trace::default()
         };
         Self(self.0.clone(), None, trace)
@@ -112,6 +113,8 @@ pub(crate) struct Trace {
     /// The map's content digest, kept up by every logged write; `None`
     /// until asked for, and after a write through the map itself.
     pub(super) digest: Option<Digest>,
+    /// [`Cells::reach`], kept up by every logged write; unset as `digest` is.
+    pub(super) reach: OnceLock<Option<(Cell, Cell)>>,
 }
 
 impl Trace {
@@ -131,6 +134,11 @@ impl Trace {
     }
 
     fn note(&mut self, cell: Cell) {
+        if let Some(reach) = self.reach.get_mut() {
+            let (min, max) = reach.get_or_insert((cell, cell));
+            *min = (min.0.min(cell.0), min.1.min(cell.1), min.2.min(cell.2));
+            *max = (max.0.max(cell.0), max.1.max(cell.1), max.2.max(cell.2));
+        }
         if self.id == 0 || self.cells.len() >= TRACE_CAP {
             self.restart();
         } else {
@@ -192,6 +200,13 @@ impl Cells {
         }
         self.2.digest = Some(digest);
         digest
+    }
+
+    /// A box around every cell, for the pointer's rays: looked for once, and
+    /// larger than the cells after the outer ones are taken away.
+    pub(super) fn reach(&self) -> Option<(Cell, Cell)> {
+        let reach = &self.2.reach;
+        *reach.get_or_init(|| super::occupied_bounds(&self.0))
     }
 
     /// True while a deferred checkpoint's journal is on and has logged no
@@ -811,6 +826,42 @@ mod tests {
         assert!(!s.has_unsaved_changes());
         s.objects[0].name.push('!');
         assert!(s.has_unsaved_changes());
+    }
+
+    #[test]
+    fn the_reach_holds_every_cell_through_edits_and_undo() {
+        let mut s = large();
+        let held = |cells: &Cells| {
+            let (min, max) = cells.reach().unwrap();
+            let within = |at: i32, min: i32, max: i32| (min..=max).contains(&at);
+            cells.keys().all(|cell| {
+                within(cell.0, min.0, max.0)
+                    && within(cell.1, min.1, max.1)
+                    && within(cell.2, min.2, max.2)
+            })
+        };
+        assert_eq!(s.objects[0].cells.reach(), Some(((0, 0, 0), (63, 63, 0))));
+        let mut seed = 11u64;
+        for step in 0..200 {
+            seed = mix(seed);
+            let at = |place: u64| (seed / place % 400) as i32 - 200;
+            let cell = (at(1), at(400), at(160_000));
+            s.checkpoint();
+            s.objects[0].cells.insert(cell, 2);
+            s.commit();
+            if step % 10 == 9 {
+                s.undo();
+                s.undo();
+                s.redo();
+            }
+            assert!(held(&s.objects[0].cells), "step {step}");
+        }
+        s.objects[0].cells.extend([((900, 0, 0), 1)]);
+        assert!(held(&s.objects[0].cells), "a write through the map");
+        s.objects[0].cells.clear();
+        assert_eq!(s.objects[0].cells.reach(), None);
+        s.objects[0].cells.insert((-7, 8, 9), 1);
+        assert_eq!(s.objects[0].cells.reach(), Some(((-7, 8, 9), (-7, 8, 9))));
     }
 
     #[test]
