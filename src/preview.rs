@@ -550,8 +550,11 @@ pub fn render(session: &Session, preview: &Preview) -> Result<Frame, String> {
     let samples = (sw * sh) as usize;
     let mut depth = vec![f32::NEG_INFINITY; samples];
     let mut color = vec![[0f32; 3]; samples];
-    // The slope of the face each sample shows, for the overlay alone.
-    let mut slopes = vec![[0f32; 2]; if preview.overlay.any() { samples } else { 0 }];
+    // For the overlay alone: how near the first face at each sample is, with
+    // no gaps between triangles, and the slope of that face.
+    let markers = if preview.overlay.any() { samples } else { 0 };
+    let mut near = vec![f32::NEG_INFINITY; markers];
+    let mut slopes = vec![[0f32; 2]; markers];
     let mut triangles = 0;
     for (mesh, _) in &meshes {
         for tri in mesh.indices.as_chunks::<3>().0 {
@@ -569,21 +572,20 @@ pub fn render(session: &Session, preview: &Preview) -> Result<Frame, String> {
                 Some(lighting) => lighting.shade(verts[0].color, normal, sun),
                 None => shade(verts[0].color, normal, sun, session.sun_intensity),
             };
-            let face = slope([a, b, c]);
-            let put = |index: usize, _: [f32; 3]| {
-                color[index] = lit;
-                if let Some(slope) = slopes.get_mut(index) {
-                    *slope = face;
-                }
-            };
-            if raster(&camera, &mut depth, [sw, sh], [a, b, c], put) {
+            let put = |index: usize, _: [f32; 3]| color[index] = lit;
+            if raster(&camera, &mut depth, [sw, sh], [a, b, c], 0.0, put) {
                 triangles += 1;
+            }
+            if preview.overlay.any() {
+                let face = slope([a, b, c]);
+                let put = |index: usize, _: [f32; 3]| slopes[index] = face;
+                raster(&camera, &mut near, [sw, sh], [a, b, c], SLACK, put);
             }
         }
     }
     let mut rgba = resolve(&depth, &color, preview, ss);
     let overlay = if preview.overlay.any() {
-        draw_overlay(session, preview, &camera, &depth, &slopes, ss, &mut rgba)
+        draw_overlay(session, preview, &camera, &near, &slopes, ss, &mut rgba)
     } else {
         Vec::new()
     };
@@ -651,7 +653,7 @@ pub fn write_glb(
             [r as f32, g as f32, b as f32]
         };
         let put = |index: usize, weights| color[index] = unlit(weights);
-        if raster(&camera, &mut depth, [sw, sh], [a, b, c], put) {
+        if raster(&camera, &mut depth, [sw, sh], [a, b, c], 0.0, put) {
             triangles += 1;
         }
     }
@@ -969,14 +971,20 @@ fn slope([a, b, c]: [[f32; 3]; 3]) -> [f32; 2] {
     [-normal.x / normal.z, -normal.y / normal.z]
 }
 
-/// Fill one triangle at sample centres with a depth test: `put` gets each
-/// sample it shows at and its screen-space weights there. Returns whether it
-/// touched the image.
+/// The share of a triangle that a sample may lie outside it and still count as
+/// on its edge. Rounding can put a sample on the edge between two triangles
+/// outside both, and a marker behind them would show through there.
+const SLACK: f32 = 1.0e-6;
+
+/// Fill one triangle at sample centres, and up to `slack` outside it, with a
+/// depth test: `put` gets each sample it shows at and its screen-space weights
+/// there. Returns whether it touched the image.
 fn raster(
     camera: &Camera,
     depth: &mut [f32],
     [w, h]: [u32; 2],
     [a, b, c]: [[f32; 3]; 3],
+    slack: f32,
     mut put: impl FnMut(usize, [f32; 3]),
 ) -> bool {
     let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
@@ -1002,7 +1010,7 @@ fn raster(
             let wa = edge(b, c, px, py);
             let wb = edge(c, a, px, py);
             let wc = 1.0 - wa - wb;
-            if wa < 0.0 || wb < 0.0 || wc < 0.0 {
+            if wa < -slack || wb < -slack || wc < -slack {
                 continue;
             }
             let z = wa * a[2] + wb * b[2] + wc * c[2];

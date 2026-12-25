@@ -419,3 +419,32 @@ fn a_face_does_not_hide_the_markers_on_it() {
         }
     }
 }
+
+/// The middle of the picture lies on the edge between the two triangles of a
+/// face, and rounding can put a sample there outside both.
+#[test]
+fn a_block_hides_the_marker_at_its_centre() {
+    for (size, yaw, pitch, orthographic) in [
+        (8, -90.0, 0.0, true),
+        (16, -90.0, 0.0, true),
+        (22, -90.0, 90.0, true),
+        (14, -90.0, 0.0, false),
+        (16, 0.0, 0.0, false),
+    ] {
+        let mut session = Session::new();
+        session.objects[0].cells = (0..size)
+            .flat_map(|x| (0..size).flat_map(move |y| (0..size).map(move |z| (x, y, z))))
+            .map(|cell| (cell, 1))
+            .collect();
+        let preview = Preview {
+            yaw,
+            pitch,
+            orthographic,
+            antialias: true,
+            ..base(1024, 1024)
+        };
+        let centre = [[size as f32 / 2.0; 3]];
+        let hidden = hidden(&mut session, &centre, &preview);
+        assert_eq!(hidden, [true], "size {size}, yaw {yaw}, pitch {pitch}");
+    }
+}
