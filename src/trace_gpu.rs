@@ -35,7 +35,9 @@ const ADAPT_STATS: u64 = 16;
 const BAND_SLOW: Duration = Duration::from_millis(40);
 const BAND_FAST: Duration =
     Duration::from_millis(if cfg!(target_arch = "wasm32") { 20 } else { 12 });
-/// The first band and the smallest: one row of workgroups and four.
+/// The first band and the smallest: one row of workgroups and four. A band is
+/// always whole rows of them: the shader does not stop at the band's end, and
+/// would trace the rest of a row of workgroups for the next band as well.
 const BAND_MIN_ROWS: u32 = 8;
 const BAND_FIRST_ROWS: u32 = 32;
 /// [`Bands::done`] while a submitted band has not finished.
@@ -81,9 +83,10 @@ impl Bands {
         }
         let took = Duration::from_nanos(nanos);
         if took > BAND_SLOW {
-            self.rows = (self.rows / 2).max(BAND_MIN_ROWS);
+            self.rows = (self.rows / 2).next_multiple_of(BAND_MIN_ROWS);
         } else if took < BAND_FAST && nanos != 0 {
-            self.rows = self.rows.saturating_mul(2).min(height.next_multiple_of(8));
+            let whole = height.next_multiple_of(BAND_MIN_ROWS);
+            self.rows = self.rows.saturating_mul(2).min(whole);
         }
         true
     }

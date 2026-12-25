@@ -398,20 +398,26 @@ fn sums(gpu: &Headless) -> Vec<u8> {
         .expect("the sums")
 }
 
-/// The window's first frame, in bands, on a GPU that needs `sample` to add one
-/// sample to every pixel. Returns the sample count after each sweep.
+fn ms(millis: u64) -> Duration {
+    Duration::from_millis(millis)
+}
+
+/// The window's first frame, in bands, on a GPU that needs `sample`, of the
+/// samples so far, to add one to every pixel. Returns the sample count after
+/// each sweep.
 fn trace_in_bands(
     gpu: &mut Headless,
     session: &Session,
     size: [u32; 2],
-    sample: Duration,
+    sample: impl Fn(u32) -> Duration,
 ) -> Vec<u32> {
     let (tracer, device, queue) = (&mut gpu.tracer, &gpu.device, &gpu.queue);
     tracer.final_only = false;
     tracer.bands = Some(Bands::new());
     tracer.frame_key = 0;
     let mut counts = Vec::new();
-    while counts.last() != Some(&session.render_sample_cap()) {
+    let mut count = 0;
+    while count < session.render_sample_cap() {
         let from = tracer.bands.as_ref().unwrap().next_row;
         let frame = tracer.advance(device, queue, session, size);
         let waited = device.poll(wgpu::PollType::wait_indefinitely());
@@ -419,10 +425,11 @@ fn trace_in_bands(
         let bands = tracer.bands.as_ref().unwrap();
         let last = bands.next_row == 0;
         let to = if last { size[1] } else { bands.next_row };
-        let took = sample * bands.batch * (to - from) / size[1];
+        let took = sample(count) * bands.batch * (to - from) / size[1];
         bands.done.store(took.as_nanos() as u64, Ordering::Release);
         if last {
-            counts.push(frame.samples);
+            count = frame.samples;
+            counts.push(count);
         }
     }
     counts
@@ -445,12 +452,30 @@ fn adaptive_sampling_stops_the_same_pixels_in_bands() {
     // At 12 ms a sweep of four samples is too long for one band, at 50 ms
     // every sweep is.
     for sample in [1, 12, 50] {
-        let counts = trace_in_bands(&mut gpu, &session, size, Duration::from_millis(sample));
+        let counts = trace_in_bands(&mut gpu, &session, size, |_| ms(sample));
         assert!(sums(&gpu) == expected, "{sample} ms a sample: {counts:?}");
         if sample == 1 {
             assert_eq!(counts, [1, 4, 8, 12, 16, 20, 24, 28, 32]);
         }
     }
+}
+
+/// A band is whole rows of workgroups, eight pixels high. Halved from a height
+/// that is no power of two, it must not reach into the rows of the next band,
+/// which would take the same sample twice.
+#[test]
+fn a_halved_band_traces_no_row_twice() {
+    let size = [48, 72];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let session = adaptive_session(false, 8);
+    gpu.render(&session, size, 1, false).expect("frame");
+    let expected = sums(&gpu);
+    // The whole frame fits one band until the GPU slows down.
+    let slows_down = |count| ms(if count < 9 { 1 } else { 100 });
+    let counts = trace_in_bands(&mut gpu, &session, size, slows_down);
+    assert!(sums(&gpu) == expected, "{counts:?}");
 }
 
 /// Samples can go up on a finished frame, which then goes on from its count.

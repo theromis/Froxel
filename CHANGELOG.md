@@ -62,6 +62,9 @@
   pixel up to Samples, as if Adaptive were off.
 - Render mode on the GPU: a finished frame that goes on after Samples is raised
   ends with its bloom and Open Image Denoise. It lost both.
+- Render mode: no brighter line runs across the picture. Where the GPU traced a
+  frame in several parts, up to seven rows at the edge of a part could take
+  every sample twice.
 - The same model gives the same picture and the same file every time in these
   places too, where the order of the voxels decided: a bevelled `.glb`,
   tileset, or preview, a USDZ of Froxel Space, a skin whose axis is `auto`, a
