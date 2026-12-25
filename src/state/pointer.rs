@@ -33,7 +33,8 @@ impl Session {
         let aimed = world_ray.and_then(|(origin, dir)| self.pick_object(origin, dir));
         let ray = self.local_ray(world_ray);
         if inside && scroll.abs() > 0.0 {
-            self.distance = (self.distance * (1.0 - scroll * 0.0014)).clamp(2.0, 2000.0);
+            self.distance =
+                (self.distance * (1.0 - scroll * 0.0014)).clamp(2.0, framing::MAX_DISTANCE);
         }
 
         if secondary_pressed && inside {
@@ -251,7 +252,7 @@ impl Session {
             self.pan(pan.x, pan.y);
         }
         if zoom.is_finite() && zoom > 0.0 && zoom != 1.0 {
-            self.distance = (self.distance / zoom).clamp(2.0, 2000.0);
+            self.distance = (self.distance / zoom).clamp(2.0, framing::MAX_DISTANCE);
         }
     }
 

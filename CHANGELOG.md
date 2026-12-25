@@ -24,6 +24,9 @@
 - Equal steps and walls have equal shadows in a render, the same on the CPU and
   on the GPU. With the sun at round angles, as it is by default, the edge of a
   shadow was a voxel wider in some places than in others.
+- Frame All, and opening a file, show the whole of a wide scene. The camera
+  went back 800 voxels at most, too near for a scene wider than about 500. It
+  goes back 2,000 now, as far as the mouse wheel takes it.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

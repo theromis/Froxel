@@ -38,6 +38,19 @@ fn frame_all_covers_every_shown_object_and_keeps_the_angle() {
     assert_eq!(doc.target, Vec3::new(50.5, 0.5, 0.5));
 }
 
+/// The camera goes back far enough for a scene much wider than a model.
+#[test]
+fn frame_all_shows_the_whole_of_a_wide_scene() {
+    let mut doc = two_apart();
+    doc.objects[1].translation = (1000, 0, 0);
+    doc.yaw = -std::f32::consts::FRAC_PI_2;
+    doc.pitch = 0.0;
+    assert!(doc.frame_all());
+    // Both ends lie across a view that is 50 degrees high and wide.
+    let half = doc.distance * 25_f32.to_radians().tan();
+    assert!(half > 500.5, "{half} cells to each side");
+}
+
 #[test]
 fn frame_all_on_an_empty_scene_says_so_and_leaves_the_camera() {
     let mut doc = Session::new();

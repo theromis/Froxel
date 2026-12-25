@@ -12,6 +12,8 @@ use super::*;
 
 /// How far the camera stands, in multiples of the framed box's longest side.
 const FRAMING: f32 = 2.4;
+/// The farthest the camera stands from its target, in cells.
+pub(crate) const MAX_DISTANCE: f32 = 2000.0;
 
 impl Session {
     /// The world box of every shown object, or of every object when all
@@ -32,7 +34,7 @@ impl Session {
             (min.2 + max.2 + 1) as f32 * 0.5,
         );
         let ext = (max.0 - min.0).max(max.1 - min.1).max(max.2 - min.2) as f32 + 1.0;
-        self.distance = (ext * FRAMING).clamp(6.0, 800.0);
+        self.distance = (ext * FRAMING).clamp(6.0, MAX_DISTANCE);
     }
 
     /// Frame every shown object from the current angle. False when the

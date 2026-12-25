@@ -661,7 +661,7 @@ impl Session {
                 (min.2 + max.2 + 1) as f32 * 0.5,
             );
             let ext = (max.0 - min.0).max(max.1 - min.1).max(max.2 - min.2) as f32 + 1.0;
-            self.distance = (ext * 3.0).clamp(6.0, 800.0);
+            self.distance = (ext * 3.0).clamp(6.0, super::framing::MAX_DISTANCE);
         }
         self.status = match finding.kind {
             Kind::Disconnected { .. } => tr_fmt!(
