@@ -30,6 +30,10 @@
   colours.
 - `preview` in perspective from far away, as of a scene 400 cells wide: a face
   no longer shows through a nearer one a few cells in front of it.
+- `preview` markers: a marker counts as hidden only when the model covers it.
+  In an orthographic view, as in the `game` preset, the outline of a collision
+  box came out dashed on faces in full view, and from far away in perspective a
+  marker showed through a wall in front of it.
 
 ### Changed
 

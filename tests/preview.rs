@@ -314,3 +314,108 @@ fn a_far_camera_draws_the_nearer_of_two_faces() {
     };
     assert_eq!(seen(false), seen(true));
 }
+
+/// Which of `points`, as markers of the first object, the model hides.
+fn hidden(session: &mut Session, points: &[[f32; 3]], preview: &Preview) -> Vec<bool> {
+    let object = session.objects[0].name.clone();
+    session.markers = (0..)
+        .zip(points)
+        .map(|(index, &at)| crate::state::Marker {
+            name: format!("{index}"),
+            object: object.clone(),
+            kind: crate::state::MarkerKind::Point { at },
+            scripted: false,
+        })
+        .collect();
+    let preview = Preview {
+        overlay: Overlay {
+            points: true,
+            ..Default::default()
+        },
+        ..preview.clone()
+    };
+    let frame = render(session, &preview).unwrap();
+    frame.overlay.iter().map(|marker| marker.hidden).collect()
+}
+
+/// From about 780 cells away as from close by.
+#[test]
+fn a_wall_hides_the_markers_behind_it() {
+    let mut session = Session::new();
+    let cells = &mut session.objects[0].cells;
+    cells.clear();
+    for z in 0..20 {
+        for x in 0..120 {
+            cells.insert((x, 0, z), 1);
+        }
+    }
+    let behind = [1.01, 1.5, 2.0, 6.0, 30.0, 100.0].map(|y| [60.3, y, 10.3]);
+    for (orthographic, fov) in [(false, 10.0), (false, 45.0), (true, 45.0)] {
+        let preview = Preview {
+            yaw: -90.0,
+            pitch: 0.0,
+            fov,
+            orthographic,
+            ..base(240, 240)
+        };
+        let hidden = hidden(&mut session, &behind, &preview);
+        assert_eq!(hidden, [true; 6], "fov {fov}, {orthographic}");
+    }
+}
+
+/// The outline of a collision box runs along the faces and edges of its stone.
+#[test]
+fn a_face_does_not_hide_the_markers_on_it() {
+    let mut session = Session::new();
+    let cells = &mut session.objects[0].cells;
+    cells.clear();
+    for x in 0..40 {
+        for y in 0..40 {
+            for z in 0..20 {
+                if z < 4 || ((12..28).contains(&x) && (12..28).contains(&y)) {
+                    cells.insert((x, y, z), 1);
+                }
+            }
+        }
+    }
+    // A pillar on a floor: its faces, its edges, and where it meets the floor.
+    let seen = [
+        [3.3, 5.7, 4.0],
+        [17.3, 12.0, 9.1],
+        [28.0, 20.3, 11.7],
+        [20.2, 20.9, 20.0],
+        [17.3, 12.0, 20.0],
+        [28.0, 12.0, 11.7],
+        [28.0, 12.0, 20.0],
+        [17.3, 12.0, 4.0],
+        [28.0, 20.3, 4.0],
+        [28.0, 12.0, 4.0],
+    ];
+    // Inside it, on its far sides, and where those meet the floor.
+    let unseen = [
+        [20.0, 20.0, 10.0],
+        [17.3, 28.0, 9.1],
+        [12.0, 20.3, 11.7],
+        [17.3, 28.0, 4.0],
+        [12.0, 20.3, 4.0],
+    ];
+    // Every view is from above the pillar's top and past its near corner, so
+    // all ten are in sight in perspective too.
+    for orthographic in [false, true] {
+        for yaw in [-70.0, -60.0, -45.0, -30.0, -20.0] {
+            for pitch in [30.0, 40.0, 50.0, 60.0] {
+                let preview = Preview {
+                    yaw,
+                    pitch,
+                    orthographic,
+                    ..base(200, 150)
+                };
+                let view = format!("yaw {yaw}, pitch {pitch}, {orthographic}");
+                let faces = hidden(&mut session, &seen, &preview);
+                assert_eq!(faces, [false; 10], "{view}");
+                let behind = hidden(&mut session, &unseen, &preview);
+                assert_eq!(behind, [true; 5], "{view}");
+            }
+        }
+    }
+}
