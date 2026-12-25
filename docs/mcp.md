@@ -3791,14 +3791,14 @@ no control of their own, and `reload` restarts this server, not the window.
 
 ### What this server does not do
 
-Render mode in the window path-traces on the GPU; saving that frame is a
-window command. `render` is a separate CPU trace, and `model_view` a flat
-one without lighting. It does not drive every mouse tool
-by name. `ui_click` hits the controls `ui_inspect` lists, including sliders
-and palette cells, plus a stamp in the viewport, and clicks the pointer on
-any other widget. Voxel changes also go
-through `set_voxel`, `set_voxels`, and `fill_box` on the active object.
-Screenshots need the connected window.
+Render mode in the window path-traces on the GPU; saving that frame is a window
+command. `render` traces a frame of its own, on the CPU or with `gpu` on the
+GPU, and `model_view` draws a flat one without lighting. It does not drive
+every mouse tool by name. `ui_click` hits the controls `ui_inspect` lists,
+including sliders and palette cells, plus a stamp in the viewport, and clicks
+the pointer on any other widget. Voxel changes also go through `set_voxel`,
+`set_voxels`, and `fill_box` on the active object. Screenshots need the
+connected window.
 
 Batch export checks all destinations before writing. Names that resolve to the
 same path, including links, `..` aliases and case-only differences, are rejected
