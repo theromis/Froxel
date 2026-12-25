@@ -369,8 +369,9 @@ pub(super) fn primary_dir(
     (forward + right * (u * aspect * tan) + up * (v * tan)).normalize_or_zero()
 }
 
-/// Parallel primary ray. The target plane matches the perspective frame at
-/// `distance`, and the ray direction is the camera forward for every pixel.
+/// Parallel primary ray, from the eye plane. The target plane matches the
+/// perspective frame at `distance`, and the ray direction is the camera
+/// forward for every pixel. [`World::before`] moves its start.
 pub(super) fn ortho_primary(
     width: u32,
     height: u32,
@@ -394,7 +395,8 @@ pub(super) fn ortho_primary(
     (origin, forward)
 }
 
-/// Unjittered ray through the centre of a pixel, perspective or parallel.
+/// Unjittered ray through the centre of a pixel, perspective or parallel (as
+/// [`ortho_primary`]'s).
 pub(super) fn center_ray(
     width: u32,
     height: u32,
@@ -412,7 +414,7 @@ pub(super) fn center_ray(
     if orthographic {
         let half_h = eye.distance(target) * tan;
         let origin = eye + right * (u * half_h * aspect) + up * (v * half_h);
-        (origin - forward * ORTHO_BACK, forward)
+        (origin, forward)
     } else {
         let dir = forward + right * (u * aspect * tan) + up * (v * tan);
         (eye, dir.normalize_or_zero())

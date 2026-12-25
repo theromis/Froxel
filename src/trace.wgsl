@@ -813,8 +813,19 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     return unshadowed * through * (total / (f32(candidates) * max(chosen_target, 1e-12)));
 }
 
-// trace::ORTHO_BACK.
-const ORTHO_BACK: f32 = 4096.0;
+// Where a parallel camera ray starts: on its own line, one cell before the box
+// of the cells and strands (world.rs World::before).
+fn before_model(origin: vec3<f32>, dir: vec3<f32>) -> vec3<f32> {
+    var low = vec3<f32>(u.origin.xyz);
+    var high = low + vec3<f32>(u.dims.xyz);
+    if (u.dims.w != 0u) {
+        // The bounds of the BVH's root.
+        low = min(low, bitcast<vec3<f32>>(strands[0].xyz));
+        high = max(high, bitcast<vec3<f32>>(strands[1].xyz));
+    }
+    let nearest = select(high, low, dir > vec3<f32>(0.0));
+    return origin + dir * (dot(nearest - origin, dir) - 1.0);
+}
 
 fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
     var rng = sampler(px.x, px.y, sample_i);
@@ -834,9 +845,8 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         let focus = origin + dir * max(u.cam.y, 0.05);
         origin = lens;
         dir = safe_norm(focus - lens);
-    } else if (parallel) {
-        origin = origin - dir * ORTHO_BACK;
     }
+    if (parallel) { origin = before_model(origin, dir); }
     var throughput = vec3<f32>(1.0);
     var color = vec3<f32>(0.0);
     var albedo = vec3<f32>(0.0);

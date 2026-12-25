@@ -12,10 +12,6 @@ use glam::Vec3;
 use crate::state::{GlassMode, Material, MaterialType, Session};
 
 const FOV_Y: f32 = 50.0_f32.to_radians();
-/// Orthographic rays start this far behind the eye plane, so a close frame of
-/// a long model still sees the cells between the plane and the camera.
-/// `trace.wgsl` has the same number.
-const ORTHO_BACK: f32 = 4096.0;
 const MAX_STEPS: i32 = 384;
 
 #[derive(Clone)]
@@ -559,7 +555,7 @@ pub fn render_flat(session: &Session, width: u32, height: u32, background: [u8; 
     let mut rgba = Vec::with_capacity(width as usize * height as usize * 4);
     for y in 0..height {
         for x in 0..width {
-            let (origin, dir) = center_ray(
+            let (mut origin, dir) = center_ray(
                 width,
                 height,
                 x,
@@ -568,6 +564,9 @@ pub fn render_flat(session: &Session, width: u32, height: u32, background: [u8; 
                 session.target,
                 session.orthographic,
             );
+            if session.orthographic {
+                origin = world.before(origin, dir);
+            }
             let color = match march(&world, origin, dir) {
                 Some(hit) => {
                     let [r, g, b, _] = session.palette[hit.slot as usize];
@@ -807,12 +806,9 @@ fn shade_pixel(
 ) -> Sampled {
     let mut rng = Sampler::new(x, y, sample, seed);
     let (origin, dir) = if shade.orthographic {
-        let (origin, dir) = ortho_primary(width, height, x, y, shade.eye, shade.target, &mut rng);
-        if shade.aperture <= 0.0 {
-            (origin - dir * ORTHO_BACK, dir)
-        } else {
-            lens_ray(shade, origin, origin + dir, dir, &mut rng)
-        }
+        let (eye, dir) = ortho_primary(width, height, x, y, shade.eye, shade.target, &mut rng);
+        let (lens, dir) = lens_ray(shade, eye, eye + dir, dir, &mut rng);
+        (world.before(lens, dir), dir)
     } else {
         let center = primary_dir(width, height, x, y, shade.eye, shade.target, &mut rng);
         lens_ray(shade, shade.eye, shade.target, center, &mut rng)

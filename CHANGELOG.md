@@ -7,6 +7,10 @@
 - Render mode and `render` with `gpu` draw with parallel rays when
   Orthographic is on, the same picture as on the CPU. They drew it in
   perspective without saying so.
+- An orthographic render with an open aperture shows the whole model. A close
+  view lost the part nearest to the camera, up to a black picture.
+- An orthographic render of strands has no dark spots. The rays started
+  thousands of voxels away, too far to meet a strand exactly.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

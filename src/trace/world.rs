@@ -190,6 +190,23 @@ impl World {
             Some(slot)
         }
     }
+
+    /// Where a ray of the parallel camera starts: on its own line, one cell
+    /// before the box of the cells and strands. The eye plane may stand inside
+    /// the model, and the cells between it and the camera are in the picture
+    /// too. From a fixed point far behind the plane an `f32` would step by more
+    /// than a shadow ray's gap to its face, and strands would shade themselves.
+    pub(super) fn before(&self, origin: Vec3, dir: Vec3) -> Vec3 {
+        let mut low = Vec3::from_array(self.min.map(|axis| axis as f32));
+        let mut high = Vec3::from_array(self.max.map(|axis| axis as f32)) + 1.0;
+        if let Some((min, max)) = self.boxes.bounds() {
+            low = low.min(min);
+            high = high.max(max);
+        }
+        // The corner of the box the parallel rays meet first.
+        let nearest = Vec3::select(dir.cmpgt(Vec3::ZERO), low, high);
+        origin + dir * ((nearest - origin).dot(dir) - 1.0)
+    }
 }
 
 /// One grid the GPU can index. `None` when the scene is too spread out to pack.

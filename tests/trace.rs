@@ -1686,6 +1686,277 @@ fn gpu_orthographic_frames_are_the_cpu_ones() {
     }
 }
 
+/// Both tracers, the GPU's where there is one.
+struct Tracers(Option<crate::trace_gpu::Headless>);
+
+/// A tracer's name, its picture, and the albedo and normal guides.
+type Traced = (&'static str, Vec<u8>, [Vec<[f32; 3]>; 2]);
+
+impl Tracers {
+    fn new(size: [u32; 2]) -> Self {
+        Self(crate::trace_gpu::Headless::new(size).ok())
+    }
+
+    fn frames(&mut self, session: &Session, size: [u32; 2]) -> Vec<Traced> {
+        let image = render_still(session, size[0], size[1], session.max_samples as u32, 1);
+        let rgba = display_rgba(&image, session).expect("rgba");
+        let guides = [image.albedo().to_vec(), image.normal().to_vec()];
+        let mut frames = vec![("cpu", rgba, guides)];
+        if let Some(gpu) = &mut self.0 {
+            gpu.forget_scene();
+            let frame = gpu.render(session, size, 1, true).expect("gpu frame");
+            frames.push(("gpu", frame.rgba, [frame.albedo, frame.normal]));
+        }
+        frames
+    }
+}
+
+/// The parallel camera has the whole model before it, wherever its eye plane
+/// stands and with an open aperture too: every first hit is that of a ray from
+/// far outside. A strand stands before the box of the cells, and a glass pane
+/// on its side, where a ray has to enter the glass and not start in it.
+#[test]
+fn orthographic_rays_meet_the_whole_model_wherever_the_eye_plane_is() {
+    let size = [64, 40];
+    let mut tracers = Tracers::new(size);
+    let mut session = stair_scene();
+    for y in 0..6 {
+        for z in 1..6 {
+            voxel(&mut session, (17, y, z), 4);
+        }
+    }
+    session.palette[4] = [120, 200, 255, 255];
+    session.materials[4] = Material {
+        ty: MaterialType::Glass,
+        transparency: 1.0,
+        ior: 1.5,
+        roughness: 0.0,
+        ..Material::default()
+    };
+    let strand = serde_json::json!({
+        "points": [[22, -6, 0], [23, -5, 9]], "width": 3.0, "thickness": 3.0, "palette": 5
+    });
+    crate::remote::apply(&mut session, "strand.add", &strand).unwrap();
+    session.palette[5] = [250, 220, 40, 255];
+    session.orthographic = true;
+    session.max_samples = 1;
+    let (middle, toward) = (session.target, session.target - session.eye());
+    let world = build_world(&session);
+    // The eye plane before the model, inside it, and behind it.
+    for (place, shift) in [("before", -1.0), ("inside", 1.0), ("behind", 3.0)] {
+        session.target = middle + toward * shift;
+        let shade = Shade::from_session(&session);
+        let mut expected = [Vec::new(), Vec::new()];
+        for y in 0..size[1] {
+            for x in 0..size[0] {
+                let mut rng = Sampler::new(x, y, 0, 1);
+                let (eye, target) = (session.eye(), session.target);
+                let (from, dir) = ortho_primary(size[0], size[1], x, y, eye, target, &mut rng);
+                let first = march(&world, from - dir * 200.0, dir);
+                let (albedo, normal) = guides_of(&world, &shade, dir, first.as_ref());
+                expected[0].push(albedo);
+                expected[1].push(normal);
+            }
+        }
+        let strand = linear_rgb(session.palette[5]);
+        let shown = expected[0].iter().filter(|albedo| **albedo == strand);
+        let shown = shown.count();
+        assert!(shown > 50, "the strand has only {shown} pixels");
+        // A lens too small to blur anything.
+        for aperture in [0.0, 1.0e-6] {
+            session.aperture = aperture;
+            for (tracer, _, guides) in tracers.frames(&session, size) {
+                for (expected, guide) in expected.iter().zip(&guides) {
+                    let off = expected
+                        .iter()
+                        .zip(guide)
+                        .filter(|(a, b)| (0..3).any(|i| (a[i] - b[i]).abs() > 0.01))
+                        .count();
+                    assert!(
+                        off <= 12,
+                        "{tracer}, eye plane {place}, aperture {aperture}: {off} pixels differ"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// An open lens blurs by the distance to the plane in focus, on both sides of
+/// the eye plane: a wall one focus distance before the eye plane is as far out
+/// of focus as one three behind it.
+#[test]
+fn cells_before_the_eye_plane_blur_as_those_behind_it() {
+    let size = [48, 32];
+    let mut tracers = Tracers::new(size);
+    // The share of the wall in each column of the picture, whose right half is
+    // the background.
+    let mut columns = |depth: i32, aperture: f32| -> Vec<(&str, Vec<f32>)> {
+        let mut session = Session::new();
+        session.objects[0].cells.clear();
+        for x in -20..0 {
+            for z in -14..14 {
+                voxel(&mut session, (x, depth, z), 1);
+            }
+        }
+        session.palette[1] = [255; 4];
+        session.materials[1] = Material {
+            ty: MaterialType::Emissive,
+            emission: 0.05,
+            emission_power: 1,
+            ..Material::default()
+        };
+        session.render_background = Some(Background::flat([0; 3]));
+        session.aces = false;
+        session.denoise = false;
+        session.max_samples = 64;
+        // From -Y, the eye plane at y = 0.
+        session.orthographic = true;
+        session.yaw = -std::f32::consts::FRAC_PI_2;
+        session.pitch = 0.0;
+        session.distance = 16.0;
+        session.target = Vec3::new(0.0, 16.0, 0.0);
+        session.aperture = aperture;
+        session.focus_distance = 10.0;
+        let share = |rgba: &[u8], x: u32| {
+            let column = (0..size[1]).map(|y| rgba[((y * size[0] + x) * 4) as usize]);
+            column.map(f32::from).sum::<f32>() / (255 * size[1]) as f32
+        };
+        let frames = tracers.frames(&session, size).into_iter();
+        frames
+            .map(|(name, rgba, _)| (name, (0..size[0]).map(|x| share(&rgba, x)).collect()))
+            .collect()
+    };
+    let (sharp, before, behind) = (columns(-10, 0.0), columns(-10, 600.0), columns(30, 600.0));
+    for (((name, sharp), (_, before)), (_, behind)) in sharp.iter().zip(&before).zip(&behind) {
+        let gap = |a: &[f32], b: &[f32]| {
+            let gaps = a.iter().zip(b).map(|(a, b)| (a - b).abs());
+            gaps.fold(0.0, f32::max)
+        };
+        let (same, blur) = (gap(before, behind), gap(before, sharp));
+        assert!(
+            same < 0.05 && blur > 0.2,
+            "{name}: {same} apart, blurred by {blur}"
+        );
+    }
+}
+
+/// No cube of a strand shades itself. This strand is straight and of one
+/// colour, so each of its sides is lit evenly. A ray from thousands of cells
+/// away ended up to 0.0005 inside a cube, and the pixel was dark.
+#[test]
+fn orthographic_strand_cubes_are_lit_evenly() {
+    let size = [160, 120];
+    let mut tracers = Tracers::new(size);
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    let strand = serde_json::json!({
+        "points": [[0, 0, 0], [20, 6, 13]], "width": 2.0, "thickness": 1.0, "step": 1.0,
+        "palettes": [2, 3], "pattern": "rings", "period": 1
+    });
+    crate::remote::apply(&mut session, "strand.add", &strand).unwrap();
+    session.palette[2] = [200, 200, 200, 255];
+    session.palette[3] = [200, 200, 200, 255];
+    session.stochastic_gi = false;
+    session.denoise = false;
+    session.max_samples = 1;
+    session.orthographic = true;
+    session.target = Vec3::new(10.5, 3.5, 7.0);
+    session.distance = 30.0;
+    for (yaw, pitch, sun) in [
+        (10.0f32, 60.0f32, (30.0, 45.0)),
+        (-40.0, 35.0, (30.0, 45.0)),
+        (30.0, 25.0, (12.0, 100.0)),
+    ] {
+        (session.yaw, session.pitch) = (yaw.to_radians(), pitch.to_radians());
+        (session.sun_elevation, session.sun_azimuth) = sun;
+        for (tracer, rgba, [_, normals]) in tracers.frames(&session, size) {
+            let mut sides: Vec<([f32; 3], Vec<u8>)> = Vec::new();
+            for (pixel, normal) in rgba.chunks_exact(4).zip(&normals) {
+                if *normal == [0.0; 3] {
+                    continue;
+                }
+                let same = |side: &[f32; 3]| (0..3).all(|i| (side[i] - normal[i]).abs() < 0.01);
+                match sides.iter_mut().find(|(side, _)| same(side)) {
+                    Some((_, shades)) => shades.push(pixel[0]),
+                    None => sides.push((*normal, vec![pixel[0]])),
+                }
+            }
+            assert_eq!(sides.len(), 3, "{tracer}, yaw {yaw}");
+            for (side, mut shades) in sides {
+                shades.sort_unstable();
+                let usual = shades[shades.len() / 2];
+                let off = shades.iter().filter(|shade| shade.abs_diff(usual) > 2);
+                let (off, all) = (off.count(), shades.len());
+                assert!(
+                    off <= 3,
+                    "{tracer}, yaw {yaw}: {off} of {all} pixels of side {side:?} differ"
+                );
+            }
+        }
+    }
+}
+
+/// Glass on the near side of the model is met from outside, also straight from
+/// the front with the eye plane on its face. A ray that starts on that face is
+/// inside the glass and shows the cell behind it.
+#[test]
+fn an_orthographic_ray_enters_the_glass_on_the_near_side() {
+    let size = [3, 3];
+    let mut tracers = Tracers::new(size);
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (5, 1, 5), 1);
+    voxel(&mut session, (5, 0, 5), 2);
+    session.palette[1] = [220, 40, 40, 255];
+    session.palette[2] = [40, 80, 220, 255];
+    // The guides stop at rough glass.
+    session.materials[2] = Material {
+        ty: MaterialType::Glass,
+        roughness: 0.5,
+        ..Material::default()
+    };
+    session.max_samples = 1;
+    session.orthographic = true;
+    (session.yaw, session.pitch) = (-std::f32::consts::FRAC_PI_2, 0.0);
+    session.distance = 1.0;
+    session.target = Vec3::new(5.5, 1.0, 5.5);
+    let glass = linear_rgb(session.palette[2]);
+    for aperture in [0.0, 1.0e-6] {
+        session.aperture = aperture;
+        for (tracer, _, [albedo, normal]) in tracers.frames(&session, size) {
+            let seen = (0..3).all(|i| (albedo[4][i] - glass[i]).abs() < 0.01);
+            assert!(
+                seen && normal[4] == [0.0, -1.0, 0.0],
+                "{tracer}, aperture {aperture}: {:?}, {:?}",
+                albedo[4],
+                normal[4]
+            );
+        }
+    }
+}
+
+/// The near end of a scene is in the picture however long the scene is: these
+/// two cells are 10,000 apart along the view.
+#[test]
+fn an_orthographic_view_along_a_very_long_scene_shows_its_near_end() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (0, -5000, 0), 1);
+    voxel(&mut session, (0, 5000, 0), 2);
+    session.palette[1] = [250, 10, 20, 255];
+    session.palette[2] = [30, 40, 250, 255];
+    session.orthographic = true;
+    session.yaw = -std::f32::consts::FRAC_PI_2;
+    session.pitch = 0.0;
+    session.distance = 1.0;
+    session.target = Vec3::new(0.5, 0.0, 0.5);
+    let flat = render_flat(&session, 3, 3, [0; 4]);
+    assert_eq!(flat[16..20], [250, 10, 20, 255]);
+    let image = render_still(&session, 3, 3, 1, 1);
+    assert_eq!(image.albedo()[4], linear_rgb([250, 10, 20, 255]));
+}
+
 /// Next-event estimation from a diffuse face converges to the light the
 /// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
 /// here on a fine grid over every lit face: uniform picks, power-weighted
