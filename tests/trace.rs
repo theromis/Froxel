@@ -2041,6 +2041,54 @@ fn a_sparse_grid_is_crossed_as_a_packed_one() {
     assert_eq!(met.len(), 3);
 }
 
+/// Suns at round angles shine from the middle of a face exactly along edges of
+/// cells. Equal steps have equal shadows there all the same, and both tracers
+/// draw the same ones.
+#[test]
+fn round_sun_angles_shade_equal_steps_alike() {
+    // Steps four cells deep and one high, up toward the sun.
+    let (steps, wide) = (24, 8);
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    for x in 0..steps * 4 {
+        for y in 0..wide {
+            for z in [x / 4 - 1, x / 4] {
+                voxel(&mut session, (x, y, z), 1);
+            }
+        }
+    }
+    session.palette[1] = [180, 180, 180, 255];
+    session.stochastic_gi = false;
+    session.max_samples = 1;
+    // Straight down, a pixel for every cell.
+    let size = [steps as u32 * 4, wide as u32];
+    session.orthographic = true;
+    session.yaw = -std::f32::consts::FRAC_PI_2;
+    session.pitch = std::f32::consts::FRAC_PI_2;
+    session.distance = ortho_distance_for(1.0, size[1]);
+    session.target = Vec3::new(steps as f32 * 2.0, wide as f32 * 0.5, 0.0);
+    let mut tracers = Tracers::new(size);
+    for sun in [(30.0, 30.0), (30.0, 45.0), (45.0, 45.0)] {
+        (session.sun_elevation, session.sun_azimuth) = sun;
+        let mut shadows = Vec::new();
+        for (tracer, rgba, _) in tracers.frames(&session, size) {
+            let lit: Vec<bool> = rgba.chunks(4).map(|pixel| pixel[0] > 160).collect();
+            // The cells of a step: the last one has no other above it.
+            let step = |i: usize| -> Vec<bool> {
+                let rows = lit.chunks(size[0] as usize);
+                rows.flat_map(|row| row[i * 4..][..4].to_vec()).collect()
+            };
+            let first = step(0);
+            assert!(first.contains(&true) && first.contains(&false));
+            for i in 1..steps as usize - 1 {
+                assert_eq!(step(i), first, "{tracer}, sun {sun:?}, step {i}");
+            }
+            shadows.push(lit);
+        }
+        assert!(shadows.iter().all(|lit| *lit == shadows[0]), "sun {sun:?}");
+    }
+}
+
 /// Next-event estimation from a diffuse face converges to the light the
 /// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
 /// here on a fine grid over every lit face: uniform picks, power-weighted

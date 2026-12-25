@@ -21,6 +21,9 @@
 - `render`, `model_view`, and Render mode show the whole of a large scene. A ray
   ended after 384 voxels, so a field 400 voxels wide lost its far half under a
   high tower.
+- Equal steps and walls have equal shadows in a render, the same on the CPU and
+  on the GPU. With the sun at round angles, as it is by default, the edge of a
+  shadow was a voxel wider in some places than in others.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

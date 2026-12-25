@@ -103,6 +103,15 @@ pub(super) fn shade_hit(
     }
 }
 
+/// The way of a shadow ray to the sun, less than a tenth of a degree beside
+/// it. A sun at round angles, as the default one is, shines from the middle of
+/// many faces exactly along the edge of a cell. Rounding decided there which
+/// face is in the shadow: not the same for equal steps of a stair, and not the
+/// same on the CPU and on the GPU.
+fn beside_sun(sun: Vec3) -> Vec3 {
+    sun * Vec3::new(1.0, 1.001, 1.002)
+}
+
 pub(super) fn diffuse(
     world: &World,
     session: &Shade,
@@ -115,7 +124,8 @@ pub(super) fn diffuse(
     let sun = sun_radiance(session);
     let ndotl = hit.normal.dot(session.sun_dir()).max(0.0);
     let mut direct = if ndotl > 0.0 {
-        let through = transmittance(world, session, hit.point, session.sun_dir(), f32::MAX);
+        let way = beside_sun(session.sun_dir());
+        let through = transmittance(world, session, hit.point, way, f32::MAX);
         scale(mul(mul(albedo, sun), through), ndotl)
     } else {
         [0.0; 3]

@@ -944,7 +944,9 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         let ndotl = max(dot(hit.normal, sun), 0.0);
         var direct = vec3<f32>(0.0);
         if (ndotl > 0.0) {
-            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl * transmittance(hit.point, sun, 1e20);
+            // Beside the sun by a hair (shade.rs beside_sun).
+            let way = sun * vec3<f32>(1.0, 1.001, 1.002);
+            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl * transmittance(hit.point, way, 1e20);
         }
         if (gi && bounce < bounces) {
             direct = direct + nee(hit, alb, &rng);
