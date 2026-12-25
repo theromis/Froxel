@@ -33,6 +33,89 @@ fn the_trace_shader_builds_on_a_gpu() {
     let _tracer = Tracer::new(&device);
 }
 
+/// Direct3D 12 compiles the shaders with FXC, which refuses `v[axis] = x` on
+/// a vector in a loop (X3500, X3511): only an array is written by its index.
+#[test]
+fn the_shaders_write_no_vector_by_index() {
+    for shader in [TRACE, BLIT] {
+        for line in shader.lines() {
+            let (left, _) = line.split_once('=').unwrap_or_default();
+            let left = left.trim_end_matches(['+', '-', '*', '/', ' ']);
+            let Some((name, _)) = left
+                .trim_start()
+                .strip_suffix(']')
+                .and_then(|left| left.rsplit_once('['))
+            else {
+                continue;
+            };
+            assert!(
+                name.contains(' ') || shader.contains(&format!("var {name}: array<")),
+                "a select over the whole vector instead: {line}"
+            );
+        }
+    }
+}
+
+/// What a Windows PC without a Vulkan driver does: wgpu draws with Direct3D 12
+/// there and, without `dxcompiler.dll`, compiles the shaders with FXC, the
+/// older compiler that Windows has. naga's defaults and the flags are those of
+/// wgpu-hal's `create_pipeline_layout` and `compile_fxc`.
+#[cfg(windows)]
+#[test]
+fn fxc_compiles_the_shaders() {
+    use wgpu::naga::{back::hlsl, front::wgsl, valid, ShaderStage};
+    use windows::core::{s, PCSTR};
+    use windows::Win32::Graphics::Direct3D::Fxc::{D3DCompile, D3DCOMPILE_ENABLE_STRICTNESS};
+
+    for shader in [TRACE, BLIT] {
+        let module = wgsl::parse_str(shader).expect("WGSL");
+        let info = valid::Validator::new(Default::default(), valid::Capabilities::all())
+            .validate(&module)
+            .expect("a valid module");
+        for entry in &module.entry_points {
+            let pipeline = hlsl::PipelineOptions {
+                entry_point: Some((entry.stage, entry.name.clone())),
+            };
+            let mut source = String::new();
+            hlsl::Writer::new(&mut source, &hlsl::Options::default(), &pipeline)
+                .write(&module, &info, None)
+                .expect("HLSL");
+            let name = std::ffi::CString::new(entry.name.as_str()).unwrap();
+            let target = match entry.stage {
+                ShaderStage::Vertex => s!("vs_5_1"),
+                ShaderStage::Fragment => s!("ps_5_1"),
+                _ => s!("cs_5_1"),
+            };
+            let (mut code, mut said) = (None, None);
+            let start = Instant::now();
+            let compiled = unsafe {
+                D3DCompile(
+                    source.as_ptr().cast(),
+                    source.len(),
+                    None,
+                    None,
+                    None,
+                    PCSTR(name.as_ptr().cast()),
+                    target,
+                    D3DCOMPILE_ENABLE_STRICTNESS,
+                    0,
+                    &mut code,
+                    Some(&mut said),
+                )
+            };
+            println!("{}: {:.1?}", entry.name, start.elapsed());
+            if let Err(err) = compiled {
+                let said = said.map_or_else(String::new, |blob| unsafe {
+                    let bytes = blob.GetBufferPointer().cast::<u8>();
+                    let bytes = std::slice::from_raw_parts(bytes, blob.GetBufferSize());
+                    String::from_utf8_lossy(bytes).into_owned()
+                });
+                panic!("FXC refuses {}: {err}\n{said}", entry.name);
+            }
+        }
+    }
+}
+
 #[test]
 fn a_frame_fits_when_its_pixel_buffer_and_textures_do() {
     let limits = wgpu::Limits::default();
@@ -114,16 +197,47 @@ fn gpu_adaptive_sampling_stops_the_backdrop_and_off_is_unchanged() {
 }
 
 #[test]
-fn a_gpu_without_compute_shaders_or_with_small_buffers_does_not_trace() {
+fn the_window_does_not_trace_on_a_software_gpu() {
     let limits = wgpu::Limits::default();
-    assert!(supported(&limits));
+    let traces = |kind| {
+        let adapter = wgpu::AdapterInfo::new(kind, wgpu::Backend::Dx12);
+        supported(&adapter, &limits)
+    };
+    assert!(!traces(wgpu::DeviceType::Cpu));
+    for kind in [
+        wgpu::DeviceType::DiscreteGpu,
+        wgpu::DeviceType::IntegratedGpu,
+        wgpu::DeviceType::VirtualGpu,
+        // OpenGL and a browser do not say which.
+        wgpu::DeviceType::Other,
+    ] {
+        assert!(traces(kind), "{kind:?}");
+    }
+}
+
+/// Windows' software GPU spends minutes on a black picture. Any other GPU is
+/// used as asked.
+#[test]
+fn a_still_on_the_software_gpu_of_windows_is_an_error() {
+    let still = |kind, backend| traces_stills(&wgpu::AdapterInfo::new(kind, backend));
+    let refused = still(wgpu::DeviceType::Cpu, wgpu::Backend::Dx12).unwrap_err();
+    assert!(refused.contains("omit --gpu"), "{refused}");
+    still(wgpu::DeviceType::Cpu, wgpu::Backend::Vulkan).unwrap();
+    still(wgpu::DeviceType::DiscreteGpu, wgpu::Backend::Dx12).unwrap();
+}
+
+#[test]
+fn a_gpu_without_compute_shaders_or_with_small_buffers_does_not_trace() {
+    let gpu = wgpu::AdapterInfo::new(wgpu::DeviceType::Other, wgpu::Backend::Gl);
+    let limits = wgpu::Limits::default();
+    assert!(supported(&gpu, &limits));
     // OpenGL ES 3.0 and WebGL 2.
-    assert!(!supported(&wgpu::Limits::downlevel_webgl2_defaults()));
+    assert!(!supported(&gpu, &wgpu::Limits::downlevel_webgl2_defaults()));
     let few = wgpu::Limits {
         max_storage_buffers_per_shader_stage: 4,
         ..limits.clone()
     };
-    assert!(!supported(&few));
+    assert!(!supported(&gpu, &few));
 
     let scene = trace::GpuScene {
         origin: [0; 4],

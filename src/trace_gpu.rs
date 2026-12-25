@@ -4,7 +4,8 @@
 //! Metal, Vulkan, or DX12. One dispatch
 //! accumulates a few samples into a buffer. A small pass then tonemaps into
 //! the texture egui shows. The CPU tracer remains the fallback for a scene
-//! that does not fit in one grid, and it is what the tests exercise.
+//! that does not fit in one grid and for a software GPU, and it is what the
+//! tests exercise.
 //!
 //! In the window the trace pass covers a band of rows at a time ([`Bands`]),
 //! sized from how long the last band took, so that one submission never runs
@@ -1090,15 +1091,29 @@ pub(crate) fn frame_fits(size: [u32; 2], limits: &wgpu::Limits) -> Result<(), St
     Ok(())
 }
 
-/// Whether the tracer's shaders fit `limits`: seven storage buffers, a
-/// storage texture, and groups of 8 by 8. OpenGL ES 3.0 and WebGL 2 have no
-/// compute shaders at all.
-pub(crate) fn supported(limits: &wgpu::Limits) -> bool {
-    limits.max_storage_buffers_per_shader_stage >= 7
+/// Whether the window traces on this GPU. The shaders need seven storage
+/// buffers, a storage texture, and groups of 8 by 8; OpenGL ES 3.0 and WebGL 2
+/// have no compute shaders at all. A software GPU (WARP, lavapipe) is the
+/// processor again, where the CPU tracer draws the same frame at once.
+pub(crate) fn supported(adapter: &wgpu::AdapterInfo, limits: &wgpu::Limits) -> bool {
+    adapter.device_type != wgpu::DeviceType::Cpu
+        && limits.max_storage_buffers_per_shader_stage >= 7
         && limits.max_storage_textures_per_shader_stage >= 1
         && limits.max_compute_invocations_per_workgroup >= 64
         && limits.max_compute_workgroup_size_x >= 8
         && limits.max_compute_workgroup_size_y >= 8
+}
+
+/// An error where no still can be traced on this GPU. Windows' software one
+/// (WARP) runs the trace shader for minutes and leaves the picture black.
+fn traces_stills(adapter: &wgpu::AdapterInfo) -> Result<(), String> {
+    if adapter.device_type == wgpu::DeviceType::Cpu && adapter.backend == wgpu::Backend::Dx12 {
+        return Err(format!(
+            "{} is software, not a GPU; omit --gpu to use the CPU tracer",
+            adapter.name
+        ));
+    }
+    Ok(())
 }
 
 /// Whether the scene's buffers fit `limits`, each bound whole.
@@ -1326,6 +1341,7 @@ impl Headless {
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions::default()))
             .map_err(|err| format!("no GPU adapter: {err}"))?;
+        traces_stills(&adapter.get_info())?;
         let limits = adapter.limits();
         frame_fits(size, &limits)
             .map_err(|err| format!("{err}; omit --gpu to use the CPU tracer"))?;

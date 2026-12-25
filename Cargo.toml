@@ -151,6 +151,10 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 [target.'cfg(windows)'.build-dependencies]
 winresource = "0.1"
 
+# The shader compiler of Direct3D 12, for `fxc_compiles_the_shaders`.
+[target.'cfg(windows)'.dev-dependencies]
+windows = { version = "0.62", features = ["Win32_Graphics_Direct3D_Fxc"] }
+
 # iOS surface size, UIScene lifecycle, and Direct3D 12 fixes; see
 # vendor/README.md. The versions above are exact, so a newer crates.io release
 # can never be chosen over these copies. wgpu-hal comes in through wgpu, where

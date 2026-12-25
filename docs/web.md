@@ -186,5 +186,6 @@ sources and names the line that does.
 
 `trace.wgsl` is the same shader on every platform. Nothing on the page's
 thread may wait for the GPU, so Save Render and Bloom read their pixels over
-the next frames (`Readback` in `src/trace_gpu.rs`). A GPU without compute
-shaders, or a scene larger than its buffers, falls back to the processor.
+the next frames (`Readback` in `src/trace_gpu.rs`). A software GPU, one without
+compute shaders, or a scene larger than its buffers falls back to the
+processor.

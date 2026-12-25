@@ -9,6 +9,9 @@
 - Froxel keeps running while its window cannot be drawn to, and tries again
   every second. It ended with "Invalid surface", on Windows for example when it
   was started without a desktop.
+- Windows: Render mode uses the GPU on a PC without a Vulkan driver, where
+  Froxel draws with Direct3D 12. It used the processor there, because the older
+  shader compiler of Windows refused the path tracer.
 - Render: a scene with emissive voxels gives the same picture for the same
   seed every time the program runs, on the CPU and on the GPU. The lamps stood
   in an order that changed with every start, and the noise changed with it.
@@ -28,6 +31,9 @@
 ### Changed
 
 - On a computer, a graphics error's reason is printed to the terminal.
+- Render mode uses the processor where the GPU is only software, as in most
+  virtual machines. Windows' software GPU works on the path tracer for minutes
+  and leaves the picture black, so `gpu` of `render` is an error there.
 
 ## 0.9.0 – 2026-12-24
 

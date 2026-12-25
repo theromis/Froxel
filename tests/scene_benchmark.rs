@@ -140,19 +140,6 @@ fn percentile(sorted: &[f64], p: f64) -> f64 {
     sorted[((sorted.len() - 1) as f64 * p).round() as usize]
 }
 
-fn peak_rss_mib() -> f64 {
-    let mut usage: libc::rusage = unsafe { std::mem::zeroed() };
-    unsafe { libc::getrusage(libc::RUSAGE_SELF, &mut usage) };
-    let raw = usage.ru_maxrss as f64;
-    // Bytes on macOS, KiB elsewhere.
-    let bytes = if cfg!(target_os = "macos") {
-        raw
-    } else {
-        raw * 1024.0
-    };
-    (bytes / (1024.0 * 1024.0) * 10.0).round() / 10.0
-}
-
 #[test]
 #[ignore = "manual performance measurements: tools/scene_benchmark.py"]
 fn scene_benchmark() {
@@ -349,7 +336,7 @@ fn scene_benchmark() {
         "triangles": triangles,
         "forestEditMs": forest_edit.map(|(edit, _)| ms(edit)),
         "forestSyncMs": forest_edit.map(|(_, sync)| ms(sync)),
-        "peakMiB": peak_rss_mib(),
+        "peakMiB": (crate::frame_stats::peak_mib() * 10.0).round() / 10.0,
     });
     println!("BENCH {report}");
 }

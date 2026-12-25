@@ -164,7 +164,8 @@ bind frame), and `MVRG` is version 2 only when a bone has one.
 ## Render
 
 Render mode dispatches `trace.wgsl`. The CPU tracer in `src/trace` is the
-fallback and the tested algorithm; the shader uses the same sky and BSDF.
+fallback, also on a software GPU (WARP, lavapipe), and the tested algorithm;
+the shader uses the same sky and BSDF.
 Atmospheric sky is Nishita single-scatter (Rayleigh and Mie), lit by a fixed
 irradiance times the sun colour and Sky intensity, not by the Sun slider or
 disc size. Below the horizon it fades into the flat sky's ground colour. The
@@ -259,6 +260,12 @@ its alpha, frame order, pivot, alignment, and clip timing.
 `python3 tests/bridge_blender.py` (after `cargo build`, with `BLENDER_PATH`;
 it skips without it) loads the add-on into a background Blender and checks
 refresh on save against a headless bridge whose input is replaced.
+
+Direct3D 12 compiles `trace.wgsl` and `blit.wgsl` with FXC, which takes less
+than Metal and Vulkan do: no `v[i] = x` on a vector, for example. Only Windows
+has it: `fxc_compiles_the_shaders` (`tests/trace_gpu.rs`) runs there, in
+`.github/workflows/windows-shaders.yml` when a shader changes on `main`, or by
+`gh workflow run windows-shaders.yml`.
 
 `python3 tests/mcp_reload.py` (after `cargo build`) reloads a running
 `froxel mcp` by the tool and by `--watch` and checks the document and the

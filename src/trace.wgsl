@@ -204,6 +204,12 @@ fn is_glass(slot: u32) -> bool {
     return slot != 0u && materials[min(slot, 255u)].ty == 3u;
 }
 
+// The component `axis` alone, to change it by a select: FXC, which compiles
+// this file on Direct3D 12, refuses `v[axis] = x` in a loop (X3500, X3511).
+fn only(axis: i32) -> vec3<bool> {
+    return vec3<i32>(axis) == vec3<i32>(0, 1, 2);
+}
+
 fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -> Hit {
     var miss: Hit;
     miss.found = false;
@@ -228,8 +234,7 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
             let t = (near - origin_in[axis]) / dir[axis];
             if (t > best) {
                 best = t;
-                face = vec3<f32>(0.0);
-                face[axis] = -sign(dir[axis]);
+                face = select(vec3<f32>(0.0), -sign(dir), only(axis));
             }
         }
     }
@@ -241,16 +246,8 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
         select(1.0 / abs(dir.y), 1e30, abs(dir.y) < 1e-8),
         select(1.0 / abs(dir.z), 1e30, abs(dir.z) < 1e-8),
     );
-    var tmax: vec3<f32>;
-    for (var axis = 0; axis < 3; axis++) {
-        var start = f32(cell[axis]);
-        if (step[axis] > 0) { start = f32(cell[axis] + 1); }
-        if (abs(dir[axis]) < 1e-8) {
-            tmax[axis] = 1e30;
-        } else {
-            tmax[axis] = (start - origin[axis]) / dir[axis];
-        }
-    }
+    let start = vec3<f32>(select(cell, cell + vec3<i32>(1), step > vec3<i32>(0)));
+    var tmax = select((start - origin) / dir, vec3<f32>(1e30), abs(dir) < vec3<f32>(1e-8));
     var normal = face;
     let first = slot_at(cell);
     // A ray that starts in glass is inside that glass body: it goes on
@@ -273,11 +270,11 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
         var axis = 0;
         if (tmax.y <= tmax.x && tmax.y <= tmax.z) { axis = 1; }
         if (tmax.z <= tmax.x && tmax.z <= tmax.y) { axis = 2; }
-        cell[axis] = cell[axis] + step[axis];
+        let along = only(axis);
+        cell = select(cell, cell + step, along);
         let entered = entry + tmax[axis];
-        tmax[axis] = tmax[axis] + delta[axis];
-        normal = vec3<f32>(0.0);
-        normal[axis] = -f32(step[axis]);
+        tmax = select(tmax, tmax + delta, along);
+        normal = select(vec3<f32>(0.0), -vec3<f32>(step), along);
         if (cell[axis] < u.origin[axis] - 1 || cell[axis] > u.origin[axis] + i32(u.dims[axis])) {
             return miss;
         }
@@ -296,8 +293,7 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
         if (inside != 0u) {
             // Leaving the glass into air: the face of the last glass cell,
             // its normal out of the glass.
-            var last = cell;
-            last[axis] = last[axis] - step[axis];
+            let last = select(cell, cell - step, along);
             *t_out = entered;
             var hit: Hit;
             hit.found = true;

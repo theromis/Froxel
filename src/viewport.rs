@@ -72,7 +72,7 @@ impl ViewCache {
     /// Start building the path tracer, or take it once it is built. True
     /// while it builds; a build that failed leaves the CPU tracer.
     fn prepare_trace(&mut self, ctx: &egui::Context, rs: &crate::egui_wgpu::RenderState) -> bool {
-        if !crate::trace_gpu::supported(&rs.device.limits()) {
+        if !crate::trace_gpu::supported(&rs.adapter.get_info(), &rs.device.limits()) {
             self.trace = Background::Failed;
         }
         let device = rs.device.clone();

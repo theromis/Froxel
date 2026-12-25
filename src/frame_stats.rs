@@ -153,7 +153,7 @@ fn enabled() -> bool {
 }
 
 /// Peak resident memory of the process in MiB, 0 where it is not known.
-fn peak_mib() -> f64 {
+pub(crate) fn peak_mib() -> f64 {
     #[cfg(unix)]
     {
         let mut usage: libc::rusage = unsafe { std::mem::zeroed() };

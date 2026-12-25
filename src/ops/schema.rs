@@ -1373,7 +1373,7 @@ fn build() -> Vec<Value> {
             "glass-mode": str_prop("Older name of glassMode; still accepted."),
             "aces": {"type": "boolean", "description": "ACES filmic tonemap. Default true."},
             "stochasticGi": {"type": "boolean", "description": "Stochastic area lights for the indirect bounces."},
-            "gpu": {"type": "boolean", "description": "Trace with wgpu on the GPU instead of the CPU; an error with no adapter. Default false."},
+            "gpu": {"type": "boolean", "description": "Trace with wgpu on the GPU instead of the CPU; an error with no adapter, or only the software one of Windows. Default false."},
             "albedoPath": str_prop("Also write the first-hit albedo of the main view as a PNG here."),
             "normalPath": str_prop("Also write the first-hit normal of the main view as a PNG here."),
             "aperture": hard(num_prop("Lens aperture; 0 keeps everything in focus."), 0.0, 10000.0),
