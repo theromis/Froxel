@@ -191,8 +191,8 @@ pub struct Frame {
 }
 
 /// What wgpu adds to `trace.wgsl` to keep it safe: all but the counters that
-/// stop a loop without an end. Without them Direct3D 12 compiles the shader a
-/// third sooner, and Metal traces 6 to 15% faster.
+/// stop a loop without an end. Without them Direct3D 12 compiles the shader in
+/// 22 s, not 30 s, and Metal traces 13 to 20% faster.
 fn trace_checks() -> wgpu::ShaderRuntimeChecks {
     wgpu::ShaderRuntimeChecks {
         force_loop_bounding: false,
