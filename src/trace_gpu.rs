@@ -444,8 +444,6 @@ impl Tracer {
             if let Some(bands) = &mut self.bands {
                 bands.next_row = 0;
             }
-            self.oidn_done = false;
-            self.post = None;
             self.frame_key = key;
             self.adaptive = trace::Adaptive::from_session(session);
             let wanted = if self.adaptive.is_some() {
@@ -468,6 +466,9 @@ impl Tracer {
             batch = batch.min(trace::Adaptive::until_check(self.samples));
         }
         if batch > 0 {
+            // Bloom and the denoiser are due again after these samples.
+            self.oidn_done = false;
+            self.post = None;
             let height = size[1];
             if self.bands.is_some() {
                 // Runs the callback of a band that has finished.

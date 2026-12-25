@@ -471,3 +471,23 @@ fn adaptive_sampling_goes_on_when_the_samples_go_up() {
     gpu.render(&session, size, 1, false).expect("frame");
     assert!(more == sums(&gpu));
 }
+
+/// A finished frame that goes on when Samples goes up has its bloom at the new
+/// end too.
+#[test]
+fn bloom_is_drawn_again_when_the_samples_go_up() {
+    let size = [40, 24];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let mut session = adaptive_session(false, 8);
+    (session.bloom, session.bloom_threshold) = (true, 0.1);
+    let mut frame = |gpu: &mut Headless, samples: i32| {
+        session.max_samples = samples;
+        gpu.render(&session, size, 1, false).expect("frame").rgba
+    };
+    frame(&mut gpu, 4);
+    let more = frame(&mut gpu, 8);
+    gpu.tracer.frame_key = 0;
+    assert!(more == frame(&mut gpu, 8));
+}
