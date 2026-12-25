@@ -487,6 +487,53 @@ fn a_target_without_srgb_shows_the_same_picture() {
     assert!(srgb.iter().zip(&plain).map(off).max() <= Some(1));
 }
 
+/// A wall hides what stands two cells behind it, from as far as the camera
+/// goes.
+#[test]
+fn a_far_wall_hides_what_stands_behind_it() {
+    use crate::trace_gpu::block_on;
+    let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+    let Ok(adapter) = block_on(instance.request_adapter(&Default::default())) else {
+        return;
+    };
+    let (device, queue) = block_on(adapter.request_device(&Default::default())).unwrap();
+    let mut walls = Session::new();
+    walls.palette[1] = [220, 30, 30, 255];
+    walls.palette[2] = [30, 220, 30, 255];
+    let wall = |x: i32, rim: i32, slot: u8| {
+        let side = rim..200 - rim;
+        side.clone()
+            .flat_map(move |y| side.clone().map(move |z| ((x, y, z), slot)))
+    };
+    walls.objects[0].cells = wall(2, 0, 1).chain(wall(0, 5, 2)).collect();
+    walls.target = Vec3::new(3.0, 100.0, 100.0);
+    let mut gpu = SceneGpu::new(&device, &adapter);
+    gpu.resize(&device, 256, 256);
+    gpu.sync_chunks(&device, &walls);
+    let mut leaks = Vec::new();
+    for (yaw, pitch) in [(0.0, 0.0), (0.4, 0.3), (-0.7, 0.6)] {
+        for distance in [200.0, 800.0, 2000.0] {
+            (walls.yaw, walls.pitch, walls.distance) = (yaw, pitch, distance);
+            let view = crate::viewport::gpu_view_proj(&walls, 1.0);
+            let uniforms = Uniforms {
+                view_proj: view.to_cols_array_2d(),
+                sun: [0.6, 0.3, 0.7, 0.9],
+                anim: [0.; 4],
+            };
+            queue.write_buffer(&gpu.uniforms, 0, bytemuck::bytes_of(&uniforms));
+            let pixels = drawn(&gpu, &device, &queue);
+            let count = |a: usize, b: usize| {
+                let pixels = pixels.as_chunks::<4>().0.iter();
+                pixels.filter(|p| p[a] > p[b].saturating_add(40)).count()
+            };
+            let (front, behind) = (count(0, 1), count(1, 0));
+            assert!(front + behind > 300, "no wall is in the picture");
+            leaks.push(behind);
+        }
+    }
+    assert_eq!(leaks, [0; 9]);
+}
+
 #[test]
 #[ignore = "requires a GPU adapter"]
 fn viewport_instances_on_device() {

@@ -703,7 +703,11 @@ fn projection(session: &Session, aspect: f32) -> Mat4 {
         let half_w = half_h * aspect;
         Mat4::orthographic_rh(-half_w, half_w, -half_h, half_h, -2000.0, 4000.0)
     } else {
-        Mat4::perspective_rh(50_f32.to_radians(), aspect, 0.08, 4000.0)
+        // The farther the near plane, the finer the depth of a far cell and
+        // the ray of the pointer. A fixed one let far walls show through
+        // others, and the pointer missed by pixels.
+        let near = (session.distance * 0.002).max(0.08);
+        Mat4::perspective_rh(50_f32.to_radians(), aspect, near, 4000.0)
     }
 }
 
@@ -714,7 +718,7 @@ fn view_matrix(session: &Session) -> Mat4 {
 }
 
 /// Same view as [`projection`], with z mapped into wgpu's 0..1 clip range.
-fn gpu_view_proj(session: &Session, aspect: f32) -> Mat4 {
+pub(crate) fn gpu_view_proj(session: &Session, aspect: f32) -> Mat4 {
     let clip = Mat4::from_cols(
         Vec4::new(1.0, 0.0, 0.0, 0.0),
         Vec4::new(0.0, 1.0, 0.0, 0.0),
