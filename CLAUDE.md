@@ -316,8 +316,13 @@ version from `Cargo.toml` and the binary reports the same one
 
 ## Git
 
-`main` is the only branch, here and on GitHub (user decision, 2026-12-18).
-Commit straight to it. Do not create branches, and do not push one.
+`main` is the branch for development (user decision, 2026-12-18): commit
+straight to it, and keep no other lasting branch, here or on GitHub.
+
+A check that needs GitHub's machines may run on a temporary branch of this
+repository (user decision, 2026-12-24); do not use a fork of another project
+for it. Its temporary commits stay out of `main`. Delete the branch, here and
+on GitHub, when the check is over.
 
 A separate worktree works on a detached HEAD (`git worktree add --detach`).
 When its work is done, rebase it on `origin/main` and fast-forward `main` to
