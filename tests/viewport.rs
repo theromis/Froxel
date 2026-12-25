@@ -342,7 +342,7 @@ fn saved_size(path: &std::path::Path) -> (u32, u32) {
     png.read_info().unwrap().info().size()
 }
 
-/// The shader compiler of Direct3D 12 takes half a minute. The CPU's frame
+/// The shader compiler of Direct3D 12 can take half a minute. The CPU's frame
 /// stands in meanwhile and stays until the GPU has one, and Save Render waits
 /// for the GPU.
 #[test]

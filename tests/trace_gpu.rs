@@ -56,6 +56,28 @@ fn the_shaders_write_no_vector_by_index() {
     }
 }
 
+/// wgpu does not stop a loop of the path tracer that goes on for ever
+/// (`trace_shader`): one written here has to end for any scene and setting.
+#[test]
+fn the_trace_shader_has_no_other_open_loops() {
+    let mut open = Vec::new();
+    for line in TRACE.lines().map(str::trim) {
+        if line.starts_with("while") || line.starts_with("loop") {
+            open.push(line);
+        } else if line.starts_with("for") {
+            assert!(
+                line.contains(" < ") || line.contains(" <= "),
+                "counts up to a limit: {line}"
+            );
+            assert!(line.ends_with("++) {"), "counts by one: {line}");
+        }
+    }
+    assert_eq!(
+        open,
+        ["while (index != 0u) {", "loop {", "while (lo < hi) {"]
+    );
+}
+
 /// What a Windows PC without a Vulkan driver does: wgpu draws with Direct3D 12
 /// there and, without `dxcompiler.dll`, compiles the shaders with FXC, the
 /// older compiler that Windows has. naga's defaults and the flags are those of
@@ -67,7 +89,14 @@ fn fxc_compiles_the_shaders() {
     use windows::core::{s, PCSTR};
     use windows::Win32::Graphics::Direct3D::Fxc::{D3DCompile, D3DCOMPILE_ENABLE_STRICTNESS};
 
-    for shader in [TRACE, BLIT] {
+    for (shader, checks) in [
+        (TRACE, trace_checks()),
+        (BLIT, wgpu::ShaderRuntimeChecks::checked()),
+    ] {
+        let options = hlsl::Options {
+            force_loop_bounding: checks.force_loop_bounding,
+            ..Default::default()
+        };
         let module = wgsl::parse_str(shader).expect("WGSL");
         let info = valid::Validator::new(Default::default(), valid::Capabilities::all())
             .validate(&module)
@@ -77,7 +106,7 @@ fn fxc_compiles_the_shaders() {
                 entry_point: Some((entry.stage, entry.name.clone())),
             };
             let mut source = String::new();
-            hlsl::Writer::new(&mut source, &hlsl::Options::default(), &pipeline)
+            hlsl::Writer::new(&mut source, &options, &pipeline)
                 .write(&module, &info, None)
                 .expect("HLSL");
             let name = std::ffi::CString::new(entry.name.as_str()).unwrap();

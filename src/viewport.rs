@@ -113,7 +113,7 @@ impl ViewCache {
 }
 
 /// How long the edit view stays while the GPU tracer is built. Metal and
-/// Vulkan are done sooner; the shader compiler of Direct3D 12 takes half a
+/// Vulkan are done sooner; the shader compiler of Direct3D 12 can take half a
 /// minute.
 const TRACE_WAIT_SECS: f64 = 0.5;
 

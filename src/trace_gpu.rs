@@ -190,12 +190,32 @@ pub struct Frame {
     pub repaint: bool,
 }
 
+/// What wgpu adds to `trace.wgsl` to keep it safe: all but the counters that
+/// stop a loop without an end. Without them Direct3D 12 compiles the shader a
+/// third sooner, and Metal traces 6 to 15% faster.
+fn trace_checks() -> wgpu::ShaderRuntimeChecks {
+    wgpu::ShaderRuntimeChecks {
+        force_loop_bounding: false,
+        ..wgpu::ShaderRuntimeChecks::checked()
+    }
+}
+
+fn trace_shader(device: &wgpu::Device) -> wgpu::ShaderModule {
+    let shader = wgpu::ShaderModuleDescriptor {
+        label: Some("path-trace"),
+        source: wgpu::ShaderSource::Wgsl(TRACE.into()),
+    };
+    // SAFETY: every loop of `trace.wgsl` ends. A `for` counts by one up to a
+    // constant, a limit from `uniforms_for`, or the number of boxes in a leaf.
+    // One `while` shifts a number to zero, the other halves a range of lights.
+    // The `loop` walks a tree, where a node's children come after it. A test
+    // names those three.
+    unsafe { device.create_shader_module_trusted(shader, trace_checks()) }
+}
+
 impl Tracer {
     pub fn new(device: &wgpu::Device) -> Self {
-        let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("path-trace"),
-            source: wgpu::ShaderSource::Wgsl(TRACE.into()),
-        });
+        let shader = trace_shader(device);
         let blit_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("path-trace-blit"),
             source: wgpu::ShaderSource::Wgsl(BLIT.into()),

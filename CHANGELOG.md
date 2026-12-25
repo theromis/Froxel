@@ -43,6 +43,9 @@
   waits for the GPU's frame.
 - Render mode on the processor keeps the edit view until the first sample is
   whole. The picture started black and filled from the top.
+- Render mode and `render` with `gpu` are 6 to 15% faster on a Mac, with the
+  same pictures. On a Windows PC without a Vulkan driver the GPU is ready a
+  third sooner.
 - On a computer, a graphics error's reason is printed to the terminal.
 - Render mode uses the processor where the GPU is only software, as in most
   virtual machines. Windows' software GPU works on the path tracer for minutes
