@@ -11,6 +11,8 @@
   view lost the part nearest to the camera, up to a black picture.
 - An orthographic render of strands has no dark spots. The rays started
   thousands of voxels away, too far to meet a strand exactly.
+- `showBones`: a close orthographic `render` or `model_view` shows the joints
+  in the near part of the model too.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

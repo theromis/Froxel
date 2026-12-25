@@ -1182,15 +1182,12 @@ pub(crate) fn draw_bone_overlay(rgba: &mut [u8], width: u32, height: u32, sessio
     let (forward, right, up) = camera_basis(eye, session.target);
     let project = |point: Vec3| -> Option<(i32, i32)> {
         let rel = point - eye;
-        let z = rel.dot(forward);
-        if z <= 0.05 {
-            return None;
-        }
         let x = rel.dot(right);
         let y = rel.dot(up);
         let aspect = width as f32 / height.max(1) as f32;
         let tan = (FOV_Y * 0.5).tan();
         let (u, v) = if session.orthographic {
+            // Also before the eye plane, as the cells there are drawn.
             let half_h = session.distance * tan;
             let half_w = half_h * aspect;
             if half_w <= 1.0e-6 || half_h <= 1.0e-6 {
@@ -1198,6 +1195,10 @@ pub(crate) fn draw_bone_overlay(rgba: &mut [u8], width: u32, height: u32, sessio
             }
             (x / half_w, y / half_h)
         } else {
+            let z = rel.dot(forward);
+            if z <= 0.05 {
+                return None;
+            }
             (x / (z * aspect * tan), y / (z * tan))
         };
         let px = ((u + 1.0) * 0.5 * width as f32).round() as i32;

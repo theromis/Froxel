@@ -482,6 +482,30 @@ fn show_bones_paints_the_joint_into_the_png() {
     assert_ne!(plain, marked);
 }
 
+/// The parallel camera draws a joint before its eye plane as it draws the
+/// cells there: at the same pixel wherever the plane stands.
+#[test]
+fn orthographic_joints_show_before_the_eye_plane_too() {
+    let mut session = Session::new();
+    session
+        .skeleton
+        .add("root", None, [0.5, 0.5, 0.5], None)
+        .unwrap();
+    session.orthographic = true;
+    session.distance = 8.0;
+    let middle = Vec3::splat(0.5);
+    let toward = (session.target - session.eye()).normalize();
+    let mut joints = |shift: f32| {
+        session.target = middle + toward * shift;
+        let mut rgba = vec![0; 16 * 16 * 4];
+        super::draw_bone_overlay(&mut rgba, 16, 16, &session);
+        rgba
+    };
+    let (behind, before) = (joints(0.0), joints(20.0));
+    assert!(behind.iter().any(|byte| *byte != 0));
+    assert!(before == behind);
+}
+
 fn posed_block(scale: [f32; 3]) -> Session {
     let mut session = Session::new();
     session.objects[0].cells.clear();
