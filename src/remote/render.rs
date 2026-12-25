@@ -462,11 +462,16 @@ pub(super) fn model_view(session: &mut Session, params: &Value) -> Result<Value,
     let framed = json!({"min": min.to_array(), "max": max.to_array()});
     let saved = crate::still::prepare(session, &still);
     crate::still::fit_all(session, &still, &angles);
+    let target = session.target;
     let mut files = Vec::new();
     let mut written = Ok(());
     for (view_yaw, view_pitch, view_path) in &shots {
         session.yaw = view_yaw.to_radians();
         session.pitch = view_pitch.to_radians();
+        session.target = target;
+        if let Some(scale) = pixels_per_voxel {
+            crate::trace::align_to_cells(session, scale, width, height);
+        }
         let mut rgba = crate::trace::render_flat(session, width, height, background);
         if show_bones {
             crate::trace::draw_bone_overlay(&mut rgba, width, height, session);

@@ -13,6 +13,11 @@
   thousands of voxels away, too far to meet a strand exactly.
 - `showBones`: a close orthographic `render` or `model_view` shows the joints
   in the near part of the model too.
+- `model_view` with a whole `pixelsPerVoxel` draws every voxel that many pixels
+  wide and high. Where the model's width was odd and the picture's even, or the
+  other way round, some columns of voxels were missing and others were drawn
+  twice. In that case `export_sprites` without `antialias` drew the model a
+  pixel too wide.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

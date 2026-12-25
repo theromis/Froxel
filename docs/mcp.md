@@ -2001,7 +2001,9 @@ with `zoom` or `distance`) sets the scale instead of the fit: one voxel
 edge covers that many pixels, and an omitted `width` or `height` is sized
 to the subject plus the margin, so `{"view": "front", "pixelsPerVoxel": 6}`
 on a 209-cell log is a 1360-pixel-wide picture with no empty band. A size
-over 4096 is an error.
+over 4096 is an error. A whole number draws every cell exactly that many
+pixels wide and high where the view looks along the grid, as the named views
+do; a view may move by up to half a pixel for it.
 `view` names a side of a model whose face points along −Y with +Z up, in
 place of `yaw` and `pitch`:
 

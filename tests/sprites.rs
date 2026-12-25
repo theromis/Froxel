@@ -258,6 +258,33 @@ impl Watch for CancelAfter {
     }
 }
 
+/// At a whole scale without antialiasing the model is as many pixels wide as
+/// its cells ask, also where its edges lie on the centres of pixels, as they
+/// do with an odd side.
+#[test]
+fn a_whole_scale_draws_the_model_no_wider_than_its_cells() {
+    let mut doc = Session::new();
+    let block = (0..7 * 4 * 5).map(|i| ((i % 7, i / 7 % 4, i / 28), 1u8));
+    doc.objects[0].cells = Cells::from(block.collect::<std::collections::HashMap<_, _>>());
+    for scale in 1..=3 {
+        let level = Spec {
+            pitch: 0.0,
+            antialias: false,
+            pixels_per_voxel: Some(scale as f32),
+            ..spec(vec![Row::Rest])
+        };
+        let sheet = build(&mut doc, &level, &mut ()).unwrap();
+        let size = |frame| {
+            let [left, top, right, bottom] = alpha_box(&sheet, frame).unwrap();
+            [right + 1 - left, bottom + 1 - top]
+        };
+        let sizes: Vec<_> = sheet.frames.iter().map(size).collect();
+        // Face-on, one side, the back, and the other side.
+        let (wide, deep) = ([7 * scale, 5 * scale], [4 * scale, 5 * scale]);
+        assert_eq!(sizes, [wide, deep, wide, deep], "at {scale}");
+    }
+}
+
 #[test]
 fn cancelling_makes_nothing_and_restores_the_pose() {
     let mut doc = figure();

@@ -508,6 +508,10 @@ fn build_frames(
         (spec.padding as f32 + slack[0] * 0.5 - union[0] * ppv).round(),
         (spec.padding as f32 + slack[1] * 0.5 + union[3] * ppv).round(),
     ];
+    // At a whole scale an edge of the model may lie exactly on the centres of
+    // pixels, which then belong to both of its sides, and the model is drawn a
+    // pixel too wide: a hair beside them, to one side only.
+    let hair = if ppv.fract() == 0.0 { 0.01 } else { 0.0 };
     let width = spec.cell[0] * spec.directions;
     let rows = frames.iter().map(|f| f.row).max().unwrap_or(0) + 1;
     let height = spec.cell[1] * rows;
@@ -522,7 +526,7 @@ fn build_frames(
             fixed: Some(Fixed {
                 pixels_per_voxel: ppv,
                 pivot: pivot_world.to_array(),
-                pixel: pivot_pixel,
+                pixel: pivot_pixel.map(|pixel| pixel + hair),
             }),
             ..preview_of(spec, frame.yaw)
         };

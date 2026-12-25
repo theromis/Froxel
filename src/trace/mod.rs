@@ -591,6 +591,27 @@ pub fn ortho_distance_for(pixels_per_voxel: f32, height: u32) -> f32 {
     height as f32 / (2.0 * pixels_per_voxel * (FOV_Y * 0.5).tan())
 }
 
+/// Slides the target by up to half a pixel, so that at a whole number of
+/// `pixels_per_voxel` the cells of an orthographic frame begin where its
+/// pixels do, along each side of the picture that follows the grid. The centre
+/// of a pixel would else lie between two cells and show either of them: some
+/// columns of cells got lost, and others were drawn twice.
+pub fn align_to_cells(session: &mut Session, pixels_per_voxel: f32, width: u32, height: u32) {
+    if pixels_per_voxel.fract() != 0.0 {
+        return;
+    }
+    let (_, right, up) = orbit_basis(session.yaw, session.pitch);
+    for (axis, side) in [(right, width), (up, height)] {
+        if axis.abs().max_element() < 1.0 - 1.0e-6 {
+            continue;
+        }
+        let edge = session.target.dot(axis) * pixels_per_voxel - side as f32 * 0.5;
+        // A hair off, so that every half goes the same way.
+        let pixels = (edge - 0.01).round() - edge;
+        session.target += axis * (pixels / pixels_per_voxel);
+    }
+}
+
 /// What a still frames: points that must stay inside the picture, each
 /// grown by `pad` in every direction (0 for cell corners).
 #[derive(Clone)]

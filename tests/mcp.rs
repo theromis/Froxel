@@ -1171,6 +1171,71 @@ fn zoom_margin_and_pixels_per_voxel_scale_the_flat_view() {
     std::fs::remove_file(path).unwrap();
 }
 
+/// A whole number of pixels per voxel draws every cell that many pixels wide
+/// and high, whatever the sides of the model and of the picture are.
+#[test]
+fn a_whole_scale_draws_every_cell_the_same_size() {
+    let mut head = Headless::new();
+    head.session.objects[0].cells.clear();
+    // Odd and even sides, and a colour of its own for every cell.
+    let mut slot = 0;
+    for x in 0..7 {
+        for y in 0..4 {
+            for z in 0..5 {
+                slot += 1;
+                head.session.objects[0]
+                    .cells
+                    .insert((x - 40, y + 3, z + 500), slot);
+                head.session.palette[slot as usize] = [slot, 255 - slot, 100, 255];
+            }
+        }
+    }
+    let file = |view: &str| {
+        std::env::temp_dir().join(format!("froxel-scale-{view}-{}.png", std::process::id()))
+    };
+    let sides = [
+        ("front", 7 * 5),
+        ("back", 7 * 5),
+        ("left", 4 * 5),
+        ("right", 4 * 5),
+        ("top", 7 * 4),
+        ("bottom", 7 * 4),
+    ];
+    let views: Vec<_> = sides[1..]
+        .iter()
+        .map(|(view, _)| json!({"view": view, "path": file(view)}))
+        .collect();
+    for scale in 1..=3 {
+        for side in [None, Some(40), Some(41)] {
+            let mut call = json!({
+                "path": file("front"), "view": "front", "views": views, "pixelsPerVoxel": scale
+            });
+            if let Some(side) = side {
+                call["width"] = json!(side);
+                call["height"] = json!(side);
+            }
+            head.ok("model_view", call);
+            for (view, cells) in sides {
+                let mut seen = std::collections::HashMap::new();
+                let (_, _, rgba) = read_png(&file(view));
+                for pixel in rgba.chunks(4).filter(|pixel| pixel[3] > 0) {
+                    *seen.entry(pixel.to_vec()).or_insert(0) += 1;
+                }
+                let same = seen.values().all(|pixels| *pixels == scale * scale);
+                assert!(
+                    seen.len() == cells && same,
+                    "{view} at {scale}, side {side:?}: {} of {cells} cells, {:?}",
+                    seen.len(),
+                    seen.values()
+                );
+            }
+        }
+    }
+    for (view, _) in sides {
+        std::fs::remove_file(file(view)).unwrap();
+    }
+}
+
 #[test]
 fn a_target_frames_one_object_or_a_box() {
     let mut head = Headless::new();
