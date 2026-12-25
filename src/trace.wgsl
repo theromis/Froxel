@@ -89,8 +89,6 @@ struct AdaptBuffer {
 }
 @group(0) @binding(8) var<storage, read_write> adapt: AdaptBuffer;
 
-const MAX_STEPS: i32 = 384;
-
 // The sampler of src/trace/sampler.rs, bit for bit: a scrambled Sobol
 // sequence per pixel (Sobol-Burley). Each draw takes a new dimension pair.
 struct Rng {
@@ -266,7 +264,9 @@ fn march_grid(origin_in: vec3<f32>, dir: vec3<f32>, t_out: ptr<function, f32>) -
         hit.at = origin;
         return hit;
     }
-    for (var n = 0; n < MAX_STEPS; n++) {
+    // By then the ray has left the grid.
+    let most = i32(u.dims.x + u.dims.y + u.dims.z) + 3;
+    for (var n = 0; n < most; n++) {
         var axis = 0;
         if (tmax.y <= tmax.x && tmax.y <= tmax.z) { axis = 1; }
         if (tmax.z <= tmax.x && tmax.z <= tmax.y) { axis = 2; }

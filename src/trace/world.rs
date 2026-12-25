@@ -137,14 +137,14 @@ pub(super) fn pack_grid(
     let mut volume = 1usize;
     for axis in 0..3 {
         let n = (max[axis] as i64 - min[axis] as i64 + 1).max(0) as usize;
-        if n > 4096 {
-            return Grid::Sparse(voxels.clone());
+        if n > MAX_SIDE as usize {
+            return sparse_grid(voxels);
         }
         volume = volume.saturating_mul(n);
         dims[axis] = n;
     }
     if volume == 0 || volume > 32_000_000 {
-        return Grid::Sparse(voxels.clone());
+        return sparse_grid(voxels);
     }
     let mut cells = vec![0u8; volume];
     for (cell, slot) in voxels {
@@ -160,37 +160,17 @@ pub(super) fn pack_grid(
     }
 }
 
-impl World {
-    fn slot(&self, x: i32, y: i32, z: i32) -> Option<u8> {
-        let slot = match &self.grid {
-            Grid::Dense {
-                origin,
-                dims,
-                cells,
-            } => {
-                let ix = x - origin[0];
-                let iy = y - origin[1];
-                let iz = z - origin[2];
-                if ix < 0
-                    || iy < 0
-                    || iz < 0
-                    || ix >= dims[0] as i32
-                    || iy >= dims[1] as i32
-                    || iz >= dims[2] as i32
-                {
-                    return None;
-                }
-                cells[ix as usize + dims[0] * (iy as usize + dims[1] * iz as usize)]
-            }
-            Grid::Sparse(map) => return map.get(&(x, y, z)).copied(),
-        };
-        if slot == 0 {
-            None
-        } else {
-            Some(slot)
-        }
+pub(super) fn sparse_grid(voxels: &HashMap<Cell, u8>) -> Grid {
+    Grid::Sparse {
+        cells: voxels.clone(),
+        blocks: voxels
+            .keys()
+            .map(|cell| [cell.0 >> 4, cell.1 >> 4, cell.2 >> 4])
+            .collect(),
     }
+}
 
+impl World {
     /// Where a ray of the parallel camera starts: on its own line, one cell
     /// before the box of the cells and strands. The eye plane may stand inside
     /// the model, and the cells between it and the camera are in the picture
@@ -307,6 +287,53 @@ pub(super) fn march(world: &World, origin: Vec3, dir: Vec3) -> Option<Hit> {
 
 /// The first solid cell along a ray, and how far along `dir` the ray enters it.
 fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
+    match &world.grid {
+        Grid::Dense {
+            origin: corner,
+            dims,
+            cells,
+        } => walk(world, origin, dir, |[x, y, z]| {
+            let ix = x - corner[0];
+            let iy = y - corner[1];
+            let iz = z - corner[2];
+            if ix < 0
+                || iy < 0
+                || iz < 0
+                || ix >= dims[0] as i32
+                || iy >= dims[1] as i32
+                || iz >= dims[2] as i32
+            {
+                return None;
+            }
+            let slot = cells[ix as usize + dims[0] * (iy as usize + dims[1] * iz as usize)];
+            (slot != 0).then_some(slot)
+        }),
+        Grid::Sparse { cells, blocks } => {
+            // The block the ray is in, and whether it holds a cell: the ray
+            // crosses an empty one without looking for each of its cells. None
+            // yet, as a cell's block is never that far out.
+            let mut block = ([i32::MAX; 3], false);
+            walk(world, origin, dir, |[x, y, z]| {
+                let at = [x >> 4, y >> 4, z >> 4];
+                if block.0 != at {
+                    block = (at, blocks.contains(&at));
+                }
+                if !block.1 {
+                    return None;
+                }
+                cells.get(&(x, y, z)).copied()
+            })
+        }
+    }
+}
+
+/// [`march_grid`] through one kind of grid, where `slot` looks a cell up.
+fn walk(
+    world: &World,
+    origin: Vec3,
+    dir: Vec3,
+    mut slot: impl FnMut([i32; 3]) -> Option<u8>,
+) -> Option<(Hit, f32)> {
     if world.count == 0 || dir.length_squared() < 1.0e-8 {
         return None;
     }
@@ -365,7 +392,7 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
     // A ray that starts in glass is inside that glass body: it goes on
     // through cells of the same slot and stops where it leaves them. One
     // that enters the box onto glass is entering it.
-    let inside = match world.slot(cell[0], cell[1], cell[2]) {
+    let inside = match slot(cell) {
         Some(slot) if entry <= 0.0 && world.glass[slot as usize] => Some(slot),
         Some(slot) => return Some((hit_at(cell, face, slot, origin), entry)),
         None => None,
@@ -391,7 +418,7 @@ fn march_grid(world: &World, origin: Vec3, dir: Vec3) -> Option<(Hit, f32)> {
             return None;
         }
         let at = origin + dir * (entered - entry);
-        match (world.slot(cell[0], cell[1], cell[2]), inside) {
+        match (slot(cell), inside) {
             (Some(slot), Some(body)) if slot == body => {}
             (Some(slot), _) => return Some((hit_at(cell, normal, slot, at), entered)),
             (None, Some(body)) => {

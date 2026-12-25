@@ -5,14 +5,18 @@
 //! Atmospheric sky, metal, and glass match `trace.wgsl`. When Open Image
 //! Denoise loads (`crate::denoise`), a finished frame is denoised by it.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use glam::Vec3;
 
 use crate::state::{GlassMode, Material, MaterialType, Session};
 
 const FOV_Y: f32 = 50.0_f32.to_radians();
-const MAX_STEPS: i32 = 384;
+/// Cells along a side of the largest grid that is packed for the GPU.
+const MAX_SIDE: i32 = 4096;
+/// The most cells a ray crosses. It has left any packed grid by then; only a
+/// scene spread out farther than that loses its far end.
+const MAX_STEPS: i32 = 3 * MAX_SIDE + 3;
 
 #[derive(Clone)]
 pub struct Image {
@@ -290,7 +294,12 @@ enum Grid {
         dims: [usize; 3],
         cells: Vec<u8>,
     },
-    Sparse(HashMap<(i32, i32, i32), u8>),
+    /// Too spread out for one array.
+    Sparse {
+        cells: HashMap<(i32, i32, i32), u8>,
+        /// The blocks of 16 cells a side that hold any.
+        blocks: HashSet<[i32; 3]>,
+    },
 }
 
 /// Everything a sample needs, owned so a worker thread can keep tracing

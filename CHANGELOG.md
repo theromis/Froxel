@@ -18,6 +18,9 @@
   other way round, some columns of voxels were missing and others were drawn
   twice. In that case `export_sprites` without `antialias` drew the model a
   pixel too wide.
+- `render`, `model_view`, and Render mode show the whole of a large scene. A ray
+  ended after 384 voxels, so a field 400 voxels wide lost its far half under a
+  high tower.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

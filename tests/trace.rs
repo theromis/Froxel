@@ -1981,6 +1981,66 @@ fn an_orthographic_view_along_a_very_long_scene_shows_its_near_end() {
     assert_eq!(image.albedo()[4], linear_rgb([250, 10, 20, 255]));
 }
 
+/// A ray goes on to the far side of a scene, however many empty cells it has
+/// to cross on its way there.
+#[test]
+fn rays_reach_the_far_side_of_a_large_scene() {
+    let size = [33, 33];
+    let mut tracers = Tracers::new(size);
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    for x in -10..=10 {
+        for z in -10..=10 {
+            voxel(&mut session, (x, 600, z), 1);
+        }
+    }
+    // Beside the middle of the picture: the rays enter the scene here.
+    voxel(&mut session, (10, 0, 10), 2);
+    session.palette[1] = [250, 10, 20, 255];
+    let wall = linear_rgb(session.palette[1]);
+    session.max_samples = 1;
+    session.yaw = -std::f32::consts::FRAC_PI_2;
+    session.pitch = 0.0;
+    session.distance = 5.0;
+    session.target = Vec3::new(0.5, 0.0, 0.5);
+    for orthographic in [false, true] {
+        session.orthographic = orthographic;
+        for (tracer, _, [albedo, _]) in tracers.frames(&session, size) {
+            let seen = albedo[16 * 33 + 16];
+            assert!(
+                (0..3).all(|i| (seen[i] - wall[i]).abs() < 0.01),
+                "{tracer}, orthographic {orthographic}: {seen:?}"
+            );
+        }
+    }
+}
+
+/// A ray that skips the empty blocks of a sparse grid meets the same cells as
+/// in a packed one, on both sides of the origin.
+#[test]
+fn a_sparse_grid_is_crossed_as_a_packed_one() {
+    let mut session = stair_scene();
+    for cell in [(-17, 2, 3), (-16, -1, 0), (15, -33, 7), (31, 40, 16)] {
+        voxel(&mut session, cell, 1);
+    }
+    let packed = build_world(&session);
+    let mut sparse = build_world(&session);
+    sparse.grid = super::world::sparse_grid(&posed_voxels(&session, None));
+    let mut met = std::collections::HashSet::new();
+    for (yaw, pitch) in [(-0.7, 0.5), (0.4, 0.1), (2.0, -0.6), (3.9, 1.2)] {
+        (session.yaw, session.pitch) = (yaw, pitch);
+        for pixel in 0..90 * 90 {
+            let (x, y) = (pixel % 90, pixel / 90);
+            let (eye, target) = (session.eye(), session.target);
+            let (origin, dir) = center_ray(90, 90, x, y, eye, target, false);
+            let hit = |world| march(world, origin, dir).map(|hit| (hit.slot, hit.at, hit.normal));
+            assert_eq!(hit(&sparse), hit(&packed), "{yaw}, {pitch}, {x}, {y}");
+            met.extend(hit(&packed).map(|(slot, ..)| slot));
+        }
+    }
+    assert_eq!(met.len(), 3);
+}
+
 /// Next-event estimation from a diffuse face converges to the light the
 /// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
 /// here on a fine grid over every lit face: uniform picks, power-weighted
