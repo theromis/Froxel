@@ -767,17 +767,18 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     var have = false;
     let sum = max(lights[count - 1u].normal.w, 1e-6);
     for (var n = 0u; n < candidates; n++) {
-        var index = u32(rnd(rng) * f32(count)) % count;
+        let pick = rnd(rng);
+        var index = u32(pick * f32(count)) % count;
         var chance = 1.0 / f32(count);
         if ((u.misc1.x & 16u) != 0u && count > 1u) {
             // normal.w is the running power: the first light whose running
             // power reaches the pick is found by halving.
-            let pick = rnd(rng) * sum;
+            let power = pick * sum;
             var lo = 0u;
             var hi = count - 1u;
             while (lo < hi) {
                 let mid = (lo + hi) / 2u;
-                if (lights[mid].normal.w >= pick) { hi = mid; } else { lo = mid + 1u; }
+                if (lights[mid].normal.w >= power) { hi = mid; } else { lo = mid + 1u; }
             }
             index = lo;
             chance = lights[index].radiance.w / sum;

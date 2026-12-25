@@ -2089,6 +2089,35 @@ fn round_sun_angles_shade_equal_steps_alike() {
     }
 }
 
+/// Both tracers pick the same lamps for their samples, by power and uniformly,
+/// so a seed gives the same noise on both.
+#[test]
+fn both_tracers_pick_the_same_lamps() {
+    let size = [48, 36];
+    let mut tracers = Tracers::new(size);
+    let mut session = lamp_room();
+    session.max_samples = 4;
+    for by_power in [true, false] {
+        for candidates in [1, 8] {
+            session.power_weighted_nee = by_power;
+            session.nee_ris = candidates;
+            let frames = tracers.frames(&session, size);
+            let cpu = frames[0].1.chunks(4);
+            for (tracer, rgba, _) in &frames[1..] {
+                let off = cpu
+                    .clone()
+                    .zip(rgba.chunks(4))
+                    .filter(|(a, b)| (0..3).any(|i| a[i].abs_diff(b[i]) > 2))
+                    .count();
+                assert!(
+                    off * 100 <= cpu.len(),
+                    "{tracer}, by power {by_power}, {candidates} candidates: {off} pixels differ"
+                );
+            }
+        }
+    }
+}
+
 /// Next-event estimation from a diffuse face converges to the light the
 /// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
 /// here on a fine grid over every lit face: uniform picks, power-weighted
