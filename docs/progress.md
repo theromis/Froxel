@@ -34,8 +34,8 @@ when the state below changes.
 - Render mode uses the GPU with Direct3D 12 after 0.9.0. Not tried yet on a real
   graphics card: GitHub's Windows machines have only a software one (WARP),
   whose picture is black. To try it, start Froxel with `WGPU_BACKEND=dx12` on a
-  Windows PC and open Render mode. It prepares while FXC compiles the shader,
-  for up to 34 s on GitHub's machines.
+  Windows PC and open Render mode. The processor draws the frame while FXC
+  compiles the shader, for up to 34 s on GitHub's machines.
 - 0.8.2 (store build 80299) went only to Froxel Space, which is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist. Froxel Space goes to
   the current version when Apple has answered.

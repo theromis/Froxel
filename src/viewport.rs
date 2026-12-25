@@ -18,6 +18,8 @@ pub struct ViewCache {
     anchor: Option<egui::Pos2>,
     /// Built off the window's thread when Render mode first opens.
     trace: Background<crate::trace_gpu::Tracer>,
+    /// When the window first waited for it, in seconds.
+    trace_since: Option<f64>,
     trace_texture: Option<egui::TextureId>,
     trace_epoch: u64,
     /// The tracer's texture has held a whole sample. Until then it is empty
@@ -40,6 +42,7 @@ impl ViewCache {
             texture: None,
             anchor: None,
             trace: Background::Idle,
+            trace_since: None,
             trace_texture: None,
             trace_epoch: 0,
             trace_shown: false,
@@ -88,7 +91,31 @@ impl ViewCache {
         self.trace.poll(build, move || ctx.request_repaint());
         self.trace.is_building()
     }
+
+    /// Whether the tracer has taken so long to build that the CPU traces the
+    /// frame meanwhile. A phone and a browser need their few cores for the
+    /// shaders.
+    fn traces_meanwhile(&mut self, ctx: &egui::Context, now: f64) -> bool {
+        if cfg!(any(
+            target_os = "ios",
+            target_os = "android",
+            target_arch = "wasm32"
+        )) {
+            return false;
+        }
+        let since = *self.trace_since.get_or_insert(now);
+        let left = since + TRACE_WAIT_SECS - now;
+        if left > 0.0 {
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(left));
+        }
+        left <= 0.0
+    }
 }
+
+/// How long the edit view stays while the GPU tracer is built. Metal and
+/// Vulkan are done sooner; the shader compiler of Direct3D 12 takes half a
+/// minute.
+const TRACE_WAIT_SECS: f64 = 0.5;
 
 /// The viewport's size in physical pixels, at least 1×1, or None when the
 /// rect is not a finite, positive area yet.
@@ -226,28 +253,19 @@ pub fn show(
         // A browser hands the frame over later, whatever is shown by then.
         report_save(rs, session, tracer);
     }
-    // The edit view stays, and the window answers, until the tracer is built.
+    // The window answers while the tracer is built. The edit view stays at
+    // first, then the CPU's frame until the GPU has one.
     let preparing = traced && render_state.is_some_and(|rs| cache.prepare_trace(ctx, rs));
     let painter = ui.painter().with_clip_rect(rect);
-    if preparing {
+    if !traced || (preparing && !cache.traces_meanwhile(ctx, now)) {
         paint_mesh(ctx, render_state, session, cache, rect, &painter);
-    } else if traced && paint_gpu(ctx, render_state, session, cache, rect, &painter) {
-    } else if traced {
-        session.trace_on_gpu = false;
+    } else if preparing || !paint_gpu(ctx, render_state, session, cache, rect, &painter) {
+        session.trace_on_gpu = preparing;
         advance_trace(ctx, session, rect);
-        if let Some(image) = &session.render_preview {
-            let rgba = crate::trace::pixels(image, session);
-            let color = egui::ColorImage::from_rgba_unmultiplied(
-                [image.width as usize, image.height as usize],
-                &rgba,
-            );
-            let handle = ctx.load_texture("froxel-trace", color, egui::TextureOptions::LINEAR);
-            painter.image(
-                handle.id(),
-                rect,
-                egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
-                egui::Color32::WHITE,
-            );
+        if !paint_cpu_frame(ctx, session, rect, &painter) {
+            paint_mesh(ctx, render_state, session, cache, rect, &painter);
+        }
+        if let Some(image) = session.render_preview.as_ref().filter(|_| !preparing) {
             painter.text(
                 rect.left_bottom() + egui::vec2(12.0, -18.0),
                 egui::Align2::LEFT_BOTTOM,
@@ -262,8 +280,6 @@ pub fn show(
                 egui::Color32::from_rgb(244, 246, 250),
             );
         }
-    } else {
-        paint_mesh(ctx, render_state, session, cache, rect, &painter);
     }
     if session.render_mode == RenderMode::Render && !traced {
         painter.text(
@@ -491,6 +507,31 @@ fn paint_mesh(
     }
 }
 
+/// The CPU tracer's frame, stretched over the view. False until its first
+/// sample is whole: it starts black.
+fn paint_cpu_frame(
+    ctx: &egui::Context,
+    session: &Session,
+    rect: egui::Rect,
+    painter: &egui::Painter,
+) -> bool {
+    let image = session.render_preview.as_ref();
+    let Some(image) = image.filter(|image| image.samples > 0) else {
+        return false;
+    };
+    let rgba = crate::trace::pixels(image, session);
+    let size = [image.width as usize, image.height as usize];
+    let color = egui::ColorImage::from_rgba_unmultiplied(size, &rgba);
+    let handle = ctx.load_texture("froxel-trace", color, egui::TextureOptions::LINEAR);
+    painter.image(
+        handle.id(),
+        rect,
+        egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
+        egui::Color32::WHITE,
+    );
+    true
+}
+
 fn paint_gpu(
     ctx: &egui::Context,
     render_state: Option<&crate::egui_wgpu::RenderState>,
@@ -558,6 +599,7 @@ fn paint_gpu(
     }
     match cache.trace_texture {
         Some(id) if cache.trace_shown => {
+            session.render_preview = None;
             painter.image(
                 id,
                 rect,
@@ -565,7 +607,13 @@ fn paint_gpu(
                 egui::Color32::WHITE,
             );
         }
-        _ => paint_mesh(ctx, render_state, session, cache, rect, painter),
+        _ => {
+            // The CPU's frame of this view stays until the GPU has one.
+            let key = crate::trace::frame_key(session, preview_pixels(viewport, None));
+            if session.render_key != key || !paint_cpu_frame(ctx, session, rect, painter) {
+                paint_mesh(ctx, render_state, session, cache, rect, painter);
+            }
+        }
     }
     session.trace_on_gpu = true;
     painter.text(
@@ -635,6 +683,10 @@ fn advance_trace(ctx: &egui::Context, session: &mut Session, rect: egui::Rect) {
     }
     let samples = image.samples;
     session.render_preview = Some(image);
+    if session.trace_on_gpu {
+        // A pending save waits for the GPU's frame.
+        return;
+    }
     if let Some(path) = session.take_finished_render(samples) {
         let image = session.render_preview.clone().expect("preview");
         session.write_saved_render(&path, &image);

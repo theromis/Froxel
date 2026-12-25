@@ -164,8 +164,9 @@ bind frame), and `MVRG` is version 2 only when a bone has one.
 ## Render
 
 Render mode dispatches `trace.wgsl`. The CPU tracer in `src/trace` is the
-fallback, also on a software GPU (WARP, lavapipe), and the tested algorithm;
-the shader uses the same sky and BSDF.
+fallback, also on a software GPU (WARP, lavapipe) and, on a computer, while the
+GPU tracer is built, and the tested algorithm; the shader uses the same sky and
+BSDF.
 Atmospheric sky is Nishita single-scatter (Rayleigh and Mie), lit by a fixed
 irradiance times the sun colour and Sky intensity, not by the Sun slider or
 disc size. Below the horizon it fades into the flat sky's ground colour. The

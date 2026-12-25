@@ -37,6 +37,12 @@
 
 ### Changed
 
+- Render mode shows the processor's frame while the GPU gets ready, when that
+  takes longer than half a second. On a Windows PC without a Vulkan driver it
+  takes up to half a minute, and only the edit view was there. Save Render
+  waits for the GPU's frame.
+- Render mode on the processor keeps the edit view until the first sample is
+  whole. The picture started black and filled from the top.
 - On a computer, a graphics error's reason is printed to the terminal.
 - Render mode uses the processor where the GPU is only software, as in most
   virtual machines. Windows' software GPU works on the path tracer for minutes

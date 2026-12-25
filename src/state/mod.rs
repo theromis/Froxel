@@ -1444,11 +1444,13 @@ pub struct Session {
     pub render_background: Option<crate::trace::Background>,
     /// The Render panel's background colours, kept while it is off.
     pub render_background_pick: crate::trace::Background,
-    /// Latest CPU frame. The GPU path leaves this empty and saves from the texture.
+    /// Latest CPU frame. Once the GPU has a frame this is empty, and Save
+    /// Render reads the texture.
     pub(crate) render_preview: Option<crate::trace::Image>,
     pub(crate) render_key: u64,
-    /// Set while the viewport is showing the compute shader, so Save render
-    /// reads that texture instead of the CPU frame.
+    /// Set while the viewport is showing the compute shader, or the CPU's
+    /// frame until that is ready, so Save Render reads that texture instead of
+    /// the CPU frame.
     pub(crate) trace_on_gpu: bool,
     pub(crate) render_save_path: Option<PathBuf>,
     /// Sample count of the frame when the pending save last looked at it.

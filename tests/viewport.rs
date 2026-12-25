@@ -207,7 +207,12 @@ impl OnDevice {
     }
 
     /// Draw one frame of a window of `size`, and fail on what the GPU refuses.
-    fn frame(&self, session: &mut Session, cache: &mut ViewCache, size: [u32; 2]) {
+    fn frame(
+        &self,
+        session: &mut Session,
+        cache: &mut ViewCache,
+        size: [u32; 2],
+    ) -> crate::wgpu::Texture {
         use crate::wgpu;
         let (device, queue) = (&self.rs.device, &self.rs.queue);
         let input = egui::RawInput {
@@ -237,7 +242,7 @@ impl OnDevice {
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
             format: self.rs.target_format,
-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
         });
         let view = window.create_view(&Default::default());
@@ -268,7 +273,175 @@ impl OnDevice {
         device.poll(wgpu::PollType::Poll).unwrap();
         let errors = self.errors.lock().unwrap();
         assert!(errors.is_empty(), "{size:?}: {errors:?}");
+        window
     }
+
+    /// The pixels of a drawn window, a multiple of 64 wide, without its lowest
+    /// 40 rows: the counter is there.
+    fn picture(&self, window: &crate::wgpu::Texture) -> Vec<u8> {
+        use crate::wgpu;
+        let row = window.width() * 4;
+        let buffer = self.rs.device.create_buffer(&wgpu::BufferDescriptor {
+            label: None,
+            size: u64::from(row * window.height()),
+            mapped_at_creation: false,
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+        });
+        let mut encoder = self.rs.device.create_command_encoder(&Default::default());
+        encoder.copy_texture_to_buffer(
+            window.as_image_copy(),
+            wgpu::TexelCopyBufferInfo {
+                buffer: &buffer,
+                layout: wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(row),
+                    rows_per_image: None,
+                },
+            },
+            window.size(),
+        );
+        self.rs.queue.submit([encoder.finish()]);
+        let shown = buffer.slice(..u64::from(row * (window.height() - 40)));
+        shown.map_async(wgpu::MapMode::Read, |result| result.unwrap());
+        let wait = wgpu::PollType::wait_indefinitely();
+        self.rs.device.poll(wait).unwrap();
+        shown.get_mapped_range().unwrap().to_vec()
+    }
+}
+
+/// Metal and Vulkan are ready sooner: the CPU's frame would only flash by.
+#[test]
+fn the_cpu_traces_after_half_a_second_of_waiting() {
+    let ctx = egui::Context::default();
+    let mut cache = ViewCache::new();
+    let traces = [10.0, 10.4, 10.5, 40.0].map(|now| cache.traces_meanwhile(&ctx, now));
+    assert_eq!(traces, [false, false, true, true]);
+}
+
+/// Render mode of a new document whose GPU tracer is built when `Sender` says
+/// so, or fails with `false`.
+fn slow_tracer(window: &OnDevice) -> (Session, ViewCache, std::sync::mpsc::Sender<bool>) {
+    let mut session = Session::new();
+    session.render_mode = RenderMode::Render;
+    session.render_one_frame = false;
+    session.max_samples = 3;
+    let mut cache = ViewCache::new();
+    let (send, receive) = std::sync::mpsc::channel::<bool>();
+    let device = window.rs.device.clone();
+    let build = move || {
+        assert!(receive.recv().unwrap(), "the build fails, as it should");
+        crate::trace_gpu::Tracer::new(&device)
+    };
+    cache.trace.poll(build, || ());
+    (session, cache, send)
+}
+
+fn saved_size(path: &std::path::Path) -> (u32, u32) {
+    let file = std::fs::File::open(path).unwrap();
+    let png = png::Decoder::new(std::io::BufReader::new(file));
+    png.read_info().unwrap().info().size()
+}
+
+/// The shader compiler of Direct3D 12 takes half a minute. The CPU's frame
+/// stands in meanwhile and stays until the GPU has one, and Save Render waits
+/// for the GPU.
+#[test]
+#[ignore = "requires a GPU adapter"]
+fn the_cpu_draws_until_the_gpu_is_ready_on_device() {
+    let window = OnDevice::new();
+    let (mut session, mut cache, build) = slow_tracer(&window);
+    let size = [320, 240];
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("view.png");
+    session.render_save_path = Some(path.clone());
+    let edit = window.picture(&window.frame(&mut session, &mut cache, size));
+    let mut cpu = Vec::new();
+    // egui counts 1/60 s for each of these frames.
+    for index in 1..500 {
+        cpu = window.picture(&window.frame(&mut session, &mut cache, size));
+        let image = session.render_preview.as_ref();
+        assert!(
+            index > 20 || image.is_none(),
+            "it waits for the GPU at first"
+        );
+        let samples = image.map_or(0, |image| image.samples);
+        assert_eq!(
+            cpu == edit,
+            samples == 0,
+            "the edit view, then whole samples"
+        );
+        if samples == session.render_sample_cap() {
+            break;
+        }
+    }
+    let samples = session.render_preview.as_ref().map(|image| image.samples);
+    assert_eq!(samples, Some(session.render_sample_cap()));
+    assert!(!path.exists(), "the save waits for the GPU");
+
+    build.send(true).unwrap();
+    let mut gpu = Vec::new();
+    for _ in 0..5000 {
+        let frame = window.frame(&mut session, &mut cache, size);
+        gpu = window.picture(&frame);
+        if session.render_preview.is_none() {
+            break;
+        }
+        assert!(gpu == cpu, "nothing comes between the two");
+        std::thread::sleep(std::time::Duration::from_millis(2));
+    }
+    assert!(session.render_preview.is_none(), "the GPU takes over");
+    let apart = |a: &[u8], b: &[u8]| -> f32 {
+        let sum: u32 = a
+            .iter()
+            .zip(b)
+            .map(|(a, b)| u32::from(a.abs_diff(*b)))
+            .sum();
+        sum as f32 / a.len() as f32
+    };
+    let (switch, black) = (apart(&gpu, &cpu), apart(&vec![0; cpu.len()], &cpu));
+    assert!(switch < black / 4.0, "{switch} of {black}");
+    for _ in 0..5000 {
+        if path.exists() && session.render_save_path.is_none() {
+            break;
+        }
+        window.frame(&mut session, &mut cache, size);
+        std::thread::sleep(std::time::Duration::from_millis(2));
+    }
+    // The CPU's frame is 192 pixels wide.
+    assert_eq!(saved_size(&path), (320, 240));
+}
+
+/// The CPU's frame goes on where it is, and is the one to save.
+#[test]
+#[ignore = "requires a GPU adapter"]
+fn the_cpu_goes_on_when_the_gpu_fails_on_device() {
+    let window = OnDevice::new();
+    let (mut session, mut cache, build) = slow_tracer(&window);
+    let size = [320, 240];
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("view.png");
+    session.render_save_path = Some(path.clone());
+    let samples = |session: &Session| session.render_preview.as_ref().map(|image| image.samples);
+    for _ in 0..500 {
+        window.frame(&mut session, &mut cache, size);
+        if samples(&session) == Some(1) {
+            break;
+        }
+    }
+    assert_eq!(samples(&session), Some(1));
+    build.send(false).unwrap();
+    for _ in 0..500 {
+        window.frame(&mut session, &mut cache, size);
+        assert!(
+            samples(&session) >= Some(1),
+            "the frame does not start over"
+        );
+        if path.exists() {
+            break;
+        }
+    }
+    assert!(!session.trace_on_gpu);
+    assert_eq!(saved_size(&path), (192, 144));
 }
 
 /// What a new size, scene, or setting replaces is destroyed at once: nothing
