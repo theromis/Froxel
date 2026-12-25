@@ -24,6 +24,17 @@ when the state below changes.
   checklist. Still to send: the Mac build, which is in App Store Connect, once
   0.7.0 is reviewed; the Microsoft Store once its 0.6.0 is out; Froxel Space
   once 0.8.2 is reviewed.
+- winget refuses 0.9.0: it ends at its start on 32-bit Windows, and on arm64 in
+  winget's validation ([releasing.md](releasing.md), winget). Both are fixed
+  after 0.9.0 in the patched `wgpu-hal` and `egui-wgpu`
+  ([vendor/README.md](../vendor/README.md)) and checked on GitHub's x64, x86,
+  and arm64 Windows machines. The next release has to carry the fix. The change
+  for egui, [emilk/egui#9386](https://github.com/emilk/egui/pull/9386), stays a
+  draft until the owner has reviewed it: egui asks for a person's review.
+- Not started: Render mode uses the processor on a Windows PC without a Vulkan
+  driver. wgpu draws with Direct3D 12 there, whose older shader compiler (FXC)
+  refuses `trace.wgsl`: `march_grid` assigns to a vector's component by a
+  variable index inside loops (X3500, X3511).
 - 0.8.2 (store build 80299) went only to Froxel Space, which is in review;
   [release-0.8.2.md](release-0.8.2.md) has its checklist. Froxel Space goes to
   the current version when Apple has answered.

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
+  right after the start with "The parameter is incorrect".
+- Froxel keeps running while its window cannot be drawn to, and tries again
+  every second. It ended with "Invalid surface", on Windows for example when it
+  was started without a desktop.
+
+### Changed
+
+- On a computer, a graphics error's reason is printed to the terminal.
+
 ## 0.9.0 – 2026-12-24
 
 ### Store notes

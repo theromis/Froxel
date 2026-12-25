@@ -28,10 +28,12 @@ files where a file manager shows them, and fixes. The changes are in
 ## Delivered
 
 - [x] GitHub, Homebrew, Scoop, Snap, COPR, openSUSE, apt, the MCP Registry,
-  itch.io, and the browser version (2026-12-24); winget and Chocolatey wait
-  for their checks. The first Pages deployment failed on GitHub's side ("No
-  artifacts named github-pages"); a second run of `linux-repos.yml` with
-  `channels=apt` went through.
+  itch.io, Chocolatey, and the browser version (2026-12-24). The first Pages
+  deployment failed on GitHub's side ("No artifacts named github-pages"); a
+  second run of `linux-repos.yml` with `channels=apt` went through.
+- [ ] winget: its validation failed, because 0.9.0 ends at its start on 32-bit
+  Windows and in the arm64 validation ([releasing.md](releasing.md), winget).
+  It needs the next release.
 - [x] The live browser page passes the five editor checks of
   `tests/web_page.py`, and the apt packages match `SHA256SUMS.txt`.
 - [x] Google Play: build 90099 sent to the internal and production tracks

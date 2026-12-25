@@ -151,6 +151,44 @@ impl log::Log for FileLog {
     fn flush(&self) {}
 }
 
+/// Prints eframe's and wgpu's errors on a computer, each of them once: a
+/// window that cannot be drawn to is tried again every second. The error it
+/// ends in is only "Invalid surface"; wgpu logs the reason.
+#[cfg(not(any(
+    target_os = "ios",
+    target_os = "android",
+    target_os = "visionos",
+    target_arch = "wasm32"
+)))]
+struct StderrLog(std::sync::Mutex<std::collections::BTreeSet<String>>);
+
+#[cfg(not(any(
+    target_os = "ios",
+    target_os = "android",
+    target_os = "visionos",
+    target_arch = "wasm32"
+)))]
+impl log::Log for StderrLog {
+    fn enabled(&self, metadata: &log::Metadata) -> bool {
+        metadata.level() <= log::Level::Error
+    }
+    fn log(&self, record: &log::Record) {
+        use std::io::Write;
+        if !self.enabled(record.metadata()) {
+            return;
+        }
+        let line = format!("{}: {}", record.target(), record.args());
+        let new = |mut printed: std::sync::MutexGuard<std::collections::BTreeSet<String>>| {
+            printed.len() < 1000 && printed.insert(line.clone())
+        };
+        if self.0.lock().is_ok_and(new) {
+            // Not eprintln!, which panics when stderr is closed.
+            let _ = writeln!(std::io::stderr(), "{line}");
+        }
+    }
+    fn flush(&self) {}
+}
+
 #[cfg(target_os = "android")]
 static ANDROID_APP: std::sync::Mutex<Option<winit::platform::android::activity::AndroidApp>> =
     std::sync::Mutex::new(None);
@@ -342,6 +380,12 @@ fn main(
     {
         static LOGGER: FileLog = FileLog;
         let _ = log::set_logger(&LOGGER).map(|()| log::set_max_level(log::LevelFilter::Warn));
+    }
+    #[cfg(not(any(target_os = "ios", target_os = "android")))]
+    {
+        static LOGGER: StderrLog =
+            StderrLog(std::sync::Mutex::new(std::collections::BTreeSet::new()));
+        let _ = log::set_logger(&LOGGER).map(|()| log::set_max_level(log::LevelFilter::Error));
     }
     #[cfg(target_os = "android")]
     hide_system_bars(&app);

@@ -17,7 +17,15 @@ struct SurfaceState {
     resizing: bool,
     needs_reconfigure: bool,
     needs_recreate: bool,
+
+    /// If the surface could not be configured: when to try again with a new one.
+    ///
+    /// There is nothing to present to until then. Froxel patch, see vendor/README.md.
+    retry_at: Option<web_time::Instant>,
 }
+
+/// How long to wait before trying to configure a surface again. (Froxel patch)
+const RETRY_DELAY: core::time::Duration = core::time::Duration::from_secs(1);
 
 /// Everything you need to paint egui with [`wgpu`] on [`winit`].
 ///
@@ -107,11 +115,32 @@ impl Painter {
         }
     }
 
+    /// Configures the surface, or sets [`SurfaceState::retry_at`] if that fails. (Froxel patch)
+    ///
+    /// It fails when the window cannot be shown at the moment. For instance, DirectX 12 returns
+    /// `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE` for a process in a Windows session without a desktop.
     fn configure_surface(
-        surface_state: &SurfaceState,
+        surface_state: &mut SurfaceState,
         render_state: &RenderState,
         config: &SurfaceConfig,
     ) {
+        let result = Self::try_configure_surface(surface_state, render_state, config);
+        surface_state.retry_at = match result {
+            Ok(()) => None,
+            Err(err) => {
+                if surface_state.retry_at.is_none() {
+                    log::error!("Failed to configure the surface, will keep trying: {err}");
+                }
+                Some(web_time::Instant::now() + RETRY_DELAY)
+            }
+        };
+    }
+
+    fn try_configure_surface(
+        surface_state: &SurfaceState,
+        render_state: &RenderState,
+        config: &SurfaceConfig,
+    ) -> Result<(), String> {
         profiling::function_scope!();
 
         let SurfaceConfig {
@@ -140,16 +169,36 @@ impl Painter {
             ..surface_state
                 .surface
                 .get_default_config(&render_state.adapter, width, height)
-                .expect("The surface isn't supported by this adapter")
+                .ok_or("The surface isn't supported by this adapter")?
         };
 
         if let Some(desired_maximum_frame_latency) = desired_maximum_frame_latency {
             surf_config.desired_maximum_frame_latency = desired_maximum_frame_latency;
         }
 
+        // If `configure` fails, it drops the callbacks of the work that the GPU has finished.
+        // So run them first. This takes no extra time, since `configure` waits for the same work.
+        _ = render_state
+            .device
+            .poll(wgpu::PollType::wait_indefinitely());
+
+        // Without a scope, an error would panic. On the web it arrives too late to be returned.
+        let error_scope = cfg!(not(target_arch = "wasm32")).then(|| {
+            render_state
+                .device
+                .push_error_scope(wgpu::ErrorFilter::Validation)
+        });
         surface_state
             .surface
             .configure(&render_state.device, &surf_config);
+        if let Some(error_scope) = error_scope {
+            let result = core::pin::pin!(error_scope.pop());
+            let mut context = core::task::Context::from_waker(core::task::Waker::noop());
+            if let core::task::Poll::Ready(Some(err)) = result.poll(&mut context) {
+                return Err(err.to_string());
+            }
+        }
+        Ok(())
     }
 
     /// Drop the existing [`wgpu::Surface`] for `viewport_id` and create a fresh one for the
@@ -167,15 +216,19 @@ impl Painter {
         let Some(old_state) = self.surfaces.remove(&viewport_id) else {
             return Ok(());
         };
+        let SurfaceState {
+            width,
+            height,
+            resizing,
+            retry_at,
+            ..
+        } = old_state;
+        // Froxel patch, as on egui's main: drop the old surface before creating the new one,
+        // because some backends allow only one surface per window. Android's Vulkan is one.
+        drop(old_state);
 
         let surface = self.instance.create_surface(Arc::clone(window))?;
-        self.install_surface(
-            surface,
-            viewport_id,
-            old_state.width,
-            old_state.height,
-            old_state.resizing,
-        );
+        self.install_surface(surface, viewport_id, width, height, resizing, retry_at);
         Ok(())
     }
 
@@ -263,7 +316,7 @@ impl Painter {
                     .await?;
             self.render_state = Some(render_state);
         }
-        self.install_surface(surface, viewport_id, size.width, size.height, false);
+        self.install_surface(surface, viewport_id, size.width, size.height, false, None);
         Ok(())
     }
 
@@ -278,6 +331,7 @@ impl Painter {
         width: u32,
         height: u32,
         resizing: bool,
+        retry_at: Option<web_time::Instant>,
     ) {
         let alpha_mode = {
             // Panic: We use the same failure mode as `resize_and_generate_depth_texture_view_and_msaa_view`
@@ -314,6 +368,7 @@ impl Painter {
                 resizing,
                 needs_reconfigure: false,
                 needs_recreate: false,
+                retry_at,
             },
         );
         let Some(width) = NonZeroU32::new(width) else {
@@ -529,11 +584,12 @@ impl Painter {
         // If the previous frame produced `CurrentSurfaceTexture::Lost`, the action match
         // below set `needs_recreate`. Recreate the surface now, before re-borrowing
         // `self.render_state` / `self.surfaces` for the rest of the paint.
-        if self
-            .surfaces
-            .get(&viewport_id)
-            .is_some_and(|s| s.needs_recreate)
-            && let Err(err) = self.recreate_surface(viewport_id, window)
+        // Froxel patch: the same for a surface that could not be configured, a while later.
+        if self.surfaces.get(&viewport_id).is_some_and(|s| {
+            s.needs_recreate
+                || s.retry_at
+                    .is_some_and(|retry_at| retry_at <= web_time::Instant::now())
+        }) && let Err(err) = self.recreate_surface(viewport_id, window)
         {
             log::error!("Failed to recreate surface for {viewport_id:?}: {err}");
             return vsync_sec;
@@ -593,25 +649,38 @@ impl Painter {
             surface_state.needs_reconfigure = false;
         }
 
-        let output_frame = {
+        // Froxel patch: no frame while the surface is not configured.
+        if let Some(retry_at) = surface_state.retry_at {
+            let delay = retry_at.saturating_duration_since(web_time::Instant::now());
+            self.context.request_repaint_after_for(delay, viewport_id);
+            if !capture {
+                // Nothing waits for vsync here, so an animation would use up all CPU.
+                #[cfg(not(target_arch = "wasm32"))]
+                std::thread::sleep(core::time::Duration::from_millis(10));
+                return vsync_sec;
+            }
+        }
+
+        let output_frame = surface_state.retry_at.is_none().then(|| {
             profiling::scope!("get_current_texture");
             // This is what vsync-waiting happens on my Mac.
             let start = web_time::Instant::now();
             let output_frame = surface_state.surface.get_current_texture();
             vsync_sec += start.elapsed().as_secs_f32();
             output_frame
-        };
+        });
 
         // `None` when there is no frame to present to. A capture is rendered to its own
         // texture and copied back to the cpu, so it is served even then — that is how a hidden
         // window, which the compositor gives no surface texture, is screenshotted at all.
         let output_frame = match output_frame {
-            wgpu::CurrentSurfaceTexture::Success(frame) => Some(frame),
-            wgpu::CurrentSurfaceTexture::Suboptimal(frame) => {
+            None => None,
+            Some(wgpu::CurrentSurfaceTexture::Success(frame)) => Some(frame),
+            Some(wgpu::CurrentSurfaceTexture::Suboptimal(frame)) => {
                 surface_state.needs_reconfigure = true;
                 Some(frame)
             }
-            other => {
+            Some(other) => {
                 match (*self.config.on_surface_status)(&other) {
                     SurfaceErrorAction::Reconfigure => {
                         Self::configure_surface(surface_state, render_state, &self.config.surface);

@@ -18,6 +18,18 @@ sends no `Suspended`. Upstream tells the app only through
 `App::save`, and only with the `persistence` feature, which Froxel leaves
 off.
 
+An egui-wgpu change keeps Froxel running while its window cannot be drawn to,
+in `egui-wgpu/src/winit.rs`, each part marked `Froxel patch`. When
+`Surface::configure` fails, upstream ends the program with wgpu's panic. On
+Windows Direct3D fails it with 0x887A0022 (`DXGI_ERROR_NOT_CURRENTLY_AVAILABLE`)
+in a session without a desktop, such as that of the services. The copy logs the
+error, draws no frame, and tries again with a new surface every second. As on
+egui's main, the old surface is dropped before the new one is made: Android's
+Vulkan allows one per window. A lost graphics device still ends Froxel. The
+same change for egui's main is
+[emilk/egui#9386](https://github.com/emilk/egui/pull/9386); drop this copy's
+once a release has it.
+
 A third set of eframe changes is for the browser version (`docs/web.md`), in
 `eframe/src/web/events.rs`, each marked `Froxel:`. Upstream (0.37) misses
 presses and saves that a voxel editor needs:
@@ -61,8 +73,20 @@ UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
   every window, and Mac App Store review rejects the binary for it
   (guideline 2.5.1).
 
+`wgpu-hal` 30.0.1 with the fix that lets the 32-bit Windows build start:
+`src/dx12/pipeline_desc.rs` starts each subobject of a pipeline state stream
+at pointer alignment, as Direct3D 12 reads it, not always at 8 bytes.
+Upstream's `CreatePipelineState` fails on x86 with 0x80070057 ("The parameter
+is incorrect") for every render pipeline. `src` is that of the branch
+`v30.0.1-dx12-pointer-alignment` of [Lonje/wgpu](https://github.com/Lonje/wgpu),
+which has the commits of
+[gfx-rs/wgpu#11071](https://github.com/gfx-rs/wgpu/pull/11071), open since
+2026-11-22, on 30.0.1; the rest is from crates.io, without the examples. Drop
+the copy once a wgpu release that eframe uses has the fix.
+
 `Cargo.toml` points at these copies through `[patch.crates-io]`. Drop the
 eframe and egui-wgpu copies once upstream sizes the surface the same way,
-gives the app a suspend hook, and handles a page's events as above, and the
+gives the app a suspend hook, survives a surface it cannot configure, and
+handles a page's events as above, and the
 winit copy once eframe moves to a winit with UIScene support and without the
 private blur call.

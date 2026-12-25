@@ -354,6 +354,12 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
           Compress-Archive -Path $stage -DestinationPath "dist/release/$name.zip"
+      # winget's validation starts froxel.exe too, after the release is out: on arm64, it seems,
+      # without a desktop.
+      - name: Open the window
+        run: python tools/windows_launch.py "dist/stage/froxel-${{ env.VERSION }}-windows-${{ matrix.arch }}/froxel.exe"
+      - name: Start without a desktop
+        run: python tools/windows_launch.py "dist/stage/froxel-${{ env.VERSION }}-windows-${{ matrix.arch }}/froxel.exe" --no-desktop
       # The Microsoft Store package, unsigned: the Store signs it. The identity is Partner
       # Center's (repository variables, docs/releasing.md); without them it installs only
       # test-signed, as in the next step. A store package failure does not hold back the

@@ -1,0 +1,75 @@
+name: Windows launch
+
+# Opens Froxel's window on Windows for each architecture, and starts Froxel without a
+# desktop, as winget's validation seems to do on arm64 (tools/windows_launch.py).
+# With `tag` it checks a published release, without it this commit's own build.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to check, such as v0.9.0 (empty builds this commit)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-launch-${{ inputs.tag || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  launch:
+    name: ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { arch: x86, target: i686-pc-windows-msvc, runner: windows-latest }
+          - { arch: arm64, target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the check itself
+        run: python tests/windows_launch.py
+      - name: Download the release
+        if: inputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY -p "froxel-*-windows-${{ matrix.arch }}.zip" -D dist
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Expand-Archive (Get-Item dist/*.zip) dist/app
+          Copy-Item (Get-ChildItem dist/app -Recurse -Filter froxel.exe).DirectoryName app -Recurse
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        if: inputs.tag == ''
+        with:
+          toolchain: stable
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: inputs.tag == ''
+        with:
+          key: release-windows-${{ matrix.arch }}
+      - name: Build
+        if: inputs.tag == ''
+        shell: pwsh
+        run: |
+          python tools/public_build.py build --release --locked --target ${{ matrix.target }}
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          New-Item -ItemType Directory app | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/froxel.exe" app
+      - name: Graphics adapters
+        shell: pwsh
+        run: Get-CimInstance Win32_VideoController | Format-List Name, DriverVersion, Status
+      - name: Open the window
+        id: window
+        run: python tools/windows_launch.py app/froxel.exe
+      - name: Start without a desktop
+        if: success() || steps.window.outcome == 'failure'
+        run: python tools/windows_launch.py app/froxel.exe --no-desktop

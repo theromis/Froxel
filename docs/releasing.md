@@ -919,14 +919,35 @@ The job now does that itself: after `wingetcreate submit` it searches
 request with the comment "Superseded by #<new>". If the search or a close
 fails it only warns; then close the older request by hand.
 
-The Windows executables up to 0.8.1 import `VCRUNTIME140.dll`, so a Windows
-without the Visual C++ runtime does not start them, and winget's validation
-fails by the machine it gets (`Validation-Executable-Error` for 0.4.1, 0.5.0,
-0.6.0, 0.8.0, and 0.8.1; 0.7.0 passed). Since then `tools/public_build.py`
-links the runtime into `froxel.exe` (`+crt-static`) and stops a build that
-imports it again (`tools/pe_imports.py`). 0.9.0 is the first release built
-this way; its three executables import no Visual C++ runtime. The
-manifests keep the dependency, which Open Image Denoise's DLLs may still need.
+winget's validation starts `froxel.exe` on each architecture and labels the
+request `Validation-Executable-Error` if it ends within 10 seconds with an
+error. The label has named only x86 and arm64, even while x64 failed too, so
+its absence says nothing about x64. By the logs Froxel ended for two reasons:
+
+- 0.4.0 to 0.7.0, on all three architectures: `0xC0000135`, a missing DLL. The
+  executables up to 0.8.1 import `VCRUNTIME140.dll`. Since 0.9.0
+  `tools/public_build.py` links the runtime into `froxel.exe` (`+crt-static`)
+  and stops a build that imports it again (`tools/pe_imports.py`). The
+  manifests keep the dependency, which Open Image Denoise's DLLs may still
+  need.
+- 0.8.0 to 0.9.0, on x86 and arm64 (these logs leave x64 out): a panic in
+  wgpu, exit code 101. On x86 every render pipeline fails with "The parameter
+  is incorrect": wgpu aligned Direct3D 12's pipeline data for 64 bits only
+  (fixed by the `wgpu-hal` copy in `vendor/`,
+  [gfx-rs/wgpu#11071](https://github.com/gfx-rs/wgpu/pull/11071)). On arm64
+  it was "Invalid surface". With a desktop 0.9.0 runs on arm64; in a session
+  without one Direct3D shows no window (0x887A0022), and 0.9.0 ends with this
+  error on x64 as well. So the validation seems to start arm64 programs in
+  such a session (fixed by the `egui-wgpu` copy in `vendor/`, which tries
+  again, [emilk/egui#9386](https://github.com/emilk/egui/pull/9386)).
+
+The logs are in the `ArtifactDownloadUrl` of the pull request's check
+"10. Validation Completed", kept for 30 days: `*-exeruninfo.json` has the exit
+code and what the program printed, for the architectures that the label names.
+The release build starts Froxel on each architecture itself, with a desktop
+and without one (`tools/windows_launch.py`).
+`gh workflow run windows-launch.yml` does it for a commit, and with
+`-f tag=v<version>` for a published release.
 
 For the older versions, declare
 `Microsoft.VCRedist.2015+.<arch>` per installer. In [WinGet PR #508626](https://github.com/microsoft/winget-pkgs/pull/508626)
