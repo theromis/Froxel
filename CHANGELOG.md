@@ -65,6 +65,10 @@
 - Render mode: no brighter line runs across the picture. Where the GPU traced a
   frame in several parts, up to seven rows at the edge of a part could take
   every sample twice.
+- Render mode: the picture fills many times faster on a display of 75 Hz or
+  less, and it stays whole while the view turns if the GPU traces it in about
+  40 ms. The window took the display's pace for the GPU's and could trace as few
+  as 32 rows at a time, and a turn left the rest black.
 - The same model gives the same picture and the same file every time in these
   places too, where the order of the voxels decided: a bevelled `.glb`,
   tileset, or preview, a USDZ of Froxel Space, a skin whose axis is `auto`, a

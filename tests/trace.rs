@@ -1113,6 +1113,52 @@ fn every_lamp_reaches_the_wgpu_tracer() {
     assert_eq!(scene.lights.len(), lights);
 }
 
+/// The box round what the GPU traces holds the cells and the strands.
+#[test]
+fn the_traced_box_holds_the_strands() {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (0, 0, 0), 1);
+    voxel(&mut session, (2, 3, 4), 1);
+    let bounds = |session: &Session| super::world::gpu_scene(session).expect("a grid").bounds();
+    assert_eq!(bounds(&session), [[0, 0, 0], [2, 3, 4]]);
+    let strand = serde_json::json!({
+        "points": [[1, 1, 2, 0, 1.0], [1, 1, 19.5, 0, 1.0]],
+        "width": 1.0, "thickness": 1.0, "palettes": [2]
+    });
+    crate::remote::apply(&mut session, "strand.add", &strand).unwrap();
+    let [min, max] = bounds(&session);
+    assert_eq!((min, max[0], max[1]), ([0, 0, 0], 2, 3));
+    assert!((19..=21).contains(&max[2]), "{max:?}");
+}
+
+/// Close up a box fills the view, and one beside the view takes up none of it.
+#[test]
+fn the_share_of_the_view_that_a_box_takes_up() {
+    let mut session = Session::new();
+    (session.yaw, session.pitch) = (0.0, 0.0);
+    let cube = [[0; 3], [9; 3]];
+    let middle = Vec3::splat(5.0);
+    // The view is 20 cells high at this distance, and the cube 10.
+    let distance = 10.0 / (FOV_Y * 0.5).tan();
+    for orthographic in [false, true] {
+        session.orthographic = orthographic;
+        let mut share = |distance, target| {
+            (session.distance, session.target) = (distance, target);
+            share_of_view(&session, [1280, 720], cube)
+        };
+        assert_eq!(share(1.0, middle), 1.0);
+        assert_eq!(share(distance, middle + 99.0 * Vec3::Z), 0.0);
+        // Behind the eye, which only parallel rays see.
+        let behind = share(1.0, middle - 30.0 * Vec3::X);
+        assert_eq!(behind, if orthographic { 1.0 } else { 0.0 });
+        // Half the height by as many pixels: 14 % of the view. In perspective
+        // the near side is larger.
+        let half = share(distance, middle);
+        assert!((0.12..0.25).contains(&half), "{half}");
+    }
+}
+
 /// Two cells of a turned part can land on one world cell. The same one stays
 /// on every run.
 #[test]

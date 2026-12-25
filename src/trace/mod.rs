@@ -592,6 +592,24 @@ pub fn render_flat(session: &Session, width: u32, height: u32, background: [u8; 
     rgba
 }
 
+/// How much of a view of `size` pixels a box takes up, 0 to 1: the share of a
+/// few rays spread over the view that meet it. `min` and `max` are its first
+/// and last cell.
+pub(crate) fn share_of_view(session: &Session, size: [u32; 2], [min, max]: [[i32; 3]; 2]) -> f32 {
+    let step = size[0].max(size[1]).div_ceil(16);
+    let [width, height] = size.map(|side| side.div_ceil(step));
+    let (eye, target) = (session.eye(), session.target);
+    // Parallel rays meet what is behind the eye plane too.
+    let back = if session.orthographic { 1.0e5 } else { 0.0 };
+    let meets = |at: &u32| {
+        let (x, y) = (at % width, at / width);
+        let (origin, dir) = center_ray(width, height, x, y, eye, target, session.orthographic);
+        ray_box_entry(origin - dir * back, dir, min, max).is_some()
+    };
+    let rays = width * height;
+    (0..rays).filter(meets).count() as f32 / rays as f32
+}
+
 /// Pixels per voxel edge in an orthographic frame `height` pixels tall.
 pub fn ortho_pixels_per_voxel(session: &Session, height: u32) -> f32 {
     height as f32 / (2.0 * session.distance * (FOV_Y * 0.5).tan())
@@ -1326,7 +1344,7 @@ use shade::{
     shade_hit, sky, to_srgb,
 };
 pub(crate) mod boxes;
-use world::{build_world, march, posed_voxels};
+use world::{build_world, march, posed_voxels, ray_box_entry};
 pub use world::{gpu_scene, GpuLight, GpuScene};
 
 #[cfg(test)]

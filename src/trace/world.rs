@@ -203,6 +203,22 @@ pub struct GpuScene {
     pub box_base: u32,
 }
 
+impl GpuScene {
+    /// The first and the last cell of the box round the grid and the strands.
+    pub fn bounds(&self) -> [[i32; 3]; 2] {
+        let mut min = [0, 1, 2].map(|axis| self.origin[axis]);
+        let mut max = [0, 1, 2].map(|axis| self.origin[axis] + self.dims[axis] as i32 - 1);
+        if self.nodes > 0 {
+            // The first node holds all the others.
+            for axis in 0..3 {
+                min[axis] = min[axis].min(self.strands[0][axis].floor() as i32);
+                max[axis] = max[axis].max(self.strands[1][axis].ceil() as i32 - 1);
+            }
+        }
+        [min, max]
+    }
+}
+
 #[repr(C)]
 #[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
 pub struct GpuLight {

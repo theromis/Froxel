@@ -30,11 +30,23 @@ const ADAPT_STRIDE: u64 = 32;
 /// The adaptive buffer's counters ahead of its pixels.
 const ADAPT_STATS: u64 = 16;
 /// A band's GPU time above which the next band is halved, and below which it
-/// is doubled. A browser says that a band is done only between two frames of
-/// the page, so there no band takes less than a frame.
-const BAND_SLOW: Duration = Duration::from_millis(40);
+/// is doubled. The first lies between two frames of the usual displays: two and
+/// three at 60 Hz, five and six at 120 Hz. A browser says that a band is done
+/// only between two frames of the page, so there no band takes less than a
+/// frame.
+const BAND_SLOW: Duration = Duration::from_millis(45);
 const BAND_FAST: Duration =
     Duration::from_millis(if cfg!(target_arch = "wasm32") { 20 } else { 12 });
+/// A busy moment of the computer makes a single band late. The mean time of
+/// about so many bands has to be over [`BAND_SLOW`] too.
+const BAND_MEAN: u32 = 8;
+/// The window sees that a band is done only when it draws again, so on a
+/// display of 75 Hz or less even the smallest band seems to take longer than
+/// [`BAND_FAST`]. There a whole sweep doubles the next band, unless one of the
+/// last so many was halved.
+const BAND_RETRY: u32 = 32;
+/// The least that [`Bands::share`] can be: a view of the sky alone.
+const BAND_SHARE: f32 = 1.0 / 64.0;
 /// The first band and the smallest: one row of workgroups and four. A band is
 /// always whole rows of them: the shader does not stop at the band's end, and
 /// would trace the rest of a row of workgroups for the next band as well.
@@ -47,16 +59,37 @@ const BAND_SHOW: Duration = Duration::from_millis(250);
 
 /// The trace pass in bands of rows: a sweep of bands adds one batch of
 /// samples to every pixel. Each band is one submission; the next one waits
-/// until the last has finished, and its height follows the last one's time.
-/// While a sweep takes more than one band, it traces one sample a pixel and
-/// the rows traced so far are shown every [`BAND_SHOW`], so a slow GPU fills
-/// the frame from the top down.
+/// until the last has finished, and its size follows the time of the last
+/// ones. While a sweep takes more than one band, it traces one sample a pixel
+/// and the rows traced so far are shown every [`BAND_SHOW`], so a slow GPU
+/// fills the frame from the top down.
+///
+/// A row of the model can cost a hundred times as much as a row of the sky, or
+/// as one whose pixels Adaptive sampling has stopped. A band sized by those
+/// would run for seconds on the model of a slow phone, so the bands shrink when
+/// the model takes up much more of the view and when the stopped pixels start
+/// over.
 struct Bands {
-    rows: u32,
+    /// The rows of a band. Once it holds the whole frame, the rows times the
+    /// samples.
+    size: u32,
     /// The first row of the next band; 0 starts a sweep.
     next_row: u32,
     /// The samples of the sweep under way, fixed at its first band.
     batch: u32,
+    /// Whether the last band ended a sweep that had all the samples of `size`.
+    swept: bool,
+    /// The mean time of the last bands of this size, about [`BAND_MEAN`] of
+    /// them; zero before the first, which decides alone.
+    mean: Duration,
+    /// How many bands are left of [`BAND_RETRY`].
+    retry: u32,
+    /// How much of the view the model took up in the last whole sweep, which
+    /// is what the size fits.
+    share: f32,
+    /// The size from before the first pixels stopped, while the sweeps skip
+    /// the stopped ones.
+    unskipped: Option<u32>,
     /// When a band last ran the display pass.
     shown: Instant,
     /// Nanoseconds the last band took from submission, or [`BAND_PENDING`].
@@ -66,29 +99,78 @@ struct Bands {
 impl Bands {
     fn new() -> Self {
         Self {
-            rows: BAND_FIRST_ROWS,
+            size: BAND_FIRST_ROWS,
             next_row: 0,
             batch: 0,
+            swept: false,
+            mean: Duration::ZERO,
+            retry: 0,
+            share: 1.0,
+            unskipped: None,
             shown: Instant::now(),
             done: Arc::new(AtomicU64::new(0)),
         }
     }
 
-    /// False while the last band is still on the GPU. Otherwise sizes the
-    /// next band from its time.
-    fn ready(&mut self, height: u32) -> bool {
-        let nanos = self.done.load(Ordering::Acquire);
-        if nanos == BAND_PENDING {
-            return false;
+    /// Whether the last band is still on the GPU.
+    fn pending(&self) -> bool {
+        self.done.load(Ordering::Acquire) == BAND_PENDING
+    }
+
+    /// The next band: its first row and how many rows it has. The first band
+    /// of a sweep sets the samples that the sweep adds, `most` or fewer.
+    /// `share` is how much of the view the model takes up, and `skips` whether
+    /// the sweep skips the pixels that Adaptive sampling has stopped.
+    fn next(&mut self, height: u32, share: f32, most: u32, skips: bool) -> [u32; 2] {
+        let whole = height.next_multiple_of(BAND_MIN_ROWS);
+        let before = self.size;
+        self.fit(whole * SAMPLES_PER_FRAME);
+        if skips {
+            self.unskipped.get_or_insert(self.size);
+        } else if let Some(size) = self.unskipped.take() {
+            self.size = self.size.min(size);
         }
-        let took = Duration::from_nanos(nanos);
+        let share = share.max(BAND_SHARE);
+        if share > 2.0 * self.share {
+            let size = (self.size as f32 * self.share / share) as u32;
+            let size = size.next_multiple_of(BAND_MIN_ROWS).max(BAND_FIRST_ROWS);
+            self.size = self.size.min(size);
+            self.share = share;
+        }
+        let samples = (self.size / whole).clamp(1, SAMPLES_PER_FRAME);
+        self.size = self.size.min(whole * samples);
+        if self.size != before {
+            self.mean = Duration::ZERO;
+        }
+        if self.next_row == 0 {
+            self.batch = samples.min(most);
+        }
+        let rows = self.size.min(height - self.next_row);
+        self.swept = self.next_row + rows == height && self.batch == samples;
+        if self.swept {
+            self.share = share;
+        }
+        [self.next_row, rows]
+    }
+
+    /// Fits the size to the time of the last bands, up to `most`.
+    fn fit(&mut self, most: u32) {
+        let took = Duration::from_nanos(self.done.load(Ordering::Acquire));
+        let fast = took < BAND_FAST && !took.is_zero();
+        self.mean = if self.mean.is_zero() {
+            took
+        } else {
+            (self.mean * (BAND_MEAN - 1) + took) / BAND_MEAN
+        };
+        self.retry = self.retry.saturating_sub(1);
         if took > BAND_SLOW {
-            self.rows = (self.rows / 2).next_multiple_of(BAND_MIN_ROWS);
-        } else if took < BAND_FAST && nanos != 0 {
-            let whole = height.next_multiple_of(BAND_MIN_ROWS);
-            self.rows = self.rows.saturating_mul(2).min(whole);
+            if self.mean > BAND_SLOW {
+                self.size = (self.size / 2).next_multiple_of(BAND_MIN_ROWS);
+                self.retry = BAND_RETRY;
+            }
+        } else if self.size < most && (fast || (self.swept && self.retry == 0)) {
+            self.size *= 2;
         }
-        true
     }
 }
 
@@ -166,6 +248,8 @@ pub struct Tracer {
     pub(crate) samples: u32,
     origin: [i32; 4],
     dims: [u32; 4],
+    /// The first and the last cell of the box round the model.
+    bounds: [[i32; 3]; 2],
     light_count: u32,
     scene_key: Option<u64>,
     frame_key: u64,
@@ -368,6 +452,7 @@ impl Tracer {
             samples: 0,
             origin: [0; 4],
             dims: [1, 1, 1, 0],
+            bounds: [[0; 3]; 2],
             light_count: 0,
             scene_key: None,
             frame_key: 0,
@@ -468,31 +553,30 @@ impl Tracer {
             // between two checks: the next sweep ends at the check.
             batch = batch.min(trace::Adaptive::until_check(self.samples));
         }
+        if self.bands.is_some() {
+            // Runs the callback of a band that has finished.
+            let _ = device.poll(wgpu::PollType::Poll);
+        }
+        if self.bands.as_ref().is_some_and(Bands::pending) {
+            // After the frame's last band too: seen only when the user moves
+            // something, it would seem to have taken the whole pause.
+            let mut frame = self.frame(true);
+            frame.repaint = true;
+            return frame;
+        }
         if batch > 0 {
             // Bloom and the denoiser are due again after these samples.
             self.oidn_done = false;
             self.post = None;
             let height = size[1];
-            if self.bands.is_some() {
-                // Runs the callback of a band that has finished.
-                let _ = device.poll(wgpu::PollType::Poll);
-            }
-            if self
-                .bands
-                .as_mut()
-                .is_some_and(|bands| !bands.ready(height))
-            {
-                let mut frame = self.frame(true);
-                frame.repaint = true;
-                return frame;
-            }
             let rows = match &mut self.bands {
                 Some(bands) => {
-                    if bands.next_row == 0 {
-                        bands.batch = if bands.rows >= height { batch } else { 1 };
-                    }
+                    let share = trace::share_of_view(session, size, self.bounds);
+                    let adaptive = self.adaptive.as_ref();
+                    let skips = adaptive.is_some_and(|it| self.samples >= it.min_samples);
+                    let rows = bands.next(height, share, batch, skips);
                     batch = bands.batch;
-                    [bands.next_row, bands.rows.min(height - bands.next_row)]
+                    rows
                 }
                 None => [0, height],
             };
@@ -516,7 +600,7 @@ impl Tracer {
             }
         }
         let mut frame = self.frame(true);
-        frame.repaint = self.samples < cap;
+        frame.repaint = self.samples < cap || self.bands.as_ref().is_some_and(Bands::pending);
         frame
     }
 
@@ -806,6 +890,7 @@ impl Tracer {
         self.voxels = storage(device, queue, "path-trace-voxels", &scene.cells);
         self.lights = storage(device, queue, "path-trace-lights", &scene.lights);
         self.strands = storage(device, queue, "path-trace-strands", &scene.strands);
+        self.bounds = scene.bounds();
         self.origin = scene.origin;
         self.dims = scene.dims;
         // The free fourth lanes carry the strand layout: where the boxes
