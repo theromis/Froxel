@@ -42,6 +42,12 @@ impl Adaptive {
     pub fn checks_at(&self, traced: u32, cap: u32) -> bool {
         traced.is_multiple_of(STEP) && traced >= self.min_samples && traced < cap
     }
+
+    /// The samples from `traced` to the next count that [`Self::checks_at`]
+    /// can take. A sweep that adds more passes that check by.
+    pub fn until_check(traced: u32) -> u32 {
+        STEP - traced % STEP
+    }
 }
 
 /// The adaptive state of a CPU frame.

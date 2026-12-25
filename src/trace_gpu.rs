@@ -461,6 +461,11 @@ impl Tracer {
         }
         let cap = session.max_samples.clamp(1, 8192) as u32;
         let mut batch = cap.saturating_sub(self.samples).min(SAMPLES_PER_FRAME);
+        if self.adaptive.is_some() {
+            // A sweep in several bands adds one sample, so the count can stand
+            // between two checks: the next sweep ends at the check.
+            batch = batch.min(trace::Adaptive::until_check(self.samples));
+        }
         if batch > 0 {
             let height = size[1];
             if self.bands.is_some() {

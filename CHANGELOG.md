@@ -21,6 +21,9 @@
 - Render mode and `render` with `gpu` use every lamp. Only 4,096 lit faces
   counted, so a scene with more of them, such as a large lit ceiling, came out
   darker than on the CPU.
+- Render mode: Adaptive works in the first frame after the start, and in a
+  frame that goes on after Samples is raised. Such a frame could trace every
+  pixel up to Samples, as if Adaptive were off.
 - The same model gives the same picture and the same file every time in these
   places too, where the order of the voxels decided: a bevelled `.glb`,
   tileset, or preview, a USDZ of Froxel Space, a skin whose axis is `auto`, a
