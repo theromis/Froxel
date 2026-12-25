@@ -181,6 +181,9 @@ pub fn frame_key(session: &Session, size: [u32; 2]) -> u64 {
     mix(&mut hash, session.sun_azimuth.to_bits() as u64);
     mix(&mut hash, session.sun_disc.to_bits() as u64);
     mix(&mut hash, session.sun_intensity.to_bits() as u64);
+    for channel in session.sun_color {
+        mix(&mut hash, channel.to_bits() as u64);
+    }
     mix(&mut hash, session.sky_intensity.to_bits() as u64);
     mix(&mut hash, session.horizon_softness.to_bits() as u64);
     mix(&mut hash, session.direct_clamp.to_bits() as u64);

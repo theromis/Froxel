@@ -347,6 +347,26 @@ fn switching_the_projection_starts_the_frame_over() {
     assert!(perspective == frame(&mut gpu, false));
 }
 
+/// The tone map is in the GPU's frame, so another one starts it over.
+#[test]
+fn switching_the_tone_map_starts_the_frame_over() {
+    let size = [40, 24];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let mut session = adaptive_session(false, 8);
+    session.max_samples = 4;
+    let mut frame = |gpu: &mut Headless, aces: bool| {
+        session.aces = aces;
+        gpu.render(&session, size, 1, false).expect("frame").rgba
+    };
+    let mapped = frame(&mut gpu, true);
+    let plain = frame(&mut gpu, false);
+    assert!(plain != mapped, "the frame did not start over");
+    let mut fresh = Headless::new(size).expect("another device");
+    assert!(plain == frame(&mut fresh, false));
+}
+
 /// The window traces in bands of rows, so there the switch can fall between
 /// two of them: the frame has no rows of both projections.
 #[test]

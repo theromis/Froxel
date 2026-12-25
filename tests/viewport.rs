@@ -140,6 +140,36 @@ fn the_pointer_finds_the_cell_under_it_from_any_distance() {
     }
 }
 
+/// Save Render writes a finished frame of the processor at once. After a change
+/// that frame shows the picture from before, and the file waits for the new one.
+#[test]
+fn save_render_right_after_a_change_writes_the_new_picture() {
+    let mut session = Session::new();
+    session.max_samples = 1;
+    let (ctx, mut cache) = (egui::Context::default(), ViewCache::new());
+    let mut paint = |session: &mut Session| view_frame(&ctx, session, &mut cache, vec![], |_| {});
+    paint(&mut session);
+    session.render_mode = RenderMode::Render;
+    let dir = tempfile::tempdir().unwrap();
+    let [first, again, blue] = ["first", "again", "blue"].map(|name| dir.path().join(name));
+    session.save_render_to(first.clone());
+    let mut save = |session: &mut Session, path: &std::path::Path| {
+        // 192 by 144 pixels, six rows a paint.
+        for _ in 0..30 {
+            paint(session);
+        }
+        assert!(session.render_save_path.is_none(), "{}", session.status);
+        std::fs::read(path).unwrap()
+    };
+    let before = save(&mut session, &first);
+    session.save_render_to(again.clone());
+    assert!(again.exists(), "{}", session.status);
+    session.sun_color = [0.0, 0.0, 1.0];
+    session.save_render_to(blue.clone());
+    assert!(!blue.exists());
+    assert!(save(&mut session, &blue) != before);
+}
+
 /// The voxels a click in the middle of the view adds, with `over` over it.
 fn added_by_a_click(ctx: &egui::Context, over: impl Fn(&egui::Context)) -> usize {
     let mut session = Session::new();

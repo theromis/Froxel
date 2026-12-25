@@ -1054,28 +1054,28 @@ impl Session {
         format!("Export Mesh — glTF binary (.glb): {}", parts.join(", "))
     }
 
-    /// Queue a PNG of the Render-mode frame. The file is written once the
-    /// preview has reached `max_samples`. A finished CPU frame is written now.
-    /// Leaving Render mode, or an edit that starts the frame over, cancels it.
+    /// Save Render: pick a file for [`Self::save_render_to`].
     pub fn save_render(&mut self) {
         if self.render_mode != RenderMode::Render {
             self.status = tr_mark!("Switch to Render and wait for a sample.").into();
             return;
         }
-        let Some(path) = self.pick_render_path() else {
-            return;
-        };
-        let cap = self.render_sample_cap();
-        let ready = !self.trace_on_gpu
-            && self
-                .render_preview
-                .as_ref()
-                .is_some_and(|image| image.samples >= cap);
-        if ready {
-            let image = self.render_preview.clone().expect("preview");
+        if let Some(path) = self.pick_render_path() {
+            self.save_render_to(path);
+        }
+    }
+
+    /// Queue a PNG of the Render-mode frame. The file is written once the
+    /// preview has reached `max_samples`. A finished CPU frame is written now.
+    /// Leaving Render mode, or an edit that starts the frame over, cancels it.
+    pub(crate) fn save_render_to(&mut self, path: PathBuf) {
+        if let Some(image) = self.finished_cpu_frame().cloned() {
             self.write_saved_render(&path, &image);
             return;
         }
+        // Of a view that has just changed, the new frame starts now.
+        self.request_render_frame();
+        let cap = self.render_sample_cap();
         let replaced = self.render_save_path.replace(path).is_some();
         self.render_save_seen = None;
         self.status = if replaced {
@@ -1086,6 +1086,15 @@ impl Session {
         } else {
             tr_fmt!("Saving when the frame reaches {0} samples.", cap)
         };
+    }
+
+    /// The CPU's frame, once it has all its samples. Not after a change: until
+    /// the next frame starts, it shows the view from before.
+    fn finished_cpu_frame(&self) -> Option<&crate::trace::Image> {
+        let image = self.render_preview.as_ref()?;
+        let key = crate::trace::frame_key(self, [image.width, image.height]);
+        let sampled = !self.trace_on_gpu && image.samples >= self.render_sample_cap();
+        (sampled && self.render_key == key).then_some(image)
     }
 
     /// Drop a queued Save Render, saying why in the status line.

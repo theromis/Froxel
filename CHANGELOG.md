@@ -50,6 +50,11 @@
 - Render mode and `render` with `gpu` use every lamp. Only 4,096 lit faces
   counted, so a scene with more of them, such as a large lit ceiling, came out
   darker than on the CPU.
+- Save Render, pressed right after a change, saves the new picture. It was
+  cancelled or, where the processor draws Render mode, saved the picture from
+  before the change.
+- Render mode starts a new frame for another Sun colour and, on the GPU, for
+  ACES tonemap. The old one stayed until something else changed.
 - Render mode: Adaptive works in the first frame after the start, and in a
   frame that goes on after Samples is raised. Such a frame could trace every
   pixel up to Samples, as if Adaptive were off.

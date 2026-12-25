@@ -433,7 +433,8 @@ impl Tracer {
         if !self.packed || frame_fits(size, &device.limits()).is_err() {
             return self.frame(false);
         }
-        let key = trace::frame_key(session, size);
+        // The tone map is in the GPU's frame. The CPU's gets it as it is shown.
+        let key = trace::frame_key(session, size) ^ session.aces as u64;
         let size_changed = self.size != size;
         if size_changed {
             self.resize(device, size);
