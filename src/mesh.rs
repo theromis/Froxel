@@ -116,8 +116,9 @@ pub fn mesh_chunk(
     mesh_where(cells, |cell| chunk_key(cell) == chunk, color, motion)
 }
 
-/// Every exposed face of `cells`, in one mesh. The headless preview draws
-/// this; the viewport uploads [`mesh_chunk`] pieces of the same faces.
+/// Every exposed face of `cells`, in one mesh, cell by cell in a fixed order.
+/// The headless preview draws this; the viewport uploads [`mesh_chunk`]
+/// pieces of the same faces.
 pub fn mesh_cells(
     cells: &HashMap<Cell, u8>,
     color: impl Fn(u8) -> [u8; 3],
@@ -132,11 +133,21 @@ fn mesh_where(
     color: impl Fn(u8) -> [u8; 3],
     motion: impl Fn(u8) -> [f32; 2],
 ) -> Mesh {
-    let listed: Vec<(Cell, u8)> = cells
+    let mut listed: Vec<(Cell, u8)> = cells
         .iter()
         .filter(|(cell, _)| keep(**cell))
         .map(|(cell, slot)| (*cell, *slot))
         .collect();
+    // Where two faces tie for a pixel the preview keeps the one drawn first,
+    // and the map's own order differs from run to run. Only the surface needs
+    // sorting: a cell with six neighbours has no face to draw.
+    let solid = ListedBits::new(&listed);
+    listed.retain(|(cell, _)| {
+        OFFSETS
+            .iter()
+            .any(|(dx, dy, dz)| !solid.has((cell.0 + dx, cell.1 + dy, cell.2 + dz)))
+    });
+    listed.sort_unstable();
     mesh_listed(cells, &listed, motion_base(cells), color, motion)
 }
 

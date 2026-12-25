@@ -104,3 +104,26 @@ fn mesh_cells_is_every_chunk_mesh_together() {
         .sum();
     assert_eq!(mesh_cells(&cells, white, still).face_count(), chunks);
 }
+
+/// The preview keeps the first of two faces that tie for a pixel, so the
+/// faces come in one order, whatever order the map lists its cells in.
+#[test]
+fn mesh_cells_lists_its_faces_in_one_order() {
+    let block = || {
+        let mut cells = HashMap::new();
+        for x in 0..9 {
+            for y in 0..9 {
+                for z in 0..9 {
+                    cells.insert((x, y, z), 1);
+                }
+            }
+        }
+        // A pocket inside keeps its faces too.
+        cells.remove(&(4, 4, 4));
+        cells
+    };
+    let mesh = mesh_cells(&block(), white, still);
+    assert_eq!(mesh.face_count(), 6 * 9 * 9 + 6);
+    let places = |mesh: &Mesh| mesh.verts.iter().map(|vert| vert.pos).collect::<Vec<_>>();
+    assert!(places(&mesh) == places(&mesh_cells(&block(), white, still)));
+}

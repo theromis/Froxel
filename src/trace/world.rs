@@ -30,14 +30,22 @@ pub(super) fn build_world(session: &Session) -> World {
         (Vec3::Z, Vec3::new(0.5, 0.5, 1.0)),
         (-Vec3::Z, Vec3::new(0.5, 0.5, 0.0)),
     ];
-    for (cell, slot) in &voxels {
-        let material = session.materials[*slot as usize];
-        if material.ty != MaterialType::Emissive || material.emission <= 0.0 {
-            continue;
-        }
+    // The lit cells in a fixed order. The map's own order differs from run to
+    // run, and the order decides which light a random number picks.
+    let mut lit: Vec<(Cell, u8)> = voxels
+        .iter()
+        .filter(|(_, slot)| {
+            let material = &session.materials[**slot as usize];
+            material.ty == MaterialType::Emissive && material.emission > 0.0
+        })
+        .map(|(cell, slot)| (*cell, *slot))
+        .collect();
+    lit.sort_unstable();
+    for (cell, slot) in lit {
+        let material = session.materials[slot as usize];
         let origin = Vec3::new(cell.0 as f32, cell.1 as f32, cell.2 as f32);
         let radiance = scale(
-            linear_rgb(session.palette[*slot as usize]),
+            linear_rgb(session.palette[slot as usize]),
             emission_gain(&material),
         );
         for (normal, at) in offsets {
@@ -90,35 +98,31 @@ pub(super) fn posed_voxels(session: &Session, only: Option<usize>) -> HashMap<Ce
         if object.hidden || only.is_some_and(|only| only != index) {
             continue;
         }
-        let delta = session.skin_delta(index);
-        if let Some(delta) = delta.filter(|delta| !is_rigid(delta)) {
+        let cells = object.cells.iter().filter(|(_, slot)| **slot != 0);
+        let shift = object.translation;
+        let place = |cell: &Cell| (cell.0 + shift.0, cell.1 + shift.1, cell.2 + shift.2);
+        let Some(delta) = session.skin_delta(index) else {
+            voxels.extend(cells.map(|(cell, slot)| (place(cell), *slot)));
+            continue;
+        };
+        if !is_rigid(&delta) {
             scaled_cells(object, delta, &mut voxels);
             continue;
         }
-        for (cell, slot) in &object.cells {
-            if *slot == 0 {
-                continue;
-            }
-            let world = if let Some(delta) = delta {
-                let center = Vec3::new(
-                    (cell.0 + object.translation.0) as f32 + 0.5,
-                    (cell.1 + object.translation.1) as f32 + 0.5,
-                    (cell.2 + object.translation.2) as f32 + 0.5,
-                );
-                let point = delta.transform_point3(center);
-                (
-                    point.x.floor() as i32,
-                    point.y.floor() as i32,
-                    point.z.floor() as i32,
-                )
-            } else {
-                (
-                    cell.0 + object.translation.0,
-                    cell.1 + object.translation.1,
-                    cell.2 + object.translation.2,
-                )
-            };
-            voxels.insert(world, *slot);
+        // Two cells of a turned part can land on one world cell, and the last
+        // one stays, so they go in a fixed order: the map's own differs from
+        // run to run.
+        let mut placed: Vec<(Cell, u8)> = cells.map(|(cell, slot)| (place(cell), *slot)).collect();
+        placed.sort_unstable();
+        for (cell, slot) in placed {
+            let center = Vec3::new(cell.0 as f32, cell.1 as f32, cell.2 as f32) + 0.5;
+            let point = delta.transform_point3(center);
+            let world = (
+                point.x.floor() as i32,
+                point.y.floor() as i32,
+                point.z.floor() as i32,
+            );
+            voxels.insert(world, slot);
         }
     }
     voxels
@@ -226,7 +230,6 @@ pub fn gpu_scene(session: &Session) -> Option<GpuScene> {
     let lights = world
         .lights
         .iter()
-        .take(4096)
         .map(|light| GpuLight {
             point: [light.point.x, light.point.y, light.point.z, 1.0],
             normal: [light.normal.x, light.normal.y, light.normal.z, light.below],

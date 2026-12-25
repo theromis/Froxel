@@ -146,7 +146,9 @@ pub fn chunk_mesh(
         key,
         ..Default::default()
     };
-    for (slot, cells) in by_slot {
+    for (slot, mut cells) in by_slot {
+        // A fixed order, so a USDZ of the same model has the same bytes.
+        cells.sort_unstable();
         let mut built = mesh::mesh_listed(
             &object.cells,
             &cells,

@@ -249,3 +249,68 @@ fn check_refuses_bad_settings_and_an_empty_document() {
     }
     assert!(render(&empty, &base(8, 8)).is_err());
 }
+
+/// A cell is 1.5 pixels here, so every second edge between two cells runs
+/// through pixel centres and both faces tie for them. The same one shows on
+/// every run.
+#[test]
+fn faces_that_tie_for_a_pixel_draw_alike_whatever_order_the_cells_are_in() {
+    let board = || {
+        let mut session = Session::new();
+        session.objects[0].cells.clear();
+        for x in 0..12 {
+            for z in 0..12 {
+                session.objects[0]
+                    .cells
+                    .insert((x, 0, z), 1 + (x + 2 * z) as u8 % 3);
+            }
+        }
+        session
+    };
+    let preview = Preview {
+        yaw: -90.0,
+        pitch: 0.0,
+        orthographic: true,
+        margin: 0.0,
+        ..base(18, 18)
+    };
+    let first = render(&board(), &preview).unwrap();
+    assert!(first.rgba == render(&board(), &preview).unwrap().rgba);
+}
+
+/// A wall with a thin post three cells off either side of it. From about 780
+/// cells away the nearer face still covers the farther one, whichever is drawn
+/// first: a post the wall behind it, the wall the post behind it, and each its
+/// own back.
+#[test]
+fn a_far_camera_draws_the_nearer_of_two_faces() {
+    let mut session = Session::new();
+    session.palette[1] = [200, 120, 60, 255];
+    session.palette[2] = [40, 160, 220, 255];
+    let cells = &mut session.objects[0].cells;
+    cells.clear();
+    for z in 0..20 {
+        for x in 0..120 {
+            cells.insert((x, 0, z), 1);
+        }
+        for x in 0..10 {
+            cells.insert((35 + x, -3, z), 2);
+            cells.insert((75 + x, 3, z), 2);
+        }
+    }
+    // Where the posts stand, seen from both sides.
+    let seen = |orthographic| {
+        [-90.0, 90.0].map(|yaw| {
+            let preview = Preview {
+                yaw,
+                pitch: 0.0,
+                fov: 10.0,
+                orthographic,
+                ..base(240, 240)
+            };
+            let frame = render(&session, &preview).unwrap();
+            [84, 155].map(|x| pixel(&frame, 240, x, 120))
+        })
+    };
+    assert_eq!(seen(false), seen(true));
+}

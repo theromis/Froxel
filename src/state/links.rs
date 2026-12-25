@@ -544,12 +544,20 @@ impl Session {
             if *object.cells == expected {
                 continue;
             }
-            let mut writes = Vec::new();
-            for (cell, slot) in object.cells.iter() {
-                if expected.get(cell) != Some(slot) {
-                    writes.push((link.to_template(*cell), Some(link.source_slot(*slot))));
-                }
-            }
+            // The cells of a scaled copy's block share one template cell, and
+            // the last one written stays. So they go in a fixed order: the
+            // map's own differs from run to run.
+            let mut painted: Vec<(Cell, u8)> = object
+                .cells
+                .iter()
+                .filter(|(cell, slot)| expected.get(cell) != Some(slot))
+                .map(|(cell, slot)| (*cell, *slot))
+                .collect();
+            painted.sort_unstable();
+            let mut writes: Vec<(Cell, Option<u8>)> = painted
+                .into_iter()
+                .map(|(cell, slot)| (link.to_template(cell), Some(link.source_slot(slot))))
+                .collect();
             for cell in expected.keys() {
                 if !object.cells.contains_key(cell) {
                     writes.push((link.to_template(*cell), None));

@@ -15,7 +15,7 @@ implementation is `src/preview.rs`; both entry points call it.
 - **Raster.** A CPU triangle rasteriser with a depth buffer. 2×2
   supersampling (resolved in linear light) is on by default up to
   2048×2048 output pixels. No GPU is needed, so it runs headless, in CI,
-  and in Docker.
+  and in Docker. The same model gives the same picture on every run.
 - **Speed.** A 140 000-voxel scene at 1600×800 takes about 0.2 s in a
   release build, opening the `.vox` included.
 

@@ -385,3 +385,21 @@ fn the_orient_panel_uses_the_carve_views() {
         session.status
     );
 }
+
+/// The points are centred on the mean of the cells, which is the same to the
+/// last bit on every run, and with it the turn that is chosen.
+#[test]
+fn surface_points_do_not_depend_on_the_order_of_the_cells() {
+    let points = || {
+        let mut points: Vec<[u64; 3]> = surface_points(&creature())
+            .into_iter()
+            .map(|point| point.map(f64::to_bits))
+            .collect();
+        points.sort_unstable();
+        points
+    };
+    let first = points();
+    for _ in 0..8 {
+        assert!(points() == first);
+    }
+}

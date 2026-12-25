@@ -241,3 +241,34 @@ fn set_bone_rest_and_rest_from_pose_are_one_undo_step_each() {
     .unwrap_err();
     assert!(err.contains("not both"), "{err}");
 }
+
+/// Cells of a body are often equally near to a cell of the limb across the
+/// gap. The same one counts on every run.
+#[test]
+fn a_joint_across_a_gap_does_not_depend_on_the_order_of_the_cells() {
+    let joint = || {
+        let (mut ball, mut limb) = (HashSet::new(), HashSet::new());
+        for x in -10i32..=10 {
+            for y in -10i32..=10 {
+                for z in -10i32..=10 {
+                    if x * x + y * y + z * z <= 100 {
+                        ball.insert((x, y, z));
+                    }
+                }
+            }
+        }
+        for along in 0..8 {
+            for y in -2..=2 {
+                for z in -2..=2 {
+                    limb.insert((14 + along, 8 + along + y, 8 + along + z));
+                }
+            }
+        }
+        joint_between(&limb, &ball, 3.0).unwrap()
+    };
+    let first = joint();
+    assert_eq!(first.method, "nearest");
+    for _ in 0..8 {
+        assert_eq!(joint(), first);
+    }
+}

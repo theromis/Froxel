@@ -336,7 +336,7 @@ struct Sample {
     cell: Cell,
 }
 
-fn axis_of(cells: &HashMap<Cell, u8>, axis: SkinAxis) -> Vec3 {
+fn axis_of(cells: &[Cell], axis: SkinAxis) -> Vec3 {
     match axis {
         SkinAxis::X => Vec3::X,
         SkinAxis::Y => Vec3::Y,
@@ -344,12 +344,12 @@ fn axis_of(cells: &HashMap<Cell, u8>, axis: SkinAxis) -> Vec3 {
         SkinAxis::Auto => {
             let n = cells.len().max(1) as f32;
             let mean = cells
-                .keys()
+                .iter()
                 .map(|c| Vec3::new(c.0 as f32, c.1 as f32, c.2 as f32))
                 .sum::<Vec3>()
                 / n;
             let mut m = glam::Mat3::ZERO;
-            for c in cells.keys() {
+            for c in cells {
                 let d = Vec3::new(c.0 as f32, c.1 as f32, c.2 as f32) - mean;
                 m += glam::Mat3::from_cols(d * d.x, d * d.y, d * d.z);
             }
@@ -379,6 +379,9 @@ pub fn skin_boxes(cells: &HashMap<Cell, u8>, skin: &Skin, origin: Cell) -> Vec<S
     let Some(field) = Field::new(&solid, skin.smooth.max(0.5)) else {
         return Vec::new();
     };
+    // Everything below goes through the cells in this order. A sum of floats
+    // depends on the order of its terms, and the map's own differs from run to
+    // run.
     let mut order: Vec<Cell> = solid.keys().copied().collect();
     order.sort_unstable();
     let mut samples = Vec::new();
@@ -425,7 +428,7 @@ pub fn skin_boxes(cells: &HashMap<Cell, u8>, skin: &Skin, origin: Cell) -> Vec<S
             });
         }
     }
-    let axis = axis_of(&solid, skin.axis);
+    let axis = axis_of(&order, skin.axis);
     // Ring frame: angle 0 on top, the seam underneath.
     let side = axis
         .cross(Vec3::Z)
@@ -435,7 +438,7 @@ pub fn skin_boxes(cells: &HashMap<Cell, u8>, skin: &Skin, origin: Cell) -> Vec<S
     // Slice centres and radii along the axis.
     let slice = |p: Vec3| p.dot(axis).floor() as i64;
     let mut centres: HashMap<i64, (Vec3, f32)> = HashMap::new();
-    for c in solid.keys() {
+    for c in &order {
         let p = Vec3::new(c.0 as f32, c.1 as f32, c.2 as f32) + 0.5;
         let e = centres.entry(slice(p)).or_insert((Vec3::ZERO, 0.0));
         e.0 += p;

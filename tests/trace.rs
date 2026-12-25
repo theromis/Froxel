@@ -1017,6 +1017,103 @@ fn a_power_weighted_light_pick_follows_the_running_power() {
     }
 }
 
+/// A dark room, a floor and a wall, lit by two rows of lamps of different
+/// colours and powers. Every call makes its own map of cells, so two rooms
+/// list the same cells in two orders, as two runs of the program do.
+fn lamp_room() -> Session {
+    let mut session = neighbor_scene();
+    session.objects[0].cells.clear();
+    for a in 0..10 {
+        for b in 0..10 {
+            voxel(&mut session, (a, b, 0), 1);
+            voxel(&mut session, (0, a, b), 1);
+        }
+        voxel(&mut session, (4, a, 4), 4);
+        voxel(&mut session, (7, a, 2), 5);
+    }
+    session.materials[5] = Material {
+        ty: MaterialType::Emissive,
+        emission: 4.0,
+        emission_power: 1,
+        ..Material::default()
+    };
+    session.palette[5] = [0, 255, 255, 255];
+    session.target = Vec3::new(3.0, 5.0, 2.0);
+    session.yaw = 0.0;
+    session.pitch = 0.6;
+    session.distance = 14.0;
+    session
+}
+
+/// The lamps stand in an order of their own. The map's order differs from run
+/// to run, and with it the lamp a random number would pick, so a seed would
+/// not give the same frame twice.
+#[test]
+fn a_scene_with_lamps_gives_one_frame_whatever_order_its_cells_are_in() {
+    let (a, b) = (lamp_room(), lamp_room());
+    let listed = |session: &Session| session.objects[0].cells.keys().copied().collect::<Vec<_>>();
+    assert_ne!(listed(&a), listed(&b), "both maps list the cells alike");
+    let png = |session: &Session, seed: u32| {
+        encode_png(&render_still(session, 48, 36, 4, seed), session).expect("png")
+    };
+    let frame = png(&a, 1);
+    assert!(
+        frame == png(&b, 1),
+        "the order of the cells reached the frame"
+    );
+    assert!(frame != png(&a, 2), "the frame shows no noise to compare");
+    // The wgpu tracer picks from the same list.
+    let lamps = |session: &Session| {
+        let scene = super::world::gpu_scene(session).expect("one grid");
+        bytemuck::cast_slice::<_, u8>(&scene.lights).to_vec()
+    };
+    assert!(
+        lamps(&a) == lamps(&b),
+        "the order of the cells reached the GPU's lamps"
+    );
+}
+
+/// The GPU's list is not cut short. In a fixed order a cut would leave one
+/// side of a large lamp dark on every run.
+#[test]
+fn every_lamp_reaches_the_wgpu_tracer() {
+    let mut session = lamp_room();
+    for x in 0..60 {
+        for y in 0..40 {
+            voxel(&mut session, (x, y, 20), 4);
+        }
+    }
+    let lights = build_world(&session).lights.len();
+    assert!(lights > 4096, "{lights}");
+    let scene = super::world::gpu_scene(&session).expect("one grid");
+    assert_eq!(scene.lights.len(), lights);
+}
+
+/// Two cells of a turned part can land on one world cell. The same one stays
+/// on every run.
+#[test]
+fn a_turned_part_fills_the_same_cells_whatever_order_its_own_are_in() {
+    let posed = || {
+        let mut session = Session::new();
+        session.objects[0].cells.clear();
+        for x in 0..15 {
+            for y in 0..15 {
+                voxel(&mut session, (x, y, 0), (1 + x * 15 + y) as u8);
+            }
+        }
+        session.add_bone("lid", None, [0.0; 3], None).unwrap();
+        session.bind_object(0, Some("lid")).unwrap();
+        let turn = glam::Quat::from_rotation_z(0.6).to_array();
+        let mut pose = crate::rig::Pose::new();
+        pose.insert("lid".into(), crate::rig::BonePose::rotation(turn));
+        session.set_pose(pose).unwrap();
+        super::world::posed_voxels(&session, None)
+    };
+    let cells = posed();
+    assert!(cells.len() < 15 * 15, "no two cells land on one");
+    assert!(cells == posed());
+}
+
 /// The white block of [`backdrop_frame`] on a flat background, lit by the
 /// sky alone (noisy on the block), traced at 24 x 32 with `sampling`.
 fn adaptive_frame(sampling: Option<crate::still::Sampling>, samples: u32) -> (Image, Vec<u8>) {

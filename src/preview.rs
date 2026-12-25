@@ -265,7 +265,9 @@ fn meshes(session: &Session, preview: &Preview) -> Vec<(Mesh, bool)> {
         let bevel = preview.export.as_ref().and_then(|export| export.bevel);
         let mut built = match bevel {
             Some(bevel) => {
-                let listed: Vec<(Cell, u8)> = cells.iter().map(|(c, s)| (*c, *s)).collect();
+                // A fixed order, as `mesh_cells` keeps.
+                let mut listed: Vec<(Cell, u8)> = cells.iter().map(|(c, s)| (*c, *s)).collect();
+                listed.sort_unstable();
                 mesh::bevel_listed(
                     &cells,
                     &listed,
@@ -381,6 +383,18 @@ impl Camera {
                     1.0 / depth,
                 ])
             }
+        }
+    }
+
+    /// How close in nearness two faces are that tie for a sample at `z`. The
+    /// one drawn first stays, so coplanar faces (overlapping objects, a
+    /// bevelled face split another way) do not speckle.
+    fn tie(&self, z: f32) -> f32 {
+        match self {
+            Camera::Ortho { .. } => 1.0e-5 * (z.abs() + 1.0),
+            // Far from the camera 1 / depth changes little from cell to cell:
+            // anything fixed here would let a face show through a nearer one.
+            Camera::Persp { .. } => 1.0e-5 * z,
         }
     }
 }
@@ -552,7 +566,7 @@ pub fn render(session: &Session, preview: &Preview) -> Result<Frame, String> {
                 Some(lighting) => lighting.shade(verts[0].color, normal, sun),
                 None => shade(verts[0].color, normal, sun, session.sun_intensity),
             };
-            if raster(&mut depth, &mut color, sw, sh, a, b, c, lit) {
+            if raster(&camera, &mut depth, &mut color, sw, sh, a, b, c, lit) {
                 triangles += 1;
             }
         }
@@ -616,7 +630,7 @@ pub fn write_glb(
         else {
             continue;
         };
-        let drawn = raster_with(&mut depth, &mut color, sw, sh, a, b, c, |mut weights| {
+        let unlit = |mut weights: [f32; 3]| {
             if perspective {
                 // Nearness is 1 / depth, so this corrects the interpolation.
                 let w = [weights[0] * a[2], weights[1] * b[2], weights[2] * c[2]];
@@ -625,8 +639,8 @@ pub fn write_glb(
             }
             let [r, g, b, _] = mesh.unlit_color(triangle, weights.map(f64::from));
             [r as f32, g as f32, b as f32]
-        });
-        if drawn {
+        };
+        if raster_with(&camera, &mut depth, &mut color, sw, sh, a, b, c, unlit) {
             triangles += 1;
         }
     }
@@ -928,6 +942,7 @@ fn dot(rgba: &mut [u8], w: u32, h: u32, q: [f32; 2], size: i32, color: [u8; 4]) 
 /// it touched the image.
 #[allow(clippy::too_many_arguments)]
 fn raster(
+    camera: &Camera,
     depth: &mut [f32],
     color: &mut [[f32; 3]],
     w: u32,
@@ -937,12 +952,13 @@ fn raster(
     c: [f32; 3],
     lit: [f32; 3],
 ) -> bool {
-    raster_with(depth, color, w, h, a, b, c, |_| lit)
+    raster_with(camera, depth, color, w, h, a, b, c, |_| lit)
 }
 
 /// [`raster`] with a colour per sample from its screen-space weights.
 #[allow(clippy::too_many_arguments)]
 fn raster_with(
+    camera: &Camera,
     depth: &mut [f32],
     color: &mut [[f32; 3]],
     w: u32,
@@ -980,9 +996,7 @@ fn raster_with(
             }
             let z = wa * a[2] + wb * b[2] + wc * c[2];
             let index = row + x as usize;
-            // Coplanar faces (overlapping objects, a bevelled face split
-            // another way) keep what was drawn first instead of speckling.
-            if z > depth[index] + 1.0e-5 * (z.abs() + 1.0) {
+            if z > depth[index] + camera.tie(z) {
                 depth[index] = z;
                 color[index] = lit([wa, wb, wc]);
             }

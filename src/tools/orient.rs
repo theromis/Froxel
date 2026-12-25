@@ -224,13 +224,15 @@ pub fn axis_names(m: &Turn) -> [String; 3] {
 /// The cells whose projections make the silhouettes: those with an empty
 /// face neighbour, centred on the cells' mean.
 pub fn surface_points(cells: &HashMap<Cell, u8>) -> Vec<[f64; 3]> {
-    let n = cells.len().max(1) as f64;
-    let mut mean = [0.0; 3];
+    // Whole numbers add up to the same sum in any order; their quotients
+    // would not, and the map's order differs from run to run.
+    let mut sum = [0.0; 3];
     for c in cells.keys() {
-        mean[0] += f64::from(c.0) / n;
-        mean[1] += f64::from(c.1) / n;
-        mean[2] += f64::from(c.2) / n;
+        sum[0] += f64::from(c.0);
+        sum[1] += f64::from(c.1);
+        sum[2] += f64::from(c.2);
     }
+    let mean = sum.map(|sum| sum / cells.len().max(1) as f64);
     let faces = [
         (1, 0, 0),
         (-1, 0, 0),

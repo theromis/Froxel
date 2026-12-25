@@ -241,7 +241,8 @@ impl Buckets {
         )
     }
 
-    /// The nearest cell and its centre distance.
+    /// The nearest cell and its centre distance. Ties go to the smallest
+    /// cell, so a joint is the same on every run.
     fn nearest(&self, from: Cell) -> Option<(Cell, f32)> {
         if self.cells.is_empty() {
             return None;
@@ -270,7 +271,7 @@ impl Buckets {
                         for cell in list {
                             let d = [cell.0 - from.0, cell.1 - from.1, cell.2 - from.2];
                             let d2 = d.iter().map(|v| (*v as i64) * (*v as i64)).sum::<i64>();
-                            if best.is_none_or(|(_, b)| d2 < b) {
+                            if best.is_none_or(|(at, b)| (d2, *cell) < (b, at)) {
                                 best = Some((*cell, d2));
                             }
                         }

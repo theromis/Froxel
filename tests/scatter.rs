@@ -260,6 +260,72 @@ fn an_edit_reaches_scaled_and_turned_copies() {
     );
 }
 
+/// The grove with one copy at double size, and the copy's index.
+fn doubled() -> (Session, usize) {
+    let mut doc = grove();
+    let double = ScatterSpec {
+        count: 1,
+        scale: (2, 2),
+        ..spec()
+    };
+    let copy = doc.scatter_instances(0, &double, false).unwrap()[0];
+    (doc, copy)
+}
+
+/// One edit can paint the cells of a scaled block in two colours. Its template
+/// cell takes the same one on every run.
+#[test]
+fn a_block_in_two_colours_does_not_depend_on_the_order_of_the_cells() {
+    let template = || {
+        let (mut doc, copy) = doubled();
+        let cells: Vec<Cell> = doc.objects[copy].cells.keys().copied().collect();
+        doc.checkpoint();
+        for (x, y, z) in cells {
+            let slot = 3 + (x + y + z).rem_euclid(2) as u8;
+            doc.objects[copy].cells.insert((x, y, z), slot);
+        }
+        doc.commit();
+        doc.objects[0].cells.clone()
+    };
+    let first = template();
+    assert!(first.values().all(|slot| *slot == 3 || *slot == 4));
+    assert!(*first == *template());
+}
+
+/// Another editor can do the same and drop the template. The one rebuilt from
+/// the copy is the same on every run too.
+#[test]
+fn a_template_rebuilt_from_a_block_in_two_colours_is_the_same_on_every_run() {
+    let (mut doc, _) = doubled();
+    let id = doc.objects[0].link.as_ref().unwrap().template.id.clone();
+    apply(&mut doc, "object.remove", &json!({"index": 0})).unwrap();
+    let mut bytes = doc.vox_bytes().unwrap();
+    // The copy's link names a template that the file does not hold.
+    let find = |bytes: &[u8], from: usize, what: &[u8]| {
+        from + bytes[from..]
+            .windows(what.len())
+            .position(|w| w == what)
+            .unwrap()
+    };
+    let table = find(&bytes, 0, b"MVLK");
+    let named = find(&bytes, table, id.as_bytes());
+    bytes[named] = b'X';
+    let model = find(&bytes, 0, b"XYZI") + 12;
+    let count = u32::from_le_bytes(bytes[model..model + 4].try_into().unwrap()) as usize;
+    for voxel in bytes[model + 4..].chunks_exact_mut(4).take(count) {
+        voxel[3] = 3 + (voxel[0] ^ voxel[1] ^ voxel[2]) % 2;
+    }
+    let template = || {
+        let mut back = Session::new();
+        back.import_bytes(&bytes).unwrap();
+        let link = back.objects[0].link.as_ref().unwrap();
+        link.template.cells.clone()
+    };
+    let first = template();
+    assert_eq!(first.len(), tree().len());
+    assert!(first == template());
+}
+
 fn reopen(doc: &Session) -> Session {
     let bytes = doc.vox_bytes().unwrap();
     let mut back = Session::new();

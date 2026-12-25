@@ -102,7 +102,7 @@ pub(super) fn cell_faces(
         if !exported(object, index, only, export_hidden) {
             continue;
         }
-        let listed: Vec<(Cell, u8)> = object
+        let mut listed: Vec<(Cell, u8)> = object
             .cells
             .iter()
             .filter(|(_, slot)| **slot != 0)
@@ -111,6 +111,8 @@ pub(super) fn cell_faces(
         if listed.is_empty() {
             continue;
         }
+        // The map's own order differs from run to run; a file's bytes must not.
+        listed.sort_unstable();
         let bone = joint(session, object);
         let t = object.translation;
         let shift = glam::Vec3::new(t.0 as f32, t.1 as f32, t.2 as f32);

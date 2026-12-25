@@ -169,3 +169,36 @@ fn the_preview_draws_the_bevel_the_glb_holds() {
         assert!(drawn.preview_triangles > flat.preview_triangles);
     }
 }
+
+/// Two sessions list the same cells in two orders, as two runs of the program
+/// do. Neither the file nor the preview may show it.
+#[test]
+fn a_bevel_gives_the_same_bytes_whatever_order_the_cells_are_in() {
+    for mode in [BevelMode::Cubes, BevelMode::Edges] {
+        let export = options(Some(Bevel { size: 0.3, mode }));
+        let bytes = |name: &str| {
+            let (glb, _) = written(&scene(), &export, name);
+            let bytes = std::fs::read(&glb).unwrap();
+            let _ = std::fs::remove_file(&glb);
+            bytes
+        };
+        assert!(bytes("order-a") == bytes("order-b"), "{mode:?}");
+        // Cells 1.5 pixels wide, so that faces tie for a pixel.
+        let preview = crate::preview::Preview {
+            width: 9,
+            height: 9,
+            yaw: -90.0,
+            pitch: 0.0,
+            orthographic: true,
+            margin: 0.0,
+            antialias: false,
+            export: Some(export.clone()),
+            ..crate::preview::Preview::default()
+        };
+        let drawn = || crate::preview::render(&scene(), &preview).unwrap().rgba;
+        let first = drawn();
+        for _ in 0..8 {
+            assert!(drawn() == first, "{mode:?}");
+        }
+    }
+}

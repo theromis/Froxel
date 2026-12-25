@@ -378,6 +378,18 @@ fn usdz_is_an_aligned_stored_zip_of_one_mesh_per_slot_at_table_size() {
     );
 }
 
+/// Opening a model again lists its cells in another order. The file may not
+/// show it.
+#[test]
+fn a_model_exports_the_same_usdz_every_time() {
+    let zip = || {
+        let mut t = placed();
+        t.open_library(0, true).unwrap();
+        t.usdz_bytes().unwrap()
+    };
+    assert!(zip() == zip());
+}
+
 #[test]
 fn the_abi_opens_library_models_saves_aside_and_exports() {
     unsafe {

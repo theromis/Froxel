@@ -270,3 +270,32 @@ fn a_saved_skin_reopens_with_the_same_bricks() {
     };
     assert_eq!(centres(&session, 0), centres(&reopened, fish));
 }
+
+/// The automatic axis is worked out from sums over every cell, and a sum of
+/// floats depends on the order of its terms.
+#[test]
+fn the_automatic_axis_does_not_depend_on_the_order_of_the_cells() {
+    // A slanted body: its longest direction is no axis of the grid.
+    let body = || {
+        let mut cells = HashMap::new();
+        for x in 0..40 {
+            for y in -5..=5 {
+                for z in -5..=5 {
+                    if y * y + z * z <= 25 {
+                        cells.insert((x, y + x / 3, z + x / 5), 1u8);
+                    }
+                }
+            }
+        }
+        cells
+    };
+    let skin = Skin {
+        axis: SkinAxis::Auto,
+        ..Skin::default()
+    };
+    let first = skin_boxes(&body(), &skin, (0, 0, 0));
+    assert!(first.len() > 20, "{}", first.len());
+    for _ in 0..8 {
+        assert!(skin_boxes(&body(), &skin, (0, 0, 0)) == first);
+    }
+}

@@ -377,8 +377,13 @@ pub(super) fn install(objects: &mut [LoadedObject], stored: Stored, warnings: &m
 /// The template cells whose drawing in `link`'s pose (no recolor) is
 /// `cells`.
 fn rebuild_template(link: &Link, cells: &HashMap<Cell, u8>) -> HashMap<Cell, u8> {
-    cells
-        .iter()
-        .map(|(cell, slot)| (link.to_template(*cell), *slot))
+    // The cells of a scaled copy's block share one template cell. Where
+    // another editor painted them apart the last one stays, so they go in a
+    // fixed order.
+    let mut listed: Vec<(Cell, u8)> = cells.iter().map(|(cell, slot)| (*cell, *slot)).collect();
+    listed.sort_unstable();
+    listed
+        .into_iter()
+        .map(|(cell, slot)| (link.to_template(cell), slot))
         .collect()
 }

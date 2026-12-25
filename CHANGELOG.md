@@ -9,6 +9,21 @@
 - Froxel keeps running while its window cannot be drawn to, and tries again
   every second. It ended with "Invalid surface", on Windows for example when it
   was started without a desktop.
+- Render: a scene with emissive voxels gives the same picture for the same
+  seed every time the program runs, on the CPU and on the GPU. The lamps stood
+  in an order that changed with every start, and the noise changed with it.
+- Render mode and `render` with `gpu` use every lamp. Only 4,096 lit faces
+  counted, so a scene with more of them, such as a large lit ceiling, came out
+  darker than on the CPU.
+- The same model gives the same picture and the same file every time in these
+  places too, where the order of the voxels decided: a bevelled `.glb`,
+  tileset, or preview, a USDZ of Froxel Space, a skin whose axis is `auto`, a
+  part that a pose turns (`render` and `model_view`), `preview` and
+  `export_sprites` where two faces meet on a pixel, `place_joints` across a
+  gap, and an edit that paints one block of a scaled linked copy in several
+  colours.
+- `preview` in perspective from far away, as of a scene 400 cells wide: a face
+  no longer shows through a nearer one a few cells in front of it.
 
 ### Changed
 
