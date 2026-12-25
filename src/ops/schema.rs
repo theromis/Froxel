@@ -1471,7 +1471,7 @@ fn build() -> Vec<Value> {
             "frame": {"type": "boolean", "description": "Centre on every shown object at the framing distance first (hidden objects only when nothing is shown). Default true."},
             "frameSelection": {"type": "boolean", "description": "Centre on the selection instead, as View > Frame Selected (the . key) does: the picked voxels in Model mode, the chosen objects in Object mode, else the active object. Refused when that is empty. Default false."},
             "distance": num_prop("Multiple of the framing distance, greater than 0 and at most 100. Needs frame or frameSelection. Default 1."),
-            "orthographic": {"type": "boolean", "description": "Parallel projection in the edit viewport and the CPU trace."},
+            "orthographic": {"type": "boolean", "description": "Parallel projection in the edit viewport and Render mode."},
             "preset": str_prop("Named camera: game (orthographic, yaw -135, pitch 32: the built-in gameplay camera unless presets or the user's camera_presets.json redefine it), default, or one from presets; yaw, pitch, view, and orthographic here win over it."),
             "presets": camera_presets_prop(),
             "placementYaw": placement_yaw_prop(),

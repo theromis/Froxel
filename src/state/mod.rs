@@ -1323,7 +1323,7 @@ pub struct Session {
     /// Bone highlighted in the viewport. Not part of undo.
     pub selected_bone: Option<usize>,
     /// Parallel rays. A still sets it for one frame; MCP `set_view` sets it
-    /// for the edit viewport and the CPU trace.
+    /// for the edit viewport and Render mode.
     pub orthographic: bool,
     /// Draw joints on a still PNG and on Save render.
     pub show_bones: bool,

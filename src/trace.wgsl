@@ -706,6 +706,9 @@ fn camera_up(forward: vec3<f32>) -> vec3<f32> {
     return vec3<f32>(flat * lean, 1.0);
 }
 
+// From the eye through a random point of the pixel, not normalised: it goes
+// one unit forward, so times the target's distance it ends on the target's
+// plane.
 fn primary_dir(px: vec2<u32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let forward = safe_norm(u.aim.xyz - u.eye.xyz);
     let world_up = camera_up(forward);
@@ -718,13 +721,12 @@ fn primary_dir(px: vec2<u32>, rng: ptr<function, Rng>) -> vec3<f32> {
     let jy = jitter.y;
     let uu = ((f32(px.x) + 0.5 + jx) / f32(u.misc0.x)) * 2.0 - 1.0;
     let vv = 1.0 - ((f32(px.y) + 0.5 + jy) / f32(u.misc0.y)) * 2.0;
-    return safe_norm(forward + right * (uu * aspect * tan_y) + up * (vv * tan_y));
+    return forward + right * (uu * aspect * tan_y) + up * (vv * tan_y);
 }
 
-fn lens_origin(dir: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
-    let eye = u.eye.xyz;
+fn lens_origin(eye: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     if (u.cam.x <= 0.0) { return eye; }
-    let forward = safe_norm(u.aim.xyz - eye);
+    let forward = safe_norm(u.aim.xyz - u.eye.xyz);
     let world_up = camera_up(forward);
     let right = safe_norm(cross(forward, world_up));
     let up = safe_norm(cross(right, forward));
@@ -811,15 +813,29 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     return unshadowed * through * (total / (f32(candidates) * max(chosen_target, 1e-12)));
 }
 
+// trace::ORTHO_BACK.
+const ORTHO_BACK: f32 = 4096.0;
+
 fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
     var rng = sampler(px.x, px.y, sample_i);
-    var dir = primary_dir(px, &rng);
+    let toward = primary_dir(px, &rng);
+    var dir = safe_norm(toward);
     var origin = u.eye.xyz;
+    // Orthographic: along the view, through the point where the perspective
+    // ray meets the target's plane (shade.rs ortho_primary).
+    let parallel = (u.misc1.x & 256u) != 0u;
+    if (parallel) {
+        let view = u.aim.xyz - origin;
+        origin = origin + toward * length(view) - view;
+        dir = safe_norm(view);
+    }
     if (u.cam.x > 0.0) {
-        let lens = lens_origin(dir, &rng);
+        let lens = lens_origin(origin, &rng);
         let focus = origin + dir * max(u.cam.y, 0.05);
         origin = lens;
         dir = safe_norm(focus - lens);
+    } else if (parallel) {
+        origin = origin - dir * ORTHO_BACK;
     }
     var throughput = vec3<f32>(1.0);
     var color = vec3<f32>(0.0);

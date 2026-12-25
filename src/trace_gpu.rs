@@ -944,6 +944,9 @@ fn uniforms_for(session: &Session, tracer: &Tracer, batch: u32) -> Uniforms {
     if tracer.adaptive.is_some() {
         flags |= 128;
     }
+    if session.orthographic {
+        flags |= 256;
+    }
     let [back_top, back_bottom] = session
         .render_background
         .map_or([[0.0; 4]; 2], |background| background.uniforms());

@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Render mode and `render` with `gpu` draw with parallel rays when
+  Orthographic is on, the same picture as on the CPU. They drew it in
+  perspective without saying so.
 - Windows, 32-bit: Froxel starts where it draws with Direct3D 12. It ended
   right after the start with "The parameter is incorrect".
 - Froxel keeps running while its window cannot be drawn to, and tries again

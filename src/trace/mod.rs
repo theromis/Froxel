@@ -14,6 +14,7 @@ use crate::state::{GlassMode, Material, MaterialType, Session};
 const FOV_Y: f32 = 50.0_f32.to_radians();
 /// Orthographic rays start this far behind the eye plane, so a close frame of
 /// a long model still sees the cells between the plane and the camera.
+/// `trace.wgsl` has the same number.
 const ORTHO_BACK: f32 = 4096.0;
 const MAX_STEPS: i32 = 384;
 

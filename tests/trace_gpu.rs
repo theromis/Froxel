@@ -296,3 +296,47 @@ fn save_render_writes_the_frame_on_screen_with_its_bones() {
     assert!(expected != frame, "the joint is in the picture");
     assert!(save(&session, "bones.png") == expected);
 }
+
+/// Orthographic starts the frame over. Nothing of the last one stays, not the
+/// pixels that adaptive sampling stopped either.
+#[test]
+fn switching_the_projection_starts_the_frame_over() {
+    let size = [48, 64];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let mut session = adaptive_session(true, 8);
+    let mut frame = |gpu: &mut Headless, orthographic: bool| {
+        session.orthographic = orthographic;
+        gpu.render(&session, size, 1, false).expect("frame").rgba
+    };
+    let perspective = frame(&mut gpu, false);
+    let parallel = frame(&mut gpu, true);
+    assert!(parallel != perspective, "the frame did not start over");
+    let mut fresh = Headless::new(size).expect("another device");
+    assert!(parallel == frame(&mut fresh, true));
+    assert!(perspective == frame(&mut gpu, false));
+}
+
+/// The window traces in bands of rows, so there the switch can fall between
+/// two of them: the frame has no rows of both projections.
+#[test]
+fn switching_the_projection_between_two_bands_starts_the_frame_over() {
+    let size = [48, 64];
+    let Ok(mut gpu) = Headless::new(size) else {
+        return;
+    };
+    let mut session = adaptive_session(false, 8);
+    session.orthographic = true;
+    let parallel = gpu.render(&session, size, 1, false).expect("frame").rgba;
+    gpu.tracer.final_only = false;
+    gpu.tracer.bands = Some(Bands::new());
+    session.orthographic = false;
+    let (tracer, device, queue) = (&mut gpu.tracer, &gpu.device, &gpu.queue);
+    let begun = tracer.advance(device, queue, &session, size);
+    assert_eq!(begun.samples, 0);
+    assert_eq!(tracer.bands.as_ref().unwrap().next_row, BAND_FIRST_ROWS);
+    session.orthographic = true;
+    let switched = gpu.render(&session, size, 1, false).expect("frame").rgba;
+    assert!(switched == parallel);
+}

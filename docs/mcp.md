@@ -2058,15 +2058,14 @@ with `frame: false`. `distance`
 multiplies that distance (greater than 0, at most 100; an error without
 `frame`). `view`, or `yaw` and `pitch` in degrees, sets the angle; an
 omitted angle keeps the current one. Pitch may reach ±90 here, past the
-mouse orbit limit. `orthographic` switches the edit viewport (and the CPU
-Render trace) to a parallel projection whose frame matches the perspective
-view at the target; the GPU Render trace stays perspective. `bones: false`
-hides the skeleton overlay in the viewport until `bones: true`. The edit
-viewport still shades faces by their normal and draws its overlays, so its
-colours are not palette entries; use `model_view` for that. `set_view` is
-not an undo step. The reply is `yaw`, `pitch`, `distance`, `target`,
-`orthographic`, and `bones`. Headless it only changes the session camera,
-which `render` and `model_view` reframe anyway.
+mouse orbit limit. `orthographic` switches the edit viewport and Render mode
+to a parallel projection whose frame matches the perspective view at the
+target. `bones: false` hides the skeleton overlay in the viewport until
+`bones: true`. The edit viewport still shades faces by their normal and draws
+its overlays, so its colours are not palette entries; use `model_view` for
+that. `set_view` is not an undo step. The reply is `yaw`, `pitch`,
+`distance`, `target`, `orthographic`, and `bones`. Headless it only changes
+the session camera, which `render` and `model_view` reframe anyway.
 
 `export_mesh` writes every solid voxel of every visible object, exposed faces
 only. Hidden objects are left out. `merge` defaults to false, one quad per

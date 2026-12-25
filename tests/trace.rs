@@ -1591,6 +1591,101 @@ fn gpu_glass_shows_the_wall_behind_it_as_the_cpu_does() {
     }
 }
 
+/// A long stair in three colours, lit by the sun and the sky, for frames of
+/// both tracers.
+fn stair_scene() -> Session {
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    for x in 0..18 {
+        for y in 0..6 {
+            for z in 0..=(17 - x) / 3 {
+                voxel(&mut session, (x, y, z), 1 + ((x / 3 + y / 2) % 3) as u8);
+            }
+        }
+    }
+    session.palette[1] = [220, 60, 50, 255];
+    session.palette[2] = [60, 170, 90, 255];
+    session.palette[3] = [70, 90, 220, 255];
+    session.denoise = false;
+    session.ema_floor = 0.0;
+    session.max_bounces = 3;
+    session.max_samples = 16;
+    session.target = Vec3::new(9.0, 3.0, 2.0);
+    session.yaw = -0.7;
+    session.pitch = 0.5;
+    session.distance = 24.0;
+    session
+}
+
+/// The first rays of both tracers are the same, parallel or not, and so are
+/// their frames but for rounding: with the aperture open (other random
+/// numbers would show in the blur), with the eye plane inside the model, and
+/// on a background sampled adaptively. The denoiser's guides come from the
+/// same rays.
+#[test]
+fn gpu_orthographic_frames_are_the_cpu_ones() {
+    let size = [64, 40];
+    let Ok(mut gpu) = crate::trace_gpu::Headless::new(size) else {
+        return;
+    };
+    type Change = fn(&mut Session);
+    let cases: [(&str, Change); 5] = [
+        ("closed aperture", |_| {}),
+        ("open aperture", |session| {
+            session.aperture = 60.0;
+            session.focus_distance = 8.0;
+        }),
+        ("eye plane inside the model", |session| {
+            session.distance = 3.0;
+        }),
+        ("eye plane inside the model, open aperture", |session| {
+            session.distance = 3.0;
+            session.aperture = 60.0;
+            session.focus_distance = 8.0;
+        }),
+        ("adaptive on a background", |session| {
+            session.render_background = Some(Background::flat([40, 60, 90]));
+            session.adaptive_sampling = true;
+            session.adaptive_min_samples = 8;
+        }),
+    ];
+    let count = (size[0] * size[1]) as usize;
+    for (name, set) in cases {
+        for orthographic in [false, true] {
+            let mut session = stair_scene();
+            session.orthographic = orthographic;
+            set(&mut session);
+            let image = render_still(&session, size[0], size[1], 16, 1);
+            let cpu = display_rgba(&image, &session).expect("rgba");
+            let frame = gpu.render(&session, size, 1, true).expect("gpu frame");
+            let squares: f64 = cpu
+                .iter()
+                .zip(&frame.rgba)
+                .map(|(a, b)| f64::from(a.abs_diff(*b)).powi(2))
+                .sum();
+            let rms = (squares / (count * 3) as f64).sqrt();
+            assert!(
+                rms < 1.0,
+                "{name}, orthographic {orthographic}: rms {rms:.2} of 255"
+            );
+            for (guide, cpu, gpu) in [
+                ("albedo", image.albedo(), &frame.albedo),
+                ("normal", image.normal(), &frame.normal),
+            ] {
+                let off = cpu
+                    .iter()
+                    .zip(gpu)
+                    .filter(|(a, b)| (0..3).any(|i| (a[i] - b[i]).abs() > 0.01))
+                    .count();
+                assert!(
+                    off * 100 <= count,
+                    "{name}, orthographic {orthographic}: {guide} differs in {off} of {count}"
+                );
+            }
+        }
+    }
+}
+
 /// Next-event estimation from a diffuse face converges to the light the
 /// emissive faces send it, `albedo / π ∫ L cos cos / d² dA`, integrated
 /// here on a fine grid over every lit face: uniform picks, power-weighted
