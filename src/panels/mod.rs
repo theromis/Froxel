@@ -71,6 +71,8 @@ pub fn desktop(
     central: impl FnOnce(&mut Ui, &mut Session),
 ) -> Docks {
     let style = ui.style().clone();
+    let mut layout = workspace::Layout::load(ui.ctx());
+    layout.top(ui, session);
     let strip = egui::Panel::left("tools")
         .resizable(false)
         .exact_size(STRIP_WIDTH)
@@ -78,8 +80,10 @@ pub fn desktop(
         .show(ui, |ui| self::strip(ui, session))
         .response
         .rect;
-    let inspector = inspector_panel(&style).show(ui, |ui| right(ui, session));
+    let inspector = inspector_panel(&style).show(ui, |ui| layout.right(ui, session));
     let (tool_options, palette) = around_viewport(ui, session);
+    layout.auxiliary(ui, session);
+    layout.store(ui.ctx());
     let viewport = egui::CentralPanel::default()
         .show(ui, |ui| central(ui, session))
         .response
@@ -149,62 +153,11 @@ pub fn around_viewport(ui: &mut Ui, session: &mut Session) -> (egui::Rect, egui:
     (tool_options, palette)
 }
 
-/// Inspector dock on top, scene tree dock at the bottom, on the dark window
-/// background like Godot's docks. Returns how far the widest section
-/// reaches past the panel.
-pub fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
-    let mut fit = InspectorFit::default();
-    outliner::tree_panel(ui, session);
-    dock(
-        ui,
-        &[tr!("Inspector")],
-        0,
-        true,
-        |_| {},
-        |ui| {
-            // Both axes: a vertical-only scroll area grows to its widest row,
-            // which pushes the panel's edge under the viewport. A row too wide
-            // for the panel scrolls sideways instead.
-            let scroll = egui::ScrollArea::both()
-                .id_salt("inspector")
-                .auto_shrink([false, false])
-                .show(ui, |ui| {
-                    let width = ui.max_rect().width();
-                    for (index, (name, show)) in INSPECTOR_SECTIONS.iter().enumerate() {
-                        let drawn = ui
-                            .scope(|ui| {
-                                ui.set_max_width(width);
-                                show(ui, session);
-                            })
-                            .response
-                            .rect;
-                        // A section with nothing to show (Bone in a model
-                        // without bones) leaves no line of its own.
-                        if drawn.height() > 0.0 && index + 1 < INSPECTOR_SECTIONS.len() {
-                            ui.separator();
-                        }
-                        let past = drawn.width() - width;
-                        if past > fit.overflow {
-                            fit.overflow = past;
-                            fit.section = name;
-                        }
-                        #[cfg(test)]
-                        if past >= 0.5 {
-                            fit.wide.push((name, past));
-                        }
-                    }
-                });
-            fit.overflow = fit
-                .overflow
-                .max(scroll.content_size.x - scroll.inner_rect.width());
-        },
-    );
-    // A drag on a panel field ends with the button; its edits are one undo
-    // step. A stack change still running belongs to the drag that made it,
-    // so the step waits for it.
-    if !ui.input(|input| input.pointer.any_down()) && session.modifier_job().is_none() {
-        session.end_gesture();
-    }
+#[cfg(test)]
+fn right(ui: &mut Ui, session: &mut Session) -> InspectorFit {
+    let mut layout = workspace::Layout::load(ui.ctx());
+    let fit = layout.right(ui, session);
+    layout.store(ui.ctx());
     fit
 }
 
@@ -221,72 +174,17 @@ pub struct InspectorFit {
 }
 
 /// The Inspector's sections, top to bottom, with separators between them.
-type Section = fn(&mut Ui, &mut Session);
-const INSPECTOR_SECTIONS: &[(&str, Section)] = &[
-    ("outliner::object", outliner::object),
-    ("outliner::bone", outliner::bone),
-    ("outliner::pose", outliner::pose),
-    ("outliner::clips", outliner::clips),
-    ("script::script", script::script),
-    ("modifier_stack::modifiers", modifier_stack::modifiers),
-    ("instances::instances", instances::instances),
-    ("instances::scatter", instances::scatter),
-    ("hierarchy::hierarchy", hierarchy::hierarchy),
-    ("terrain::terrain", terrain::terrain),
-    ("render::document", |ui, session| {
-        render::document(ui, session)
-    }),
-    ("render::export", render::export),
-    ("project::project", project::project),
-    ("render::face_uv", render::face_uv),
-    ("render::render", render::render),
-    ("render::light", render::light),
-    ("render::selection", render::selection),
-    ("render::smooth", render::smooth),
-    ("render::break_end", render::break_end),
-    ("stone::protect", stone::protect),
-    ("render::scatter", render::scatter),
-    ("stone::relief", stone::relief),
-    ("stone::joints", stone::joints),
-    ("stone::weather", stone::weather),
-    ("stone::bark", stone::bark),
-    ("stone::planks", stone::planks),
-    ("stone::cavity", stone::cavity),
-    ("stone::radial", stone::radial),
-    ("foliage::foliage", foliage::foliage),
-    ("stone::growth", stone::growth),
-    ("stone::sweep", stone::sweep),
-    ("stone::trim", stone::trim),
-    ("organic::loft", organic::loft),
-    ("organic::blend", organic::blend),
-    ("organic::polygon", organic::polygon),
-    ("organic::deform", organic::deform),
-    ("silhouette::measure", silhouette::measure),
-    ("silhouette::pixelate", silhouette::pixelate),
-    ("silhouette::carve", silhouette::carve),
-    ("silhouette::paint", silhouette::paint),
-    ("silhouette::paint_views", silhouette::paint_views),
-    ("silhouette::decal", silhouette::decal),
-    ("silhouette::fit", silhouette::fit),
-    ("silhouette::optimize", silhouette::optimize),
-    ("silhouette::orient", silhouette::orient),
-    ("silhouette::compare", silhouette::compare),
-    ("edit::split", edit::split),
-    ("edit::recolor", edit::recolor),
-    ("edit::clear", edit::clear),
-    ("edit::strands", edit::strands),
-    ("edit::skin", edit::skin),
-    ("edit::intersect", edit::intersect),
-    ("edit::stroke", edit::stroke),
-    ("edit::plates", edit::plates),
-    ("edit::components", edit::components),
-    ("model_check::check", model_check::check),
-    ("edit::deterrace", edit::deterrace),
-    ("edit::reduce", edit::reduce),
-    ("edit::parts", edit::parts),
-    ("import::import", import::import),
-    ("stone::markers", stone::markers),
-];
+pub(crate) fn tick(ui: &Ui, s: &mut Session) {
+    script::tick(ui, s);
+    if s.model_check.running() {
+        s.poll_model_check();
+        ui.ctx()
+            .request_repaint_after(std::time::Duration::from_millis(50));
+    }
+}
+
+mod registry;
+pub(crate) mod workspace;
 
 #[cfg(test)]
 #[path = "../../tests/panels.rs"]
@@ -342,7 +240,15 @@ fn dock_impl(
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 0.0;
                 for (index, name) in tabs.iter().enumerate() {
-                    if dock_tab(ui, name, index == selected).clicked() {
+                    let response = dock_tab(ui, name, index == selected);
+                    if response.double_clicked()
+                        && (name == &tr!("Inspector")
+                            || name == &tr!("Objects")
+                            || name == &tr!("Bones"))
+                    {
+                        workspace::expand(ui.ctx(), name == &tr!("Inspector"));
+                    }
+                    if response.clicked() {
                         picked = Some(index);
                     }
                 }
@@ -408,6 +314,16 @@ fn dock_tab(ui: &mut Ui, name: &str, selected: bool) -> egui::Response {
 }
 
 pub(super) fn section(ui: &mut Ui, title: &str) {
+    // A collapsible row already names its body. Keep other headings in
+    // that body, as well as all headings in the phone and All views.
+    if ui.stack().iter().any(|stack| {
+        stack
+            .tags()
+            .get_downcast::<&str>("inspector-title")
+            .is_some_and(|shown| *shown == title)
+    }) {
+        return;
+    }
     ui.add_space(4.0);
     ui.label(RichText::new(crate::i18n::upper(title)).small().strong());
 }

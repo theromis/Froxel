@@ -14,7 +14,7 @@ use crate::script::{ParamValue, ScriptParam};
 
 const DEBOUNCE: f64 = 0.35;
 
-pub(super) fn script(ui: &mut Ui, session: &mut Session) {
+pub(super) fn tick(ui: &Ui, session: &mut Session) {
     if let Some((index, due)) = session.script_due {
         let now = ui.input(|input| input.time);
         if now >= due {
@@ -32,7 +32,9 @@ pub(super) fn script(ui: &mut Ui, session: &mut Session) {
             ui.ctx().request_repaint_after(Duration::from_millis(50));
         }
     }
+}
 
+pub(super) fn script(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Script"));
     let index = session.selected;
     let carries = session

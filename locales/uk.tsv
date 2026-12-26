@@ -113,6 +113,7 @@
 	Add, remove, or paint	Додати, видалити або пофарбувати
 	Added a modifier stack. Its source is a copy of the cells now.	Додано стек модифікаторів. Його джерело тепер копія комірок.
 	Added {0} to My models.	{0} додано до Моїх моделей.
+	Advanced	Додатково
 	After	Після
 	Algae	Водорості
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слоти водоростей від низу смуги до верху. Порожньо — активний слот.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Індекс або ім'я об'єкта, наприклад меша, імпортованого через import_mesh у новий об'єкт, передню поверхню якого мають зустріти промені кожного виду: ціль глибини. Порожньо — немає.
 	Anchor	Якір
 	Angle	Кут
+	Animate	Анімація
 	Another seed flips other teeth.	Інший сід перевертає інші зубці.
 	Another seed gives every face another step	Інший сід дає кожній грані інший крок
 	Another seed gives other hills	Інший сід дає інші пагорби
@@ -373,6 +375,7 @@
 	Columns	Стовпці
 	Columns along x and y	Стовпці по x і y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Стовпці: вертикальні стовпці випадкової ширини з горизонтальними швами. Ряди: блоки в перев'язку. Тріщини: нерівна сітка тріщин.
+	Commands	Команди
 	Compare	Порівняти
 	Compare silhouette	Порівняти силует
 	Compare: choose a concept image.	Порівняти: виберіть зображення концепту.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Глибина зазору під поверхнею, у комірках.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Діапазон зазорів між дошками, у комірках: порожньо крізь дошки до бруду.
 	Gap width in cells.	Ширина зазору в комірках.
+	Generate	Генерація
 	Generate a looping walk for a two-legged rig	Зробити зациклену ходу для двоногого скелета
 	Generate walk	Зробити ходу
 	Generator	Генератор
@@ -1040,6 +1044,7 @@
 	Model library	Бібліотека моделей
 	Model name	Ім'я моделі
 	Modifiers	Модифікатори
+	Modify	Зміни
 	Moss	Мох
 	Moss slots, picked in patches. Empty is the active slot.	Слоти моху, вибираються плямами. Порожньо — активний слот.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Мох: шапки згори й завіси по гранях або окремі подушки. Водорості: смуга по ватерлінії, густа внизу й рідшає вгору. Ліани: пасма, що звисають з верхніх країв.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Яруси хвої
 	Tilt	Нахил
 	Time	Час
+	Timeline	Шкала часу
 	Tip slot	Слот кінчика
 	To	До
 	To bones	До кісток

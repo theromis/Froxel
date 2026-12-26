@@ -113,6 +113,7 @@
 	Add, remove, or paint	Tambah, hapus, atau warnai
 	Added a modifier stack. Its source is a copy of the cells now.	Tumpukan modifier ditambahkan. Sumbernya kini salinan sel.
 	Added {0} to My models.	{0} ditambahkan ke Model saya.
+	Advanced	Lanjutan
 	After	Sesudah
 	Algae	Alga
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Slot alga dari dasar pita ke puncaknya. Kosong berarti slot aktif.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Indeks atau nama objek, seperti mesh yang diimpor dengan import_mesh ke objek baru, yang permukaan depannya harus dicapai sinar tiap tampilan: target kedalaman. Kosong berarti tidak ada.
 	Anchor	Jangkar
 	Angle	Sudut
+	Animate	Animasi
 	Another seed flips other teeth.	Seed lain membalik gigi lain.
 	Another seed gives every face another step	Seed lain memberi setiap sisi langkah lain
 	Another seed gives other hills	Seed lain memberi bukit lain
@@ -373,6 +375,7 @@
 	Columns	Kolom
 	Columns along x and y	Kolom sepanjang x dan y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolom: kolom vertikal dengan lebar acak dan siar datar. Lapisan: blok ikatan selang-seling. Retakan: jaringan retakan tak beraturan.
+	Commands	Perintah
 	Compare	Bandingkan
 	Compare silhouette	Bandingkan siluet
 	Compare: choose a concept image.	Bandingkan: pilih gambar konsep.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Kedalaman celah di bawah permukaan, dalam sel.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rentang celah antar papan, dalam sel: kosong menembus papan sampai ke tanah.
 	Gap width in cells.	Lebar celah dalam sel.
+	Generate	Buat
 	Generate a looping walk for a two-legged rig	Buat siklus berjalan berulang untuk rig berkaki dua
 	Generate walk	Buat jalan
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Pustaka model
 	Model name	Nama model
 	Modifiers	Modifier
+	Modify	Ubah
 	Moss	Lumut
 	Moss slots, picked in patches. Empty is the active slot.	Slot lumut, dipilih dalam petak. Kosong berarti slot aktif.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Lumut: tudung di puncak dan tirai menuruni sisi, atau bantalan terpisah. Alga: pita garis air, padat di bawah dan menipis ke atas. Sulur: untai yang menggantung dari tepi atas.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Tingkatan jarum
 	Tilt	Miring
 	Time	Waktu
+	Timeline	Linimasa
 	Tip slot	Slot ujung
 	To	Ke
 	To bones	Ke tulang

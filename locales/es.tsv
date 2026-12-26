@@ -113,6 +113,7 @@
 	Add, remove, or paint	Añadir, quitar o pintar
 	Added a modifier stack. Its source is a copy of the cells now.	Pila de modificadores añadida. Su origen es ahora una copia de las celdas.
 	Added {0} to My models.	{0} añadido a Mis modelos.
+	Advanced	Avanzado
 	After	Después
 	Algae	Algas
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Ranuras de algas desde la base de la banda hasta su parte superior. Vacío es la ranura activa.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Índice o nombre de objeto, como una malla importada con import_mesh en un objeto nuevo, cuya superficie frontal deben alcanzar los rayos de cada vista: el objetivo de profundidad. Vacío es ninguno.
 	Anchor	Ancla
 	Angle	Ángulo
+	Animate	Animar
 	Another seed flips other teeth.	Otra semilla voltea otros dientes.
 	Another seed gives every face another step	Otra semilla da a cada cara otro paso
 	Another seed gives other hills	Otra semilla da otras colinas
@@ -373,6 +375,7 @@
 	Columns	Columnas
 	Columns along x and y	Columnas en x e y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Columnas: columnas verticales de anchuras aleatorias con juntas de lecho. Hiladas: bloques en aparejo corrido. Grietas: una red irregular de grietas.
+	Commands	Comandos
 	Compare	Comparar
 	Compare silhouette	Comparar silueta
 	Compare: choose a concept image.	Comparar: elige una imagen de concepto.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Profundidad de la separación bajo la superficie, en celdas.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rango de separación entre tablas, en celdas: vacío a través de las tablas hasta la tierra.
 	Gap width in cells.	Ancho de la separación en celdas.
+	Generate	Generar
 	Generate a looping walk for a two-legged rig	Generar un ciclo de caminar para un esqueleto bípedo
 	Generate walk	Generar caminata
 	Generator	Generador
@@ -1040,6 +1044,7 @@
 	Model library	Biblioteca de modelos
 	Model name	Nombre del modelo
 	Modifiers	Modificadores
+	Modify	Modificar
 	Moss	Musgo
 	Moss slots, picked in patches. Empty is the active slot.	Ranuras de musgo, elegidas por manchas. Vacío es la ranura activa.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Musgo: capas en las partes superiores y cortinas por las caras, o cojines separados. Algas: una banda en la línea de flotación, densa abajo y menos densa arriba. Enredaderas: hebras colgando de los bordes superiores.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Niveles de agujas
 	Tilt	Inclinación
 	Time	Tiempo
+	Timeline	Línea de tiempo
 	Tip slot	Ranura de la punta
 	To	Hasta
 	To bones	A huesos

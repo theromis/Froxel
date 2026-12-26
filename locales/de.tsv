@@ -113,6 +113,7 @@
 	Add, remove, or paint	Hinzufügen, entfernen oder malen
 	Added a modifier stack. Its source is a copy of the cells now.	Modifikatorstapel hinzugefügt. Seine Quelle ist jetzt eine Kopie der Zellen.
 	Added {0} to My models.	{0} zu Meine Modelle hinzugefügt.
+	Advanced	Erweitert
 	After	Nach
 	Algae	Algen
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algen-Slots von unten nach oben im Band. Leer ist der aktive Slot.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Ein Objektindex oder -name, etwa ein mit import_mesh in ein neues Objekt importiertes Mesh, dessen Vorderfläche die Strahlen jeder Ansicht treffen sollen: das Tiefenziel. Leer ist keins.
 	Anchor	Anker
 	Angle	Winkel
+	Animate	Animieren
 	Another seed flips other teeth.	Ein anderer Seed kippt andere Zähne.
 	Another seed gives every face another step	Ein anderer Seed gibt jeder Fläche einen anderen Schritt
 	Another seed gives other hills	Ein anderer Seed gibt andere Hügel
@@ -373,6 +375,7 @@
 	Columns	Säulen
 	Columns along x and y	Spalten entlang x und y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Säulen: senkrechte Säulen zufälliger Breite mit Lagerfugen. Lagen: Läuferverband. Risse: ein unregelmäßiges Rissnetz.
+	Commands	Befehle
 	Compare	Vergleichen
 	Compare silhouette	Silhouette vergleichen
 	Compare: choose a concept image.	Vergleichen: Wähle ein Konzeptbild.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Fugentiefe unter der Oberfläche, in Zellen.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Lückenbereich zwischen Brettern, in Zellen: leer durch die Bretter bis zum Schmutz.
 	Gap width in cells.	Fugenbreite in Zellen.
+	Generate	Erzeugen
 	Generate a looping walk for a two-legged rig	Einen Lauf in Schleife für ein zweibeiniges Rig erzeugen
 	Generate walk	Gang erzeugen
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Modellbibliothek
 	Model name	Modellname
 	Modifiers	Modifikatoren
+	Modify	Ändern
 	Moss	Moos
 	Moss slots, picked in patches. Empty is the active slot.	Moos-Slots, fleckenweise gewählt. Leer ist der aktive Slot.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Moos: Kappen auf Oberseiten und Vorhänge an Flächen hinab oder getrennte Kissen. Algen: ein Wasserlinienband, unten dicht und nach oben dünner. Ranken: Stränge, die von Oberkanten hängen.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Nadelstufen
 	Tilt	Neigung
 	Time	Zeit
+	Timeline	Zeitleiste
 	Tip slot	Spitzen-Slot
 	To	Zu
 	To bones	Zu Knochen

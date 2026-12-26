@@ -113,6 +113,7 @@
 	Add, remove, or paint	Thêm, xóa hoặc tô
 	Added a modifier stack. Its source is a copy of the cells now.	Đã thêm chồng bộ điều chỉnh. Nguồn của nó giờ là bản sao của các ô.
 	Added {0} to My models.	Đã thêm {0} vào Mô hình của tôi.
+	Advanced	Nâng cao
 	After	Sau
 	Algae	Tảo
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Ô màu tảo từ đáy dải lên đỉnh. Để trống là ô màu đang dùng.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Chỉ số hoặc tên đối tượng, như lưới nhập bằng import_mesh vào đối tượng mới, có bề mặt trước mà tia của mỗi góc nhìn cần chạm tới: đích độ sâu. Để trống là không có.
 	Anchor	Neo
 	Angle	Góc
+	Animate	Hoạt ảnh
 	Another seed flips other teeth.	Seed khác lật các răng khác.
 	Another seed gives every face another step	Seed khác cho mỗi mặt một bước khác
 	Another seed gives other hills	Seed khác cho đồi khác
@@ -373,6 +375,7 @@
 	Columns	Cột
 	Columns along x and y	Số cột theo x và y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Cột: các cột đứng rộng ngẫu nhiên với mạch ngang. Lớp: khối xây kiểu so le. Nứt: mạng vết nứt không đều.
+	Commands	Lệnh
 	Compare	So sánh
 	Compare silhouette	So sánh hình bóng
 	Compare: choose a concept image.	So sánh: chọn một ảnh ý tưởng.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Độ sâu khe dưới bề mặt, tính bằng ô.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Khoảng khe giữa các ván, tính bằng ô: rỗng xuyên qua ván xuống đất.
 	Gap width in cells.	Độ rộng khe tính bằng ô.
+	Generate	Tạo
 	Generate a looping walk for a two-legged rig	Tạo vòng đi bộ lặp cho bộ xương hai chân
 	Generate walk	Tạo dáng đi
 	Generator	Trình tạo
@@ -1040,6 +1044,7 @@
 	Model library	Thư viện mô hình
 	Model name	Tên mô hình
 	Modifiers	Bộ điều chỉnh
+	Modify	Chỉnh sửa
 	Moss	Rêu
 	Moss slots, picked in patches. Empty is the active slot.	Ô màu rêu, chọn theo mảng. Để trống là ô màu đang dùng.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Rêu: chỏm trên đỉnh và rèm rủ xuống các mặt, hoặc các tấm đệm riêng. Tảo: dải mực nước, dày ở dưới và thưa dần lên. Dây leo: sợi treo từ mép trên.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Số tầng lá kim
 	Tilt	Nghiêng
 	Time	Thời gian
+	Timeline	Dòng thời gian
 	Tip slot	Ô màu ngọn
 	To	Đến
 	To bones	Vào xương

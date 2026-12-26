@@ -113,6 +113,7 @@
 	Add, remove, or paint	Добавяне, премахване или боядисване
 	Added a modifier stack. Its source is a copy of the cells now.	Добавен е стек модификатори. Източникът му сега е копие на клетките.
 	Added {0} to My models.	{0} е добавен в Моите модели.
+	Advanced	Разширени
 	After	След
 	Algae	Водорасли
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Слотове за водорасли от дъното на ивицата до върха ѝ. Празно е активният слот.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Индекс или име на обект, например мрежа, внесена с import_mesh в нов обект, чиято предна повърхност лъчите на всеки изглед трябва да срещнат: целта на дълбочината. Празно е никакъв.
 	Anchor	Котва
 	Angle	Ъгъл
+	Animate	Анимация
 	Another seed flips other teeth.	Друго семе обръща други зъбци.
 	Another seed gives every face another step	Друго семе дава на всяка стена друга стъпка
 	Another seed gives other hills	Друго семе дава други хълмове
@@ -373,6 +375,7 @@
 	Columns	Колони
 	Columns along x and y	Колони по x и y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Колони: вертикални колони със случайна ширина и хоризонтални фуги. Редове: блокове в превръзка. Пукнатини: неправилна мрежа от пукнатини.
+	Commands	Команди
 	Compare	Сравняване
 	Compare silhouette	Сравняване на силует
 	Compare: choose a concept image.	Сравняване: изберете концептуално изображение.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Дълбочина на пролуката под повърхността, в клетки.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Диапазон на пролуките между дъските, в клетки: празно надолу през дъските до пръстта.
 	Gap width in cells.	Ширина на пролуката в клетки.
+	Generate	Генериране
 	Generate a looping walk for a two-legged rig	Създай цикъл на ходене за двукрак скелет
 	Generate walk	Създай ходене
 	Generator	Генератор
@@ -1040,6 +1044,7 @@
 	Model library	Библиотека с модели
 	Model name	Име на модела
 	Modifiers	Модификатори
+	Modify	Промяна
 	Moss	Мъх
 	Moss slots, picked in patches. Empty is the active slot.	Слотове за мъх, избирани на петна. Празно е активният слот.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Мъх: шапки отгоре и завеси надолу по стените или отделни възглавници. Водорасли: ивица по водната линия, гъста отдолу и изтъняваща нагоре. Лиани: нишки, висящи от горните ръбове.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Етажи от игли
 	Tilt	Наклон
 	Time	Време
+	Timeline	Времева линия
 	Tip slot	Слот на върха
 	To	До
 	To bones	Към кости

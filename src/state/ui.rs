@@ -99,7 +99,7 @@ impl Session {
 
     pub fn activate_ui(&mut self, region: &UiRegion, at: Option<(f32, f32)>) -> Result<(), String> {
         match region.action {
-            UiAction::None | UiAction::Viewport => {}
+            UiAction::None | UiAction::Navigation | UiAction::Viewport => {}
             UiAction::Tool(tool) => self.tool = tool,
             UiAction::Mode(mode) => self.tool_mode = mode,
             UiAction::Editor(mode) => self.editor_mode = mode,

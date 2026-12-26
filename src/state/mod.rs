@@ -851,6 +851,8 @@ struct Stroke {
 #[derive(Clone, Copy, PartialEq)]
 pub enum UiAction {
     None,
+    /// Activate a desktop navigation widget.
+    Navigation,
     Tool(Tool),
     Mode(ToolMode),
     Editor(EditorMode),

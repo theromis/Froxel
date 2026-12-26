@@ -112,7 +112,6 @@ fn accept_loop(listener: TcpListener, token: String, tx: Sender<Job>, window: Ar
         let Ok(conn) = conn else { continue };
         if open.fetch_add(1, Ordering::SeqCst) >= MAX_CONNECTIONS {
             open.fetch_sub(1, Ordering::SeqCst);
-            drop(conn);
             continue;
         }
         let token = token.clone();

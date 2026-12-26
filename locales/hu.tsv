@@ -113,6 +113,7 @@
 	Add, remove, or paint	Hozzáadás, eltávolítás vagy festés
 	Added a modifier stack. Its source is a copy of the cells now.	Módosítóverem hozzáadva. A forrása most a cellák másolata.
 	Added {0} to My models.	{0} hozzáadva a Saját modellekhez.
+	Advanced	Haladó
 	After	Után
 	Algae	Alga
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algahelyek a sáv aljától a tetejéig. Üresen az aktív hely.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Egy objektum indexe vagy neve, például egy import_mesh-sel új objektumba importált háló, amelynek elülső felületével minden nézet sugarainak találkozniuk kell: a mélységcél. Üresen nincs.
 	Anchor	Horgony
 	Angle	Szög
+	Animate	Animáció
 	Another seed flips other teeth.	Másik mag más fogakat fordít meg.
 	Another seed gives every face another step	Másik mag minden lapnak más lépcsőt ad
 	Another seed gives other hills	Másik mag más dombokat ad
@@ -373,6 +375,7 @@
 	Columns	Oszlopok
 	Columns along x and y	Oszlopok x és y mentén
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Oszlopok: véletlen szélességű függőleges oszlopok fekvőhézagokkal. Kötéssorok: futókötéses blokkok. Repedések: szabálytalan repedéshálózat.
+	Commands	Parancsok
 	Compare	Összevetés
 	Compare silhouette	Sziluett összevetése
 	Compare: choose a concept image.	Összevetés: válasszon koncepcióképet.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Résmélység a felület alatt, cellákban.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Réstartomány a deszkák között, cellákban: üres a deszkákon át a földig.
 	Gap width in cells.	Résszélesség cellákban.
+	Generate	Generálás
 	Generate a looping walk for a two-legged rig	Ismétlődő járás létrehozása kétlábú csontvázhoz
 	Generate walk	Járás létrehozása
 	Generator	Generátor
@@ -1040,6 +1044,7 @@
 	Model library	Modellkönyvtár
 	Model name	Modellnév
 	Modifiers	Módosítók
+	Modify	Módosítás
 	Moss	Moha
 	Moss slots, picked in patches. Empty is the active slot.	Mohahelyek, foltokban választva. Üresen az aktív hely.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Moha: sapkák a tetőkön és függönyök a lapokon lefelé, vagy különálló párnák. Alga: vízvonal-sáv, alul sűrű, felfelé ritkuló. Indák: felső élekről lógó szálak.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Tűlevélszintek
 	Tilt	Dőlés
 	Time	Idő
+	Timeline	Idővonal
 	Tip slot	Csúcshely
 	To	Hová
 	To bones	Csontokhoz

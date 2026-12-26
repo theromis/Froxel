@@ -81,17 +81,41 @@ impl Default for TreeState {
     }
 }
 
+pub(super) fn set_tree(ctx: &egui::Context, bones: bool) {
+    ctx.data_mut(|d| {
+        d.insert_temp(
+            egui::Id::unique("tree-state"),
+            TreeState {
+                tab: if bones {
+                    TreeTab::Bones
+                } else {
+                    TreeTab::Objects
+                },
+                open: true,
+            },
+        )
+    });
+}
+
 /// The scene tree docked under the inspector: objects or bones, one at a
 /// time. Collapsed, it keeps only its tab strip. The gap above it is the
 /// resize handle.
-pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
+pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session, full: bool) -> Option<bool> {
     let id = egui::Id::unique("tree-state");
     let mut state: TreeState = ui.data(|data| data.get_temp(id)).unwrap_or_default();
-    let panel = if state.open {
+    let mut selected_tab = None;
+    if full {
+        state.open = true;
+    }
+    let panel = if full {
+        egui::Panel::bottom("max-tree")
+            .exact_size(ui.available_height())
+            .resizable(false)
+    } else if state.open {
         egui::Panel::bottom("tree-open")
             .resizable(true)
-            .default_size(300.0)
-            .size_range(120.0..=900.0)
+            .default_size(230.0)
+            .size_range(100.0..=(ui.available_height() * 0.6).clamp(120., 900.))
     } else {
         egui::Panel::bottom("tree-closed").resizable(false)
     };
@@ -116,7 +140,13 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
                 } else {
                     ("⏶", tr!("Show the tree"))
                 };
-                toggle = ui.small_button(icon).on_hover_text(hint).clicked();
+                if full {
+                    if ui.small_button("↙").clicked() {
+                        workspace::expand(ui.ctx(), false);
+                    }
+                } else {
+                    toggle = ui.small_button(icon).on_hover_text(hint).clicked();
+                }
             };
             let picked = dock(
                 ui,
@@ -129,6 +159,7 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
                     TreeTab::Bones => bone_list(ui, session),
                 },
             );
+            selected_tab = picked.map(|i| i == 1);
             match picked {
                 Some(0) => state.tab = TreeTab::Objects,
                 Some(_) => state.tab = TreeTab::Bones,
@@ -142,6 +173,7 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session) {
         state.open = !state.open;
     }
     ui.data_mut(|data| data.insert_temp(id, state));
+    selected_tab
 }
 
 fn object_list(ui: &mut Ui, session: &mut Session) {

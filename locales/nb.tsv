@@ -113,6 +113,7 @@
 	Add, remove, or paint	Legg til, fjern eller mal
 	Added a modifier stack. Its source is a copy of the cells now.	La til en modifikatorstabel. Kilden er nå en kopi av cellene.
 	Added {0} to My models.	La til {0} i Mine modeller.
+	Advanced	Avansert
 	After	Etter
 	Algae	Alger
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algeplasser fra bunnen av båndet til toppen. Tom er den aktive plassen.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	En objektindeks eller et navn, som et mesh importert med import_mesh til et nytt objekt, hvis forside hver visnings stråler skal treffe: dybdemålet. Tom er ingen.
 	Anchor	Anker
 	Angle	Vinkel
+	Animate	Animer
 	Another seed flips other teeth.	Et annet frø snur andre tenner.
 	Another seed gives every face another step	Et annet frø gir hver side et annet trinn
 	Another seed gives other hills	Et annet frø gir andre åser
@@ -373,6 +375,7 @@
 	Columns	Søyler
 	Columns along x and y	Kolonner langs x og y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Søyler: loddrette søyler med tilfeldig bredde og liggefuger. Skift: blokker i løpende forband. Sprekker: et uregelmessig sprekknett.
+	Commands	Kommandoer
 	Compare	Sammenlign
 	Compare silhouette	Sammenlign silhuett
 	Compare: choose a concept image.	Sammenlign: velg et konseptbilde.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Mellomromsdybde under overflaten, i celler.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Mellomromsområde mellom bord, i celler: tomt ned gjennom bordene til jorda.
 	Gap width in cells.	Mellomromsbredde i celler.
+	Generate	Generer
 	Generate a looping walk for a two-legged rig	Lag en gange i løkke for en tobeint rigg
 	Generate walk	Lag gange
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Modellbibliotek
 	Model name	Modellnavn
 	Modifiers	Modifikatorer
+	Modify	Endre
 	Moss	Mose
 	Moss slots, picked in patches. Empty is the active slot.	Moseplasser, valgt i flekker. Tom er den aktive plassen.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mose: hetter på topper og gardiner nedover sider, eller separate puter. Alger: et vannlinjebånd, tett nederst og tynnere oppover. Slyngplanter: tråder som henger fra toppkanter.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Etasjer av nåler
 	Tilt	Helling
 	Time	Tid
+	Timeline	Tidslinje
 	Tip slot	Spissplass
 	To	Til
 	To bones	Til bein

@@ -113,6 +113,7 @@
 	Add, remove, or paint	Lisää, poista tai maalaa
 	Added a modifier stack. Its source is a copy of the cells now.	Muokkainpino lisätty. Sen lähde on nyt kopio soluista.
 	Added {0} to My models.	{0} lisätty Omiin malleihin.
+	Advanced	Lisäasetukset
 	After	Jälkeen
 	Algae	Levä
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Leväpaikat vyöhykkeen alhaalta ylös. Tyhjä on aktiivinen paikka.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Objektin indeksi tai nimi, esim. import_mesh-toiminnolla uuteen objektiin tuotu verkko, jonka etupintaan kunkin näkymän säteiden pitää osua: syvyyskohde. Tyhjä on ei mitään.
 	Anchor	Ankkuri
 	Angle	Kulma
+	Animate	Animoi
 	Another seed flips other teeth.	Toinen siemen kääntää eri hampaat.
 	Another seed gives every face another step	Toinen siemen antaa jokaiselle tahkolle eri askeleen
 	Another seed gives other hills	Toinen siemen antaa toiset kukkulat
@@ -373,6 +375,7 @@
 	Columns	Pylväät
 	Columns along x and y	Sarakkeet x- ja y-suunnassa
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Pylväät: satunnaisen levyisiä pystypylväitä vaakasaumoin. Varvit: juoksevaan limitykseen ladottuja lohkoja. Halkeamat: epäsäännöllinen halkeamaverkko.
+	Commands	Komennot
 	Compare	Vertaa
 	Compare silhouette	Vertaa siluettia
 	Compare: choose a concept image.	Vertaa: valitse konseptikuva.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Raon syvyys pinnan alla soluina.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Lautojen välisen raon väli soluina: tyhjää lautojen läpi multaan asti.
 	Gap width in cells.	Raon leveys soluina.
+	Generate	Luo
 	Generate a looping walk for a two-legged rig	Luo kaksijalkaiselle rigille silmukoituva kävely
 	Generate walk	Luo kävely
 	Generator	Generaattori
@@ -1040,6 +1044,7 @@
 	Model library	Mallikirjasto
 	Model name	Mallin nimi
 	Modifiers	Muokkaimet
+	Modify	Muokkaa
 	Moss	Sammal
 	Moss slots, picked in patches. Empty is the active slot.	Sammalpaikat, valitaan laikuittain. Tyhjä on aktiivinen paikka.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Sammal: hatut päälle ja verhot tahkoja alas tai erilliset tyynyt. Levä: vesirajan vyöhyke, tiheä alhaalla ja harveneva ylöspäin. Köynnökset: yläreunoista roikkuvat säikeet.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Neulaskerrokset
 	Tilt	Kallistus
 	Time	Aika
+	Timeline	Aikajana
 	Tip slot	Kärjen paikka
 	To	Mihin
 	To bones	Luihin

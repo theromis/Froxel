@@ -113,6 +113,7 @@
 	Add, remove, or paint	Toevoegen, verwijderen of schilderen
 	Added a modifier stack. Its source is a copy of the cells now.	Modifierstapel toegevoegd. De bron is nu een kopie van de cellen.
 	Added {0} to My models.	{0} toegevoegd aan Mijn modellen.
+	Advanced	Geavanceerd
 	After	Na
 	Algae	Algen
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algenslots van onder naar boven in de band. Leeg is de actieve slot.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Een objectindex of -naam, zoals een met import_mesh in een nieuw object geïmporteerde mesh, waarvan het voorvlak de stralen van elk aanzicht moeten raken: het dieptedoel. Leeg is geen.
 	Anchor	Anker
 	Angle	Hoek
+	Animate	Animeren
 	Another seed flips other teeth.	Een andere seed kantelt andere tanden.
 	Another seed gives every face another step	Een andere seed geeft elk vlak een andere stap
 	Another seed gives other hills	Een andere seed geeft andere heuvels
@@ -373,6 +375,7 @@
 	Columns	Kolommen
 	Columns along x and y	Kolommen langs x en y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolommen: verticale kolommen van willekeurige breedte met lintvoegen. Steenlagen: halfsteensverband. Scheuren: een onregelmatig scheurnetwerk.
+	Commands	Opdrachten
 	Compare	Vergelijken
 	Compare silhouette	Silhouet vergelijken
 	Compare: choose a concept image.	Vergelijken: kies een conceptbeeld.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Voegdiepte onder het oppervlak, in cellen.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Bereik van de tussenruimte tussen planken, in cellen: leeg door de planken tot op het vuil.
 	Gap width in cells.	Voegbreedte in cellen.
+	Generate	Genereren
 	Generate a looping walk for a two-legged rig	Een lopende lus maken voor een tweebenige rig
 	Generate walk	Loop maken
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Modelbibliotheek
 	Model name	Modelnaam
 	Modifiers	Modifiers
+	Modify	Wijzigen
 	Moss	Mos
 	Moss slots, picked in patches. Empty is the active slot.	Mosslots, in vlekken gekozen. Leeg is de actieve slot.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mos: kappen op bovenkanten en gordijnen langs vlakken omlaag, of losse kussens. Algen: een waterlijnband, onderaan dicht en naar boven dunner. Ranken: strengen die van bovenranden hangen.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Naaldetages
 	Tilt	Kanteling
 	Time	Tijd
+	Timeline	Tijdlijn
 	Tip slot	Puntslot
 	To	Naar
 	To bones	Naar botten

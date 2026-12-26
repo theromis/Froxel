@@ -113,6 +113,7 @@
 	Add, remove, or paint	Přidat, odebrat nebo malovat
 	Added a modifier stack. Its source is a copy of the cells now.	Přidán zásobník modifikátorů. Jeho zdrojem je teď kopie buněk.
 	Added {0} to My models.	{0} přidáno do Mých modelů.
+	Advanced	Pokročilé
 	After	Po
 	Algae	Řasy
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty řas od spodku pásu po vršek. Prázdné je aktivní slot.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Index nebo název objektu, např. sítě importované pomocí import_mesh do nového objektu, jejíž přední povrch mají paprsky každého pohledu zasáhnout: hloubkový cíl. Prázdné znamená žádný.
 	Anchor	Kotva
 	Angle	Úhel
+	Animate	Animace
 	Another seed flips other teeth.	Jiné semínko otočí jiné zuby.
 	Another seed gives every face another step	Jiné semínko dá každé stěně jiný krok
 	Another seed gives other hills	Jiné semínko dá jiné kopce
@@ -373,6 +375,7 @@
 	Columns	Sloupce
 	Columns along x and y	Sloupce podél x a y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Sloupce: svislé sloupce náhodných šířek s ložnými spárami. Vrstvy: bloky v běhounové vazbě. Praskliny: nepravidelná síť prasklin.
+	Commands	Příkazy
 	Compare	Porovnat
 	Compare silhouette	Porovnat siluetu
 	Compare: choose a concept image.	Porovnat: vyberte obrázek konceptu.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Hloubka mezery pod povrchem, v buňkách.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rozsah mezer mezi prkny, v buňkách: prázdno skrz prkna až k hlíně.
 	Gap width in cells.	Šířka mezery v buňkách.
+	Generate	Generovat
 	Generate a looping walk for a two-legged rig	Vytvořit smyčku chůze pro dvounohou kostru
 	Generate walk	Vytvořit chůzi
 	Generator	Generátor
@@ -1040,6 +1044,7 @@
 	Model library	Knihovna modelů
 	Model name	Název modelu
 	Modifiers	Modifikátory
+	Modify	Upravit
 	Moss	Mech
 	Moss slots, picked in patches. Empty is the active slot.	Sloty mechu, vybírané ve skvrnách. Prázdné je aktivní slot.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mech: čepice na vrších a závěsy dolů po stěnách, nebo oddělené polštáře. Řasy: pás u vodní hladiny, hustý dole a řídnoucí nahoru. Liány: prameny visící z horních hran.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Patra jehlic
 	Tilt	Náklon
 	Time	Čas
+	Timeline	Časová osa
 	Tip slot	Slot špičky
 	To	Do
 	To bones	Ke kostem

@@ -180,7 +180,30 @@ The original stays untouched. Recovery has the same size and content
 limits as a VOX save. It excludes undo history and preview poses.
 Changes since the last completed copy can be lost.
 
+## Desktop workspaces
+
+Use **Model** for voxel edits, **Scene** for whole objects and **Sculpt**
+for the sculpt brush. **Animate** opens the Bones tree and the clip timeline.
+**Render** switches to the tracer. **Sprites** opens Sprite Studio.
+
+The Inspector groups controls under Object, Modify, Generate, Render,
+Animate and Advanced. Hover over an icon for its name. **Auto** follows
+the selected tool, mode or bone. Click it to lock the current tab.
+Pin frequently used sections with the star. The editor remembers pins,
+expanded sections and the lock in its support folder (`layout.json`).
+**All** shows the original continuous list.
+
+Drag the divider above the tree to resize it. Double-click the Inspector,
+Objects or Bones heading to expand that dock or bring the other one back.
+Script and Timeline open below the viewport. Advanced opens the document,
+project, model check, import and export controls in separate windows.
+
 ## Controls
+
+- **⌘K** opens Commands. Type part of a workspace, tool, section or menu
+  action name. Click a result or press Enter to take the first match.
+- **/** focuses the Inspector filter. It accepts localized and English section names.
+- **F10** hides or restores the desktop interface. Escape also restores it.
 
 - **Right-drag** orbits. **Scroll** zooms. **Space-drag** or middle-drag pans.
 - **Left-drag** uses the active tool.

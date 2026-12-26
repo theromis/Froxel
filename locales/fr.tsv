@@ -113,6 +113,7 @@
 	Add, remove, or paint	Ajouter, retirer ou peindre
 	Added a modifier stack. Its source is a copy of the cells now.	Pile de modificateurs ajoutée. Sa source est maintenant une copie des cellules.
 	Added {0} to My models.	{0} ajouté à Mes modèles.
+	Advanced	Avancé
 	After	Après
 	Algae	Algues
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Emplacements d'algues du bas de la bande à son sommet. Vide = emplacement actif.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Un index ou nom d'objet, comme un maillage importé avec import_mesh dans un nouvel objet, dont la surface avant doit être atteinte par les rayons de chaque vue : la cible de profondeur. Vide = aucune.
 	Anchor	Ancre
 	Angle	Angle
+	Animate	Animer
 	Another seed flips other teeth.	Une autre graine inverse d'autres dents.
 	Another seed gives every face another step	Une autre graine donne un autre pas à chaque face
 	Another seed gives other hills	Une autre graine donne d'autres collines
@@ -373,6 +375,7 @@
 	Columns	Colonnes
 	Columns along x and y	Colonnes en x et y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Colonnes : colonnes verticales de largeurs aléatoires avec joints de lit. Assises : blocs en appareil à joints décalés. Fissures : un réseau de fissures irrégulier.
+	Commands	Commandes
 	Compare	Comparer
 	Compare silhouette	Comparer la silhouette
 	Compare: choose a concept image.	Comparer : choisissez une image de concept.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Profondeur de l'écart sous la surface, en cellules.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Plage d'écart entre les planches, en cellules : vide à travers les planches jusqu'à la terre.
 	Gap width in cells.	Largeur de l'écart en cellules.
+	Generate	Générer
 	Generate a looping walk for a two-legged rig	Générer une marche en boucle pour un squelette bipède
 	Generate walk	Générer la marche
 	Generator	Générateur
@@ -1040,6 +1044,7 @@
 	Model library	Bibliothèque de modèles
 	Model name	Nom du modèle
 	Modifiers	Modificateurs
+	Modify	Modifier
 	Moss	Mousse
 	Moss slots, picked in patches. Empty is the active slot.	Emplacements de mousse, choisis par taches. Vide = emplacement actif.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mousse : calottes sur les dessus et rideaux sur les faces, ou coussins séparés. Algues : une bande de ligne de flottaison, dense en bas et s'amincissant vers le haut. Lianes : brins pendant des bords supérieurs.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Étages d'aiguilles
 	Tilt	Inclinaison
 	Time	Temps
+	Timeline	Chronologie
 	Tip slot	Emplacement de pointe
 	To	Vers
 	To bones	Vers les os

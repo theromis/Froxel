@@ -598,9 +598,9 @@ class EditorTests(BrowserTest):
     # Places in the window, which `tests/viewport.rs` checks: a box in the
     # middle of the edit view, its middle, where a press meets the model, and
     # the button of Render mode.
-    VIEW = (358, 194, 320, 240)
-    MODEL = (518, 314)
-    RENDER = (869, 99)
+    VIEW = (358, 208, 320, 240)
+    MODEL = (518, 328)
+    RENDER = (869, 127)
     # A box of the phone's edit view, with the model and the ground.
     PHONE = (45, 250, 300, 400)
 

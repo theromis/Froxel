@@ -113,6 +113,7 @@
 	Add, remove, or paint	Pridať, odobrať alebo maľovať
 	Added a modifier stack. Its source is a copy of the cells now.	Pridaný zásobník modifikátorov. Jeho zdrojom je teraz kópia buniek.
 	Added {0} to My models.	{0} pridané do Moje modely.
+	Advanced	Rozšírené
 	After	Po
 	Algae	Riasy
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty rias od spodku pásu po jeho vrch. Prázdne je aktívny slot.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Index alebo názov objektu, napríklad sieť importovaná cez import_mesh do nového objektu, ktorého prednú plochu majú lúče každého pohľadu stretnúť: cieľ hĺbky. Prázdne je žiadny.
 	Anchor	Kotva
 	Angle	Uhol
+	Animate	Animovať
 	Another seed flips other teeth.	Iné semienko preklopí iné zuby.
 	Another seed gives every face another step	Iné semienko dá každej stene iný krok
 	Another seed gives other hills	Iné semienko dá iné kopce
@@ -373,6 +375,7 @@
 	Columns	Stĺpy
 	Columns along x and y	Stĺpce pozdĺž x a y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Stĺpy: zvislé stĺpy náhodných šírok s ložnými škárami. Rady blokov: väzba blokov. Praskliny: nepravidelná sieť prasklín.
+	Commands	Príkazy
 	Compare	Porovnať
 	Compare silhouette	Porovnať siluetu
 	Compare: choose a concept image.	Porovnať: vyberte obrázok konceptu.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Hĺbka medzery pod povrchom, v bunkách.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Rozsah medzery medzi doskami, v bunkách: prázdno cez dosky až k zemi.
 	Gap width in cells.	Šírka medzery v bunkách.
+	Generate	Generovať
 	Generate a looping walk for a two-legged rig	Vytvoriť slučku chôdze pre dvojnohú kostru
 	Generate walk	Vytvoriť chôdzu
 	Generator	Generátor
@@ -1040,6 +1044,7 @@
 	Model library	Knižnica modelov
 	Model name	Názov modelu
 	Modifiers	Modifikátory
+	Modify	Upraviť
 	Moss	Mach
 	Moss slots, picked in patches. Empty is the active slot.	Sloty machu, vyberané v škvrnách. Prázdne je aktívny slot.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mach: čiapky na vrchoch a závesy po stenách alebo samostatné vankúše. Riasy: pás pri hladine vody, hustý dole a rednúci hore. Popínavé rastliny: pramene visiace z horných hrán.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Poschodia ihiel
 	Tilt	Náklon
 	Time	Čas
+	Timeline	Časová os
 	Tip slot	Slot špičky
 	To	Do
 	To bones	Na kosti

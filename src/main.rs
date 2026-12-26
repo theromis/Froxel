@@ -705,7 +705,7 @@ impl Shell {
             .as_ref()
             .map(|bridge| bridge.session_path.display().to_string());
         self.take_screenshot();
-        self.take_control();
+        self.take_control(ctx);
         self.take_bridge();
         // A worker-thread script lands here, wherever the Script panel is.
         self.session.poll_script();
@@ -766,6 +766,9 @@ impl Shell {
             self.title = title;
         }
         if self.takes_keys() {
+            if !mobile::active() {
+                panels::workspace::keys(ctx);
+            }
             self.session.take_keys(ctx);
         }
         if !self.session.library_open && !self.session.sprites_open {
@@ -797,6 +800,22 @@ impl Shell {
             return;
         }
 
+        panels::tick(ui, &mut self.session);
+        if panels::workspace::hidden(ctx) {
+            egui::CentralPanel::default().show(ui, |ui| {
+                self.viewport_rect = viewport::show(
+                    ctx,
+                    ui,
+                    frame.wgpu_render_state(),
+                    &mut self.session,
+                    &mut self.cache,
+                    false,
+                    &[],
+                );
+            });
+            self.issue_screenshot(ctx);
+            return;
+        }
         menu_bar::show(ui, &mut self.session);
 
         egui::Panel::bottom("status").show(ui, |ui| {
@@ -854,7 +873,7 @@ impl Shell {
 }
 
 impl Shell {
-    fn take_control(&mut self) {
+    fn take_control(&mut self, ctx: &egui::Context) {
         let Some(control) = &self.control else {
             return;
         };
@@ -873,7 +892,7 @@ impl Shell {
             } else if job.method == "ui.inspect" {
                 let _ = job.reply.send(Ok(self.session.describe_ui()));
             } else if job.method == "ui.click" {
-                let _ = job.reply.send(self.click_ui(&job.params));
+                let _ = job.reply.send(self.click_ui(ctx, &job.params));
             } else {
                 let result = remote::apply(&mut self.session, &job.method, &job.params);
                 let _ = job.reply.send(result);
@@ -893,7 +912,7 @@ impl Shell {
         }
     }
 
-    fn click_ui(&mut self, params: &Value) -> Result<Value, String> {
+    fn click_ui(&mut self, ctx: &egui::Context, params: &Value) -> Result<Value, String> {
         let Some((region, (x, y))) = self.session.ui_click_target(params)? else {
             // No listed control: press and release the pointer there, as a
             // mouse would, for the widgets ui_inspect does not list.
@@ -910,7 +929,9 @@ impl Shell {
         if self.mobile.activate(&region.id, &mut self.session) {
             return Ok(serde_json::json!({"id": region.id, "label": region.label}));
         }
-        if region.action == UiAction::Viewport {
+        if region.action == UiAction::Navigation {
+            panels::workspace::activate(ctx, &mut self.session, &region.id)?;
+        } else if region.action == UiAction::Viewport {
             let rect = egui::Rect::from_min_size(
                 egui::pos2(region.x, region.y),
                 egui::vec2(region.w, region.h),

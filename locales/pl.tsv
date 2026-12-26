@@ -113,6 +113,7 @@
 	Add, remove, or paint	Dodaj, usuń lub maluj
 	Added a modifier stack. Its source is a copy of the cells now.	Dodano stos modyfikatorów. Jego źródłem jest teraz kopia komórek.
 	Added {0} to My models.	Dodano {0} do Moich modeli.
+	Advanced	Zaawansowane
 	After	Po
 	Algae	Glony
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloty glonów od dołu pasma do góry. Puste to aktywny slot.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Indeks lub nazwa obiektu, np. siatki zaimportowanej przez import_mesh do nowego obiektu, której przednią powierzchnię mają trafić promienie każdego widoku: cel głębi. Puste to brak.
 	Anchor	Kotwica
 	Angle	Kąt
+	Animate	Animuj
 	Another seed flips other teeth.	Inne ziarno odwraca inne zęby.
 	Another seed gives every face another step	Inne ziarno daje każdej ścianie inny krok
 	Another seed gives other hills	Inne ziarno daje inne wzgórza
@@ -373,6 +375,7 @@
 	Columns	Kolumny
 	Columns along x and y	Kolumny wzdłuż x i y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolumny: pionowe kolumny losowej szerokości ze spoinami wspornymi. Warstwy: bloki w wiązaniu wozówkowym. Pęknięcia: nieregularna sieć pęknięć.
+	Commands	Polecenia
 	Compare	Porównaj
 	Compare silhouette	Porównaj sylwetkę
 	Compare: choose a concept image.	Porównaj: wybierz obraz koncepcyjny.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Głębokość szczeliny pod powierzchnią, w komórkach.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Zakres odstępu między deskami, w komórkach: pusto przez deski aż do ziemi.
 	Gap width in cells.	Szerokość szczeliny w komórkach.
+	Generate	Generuj
 	Generate a looping walk for a two-legged rig	Wygeneruj zapętlony chód dla dwunożnego szkieletu
 	Generate walk	Generuj chód
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Biblioteka modeli
 	Model name	Nazwa modelu
 	Modifiers	Modyfikatory
+	Modify	Modyfikuj
 	Moss	Mech
 	Moss slots, picked in patches. Empty is the active slot.	Sloty mchu, wybierane plamami. Puste to aktywny slot.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mech: czapy na wierzchach i zasłony w dół ścian lub oddzielne poduszki. Glony: pas linii wody, gęsty nisko i rzednący ku górze. Pnącza: pasma zwisające z górnych krawędzi.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Piętra igieł
 	Tilt	Pochylenie
 	Time	Czas
+	Timeline	Oś czasu
 	Tip slot	Slot końcówki
 	To	Do
 	To bones	Do kości

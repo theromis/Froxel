@@ -579,6 +579,9 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
             session.request_render_frame();
         }
     });
+}
+
+pub(super) fn camera(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Camera"));
     ui.horizontal_wrapped(|ui| {
         prop_check(ui, "render", "orthographic", &mut session.orthographic);
@@ -734,8 +737,9 @@ pub(super) fn render(ui: &mut Ui, session: &mut Session) {
         show_bones,
         UiAction::ShowBones,
     );
+}
 
-    ui.separator();
+pub(super) fn material(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Material"));
     ui.label(
         RichText::new(trf!("Index {0}", session.active_slot))
@@ -816,7 +820,9 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
     op_slider(ui, session, SliderTarget::DirectClamp);
     op_slider(ui, session, SliderTarget::IndirectClamp);
     op_slider(ui, session, SliderTarget::EmaFloor);
+}
 
+pub(super) fn bloom(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Bloom"));
     prop_check(ui, "render", "bloom", &mut session.bloom);
     ui.add_enabled_ui(session.bloom, |ui| {
@@ -824,7 +830,9 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
         op_slider(ui, session, SliderTarget::BloomIntensity);
         op_slider(ui, session, SliderTarget::BloomRadius);
     });
+}
 
+pub(super) fn sky(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Sky"));
     prop_check(ui, "render", "atmospheric", &mut session.atmospheric_sky);
     op_slider(ui, session, SliderTarget::SkyIntensity);
@@ -832,7 +840,9 @@ pub(super) fn light(ui: &mut Ui, session: &mut Session) {
         op_slider(ui, session, SliderTarget::HorizonSoftness);
     });
     background(ui, session);
+}
 
+pub(super) fn sun(ui: &mut Ui, session: &mut Session) {
     section(ui, tr!("Sun"));
     op_slider(ui, session, SliderTarget::SunElevation);
     op_slider(ui, session, SliderTarget::SunAzimuth);

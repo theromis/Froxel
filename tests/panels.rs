@@ -85,6 +85,7 @@ fn frame(ctx: &egui::Context, width: f32, height: f32, run: impl FnMut(&mut egui
 /// How the Inspector's rows fit a panel `width` points wide.
 fn inspector_fit(width: f32, session: &mut Session) -> InspectorFit {
     let ctx = themed();
+    workspace::all_sections(&ctx);
     let mut fit = InspectorFit::default();
     for _ in 0..FRAMES {
         frame(&ctx, 1280.0, 800.0, |ui| {
@@ -125,6 +126,7 @@ fn an_empty_inspector_section_draws_no_line() {
     let mut session = Session::new();
     assert!(session.skeleton.bones.is_empty());
     let ctx = themed();
+    workspace::all_sections(&ctx);
     let mut lines = Vec::new();
     for _ in 0..FRAMES {
         let mut out = ctx.run_ui(input(320.0, 12000.0), |ui| {
@@ -477,6 +479,7 @@ fn click_button(ctx: &egui::Context, session: &mut Session, label: &str) {
 
 /// Settle the window before the first click.
 fn settle_tall(ctx: &egui::Context, session: &mut Session) {
+    workspace::all_sections(ctx);
     for _ in 0..FRAMES {
         window_frame(ctx, session, TALL, vec![]);
     }
@@ -849,4 +852,50 @@ fn the_project_section_builds_the_stale_outputs() {
     click_button(&ctx, &mut session, "Close");
     assert!(session.project.is_none());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Use the same navigation targets as a connected editor. A normal window
+/// must allow reaching the controls without opening the continuous list.
+#[test]
+fn workspace_tabs_drive_the_real_inspector() {
+    let ctx = themed();
+    let mut s = Session::new();
+    let click = |s: &mut Session, id: &str| {
+        for _ in 0..FRAMES {
+            pointer_frame(&ctx, s, vec![]);
+        }
+        let (_, (x, y)) = s
+            .ui_click_target(&serde_json::json!({"id":id}))
+            .unwrap()
+            .unwrap();
+        let pos = egui::pos2(x, y);
+        pointer_frame(&ctx, s, vec![egui::Event::PointerMoved(pos)]);
+        for pressed in [true, false] {
+            pointer_frame(
+                &ctx,
+                s,
+                vec![egui::Event::PointerButton {
+                    pos,
+                    button: egui::PointerButton::Primary,
+                    pressed,
+                    modifiers: egui::Modifiers::NONE,
+                }],
+            );
+        }
+        for _ in 0..FRAMES {
+            pointer_frame(&ctx, s, vec![]);
+        }
+    };
+    click(&mut s, "workspace.scene");
+    assert!(s.editor_mode == EditorMode::Object);
+    click(&mut s, "workspace.model");
+    click(&mut s, "inspector.generate");
+    assert!(!s.ui_regions.iter().any(|r| r.id == "object.mirror.x"));
+    click(&mut s, "section.terrain::terrain");
+    click(&mut s, "workspace.render");
+    assert!(s.render_mode == RenderMode::Render);
+    click(&mut s, "workspace.animate");
+    assert!(s.render_mode == RenderMode::Edit);
+    click(&mut s, "workspace.sprites");
+    assert!(s.sprites_open);
 }

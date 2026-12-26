@@ -113,6 +113,7 @@
 	Add, remove, or paint	Adăugare, eliminare sau pictare
 	Added a modifier stack. Its source is a copy of the cells now.	S-a adăugat o stivă de modificatori. Sursa ei este acum o copie a celulelor.
 	Added {0} to My models.	{0} a fost adăugat în Modelele mele.
+	Advanced	Avansat
 	After	După
 	Algae	Alge
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Sloturile de alge de la baza benzii până la vârful ei. Gol înseamnă slotul activ.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Un index sau nume de obiect, de exemplu un mesh importat cu import_mesh într-un obiect nou, a cărui suprafață frontală trebuie atinsă de razele fiecărei vederi: ținta de adâncime. Gol înseamnă niciuna.
 	Anchor	Ancoră
 	Angle	Unghi
+	Animate	Animează
 	Another seed flips other teeth.	Altă sămânță întoarce alți dinți.
 	Another seed gives every face another step	Altă sămânță dă fiecărei fețe alt pas
 	Another seed gives other hills	Altă sămânță dă alte dealuri
@@ -373,6 +375,7 @@
 	Columns	Coloane
 	Columns along x and y	Coloane pe x și y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Coloane: coloane verticale de lățimi aleatorii cu rosturi orizontale. Asize: blocuri în legătură alternată. Crăpături: o rețea neregulată de crăpături.
+	Commands	Comenzi
 	Compare	Comparare
 	Compare silhouette	Comparare siluetă
 	Compare: choose a concept image.	Comparare: alege o imagine de concept.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Adâncimea spațiului sub suprafață, în celule.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Intervalul spațiului dintre scânduri, în celule: gol până jos prin scânduri, la pământ.
 	Gap width in cells.	Lățimea spațiului, în celule.
+	Generate	Generează
 	Generate a looping walk for a two-legged rig	Generează un mers în buclă pentru un schelet biped
 	Generate walk	Generează mers
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Bibliotecă de modele
 	Model name	Nume model
 	Modifiers	Modificatori
+	Modify	Modifică
 	Moss	Mușchi
 	Moss slots, picked in patches. Empty is the active slot.	Sloturile mușchiului, alese în pete. Gol înseamnă slotul activ.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mușchi: capace pe vârfuri și perdele pe fețe sau perne separate. Alge: o bandă la linia apei, densă jos și rărindu-se în sus. Viță: fire atârnând de muchiile de sus.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Etaje de ace
 	Tilt	Înclinare
 	Time	Timp
+	Timeline	Cronologie
 	Tip slot	Slot vârf
 	To	Până la
 	To bones	La oase

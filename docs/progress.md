@@ -7,6 +7,11 @@ when the state below changes.
 
 ## Where things stand
 
+- Desktop workspaces and the contextual Inspector are in
+  `src/panels/workspace.rs`. Register new sections in `src/panels/registry.rs`.
+  All keeps the continuous Inspector available for the full row tests.
+  The phone sheets and spatial editing UI keep their own layouts.
+
 - The OhMyGame integration probe uncovered an origin shift in the shipped
   scripted lily pad: the old `MVSC` v1 file lacked its occupied local minimum.
   Migrated only that chunk to v2 (retaining compatibility with older readers);
@@ -15,7 +20,7 @@ when the state below changes.
   to 8. On this Mac, the actual 0.8.1 MCP also exported matching GLB bounds
   before and after the radius round trip. The current native suite passed
   1357 tests (11 ignored); rustup needed `RUST_MIN_STACK=33554432` to avoid
-  a compiler SIGBUS in the test build. No OhMyGame plugin exists yet. Other
+  a compiler SIGBUS in the test build. The OhMyGame plugin is under review in WhiteTowerAI/ohmygame#2100. Other
   legacy v1 files lack origin information; their documented migration remains
   unchanged.
 

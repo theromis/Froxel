@@ -113,6 +113,7 @@
 	Add, remove, or paint	Ekle, kaldır veya boya
 	Added a modifier stack. Its source is a copy of the cells now.	Değiştirici yığını eklendi. Kaynağı artık hücrelerin bir kopyası.
 	Added {0} to My models.	{0} Modellerim'e eklendi.
+	Advanced	Gelişmiş
 	After	Sonra
 	Algae	Yosun
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Bandın altından üstüne su yosunu yuvaları. Boş, etkin yuvadır.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Her görünümün ışınlarının ön yüzeyiyle buluşması gereken bir nesne dizini veya adı, örneğin import_mesh ile yeni bir nesneye içe aktarılmış bir mesh: derinlik hedefi. Boş, hiçbiridir.
 	Anchor	Çapa
 	Angle	Açı
+	Animate	Canlandır
 	Another seed flips other teeth.	Başka bir tohum başka dişleri çevirir.
 	Another seed gives every face another step	Başka bir tohum her yüze başka bir adım verir
 	Another seed gives other hills	Başka bir tohum başka tepeler verir
@@ -373,6 +375,7 @@
 	Columns	Sütunlar
 	Columns along x and y	x ve y boyunca sütunlar
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Sütunlar: yatak derzli rastgele genişlikte dikey sütunlar. Sıralar: şaşırtmalı bağda bloklar. Çatlaklar: düzensiz bir çatlak ağı.
+	Commands	Komutlar
 	Compare	Karşılaştır
 	Compare silhouette	Silueti karşılaştır
 	Compare: choose a concept image.	Karşılaştır: bir konsept görseli seçin.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Yüzeyin altındaki aralık derinliği, hücre cinsinden.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Tahtalar arasındaki aralık aralığı, hücre cinsinden: tahtaların içinden toprağa kadar boş.
 	Gap width in cells.	Aralık genişliği, hücre cinsinden.
+	Generate	Oluştur
 	Generate a looping walk for a two-legged rig	İki ayaklı iskelet için döngülü yürüyüş oluştur
 	Generate walk	Yürüyüş oluştur
 	Generator	Üreteç
@@ -1040,6 +1044,7 @@
 	Model library	Model kütüphanesi
 	Model name	Model adı
 	Modifiers	Değiştiriciler
+	Modify	Değiştir
 	Moss	Yosun
 	Moss slots, picked in patches. Empty is the active slot.	Yosun yuvaları, lekeler halinde seçilir. Boş, etkin yuvadır.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Yosun: üstlerde başlıklar ve yüzlerden aşağı perdeler veya ayrı minderler. Su yosunu: su çizgisinde altta yoğun, yukarı doğru seyrelen bir bant. Sarmaşıklar: üst kenarlardan sarkan teller.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	İğne katları
 	Tilt	Eğiklik
 	Time	Zaman
+	Timeline	Zaman çizelgesi
 	Tip slot	Uç yuvası
 	To	Hedef
 	To bones	Kemiklere

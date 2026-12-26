@@ -1685,7 +1685,11 @@ is an error.
 `ui_inspect` describes the previous frame. `window` is the client area.
 `regions` lists the tool buttons, Add/Remove/Paint, the outliner New,
 Duplicate, and Delete buttons, the sliders, the palette cells, the
-Model/Object and Edit/Render chips, and the viewport. Each region is `id`,
+Model/Object and Edit/Render chips, and the viewport. Desktop navigation
+includes workspace buttons such as `workspace.scene`, tabs such as
+`inspector.generate`, and visible section headers such as
+`section.terrain::terrain`. Use `ui_click` with their IDs, then inspect
+again after the next frames to find newly exposed controls. Each region is `id`,
 `label`, `x`, `y`, `width`, `height` in window points from the top-left of
 the client area. The reply also includes `tool`, `toolMode`, `editorMode`,
 `renderMode`, `activeObject`, `voxels`, and `status`.

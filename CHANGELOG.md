@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Desktop workspaces, a searchable Inspector with favorite sections and
+  automatic or locked tabs, and bottom drawers for scripts and animation.
+  Open Commands with Ctrl+K or Command+K. F10 toggles the interface.
+
 ### Fixed
 
 - The scripted lily pad bridge example retains its origin when regenerated

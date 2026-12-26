@@ -113,6 +113,7 @@
 	Add, remove, or paint	Lägg till, ta bort eller måla
 	Added a modifier stack. Its source is a copy of the cells now.	Lade till en modifierarstack. Dess källa är nu en kopia av cellerna.
 	Added {0} to My models.	Lade till {0} i Mina modeller.
+	Advanced	Avancerat
 	After	Efter
 	Algae	Alger
 	Algae slots from the bottom of the band to its top. Empty is the active slot.	Algplatser från bandets botten till dess topp. Tomt är den aktiva platsen.
@@ -132,6 +133,7 @@
 	An object index or name, such as a mesh imported with import_mesh into a new object, whose front surface each view's rays should meet: the depth target. Empty is none.	Ett objektindex eller namn, som ett mesh importerat med import_mesh till ett nytt objekt, vars framyta varje vys strålar ska möta: djupmålet. Tomt är inget.
 	Anchor	Ankare
 	Angle	Vinkel
+	Animate	Animera
 	Another seed flips other teeth.	Ett annat frö vänder andra tänder.
 	Another seed gives every face another step	Ett annat frö ger varje yta ett annat steg
 	Another seed gives other hills	Ett annat frö ger andra kullar
@@ -373,6 +375,7 @@
 	Columns	Kolumner
 	Columns along x and y	Kolumner längs x och y
 	Columns: vertical columns of random widths with bed joints. Courses: running bond blocks. Cracks: an irregular crack network.	Kolumner: lodräta kolumner av slumpmässig bredd med liggfogar. Skift: block i löpförband. Sprickor: ett oregelbundet spricknät.
+	Commands	Kommandon
 	Compare	Jämför
 	Compare silhouette	Jämför siluett
 	Compare: choose a concept image.	Jämför: välj en konceptbild.
@@ -687,6 +690,7 @@
 	Gap depth under the surface, in cells.	Mellanrummets djup under ytan, i celler.
 	Gap range between boards, in cells: empty down through the boards to the dirt.	Intervall för mellanrum mellan brädor, i celler: tomt ner genom brädorna till jorden.
 	Gap width in cells.	Mellanrummets bredd i celler.
+	Generate	Generera
 	Generate a looping walk for a two-legged rig	Skapa en gång i loop för en tvåbent rigg
 	Generate walk	Skapa gång
 	Generator	Generator
@@ -1040,6 +1044,7 @@
 	Model library	Modellbibliotek
 	Model name	Modellnamn
 	Modifiers	Modifierare
+	Modify	Ändra
 	Moss	Mossa
 	Moss slots, picked in patches. Empty is the active slot.	Mossplatser, valda i fläckar. Tomt är den aktiva platsen.
 	Moss: caps on tops and curtains down faces, or separate cushions. Algae: a waterline band, dense low and thinning up. Vines: strands hanging from top edges.	Mossa: hättor på toppar och draperier nedför ytor, eller separata kuddar. Alger: ett vattenlinjeband, tätt nertill och glesare uppåt. Rankor: strängar som hänger från övre kanter.
@@ -1892,6 +1897,7 @@
 	Tiers of needles	Barrvåningar
 	Tilt	Lutning
 	Time	Tid
+	Timeline	Tidslinje
 	Tip slot	Spetsplats
 	To	Till
 	To bones	Till ben
