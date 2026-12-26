@@ -53,12 +53,12 @@ struct Adapt {
 struct Hit {
     found: bool,
     slot: u32,
-    // The centre of the hit face: diffuse shading starts here.
+    // The face centre for metal reflections.
     point: vec3<f32>,
     // Faces the ray, except where a ray inside glass leaves it: then it
     // points out of the glass, along the ray.
     normal: vec3<f32>,
-    // Where the ray meets the face: glass refracts and reflects from here.
+    // Actual intersection for glass and diffuse lighting, including shadows.
     at: vec3<f32>,
 }
 struct Sample {
@@ -785,7 +785,7 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
         }
         let light = lights[index];
         let point = light_point(light, rng);
-        let to = point - hit.point;
+        let to = point - hit.at;
         let dist2 = max(dot(to, to), 1e-4);
         let wi = to / sqrt(dist2);
         let cos_l = max(dot(light.normal.xyz, -wi), 0.0);
@@ -803,10 +803,10 @@ fn nee(hit: Hit, albedo: vec3<f32>, rng: ptr<function, Rng>) -> vec3<f32> {
     }
     if (!have) { return vec3<f32>(0.0); }
     let light = lights[chosen];
-    let to = chosen_point - hit.point;
+    let to = chosen_point - hit.at;
     let dist = max(length(to), 1e-3);
     let wi = to / dist;
-    let through = transmittance(hit.point, wi, dist - 0.02);
+    let through = transmittance(hit.at, wi, dist - 0.02);
     if (all(through == vec3<f32>(0.0))) { return vec3<f32>(0.0); }
     let cos_l = max(dot(light.normal.xyz, -wi), 0.0);
     let cos_h = max(dot(hit.normal, wi), 0.0);
@@ -947,14 +947,14 @@ fn trace_sample(px: vec2<u32>, sample_i: u32) -> Sample {
         if (ndotl > 0.0) {
             // Beside the sun by a hair (shade.rs beside_sun).
             let way = sun * vec3<f32>(1.0, 1.001, 1.002);
-            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl * transmittance(hit.point, way, 1e20);
+            direct = alb * u.sun_color.xyz * u.sun_color.w * ndotl * transmittance(hit.at, way, 1e20);
         }
         if (gi && bounce < bounces) {
             direct = direct + nee(hit, alb, &rng);
             color = color + clamp_light(throughput * direct, bounce);
             let wi = cosine(hit.normal, &rng);
             throughput = throughput * alb;
-            origin = hit.point + wi * 0.001;
+            origin = leave(hit.at, hit.normal, wi);
             dir = wi;
             after_diffuse = true;
         } else {

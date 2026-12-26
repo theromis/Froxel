@@ -430,7 +430,7 @@ fn a_fixed_cpu_still_has_a_stable_png() {
         },
     );
     let png = encode_png(&image, &session).expect("png");
-    assert_eq!(md5(&png), "a1b904f1e27b3b67956f1e30997657d9");
+    assert_eq!(md5(&png), "17053bc5614480d1ef5cf6f217b4b1ba");
 }
 
 #[test]
@@ -2087,9 +2087,37 @@ fn a_sparse_grid_is_crossed_as_a_packed_one() {
     assert_eq!(met.len(), 3);
 }
 
-/// Suns at round angles shine from the middle of a face exactly along edges of
-/// cells. Equal steps have equal shadows there all the same, and both tracers
-/// draw the same ones.
+/// A neighbour one cell taller casts a half-cell shadow onto a single face.
+#[test]
+fn sun_shadow_cuts_across_one_voxel_face() {
+    let size = [32, 32];
+    let mut session = Session::new();
+    session.objects[0].cells.clear();
+    voxel(&mut session, (0, 0, 0), 1);
+    voxel(&mut session, (1, 0, 1), 1);
+    session.palette[1] = [180, 180, 180, 255];
+    session.stochastic_gi = false;
+    session.max_samples = 1;
+    session.sun_elevation = 2.0_f32.atan().to_degrees();
+    session.sun_azimuth = 0.0;
+    session.orthographic = true;
+    session.yaw = -std::f32::consts::FRAC_PI_2;
+    session.pitch = std::f32::consts::FRAC_PI_2;
+    session.distance = ortho_distance_for(32.0, size[1]);
+    session.target = Vec3::new(0.5, 0.5, 1.0);
+    for (tracer, rgba, _) in Tracers::new(size).frames(&session, size) {
+        let red = |x: usize| rgba[(16 * 32 + x) * 4];
+        assert!(
+            red(8) > 160 && red(24) < 160,
+            "{tracer}: {} vs {}",
+            red(8),
+            red(24)
+        );
+    }
+}
+
+/// Each step casts the same projected shadow. Jitter can change which
+/// side of the edge a sample lands on only in the pixel crossing that edge.
 #[test]
 fn round_sun_angles_shade_equal_steps_alike() {
     // Steps four cells deep and one high, up toward the sun.
@@ -2106,12 +2134,12 @@ fn round_sun_angles_shade_equal_steps_alike() {
     session.palette[1] = [180, 180, 180, 255];
     session.stochastic_gi = false;
     session.max_samples = 1;
-    // Straight down, a pixel for every cell.
-    let size = [steps as u32 * 4, wide as u32];
+    let scale = 8;
+    let size = [steps as u32 * 4 * scale, wide as u32 * scale];
     session.orthographic = true;
     session.yaw = -std::f32::consts::FRAC_PI_2;
     session.pitch = std::f32::consts::FRAC_PI_2;
-    session.distance = ortho_distance_for(1.0, size[1]);
+    session.distance = ortho_distance_for(scale as f32, size[1]);
     session.target = Vec3::new(steps as f32 * 2.0, wide as f32 * 0.5, 0.0);
     let mut tracers = Tracers::new(size);
     for sun in [(30.0, 30.0), (30.0, 45.0), (45.0, 45.0)] {
@@ -2119,15 +2147,20 @@ fn round_sun_angles_shade_equal_steps_alike() {
         let mut shadows = Vec::new();
         for (tracer, rgba, _) in tracers.frames(&session, size) {
             let lit: Vec<bool> = rgba.chunks(4).map(|pixel| pixel[0] > 160).collect();
-            // The cells of a step: the last one has no other above it.
-            let step = |i: usize| -> Vec<bool> {
-                let rows = lit.chunks(size[0] as usize);
-                rows.flat_map(|row| row[i * 4..][..4].to_vec()).collect()
-            };
-            let first = step(0);
-            assert!(first.contains(&true) && first.contains(&false));
-            for i in 1..steps as usize - 1 {
-                assert_eq!(step(i), first, "{tracer}, sun {sun:?}, step {i}");
+            // Use the middle row so rays cannot escape past the stair sides.
+            let row = &lit[(size[1] / 2 * size[0]) as usize..];
+            let dir = session.sun_dir();
+            let edge = (4.0 - dir.x / dir.z) * scale as f32;
+            for i in 0..steps as usize - 1 {
+                for x in 0..4 * scale {
+                    if (x as f32 + 0.5 - edge).abs() > 0.51 {
+                        assert_eq!(
+                            row[i * 4 * scale as usize + x as usize],
+                            (x as f32) < edge,
+                            "{tracer}, sun {sun:?}, step {i}, pixel {x}"
+                        );
+                    }
+                }
             }
             shadows.push(lit);
         }
@@ -2191,7 +2224,8 @@ fn next_event_estimation_matches_the_light_the_faces_send() {
     assert!(world.lights.len() > 6);
     let hit = Hit {
         point: Vec3::new(1.5, 0.5, 1.0),
-        at: Vec3::new(1.5, 0.5, 1.0),
+        // Off-centre so using the face centre for a light sample fails.
+        at: Vec3::new(1.15, 0.75, 1.0),
         normal: Vec3::Z,
         slot: 1,
     };
@@ -2205,7 +2239,7 @@ fn next_event_estimation_matches_the_light_the_faces_send() {
                 let u = (i as f32 + 0.5) / steps as f32 - 0.5;
                 let v = (j as f32 + 0.5) / steps as f32 - 0.5;
                 let point = light.point + a * u + b * v;
-                let to = point - hit.point;
+                let to = point - hit.at;
                 let dist2 = to.length_squared();
                 let wi = to / dist2.sqrt();
                 let geometry = light.normal.dot(-wi).max(0.0) * hit.normal.dot(wi).max(0.0)

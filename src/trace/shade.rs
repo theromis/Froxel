@@ -104,7 +104,7 @@ pub(super) fn shade_hit(
 }
 
 /// The way of a shadow ray to the sun, less than a tenth of a degree beside
-/// it. A sun at round angles, as the default one is, shines from the middle of
+/// it. With one sample per cell, round sun angles can shine from the middle of
 /// many faces exactly along the edge of a cell. Rounding decided there which
 /// face is in the shadow: not the same for equal steps of a stair, and not the
 /// same on the CPU and on the GPU.
@@ -125,7 +125,7 @@ pub(super) fn diffuse(
     let ndotl = hit.normal.dot(session.sun_dir()).max(0.0);
     let mut direct = if ndotl > 0.0 {
         let way = beside_sun(session.sun_dir());
-        let through = transmittance(world, session, hit.point, way, f32::MAX);
+        let through = transmittance(world, session, hit.at, way, f32::MAX);
         scale(mul(mul(albedo, sun), through), ndotl)
     } else {
         [0.0; 3]
@@ -139,7 +139,7 @@ pub(super) fn diffuse(
         let next = radiance(
             world,
             session,
-            (hit.point + wi * 0.001, wi),
+            (leave(hit.at, hit.normal, wi), wi),
             bounce + 1,
             mul(throughput, albedo),
             Event::Diffuse,
@@ -281,10 +281,10 @@ pub(super) fn nee(
     let Some((light, point)) = chosen else {
         return [0.0; 3];
     };
-    let to = point - hit.point;
+    let to = point - hit.at;
     let dist = to.length().max(1.0e-3);
     let wi = to / dist;
-    let through = transmittance(world, session, hit.point, wi, dist - 0.02);
+    let through = transmittance(world, session, hit.at, wi, dist - 0.02);
     if through == [0.0; 3] {
         return [0.0; 3];
     }
@@ -323,7 +323,7 @@ pub(super) fn face_axes(normal: Vec3) -> (Vec3, Vec3) {
 /// The resampling target of a light sample: its unshadowed contribution's
 /// power (summed RGB) at `hit`, without the albedo.
 fn light_target(light: &Light, point: Vec3, hit: &Hit) -> f32 {
-    let to = point - hit.point;
+    let to = point - hit.at;
     let dist2 = to.length_squared().max(1.0e-4);
     let wi = to / dist2.sqrt();
     let cos_l = light.normal.dot(-wi).max(0.0);

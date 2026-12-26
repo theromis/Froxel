@@ -7,6 +7,11 @@ when the state below changes.
 
 ## Where things stand
 
+- Render shadows (#10). CPU and GPU trace sunlight, emissive lighting and
+  diffuse bounces from the surface intersection. A shadow can cross a voxel
+  face without changing the silhouette of the casting model. Keep the
+  half-face shadow and off-centre emitter sampling tests in sync.
+
 - Android Activity relaunch: the startup ANR trace showed
   `NativeActivity.onDestroy` waiting for the native thread, which had
   returned to polling after Destroy. See the winit patch in `vendor/README.md`.

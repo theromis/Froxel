@@ -388,11 +388,10 @@ struct Light {
 
 #[derive(Clone, Copy)]
 struct Hit {
-    /// The centre of the hit face: diffuse shading and its shadow rays start
-    /// here, so a face is lit as one voxel.
+    /// The face centre for metal reflections.
     point: Vec3,
-    /// Where the ray meets the face: glass refracts and reflects from here,
-    /// so what shows through it is not one colour per face.
+    /// Actual intersection for glass and diffuse lighting. Sampling shadows
+    /// here lets a shadow edge cross the interior of a single voxel face.
     at: Vec3,
     /// Faces the incoming ray, except where a ray inside glass leaves it:
     /// then it points out of the glass, along the ray.
