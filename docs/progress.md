@@ -7,6 +7,18 @@ when the state below changes.
 
 ## Where things stand
 
+- The OhMyGame integration probe uncovered an origin shift in the shipped
+  scripted lily pad: the old `MVSC` v1 file lacked its occupied local minimum.
+  Migrated only that chunk to v2 (retaining compatibility with older readers);
+  the scene, voxels, and palette are unchanged. The current script test
+  checks all world cells at radius 8, resizes to 14, saves/reopens and returns
+  to 8. On this Mac, the actual 0.8.1 MCP also exported matching GLB bounds
+  before and after the radius round trip. The current native suite passed
+  1357 tests (11 ignored); rustup needed `RUST_MIN_STACK=33554432` to avoid
+  a compiler SIGBUS in the test build. No OhMyGame plugin exists yet. Other
+  legacy v1 files lack origin information; their documented migration remains
+  unchanged.
+
 - The browser version ([web.md](web.md)) is new in 0.9.0.
   It is tested on this Mac: the native suite, Clippy for
   `wasm32-unknown-unknown`, `tests/build_web.py`, and the built page in Chrome,

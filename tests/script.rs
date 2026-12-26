@@ -122,6 +122,49 @@ fn script_round_trips_and_opening_does_not_run_it() {
     let _ = std::fs::remove_file(&path);
 }
 
+/// The shipped bridge example must keep its world cells when regenerated.
+#[test]
+fn scripted_lily_pad_regenerates_in_place() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/examples/lily_pad.vox");
+    let world = |session: &Session| {
+        let object = &session.objects[0];
+        let at = object.translation;
+        object
+            .cells
+            .iter()
+            .map(|(&(x, y, z), &slot)| ((x + at.0, y + at.1, z + at.2), slot))
+            .collect::<HashMap<Cell, u8>>()
+    };
+    let mut session = Session::new();
+    session.open_vox(&path).unwrap();
+    let before = world(&session);
+    assert!(!before.is_empty());
+    let bounds = crate::state::occupied_bounds(&session.objects[0].cells).unwrap();
+    let at = session.objects[0].translation;
+    session.regenerate_script(0).unwrap();
+    let regenerated = crate::state::occupied_bounds(&session.objects[0].cells).unwrap();
+    assert_eq!(regenerated, bounds);
+    assert_eq!(session.objects[0].translation, at);
+    assert_eq!(world(&session), before);
+
+    session.write_script_float(0, "radius", 14.0);
+    session.regenerate_script(0).unwrap();
+    let larger = world(&session);
+    assert!(larger.len() > before.len());
+    assert_eq!(session.objects[0].translation, at);
+    let dir = tempfile::tempdir().unwrap();
+    let copy = dir.path().join("pad.vox");
+    session.write_vox(&copy).unwrap();
+    session.open_vox(&copy).unwrap();
+    assert_eq!(world(&session), larger);
+    session.regenerate_script(0).unwrap();
+    assert_eq!(world(&session), larger);
+    session.write_script_float(0, "radius", 8.0);
+    session.regenerate_script(0).unwrap();
+    assert_eq!(world(&session), before);
+}
+
 #[test]
 fn motion_and_a_named_object_are_part_of_one_undo_step() {
     let mut session = Session::new();

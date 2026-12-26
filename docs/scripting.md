@@ -1863,13 +1863,14 @@ kind, and `reply: "full"` returns the whole manifest. Scripts themselves never w
 
 ## Storage
 
-Scripts live in an `MVSC` chunk, version 2 (version 1 is still readable). MagicaVoxel skips chunks it does
-not know. The chunk holds, for each object whose source is non-empty, the
-object name, the source, the auto-regenerate flag, and the current parameter
-values, plus the occupied local minimum. A list parameter is kind 4: width
+Scripts live in an `MVSC` chunk, version 3 (versions 1 and 2 are still readable).
+MagicaVoxel skips chunks it does not know. The chunk holds, for each object
+whose source is non-empty, its transform node ID (version 3), object name,
+occupied local minimum (since version 2), source, auto-regenerate flag, and
+current parameter values. A list parameter is kind 4: width
 (1, 2, or 3), `min`, `max`, `max_len`, the count of numbers, then the numbers
-as little-endian f32. A document without lists is written as before; an older
-Froxel refuses a file that has one. Loading restores the generator's
+as little-endian f32. Readers without list support refuse that parameter kind.
+Loading restores the generator's
 coordinate frame without running the script, so Regenerate after reopening
 does not shift the object. Version 1 files lack that origin metadata; existing
 generators should be re-authored in their intended local frame and saved once

@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- The scripted lily pad bridge example retains its origin when regenerated
+  or resized. Its old VOX file lacked the generator frame metadata.
 - Render mode and `render` with `gpu` draw with parallel rays when
   Orthographic is on, the same picture as on the CPU. They drew it in
   perspective without saying so.
