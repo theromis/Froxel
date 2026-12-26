@@ -109,18 +109,24 @@ lily pad, [`tests/fixtures/examples/lily_pad.vox`](tests/fixtures/examples/lily_
 
 <img src="docs/images/ios.jpg" width="240" align="right" alt="Froxel on an iPhone: the frog with its skeleton, the file button above, and the tool, mode, colour and undo strip below">
 
-The Android and iOS builds are the same editor with a touch layout. The
-viewport fills the screen. The strip at the bottom holds the tool, add, remove,
-and paint, the colour, and undo. The tool settings, the palette, and the files
-open as sheets above it. The bundled frog and lily pad are under the folder
-button, and your own files are saved to the app's documents.
+On Android and iOS the top-left menu opens files, the model library,
+objects and language settings. The top-right button toggles the Inspector.
+Use the same six tabs, filter and stars as on desktop. Script and clip
+controls expand in place. The bottom strip keeps editing and undo in reach.
 
 - **One finger** uses the active tool.
 - **Two fingers** orbit and pinch to zoom. **Three fingers** pan.
 - **Long-press the colour**, then tap a voxel, to pick its colour.
 
-On a tablet 700 points wide or more, the desktop tools and palette sit on the
-left instead of the strip.
+With at least 700 × 560 points of usable space, the workspace tabs sit
+across the top and the Inspector and Objects/Bones tree dock on the right.
+Swipe the workspace row if the labels extend beyond it. At 1024 × 680
+points the tools and palette also dock around the viewport in Edit mode.
+
+Smaller windows put the workspaces in a menu. Panels open below the model
+in portrait and beside it in landscape when at least 620 points wide.
+Resize the window or rotate the device to switch layouts. To preview on a
+computer, set `FROXEL_MOBILE_UI` to `tablet`, `1` or `landscape`.
 
 <br clear="right">
 

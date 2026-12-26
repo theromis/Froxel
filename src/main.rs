@@ -452,10 +452,14 @@ fn main(
         },
         None => None,
     };
-    // The phone strip is what `FROXEL_MOBILE_UI` is for. The desktop minimum
-    // is wider than that strip, so a preview starts at a phone size.
+    // Desktop touch previews can resize between both orientations.
     let (inner, min_inner) = if mobile::active() {
-        ([390.0, 844.0], [320.0, 480.0])
+        let preview = match std::env::var("FROXEL_MOBILE_UI").as_deref() {
+            Ok("tablet") => [1100., 760.],
+            Ok("landscape") => [844., 390.],
+            _ => [390., 844.],
+        };
+        (preview, [320., 320.])
     } else {
         ([1280.0, 800.0], [960.0, 640.0])
     };
@@ -780,6 +784,7 @@ impl Shell {
             return;
         }
 
+        panels::tick(ui, &mut self.session);
         if mobile::active() {
             self.viewport_rect = mobile::show(
                 ui,
@@ -792,7 +797,6 @@ impl Shell {
             return;
         }
 
-        panels::tick(ui, &mut self.session);
         if panels::workspace::hidden(ctx) {
             egui::CentralPanel::default().show(ui, |ui| {
                 self.viewport_rect = viewport::show(

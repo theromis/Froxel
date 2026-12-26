@@ -11,9 +11,8 @@
 //! voxel, copies that voxel's palette index. Desktop Alt-click does the
 //! same without the long-press.
 //!
-//! At 700 points and wider the desktop Tools and Palette dock sits on the
-//! left, and the strip does not repeat it. Render mode drops the dock so the
-//! picture is full width.
+//! Tablets dock the Inspector beside the model. Compact windows use a sheet
+//! below the model or beside it in landscape.
 //!
 //! It is on for iOS and Android builds. `FROXEL_MOBILE_UI=1` turns it on for
 //! a desktop build too, to try it with a mouse.
@@ -23,6 +22,7 @@ use std::path::{Path, PathBuf};
 use egui::{Color32, RichText, Ui, Vec2};
 
 use crate::icons::{self, glyph};
+use crate::panels::workspace::Layout;
 use crate::state::{Axis, EditorMode, RenderMode, Session, Tool, ToolMode, UiAction};
 use crate::viewport::{self, ViewCache};
 
@@ -30,9 +30,26 @@ use crate::viewport::{self, ViewCache};
 pub(crate) const TOUCH: f32 = 44.0;
 const GAP: f32 = 4.0;
 const UNDO_W: f32 = 56.0;
-/// Portrait phones stay on the strip. A landscape tablet is wide enough for
-/// the real tools dock.
-const WIDE: f32 = 700.0;
+/// Use safe dimensions so split-screen windows and rotation follow the space
+/// available to the editor, independent of the device name.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+enum Form {
+    #[default]
+    Phone,
+    Landscape,
+    Tablet,
+}
+impl Form {
+    fn fit(size: Vec2) -> Self {
+        if size.x >= 700. && size.y >= 560. {
+            Self::Tablet
+        } else if size.x >= 620. && size.x > size.y {
+            Self::Landscape
+        } else {
+            Self::Phone
+        }
+    }
+}
 
 /// Secondary labels, the same quiet blue-gray as the desktop docks.
 const DIM: Color32 = Color32::from_rgb(196, 206, 220);
@@ -45,6 +62,7 @@ enum Sheet {
     Options,
     Color,
     Scene,
+    Inspector,
     /// Render mode's sun and sky.
     Light,
 }
@@ -64,6 +82,8 @@ pub struct MobileUi {
     /// The folder the files are in.
     folders: folders::Folders,
     sheet: Sheet,
+    form: Form,
+    hide_inspector: bool,
     /// Object-mode axis buttons flip instead of rotating.
     flip: bool,
     /// A long-press already redid; the release must not undo as well.
@@ -86,6 +106,8 @@ impl Default for MobileUi {
             deleting: None,
             folders: folders::Folders::default(),
             sheet: Sheet::None,
+            form: Form::Phone,
+            hide_inspector: false,
             flip: false,
             redo_held: false,
             sample_held: false,
@@ -117,10 +139,30 @@ impl MobileUi {
         files::request(session, self, NextDocument::Library(name, bytes));
     }
 
+    fn inspecting(&self) -> bool {
+        if self.form == Form::Tablet {
+            !self.hide_inspector
+        } else {
+            self.sheet == Sheet::Inspector
+        }
+    }
+    fn toggle_inspector(&mut self) {
+        if self.form == Form::Tablet {
+            self.hide_inspector = !self.hide_inspector;
+        } else if self.inspecting() {
+            self.sheet = Sheet::None;
+        } else {
+            self.sheet = Sheet::Inspector;
+        }
+    }
     /// Phone controls that `activate_ui` cannot run: the sheets, undo, and
     /// object rotate or flip. Returns false when the id belongs to a session
     /// action such as mode or editor.
     pub fn activate(&mut self, id: &str, session: &mut Session) -> bool {
+        if id == "mobile.inspector" {
+            self.toggle_inspector();
+            return true;
+        }
         if id == "mobile.scene" {
             self.sheet = if self.sheet == Sheet::Scene {
                 Sheet::None
@@ -221,10 +263,24 @@ pub fn show(
         }
         mobile.tracked_slot = session.active_slot;
     }
-    dismiss_on_press(&ctx, mobile);
+
     let full = ctx.viewport_rect();
     let safe = ctx.content_rect();
-    let wide = safe.width() >= WIDE;
+    let form = Form::fit(safe.size());
+    if form != mobile.form {
+        mobile.form = form;
+        mobile.viewport = egui::Rect::NOTHING;
+        if form == Form::Tablet && mobile.sheet == Sheet::Inspector {
+            mobile.sheet = Sheet::None;
+            mobile.hide_inspector = false;
+        }
+    }
+    dismiss_on_press(&ctx, mobile);
+    let tablet = form == Form::Tablet;
+    // Leave room for the tool rail, active color, and all 32 palette columns.
+    let side_width = (safe.width() * 0.30).clamp(308., 360.);
+    let wide = tablet && safe.width() - side_width >= 716. && safe.height() >= 680.;
+    let mut layout = Layout::load(&ctx);
     if wide && matches!(mobile.sheet, Sheet::Tools | Sheet::Options | Sheet::Color) {
         mobile.sheet = Sheet::None;
     }
@@ -244,7 +300,7 @@ pub fn show(
         .resizable(false)
         .show_separator_line(false)
         .frame(fill_frame(window, pad(edge, edge, top_inset + 4.0, 6.0)))
-        .show(ui, |ui| title_bar(ui, session, mobile));
+        .show(ui, |ui| title_bar(ui, session, mobile, &mut layout));
 
     egui::Panel::bottom("mobile_strip")
         .resizable(false)
@@ -252,8 +308,28 @@ pub fn show(
         .frame(fill_frame(window, pad(edge, edge, 6.0, bottom_inset + 6.0)))
         .show(ui, |ui| strip(ui, session, mobile, wide));
 
-    if mobile.sheet != Sheet::None {
-        let max_h = (safe.height() * 0.46).clamp(200.0, 440.0);
+    if form == Form::Landscape && mobile.sheet != Sheet::None || tablet && mobile.inspecting() {
+        egui::Panel::right("mobile-side")
+            .resizable(false)
+            .exact_size(side_width)
+            .frame(fill_frame(panel, pad(6., edge, 4., 4.)))
+            .show(ui, |ui| {
+                if tablet || mobile.inspecting() {
+                    layout.touch_inspector(ui, session, tablet);
+                } else {
+                    sheet(ui, session, mobile, ui.available_height());
+                }
+            });
+    }
+    if mobile.sheet != Sheet::None && form != Form::Landscape {
+        let fraction = if mobile.sheet == Sheet::Inspector {
+            0.53
+        } else {
+            0.46
+        };
+        let max_h = (safe.height() * fraction)
+            .min(440.)
+            .min((ui.available_height() - 120.).max(60.));
         // A bottom panel remembers last frame's height. A scroll area inside
         // it then shrinks to that, so the sheet stays one row forever.
         // The height is fixed up front instead.
@@ -262,10 +338,17 @@ pub fn show(
             .exact_size(sheet_height(mobile.sheet, max_h))
             .show_separator_line(false)
             .frame(fill_frame(panel, pad(edge, edge, 8.0, 4.0)))
-            .show(ui, |ui| sheet(ui, session, mobile, max_h));
+            .show(ui, |ui| {
+                if mobile.sheet == Sheet::Inspector {
+                    layout.touch_inspector(ui, session, false)
+                } else {
+                    sheet(ui, session, mobile, max_h)
+                }
+            });
     }
 
-    if wide && session.render_mode != RenderMode::Render {
+    layout.store(&ctx);
+    if wide && mobile.sheet == Sheet::None && session.render_mode != RenderMode::Render {
         let frame = crate::panels::side_frame(ui.style());
         egui::Panel::left("tools")
             .resizable(false)
@@ -367,7 +450,7 @@ fn px(value: f32) -> i8 {
     value.round().clamp(0.0, 120.0) as i8
 }
 
-fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
+fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, layout: &mut Layout) {
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 8.0;
         let scene = mobile.sheet == Sheet::Scene;
@@ -383,11 +466,57 @@ fn title_bar(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi) {
         if response.clicked() {
             mobile.sheet = if scene { Sheet::None } else { Sheet::Scene };
         }
-        let width = ui.available_width();
-        ui.add_sized(
-            [width, TOUCH],
-            egui::Label::new(RichText::new(session.document_name()).strong()).truncate(),
+        let tablet = mobile.form == Form::Tablet;
+        let reserve = TOUCH + ui.spacing().item_spacing.x;
+        let remaining = (ui.available_width() - reserve).max(0.);
+        let show_name = !tablet || remaining >= 800.;
+        let spaces = if tablet {
+            if show_name {
+                remaining - 180.
+            } else {
+                remaining
+            }
+        } else {
+            (remaining * 0.55).min(160.)
+        };
+        let changed = ui
+            .allocate_ui_with_layout(
+                Vec2::new(spaces, TOUCH),
+                egui::Layout::left_to_right(egui::Align::Center),
+                |ui| {
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+                    layout.touch_spaces(ui, session, tablet)
+                },
+            )
+            .inner;
+        if changed {
+            mobile.sheet = Sheet::None;
+            if tablet {
+                mobile.hide_inspector = false;
+            }
+        }
+        if show_name {
+            ui.add_sized(
+                [(ui.available_width() - reserve).max(1.), TOUCH],
+                egui::Label::new(RichText::new(session.document_name()).strong()).truncate(),
+            );
+        }
+        let response = icons::sized(
+            ui,
+            glyph::TEXTURE,
+            tr!("Inspector"),
+            mobile.inspecting(),
+            TOUCH,
         );
+        session.note_ui(
+            "mobile.inspector",
+            "Inspector",
+            response.rect,
+            UiAction::None,
+        );
+        if response.clicked() {
+            mobile.toggle_inspector();
+        }
     });
     if !session.status.is_empty() {
         ui.add(
@@ -746,7 +875,7 @@ fn sheet(ui: &mut Ui, session: &mut Session, mobile: &mut MobileUi, max_h: f32) 
         Sheet::Color => color_sheet(ui, session, mobile, max_h),
         Sheet::Scene => scene_sheet(ui, session, mobile, max_h),
         Sheet::Light => light_sheet(ui, session),
-        Sheet::None => {}
+        Sheet::None | Sheet::Inspector => {}
     }
 }
 
@@ -757,7 +886,7 @@ fn sheet_height(sheet: Sheet, max_h: f32) -> f32 {
         Sheet::Tools => tools.min(max_h),
         Sheet::Options => 300.0_f32.min(max_h),
         Sheet::Light => 224.0_f32.min(max_h),
-        Sheet::Color | Sheet::Scene => max_h,
+        Sheet::Color | Sheet::Scene | Sheet::Inspector => max_h,
         Sheet::None => 0.0,
     }
 }
@@ -1160,7 +1289,7 @@ fn tool_tap(sheet: Sheet) -> Sheet {
     match sheet {
         Sheet::Tools => Sheet::Options,
         Sheet::Options => Sheet::None,
-        Sheet::None | Sheet::Color | Sheet::Scene | Sheet::Light => Sheet::Tools,
+        Sheet::None | Sheet::Color | Sheet::Scene | Sheet::Inspector | Sheet::Light => Sheet::Tools,
     }
 }
 
@@ -1400,6 +1529,12 @@ mod tests {
                 ("tools", Sheet::Tools, Tool::Brush, EditorMode::Model),
                 ("colour", Sheet::Color, Tool::Brush, EditorMode::Model),
                 ("scene", Sheet::Scene, Tool::Brush, EditorMode::Model),
+                (
+                    "inspector",
+                    Sheet::Inspector,
+                    Tool::Brush,
+                    EditorMode::Model,
+                ),
                 ("light", Sheet::Light, Tool::Brush, EditorMode::Model),
             ];
             for tool in Tool::ALL {
@@ -1444,6 +1579,85 @@ mod tests {
         });
     }
 
+    #[test]
+    fn resizing_keeps_the_model_and_a_reachable_inspector() {
+        let ctx = egui::Context::default();
+        crate::apply_theme(&ctx);
+        let mut session = Session::new();
+        let mut mobile = MobileUi::default();
+        let mut cache = ViewCache::new();
+        for (w, h, form) in [
+            (1194., 834., Form::Tablet),
+            (768., 1024., Form::Tablet),
+            (700., 560., Form::Tablet),
+            (390., 844., Form::Phone),
+            (320., 568., Form::Phone),
+            (844., 390., Form::Landscape),
+            (1024., 768., Form::Tablet),
+        ] {
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(w, h));
+            for frame in 0..5 {
+                if frame == 1 && !mobile.inspecting() {
+                    assert!(mobile.activate("mobile.inspector", &mut session));
+                }
+                session.clear_ui();
+                let mut output = ctx.run_ui(
+                    egui::RawInput {
+                        screen_rect: Some(screen),
+                        ..Default::default()
+                    },
+                    |ui| {
+                        show(ui, None, &mut session, &mut cache, &mut mobile);
+                    },
+                );
+                output.textures_delta.clear();
+            }
+            assert_eq!(mobile.form, form);
+            assert!(
+                mobile.viewport.width() >= 250. && mobile.viewport.height() >= 115.,
+                "{w} {h} {:?}",
+                mobile.viewport
+            );
+            if w >= 1024. {
+                let colors: Vec<_> = session
+                    .ui_regions
+                    .iter()
+                    .filter(|r| r.id.starts_with("palette."))
+                    .collect();
+                assert_eq!(colors.len(), 255);
+                for color in colors {
+                    assert!(
+                        color.x + color.w <= mobile.viewport.right() + 1.,
+                        "{w}: {} extends to {} beyond {:?}",
+                        color.id,
+                        color.x + color.w,
+                        mobile.viewport
+                    );
+                }
+            }
+            for id in ["mobile.inspector", "inspector.object", "inspector.advanced"] {
+                let region = session
+                    .ui_regions
+                    .iter()
+                    .find(|r| r.id == id)
+                    .unwrap_or_else(|| panic!("missing {id} at {w}"));
+                assert!(
+                    region.x >= 0.
+                        && region.x + region.w <= w + 1.
+                        && region.y + region.h <= h + 1.,
+                    "{w} {id} {} {}",
+                    region.x,
+                    region.y
+                );
+            }
+            assert_eq!(
+                session.ui_regions.iter().any(|r| r.id == "workspace.model"),
+                form == Form::Tablet
+            );
+            mobile.toggle_inspector();
+            assert!(!mobile.inspecting());
+        }
+    }
     #[test]
     fn model_strip_fits_the_width() {
         for width in [320.0, 390.0, 430.0, 520.0, 800.0] {

@@ -136,9 +136,9 @@ pub(super) fn tree_panel(ui: &mut Ui, session: &mut Session, full: bool) -> Opti
             };
             let trailing = |ui: &mut Ui| {
                 let (icon, hint) = if open {
-                    ("⏷", tr!("Hide the tree"))
+                    ("−", tr!("Hide the tree"))
                 } else {
-                    ("⏶", tr!("Show the tree"))
+                    ("+", tr!("Show the tree"))
                 };
                 if full {
                     if ui.small_button("↙").clicked() {
@@ -437,7 +437,7 @@ fn joint_snap(ui: &mut Ui, session: &mut Session) {
         ));
 }
 
-fn bone_list(ui: &mut Ui, session: &mut Session) {
+pub(super) fn bone_list(ui: &mut Ui, session: &mut Session) {
     if ui.button(tr!("Add bone")).clicked() {
         let name = session.fresh_bone_name();
         let parent = session

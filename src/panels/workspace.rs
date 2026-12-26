@@ -109,7 +109,8 @@ impl From<&Session> for Selection {
 }
 
 #[derive(Clone, Default)]
-pub(super) struct Layout {
+pub(crate) struct Layout {
+    touch: bool,
     prefs: Preferences,
     tab: Tab,
     previous: Option<Selection>,
@@ -247,13 +248,13 @@ fn detached_body(ui: &mut Ui, s: &mut Session, e: &Entry) {
 }
 impl Layout {
     fn toggle(&mut self, e: &'static Entry) {
-        if detached(e) {
+        if !self.touch && detached(e) {
             self.open(e);
         } else if !self.prefs.open.remove(e.key) {
             self.prefs.open.insert(e.key.into());
         }
     }
-    pub(super) fn load(ctx: &Context) -> Self {
+    pub(crate) fn load(ctx: &Context) -> Self {
         ctx.data(|d| d.get_temp(key())).unwrap_or_else(|| {
             let prefs = Preferences::load();
             Self {
@@ -263,7 +264,7 @@ impl Layout {
             }
         })
     }
-    pub(super) fn store(mut self, ctx: &Context) {
+    pub(crate) fn store(mut self, ctx: &Context) {
         if self.prefs.locked {
             self.prefs.locked_tab = self.tab;
         }
@@ -350,7 +351,7 @@ impl Layout {
         } else if i == 0 && s.tool == Tool::Sculpt {
             s.tool = Tool::Brush;
         }
-        self.drawer = (i == 3 && !self.all).then_some(CLIPS);
+        self.drawer = (i == 3 && !self.all && !self.touch).then_some(CLIPS);
         outliner::set_tree(ctx, i == 3);
         self.previous = Some(Selection::from(&*s));
         if !self.prefs.locked {
@@ -367,6 +368,11 @@ impl Layout {
     }
     fn open(&mut self, e: &'static Entry) {
         self.select(e.tab);
+        if self.touch {
+            self.prefs.open.insert(e.key.into());
+            self.jump = Some(e.key);
+            return;
+        }
         match e.key {
             CLIPS | SCRIPT => self.drawer = Some(e.key),
             "project::project" | "model_check::check" | "render::document" | "render::export"
@@ -377,7 +383,80 @@ impl Layout {
             }
         }
     }
+    fn space_buttons(&mut self, ui: &mut Ui, s: &mut Session) -> bool {
+        let mut changed = false;
+        for (i, title) in SPACES.iter().enumerate() {
+            let response = ui.selectable_label(self.space == i, tr(title));
+            if ui.clip_rect().contains(response.rect.center()) {
+                s.note_ui(
+                    &format!("workspace.{}", title.to_lowercase()),
+                    title,
+                    response.rect,
+                    UiAction::Navigation,
+                );
+            }
+            if response.clicked() {
+                self.workspace(i, s, ui.ctx());
+                changed = true;
+            }
+        }
+
+        changed
+    }
+    pub(crate) fn touch_spaces(&mut self, ui: &mut Ui, s: &mut Session, tablet: bool) -> bool {
+        self.touch = true;
+        self.all = false;
+        self.follow(s);
+        let mut changed = false;
+        ui.scope(|ui| {
+            ui.spacing_mut().interact_size.y = crate::mobile::TOUCH;
+            if tablet {
+                egui::ScrollArea::horizontal()
+                    .id_salt("touch-spaces")
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| {
+                        ui.horizontal(|ui| changed = self.space_buttons(ui, s));
+                    });
+            } else {
+                egui::ComboBox::from_id_salt("mobile-workspace")
+                    .width(ui.available_width())
+                    .height(320.)
+                    .selected_text(tr(SPACES[self.space]))
+                    .show_ui(ui, |ui| {
+                        ui.spacing_mut().interact_size.y = crate::mobile::TOUCH;
+                        changed = self.space_buttons(ui, s);
+                        if changed {
+                            ui.close();
+                        }
+                    });
+            }
+        });
+        changed
+    }
+    pub(crate) fn touch_inspector(&mut self, ui: &mut Ui, s: &mut Session, tablet: bool) {
+        self.touch = true;
+        self.all = false;
+        if tablet {
+            self.right(ui, s);
+            return;
+        }
+        self.follow(s);
+        egui::ScrollArea::both()
+            .id_salt(("touch-inspector", self.tab as usize))
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                self.navigation(ui, s, true);
+                if self.tab == Tab::Animate && self.query.is_empty() {
+                    ui.collapsing(tr!("Bones"), |ui| outliner::bone_list(ui, s));
+                }
+                self.contents(ui, s, &mut InspectorFit::default());
+            });
+        if !ui.input(|i| i.pointer.any_down()) && s.modifier_job().is_none() {
+            s.end_gesture();
+        }
+    }
     pub(super) fn top(&mut self, ui: &mut Ui, s: &mut Session) {
+        self.touch = false;
         self.follow(s);
         egui::Panel::top("workspaces")
             .resizable(false)
@@ -388,18 +467,7 @@ impl Layout {
                         crate::menu_bar::show(ui, s);
                         ui.set_style(style);
                         ui.separator();
-                        for (i, title) in SPACES.iter().enumerate() {
-                            let response = ui.selectable_label(self.space == i, tr(title));
-                            s.note_ui(
-                                &format!("workspace.{}", title.to_lowercase()),
-                                title,
-                                response.rect,
-                                UiAction::Navigation,
-                            );
-                            if response.clicked() {
-                                self.workspace(i, s, ui.ctx());
-                            }
-                        }
+                        self.space_buttons(ui, s);
                         ui.separator();
                         if ui.button(tr!("Script")).clicked() {
                             self.all = false;
@@ -431,7 +499,7 @@ impl Layout {
                 });
             });
     }
-    pub(super) fn right(&mut self, ui: &mut Ui, s: &mut Session) -> InspectorFit {
+    pub(crate) fn right(&mut self, ui: &mut Ui, s: &mut Session) -> InspectorFit {
         let mut fit = InspectorFit::default();
         let expanded = full(ui.ctx());
         if expanded != Some(true) {
@@ -445,6 +513,7 @@ impl Layout {
             self.follow(s);
             let mut lock = self.prefs.locked;
             let mut all = self.all;
+            let touch = self.touch;
             dock(
                 ui,
                 &[tr!("Inspector")],
@@ -457,7 +526,7 @@ impl Layout {
                     {
                         expand(ui.ctx(), true);
                     }
-                    if ui.selectable_label(all, tr!("All")).clicked() {
+                    if !touch && ui.selectable_label(all, tr!("All")).clicked() {
                         all = !all;
                     }
                     if ui
@@ -469,7 +538,7 @@ impl Layout {
                 },
                 |ui| {
                     if !self.all {
-                        self.navigation(ui, s);
+                        self.navigation(ui, s, false);
                     }
                     let scroll = egui::ScrollArea::both()
                         .id_salt(("inspector", self.tab as usize, self.all))
@@ -495,10 +564,17 @@ impl Layout {
         }
         fit
     }
-    fn navigation(&mut self, ui: &mut Ui, s: &mut Session) {
+    fn navigation(&mut self, ui: &mut Ui, s: &mut Session, compact: bool) {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 3.;
-            let side = ((ui.available_width() - 15.) / 6.).clamp(24., 38.);
+            let side = ((ui.available_width() - 15.) / 6.).clamp(
+                24.,
+                if self.touch {
+                    crate::mobile::TOUCH
+                } else {
+                    38.
+                },
+            );
             for (tab, icon, title) in TABS {
                 let response = icons::sized(ui, icon, tr(title), self.tab == tab, side);
                 s.note_ui(
@@ -515,9 +591,23 @@ impl Layout {
         ui.horizontal(|ui| {
             let title = TABS[self.tab as usize].2;
             ui.label(RichText::new(tr(title)).strong());
+            if compact {
+                let lock = self.prefs.locked;
+                if ui
+                    .selectable_label(lock, if lock { tr!("Lock") } else { tr!("Auto") })
+                    .clicked()
+                {
+                    self.prefs.locked = !lock;
+                    self.previous = None;
+                }
+            }
             let field = ui.add(
                 egui::TextEdit::singleline(&mut self.query)
-                    .hint_text(format!("{}  /", tr!("Filter")))
+                    .hint_text(if self.touch {
+                        tr!("Filter").to_string()
+                    } else {
+                        format!("{}  /", tr!("Filter"))
+                    })
                     .desired_width((ui.available_width() - 32.).max(45.)),
             );
             if std::mem::take(&mut self.focus) {
@@ -570,24 +660,40 @@ impl Layout {
                 if e.tab != self.tab {
                     continue;
                 }
-                let special = detached(e);
+                let special = !self.touch && detached(e);
                 let active = self.prefs.open.contains(e.key);
                 let header = ui.horizontal(|ui| {
                     let pinned = self.prefs.pins.contains(e.key);
-                    if icons::toggle(ui, glyph::STAR, tr!("Favorites"), pinned).clicked()
-                        && !self.prefs.pins.remove(e.key)
-                    {
+                    let star = if self.touch {
+                        icons::sized(
+                            ui,
+                            glyph::STAR,
+                            tr!("Favorites"),
+                            pinned,
+                            crate::mobile::TOUCH,
+                        )
+                    } else {
+                        icons::toggle(ui, glyph::STAR, tr!("Favorites"), pinned)
+                    };
+                    if star.clicked() && !self.prefs.pins.remove(e.key) {
                         self.prefs.pins.insert(e.key.into());
                     }
                     let mark = if special {
                         "↗"
                     } else if active {
-                        "⏷"
+                        "−"
                     } else {
                         "›"
                     };
                     let response = ui.add_sized(
-                        [ui.available_width(), 24.],
+                        [
+                            ui.available_width(),
+                            if self.touch {
+                                crate::mobile::TOUCH
+                            } else {
+                                24.
+                            },
+                        ],
                         egui::Button::new(format!("{mark}  {}", tr(e.title))).wrap(),
                     );
                     if ui.clip_rect().contains(response.rect.center()) {

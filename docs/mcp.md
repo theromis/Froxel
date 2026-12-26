@@ -1689,7 +1689,9 @@ Model/Object and Edit/Render chips, and the viewport. Desktop navigation
 includes workspace buttons such as `workspace.scene`, tabs such as
 `inspector.generate`, and visible section headers such as
 `section.terrain::terrain`. Use `ui_click` with their IDs, then inspect
-again after the next frames to find newly exposed controls. Each region is `id`,
+again after the next frames to find newly exposed controls. On touch layouts
+use `mobile.inspector` to toggle the dock or sheet and `mobile.scene` for
+files and objects. Each region is `id`,
 `label`, `x`, `y`, `width`, `height` in window points from the top-left of
 the client area. The reply also includes `tool`, `toolMode`, `editorMode`,
 `renderMode`, `activeObject`, `voxels`, and `status`.

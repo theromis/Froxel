@@ -13,7 +13,10 @@ when the state below changes.
 - Desktop workspaces and the contextual Inspector are in
   `src/panels/workspace.rs`. Register new sections in `src/panels/registry.rs`.
   All keeps the continuous Inspector available for the full row tests.
-  The phone sheets and spatial editing UI keep their own layouts.
+  Mobile uses the same workspace state and section registry. In
+  `src/mobile.rs`, Form::fit chooses a tablet dock, a landscape side
+  sheet or a bottom sheet using the safe area. The spatial editor retains
+  its own layout.
 
 - The OhMyGame integration probe uncovered an origin shift in the shipped
   scripted lily pad: the old `MVSC` v1 file lacked its occupied local minimum.
