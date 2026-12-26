@@ -47,18 +47,10 @@ impl Session {
         let object_mode = self.editor_mode == EditorMode::Object;
         let strand = self.strand_tool_active();
         let mut cmd: Option<Cmd> = None;
-        // On macOS the application menu owns the menu shortcuts. Consuming
-        // them here as well would undo or save twice when AppKit also delivers
-        // the key to the window.
-        let menu_shortcuts = !crate::menu::native();
         let picked = !self.picked.is_empty();
         ctx.input_mut(|i| {
             let command = i.modifiers.command;
-            let action = if menu_shortcuts {
-                crate::menu::consume_shortcut(i, picked)
-            } else {
-                crate::menu::consume_window_key(i)
-            };
+            let action = crate::menu::consume_shortcut(i, picked);
             if let Some(action) = action {
                 cmd = Some(Cmd::Menu(action));
             } else if tab {

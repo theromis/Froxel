@@ -1,6 +1,4 @@
-//! File and Edit commands shared by the macOS menu bar in `native_menu.rs`
-//! and the in-window strip in `menu_bar.rs`. Both menus are built from
-//! [`MENUS`], so labels, order, and shortcuts cannot drift apart.
+//! Editor commands shared by the egui menu bar, shortcuts and command palette.
 
 use egui::{Key, KeyboardShortcut, Modifiers};
 
@@ -63,8 +61,7 @@ pub struct Menu {
     pub entries: &'static [Entry],
 }
 
-/// Quit is not listed: on macOS it lives in the application menu, and the
-/// in-window strip appends it to File.
+/// Quit appears in the application menu when available, otherwise under File.
 pub const MENUS: &[Menu] = &[
     Menu {
         title: tr_mark!("File"),
@@ -139,49 +136,12 @@ const ALL: [Action; 24] = [
     Action::FrameAll,
 ];
 
-/// True when the macOS application menu carries these commands. It then
-/// owns their shortcuts and the window shows no menu strip. Set
-/// `FROXEL_NO_NATIVE_MENU` to use the in-window strip instead.
+/// Only the macOS application menu owns Quit.
 pub fn native() -> bool {
     cfg!(target_os = "macos") && std::env::var_os("FROXEL_NO_NATIVE_MENU").is_none()
 }
 
 impl Action {
-    #[cfg(target_os = "macos")]
-    pub fn id(self) -> &'static str {
-        match self {
-            Action::New => "new",
-            Action::Open => "open",
-            Action::Files => "files",
-            Action::Library => "library",
-            Action::Save => "save",
-            Action::SaveAs => "save-as",
-            Action::Download => "download",
-            Action::ImportMesh => "import-mesh",
-            Action::ExportMesh => "export",
-            Action::ExportModels => "export-models",
-            Action::SpriteStudio => "sprite-studio",
-            Action::Close => "close",
-            Action::Quit => "quit",
-            Action::Undo => "undo",
-            Action::Redo => "redo",
-            Action::Cut => "cut",
-            Action::Copy => "copy",
-            Action::Paste => "paste",
-            Action::Delete => "delete",
-            Action::NewObject => "new-object",
-            Action::Duplicate => "duplicate",
-            Action::Deselect => "deselect",
-            Action::FrameSelected => "frame-selected",
-            Action::FrameAll => "frame-all",
-        }
-    }
-
-    #[cfg(target_os = "macos")]
-    pub fn from_id(id: &str) -> Option<Action> {
-        ALL.into_iter().find(|action| action.id() == id)
-    }
-
     /// The English label; [`Self::shown_label`] is the one drawn.
     pub fn label(self) -> &'static str {
         match self {
@@ -220,15 +180,6 @@ impl Action {
             Action::Files | Action::Download => WEB,
             _ => true,
         }
-    }
-
-    /// A key with no modifier, which the window takes only while no text
-    /// field has the keyboard (`Session::take_keys`). The macOS menu shows
-    /// it in the label instead of as a key equivalent, since AppKit would
-    /// take it from a field being typed in.
-    pub fn window_key(self) -> bool {
-        self.shortcut()
-            .is_some_and(|shortcut| shortcut.modifiers.is_none())
     }
 
     /// The label in the interface language.
@@ -309,7 +260,7 @@ impl Action {
                 }
                 // The window gets Ctrl+V as egui's Paste, which comes only
                 // while the system's clipboard holds text.
-                if copies && !native() {
+                if copies {
                     ctx.copy_text(crate::i18n::tr_status(&session.status));
                 }
             }
@@ -357,7 +308,7 @@ pub fn language_items() -> Vec<(&'static str, String, bool)> {
 /// Every offered action that has a key, with it.
 fn shortcuts() -> impl Iterator<Item = (Action, KeyboardShortcut)> {
     ALL.into_iter()
-        .filter(|action| action.offered())
+        .filter(|action| action.offered() && (*action != Action::Quit || !native()))
         .filter_map(|action| Some((action, action.shortcut()?)))
 }
 
@@ -383,15 +334,6 @@ pub fn consume_shortcut(input: &mut egui::InputState, picked: bool) -> Option<Ac
     actions.sort_by_key(|(_, shortcut)| std::cmp::Reverse(shortcut.modifiers.shift));
     actions
         .into_iter()
-        .find(|(_, shortcut)| input.consume_shortcut(shortcut))
-        .map(|(action, _)| action)
-}
-
-/// Consumes the first modifier-free menu key ([`Action::window_key`])
-/// pressed this frame, for the macOS menu, which does not own them.
-pub fn consume_window_key(input: &mut egui::InputState) -> Option<Action> {
-    shortcuts()
-        .filter(|(action, _)| action.window_key())
         .find(|(_, shortcut)| input.consume_shortcut(shortcut))
         .map(|(action, _)| action)
 }

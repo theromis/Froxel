@@ -30,9 +30,9 @@ font and are not offered either.
 The window starts in the first of these that names a listed language:
 
 1. `FROXEL_LANG` (a code such as `de` or `pt-BR`, or `auto`).
-2. The language picked in the Language menu. On macOS it is in the
-   application menu, on a phone or tablet it is at the end of the Scene
-   sheet, and elsewhere it is at the end of File. The pick is saved
+2. The language picked in the Language menu. On desktop and web, open
+   File → Language. On phones and tablets, use the end of the Scene
+   sheet. The pick is saved
    as `language` in `settings.json` in Froxel's support folder, or in the
    file `FROXEL_SETTINGS` names.
 3. The system language: the language list of macOS or iOS, Android's

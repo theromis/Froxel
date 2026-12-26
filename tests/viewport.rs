@@ -638,7 +638,6 @@ fn the_browser_test_presses_what_it_means_to() {
             ..Default::default()
         };
         let mut output = ctx.run_ui(input, |ui| {
-            crate::menu_bar::strip(ui, session);
             egui::Panel::bottom("status").show(ui, |ui| ui.button("Library"));
             crate::panels::desktop(ui, session, |ui, session| {
                 let ctx = &ui.ctx().clone();

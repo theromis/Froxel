@@ -7,6 +7,9 @@ when the state below changes.
 
 ## Where things stand
 
+- File, Edit and View share the egui workspace bar. Only application visibility
+  and Quit use the macOS menu. Editor shortcuts run through egui.
+
 - Desktop workspaces and the contextual Inspector are in
   `src/panels/workspace.rs`. Register new sections in `src/panels/registry.rs`.
   All keeps the continuous Inspector available for the full row tests.

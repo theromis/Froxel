@@ -455,9 +455,9 @@ cd Froxel
 cargo run --release -- examples/frog.vox
 ```
 
-The binary is `target/release/froxel`. On macOS the File and Edit commands live on
-the application menu bar. Elsewhere, or with `FROXEL_NO_NATIVE_MENU` set, they are
-in a menu strip at the top of the window.
+The binary is `target/release/froxel`. File, Edit and View share the workspace
+bar on desktop platforms. On macOS the system menu handles hiding, showing
+and quitting Froxel. Set `FROXEL_NO_NATIVE_MENU` to skip that menu.
 
 `--denoise` runs [Open Image Denoise](https://www.openimagedenoise.org), the
 neural denoiser of Blender Cycles, when its library is found at run time; the

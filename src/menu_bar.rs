@@ -1,7 +1,4 @@
-//! Menu strip at the top of the window, built from [`menu::MENUS`]. It is
-//! hidden while the macOS application menu in `native_menu.rs` carries the
-//! same commands. `Session::take_keys` handles the shortcuts it lists, so
-//! the items only show them.
+//! Commands at the left of the desktop workspace bar.
 
 use crate::menu::{self, Action, Entry};
 use crate::state::Session;
@@ -53,58 +50,46 @@ fn language(ui: &mut egui::Ui) {
 }
 
 pub fn show(ui: &mut egui::Ui, session: &mut Session) {
-    if !menu::native() {
-        strip(ui, session);
-    }
-}
-
-pub(crate) fn strip(ui: &mut egui::Ui, session: &mut Session) {
-    egui::Panel::top("menu_bar").show(ui, |ui| {
-        egui::MenuBar::new().ui(ui, |ui| {
-            for (index, menu) in menu::MENUS.iter().enumerate() {
-                ui.menu_button(crate::i18n::tr(menu.title), |ui| {
-                    // A separator waits for the next item: a menu may have none
-                    // after it.
-                    let mut separate = false;
-                    for entry in menu.entries {
-                        match entry {
-                            Entry::Item(action) if !action.offered() => continue,
-                            Entry::GrantFolder if !crate::sandbox::active() => continue,
-                            Entry::Separator => {
-                                separate = true;
-                                continue;
-                            }
-                            _ => {}
-                        }
-                        if std::mem::take(&mut separate) {
-                            ui.separator();
-                        }
-                        match entry {
-                            Entry::Item(action) => item(ui, session, *action),
-                            Entry::OpenRecent => open_recent(ui, session),
-                            Entry::GrantFolder => {
-                                if ui
-                                    .button(crate::i18n::tr(menu::GRANT_FOLDER))
-                                    .on_hover_text(crate::i18n::tr(menu::GRANT_FOLDER_HINT))
-                                    .clicked()
-                                {
-                                    session.grant_folder_dialog();
-                                }
-                            }
-                            Entry::Separator => {}
+    for (index, menu) in menu::MENUS.iter().enumerate() {
+        ui.menu_button(crate::i18n::tr(menu.title), |ui| {
+            // A separator waits for the next item: a menu may have none
+            // after it.
+            let mut separate = false;
+            for entry in menu.entries {
+                match entry {
+                    Entry::Item(action) if !action.offered() => continue,
+                    Entry::GrantFolder if !crate::sandbox::active() => continue,
+                    Entry::Separator => {
+                        separate = true;
+                        continue;
+                    }
+                    _ => {}
+                }
+                if std::mem::take(&mut separate) {
+                    ui.separator();
+                }
+                match entry {
+                    Entry::Item(action) => item(ui, session, *action),
+                    Entry::OpenRecent => open_recent(ui, session),
+                    Entry::GrantFolder => {
+                        if ui
+                            .button(crate::i18n::tr(menu::GRANT_FOLDER))
+                            .on_hover_text(crate::i18n::tr(menu::GRANT_FOLDER_HINT))
+                            .clicked()
+                        {
+                            session.grant_folder_dialog();
                         }
                     }
-                    // Without an application menu, Language and Quit close
-                    // File.
-                    if index == 0 {
-                        ui.separator();
-                        language(ui);
-                        if Action::Quit.offered() {
-                            item(ui, session, Action::Quit);
-                        }
-                    }
-                });
+                    Entry::Separator => {}
+                }
+            }
+            if index == 0 {
+                ui.separator();
+                language(ui);
+                if Action::Quit.offered() && !menu::native() {
+                    item(ui, session, Action::Quit);
+                }
             }
         });
-    });
+    }
 }

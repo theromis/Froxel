@@ -216,10 +216,6 @@ fn the_window_copies_and_pastes_voxels_by_the_clipboard_events() {
         assert_eq!(crate::menu::consume_shortcut(&mut input, picked), action);
         assert_eq!(input.events.is_empty(), action.is_some());
     }
-    if crate::menu::native() {
-        // The macOS menu has these keys, and `take_keys` leaves them to it.
-        return;
-    }
     let mut doc = two_apart();
     let ctx = egui::Context::default();
     // Nothing picked: the system's clipboard keeps what it has.

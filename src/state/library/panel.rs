@@ -409,10 +409,9 @@ impl Library {
         if self.variation.is_some() && ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
             self.variation = None;
         } else if ctx.input(|i| i.key_pressed(egui::Key::Escape))
-            || (!crate::menu::native()
-                && crate::menu::Action::Library
-                    .shortcut()
-                    .is_some_and(|keys| ctx.input_mut(|i| i.consume_shortcut(&keys))))
+            || crate::menu::Action::Library
+                .shortcut()
+                .is_some_and(|keys| ctx.input_mut(|i| i.consume_shortcut(&keys)))
         {
             self.close(session);
             return;

@@ -16,7 +16,7 @@
 // MCP `render` and `froxel run render` path-trace a PNG with no window.
 // `froxel voxrt` checks a `.vox` round trip.
 //
-// On macOS the File and Edit commands live on the application menu bar.
+// Desktop editor commands share the egui workspace bar on every platform.
 //
 // This file is the desktop binary crate and, via `include!` from `src/lib.rs`,
 // the Android cdylib. Inner doc comments cannot be included that way.
@@ -452,11 +452,6 @@ fn main(
         },
         None => None,
     };
-    #[cfg(target_os = "macos")]
-    if menu::native() {
-        native_menu::suppress_system_edit_items();
-    }
-
     // The phone strip is what `FROXEL_MOBILE_UI` is for. The desktop minimum
     // is wider than that strip, so a preview starts at a phone size.
     let (inner, min_inner) = if mobile::active() {
@@ -723,9 +718,6 @@ impl Shell {
             }
             if let Some(menu) = &mut self.native_menu {
                 menu.poll(&mut self.session, ctx);
-                if menu.rebuild {
-                    self.native_menu = Some(native_menu::NativeMenu::install());
-                }
             }
         }
         if ctx.input(|input| input.viewport().close_requested()) {
@@ -816,7 +808,6 @@ impl Shell {
             self.issue_screenshot(ctx);
             return;
         }
-        menu_bar::show(ui, &mut self.session);
 
         egui::Panel::bottom("status").show(ui, |ui| {
             ui.horizontal(|ui| {

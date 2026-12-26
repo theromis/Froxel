@@ -382,46 +382,52 @@ impl Layout {
         egui::Panel::top("workspaces")
             .resizable(false)
             .show(ui, |ui| {
-                ui.horizontal_wrapped(|ui| {
-                    for (i, title) in SPACES.iter().enumerate() {
-                        let response = ui.selectable_label(self.space == i, tr(title));
-                        s.note_ui(
-                            &format!("workspace.{}", title.to_lowercase()),
-                            title,
-                            response.rect,
-                            UiAction::Navigation,
-                        );
-                        if response.clicked() {
-                            self.workspace(i, s, ui.ctx());
+                let style = ui.style().clone();
+                egui::MenuBar::new().ui(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        crate::menu_bar::show(ui, s);
+                        ui.set_style(style);
+                        ui.separator();
+                        for (i, title) in SPACES.iter().enumerate() {
+                            let response = ui.selectable_label(self.space == i, tr(title));
+                            s.note_ui(
+                                &format!("workspace.{}", title.to_lowercase()),
+                                title,
+                                response.rect,
+                                UiAction::Navigation,
+                            );
+                            if response.clicked() {
+                                self.workspace(i, s, ui.ctx());
+                            }
                         }
-                    }
-                    ui.separator();
-                    if ui.button(tr!("Script")).clicked() {
-                        self.all = false;
-                        self.drawer = if self.drawer == Some(SCRIPT) {
-                            None
-                        } else {
-                            Some(SCRIPT)
-                        };
-                    }
-                    if ui.button(tr!("Timeline")).clicked() {
-                        self.all = false;
-                        self.drawer = if self.drawer == Some(CLIPS) {
-                            None
-                        } else {
-                            Some(CLIPS)
-                        };
-                    }
-                    if ui
-                        .button(tr!("Commands"))
-                        .on_hover_text("Ctrl / ⌘ K")
-                        .clicked()
-                    {
-                        self.palette = Some(String::new());
-                    }
-                    if icons::button(ui, glyph::EYE_SLASH, "F10").clicked() {
-                        hide(ui.ctx());
-                    }
+                        ui.separator();
+                        if ui.button(tr!("Script")).clicked() {
+                            self.all = false;
+                            self.drawer = if self.drawer == Some(SCRIPT) {
+                                None
+                            } else {
+                                Some(SCRIPT)
+                            };
+                        }
+                        if ui.button(tr!("Timeline")).clicked() {
+                            self.all = false;
+                            self.drawer = if self.drawer == Some(CLIPS) {
+                                None
+                            } else {
+                                Some(CLIPS)
+                            };
+                        }
+                        if ui
+                            .button(tr!("Commands"))
+                            .on_hover_text("Ctrl / ⌘ K")
+                            .clicked()
+                        {
+                            self.palette = Some(String::new());
+                        }
+                        if icons::button(ui, glyph::EYE_SLASH, "F10").clicked() {
+                            hide(ui.ctx());
+                        }
+                    });
                 });
             });
     }
