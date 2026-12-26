@@ -7,6 +7,21 @@ when the state below changes.
 
 ## Where things stand
 
+- Android Activity relaunch: the startup ANR trace showed
+  `NativeActivity.onDestroy` waiting for the native thread, which had
+  returned to polling after Destroy. See the winit patch in `vendor/README.md`.
+  Froxel returns from android_main instead of terminating the process.
+  Change the Android decor view only on the Java UI thread. Activity
+  relaunch may overlap pending fullscreen requests from the old window.
+  To reproduce on a dedicated Android 14 emulator, open an empty editor,
+  dismiss the fullscreen hint, and run
+  `python3 tests/android_relaunch.py <emulator-serial>`. This changes and
+  restores the system font scale. Check that touch works afterwards.
+  On ARM64 the previous APK hung on the first change. The fixed debug APK
+  passed 40 replacements in one process (`--cycles 20`) and another 16
+  after a cold launch. Recover restored an unsaved voxel edit. No ANR,
+  crash or view-thread exception was logged for either process.
+
 - File, Edit and View share the egui workspace bar. Only application visibility
   and Quit use the macOS menu. Editor shortcuts run through egui.
 

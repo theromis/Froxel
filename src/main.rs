@@ -260,17 +260,31 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         Ok(Err(err)) => log::error!("Froxel could not start: {err}"),
         Err(_) => log::error!("Froxel stopped after a panic"),
     }
-    // android-activity calls android_main once per process. Android may keep
-    // the process and start the activity in it again, which would then show
-    // an empty window that never draws; exiting makes the next launch start
-    // a new process.
-    std::process::exit(0);
+    // A configuration change can start a replacement Activity in this
+    // process. Return so android-activity can acknowledge onDestroy.
+    if let Ok(mut slot) = ANDROID_APP.lock() {
+        *slot = None;
+    }
 }
 
 /// Hides the status and navigation bars. A swipe from the screen edge shows
 /// them over the app, then they hide again (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`).
 #[cfg(target_os = "android")]
 fn hide_system_bars(app: &winit::platform::android::activity::AndroidApp) {
+    // android_main is the renderer thread. Only the Java UI thread may
+    // create the decor view or change its insets. Do not wait for it here:
+    // it may already be waiting for this thread in onDestroy.
+    let owner = app.clone();
+    app.run_on_java_main_thread(Box::new(move || {
+        let current = ANDROID_APP.lock().ok().and_then(|slot| slot.clone());
+        if current.is_some_and(|active| active.activity_as_ptr() == owner.activity_as_ptr()) {
+            hide_system_bars_on_ui_thread(&owner);
+        }
+    }));
+}
+
+#[cfg(target_os = "android")]
+fn hide_system_bars_on_ui_thread(app: &winit::platform::android::activity::AndroidApp) {
     use jni::objects::JObject;
     use jni::refs::Global;
     use jni::{jni_sig, jni_str, JValue, JavaVM};
@@ -345,13 +359,17 @@ fn hide_system_bars(app: &winit::platform::android::activity::AndroidApp) {
 /// immersive mode when the activity is focused again.
 #[cfg(target_os = "android")]
 fn maintain_system_bars(ctx: &egui::Context) {
-    use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-    static WAS_FOCUSED: AtomicBool = AtomicBool::new(false);
-    static TRIES: AtomicU32 = AtomicU32::new(0);
+    // Each Activity gets its own egui context, even on a warm relaunch.
     let focused = ctx.input(|input| input.viewport().focused.unwrap_or(true));
-    let was = WAS_FOCUSED.swap(focused, Ordering::Relaxed);
-    let tries = TRIES.load(Ordering::Relaxed);
-    if !(tries < 8 || (focused && !was)) {
+    let refresh = ctx.data_mut(|data| {
+        let (was, tries) =
+            data.get_temp_mut_or_default::<(bool, u8)>(egui::Id::unique("android-bars"));
+        let refresh = *tries < 8 || (focused && !*was);
+        *was = focused;
+        *tries = tries.saturating_add(1);
+        refresh
+    });
+    if !refresh {
         return;
     }
     let Ok(slot) = ANDROID_APP.lock() else {
@@ -362,9 +380,6 @@ fn maintain_system_bars(ctx: &egui::Context) {
     };
     drop(slot);
     hide_system_bars(&app);
-    if tries < 8 {
-        TRIES.fetch_add(1, Ordering::Relaxed);
-    }
 }
 
 #[cfg(target_arch = "wasm32")]

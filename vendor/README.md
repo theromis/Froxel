@@ -56,10 +56,21 @@ presses and saves that a voxel editor needs:
   or 120 pixels of the event, at every zoom of the page; a trackpad's pixels
   stay as they are.
 
+On Android, `eframe/src/native/wgpu_integration.rs` waits for the initial
+surface when a window event arrives before Resumed. A pending app creator
+distinguishes startup from shutdown. Treating both as an exit request can
+close the new window during Activity recreation.
+
 `winit` 0.30.13 from crates.io, with the UIScene lifecycle added. iOS 27
 stops an app built with the iOS 26 SDK or later at launch unless it adopts
 UIScene, and winit 0.30 has none (eframe 0.37 needs winit 0.30).
 
+- `winit/src/platform_impl/android/mod.rs` exits the event loop on
+  `MainEvent::Destroy`. NativeActivity waits for the native thread to
+  return before it can replace the Activity. Release the single-loop guard
+  after `LoopExiting` so the replacement can create a loop on its new
+  thread. `winit/src/event_loop.rs` exposes the existing reset inside
+  winit on Android too.
 - `winit/src/platform_impl/ios/scene.rs`: `WinitSceneDelegate`, the scene
   delegate that `packaging/ios/bundle.sh` names in the `Info.plist`
   `UIApplicationSceneManifest`. When UIKit connects the scene, winit windows
@@ -89,4 +100,4 @@ eframe and egui-wgpu copies once upstream sizes the surface the same way,
 gives the app a suspend hook, survives a surface it cannot configure, and
 handles a page's events as above, and the
 winit copy once eframe moves to a winit with UIScene support and without the
-private blur call.
+private blur call, and can recreate an Android Activity without hanging.

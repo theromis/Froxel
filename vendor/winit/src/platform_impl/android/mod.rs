@@ -167,6 +167,7 @@ impl<T: 'static> EventLoop<T> {
             "An `AndroidApp` as passed to android_main() is required to create an `EventLoop` on \
              Android",
         );
+        HAS_FOCUS.store(true, Ordering::Relaxed);
         let redraw_flag = SharedFlag::new();
 
         Ok(Self {
@@ -287,9 +288,10 @@ impl<T: 'static> EventLoop<T> {
                     warn!("TODO: forward onStop notification to application");
                 },
                 MainEvent::Destroy => {
-                    // XXX: maybe exit mainloop to drop things before being
-                    // killed by the OS?
-                    warn!("TODO: forward onDestroy notification to application");
+                    // Froxel patch: NativeActivity.onDestroy waits for android_main
+                    // to return. Polling again here deadlocks an activity relaunch.
+                    self.window_target().exit();
+                    return;
                 },
                 MainEvent::InsetsChanged { .. } => {
                     // XXX: how to forward this state to applications?
@@ -534,6 +536,10 @@ impl<T: 'static> EventLoop<T> {
 
             callback(event::Event::LoopExiting, self.window_target());
 
+            // Froxel patch: the next Activity owns a new native thread and
+            // looper. Release the guard after LoopExiting, before android_main
+            // returns and Android is free to start that thread.
+            event_loop::EventLoopBuilder::<T>::allow_event_loop_recreation();
             PumpStatus::Exit(0)
         } else {
             PumpStatus::Continue

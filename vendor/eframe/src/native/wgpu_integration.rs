@@ -559,6 +559,11 @@ impl WinitApp for WgpuWinitApp<'_> {
 
         if let Some(running) = &mut self.running {
             Ok(running.on_window_event(window_id, &event))
+        } else if cfg!(target_os = "android") && self.app_creator.is_some() {
+            // Froxel patch: focus or configuration can arrive before InitWindow
+            // on a replacement Activity. Resumed will create the first surface.
+            log::debug!("Waiting for the initial Android surface: {event:?}");
+            Ok(EventResult::Wait)
         } else {
             // running is removed to get ready for exiting
             Ok(EventResult::Exit)
